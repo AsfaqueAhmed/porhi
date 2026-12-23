@@ -1,650 +1,319 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>তড়িৎচৌম্বকীয় আবেশ ও ট্রান্সফরমার ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    h1 { margin: 0; font-size: 1.35rem; color: var(--pori-heading); }
-    .sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--pori-muted); }
-    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .ctrl { margin-bottom: 13px; }
-    .ctrl:last-child { margin-bottom: 0; }
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-    .ctrl label span.val { color: var(--pori-indigo); font-variant-numeric: tabular-nums; }
-    select.ctrl-select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-indigo) var(--fill, 50%), #e2e8f0 var(--fill, 50%));
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-    }
-    .stage {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 10px;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-    .calc-item .title { font-size: 0.72rem; font-weight: 800; color: var(--pori-muted); margin-bottom: 4px; }
-    .calc-item .value { font-size: 0.96rem; font-weight: 900; color: var(--pori-heading); font-variant-numeric: tabular-nums; }
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: #312e81;
-      font-weight: 600;
-    }
-    .readout.warn {
-      background: #fef2f2;
-      border-color: #fecaca;
-      border-left-color: #dc2626;
-      color: #991b1b;
-    }
-
-    /* === PORI LIGHT CONTROL & MOBILE POLISH === */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    .pori-step-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-    input[type="range"],
-    .pori-stepper-row input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 0%;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 50%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout > :not(.panel) { order: 1; min-width: 0; }
-      .layout > .panel { order: 2; }
-    }
-    /* === END PORI LIGHT CONTROL & MOBILE POLISH === */
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তড়িৎ চুম্বকীয় আবেশ ও ট্রান্সফর্মার ল্যাব</title>
+<style>
+/* Shared look of every poRi lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* physics labs */
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .btn{flex:1 1 auto}
+.btn.good{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}.btn.wrong{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:center}.ctl label{font-weight:600;font-size:14px}.ctl .val{min-width:58px;text-align:right}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0 0}.read div{border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:13px;color:var(--mut);line-height:1.45}.read b{display:block;font-size:16px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.stage text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif}
+.warn{background:var(--warn-l);color:#7a3d05;border-radius:10px;padding:9px 12px;font-size:14px}
+[data-tap]{cursor:pointer}
+</style>
 </head>
-<body>
-  <div class="app">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ১২</div>
-        <h1>তড়িৎচৌম্বকীয় আবেশ ও ট্রান্সফরমার ল্যাব</h1>
-        <p class="sub">আরোহী-অবরোহী ট্রান্সফরমারে ভোল্টেজ-প্রবাহ অনুপাত (Vs/Vp = Ns/Np = Ip/Is) এবং স্থির DC উৎসের আচরণ পরীক্ষা করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" data-mode="tx" data-src="ac" data-vp="220" data-np="400" data-ns="800" data-rl="40" data-spd="3">আরোহী (১:২ AC)</button>
-        <button class="preset" data-mode="tx" data-src="ac" data-vp="220" data-np="1000" data-ns="50" data-rl="10" data-spd="3">অবরোহী (চার্জার)</button>
-        <button class="preset" data-mode="tx" data-src="dc" data-vp="12" data-np="200" data-ns="800" data-rl="20" data-spd="0">স্থির DC পরীক্ষা (০ V!)</button>
-        <button class="preset" data-mode="ind" data-src="ac" data-vp="220" data-np="200" data-ns="400" data-rl="20" data-spd="5">চুম্বক আবেশ (দ্রুত গতি)</button>
-      </div>
-    </div>
+<body><div class="wrap">
+<h1>তড়িৎ চুম্বকীয় আবেশ ও ট্রান্সফর্মার ল্যাব</h1>
+<div class="tabs" role="tablist">
+<button role="tab" data-lab-tab="induction">আবেশ</button>
+  <button role="tab" data-lab-tab="generator">জেনারেটর</button>
+  <button role="tab" data-lab-tab="transformer">ট্রান্সফর্মার</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-induction">
+<div class="seg" id="iMode" style="margin-bottom:10px"><button class="btn" data-v="mag">চুম্বক দিয়ে</button><button class="btn" data-v="sw">সুইচ দিয়ে</button></div>
+<div class="card stage"><svg id="id" viewBox="0 0 360 318" role="img" aria-label="কুণ্ডলী, অ্যামিটার ও চুম্বক" style="touch-action:pan-y"></svg></div>
+<div class="card"><p id="iTip"></p><div class="row" id="iMag"><button class="btn pri" id="iIn">ঢোকাও</button><button class="btn pri" id="iOut">বের করো</button><button class="btn" id="iFast" aria-pressed="false">দ্রুত</button><button class="btn" id="iPole">মেরু বদলাও</button></div><div class="row" id="iSwR" hidden><button class="btn pri" id="iSw">সুইচ চালু করো</button></div>
+<div class="read" id="iRead"></div><p class="note" id="iWhy" role="status"></p></div>
+<div class="card" id="iPred"></div>
+</section>
+<section class="panel" id="p-generator">
+<div class="card stage"><svg id="gn" viewBox="0 0 360 300" role="img" aria-label="দুই মেরুর মাঝে ঘুরন্ত কয়েল ও বাতি"></svg></div>
+<div class="card"><div class="ctl"><label for="gs">ঘোরার গতি</label><input type="range" id="gs" min="0" max="2" step="0.25" value="0.75"><span class="val" id="gsV"></span></div>
+<div class="seg" id="gK"><button class="btn" data-v="ac">এসি জেনারেটর</button><button class="btn" data-v="dc">ডিসি জেনারেটর</button></div></div>
+<div class="card stage"><svg id="gg" viewBox="0 0 360 150" role="img" aria-label="সময়ের সঙ্গে ভোল্টেজের লেখচিত্র"></svg></div>
+<div class="card"><p class="note" id="gWhy" role="status"></p></div>
+<div class="card" id="gPred"></div>
+</section>
+<section class="panel" id="p-transformer">
+<div class="card stage"><svg id="tr" viewBox="0 0 360 322" role="img" aria-label="লোহার কোরে প্রাইমারি ও সেকেন্ডারি কয়েল"></svg></div>
+<div class="card"><div class="ctl"><label for="np">প্রাইমারি প্যাঁচ</label><input type="range" id="np" min="100" max="1000" step="100" value="200"><span class="val" id="npV"></span><label for="ns">সেকেন্ডারি প্যাঁচ</label><input type="range" id="ns" min="100" max="1000" step="100" value="600"><span class="val" id="nsV"></span></div>
+<div class="seg" id="tSrc"><button class="btn" data-v="ac">১২ V এসি</button><button class="btn" data-v="dc">১২ V ব্যাটারি (ডিসি)</button></div>
+<div class="read" id="tRead"></div><p class="note eq" id="tWhy" role="status"></p></div>
+<div class="card" id="tPred"></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label for="modeSel">ল্যাব মোড</label>
-          <select id="modeSel" class="ctrl-select">
-            <option value="tx">১২.৩.২ ট্রান্সফরমার (Transformer)</option>
-            <option value="ind">১২.৩ তড়িৎচৌম্বকীয় আবেশ (Magnet + Coil)</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <label for="srcSel">উৎসের ধরন (ট্রান্সফরমার)</label>
-          <select id="srcSel" class="ctrl-select">
-            <option value="ac">AC (পর্যায়বৃত্ত উৎস)</option>
-            <option value="dc">স্থির DC (ব্যাটারি)</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <label for="vpRange">প্রাইমারি ভোল্টেজ (Vp) <span class="val" id="vpVal">220 V</span></label>
-          <input id="vpRange" type="range" min="12" max="240" step="2" value="220" />
-        </div>
-        <div class="ctrl">
-          <label for="npRange">প্রাইমারি পাকসংখ্যা (Np) <span class="val" id="npVal">400 পাক</span></label>
-          <input id="npRange" type="range" min="50" max="1000" step="50" value="400" />
-        </div>
-        <div class="ctrl">
-          <label for="nsRange">সেকেন্ডারি পাকসংখ্যা (Ns) <span class="val" id="nsVal">800 পাক</span></label>
-          <input id="nsRange" type="range" min="50" max="1000" step="50" value="800" />
-        </div>
-        <div class="ctrl">
-          <label for="rlRange">লোড রোধ Rₗ (বা আবেশ বেগ) <span class="val" id="rlVal">40 Ω</span></label>
-          <input id="rlRange" type="range" min="5" max="100" step="5" value="40" />
-        </div>
-        <div class="ctrl">
-          <label for="spdRange">চুম্বকের আপেক্ষিক বেগ (আবেশ মোড) <span class="val" id="spdVal">3×</span></label>
-          <input id="spdRange" type="range" min="0" max="5" step="1" value="3" />
-        </div>
-      </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+{q:'কখন কুণ্ডলীতে আবিষ্ট প্রবাহ থাকবে না?',opts:['চুম্বক ঢোকানোর সময়','চুম্বক বের করার সময়','চুম্বক ভেতরে স্থির থাকলে','কুণ্ডলীটি চুম্বকের দিকে নাড়ালে'],a:2,why:'ক্ষেত্র না বদলালে আবেশ নেই। চুম্বক যত শক্তিশালীই হোক, স্থির থাকলে প্রবাহ শূন্য।'},
+{q:'জেনারেটরে শক্তির রূপান্তর কোনটি?',opts:['বিদ্যুৎ থেকে যান্ত্রিক','যান্ত্রিক থেকে বিদ্যুৎ','তাপ থেকে আলো','রাসায়নিক থেকে বিদ্যুৎ'],a:1,why:'কয়েল ঘোরানোর যান্ত্রিক শক্তি বিদ্যুৎশক্তি হয়। মোটরে হয় ঠিক উল্টো।'},
+{q:'প্রাইমারিতে ১০০, সেকেন্ডারিতে ৫০০ প্যাঁচ। ১২ V এসি দিলে সেকেন্ডারিতে কত?',opts:['২.৪ V','১২ V','৬০ V','০ V'],a:2,why:'ভোল্টেজ প্যাঁচের অনুপাতে বাড়ে: ৫ × ১২ = ৬০ V।'},
+{q:'একই ট্রান্সফর্মারে ১২ V ব্যাটারি লাগিয়ে রাখলে সেকেন্ডারিতে কত?',opts:['৬০ V','১২ V','২.৪ V','০ V'],a:3,why:'ব্যাটারির স্থির প্রবাহে কোরের ক্ষেত্র বদলায় না, তাই কিছুই আবিষ্ট হয় না।'},
+{q:'স্টেপ আপ ট্রান্সফর্মারে (অপচয় না ধরলে) কোনটি একই থাকে?',opts:['ভোল্টেজ','প্রবাহ','ক্ষমতা','প্যাঁচ'],a:2,why:'ভোল্টেজ যত গুণ বাড়ে, প্রবাহ তত গুণ কমে; গুণফল অর্থাৎ ক্ষমতা একই থাকে।'}
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+// ---- drawing kit: light comes from the upper left, contours are a darker shade of the same hue ----
+const byId = i => document.getElementById(i);
+const bnf = (v, d = 2) => bn(Number(v).toFixed(d));
+const lg = (id, stops, x2, y2) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const STEEL = [[0, '#f6f9fa'], [.3, '#d3dce1'], [.7, '#93a2ab'], [1, '#6d7d87']];
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+${lg('gSteelV', STEEL, 0, 1)}${lg('gSteelH', STEEL, 1, 0)}
+${lg('gIronV', [[0, '#c6ced3'], [.35, '#95a2aa'], [.75, '#5f6e77'], [1, '#48565f']], 0, 1)}${lg('gIronD', [[0, '#a9b5bc'], [.5, '#82919a'], [1, '#64737c']], 1, 1)}
+${lg('gBrassV', [[0, '#fbe9b0'], [.35, '#e2b659'], [.8, '#a97a27'], [1, '#8a6119']], 0, 1)}${lg('gBrassH', [[0, '#fbe9b0'], [.35, '#e2b659'], [.8, '#a97a27'], [1, '#8a6119']], 1, 0)}
+${lg('gCopperV', [[0, '#f8c9a4'], [.35, '#d98850'], [.8, '#a4552a'], [1, '#843f1c']], 0, 1)}${lg('gCopperH', [[0, '#f8c9a4'], [.35, '#d98850'], [.8, '#a4552a'], [1, '#843f1c']], 1, 0)}
+${lg('gN', [[0, '#f08b82'], [.3, '#d8473e'], [1, '#a32a23']], 0, 1)}${lg('gS', [[0, '#8fb5e4'], [.3, '#3f78bd'], [1, '#24528c']], 0, 1)}
+${lg('gWood', [[0, '#e6bd84'], [.5, '#cf9a57'], [1, '#b07c3d']], 0, 1)}${lg('gDark', [[0, '#6d7f89'], [.3, '#43535d'], [1, '#25323a']], .4, 1)}
+${lg('gCell', [[0, '#7d8b94'], [.25, '#46555f'], [.8, '#1f2b32'], [1, '#18222a']], 0, 1)}${lg('gGold', [[0, '#fbdf9a'], [.3, '#e0a63c'], [.85, '#a86f16'], [1, '#8b590e']], 0, 1)}
+${lg('gCeram', [[0, '#fdf6e6'], [.4, '#ecd9b4'], [1, '#bfa272']], 0, 1)}${lg('gWhite', [[0, '#ffffff'], [.6, '#eef3f4'], [1, '#cfdadd']], .3, 1)}
+${lg('gSky', [[0, '#edf6fa'], [1, '#fbfdfd']], 0, 1)}${lg('gBench', [[0, '#e9c48e'], [.12, '#d4a05e'], [1, '#bd8644']], 0, 1)}${lg('gGreen', [[0, '#8fd0a4'], [.4, '#3f9a5f'], [1, '#26693f']], 0, 1)}
+<radialGradient id="gGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#e3eef2" stop-opacity=".6"/><stop offset="1" stop-color="#a9bfc8" stop-opacity=".75"/></radialGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#ffe88a" stop-opacity="1"/><stop offset=".35" stop-color="#ffd85a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd85a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gHot"><stop offset="0" stop-color="#ff7a3c" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="gFace" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4ecec"/></radialGradient>
+<filter id="fSh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+<marker id="mR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+<marker id="mT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+</defs></svg>`);
+const WC = { red: ['#8c2a20', '#d14b3c', '#f6b3a8'], black: ['#1d2930', '#47565f', '#93a3ac'], blue: ['#1f4373', '#3f74b8', '#a9c6ea'], green: ['#1f5c37', '#3d9a5e', '#a9dcb9'], copper: ['#84431f', '#cf8049', '#f7d0b0'] };
+const wire = (d, c = 'red', w = 4.6, extra = '') => { const k = WC[c]; return `<g fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}><path d="${d}" stroke="${k[0]}" stroke-width="${w}"/><path d="${d}" stroke="${k[1]}" stroke-width="${w - 1.8}"/><path d="${d}" stroke="${k[2]}" stroke-width="${w * .2}" transform="translate(-.5 -.8)"/></g>`; };
+const shadow = (cx, cy, rx, ry = 5, o = .28) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2b3b36" opacity="${o}" filter="url(#fSh)"/>`;
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 13}" font-weight="${o.w || 600}" fill="${o.c || '#12302c'}" ${o.id ? `id="${o.id}"` : ''} ${o.x || ''}>${s}</text>`;
+// label outside the drawing with a thin leader line that ends in a dot on the part
+const lab = (x, y, s, px, py, o = {}) => { const a = o.a || 'middle', sx = o.sx ?? (a === 'start' ? x - 4 : a === 'end' ? x + 4 : x), sy = o.sy ?? (a === 'middle' ? (py > y ? y + 5 : y - 13) : y - 4.5); return `<path d="M${sx} ${sy}L${px} ${py}" stroke="#5d7771" stroke-width="1" fill="none"/><circle cx="${px}" cy="${py}" r="2" fill="#5d7771"/>${txt(x, y, s, { ...o, a })}`; };
+// one dry cell lying along x, plus end on the right
+const cell = (x, y, w, h) => `<rect x="${x + w - 1.5}" y="${y + h * .32}" width="4" height="${h * .36}" rx="1" fill="url(#gSteelV)" stroke="#5d6c75" stroke-width=".8"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#gCell)" stroke="#131c22" stroke-width="1.4"/><path d="M${x + w * .66} ${y + .7}H${x + w - 3}a2.4 2.4 0 0 1 2.4 2.4V${y + h - 3}a2.4 2.4 0 0 1 -2.4 2.4H${x + w * .66}z" fill="url(#gGold)"/><path d="M${x + 3} ${y + h * .2}H${x + w - 3}" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M${x + w * .83 - 3} ${y + h / 2}h6M${x + w * .83} ${y + h / 2 - 3}v6" stroke="#4e3205" stroke-width="1.6"/><path d="M${x + 5} ${y + h / 2}h6" stroke="#e8eef0" stroke-width="1.6"/>`;
+const bulb = (id, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle id="${id}-glow" cx="0" cy="-30" r="52" fill="url(#gGlow)" opacity="0"/><path d="M-6 -12C-6 -19 -18 -21 -18 -34a18 18 0 0 1 36 0C18 -21 6 -19 6 -12z" fill="url(#gGlass)" stroke="#7b929c" stroke-width="1.4"/><path d="M-3.2 -11L-5 -30M3.2 -11L5 -30" stroke="#7a8a92" stroke-width="1"/><path id="${id}-fil" d="M-5 -30l2 -4 2 4 2 -4 2 4 2 -4" fill="none" stroke="#8a6a4a" stroke-width="1.5" stroke-linejoin="round"/><path d="M-11 -41q3 -7 9 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/><rect x="-7" y="-12" width="14" height="11" rx="2" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.2"/><path d="M-7 -8.4h14M-7 -4.8h14" stroke="#7d5817" stroke-width="1"/><path d="M-3.4 -1h6.8l-1.4 3h-4z" fill="#3a4850"/></g>`;
+const setBulb = (id, b) => { b = Math.max(0, Math.min(1, b)); byId(id + '-glow').setAttribute('opacity', b.toFixed(3)); byId(id + '-fil').setAttribute('stroke', b > .02 ? `rgb(${255},${Math.round(120 + 120 * b)},${Math.round(40 + 130 * b)})` : '#8a6a4a'); };
+// box meter: pivot at (x, y + 19), scale spans -A..A degrees, needle angle is linear in the value
+const MET = {};
+function meter(id, x, y, o) {
+  const A = 40, m = MET[id] = { ...o, A }, ang = v => -A + (v - o.min) / (o.max - o.min) * 2 * A, P = (r, d) => { const t = d * Math.PI / 180; return [x + r * Math.sin(t), y + 19 - r * Math.cos(t)]; };
+  let s = shadow(x + 2, y + 45, 42, 5, .3) + `<rect x="${x - 45}" y="${y - 42}" width="90" height="85" rx="10" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.8"/><path d="M${x - 38} ${y - 38.5}H${x + 34}" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><rect x="${x - 41}" y="${y - 37}" width="82" height="59" rx="5" fill="url(#gFace)" stroke="#1b262c" stroke-width="1.2"/>`;
+  const n = Math.round((o.max - o.min) / o.minor);
+  for (let i = 0; i <= n; i++) { const v = o.min + i * o.minor, q = v / o.major, big = Math.abs(q - Math.round(q)) < 1e-6, [a, b] = P(36, ang(v)), [c, d] = P(big ? 29 : 32.5, ang(v)); s += `<path d="M${a.toFixed(2)} ${b.toFixed(2)}L${c.toFixed(2)} ${d.toFixed(2)}" stroke="#2c3e44" stroke-width="${big ? 1.4 : .7}"/>`; if (big) { const [e, f] = P(45.5, ang(v)); s += txt(e.toFixed(1), (f + 4.2).toFixed(1), bn(Math.round(Math.abs(v) * 100) / 100), { s: 12.4 }); } }
+  s += `<path id="${id}-n" d="M${x - 1.4} ${y + 23}L${x - .4} ${y - 15}L${x + .4} ${y - 15}L${x + 1.4} ${y + 23}z" fill="#c5281c"/><path d="M${x - 11} ${y + 22}a11 9 0 0 1 22 0z" fill="#2c3a42"/>`;
+  return s + txt(x, y + 37, o.unit, { c: '#fff', s: 13.5, w: 700 });
+}
+function setMeter(id, v, x, y) { const m = MET[id], r = m.max - m.min, c = Math.max(m.min - r * .03, Math.min(m.max + r * .03, v)), e = byId(id + '-n'); if (!m.o) { const p = e.getAttribute('d').match(/-?[\d.]+/g).map(Number); m.o = [p[0] + 1.4, p[1] - 4]; } e.setAttribute('transform', `rotate(${(-m.A + (c - m.min) / r * 2 * m.A).toFixed(2)} ${m.o[0]} ${m.o[1]})`); }
+// knife switch, hinge on the left
+const knife = (id, x, y) => `${shadow(x + 24, y + 13, 30, 4)}<rect x="${x - 8}" y="${y + 2}" width="64" height="10" rx="3" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.4"/><rect x="${x - 3}" y="${y - 6}" width="7" height="10" rx="1.5" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.1"/><path d="M${x + 43} ${y + 3}v-10h2.5v6h4v-6h2.5v10z" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.1"/><g id="${id}"><rect x="${x - 1}" y="${y - 6}" width="52" height="4.6" rx="1.5" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.1"/><circle cx="${x + 53}" cy="${y - 3.7}" r="6" fill="url(#gN)" stroke="#7a1f18" stroke-width="1.2"/></g><circle cx="${x + .5}" cy="${y - 3.6}" r="2.2" fill="#6d4b12"/>`;
+const setKnife = (id, x, y, on, a = 32) => { const e = byId(id); e.style.transition = 'transform .18s'; e.style.transformOrigin = `${x + .5}px ${y - 3.6}px`; e.style.transform = `rotate(${on ? 0 : -a}deg)`; };
+// bar magnet, N on the left unless flip
+const barMagnet = (x, y, w, h, flip) => { const l = flip ? 'S' : 'N', r = flip ? 'N' : 'S', d = Math.min(9, h * .28), f = c => c === 'N' ? 'url(#gN)' : 'url(#gS)', e = c => c === 'N' ? '#7f1f19' : '#1c3f6e', top = c => c === 'N' ? '#f5aaa3' : '#abc8ec'; return `<path d="M${x} ${y}l${d} ${-d}H${x + w / 2 + d}l${-d} ${d}z" fill="${top(l)}" stroke="${e(l)}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x + w / 2} ${y}l${d} ${-d}H${x + w + d}l${-d} ${d}z" fill="${top(r)}" stroke="${e(r)}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z" fill="${r === 'N' ? '#8f251e' : '#1f4678'}" stroke="${e(r)}" stroke-width="1.5" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w / 2}" height="${h}" fill="${f(l)}" stroke="${e(l)}" stroke-width="1.8"/><rect x="${x + w / 2}" y="${y}" width="${w / 2}" height="${h}" fill="${f(r)}" stroke="${e(r)}" stroke-width="1.8"/>${txt(x + w * .13 + 3, y + h / 2 + 7, l, { s: 20, w: 800, c: '#fff' })}${txt(x + w * .87 - 3, y + h / 2 + 7, r, { s: 20, w: 800, c: '#fff' })}`; };
+// charges moving on a path: equal spacing, speed proportional to the current of that branch
+class Flow {
+  constructor(g, d, o = {}) { this.g = byId(g); this.gap = o.gap || 16; this.ph = 0; this.r = o.r || 2.7; this.c = o.c || '#2f6fc4'; this.set(d); }
+  set(d) { this.g.innerHTML = ''; const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); this.g.append(p); this.L = p.getTotalLength(); this.pts = []; for (let i = 0; i <= Math.ceil(this.L); i++) { const q = p.getPointAtLength(i); this.pts.push([q.x, q.y]); } this.el = []; for (let i = 0; i < Math.max(1, Math.floor(this.L / this.gap)); i++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); e.setAttribute('r', this.r); e.setAttribute('fill', this.c); e.setAttribute('stroke', '#fff'); e.setAttribute('stroke-width', '.9'); this.g.append(e); this.el.push(e); } this.move(0); }
+  move(ds) { this.ph += ds; const n = this.el.length, g = this.L / n; this.el.forEach((e, i) => { const s = (((i * g + this.ph) % this.L) + this.L) % this.L, k = Math.min(this.pts.length - 1, Math.round(s)); e.setAttribute('cx', this.pts[k][0].toFixed(1)); e.setAttribute('cy', this.pts[k][1].toFixed(1)); }); }
+  show(b) { this.g.style.display = b ? '' : 'none'; }
+}
+// one animation loop; only the open tab runs, in real elapsed time
+const LOOP = {}; let curTab = null, lastT = 0;
+document.addEventListener('labtab', e => { curTab = e.detail; lastT = 0; if (LOOP[curTab]) LOOP[curTab](0); });
+function frame(t) { const dt = lastT ? Math.min(.05, (t - lastT) / 1000) : 0; lastT = t; if (!document.hidden && LOOP[curTab]) LOOP[curTab](dt); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+// a group of buttons that behaves like a radio group: pick(value)
+function seg(id, fn) { const b = [...byId(id).querySelectorAll('button')]; const pick = (v, quiet) => { b.forEach(e => e.setAttribute('aria-pressed', e.dataset.v === v)); if (!quiet) fn(v); }; b.forEach(e => e.onclick = () => pick(e.dataset.v)); return pick; }
+// prediction card: the answer unlocks the explanation and may run the experiment
+function predict(id, p) { const box = byId(id); box.innerHTML = `<p><b>আগে অনুমান করো:</b> ${p.q}</p><div class="row">${p.opts.map((o, i) => `<button class="btn" data-i="${i}">${o}</button>`).join('')}</div><p class="note" role="status" hidden></p>`; const n = box.querySelector('.note'); box.querySelectorAll('button').forEach(b => b.onclick = () => { const ok = +b.dataset.i === p.a; box.querySelectorAll('button').forEach(x => { x.classList.toggle('good', +x.dataset.i === p.a); x.classList.toggle('wrong', x === b && !ok); }); n.hidden = false; n.innerHTML = `<b>${ok ? 'ঠিক ধরেছ।' : 'আরেকবার ভাবো।'}</b> ${p.why}`; if (p.run) p.run(); }); }
 
-      <div>
-        <div class="stage">
-          <svg id="txSvg" viewBox="0 0 660 280" width="100%" style="display:block;border-radius:10px;background:#f8fbff"></svg>
-        </div>
+// a coil on a tube lying along x: back halves, front halves
+function coil(x0, x1, y, H, n, o = {}) { const w = (x1 - x0) / n, W = Math.min(o.w || 5, w * .98); let b = '', f = ''; for (let i = 0; i < n; i++) { const x = x0 + i * w; b += `<path d="M${(x + w * .7).toFixed(1)} ${y - H}Q${(x + w * 1.6 + 5).toFixed(1)} ${y} ${(x + w).toFixed(1)} ${y + H}" stroke="#6d3417" stroke-width="${(W * .8).toFixed(1)}" fill="none"/>`; const d = `M${x.toFixed(1)} ${y + H}Q${(x - 7).toFixed(1)} ${y} ${(x + w * .7).toFixed(1)} ${y - H}`; f += `<path d="${d}" stroke="#7c3b1a" stroke-width="${W.toFixed(1)}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#d98850" stroke-width="${(W * .6).toFixed(1)}" stroke-linecap="round" fill="none"/><path d="M${(x - 2.6).toFixed(1)} ${y + H * .25}Q${(x - 4.4).toFixed(1)} ${y - H * .4} ${(x + w * .3).toFixed(1)} ${y - H * .8}" stroke="#fbdcc3" stroke-width="${(W * .2).toFixed(1)}" fill="none"/>`; } return { b, f }; }
+// ---------- induction ----------
+const iq = { mode: 'mag', x: 24, v: 0, tgt: null, fast: false, flip: false, on: false, I2: 0, emf: 0, nd: 0, max: 0, drag: false, lastX: 24 };
+const CX0 = 214, CX1 = 306, CY = 118, MW = 96; // the coil spans CX0..CX1
+// flux through the coil when the magnet centre is at x: two poles seen by a loop, summed over the turns
+const flux = x => { let s = 0; for (let i = 0; i < 9; i++) { const c = CX0 + (CX1 - CX0) * (i + .5) / 9, a = 30, g = d => d / Math.hypot(d, a); s += g(c - (x - MW / 2)) - g(c - (x + MW / 2)); } return s / 9 * (iq.flip ? -1 : 1); };
+function drawInd() {
+  const c = coil(CX0, CX1, CY, 38, 12, { w: 6 }), mag = iq.mode === 'mag';
+  let s = `<rect width="360" height="318" fill="url(#gSky)"/><rect y="286" width="360" height="32" fill="url(#gBench)"/><path d="M0 286h360" stroke="#96672f" stroke-width="1.6"/>`;
+  // coil former
+  s += `<ellipse cx="${CX1 + 12}" cy="${CY}" rx="13" ry="34" fill="#c4d5db" stroke="#8ba0a3" stroke-width="1.4"/>` + c.b + `<g id="mgB"></g><path d="M${CX0 - 14} ${CY - 34}H${CX1 + 12}a13 34 0 0 1 0 68H${CX0 - 14}a13 34 0 0 0 0 -68z" fill="#dff0f4" fill-opacity=".38" stroke="#8ba0a3" stroke-width="1.4"/><path d="M${CX0 - 8} ${CY - 26}H${CX1 + 14}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><ellipse cx="${CX0 - 14}" cy="${CY}" rx="13" ry="34" fill="none" stroke="#8ba0a3" stroke-width="1.6"/>` + c.f;
+  s += `<path d="M${CX0 - 4} ${CY + 40}V${CY + 52}h-10v12h120v-12h-10V${CY + 40}" fill="url(#gWood)" stroke="#7a5122" stroke-width="1.5"/>`;
+  s += wire(`M${CX0} ${CY + 38}V206H140V236H136`, 'black', 4) + wire(`M${CX1} ${CY + 38}V262H136`, 'red', 4) + `<g id="i1"></g>`;
+  s += meter('gM', 92, 236, { min: -10, max: 10, major: 5, minor: 1, unit: 'mA' });
+  s += lab(262, 60, 'তারের কুণ্ডলী', 262, 80) + txt(92, 187, 'অ্যামিটার (মাঝে শূন্য)');
+  if (!mag) { const p = coil(60, 150, CY, 26, 10, { w: 5.4 }); s += p.b + `<rect x="50" y="${CY - 20}" width="112" height="40" rx="6" fill="url(#gIronV)" stroke="#48565f" stroke-width="1.5"/><path d="M58 ${CY - 13}h96" stroke="#fff" stroke-opacity=".5" stroke-width="2.4"/>` + p.f + wire(`M60 ${CY + 26}V160H12V34H34`, 'black', 4) + wire(`M150 ${CY + 26}V160H178V34H152`, 'red', 4) + cell(36, 21, 48, 26) + `<g id="i2"></g>` + knife('ik', 100, 38) + wire('M88 34H100', 'red', 4) + `<g id="bl" fill="none" stroke="#2c9389" stroke-width="1.6"></g>` + lab(106, 72, 'দ্বিতীয় কয়েল', 106, 90); }
+  else s += `<g id="mgF"></g>`;
+  s += `<g id="ia"></g>`; byId('id').innerHTML = s;
+  if (!mag) { iq.fl = new Flow('i2', `M84 34H34V34H12V160H60V${CY + 26}M150 ${CY + 26}V160H178V34H152`, { gap: 18, c: '#ffd34d' }); setKnife('ik', 100, 38, iq.on, 26); } else placeMag();
+  byId('iMag').hidden = !mag; byId('iSwR').hidden = mag; byId('iMag').style.display = mag ? '' : 'none'; byId('iSwR').style.display = mag ? 'none' : ''; byId('iTip').textContent = mag ? 'বোতামে চাপ দাও, অথবা চুম্বকটি টেনে নাড়াও।' : 'সুইচ চালু ও বন্ধ করার মুহূর্তে কাঁটা দেখো।'; paintInd(true);
+}
+function placeMag() { const x = iq.x, h = 30, s = barMagnet(x - MW / 2, CY - h / 2 + 4, MW, h, iq.flip ? false : true); byId('mgB').innerHTML = s; byId('mgF').innerHTML = `<rect x="${x - MW / 2 - 8}" y="${CY - 34}" width="${MW + 16}" height="68" fill="transparent" style="cursor:grab"/>`; if (x + MW / 2 < CX0 - 4) return; }
+function paintInd(force) {
+  setMeter('gM', iq.nd); const e = iq.emf, moving = Math.abs(e) > .35;
+  const st = !moving ? 0 : Math.sign(e), key = `${iq.mode}${st}${iq.flip}${iq.on}${iq.x > 190}`; if (key === iq.key && !force) return; iq.key = key;
+  byId('ia').innerHTML = st ? `<path d="M${st > 0 ? '176 218h30' : '206 218h-30'}" stroke="#b42318" stroke-width="3" marker-end="url(#mR)"/>${txt(191, 240, 'I', { s: 16, w: 800, c: '#b42318' })}` : '';
+  const ins = iq.x > 200; let w;
+  if (iq.mode === 'mag') { if (!st) w = ins ? 'চুম্বক ভেতরে, কিন্তু স্থির। ক্ষেত্র আছে, বদলাচ্ছে না, তাই প্রবাহ শূন্য।' : 'চুম্বক স্থির, কুণ্ডলীর ভেতরের ক্ষেত্র বদলাচ্ছে না। প্রবাহ নেই।'; else { const inc = (e > 0) === !iq.flip; w = `কুণ্ডলীর ভেতরের ক্ষেত্র <b>${inc ? 'বাড়ছে' : 'কমছে'}</b>, তাই প্রবাহ তৈরি হচ্ছে। ${inc ? 'টেনে বের করলে' : 'আবার ঢোকালে'} কাঁটা উল্টো দিকে যাবে। যত দ্রুত, কাঁটা তত বেশি সরে।`; } }
+  else w = !st ? (iq.on ? 'প্রবাহ এখন স্থির, তাই ক্ষেত্রও স্থির। দ্বিতীয় কয়েল চুম্বক হয়ে আছে, তবু কুণ্ডলীতে প্রবাহ শূন্য।' : 'সুইচ খোলা, কোনো ক্ষেত্র নেই, প্রবাহও নেই।') : st > 0 ? 'সুইচ চালু করার মুহূর্তে ক্ষেত্র তৈরি হচ্ছে, তাই ক্ষণিকের প্রবাহ।' : 'সুইচ বন্ধ করার মুহূর্তে ক্ষেত্র চলে যাচ্ছে, তাই উল্টো দিকে ক্ষণিকের প্রবাহ।';
+  byId('iWhy').innerHTML = w; readInd();
+}
+function readInd() { byId('iRead').innerHTML = `<div>এই মুহূর্তে<b>${bnf(Math.abs(iq.nd) < .05 ? 0 : Math.abs(iq.nd), 1)} mA ${Math.abs(iq.nd) < .3 ? '' : iq.nd > 0 ? 'ডানে' : 'বাঁয়ে'}</b></div><div>শেষবার সর্বোচ্চ<b>${bnf(Math.abs(iq.max), 1)} mA ${Math.abs(iq.max) < .3 ? '' : iq.max > 0 ? 'ডানে' : 'বাঁয়ে'}</b></div>`; }
+const goMag = x => { iq.tgt = x; iq.max = 0; if (reduced) { const a = flux(iq.x); iq.x = x; const d = flux(x) - a; iq.emf = 0; iq.nd = 0; iq.max = Math.sign(d) * (iq.fast ? 8 : 4) * (Math.abs(d) > .1); iq.tgt = null; placeMag(); paintInd(true); byId('iWhy').innerHTML = `নাড়ানোর সময় কাঁটা ${iq.max > 0 ? 'ডানে' : 'বাঁয়ে'} সরেছিল; এখন চুম্বক স্থির, তাই শূন্য।`; } };
+byId('iIn').onclick = () => goMag(260); byId('iOut').onclick = () => goMag(56); byId('iFast').onclick = e => { iq.fast = !iq.fast; e.target.setAttribute('aria-pressed', iq.fast); }; byId('iPole').onclick = () => { iq.x = 56; iq.tgt = null; iq.flip = !iq.flip; iq.last = null; iq.max = 0; placeMag(); paintInd(true); };
+byId('iSw').onclick = () => { iq.on = !iq.on; iq.max = 0; byId('iSw').textContent = iq.on ? 'সুইচ বন্ধ করো' : 'সুইচ চালু করো'; setKnife('ik', 100, 38, iq.on, 26); if (reduced) { iq.max = iq.on ? 6 : -6; paintInd(true); byId('iWhy').innerHTML = 'সুইচ বদলানোর মুহূর্তে ক্ষণিকের প্রবাহ হয়েছিল, এখন শূন্য।'; linesI(iq.on ? 1 : 0); } };
+{ const el = byId('id'); let off = 0; const at = e => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * 360 / r.width, (e.clientY - r.top) * 318 / r.height]; }, hit = p => iq.mode === 'mag' && Math.abs(p[0] - iq.x) < MW / 2 + 8 && Math.abs(p[1] - CY) < 36;
+  el.addEventListener('touchstart', e => { if (hit(at(e.touches[0]))) e.preventDefault(); }, { passive: false });
+  el.addEventListener('pointerdown', e => { const p = at(e); if (hit(p)) { iq.drag = true; iq.tgt = null; iq.max = 0; off = p[0] - iq.x; el.setPointerCapture(e.pointerId); } }); el.addEventListener('pointermove', e => { if (iq.drag) { iq.x = Math.max(52, Math.min(300, at(e)[0] - off)); placeMag(); } }); ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, () => iq.drag = false)); }
+function linesI(k) { const g = byId('bl'); if (!g) return; let s = ''; [[52, 1], [30, .8], [14, .6]].forEach(([h, o]) => { [-1, 1].forEach(d => { s += `<path d="M162 ${CY + d * 6}C${200 + h} ${CY + d * 6} ${230 + h * .9} ${CY + d * h} 180 ${CY + d * (h + 24)}" opacity="${(k * o * .0).toFixed(2)}"/>`; }); }); s = [10, 0, -10].map((o, i) => `<path d="M164 ${CY + o}C200 ${CY + o * 2} 240 ${CY + o * 2.2} 318 ${CY + o * 2.6}" opacity="${(k * .95).toFixed(2)}" marker-end="url(#mT)"/>`).join(''); g.innerHTML = s; }
+predict('iPred', { q: 'খুব শক্তিশালী একটি চুম্বক কুণ্ডলীর ভেতরে স্থির রেখে দিলে অ্যামিটার কী দেখাবে?', opts: ['বড় প্রবাহ', 'অল্প প্রবাহ', 'শূন্য'], a: 2, why: 'আবেশের শর্ত ক্ষেত্রের পরিবর্তন, ক্ষেত্রের শক্তি নয়। উপরে "ঢোকাও" চেপে দেখো: চলার সময় কাঁটা নড়ে, থামলেই শূন্যে ফেরে।' });
+iq.x = 56; const iP = seg('iMode', v => { iq.mode = v; iq.nd = iq.emf = iq.max = 0; iq.on = false; iq.B = 0; byId('iSw').textContent = 'সুইচ চালু করো'; iq.x = 56; iq.last = null; drawInd(); }); iP('mag', 1); drawInd();
+LOOP.induction = dt => { if (!dt || reduced) return; let e = 0;
+  if (iq.mode === 'mag') { if (iq.tgt !== null) { const sp = iq.fast ? 330 : 130, d = iq.tgt - iq.x; if (Math.abs(d) < sp * dt) { iq.x = iq.tgt; iq.tgt = null; } else iq.x += Math.sign(d) * sp * dt; placeMag(); } const f = flux(iq.x); e = iq.last == null ? 0 : (f - iq.last) / dt * 2.35; iq.last = f; }
+  else { const o = iq.B || 0; iq.B = o + ((iq.on ? 1 : 0) - o) * Math.min(1, dt * 5); e = (iq.B - o) / dt * 1.75; linesI(iq.B); if (iq.on) iq.fl.move(-34 * dt); }
+  iq.emf += (e - iq.emf) * Math.min(1, dt * 22); if (Math.abs(iq.emf) < .02) iq.emf = 0; iq.nd = iq.emf; const pk = Math.max(-10, Math.min(10, iq.nd)); if (Math.abs(pk) > Math.abs(iq.max)) iq.max = pk; paintInd(); iq.tk = (iq.tk || 0) + dt; if (iq.tk > .08) { iq.tk = 0; readInd(); } };
 
-        <div class="calc-grid">
-          <div class="calc-item highlight">
-            <div class="title" id="t1">সেকেন্ডারি ভোল্টেজ (Vs)</div>
-            <div class="value" id="v1">440.0 V</div>
-          </div>
-          <div class="calc-item highlight">
-            <div class="title" id="t2">সেকেন্ডারি প্রবাহ (Is)</div>
-            <div class="value" id="v2">11.00 A</div>
-          </div>
-          <div class="calc-item">
-            <div class="title" id="t3">প্রাইমারি প্রবাহ (Ip)</div>
-            <div class="value" id="v3">22.00 A</div>
-          </div>
-          <div class="calc-item">
-            <div class="title" id="t4">ধরন ও মোট ক্ষমতা</div>
-            <div class="value" id="v4">আরোহী (4840 W)</div>
-          </div>
-        </div>
+// ---------- generator: a turning coil in oblique projection ----------
+const gn = { f: .6, k: 'ac', s: .75, t: 0, h: [] }; const GX = 180, GY = 104;
+// axes: x right (N to S), y up, z out of the page along the axle
+const pj = (x, y, z) => [GX + x - z * .42, GY - y + z * .40], pt = p => p.map(v => v.toFixed(1)).join(' ');
+const box = (x0, x1, y0, y1, z0, z1, c, t, k, sd) => `<path d="M${pt(pj(x0, y1, z0))}L${pt(pj(x1, y1, z0))}L${pt(pj(x1, y1, z1))}L${pt(pj(x0, y1, z1))}z" fill="${t}" stroke="${k}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${pt(pj(x1, y1, z0))}L${pt(pj(x1, y0, z0))}L${pt(pj(x1, y0, z1))}L${pt(pj(x1, y1, z1))}z" fill="${sd}" stroke="${k}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${pt(pj(x0, y1, z1))}L${pt(pj(x1, y1, z1))}L${pt(pj(x1, y0, z1))}L${pt(pj(x0, y0, z1))}z" fill="${c}" stroke="${k}" stroke-width="1.8" stroke-linejoin="round"/>`;
+function drawGen() {
+  let s = `<rect width="360" height="300" fill="url(#gSky)"/><rect y="266" width="360" height="34" fill="url(#gBench)"/><path d="M0 266h360" stroke="#96672f" stroke-width="1.6"/>` + shadow(70, 186, 66, 6, .22) + shadow(290, 186, 66, 6, .22);
+  s += box(-140, -74, -46, 46, -44, 50, 'url(#gN)', '#f5aaa3', '#7f1f19', '#8f251e') + `<g id="gB"></g><g id="gC"></g>` + box(82, 148, -46, 46, -44, 50, 'url(#gS)', '#abc8ec', '#1c3f6e', '#1f4678');
+  s += txt(...pj(-107, -12, 50), 'N', { s: 30, w: 800, c: '#fff' }) + txt(...pj(115, -12, 50), 'S', { s: 30, w: 800, c: '#fff' });
+  s += `<g id="gR"></g>` + shadow(300, 268, 26, 4, .35) + `<rect x="280" y="252" width="40" height="15" rx="3" fill="url(#gWood)" stroke="#7a5122" stroke-width="1.5"/>` + bulb('gL', 300, 254, .95) + `<g id="gT"></g>` + txt(300, 288, 'বাতি', { c: '#3f2b0e' }) + txt(100, 288, '', { id: 'gN2', c: '#3f2b0e' });
+  byId('gn').innerHTML = s; paintGen(); gInfo();
+}
+const emf = f => { const e = Math.sin(f); return gn.k === 'dc' ? Math.abs(e) : e; }; // f=0: coil plane faces the field, flux is largest
+function paintGen() {
+  const c = Math.cos(gn.f), n = Math.sin(gn.f), R = 58, Z = 46, A = z => pj(-R * n, R * c, z), B = z => pj(R * n, -R * c, z); // coil arm direction is perpendicular to the coil normal
+  const a0 = A(-Z), a1 = A(Z), b0 = B(-Z), b1 = B(Z), g = 5, m = pj(0, 0, Z), ga = pj(-g * n, g * c, Z), gb = pj(g * n, -g * c, Z), e = pj(0, 0, 118), back = pj(0, 0, -76);
+  const st = (d, w = 7) => `<path d="${d}" stroke="#7c3b1a" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" stroke="#d98850" stroke-width="${w - 3}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" stroke="#fbdcc3" stroke-width="1" fill="none" transform="translate(-1 -1.4)"/>`;
+  let s = [28, 0, -28].map(y => `<path d="M${pt(pj(-68, y, 0))}L${pt(pj(74, y, 0))}" stroke="#2c9389" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#mT)"/>`).join('');
+  s += st(`M${pt(a0)}L${pt(b0)}`) + `<path d="M${pt(back)}L${pt(m)}" stroke="#5d6c75" stroke-width="7" stroke-linecap="round"/><path d="M${pt(back)}L${pt(m)}" stroke="#d3dce1" stroke-width="3.4" stroke-linecap="round"/>`;
+  const far = R * c > 0 ? [`M${pt(b0)}L${pt(b1)}L${pt(gb)}`, `M${pt(a0)}L${pt(a1)}L${pt(ga)}`] : [`M${pt(a0)}L${pt(a1)}L${pt(ga)}`, `M${pt(b0)}L${pt(b1)}L${pt(gb)}`]; s += st(far[0]) + st(far[1]);
+  byId('gC').innerHTML = s;
+  // axle, rings, brushes
+  const r1 = pj(0, 0, 74), r2 = pj(0, 0, 100), rr = 11; let q = `<path d="M${pt(m)}L${pt(e)}" stroke="#5d6c75" stroke-width="7" stroke-linecap="round"/><path d="M${pt(m)}L${pt(e)}" stroke="#d3dce1" stroke-width="3.400" stroke-linecap="round"/>`;
+  const ring = p => `<path d="M${p[0] + 3} ${p[1] - rr}a5 ${rr} 0 0 1 0 ${2 * rr}l-7 5a5 ${rr} 0 0 1 0 ${-2 * rr}z" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.3"/><ellipse cx="${p[0] - 4}" cy="${p[1] + 5}" rx="6" ry="${rr}" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.3"/><circle cx="${p[0] - 4}" cy="${p[1] + 5}" r="3" fill="#6d7d87"/>`;
+  let ta, tb;
+  if (gn.k === 'ac') { q += ring(r1) + ring(r2); ta = [r1[0] + 9, r1[1]]; tb = [r2[0] - 12, r2[1] + 6]; }
+  else { const p = pj(0, 0, 90), an = -gn.f * 57.2958; q += `<ellipse cx="${p[0] + 5}" cy="${p[1] - 5}" rx="15" ry="16" fill="#8a6119"/><circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#f4f1e6" stroke="#7d5817" stroke-width="1"/><g transform="translate(${p[0]} ${p[1]}) rotate(${an.toFixed(1)})"><path d="M-15 -2A15 15 0 0 1 15 -2z" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.3"/><path d="M-15 2A15 15 0 0 0 15 2z" fill="url(#gCopperV)" stroke="#843f1c" stroke-width="1.3"/></g><circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="#6d7d87"/>`; ta = [p[0] + 18, p[1]]; tb = [p[0] - 18, p[1]]; }
+  const br = p => `<rect x="${p[0] - 4}" y="${p[1] - 7}" width="8" height="14" rx="2" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.2"/>`;
+  q = wire(`M${ta[0]} ${ta[1]}C${ta[0] + 30} ${ta[1] + 40} 230 262 284 258`, 'red', 3.6) + wire(`M${tb[0]} ${tb[1]}C${tb[0] - 6} ${tb[1] + 40} ${tb[0] + 30} 278 284 262`, 'black', 3.6) + q + br(ta) + br(tb);
+  byId('gR').innerHTML = q; const V = emf(gn.f) * gn.s / 2 * 10 * (gn.s ? 1 : 0); setBulb('gL', Math.pow(Math.abs(V) / 10, 1.2) * 1.15);
+  byId('gN2').textContent = `এই মুহূর্তে ভোল্টেজ ${V < -.05 ? '−' : ''}${bnf(Math.abs(V), 1)} V`;
+  // graph: the last 4 seconds
+  let d = ''; gn.h.forEach((p, i) => { const x = 322 - (gn.t - p[0]) / 4 * 270; if (x >= 52) d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${(72 - p[1] * 5).toFixed(1)}`; });
+  let k = `<rect width="360" height="150" fill="#fff"/>`; [-10, -5, 0, 5, 10].forEach(v => k += `<path d="M52 ${72 - v * 5}H326" stroke="${v ? '#e3ecea' : '#4b635f'}" stroke-width="${v ? 1 : 1.5}"/>${txt(45, 76.5 - v * 5, (v < 0 ? '−' : '') + bn(Math.abs(v)), { a: 'end' })}`);
+  k += `<path d="M52 16V128" stroke="#4b635f" stroke-width="1.5"/><path d="${d || 'M52 72'}" fill="none" stroke="#b42318" stroke-width="2.4" stroke-linejoin="round"/><circle cx="322" cy="${(72 - V * 5).toFixed(1)}" r="4.5" fill="#d14b3c" stroke="#7f1f19" stroke-width="1.3"/>${txt(16, 76, 'V', { s: 14 })}${txt(326, 143, 'সময়', { a: 'end' })}`;
+  byId('gg').innerHTML = k; return V;
+}
+function gInfo() { byId('gsV').textContent = gn.s ? bnf(gn.s, 2) + ' পাক/s' : 'থেমে আছে'; byId('gWhy').innerHTML = !gn.s ? 'কয়েল থেমে আছে। ভেতরের ক্ষেত্র বদলাচ্ছে না, তাই বিদ্যুৎ নেই।' : (gn.k === 'ac' ? 'দুটি আস্ত রিং কয়েলের দুই প্রান্তকে সব সময় একই তারে জুড়ে রাখে। তাই আধা পাক পরপর ভোল্টেজের দিক বদলায়: এটি <b>এসি</b>।' : 'দুই টুকরো কম্যুটেটর আধা পাক পরপর সংযোগ বদলে দেয়। তাই ভোল্টেজ ওঠানামা করলেও দিক একটাই: এটি <b>ডিসি</b>।') + ' যত দ্রুত ঘোরাবে, ক্ষেত্র তত দ্রুত বদলাবে, ভোল্টেজও তত বেশি।'; }
+const back = () => { gn.h = []; gn.f = .6; for (let t = -4; t <= 0; t += .03) gn.h.push([gn.t + t, emf(gn.f + 6.2832 * gn.s * t) * gn.s * 5]); };
+byId('gs').oninput = e => { gn.s = +e.target.value; if (reduced) { back(); paintGen(); } gInfo(); }; const gP = seg('gK', v => { gn.k = v; back(); drawGen(); }); gP('ac', 1);
+predict('gPred', { q: 'কয়েল দ্বিগুণ দ্রুত ঘোরালে সর্বোচ্চ ভোল্টেজের কী হবে?', opts: ['একই থাকবে', 'অর্ধেক হবে', 'দ্বিগুণ হবে'], a: 2, why: 'একই ক্ষেত্র অর্ধেক সময়ে বদলায়, তাই পরিবর্তনের হার দ্বিগুণ, ভোল্টেজও দ্বিগুণ। লেখচিত্রে ঢেউগুলো উঁচু আর কাছাকাছি হয়েছে।', run: () => { gn.s = 1.5; byId('gs').value = 1.5; if (reduced) { back(); paintGen(); } gInfo(); } });
+back(); drawGen();
+LOOP.generator = dt => { if (!dt || reduced) return; gn.t += dt; gn.f += 6.2832 * gn.s * dt; const V = paintGen(); gn.h.push([gn.t, V]); while (gn.h.length && gn.h[0][0] < gn.t - 4.2) gn.h.shift(); };
 
-        <div class="readout" id="readoutBox">
-          আরোহী (Step-Up) ট্রান্সফরমার: AC প্রাইমারি থেকে ৪৪০.০ V উৎপন্ন হয়েছে এবং প্রবাহ অনুপাতে কমেছে।
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const modeEl = document.getElementById('modeSel');
-      const srcEl = document.getElementById('srcSel');
-      const vpEl = document.getElementById('vpRange');
-      const npEl = document.getElementById('npRange');
-      const nsEl = document.getElementById('nsRange');
-      const rlEl = document.getElementById('rlRange');
-      const spdEl = document.getElementById('spdRange');
-      const svg = document.getElementById('txSvg');
-      const rbox = document.getElementById('readoutBox');
-
-      function drawCoils(cx, count, color) {
-        let html = '';
-        const drawn = Math.min(8, Math.max(2, Math.round(count / 120)));
-        const startY = 82, step = 116 / drawn;
-        for (let k = 0; k < drawn; k++) {
-          const y = startY + k * step + step * 0.5;
-          html += `<rect x="${cx - 18}" y="${(y - 6).toFixed(1)}" width="36" height="12" rx="6" fill="none" stroke="${color}" stroke-width="3.5"/>`;
-        }
-        return html;
-      }
-
-      function update() {
-        const mode = modeEl.value;
-        const isDC = srcEl.value === 'dc';
-        const Vp = Math.max(12, parseFloat(vpEl.value));
-        const Np = Math.max(50, parseInt(npEl.value, 10));
-        const Ns = Math.max(50, parseInt(nsEl.value, 10));
-        const RL = Math.max(5, parseFloat(rlEl.value));
-        const spd = Math.max(0, parseInt(spdEl.value, 10));
-
-        document.getElementById('vpVal').textContent = Vp + (isDC ? ' V DC' : ' V AC');
-        document.getElementById('npVal').textContent = Np + ' পাক';
-        document.getElementById('nsVal').textContent = Ns + ' পাক';
-        document.getElementById('rlVal').textContent = RL + ' Ω';
-        document.getElementById('spdVal').textContent = spd === 0 ? 'স্থির (0)' : spd + '× গতি';
-
-        if (mode === 'tx') {
-          const ratio = Ns / Np;
-          const Vs = isDC ? 0 : Vp * ratio;
-          const Is = isDC ? 0 : Vs / RL;
-          const Ip = isDC ? 0 : (Ns / Np) * Is;
-          const P = Vs * Is;
-          const kind = isDC ? 'DC অকার্যকর' : (Ns > Np ? 'আরোহী' : (Ns < Np ? 'অবরোহী' : '১:১ আইসোলেশন'));
-
-          document.getElementById('t1').textContent = 'সেকেন্ডারি ভোল্টেজ (Vs)';
-          document.getElementById('v1').textContent = Vs.toFixed(1) + ' V';
-          document.getElementById('t2').textContent = 'সেকেন্ডারি প্রবাহ (Is)';
-          document.getElementById('v2').textContent = Is.toFixed(2) + ' A';
-          document.getElementById('t3').textContent = 'প্রাইমারি প্রবাহ (Ip)';
-          document.getElementById('v3').textContent = Ip.toFixed(2) + ' A';
-          document.getElementById('t4').textContent = 'ধরন ও ক্ষমতা';
-          document.getElementById('v4').textContent = isDC ? '0 W (কোনো আবেশ নেই)' : `${kind} (${P.toFixed(0)} W)`;
-
-          rbox.classList.toggle('warn', isDC);
-          rbox.textContent = isDC
-            ? 'সতর্কতা: প্রাইমারিতে স্থির DC দিলে চৌম্বক ফ্লাক্স সময়ের সাথে পরিবর্তিত হয় না, তাই সেকেন্ডারি ভোল্টেজ Vs = 0 V!'
-            : `${kind} ট্রান্সফরমার: Vp = ${Vp} V, পাক অনুপাত ${ratio.toFixed(2)}, তাই Vs = ${Vs.toFixed(1)} V ও Is = ${Is.toFixed(2)} A।`;
-
-          svg.innerHTML = `
-            <rect x="14" y="14" width="632" height="252" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-            <text x="330" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="${isDC ? '#dc2626' : '#1e293b'}">${isDC ? 'স্থির DC উৎসে ট্রান্সফরমার কাজ করে না (Vs = 0 V)' : 'আদর্শ AC ট্রান্সফরমার: স্তরীকৃত নরম লোহার কোর'}</text>
-            <rect x="215" y="64" width="230" height="152" rx="14" fill="none" stroke="#64748b" stroke-width="26"/>
-            <rect x="215" y="64" width="230" height="152" rx="14" fill="none" stroke="#94a3b8" stroke-width="2"/>
-            ${drawCoils(215, Np, '#4f46e5')}
-            ${drawCoils(445, Ns, isDC ? '#94a3b8' : '#059669')}
-            <path d="M 197 82 H 115 V 198 H 197" fill="none" stroke="#334155" stroke-width="3"/>
-            <rect x="65" y="122" width="100" height="36" rx="8" fill="${isDC ? '#fee2e2' : '#eef2ff'}" stroke="${isDC ? '#dc2626' : '#4f46e5'}" stroke-width="2"/>
-            <text x="115" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="${isDC ? '#991b1b' : '#312e81'}">${Vp} V ${isDC ? 'DC' : 'AC'}</text>
-            <path d="M 463 82 H 545 V 198 H 463" fill="none" stroke="#334155" stroke-width="3"/>
-            <rect x="495" y="122" width="104" height="36" rx="8" fill="${isDC ? '#f1f5f9' : '#ecfdf5'}" stroke="${isDC ? '#94a3b8' : '#059669'}" stroke-width="2"/>
-            <text x="547" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="${isDC ? '#64748b' : '#065f46'}">Vs = ${Vs.toFixed(1)} V</text>
-            <text x="215" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">Np = ${Np}</text>
-            <text x="445" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Ns = ${Ns}</text>
-          `;
-        } else {
-          const emfRel = (spd * (Ns / 200)).toFixed(1);
-          const indCurr = (parseFloat(emfRel) * (10 / RL)).toFixed(2);
-          const needleDeg = spd === 0 ? 0 : Math.min(45, Math.round(parseFloat(emfRel) * 3));
-
-          document.getElementById('t1').textContent = 'আবিষ্ট বিভব (আপেক্ষিক)';
-          document.getElementById('v1').textContent = emfRel + ' V*';
-          document.getElementById('t2').textContent = 'আবিষ্ট প্রবাহ';
-          document.getElementById('v2').textContent = indCurr + ' A*';
-          document.getElementById('t3').textContent = 'কুণ্ডলীর পাক (Ns)';
-          document.getElementById('v3').textContent = Ns + ' পাক';
-          document.getElementById('t4').textContent = 'গ্যালভানোমিটার বিক্ষেপ';
-          document.getElementById('v4').textContent = spd === 0 ? '০° (স্থির)' : `${needleDeg}° ডানে`;
-
-          rbox.classList.toggle('warn', spd === 0);
-          rbox.textContent = spd === 0
-            ? 'চুম্বক স্থির থাকায় কুণ্ডলীর চৌম্বক ফ্লাক্স পরিবর্তন হচ্ছে না — তাই আবিষ্ট প্রবাহ শূন্য!'
-            : `চুম্বক ${spd}× বেগে নড়ায় Ns = ${Ns} পাকের কুণ্ডলীতে চৌম্বক ফ্লাক্স বদলাচ্ছে এবং গ্যালভানোমিটারে বিক্ষেপ দেখা যাচ্ছে।`;
-
-          svg.innerHTML = `
-            <rect x="14" y="14" width="632" height="252" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-            <text x="330" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">ফ্যারাডের তড়িৎচৌম্বকীয় আবেশ পরীক্ষা</text>
-            <rect x="75" y="106" width="120" height="58" rx="8" fill="#2563eb"/>
-            <rect x="75" y="106" width="60" height="58" rx="8" fill="#ef4444"/>
-            <text x="105" y="142" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">N</text>
-            <text x="165" y="142" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">S</text>
-            ${spd > 0 ? '<path d="M 206 135 H 272 M 252 122 L 274 135 L 252 148" fill="none" stroke="#d97706" stroke-width="4"/>' : '<text x="238" y="139" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">স্থির</text>'}
-            ${drawCoils(335, Ns, '#4f46e5')}
-            <path d="M 353 86 V 58 H 530 V 210 H 353 V 188" fill="none" stroke="#334155" stroke-width="3.5"/>
-            <circle cx="530" cy="135" r="34" fill="#ffffff" stroke="#d97706" stroke-width="4"/>
-            <line x1="530" y1="135" x2="${(530 + Math.sin(needleDeg * Math.PI / 180) * 24).toFixed(1)}" y2="${(135 - Math.cos(needleDeg * Math.PI / 180) * 24).toFixed(1)}" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="530" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">গ্যালভানোমিটার (G)</text>
-          `;
-        }
-
-        if (window.syncPoriRange) {
-          [vpEl, npEl, nsEl, rlEl, spdEl].forEach(window.syncPoriRange);
-        }
-      }
-
-      document.querySelectorAll('.preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          modeEl.value = btn.dataset.mode;
-          srcEl.value = btn.dataset.src;
-          vpEl.value = btn.dataset.vp;
-          npEl.value = btn.dataset.np;
-          nsEl.value = btn.dataset.ns;
-          rlEl.value = btn.dataset.rl;
-          spdEl.value = btn.dataset.spd;
-          update();
-        });
-      });
-
-      [vpEl, npEl, nsEl, rlEl, spdEl].forEach(el => el.addEventListener('input', update));
-      [modeEl, srcEl].forEach(el => el.addEventListener('change', update));
-      update();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+// ---------- transformer ----------
+const tr = { np: 200, ns: 600, s: 'ac', t: .25, on: 0 }; const RL = 120;
+function drawTr() {
+  let s = `<rect width="360" height="322" fill="url(#gSky)"/><rect y="290" width="360" height="32" fill="url(#gBench)"/><path d="M0 290h360" stroke="#96672f" stroke-width="1.6"/>` + shadow(184, 236, 84, 6, .3);
+  // laminated core, front face with a window, slight depth to the upper right
+  s += `<path d="M100 74l12 -11h168l-12 11z" fill="#c9d2d7" stroke="#48565f" stroke-width="1.5" stroke-linejoin="round"/><path d="M268 74l12 -11v160l-12 11z" fill="#55646d" stroke="#48565f" stroke-width="1.5" stroke-linejoin="round"/>${[3, 6, 9].map(k => `<path d="M${100 + k} ${74 - k * .92}h168l0 160" fill="none" stroke="#7a8992" stroke-width=".8"/>`).join('')}<path d="M138 196l9 -8h84v-76" fill="none"/><path fill-rule="evenodd" d="M100 74H268V234H100zM138 112V196H230V112z" fill="url(#gIronD)" stroke="#48565f" stroke-width="1.8" stroke-linejoin="round"/><path d="M138 196l9 -8h83v8z" fill="#aeb9bf" stroke="#48565f" stroke-width="1"/><path d="M138 112v84l9 -8v-76z" fill="#4e5d66" stroke="#48565f" stroke-width="1"/><path d="M106 79H262" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>`;
+  s += `<g id="fx"></g>`;
+  const side = (x, n, l) => { const k = Math.round(n / 50), y0 = 116, y1 = 192, w = (y1 - y0) / k, W = Math.min(5.6, w * .94); let q = ''; for (let i = 0; i < k; i++) { const y = y0 + (i + .5) * w, d = `M${x - 5} ${(y - W * .1).toFixed(1)}Q${x + 19} ${(y + 5).toFixed(1)} ${x + 43} ${(y - W * .1).toFixed(1)}`; q += `<path d="${d}" stroke="${l ? '#7c2a1a' : '#1f4373'}" stroke-width="${W.toFixed(1)}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${l ? '#dd7a52' : '#5b90cf'}" stroke-width="${(W * .62).toFixed(1)}" stroke-linecap="round" fill="none"/><path d="M${x - 1} ${(y).toFixed(1)}q8 2.400 16 2.600" stroke="#fff" stroke-opacity=".7" stroke-width="${(W * .2).toFixed(1)}" fill="none"/>`; } return q; };
+  const w = (n, i) => { const k = Math.round(n / 50), W = 76 / k; return i ? 192 - W / 2 : 116 + W / 2; };
+  s += side(100, tr.np, 1) + side(230, tr.ns, 0);
+  const a0 = w(tr.np, 0), a1 = w(tr.np, 1), b0 = w(tr.ns, 0), b1 = w(tr.ns, 1);
+  s += wire(`M95 ${a0.toFixed(1)}H86V100H40V140`, 'red', 3.6) + wire(`M95 ${a1.toFixed(1)}H86V210H40V176`, 'red', 3.6) + wire(`M273 ${b0.toFixed(1)}H290V100H326V140`, 'blue', 3.6) + wire(`M273 ${b1.toFixed(1)}H290V214H326V192`, 'blue', 3.6);
+  // source
+  s += tr.s === 'ac' ? `${shadow(42, 180, 24, 4)}<rect x="14" y="138" width="52" height="40" rx="6" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.8"/><circle cx="40" cy="158" r="14" fill="url(#gFace)" stroke="#8ba0a3" stroke-width="1.4"/><path d="M31 158q4.500 -10 9 0t9 0" fill="none" stroke="#b42318" stroke-width="2.2" stroke-linecap="round"/>` : `<g transform="translate(40 158) rotate(-90)">${cell(-19, -13, 36, 26)}</g>`;
+  s += bulb('tB', 326, 190, 1.05);
+  s += txt(40, 90, 'V') + '';
+  s = s.replace(txt(40, 90, 'V'), '');
+  s += txt(40, 234, tr.s === 'ac' ? '১২ V এসি' : '১২ V ডিসি') + txt(326, 234, 'বাতি') + txt(118, 26, 'প্রাইমারি', { c: '#8c2a20' }) + txt(118, 44, bn(tr.np) + ' প্যাঁচ', { c: '#8c2a20' }) + txt(250, 26, 'সেকেন্ডারি', { c: '#1f4373' }) + txt(250, 44, bn(tr.ns) + ' প্যাঁচ', { c: '#1f4373' }) + lab(184, 262, 'লোহার কোর', 184, 222) + txt(180, 311, '', { id: 'tS', c: '#3f2b0e' }) + `<path d="M118 50V112M250 50V112" stroke="#5d7771" stroke-width="1"/><g id="tw"></g>`;
+  byId('tr').innerHTML = s; paintTr(); tInfo();
+}
+const sec = () => 12 * tr.ns / tr.np;
+function paintTr() {
+  const ac = tr.s === 'ac', f = ac ? Math.sin(tr.t * 6.2832 * .6) : tr.on, L = [[184, 93, 0], [249, 104, 90], [184, 215, 180], [119, 104, 270]]; let s = '';
+  // flux arrows run round the core; length and direction follow the field
+  const m = Math.abs(f), g = f >= 0 ? 1 : -1; if (m > .04) for (const [x, y, a] of L) { const l = 20 * m; s += `<path d="M${-l} 0H${l * .5}" stroke="#ffe27a" stroke-width="4.500" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${a}) scale(${g} 1)"/><path d="M${l} 0l-9 -6.500v13z" fill="#ffe27a" stroke="#7a5a10" stroke-width=".8" transform="translate(${x} ${y}) rotate(${a}) scale(${g} 1)"/>`; }
+  byId('fx').innerHTML = s; const v = ac ? Math.abs(Math.cos(tr.t * 6.2832 * .6)) : tr.k || 0; setBulb('tB', Math.min(1, Math.pow(sec() / 60, .7)) * (ac ? .55 + .45 * v : v));
+  byId('tS').textContent = ac ? 'হলুদ তীর: কোরের ক্ষেত্র, সারাক্ষণ বদলাচ্ছে' : tr.on > .97 ? 'হলুদ তীর: কোরের ক্ষেত্র স্থির, বদলাচ্ছে না' : 'ব্যাটারি জোড়ার মুহূর্তে ক্ষেত্র বাড়ছে';
+}
+function tInfo() {
+  const ac = tr.s === 'ac', V = ac ? sec() : 0, I = V / RL, Ip = V * I / 12; byId('npV').textContent = bn(tr.np); byId('nsV').textContent = bn(tr.ns);
+  byId('tRead').innerHTML = `<div>সেকেন্ডারি ভোল্টেজ<b>${bn(+V.toFixed(2))} V</b></div>` + (ac ? `<div>সেকেন্ডারি প্রবাহ<b>${bnf(I, 3)} A</b></div><div>প্রাইমারি প্রবাহ<b>${bnf(Ip, 3)} A</b></div><div>দুই পাশের ক্ষমতা<b>${bnf(V * I, 2)} W</b></div>` : `<div>সেকেন্ডারি প্রবাহ<b>${bn(0)} A</b></div>`);
+  byId('tWhy').innerHTML = !ac ? 'ব্যাটারির প্রবাহ স্থির, কোরের ক্ষেত্রও স্থির। প্যাঁচ যতই বাড়াও, সেকেন্ডারিতে ০ V। শুধু জোড়ার মুহূর্তে বাতি একবার মিটমিট করতে পারে।' : `সেকেন্ডারি ভোল্টেজ = (${bn(tr.ns)}/${bn(tr.np)}) × ${bn(12)} = ${bn(+V.toFixed(2))} V। ${tr.ns > tr.np ? 'প্যাঁচ বেশি, ভোল্টেজ বেশি: স্টেপ আপ।' : tr.ns < tr.np ? 'প্যাঁচ কম, ভোল্টেজ কম: স্টেপ ডাউন।' : 'প্যাঁচ সমান, ভোল্টেজও সমান।'} অপচয় না ধরলে দুই পাশে VI সমান। (বাতির রোধ ${bn(RL)} Ω)`;
+}
+byId('np').oninput = e => { tr.np = +e.target.value; drawTr(); }; byId('ns').oninput = e => { tr.ns = +e.target.value; drawTr(); };
+const tP = seg('tSrc', v => { tr.s = v; tr.on = reduced ? 1 : 0; tr.k = 0; drawTr(); }); tP('ac', 1);
+predict('tPred', { q: 'প্যাঁচ একই রেখে এসির বদলে ১২ V ব্যাটারি লাগিয়ে রাখলে সেকেন্ডারিতে কত ভোল্টেজ থাকবে?', opts: ['একই থাকবে', '১২ V', '০ V'], a: 2, why: 'স্থির প্রবাহে কোরের চৌম্বক ক্ষেত্র বদলায় না, তাই কিছুই আবিষ্ট হয় না। ট্রান্সফর্মার শুধু এসিতে কাজ করে।', run: () => tP('dc') });
+drawTr();
+LOOP.transformer = dt => { if (!dt || reduced) return; tr.t += dt; if (tr.s === 'dc') { const o = tr.on; tr.on += (1 - o) * Math.min(1, dt * 5); tr.k = Math.min(1, (tr.on - o) / dt / 5); } paintTr(); };
+renderQuiz(); fromHash();
+</script>
+</body></html>

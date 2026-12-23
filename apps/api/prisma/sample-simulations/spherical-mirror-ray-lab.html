@@ -1,766 +1,287 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>গোলীয় দর্পণ ও বিবর্ধন ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গোলীয় আয়নায় রশ্মি ও প্রতিবিম্ব</title>
+<style>
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--pori-heading);
-    }
-
-    .sub {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: var(--pori-muted);
-    }
-
-    .preset-row {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 840px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .ctrl { margin-bottom: 14px; }
-    .ctrl:last-child { margin-bottom: 0; }
-
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-
-    .ctrl label span.val {
-      color: var(--pori-indigo);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .seg button {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .seg button.active {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo);
-      color: var(--pori-indigo-ink);
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-indigo) var(--fill, 50%), #e2e8f0 var(--fill, 50%));
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-    }
-
-    .stage {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-
-    .calc-item .title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--pori-muted);
-      margin-bottom: 4px;
-    }
-
-    .calc-item .value {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--pori-heading);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: #312e81;
-      font-weight: 600;
-    }
-
-    /* === PORI LIGHT CONTROL & MOBILE POLISH === */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    .pori-step-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-    input[type="range"],
-    .pori-stepper-row input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 0%;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 50%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout > :not(.panel) { order: 1; min-width: 0; }
-      .layout > .panel { order: 2; }
-    }
-    /* === END PORI LIGHT CONTROL & MOBILE POLISH === */
-  </style>
+.stage svg{touch-action:pan-y}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink);font-size:13px}
+svg .m{fill:var(--mut)} svg .b{font-weight:700}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.ctl label{font-size:14px;font-weight:600}.ctl input{grid-column:1/-1}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:8px 0 0}
+.out div{background:var(--bg);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.4;color:var(--mut)}
+.out b{display:block;font-size:16px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.seg .btn{padding:8px 11px;flex:1 1 auto}
+.hint{font-size:14px;margin:0 0 10px;color:var(--mut)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;font-variant-numeric:tabular-nums}
+.t tr.on td{background:var(--teal-l);font-weight:700}
+.stagebar{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.rows{overflow-x:auto}
+</style>
 </head>
-<body>
-  <div class="app">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৮</div>
-        <h1>গোলীয় দর্পণ রশ্মিচিত্র ও বিবর্ধন ল্যাব (অবতল ও উত্তল)</h1>
-        <p class="sub">বস্তুর দূরত্ব (<i>u</i>), ফোকাস দূরত্ব (<i>f</i>) ও বস্তুর উচ্চতা (<i>h</i><sub>o</sub>) পরিবর্তন করে দর্পণ সমীকরণ 1/<i>u</i> + 1/<i>v</i> = 1/<i>f</i> ও বিবর্ধন <i>m</i> = −<i>v</i>/<i>u</i> পরীক্ষা করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" data-mode="concave" data-u="34" data-f="12">অবতল: C-এর বাইরে</button>
-        <button class="preset" data-mode="concave" data-u="24" data-f="12">অবতল: C-তে</button>
-        <button class="preset" data-mode="concave" data-u="18" data-f="12">অবতল: C ও F-এর মাঝে</button>
-        <button class="preset" data-mode="concave" data-u="12" data-f="12">অবতল: F-এ (u=f)</button>
-        <button class="preset" data-mode="concave" data-u="7" data-f="12">অবতল: F ও P-এর মাঝে</button>
-        <button class="preset" data-mode="convex" data-u="22" data-f="12">উত্তল দর্পণ</button>
-      </div>
-    </div>
+<body><div class="wrap">
+<h1>গোলীয় আয়নায় রশ্মি ও প্রতিবিম্ব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="8_5">উত্তল আয়না</button>
+  <button role="tab" data-lab-tab="8_6">অবতল আয়না</button>
+  <button role="tab" data-lab-tab="torch">টর্চ বানাও</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbfa"/><stop offset="1" stop-color="#e6f0ed"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae73"/><stop offset=".45" stop-color="#c08a4b"/><stop offset="1" stop-color="#8d5f2e"/></linearGradient>
+<linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<radialGradient id="ball" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#d9e1e5"/><stop offset=".62" stop-color="#8797a0"/><stop offset="1" stop-color="#4b5a63"/></radialGradient>
+<linearGradient id="rul" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e2b6"/><stop offset="1" stop-color="#e6c684"/></linearGradient>
+<linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c79f"/><stop offset="1" stop-color="#c9a877"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a35"/><stop offset=".28" stop-color="#fbe2a4"/><stop offset=".6" stop-color="#dba44b"/><stop offset="1" stop-color="#93601d"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#d9ebf2" stop-opacity=".55"/><stop offset=".5" stop-color="#eef7fa" stop-opacity=".25"/><stop offset=".88" stop-color="#c3dbe4" stop-opacity=".55"/><stop offset="1" stop-color="#9dbcc8" stop-opacity=".8"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7f86"/><stop offset=".5" stop-color="#3b5a61"/><stop offset="1" stop-color="#28424a"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8b92"/><stop offset=".45" stop-color="#4e5c63"/><stop offset="1" stop-color="#2f3b41"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f3"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc27a"/><stop offset="1" stop-color="#6f9c53"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#d3c3a8"/><stop offset=".4" stop-color="#ab977a"/><stop offset="1" stop-color="#7c6a52"/></linearGradient>
+<linearGradient id="gong" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdeeb8"/><stop offset=".4" stop-color="#e0ab46"/><stop offset="1" stop-color="#8f5c18"/></linearGradient>
+<linearGradient id="jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9cbd6" stop-opacity=".75"/><stop offset=".1" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#e2f0f4" stop-opacity=".25"/><stop offset=".8" stop-color="#d3e7ee" stop-opacity=".25"/><stop offset="1" stop-color="#8fb4c1" stop-opacity=".75"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77848a"/><stop offset=".28" stop-color="#e3e9eb"/><stop offset=".6" stop-color="#929ea4"/><stop offset="1" stop-color="#525e64"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0fb"/><stop offset=".3" stop-color="#8cc6e6"/><stop offset="1" stop-color="#4f97c4"/></linearGradient>
+<g id="kid" stroke-linejoin="round" stroke-linecap="round"><path d="M36 164L33 194M44 164L49 194" stroke="#2f4a6b" stroke-width="8"/><path d="M29 195h9M45 195h10" stroke="#3a2c20" stroke-width="5"/><path d="M31 166Q29 142 33 137Q40 132 47 137Q51 143 49 166Z" fill="#d9822b" stroke="#96530f" stroke-width="1.6"/><path d="M34 142Q28 152 33 160" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M46 142Q57 143 58 131" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M38 128h6v9h-6z" fill="#a96a3e"/><path d="M33 119Q32 108 42 108Q52 109 51 118L53 122L51 124Q50 131 43 131Q34 130 33 119Z" fill="#c08050" stroke="#7d4a25" stroke-width="1.4"/><path d="M32 121Q28 105 42 104Q53 104 52 113Q44 111 40 115Q38 121 32 121Z" fill="#2a211c"/><circle cx="47" cy="118" r="1.2" fill="#2a211c"/><path d="M51 125q-4 0-4 1.5t3 1.5z" fill="#7a2320"/></g>
+<g id="candle"><path d="M-9 0L-8.5 -58Q-6 -62 0 -61Q7 -62 8.5 -57L9 0Z" fill="url(#wax)" stroke="#a88b52" stroke-width="1.8"/><path d="M-8.5 -56q2 12 4 1q2 8 4 0q3 14 6 -1" fill="#fff8e4" stroke="#cdb27a" stroke-width="1"/><path d="M0 -61V-69" stroke="#3a2c20" stroke-width="2"/><path d="M0 -100Q11 -82 8 -73Q5 -65 0 -65Q-6 -65 -8 -73Q-10 -82 0 -100Z" fill="url(#flame)" stroke="#d9822b" stroke-width="1.2"/><path d="M0 -84Q4 -76 2.5 -71Q0 -67 -2.5 -71Q-4 -76 0 -84Z" fill="#fff7cf"/></g>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6a6"/><stop offset=".35" stop-color="#fffaea"/><stop offset="1" stop-color="#d9bf85"/></linearGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8672a"/><stop offset=".55" stop-color="#f9b233"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+<linearGradient id="mir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3fbfe"/><stop offset=".5" stop-color="#b9dbe6"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+<linearGradient id="mirv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3fbfe"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+</defs></svg>
+<section class="panel" id="p-8_5"><p class="hint">মোমবাতিটি টেনে কাছে-দূরে নাও। প্রতিবিম্ব কখনো কি বস্তুর চেয়ে বড় হয়?</p><div class="card stage"><svg viewBox="0 0 360 256" id="sx" role="img" aria-label="গোলীয় আয়নার সামনে মোমবাতি ও তার প্রতিবিম্ব"></svg><div class="stagebar" id="xr"><button class="btn" data-r="par" aria-pressed="true">সমান্তরাল রশ্মি</button><button class="btn" data-r="cen" aria-pressed="true">C-এর দিকে</button><button class="btn" data-r="foc" aria-pressed="false">F-এর দিকে</button></div></div>
+<div class="card"><div class="ctl"><label for="xu">বস্তুর দূরত্ব u</label><span class="val" id="xuv"></span><input type="range" id="xu" min="4" max="48" step="0.5" value="24"></div><div class="ctl"><label for="xf">ফোকাস দূরত্ব</label><span class="val" id="xfv"></span><input type="range" id="xf" min="6" max="12" step="1" value="10"></div><div class="out" id="xo"></div><p class="note" id="xs" role="status"></p></div></section>
+<section class="panel" id="p-8_6"><p class="hint">মোমবাতিটি দূর থেকে আয়নার দিকে টেনে আনো। প্রতিবিম্ব কখন উল্টো, কখন সোজা?</p><div class="card stage"><svg viewBox="0 0 360 256" id="sc" role="img" aria-label="গোলীয় আয়নার সামনে মোমবাতি ও তার প্রতিবিম্ব"></svg><div class="stagebar" id="cr"><button class="btn" data-r="par" aria-pressed="true">সমান্তরাল রশ্মি</button><button class="btn" data-r="cen" aria-pressed="false">কেন্দ্র দিয়ে</button><button class="btn" data-r="foc" aria-pressed="true">ফোকাস দিয়ে</button></div></div>
+<div class="card"><div class="ctl"><label for="cu">বস্তুর দূরত্ব u</label><span class="val" id="cuv"></span><input type="range" id="cu" min="2" max="48" step="0.5" value="32"></div><div class="ctl"><label for="cf">ফোকাস দূরত্ব</label><span class="val" id="cfv"></span><input type="range" id="cf" min="6" max="12" step="1" value="10"></div><div class="out" id="co"></div><p class="note" id="cs" role="status"></p></div>
+<div class="card"><h2 id="ctq"></h2><p class="lbl" id="ctk" role="status"></p><button class="btn" id="ctn">অন্য কাজ দাও</button></div>
+<div class="card rows"><h2>কোন অবস্থানে কেমন</h2><table class="t"><thead><tr><th>বস্তু</th><th>প্রতিবিম্ব</th><th>কেমন</th></tr></thead><tbody id="ctab"></tbody></table></div></section>
+<section class="panel" id="p-torch"><p class="hint">বাল্বটি কোথায় রাখলে আলো ছড়াবে না, জড়োও হবে না, সোজা দূরে যাবে?</p><div class="card stage"><svg viewBox="0 0 360 230" id="tc" role="img" aria-label="অবতল প্রতিফলকের সামনে বাল্ব"></svg></div><div class="card"><div class="ctl"><label for="tb">আয়না থেকে বাল্বের দূরত্ব</label><span class="val" id="tbv"></span><input type="range" id="tb" min="1.5" max="5" step="0.1" value="2"></div><p class="note" id="ts" role="status"></p></div></section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label>দর্পণের প্রকৃতি</label>
-          <div class="seg">
-            <button type="button" id="btnConcave" class="active">অবতল (f &gt; 0)</button>
-            <button type="button" id="btnConvex">উত্তল (f &lt; 0)</button>
-          </div>
-        </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "উত্তল আয়নার প্রতিবিম্ব কোথায় হয়?",
+  "opts": [
+   "আয়নার সামনে",
+   "P ও F-এর মাঝে, পেছনে",
+   "C-এর বাইরে, পেছনে",
+   "ঠিক C-তে"
+  ],
+  "a": 1,
+  "why": "বস্তু যেখানেই থাকুক, প্রতিবিম্ব মেরু ও ফোকাসের মাঝে, অবাস্তব ও ছোট।"
+ },
+ {
+  "q": "অবতল আয়নার f = 10 cm, বস্তু 15 cm দূরে। প্রতিবিম্ব কোথায়?",
+  "opts": [
+   "6 cm সামনে",
+   "20 cm পেছনে",
+   "30 cm সামনে",
+   "30 cm পেছনে"
+  ],
+  "a": 2,
+  "why": "1/v = 1/10 − 1/15 = 1/30, তাই v = 30 cm; ধনাত্মক মানে সামনে।"
+ },
+ {
+  "q": "অবতল আয়নায় সোজা ও বড় প্রতিবিম্ব পেতে বস্তু কোথায় রাখবে?",
+  "opts": [
+   "C-তে",
+   "C ও F-এর মাঝে",
+   "F-এ",
+   "F ও P-এর মাঝে"
+  ],
+  "a": 3,
+  "why": "ফোকাসের ভেতরে রাখলে রশ্মি ছড়িয়ে পড়ে এবং পেছনে সোজা, বড় প্রতিবিম্ব হয়।"
+ },
+ {
+  "q": "টর্চের বাল্ব ফোকাসে রাখা হয় কেন?",
+  "opts": [
+   "প্রতিফলিত আলো সমান্তরাল হয়",
+   "বাল্ব ঠান্ডা থাকে",
+   "আলোর রং বদলায়",
+   "আলো এক বিন্দুতে মেলে"
+  ],
+  "a": 0,
+  "why": "ফোকাস থেকে আসা রশ্মি প্রতিফলনের পর অক্ষের সমান্তরাল হয়ে দূরে যায়।"
+ },
+ {
+  "q": "গাড়ির পেছন দেখার আয়না উত্তল হয় কেন?",
+  "opts": [
+   "প্রতিবিম্ব বড় হয়",
+   "একসাথে বড় এলাকা দেখা যায়",
+   "প্রতিবিম্ব উল্টো হয়",
+   "আলো জড়ো হয়"
+  ],
+  "a": 1,
+  "why": "প্রতিবিম্ব ছোট ও সোজা, তাই ছোট আয়নাতেই অনেক জায়গা ধরে।"
+ },
+ {
+  "q": "বক্রতার ব্যাসার্ধ 24 cm হলে ফোকাস দূরত্ব কত?",
+  "opts": [
+   "6 cm",
+   "12 cm",
+   "24 cm",
+   "48 cm"
+  ],
+  "a": 1,
+  "why": "f = R/2 = 24/2 = 12 cm।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+renderQuiz();
+const NS = 'http://www.w3.org/2000/svg';
+const by = id => document.getElementById(id);
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fx = (n, d) => { const s = Math.abs(n).toFixed(d); return (n < 0 && +s !== 0 ? '−' : '') + s; };
+// solid arrow as one path, tail -> tip; w = shaft width
+function arrowPath(x1, y1, x2, y2, w = 3, h = 9) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return '';
+  h = Math.min(h, L * .7); const ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, bx = x2 - ux * h, by_ = y2 - uy * h, a = w / 2, c = h * .55;
+  const P = (x, y, k) => (x + nx * k).toFixed(1) + ' ' + (y + ny * k).toFixed(1);
+  return `M${P(x1, y1, a)}L${P(bx, by_, a)}L${P(bx, by_, c)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${P(bx, by_, -c)}L${P(bx, by_, -a)}L${P(x1, y1, -a)}Z`;
+}
+// small direction head in the middle of a ray
+const head = (x1, y1, x2, y2, k = .5, s = 7) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, x = x1 + (x2 - x1) * k + ux * s / 2, y = y1 + (y2 - y1) * k + uy * s / 2; return `M${x.toFixed(1)} ${y.toFixed(1)}L${(x - ux * s - uy * s * .5).toFixed(1)} ${(y - uy * s + ux * s * .5).toFixed(1)}L${(x - ux * s + uy * s * .5).toFixed(1)} ${(y - uy * s - ux * s * .5).toFixed(1)}Z`; };
+let curTab = '';
+const loops = {};
+document.addEventListener('labtab', e => { curTab = e.detail; });
+let last = 0;
+requestAnimationFrame(function tick(t) {
+  const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+  if (!document.hidden && loops[curTab]) loops[curTab](dt);
+  requestAnimationFrame(tick);
+});
+// pointer position in viewBox units, with drag
+function dragSvg(svg, onMove, hit) {
+  let on = false; const pt = e => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) * v.width / r.width, (e.clientY - r.top) * v.height / r.height]; };
+  svg.addEventListener('pointerdown', e => { const p = pt(e); if (hit && !hit(...p)) return; on = true; svg.setPointerCapture(e.pointerId); onMove(...p); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...pt(e)); });
+  ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => on = false));
+}
+const seg = (id, fn) => by(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { by(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }));
 
-        <div class="ctrl">
-          <label for="uSlider">বস্তুর দূরত্ব (u) <span class="val" id="uOut">34 cm</span></label>
-          <input id="uSlider" type="range" min="4" max="42" step="1" value="34" />
-        </div>
 
-        <div class="ctrl">
-          <label for="fSlider">ফোকাস দূরত্ব |f| <span class="val" id="fOut">12 cm</span></label>
-          <input id="fSlider" type="range" min="8" max="18" step="1" value="12" />
-        </div>
+const S = 4.6, AX = 122, MX = { x: 238, c: 256 }, AP = 64, HO = 25;
+const on = { x: { par: 1, cen: 1, foc: 0 }, c: { par: 1, cen: 0, foc: 1 } }, st = { x: { u: 24, f: 10 }, c: { u: 32, f: 10 } }, RC = { par: '#d9362a', cen: '#1d5fa8', foc: '#0f766e' };
+function solve(u, f) { const k = 1 / f - 1 / u; return Math.abs(k) < 1e-9 ? Infinity : 1 / k; }
+function drawSph(t) {
+  const cv = t === 'x', { u, f } = st[t], F = cv ? -f : f, v = solve(u, F), m = Math.abs(v / u), g = by(cv ? 'sx' : 'sc'), X0 = MX[t], X = d => X0 - d * S, R = 2 * f * S, sag = y => (cv ? 1 : -1) * (R - Math.sqrt(R * R - y * y)); g.replaceChildren();
+  const d = clamp(AP, 0, R * .72);
+  el('rect', { width: 360, height: 256, fill: '#f8fbfa' }, g); let p = ''; for (let y = -d; y <= d; y += 2) p += (p ? 'L' : 'M') + (X0 + sag(y)).toFixed(1) + ' ' + (AX + y); let q = ''; for (let y = d; y >= -d; y -= 2) q += 'L' + (X0 + sag(y) + 9).toFixed(1) + ' ' + (AX + y); 
+  el('path', { d: 'M0 ' + AX + 'H360', stroke: '#6f8580', 'stroke-width': 1.3, 'stroke-dasharray': '9 3 2 3' }, g);
+  // rays from the flame tip; hit heights from paraxial geometry, reflected through (or away from) the exact image point
+  const tip = [X(u), AX - HO], inf = !isFinite(v) || Math.abs(v) > 4000, im = inf ? null : [X(v), AX - (v < 0 ? 1 : -1) * m * HO], warn = [];
+  const ray = (hy, c, key) => { const lim = Math.abs(hy) > d; if (lim) { warn.push(key); return false; } const h = [X0 + sag(hy), AX - hy]; let dir = im ? (v > 0 ? [im[0] - h[0], im[1] - h[1]] : [h[0] - im[0], h[1] - im[1]]) : [-u * S, HO]; if (dir[0] > 0) dir = [-dir[0], -dir[1]]; const k = (h[0] + 6) / -dir[0], e = [h[0] + dir[0] * k, h[1] + dir[1] * k];
+    if (v < 0) el('path', { d: 'M' + h + 'L' + im, stroke: c, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }, g); el('path', { d: 'M' + tip + 'L' + h + 'L' + e, fill: 'none', stroke: c, 'stroke-width': 2 }, g); el('path', { d: head(tip[0], tip[1], h[0], h[1], .5, 9) + head(h[0], h[1], e[0], e[1], Math.min(.5, 70 / Math.hypot(e[0] - h[0], e[1] - h[1])), 9), fill: c }, g); return h; };
+  const o = on[t]; let n = 0; if (o.par) n += !!ray(HO, RC.par, 'par'); const hc = Math.abs(u - (cv ? -2 * f : 2 * f)) < .01 ? 1e9 : cv ? HO * 2 * f / (u + 2 * f) : -HO * 2 * f / (u - 2 * f), hf = cv ? HO * f / (u + f) : Math.abs(u - f) < .01 ? 1e9 : -HO * f / (u - f);
+  if (o.cen) { const h = ray(hc, RC.cen, 'cen'); n += !!h; if (h && cv) el('path', { d: 'M' + h + 'L' + X(-2 * f) + ' ' + AX, stroke: RC.cen, 'stroke-width': 1.2, 'stroke-dasharray': '2 4' }, g); } if (o.foc) { const h = ray(hf, RC.foc, 'foc'); n += !!h; if (h && cv) el('path', { d: 'M' + h + 'L' + X(-f) + ' ' + AX, stroke: RC.foc, 'stroke-width': 1.2, 'stroke-dasharray': '2 4' }, g); }
+  if (n < 2 && warn.length) ray(0, '#7a5aa6', 'pole');
+  el('path', { d: p + q + 'Z', fill: 'url(#mirv)', stroke: '#4f7f8f', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g); el('path', { d: q.replace('L', 'M'), fill: 'none', stroke: '#6a777d', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, g);
+  const marks = [], halo = { stroke: '#f8fbfa', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+  [['P', 0], ['F', F], ['C', 2 * F]].forEach(([a, b]) => { const x = X(b); if (x < 6 || x > 352) return; el('circle', { cx: x, cy: AX, r: 3.6, fill: '#12302c' }, g); const up = v > 0 && !inf; marks.push([x + (a === 'P' ? (cv ? -11 : 17) : up ? -11 : 0), up ? AX - 8 : AX + 19, a]); });
+  const can = (x, s, op, w) => { const c = el('g', { transform: 'translate(' + x + ' ' + AX + ') scale(' + Math.abs(s) + ' ' + s + ')', opacity: op }, g); el('use', { href: '#candle' }, c); if (w) el('ellipse', { cx: 0, cy: 1, rx: 12, ry: 2.4, fill: '#12302c', opacity: .2 }, c); };
+  const vis = im && im[0] > 4 && im[0] < 356 && m * HO < 125; if (vis) can(im[0], (v < 0 ? 1 : -1) * m * HO / 100, v < 0 ? .6 : .92); can(X(u), HO / 100, 1, true);
+  marks.forEach(([x, y, a]) => el('text', { x, y, 'text-anchor': 'middle', class: 'b', ...halo, text: a }, g));
+  const close = u * S < 46; el('text', { x: close ? X(u) - 9 : clamp(X(u), 18, 330), y: close ? AX - 9 : AX - HO - 10, 'text-anchor': close ? 'end' : 'middle', class: 'b', ...halo, text: 'বস্তু' }, g);
+  if (vis) { if (cv) el('path', { d: 'M312 ' + (AX - 44) + 'L' + (im[0] + 3) + ' ' + (AX - m * HO - 3), stroke: '#8a4b10', 'stroke-width': 1.2 }, g); el('text', { x: cv ? 318 : clamp(im[0], 34, 322), y: cv ? AX - 50 : clamp(v < 0 ? AX - m * HO - 10 : AX + m * HO + 17, 14, 226), 'text-anchor': 'middle', class: 'b', ...halo, style: 'fill:#8a4b10', text: 'প্রতিবিম্ব' }, g); }
+  else el('text', { x: 180, y: 20, 'text-anchor': 'middle', class: 'b', style: 'fill:#8a4b10', text: inf ? 'রশ্মি সমান্তরাল, প্রতিবিম্ব অসীমে' : 'প্রতিবিম্ব ছবির বাইরে, ' + Math.abs(v).toFixed(0) + ' cm ' + (v > 0 ? 'সামনে' : 'পেছনে') }, g);
+  el('path', { d: 'M8 236v8M8 240H' + (8 + 10 * S) + 'M' + (8 + 10 * S) + ' 236v8', stroke: '#4b635f', 'stroke-width': 1.4, fill: 'none' }, g); el('text', { x: 62, y: 245, class: 'm', text: '10 cm' }, g); el('text', { x: 354, y: 245, 'text-anchor': 'end', class: 'm', text: 'আয়নার পেছন' }, g);
+  const id = cv ? 'x' : 'c'; by(id + 'u').value = u; by(id + 'uv').textContent = u.toFixed(1) + ' cm'; by(id + 'fv').textContent = f + ' cm (R = ' + 2 * f + ' cm)';
+  by(id + 'o').innerHTML = '<div>দূরত্ব v<b>' + (inf ? 'অসীম' : Math.abs(v).toFixed(1) + ' cm') + '</b>' + (inf ? '' : v > 0 ? 'সামনে (+)' : 'পেছনে (−)') + '</div><div>বিবর্ধন m<b>' + (inf ? '—' : m.toFixed(2)) + '</b></div><div>প্রকৃতি<b>' + (inf ? '—' : v > 0 ? 'বাস্তব' : 'অবাস্তব') + '</b>' + (inf ? '' : v > 0 ? 'উল্টো' : 'সোজা') + '</div>';
+  const miss = warn.filter(w => w !== 'pole').length ? ' বেছে নেওয়া একটি রশ্মি এখানে আয়নায় পড়ে না' + (n < 2 ? '; বেগুনি রশ্মিটি মেরুতে পড়ে সমান কোণে ফিরেছে।' : '।') : '';
+  if (cv) by('xs').textContent = 'সূত্র: 1/u + 1/v = 1/f, এখানে f = −' + f + ' cm। প্রতিবিম্ব সব সময় P ও F-এর মাঝে, সোজা ও ছোট। ' + (u > 30 ? 'দূরের বস্তুর প্রতিবিম্ব F-এর কাছে সরে যায়।' : u < 10 ? 'কাছে আনলে প্রতিবিম্ব বড় হয়, তবু বস্তুর সমান হয় না।' : '');
+  else { const i = zone(u, f); by('cs').textContent = ['বস্তু C-এর বাইরে: রশ্মি F ও C-এর মাঝে মেলে, প্রতিবিম্ব ছোট।', 'বস্তু C-তে: প্রতিবিম্বও C-তে, একই মাপের কিন্তু উল্টো।', 'বস্তু C ও F-এর মাঝে: প্রতিবিম্ব C-এর বাইরে, উল্টো ও বড়।', 'বস্তু F-এ: প্রতিফলিত রশ্মি সমান্তরাল, কোথাও মেলে না।', 'বস্তু F-এর ভেতরে: রশ্মি ছড়িয়ে পড়ে, পেছনে বাড়ালে মেলে। প্রতিবিম্ব সোজা ও বড়।'][i] + miss; [...by('ctab').children].forEach((r, j) => r.classList.toggle('on', j === i)); task(u, f, v, m); }
+}
+const zone = (u, f) => u > 2 * f ? 0 : u === 2 * f ? 1 : u > f ? 2 : u === f ? 3 : 4;
+by('ctab').innerHTML = [['C-এর বাইরে', 'F ও C-এর মাঝে', 'উল্টো, ছোট'], ['C-তে', 'C-তে', 'উল্টো, সমান'], ['C ও F-এর মাঝে', 'C-এর বাইরে', 'উল্টো, বড়'], ['F-এ', 'অসীমে', 'পাওয়া যায় না'], ['F ও P-এর মাঝে', 'আয়নার পেছনে', 'সোজা, বড়']].map(r => '<tr><td>' + r.join('</td><td>') + '</td></tr>').join('');
+const TK = [['কাজ: ২ গুণ বড় উল্টো প্রতিবিম্ব বানাও।', (u, f, v, m) => v > 0 && Math.abs(m - 2) < .12], ['কাজ: ২ গুণ বড় সোজা প্রতিবিম্ব বানাও।', (u, f, v, m) => v < 0 && Math.abs(m - 2) < .12], ['কাজ: বস্তুর সমান মাপের উল্টো প্রতিবিম্ব বানাও।', (u, f, v, m) => v > 0 && Math.abs(m - 1) < .04], ['কাজ: প্রতিবিম্ব অসীমে পাঠাও।', (u, f) => u === f]]; let ti = 0;
+function task(u, f, v, m) { by('ctq').textContent = TK[ti][0]; const k = TK[ti][1](u, f, v, m); by('ctk').textContent = k ? 'হয়েছে! বস্তু এখন ' + u.toFixed(1) + ' cm দূরে, f = ' + f + ' cm।' : 'মোমবাতি সরিয়ে খুঁজে বের করো।'; by('ctk').style.color = k ? 'var(--ok)' : ''; }
+by('ctn').onclick = () => { ti = (ti + 1) % TK.length; drawSph('c'); };
+['x', 'c'].forEach(t => { by(t + 'u').oninput = e => { st[t].u = +e.target.value; drawSph(t); }; by(t + 'f').oninput = e => { st[t].f = +e.target.value; drawSph(t); }; by(t + 'r').querySelectorAll('button').forEach(b => b.onclick = () => { const r = b.dataset.r; on[t][r] = on[t][r] ? 0 : 1; if (!Object.values(on[t]).some(Boolean)) on[t][r] = 1; b.setAttribute('aria-pressed', !!on[t][r]); drawSph(t); }); dragSvg(by(t === 'x' ? 'sx' : 'sc'), x => { st[t].u = Math.round(clamp((MX[t] - x) / S, t === 'x' ? 4 : 2, 48) * 2) / 2; drawSph(t); }, x => x < MX[t]); drawSph(t); });
 
-        <div class="ctrl">
-          <label for="hSlider">বস্তুর উচ্চতা (h₀) <span class="val" id="hOut">4 cm</span></label>
-          <input id="hSlider" type="range" min="2" max="7" step="0.5" value="4" />
-        </div>
+// ---------- torch: parabolic reflector, f = 3 cm, 14 px = 1 cm; each ray reflected by the law ----------
+function drawK() { const b = +by('tb').value, g = by('tc'), f = 42, V = 92, Y = 112, bx = V + b * 14, A = 74, sx = y => V + y * y / (4 * f); g.replaceChildren(); el('rect', { width: 360, height: 230, fill: 'url(#wall)' }, g);
+  el('path', { d: 'M4 86H66Q80 84 92 60L132 32V192L92 164Q80 140 66 138H4Z', fill: 'url(#iron)', stroke: '#434e53', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M12 86v52M20 86v52M28 86v52M36 86v52', stroke: '#5d696e', 'stroke-width': 2 }, g); el('rect', { x: 44, y: 79, width: 16, height: 8, rx: 3, fill: '#d9362a', stroke: '#8c1b12', 'stroke-width': 1.4 }, g);
+  let p = ''; for (let y = -A; y <= A; y += 2) p += (p ? 'L' : 'M') + sx(y).toFixed(1) + ' ' + (Y + y); el('path', { d: p + 'Z', fill: '#fffdf2', stroke: 'none' }, g);
+  for (let i = -4; i <= 4; i++) { if (!i) continue; const y = i * 16.5, x = sx(y), dx = x - bx, dy = y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nl = Math.hypot(1, y / (2 * f)), nx = 1 / nl, ny = -y / (2 * f) / nl, dn = ux * nx + uy * ny, r0 = ux - 2 * dn * nx, r1 = uy - 2 * dn * ny, k = (366 - x) / Math.max(r0, .05); const e = [x + r0 * k, Y + y + r1 * k];
+    el('path', { d: 'M' + bx + ' ' + Y + 'L' + x + ' ' + (Y + y), stroke: '#e8a13a', 'stroke-width': 1.5 }, g); el('path', { d: 'M' + x + ' ' + (Y + y) + 'L' + e, stroke: '#d9362a', 'stroke-width': 2 }, g); el('path', { d: head(x, Y + y, e[0], e[1], .55, 9), fill: '#d9362a' }, g); }
+  el('path', { d: p, fill: 'none', stroke: '#4f7f8f', 'stroke-width': 6, 'stroke-linecap': 'round' }, g); el('path', { d: p, fill: 'none', stroke: '#d9eef5', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+  el('circle', { cx: V + f, cy: Y, r: 3.4, fill: '#12302c' }, g); el('path', { d: 'M' + (V + f) + ' ' + (Y + 4) + 'V208', stroke: '#4b635f', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, g); el('text', { x: V + f, y: 222, 'text-anchor': 'middle', class: 'b', text: 'F (3 cm)' }, g);
+  el('circle', { cx: bx, cy: Y, r: 13, fill: '#ffe58a', opacity: .55 }, g); el('path', { d: 'M' + (bx - 5) + ' ' + (Y + 7) + 'Q' + (bx - 8) + ' ' + (Y + 3) + ' ' + (bx - 8) + ' ' + Y + 'A8 8 0 1 1 ' + (bx + 8) + ' ' + Y + 'Q' + (bx + 8) + ' ' + (Y + 3) + ' ' + (bx + 5) + ' ' + (Y + 7) + 'Z', fill: '#fff6c9', stroke: '#a8761a', 'stroke-width': 1.6 }, g); el('rect', { x: bx - 4.5, y: Y + 7, width: 9, height: 8, rx: 1.5, fill: 'url(#rod)', stroke: '#5d6a70', 'stroke-width': 1.2 }, g);
+  by('tbv').textContent = b.toFixed(1) + ' cm'; by('ts').textContent = Math.abs(b - 3) < .06 ? 'ঠিক জায়গা! বাল্ব ফোকাসে, তাই ফেরা রশ্মিগুলো সমান্তরাল। এই আলো ছড়ায় না, অনেক দূরে যায়।' : b < 3 ? 'বাল্ব ফোকাসের ভেতরে, তাই আলো ছড়িয়ে পড়ছে; দূরে গেলে ক্ষীণ হয়ে যাবে।' : 'বাল্ব ফোকাসের বাইরে, তাই আলো এক জায়গায় জড়ো হয়ে আবার ছড়িয়ে যাচ্ছে।'; }
+by('tb').oninput = drawK; drawK();
 
-        <div class="readout" id="formulaBox"></div>
-      </div>
-
-      <div>
-        <div class="stage">
-          <svg id="mirrorSvg" viewBox="0 0 720 330" width="100%" aria-label="গোলীয় দর্পণ রশ্মিচিত্র"></svg>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-item highlight">
-            <div class="title">প্রতিবিম্বের দূরত্ব (v)</div>
-            <div class="value" id="valV">—</div>
-          </div>
-          <div class="calc-item highlight">
-            <div class="title">রৈখিক বিবর্ধন (m)</div>
-            <div class="value" id="valM">—</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">প্রতিবিম্বের উচ্চতা (hᵢ)</div>
-            <div class="value" id="valH">—</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">প্রতিবিম্বের প্রকৃতি ও আকার</div>
-            <div class="value" id="valNature">—</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const svg = document.getElementById("mirrorSvg");
-      const btnConcave = document.getElementById("btnConcave");
-      const btnConvex = document.getElementById("btnConvex");
-      const uSlider = document.getElementById("uSlider");
-      const fSlider = document.getElementById("fSlider");
-      const hSlider = document.getElementById("hSlider");
-      const uOut = document.getElementById("uOut");
-      const fOut = document.getElementById("fOut");
-      const hOut = document.getElementById("hOut");
-      const valV = document.getElementById("valV");
-      const valM = document.getElementById("valM");
-      const valH = document.getElementById("valH");
-      const valNature = document.getElementById("valNature");
-      const formulaBox = document.getElementById("formulaBox");
-      const presets = document.querySelectorAll(".preset");
-
-      let mode = "concave";
-      const PX_PER_CM = 7.4;
-      const PX_H = 12;
-      const POLE_X = 435;
-      const AXIS_Y = 172;
-
-      function line(x1, y1, x2, y2, stroke, width, dash) {
-        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ""} />`;
-      }
-
-      function render() {
-        const u = parseFloat(uSlider.value);
-        const fMag = parseFloat(fSlider.value);
-        const h0 = parseFloat(hSlider.value);
-        const f = mode === "concave" ? fMag : -fMag;
-
-        uOut.textContent = `${u} cm`;
-        fOut.textContent = `${fMag} cm`;
-        hOut.textContent = `${h0} cm`;
-
-        const objH = h0 * PX_H;
-        const objX = POLE_X - u * PX_PER_CM;
-        const objTopY = AXIS_Y - objH;
-
-        const fx = mode === "concave" ? POLE_X - fMag * PX_PER_CM : POLE_X + fMag * PX_PER_CM;
-        const cx = mode === "concave" ? POLE_X - 2 * fMag * PX_PER_CM : POLE_X + 2 * fMag * PX_PER_CM;
-
-        const isAtFocal = mode === "concave" && Math.abs(u - fMag) < 0.01;
-        let v = Infinity;
-        let m = 0;
-        let imgX = 0;
-        let imgTopY = AXIS_Y;
-
-        if (!isAtFocal) {
-          v = 1 / (1 / f - 1 / u);
-          m = -v / u;
-          imgX = POLE_X - v * PX_PER_CM;
-          imgTopY = AXIS_Y - objH * m;
-        }
-
-        const out = [];
-        // Principal axis
-        out.push(line(24, AXIS_Y, 696, AXIS_Y, "#64748b", 1.6, "6 4"));
-
-        // Mirror curve & back hatching
-        if (mode === "concave") {
-          out.push(`<path d="M ${POLE_X - 20} ${AXIS_Y - 120} Q ${POLE_X + 20} ${AXIS_Y} ${POLE_X - 20} ${AXIS_Y + 120}" fill="none" stroke="#1e3a8a" stroke-width="4.2" stroke-linecap="round"/>`);
-          for (let dy = -105; dy <= 105; dy += 16) {
-            const xEdge = POLE_X - 20 * Math.pow(dy / 120, 2);
-            out.push(line(xEdge + 3, AXIS_Y + dy, xEdge + 11, AXIS_Y + dy - 6, "#94a3b8", 1.5));
-          }
-        } else {
-          out.push(`<path d="M ${POLE_X + 20} ${AXIS_Y - 120} Q ${POLE_X - 20} ${AXIS_Y} ${POLE_X + 20} ${AXIS_Y + 120}" fill="none" stroke="#1e3a8a" stroke-width="4.2" stroke-linecap="round"/>`);
-          for (let dy = -105; dy <= 105; dy += 16) {
-            const xEdge = POLE_X + 20 * Math.pow(dy / 120, 2);
-            out.push(line(xEdge + 3, AXIS_Y + dy, xEdge + 11, AXIS_Y + dy - 6, "#94a3b8", 1.5));
-          }
-        }
-
-        // Markers P, F, C
-        [
-          { x: POLE_X, label: "P" },
-          { x: fx, label: "F" },
-          { x: cx, label: "C" }
-        ].forEach((pt) => {
-          out.push(`<circle cx="${pt.x}" cy="${AXIS_Y}" r="4" fill="#0f172a"/>`);
-          out.push(`<text x="${pt.x}" y="${AXIS_Y + 20}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${pt.label}</text>`);
-        });
-
-        // Object arrow
-        out.push(line(objX, AXIS_Y, objX, objTopY + 8, "#2563eb", 3.6));
-        out.push(`<polygon points="${objX},${objTopY} ${objX - 6},${objTopY + 11} ${objX + 6},${objTopY + 11}" fill="#2563eb"/>`);
-        out.push(`<text x="${objX}" y="${objTopY - 8}" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">বস্তু (${h0} cm)</text>`);
-
-        // Ray 1: Parallel -> through F (concave) or diverging from F (convex)
-        out.push(line(objX, objTopY, POLE_X, objTopY, "#4f46e5", 2.3));
-        if (mode === "concave") {
-          const dx = fx - POLE_X;
-          const dy = AXIS_Y - objTopY;
-          out.push(line(POLE_X, objTopY, POLE_X + dx * 3.4, objTopY + dy * 3.4, "#4f46e5", 2.3));
-          if (!isAtFocal && v < 0) {
-            out.push(line(POLE_X, objTopY, imgX, imgTopY, "#a5b4fc", 1.8, "5 4"));
-          }
-        } else {
-          const dx = POLE_X - fx;
-          const dy = objTopY - AXIS_Y;
-          out.push(line(POLE_X, objTopY, POLE_X + dx * 2.8, objTopY + dy * 2.8, "#4f46e5", 2.3));
-          out.push(line(POLE_X, objTopY, fx, AXIS_Y, "#a5b4fc", 1.8, "5 4"));
-        }
-
-        // Ray 2: Pole ray (hits P cleanly on all u)
-        out.push(line(objX, objTopY, POLE_X, AXIS_Y, "#059669", 2.3));
-        const pDx = POLE_X - objX;
-        const pDy = AXIS_Y - objTopY;
-        out.push(line(POLE_X, AXIS_Y, POLE_X - pDx * 2.6, AXIS_Y + pDy * 2.6, "#059669", 2.3));
-        if (!isAtFocal && v < 0) {
-          out.push(line(POLE_X, AXIS_Y, imgX, imgTopY, "#6ee7b7", 1.8, "5 4"));
-        }
-
-        // Ray 3: Through C (straight back along same path) when not overlapping awkwardly
-        if (Math.abs(objX - cx) > 4) {
-          const cdx = objX - cx;
-          const cdy = objTopY - AXIS_Y;
-          const tMirror = (POLE_X - objX) / (cdx === 0 ? 0.001 : cdx);
-          if (Math.abs(tMirror) < 5) {
-            const mx = objX + cdx * tMirror;
-            const my = objTopY + cdy * tMirror;
-            if (my > 25 && my < 305) {
-              out.push(line(objX, objTopY, mx, my, "#d97706", 1.6, "4 3"));
-              if (v < 0) out.push(line(mx, my, cx, AXIS_Y, "#fcd34d", 1.5, "4 4"));
-            }
-          }
-        }
-
-        // Draw Image arrow
-        if (!isAtFocal && imgX > 12 && imgX < 708) {
-          const isVirtual = v < 0;
-          const color = isVirtual ? "#7c3aed" : "#dc2626";
-          const tipDir = imgTopY < AXIS_Y ? 1 : -1;
-          const clampedTopY = Math.max(20, Math.min(310, imgTopY));
-          out.push(line(imgX, AXIS_Y, imgX, clampedTopY + tipDir * 8, color, 3.4, isVirtual ? "5 3" : ""));
-          out.push(`<polygon points="${imgX},${clampedTopY} ${imgX - 6},${clampedTopY + tipDir * 10} ${imgX + 6},${clampedTopY + tipDir * 10}" fill="${color}"/>`);
-          out.push(`<text x="${imgX}" y="${clampedTopY < AXIS_Y ? clampedTopY - 8 : clampedTopY + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">প্রতিবিম্ব</text>`);
-        }
-
-        svg.innerHTML = out.join("");
-
-        if (isAtFocal) {
-          valV.textContent = "∞ (অসীম)";
-          valM.textContent = "∞";
-          valH.textContent = "অসীম বিবর্ধিত";
-          valNature.textContent = "বাস্তব, উল্টো";
-          formulaBox.innerHTML = `1/${u} + 1/v = 1/${f} &rArr; 1/v = 0 &rArr; <strong>v = &infin;</strong> (প্রতিফলিত রশ্মি সমান্তরাল; টর্চ ও হেডলাইটে ব্যবহৃত)।`;
-        } else {
-          const hi = m * h0;
-          valV.textContent = `${v.toFixed(2)} cm`;
-          valM.textContent = `${m.toFixed(2)}`;
-          valH.textContent = `${Math.abs(hi).toFixed(2)} cm (${hi >= 0 ? "সোজা" : "উল্টো"})`;
-
-          const absM = Math.abs(m);
-          const sizeWord = Math.abs(absM - 1) < 0.03 ? "সমান" : (absM > 1 ? "বিবর্ধিত" : "খর্বিত");
-          const natureWord = v > 0 ? "বাস্তব ও উল্টো" : "অবাস্তব ও সোজা";
-          valNature.textContent = `${natureWord} (${sizeWord})`;
-
-          formulaBox.innerHTML = `1/u + 1/v = 1/f &rArr; 1/v = 1/(${f}) - 1/(${u}) &rArr; <strong>v = ${v.toFixed(2)} cm</strong> (${v > 0 ? "দর্পণের সামনে" : "দর্পণের পেছনে"}), বিবর্ধন <strong>|m| = ${absM.toFixed(2)}</strong>।`;
-        }
-      }
-
-      btnConcave.addEventListener("click", () => {
-        mode = "concave";
-        btnConcave.classList.add("active");
-        btnConvex.classList.remove("active");
-        render();
-      });
-
-      btnConvex.addEventListener("click", () => {
-        mode = "convex";
-        btnConvex.classList.add("active");
-        btnConcave.classList.remove("active");
-        render();
-      });
-
-      uSlider.addEventListener("input", render);
-      fSlider.addEventListener("input", render);
-      hSlider.addEventListener("input", render);
-
-      presets.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          presets.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          mode = btn.dataset.mode;
-          btnConcave.classList.toggle("active", mode === "concave");
-          btnConvex.classList.toggle("active", mode === "convex");
-          uSlider.value = btn.dataset.u;
-          fSlider.value = btn.dataset.f;
-          render();
-        });
-      });
-
-      render();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+fromHash();
+</script>
+</body></html>

@@ -1,1407 +1,326 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>গতির সমীকরণ ও কার কন্ট্রোল ল্যাব (Equations of Motion Simulator)</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-    .container {
-      max-width: 860px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    header { text-align: center; }
-    h1 {
-      font-size: 1.15rem;
-      color: #38bdf8;
-      margin-bottom: 3px;
-      font-weight: 800;
-    }
-    .subtitle { font-size: 0.8rem; color: #94a3b8; }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      align-items: center;
-    }
-    .preset-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #cbd5e1;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .preset-btn:hover, .preset-btn.active {
-      background: #0284c7;
-      border-color: #38bdf8;
-      color: #fff;
-    }
-
-    .canvas-wrap {
-      background: #1e293b;
-      border-radius: 14px;
-      border: 1px solid #334155;
-      overflow: hidden;
-      width: 100%;
-    }
-    #roadSvg { display: block; width: 100%; height: auto; aspect-ratio: 660 / 175; }
-
-    .controls {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 12px 15px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .control-group { display: flex; flex-direction: column; gap: 5px; }
-    label {
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-    }
-    .custom-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      outline: none;
-      border: 1px solid #0f172a;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.1);
-      cursor: pointer;
-      background:
-        linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.12) 100%),
-        repeating-linear-gradient(135deg, #38bdf8 0px, #38bdf8 4px, #0284c7 4px, #0284c7 8px) 0 0 / var(--fill, 50%) 100% no-repeat,
-        repeating-linear-gradient(135deg, #2a2e39 0px, #2a2e39 4px, #1a1e27 4px, #1a1e27 8px);
-    }
-    .custom-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 15px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 65%, #64748b 100%);
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1.5px 4px rgba(0,0,0,0.7);
-      cursor: grab;
-    }
-    .custom-range::-moz-range-thumb {
-      width: 22px;
-      height: 15px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 65%, #64748b 100%);
-      border: 1px solid #e2e8f0;
-      cursor: grab;
-    }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    button.action-btn {
-      padding: 7px 14px;
-      border-radius: 9px;
-      border: 1px solid #475569;
-      background: #334155;
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: filter 0.15s, background 0.15s;
-    }
-    button.action-btn.primary { background: #0284c7; border-color: #38bdf8; }
-    button.action-btn.quiz-toggle { background: #312e81; border-color: #6366f1; color: #e0e7ff; }
-    button.action-btn.quiz-toggle.active { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
-    button.action-btn:hover { filter: brightness(1.15); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 11px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .card .title { font-size: 0.68rem; color: #94a3b8; font-weight: 700; }
-    .card .val { font-size: 1.05rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
-    .card.accent { border-color: #6366f1; background: #1e1b4b; }
-    .card.accent .val { color: #a5b4fc; }
-
-    .charts-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .chart-box {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .chart-title {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .chart-svg { display: block; width: 100%; height: auto; aspect-ratio: 360 / 135; }
-
-    .eq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .eq-card {
-      background: #172033;
-      border: 1px solid #334155;
-      border-left: 3px solid #38bdf8;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.76rem;
-      color: #e2e8f0;
-      line-height: 1.45;
-    }
-    .eq-card b { color: #7dd3fc; }
-
-    .quiz-box {
-      display: none;
-      background: #1e1b4b;
-      border: 1px solid #6366f1;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .quiz-box.active { display: block; }
-    .quiz-prompt { font-size: 0.85rem; font-weight: 750; color: #fde68a; margin-bottom: 9px; line-height: 1.5; }
-    .quiz-input-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .quiz-input {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid #4f46e5;
-      background: #0f172a;
-      color: #fff;
-      font-size: 0.85rem;
-      width: 140px;
-      outline: none;
-    }
-    .quiz-feedback { font-size: 0.8rem; font-weight: 700; margin-top: 8px; line-height: 1.5; }
-
-    @media (max-width: 640px) {
-      .controls { grid-template-columns: 1fr; gap: 10px; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      .charts-row { grid-template-columns: 1fr; }
-      .eq-grid { grid-template-columns: 1fr; }
-    }
-    /* === PORI UNIFIED SIMULATOR THEME === */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-panel: #f8fafc;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-
-    body {
-      background: var(--pori-bg) !important;
-      color: var(--pori-ink) !important;
-      padding: 14px !important;
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif !important;
-      margin: 0 !important;
-      display: block !important;
-      min-height: auto !important;
-      line-height: 1.5 !important;
-    }
-
-    .container,
-    .caliper-card {
-      max-width: 920px !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      margin: 0 auto !important;
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 18px !important;
-      padding: 18px !important;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-
-    header {
-      text-align: left !important;
-    }
-
-    .eyebrow {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
-      color: var(--pori-indigo-ink) !important;
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      padding: 4px 10px !important;
-      border-radius: 999px !important;
-      margin-bottom: 6px !important;
-    }
-
-    header h1,
-    .caliper-card-title {
-      font-size: 1.24rem !important;
-      font-weight: 800 !important;
-      color: var(--pori-heading) !important;
-      margin: 0 0 4px !important;
-      line-height: 1.35 !important;
-    }
-
-    header p,
-    .subtitle,
-    .caliper-card-desc {
-      font-size: 0.84rem !important;
-      color: var(--pori-muted) !important;
-      line-height: 1.55 !important;
-      margin: 0 !important;
-    }
-
-    .badge {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-radius: 999px !important;
-      font-weight: 750 !important;
-    }
-
-    .canvas-wrap,
-    canvas,
-    #waveCanvas,
-    .chart-box {
-      background: #f8fbff !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 14px !important;
-      overflow: hidden !important;
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.03) !important;
-    }
-
-    .canvas-wrap svg,
-    .chart-box svg {
-      background: transparent !important;
-      max-width: 100% !important;
-    }
-
-    .chart-box {
-      padding: 12px !important;
-    }
-
-    .chart-title {
-      color: var(--pori-heading) !important;
-      font-weight: 800 !important;
-    }
-
-    .controls,
-    .control-panel {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 14px !important;
-      padding: 14px !important;
-      box-shadow: none !important;
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 14px !important;
-    }
-
-    .control-group {
-      min-width: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-    }
-
-    label,
-    .slider-label {
-      font-size: 0.82rem !important;
-      font-weight: 750 !important;
-      color: var(--pori-heading) !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 8px !important;
-    }
-
-    label b,
-    label span:last-child {
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .slider-container {
-      width: 100% !important;
-      padding: 0 !important;
-    }
-
-    .pori-stepper-row {
-      display: flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      width: 100% !important;
-    }
-
-        button.pori-step-btn {
-      width: 34px !important;
-      height: 34px !important;
-      min-width: 34px !important;
-      flex: 0 0 34px !important;
-      border-radius: 9px !important;
-      border: 1px solid var(--pori-border) !important;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-      color: #334155 !important;
-      font-size: 1.05rem !important;
-      font-weight: 800 !important;
-      line-height: 1 !important;
-      padding: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      user-select: none !important;
-      -webkit-tap-highlight-color: transparent !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff !important;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s !important;
-    }
-
-    button.pori-step-btn:hover {
-      background: var(--pori-indigo-soft) !important;
-      border-color: #4f46e5 !important;
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    button.pori-step-btn:active {
-      transform: scale(0.95);
-      background: #e0e7ff !important;
-    }
-
-    button.pori-step-btn:disabled {
-      opacity: 0.45 !important;
-      cursor: not-allowed !important;
-      pointer-events: none !important;
-    }
-
-    input[type="range"],
-    input[type="range"].custom-range,
-    input[type="range"].range {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      flex: 1 1 0% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 10px !important;
-      margin: 0 !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 999px !important;
-      outline: none !important;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff !important;
-      cursor: pointer !important;
-      background-color: #e2e8f0 !important;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%) !important;
-      background-position: 0 0, 0 0 !important;
-      background-size: var(--fill, 50%) 100%, 100% 100% !important;
-      background-repeat: no-repeat, no-repeat !important;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track,
-    input[type="range"].custom-range::-webkit-slider-runnable-track,
-    input[type="range"].range::-webkit-slider-runnable-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]::-moz-range-track,
-    input[type="range"].custom-range::-moz-range-track,
-    input[type="range"].range::-moz-range-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]:disabled,
-    input[type="range"].custom-range:disabled {
-      opacity: 0.5 !important;
-      cursor: not-allowed !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb,
-    input[type="range"].custom-range::-webkit-slider-thumb,
-    input[type="range"].range::-webkit-slider-thumb {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      margin-top: -7px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover,
-    input[type="range"].custom-range::-webkit-slider-thumb:hover,
-    input[type="range"].range::-webkit-slider-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active,
-    input[type="range"].custom-range::-webkit-slider-thumb:active,
-    input[type="range"].range::-webkit-slider-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    input[type="range"]::-moz-range-thumb,
-    input[type="range"].custom-range::-moz-range-thumb,
-    input[type="range"].range::-moz-range-thumb {
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-moz-range-thumb:hover,
-    input[type="range"].custom-range::-moz-range-thumb:hover,
-    input[type="range"].range::-moz-range-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-moz-range-thumb:active,
-    input[type="range"].custom-range::-moz-range-thumb:active,
-    input[type="range"].range::-moz-range-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    .slider-indicator-wrap {
-      padding: 0 42px !important;
-      margin-top: 4px !important;
-    }
-
-    .slider-tick {
-      background: #cbd5e1 !important;
-    }
-
-    .slider-tick.major {
-      background: #94a3b8 !important;
-    }
-
-    .slider-indicator-dot {
-      background: var(--pori-indigo) !important;
-      box-shadow: 0 0 5px rgba(79, 70, 229, 0.45) !important;
-    }
-
-    .slider-labels {
-      color: #64748b !important;
-    }
-
-    .btn-row,
-    .preset-row,
-    .mat-btn-row {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .action-bar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-    }
-
-    .action-bar .btn-row {
-      width: auto !important;
-      flex: 1 1 auto !important;
-    }
-
-    button:not(.pori-step-btn),
-    .preset-btn,
-    .action-btn,
-    .btn-step,
-    .mat-btn-row button {
-      background: #ffffff !important;
-      color: #334155 !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 999px !important;
-      padding: 6px 12px !important;
-      font-family: inherit !important;
-      font-size: 0.78rem !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      line-height: 1.3 !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
-    }
-
-    button:not(.pori-step-btn):hover,
-    .preset-btn:hover,
-    .action-btn:hover,
-    .mat-btn-row button:hover {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-hover) !important;
-      border-color: #a5b4fc !important;
-    }
-
-    button.active,
-    .preset-btn.active,
-    .mat-btn-row button.active {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22) !important;
-    }
-
-    button.primary,
-    .action-btn.primary {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2) !important;
-    }
-
-    button.primary:hover,
-    .action-btn.primary:hover {
-      background: var(--pori-indigo-hover) !important;
-      border-color: var(--pori-indigo-hover) !important;
-      color: #ffffff !important;
-    }
-
-    button.quiz-toggle {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border-color: var(--pori-indigo-border) !important;
-      border-radius: 10px !important;
-    }
-
-    button.quiz-toggle.active {
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-      border-color: #fca5a5 !important;
-      box-shadow: none !important;
-    }
-
-    select,
-    .select-custom {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 100% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 10px center !important;
-      background-size: 15px !important;
-      color: var(--pori-heading) !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 10px !important;
-      padding: 8px 34px 8px 12px !important;
-      font-size: 0.8rem !important;
-      font-weight: 700 !important;
-      outline: none !important;
-      cursor: pointer !important;
-    }
-
-    .grid,
-    .calc-grid {
-      gap: 10px !important;
-      margin: 0 !important;
-    }
-
-    .grid .card,
-    .calc-grid .calc-item {
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 12px !important;
-      padding: 10px !important;
-      box-shadow: none !important;
-      text-align: center !important;
-    }
-
-    .grid .card .title,
-    .calc-grid .calc-item .title {
-      color: var(--pori-muted) !important;
-      font-weight: 800 !important;
-    }
-
-    .grid .card .val,
-    .calc-grid .calc-item .value {
-      color: var(--pori-heading) !important;
-      font-weight: 900 !important;
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .grid .card.highlight,
-    .grid .card.accent,
-    .calc-grid .calc-item.highlight {
-      background: var(--pori-indigo-soft) !important;
-      border-color: var(--pori-indigo-border) !important;
-    }
-
-    .grid .card.highlight .val,
-    .grid .card.accent .val,
-    .calc-grid .calc-item.highlight .value {
-      color: var(--pori-indigo-ink) !important;
-    }
-
-    .grid .card.warm {
-      background: #fffbeb !important;
-      border-color: #fde68a !important;
-    }
-
-    .grid .card.warm .val {
-      color: #92400e !important;
-    }
-
-    .readout,
-    .info-card {
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-left: 4px solid var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      padding: 10px 14px !important;
-      color: #312e81 !important;
-      font-size: 0.84rem !important;
-      font-weight: 650 !important;
-      line-height: 1.55 !important;
-      text-align: left !important;
-    }
-
-    .readout.ok {
-      background: #ecfdf5 !important;
-      border-color: #a7f3d0 !important;
-      border-left: 4px solid #059669 !important;
-      color: #065f46 !important;
-    }
-
-    .readout.fail {
-      background: #fef2f2 !important;
-      border-color: #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      color: #991b1b !important;
-    }
-
-    .readout .formula-math {
-      color: var(--pori-indigo-hover) !important;
-      font-weight: 700 !important;
-    }
-
-    .readout p {
-      color: #334155 !important;
-    }
-
-    .balance-item {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 10px !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .warn {
-      background: #fef2f2 !important;
-      border: 1px solid #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      border-radius: 10px !important;
-      color: #991b1b !important;
-    }
-
-    .quiz-box {
-      background: #fffbeb !important;
-      border: 1px solid #fde68a !important;
-      border-radius: 12px !important;
-      color: #78350f !important;
-      margin: 0 !important;
-    }
-
-    .quiz-prompt {
-      color: #92400e !important;
-    }
-
-    .quiz-input {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border) !important;
-      color: var(--pori-ink) !important;
-    }
-
-    .eq-card {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-left: 3px solid var(--pori-indigo) !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .eq-card b {
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 8px !important; }
-      .container,
-      .caliper-card { padding: 14px !important; border-radius: 14px !important; gap: 10px !important; }
-      .controls,
-      .control-panel { grid-template-columns: 1fr !important; padding: 12px !important; }
-      .controls > .btn-row { grid-column: span 1 !important; }
-      .grid,
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      .charts-row,
-      .eq-grid,
-      .balance-box { grid-template-columns: 1fr !important; }
-    }
-    /* === END PORI UNIFIED SIMULATOR THEME === */
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গতির ল্যাব: পথ, গাড়ি ও পড়ন্ত বল</title>
+<style>
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nums div{background:var(--teal-l);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}.nums .val{display:block;font-size:17px}
+.nums div.am{background:var(--warn-l)}.nums div.am .val{color:#92400e}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.slide{display:grid;grid-template-columns:minmax(128px,auto) 1fr;align-items:center;column-gap:10px;font-size:14px}
+.task{display:flex;gap:8px;margin:6px 0;font-size:14px}.task i{flex:0 0 20px;height:20px;border:2px solid var(--line);border-radius:50%;margin-top:2px;position:relative}
+.task.ok i{background:var(--ok);border-color:var(--ok)}.task.ok i:after{content:'';position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.row .btn.g{flex:1 1 0}.eqs{list-style:none;margin:6px 0 0;padding:0}.eqs li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+</style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ২</div>
-      <h1>⚡ গতির সমীকরণ ও কার কন্ট্রোল ল্যাব</h1>
-      <p class="subtitle">আদিবেগ (u), ত্বরণ (a) ও সময় (t) পরিবর্তন করে গাড়ির গতি, v–t ও s–t লেখচিত্র এবং ৪টি সমীকরণ যাচাই করো।</p>
-    </header>
+<body><div class="wrap">
+<h1>গতির ল্যাব: পথ, গাড়ি ও পড়ন্ত বল</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="distance">দূরত্ব ও সরণ</button>
+  <button role="tab" data-lab-tab="equation">গতির সমীকরণ</button>
+  <button role="tab" data-lab-tab="fall">পড়ন্ত বস্তু</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-distance">
+<div class="card stage"><svg id="dSvg" viewBox="0 0 360 306" role="img" aria-label="গ্রামের মানচিত্রে হাঁটার পথ ও সরণ"></svg></div>
+<div class="card" id="dRoad">
+  <div class="pad"><button class="btn" id="dW">← পশ্চিম</button><button class="btn" id="dN">↑ উত্তর</button><button class="btn" id="dE">পূর্ব →</button><button class="btn" id="dUndo">এক ঘর ফেরাও</button><button class="btn" id="dS">↓ দক্ষিণ</button><button class="btn" id="dReset">নতুন করে</button></div>
+  <div class="nums"><div class="am">দূরত্ব (কমলা পথ)<span class="val" id="dDist"></span></div><div>সরণ (সবুজ তীর)<span class="val" id="dDisp"></span></div></div>
+  <p id="dMsg" role="status"></p></div>
+<div class="card" id="dTasks"><h2>তিনটি কাজ করে দেখো</h2><div id="dList"></div></div>
+<div class="card" id="dField" hidden>
+  <label class="slide"><span id="dAngL"></span><input type="range" id="dAng" min="0" max="360" step="5" value="90"></label>
+  <div class="nums"><div class="am">দূরত্ব (চাপ বরাবর)<span class="val" id="fDist"></span></div><div>সরণ (সোজা তীর)<span class="val" id="fDisp"></span></div></div>
+  <p id="fMsg" role="status"></p></div>
+<div class="row"><button class="btn g" id="dModeR" aria-pressed="true">গ্রামের রাস্তা</button><button class="btn g" id="dModeF" aria-pressed="false">গোল মাঠ</button></div>
+</section>
+<section class="panel" id="p-equation">
+<div class="card stage"><svg id="eSvg" viewBox="0 0 360 336" role="img" aria-label="রাস্তায় গাড়ি এবং তার বেগ-সময় ও সরণ-সময় লেখচিত্র"></svg></div>
+<div class="card">
+  <div class="row"><button class="btn pri g" id="ePlay">গাড়ি চালাও</button><button class="btn g" id="eReset">শুরুতে ফেরাও</button></div>
+  <label class="slide"><span>আমার অনুমান <span class="val" id="eGv"></span></span><input type="range" id="eG" min="0" max="100" step="1"></label>
+  <label class="slide"><span>আদিবেগ <span class="val" id="eUv"></span></span><input type="range" id="eU" min="0" max="20" step="1"></label>
+  <label class="slide"><span>ত্বরণ <span class="val" id="eAv"></span></span><input type="range" id="eA" min="-4" max="4" step="0.5"></label>
+  <label class="slide"><span>সময় <span class="val" id="eTv"></span></span><input type="range" id="eT" min="2" max="8" step="1"></label>
+  <p id="eMsg" class="note" role="status"></p>
+  <div class="row"><button class="btn g" data-pre="0,2,5">বইয়ের ছক</button><button class="btn g" data-pre="10,0,6">সমবেগ</button><button class="btn g" data-pre="20,-4,8">ব্রেক</button></div>
+</div>
+<div class="card"><h2>সমীকরণে মিলিয়ে দেখো</h2><p class="lbl">বেগ-সময় লেখচিত্রের নিচে রঙিন অংশের ক্ষেত্রফলই সরণ।</p><ul class="eqs" id="eEq"></ul></div>
+</section>
+<section class="panel" id="p-fall">
+<div class="card stage"><svg id="fSvg" viewBox="0 0 360 352" role="img" aria-label="ছাদ থেকে ক্রিকেট বল ও শাটলকক পড়া এবং লেখচিত্র"></svg></div>
+<div class="card">
+  <p id="gAsk"><b>আগে অনুমান করো:</b> একসঙ্গে ছাড়লে কোনটি আগে পড়বে?</p>
+  <div class="row"><button class="btn g" data-g="b" aria-pressed="false">বল</button><button class="btn g" data-g="s" aria-pressed="false">শাটলকক</button><button class="btn g" data-g="e" aria-pressed="false">একসঙ্গে</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn pri g" id="gPlay">ছেড়ে দাও</button><button class="btn g" id="gReset">আবার তোলো</button></div>
+  <p id="gMsg" role="status"></p>
+  <div class="row"><button class="btn g" data-air="0" aria-pressed="true">বাতাস ছাড়া</button><button class="btn g" data-air="1" aria-pressed="false">বাতাসে</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn g" data-h="19.6" aria-pressed="false">19.6 m</button><button class="btn g" data-h="44.1" aria-pressed="true">44.1 m</button><button class="btn g" data-h="78.4" aria-pressed="false">78.4 m</button></div>
+</div>
+<div class="card"><h2>বলের হিসাব (বাতাস ছাড়া)</h2><ul class="eqs" id="gEq"></ul><p class="note">সময় 2 গুণ হলে বেগ 2 গুণ, কিন্তু দূরত্ব 4 গুণ। তাই h-t রেখা বাঁকা আর v-t রেখা সোজা।</p></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id }));
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="preset-row">
-      <button class="preset-btn active" onclick="applyPreset(0, 2, 5, this)">🚂 বইয়ের ট্রেন (u=0, a=2, t=5s)</button>
-      <button class="preset-btn" onclick="applyPreset(4, 2, 6, this)">🚗 সুষম ত্বরণ (u=4, a=2)</button>
-      <button class="preset-btn" onclick="applyPreset(20, -4, 5, this)">🛑 ব্রেকিং/মন্দন (u=20, a=-4)</button>
-      <button class="preset-btn" onclick="applyPreset(10, 0, 6, this)">➡️ সমবেগ (u=10, a=0)</button>
-    </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  {q:'400 m পরিধির মাঠে এক পাক ঘুরে শুরুর জায়গায় ফিরলে দূরত্ব ও সরণ কত?', opts:['400 m ও 0','0 ও 400 m','400 m ও 400 m','0 ও 0'], a:0, why:'পুরো পথ হাঁটা হয়েছে, তাই দূরত্ব 400 m। শুরু ও শেষ একই জায়গা, তাই সরণ শূন্য।'},
+  {q:'কোনটি কখনো সত্যি হতে পারে না?', opts:['সরণের মান দূরত্বের চেয়ে বেশি','সরণ শূন্য, দূরত্ব শূন্য নয়','দূরত্ব ও সরণের মান সমান','দূরত্ব সরণের দ্বিগুণ'], a:0, why:'দুই বিন্দুর মধ্যে সোজা পথই সবচেয়ে ছোট, তাই সরণ দূরত্বের বেশি হতে পারে না।'},
+  {q:'u = 5 m/s, a = 2 m/s², t = 4 s হলে s কত?', opts:['36 m','28 m','52 m','13 m'], a:0, why:'s = 5 × 4 + ½ × 2 × 4² = 20 + 16 = 36 m।'},
+  {q:'বেগ-সময় লেখচিত্র নিচের দিকে নামা সরলরেখা। গাড়িটি কী করছে?', opts:['সুষম মন্দনে ধীর হচ্ছে','সমবেগে চলছে','সুষম ত্বরণে জোরে যাচ্ছে','ঢাল বেয়ে নামছে'], a:0, why:'রেখার ঢাল ত্বরণ। ঢাল ঋণাত্মক, তাই বেগ সমান হারে কমছে।'},
+  {q:'স্থির অবস্থা থেকে পড়া বস্তু 1 s-এ 4.9 m পড়ে। 3 s-এ মোট কত পড়বে?', opts:['44.1 m','14.7 m','29.4 m','19.6 m'], a:0, why:'দূরত্ব সময়ের বর্গের সমানুপাতিক: 4.9 × 3² = 44.1 m।'},
+  {q:'সোজা ওপরে ছোড়া বল সর্বোচ্চ বিন্দুতে। তখন বেগ ও ত্বরণ কেমন?', opts:['বেগ শূন্য, ত্বরণ 9.8 m/s² নিচের দিকে','বেগ শূন্য, ত্বরণও শূন্য','বেগ সর্বোচ্চ, ত্বরণ শূন্য','বেগ 9.8 m/s, ত্বরণ শূন্য'], a:0, why:'ঠিক ওই মুহূর্তে বল থামে, কিন্তু পৃথিবীর টান থামে না; তাই ত্বরণ g-ই থাকে।'}
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
 
-    <div class="canvas-wrap">
-      <svg id="roadSvg" viewBox="0 0 660 175" role="img" aria-label="গাড়ির গতির অ্যানিমেশন"></svg>
-    </div>
+const el = id => document.getElementById(id);
+const all = s => [...document.querySelectorAll(s)];
+const txt = (x, y, s, o = {}) => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (o.s || 13) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f || '#12302c') + '" text-anchor="' + (o.a || 'middle') + '"' + (o.h ? ' paint-order="stroke" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"' : '') + '>' + s + '</text>';
+const ln = (x1, y1, x2, y2, c, w = 1, x = '') => '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" ' + x + '/>';
+const arrow = (x1, y1, x2, y2, c, w = 3) => { const L = Math.hypot(x2 - x1, y2 - y1); if (L < 1.5) return ''; const ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = Math.min(L, 5 + w * 2.4), b = h * .55, bx = x2 - ux * h, by = y2 - uy * h;
+  return ln(x1, y1, bx + ux, by + uy, c, w, 'stroke-linecap="round"') + '<path d="M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + 'L' + (bx - uy * b).toFixed(1) + ' ' + (by + ux * b).toFixed(1) + 'L' + (bx + uy * b).toFixed(1) + ' ' + (by - ux * b).toFixed(1) + 'Z" fill="' + c + '"/>'; };
+const arrowW = (x1, y1, x2, y2, c, w) => '<g stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">' + ln(x1, y1, x2 + (x1 - x2) * Math.min(1, 10 / (Math.hypot(x2 - x1, y2 - y1) || 1)), y2 + (y1 - y2) * Math.min(1, 10 / (Math.hypot(x2 - x1, y2 - y1) || 1)), '#fff', w + 3.4, 'stroke-linecap="round"') + arrow(x1, y1, x2, y2, c, w).replace(/^<line[^>]*>/, '') + '</g>' + arrow(x1, y1, x2, y2, c, w);
+const grad = (id, st, v = true) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (v ? 0 : 1) + '" y2="' + (v ? 1 : 0) + '">' + st.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"/>').join('') + '</linearGradient>';
+const rad = (id, st) => '<radialGradient id="' + id + '" cx=".34" cy=".28" r=".8">' + st.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"/>').join('') + '</radialGradient>';
+const TEAL = '#0f766e', AMB = '#c2570c';
+let active = '';
 
-    <div class="controls">
-      <div class="control-group">
-        <label>আদিবেগ (u): <span id="uDisp" style="color:#4f46e5">0.0 m/s</span></label>
-        <input id="uSlide" class="custom-range" type="range" min="0" max="20" value="0" step="1" oninput="onParamChange()">
-      </div>
-      <div class="control-group">
-        <label>ত্বরণ (a): <span id="aDisp" style="color:#4f46e5">+2.0 m/s²</span></label>
-        <input id="aSlide" class="custom-range" type="range" min="-5" max="5" value="2" step="0.5" oninput="onParamChange()">
-      </div>
-      <div class="control-group">
-        <label>মোট সময়সীমা (T): <span id="tMaxDisp" style="color:#4f46e5">5.0 s</span></label>
-        <input id="tMaxSlide" class="custom-range" type="range" min="2" max="10" value="5" step="1" oninput="onParamChange()">
-      </div>
-    </div>
+/* ---------- 2.4 distance and displacement ---------- */
+const GX = i => 24 + i * 52, GY = j => 38 + j * 58, HOME = [1, 4], SCH = [4, 0];
+const tree = (x, y, r, p) => '<ellipse cx="' + (x + 4) + '" cy="' + (y + r * .75) + '" rx="' + r * 1.05 + '" ry="' + r * .45 + '" fill="#1f3a22" opacity=".25"/><path d="M' + (x - 1.6) + ' ' + (y + r * .9) + 'v-' + r * .7 + 'h3.4v' + r * .7 + 'Z" fill="#7a5230"/><path d="M' + (x - r) + ' ' + y + 'q-' + r * .2 + '-' + r * .7 + ' ' + r * .5 + '-' + r * .75 + 'q' + r * .5 + '-' + r * .7 + ' ' + r * 1.05 + '-' + r * .05 + 'q' + r * .75 + ' ' + r * .1 + ' ' + r * .42 + ' ' + r * .85 + 'q-' + r * .4 + ' ' + r * .6 + '-' + r + ' ' + r * .4 + 'q-' + r * .75 + ' ' + r * .2 + '-' + r * .97 + '-' + r * .45 + 'Z" fill="url(#' + p + 'lf)" stroke="#2f6b34" stroke-width="1.1"/>';
+const hut = (x, y, p) => '<ellipse cx="' + (x + 5) + '" cy="' + (y + 13) + '" rx="19" ry="4.5" fill="#1f3a22" opacity=".25"/><path d="M' + (x - 12) + ' ' + (y - 2) + 'h24v15h-24Z" fill="#f3dfb8" stroke="#8a6532" stroke-width="1.2"/><path d="M' + (x + 4) + ' ' + (y - 2) + 'h8v15h-8Z" fill="#d9bd87"/><path d="M' + (x - 5) + ' ' + (y + 13) + 'v-9h6v9Z" fill="#7a4a24"/><path d="M' + (x - 17) + ' ' + y + 'l7-14h20l7 14Z" fill="url(#' + p + 'rf)" stroke="#7d2c17" stroke-width="1.3" stroke-linejoin="round"/>';
+const school = (x, y) => '<ellipse cx="' + (x + 3) + '" cy="' + (y + 13) + '" rx="23" ry="4" fill="#1f3a22" opacity=".25"/><path d="M' + (x - 20) + ' ' + (y - 5) + 'h40v18h-40Z" fill="#fff3d6" stroke="#8a6532" stroke-width="1.2"/><path d="M' + (x - 22) + ' ' + (y - 9) + 'h44v5h-44Z" fill="#3b82a0" stroke="#1f5468" stroke-width="1.1"/>' + [-15, -8, 5, 12].map(d => '<rect x="' + (x + d - 1.5) + '" y="' + y + '" width="5" height="6" fill="#7fb4c8" stroke="#1f5468" stroke-width=".7"/>').join('') + '<path d="M' + (x - 2.5) + ' ' + (y + 13) + 'v-10h5v10Z" fill="#7a4a24"/><path d="M' + x + ' ' + (y - 9) + 'v-15" stroke="#5a4630" stroke-width="1.3"/><rect x="' + x + '" y="' + (y - 24) + '" width="13" height="8" fill="#0b7a4b"/><circle cx="' + (x + 6) + '" cy="' + (y - 20) + '" r="2.3" fill="#e0312b"/>';
+const boy = (x, y) => '<ellipse cx="' + (x + 2) + '" cy="' + (y + 1) + '" rx="8" ry="2.8" fill="#132" opacity=".32"/><path d="M' + (x - 3) + ' ' + (y - 9) + 'l-1 9M' + (x + 3) + ' ' + (y - 9) + 'l2 9" stroke="#1e3a5f" stroke-width="3.4" stroke-linecap="round"/><path d="M' + (x - 5.5) + ' ' + (y - 19) + 'q5.5-3 11 0l1 11h-13Z" fill="#2f7fd1" stroke="#174a80" stroke-width="1"/><path d="M' + (x - 5) + ' ' + (y - 17) + 'l-3 7M' + (x + 5) + ' ' + (y - 17) + 'l3 6" stroke="#b97a4e" stroke-width="2.4" stroke-linecap="round"/><circle cx="' + x + '" cy="' + (y - 24) + '" r="5" fill="#c98a5c" stroke="#7a4a28" stroke-width=".9"/><path d="M' + (x - 5.2) + ' ' + (y - 24) + 'q0-6 5.2-6t5.2 6q-2-3-5.2-3t-5.2 3Z" fill="#23160f"/>';
+let dPath = [HOME.slice()], dMode = 'r', dAnim = null, dDone = [0, 0, 0];
+const gdefs = p => '<defs>' + grad(p + 'gr', [[0, '#cfe6b4'], [1, '#aed18f']]) + rad(p + 'lf', [[0, '#a5d67f'], [.6, '#5fa755'], [1, '#3b7f41']]) + grad(p + 'rf', [[0, '#e07a55'], [1, '#b64a2b']]) + grad(p + 'wt', [[0, '#b9e0ea'], [1, '#7dbccd']]) + '</defs>';
+let mapBase = '';
+{
+  let o = '<rect width="360" height="306" fill="url(#dgr)"/>';
+  const cells = { '0,0': 't', '1,0': 'f', '2,0': 'h', '3,0': 't', '4,0': 'p', '5,0': 't', '0,1': 'h', '1,1': 't', '2,1': 'f', '3,1': 'h', '4,1': 't', '5,1': 'f', '0,2': 'f', '1,2': 'h', '2,2': 't', '3,2': 'p', '4,2': 'h', '5,2': 't', '1,3': 'f', '2,3': 'h', '3,3': 't', '4,3': 'f', '5,3': 'h' };
+  for (let j = 0; j < 5; j++) o += ln(GX(0) - 24, GY(j), 360, GY(j), '#b59b6d', 15) ; for (let i = 0; i < 7; i++) o += ln(GX(i), 0, GX(i), 282, '#b59b6d', 15);
+  for (let j = 0; j < 5; j++) o += ln(0, GY(j), 360, GY(j), '#ecdcb8', 12.5); for (let i = 0; i < 7; i++) o += ln(GX(i), 0, GX(i), 281, '#ecdcb8', 12.5);
+  for (const k in cells) { const [i, j] = k.split(',').map(Number), x = GX(i) + 26, y = GY(j) + 29, c = cells[k];
+    if (c === 't') o += tree(x - 7, y + 4, 9, 'd') + tree(x + 8, y - 5, 8, 'd');
+    if (c === 'h') o += hut(x, y, 'd');
+    if (c === 'f') { o += '<rect x="' + (x - 16) + '" y="' + (y - 18) + '" width="32" height="36" rx="2" fill="#8dc063" stroke="#5f9341" stroke-width="1"/>'; for (let r = 0; r < 6; r++) o += '<path d="M' + (x - 13) + ' ' + (y - 12 + r * 5.2) + 'q3-3 6.5 0t6.5 0 6.5 0 6.5 0" fill="none" stroke="#4f8a37" stroke-width="1.2"/>'; }
+    if (c === 'p') o += '<path d="M' + (x - 16) + ' ' + y + 'q0-15 15-15t17 13q0 17-17 16t-15-14Z" fill="url(#dwt)" stroke="#5b93a2" stroke-width="1.4"/><path d="M' + (x - 8) + ' ' + (y - 5) + 'q4-3 8 0M' + (x - 1) + ' ' + (y + 5) + 'q4-3 8 0" stroke="#fff" stroke-width="1.3" fill="none"/>'; }
+  mapBase = o + '<rect y="282" width="360" height="24" fill="#fff"/>';
+}
+const deg = v => Math.round(v * 180 / Math.PI);
+function heading(e, n) {
+  if (!e && !n) return ''; if (!n) return e > 0 ? 'পূর্ব দিকে' : 'পশ্চিম দিকে'; if (!e) return n > 0 ? 'উত্তর দিকে' : 'দক্ষিণ দিকে';
+  return (e > 0 ? 'পূর্ব' : 'পশ্চিম') + ' থেকে ' + deg(Math.atan(Math.abs(n / e))) + '° ' + (n > 0 ? 'উত্তরে' : 'দক্ষিণে');
+}
+function drawRoad() {
+  const N = dPath.length - 1; let end = dPath[N], ex = GX(end[0]), ey = GY(end[1]), pts = dPath.map(q => [GX(q[0]), GY(q[1])]);
+  if (dAnim) { const a = dPath[N - 1], f = dAnim.f; ex = GX(a[0]) + (ex - GX(a[0])) * f; ey = GY(a[1]) + (ey - GY(a[1])) * f; pts[N] = [ex, ey]; }
+  let o = gdefs('d') + mapBase + school(GX(4), GY(0) - 14 + 8) ;
+  o += hut(GX(1) - 25, GY(4) - 10 + 4, 'd');
+  o += '<polyline points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><polyline points="' + pts.map(q => q.join(',')).join(' ') + '" fill="none" stroke="' + AMB + '" stroke-width="3.6" stroke-dasharray="7 4" stroke-linejoin="round"/>';
+  o += '<circle cx="' + GX(1) + '" cy="' + GY(4) + '" r="5" fill="#fff" stroke="' + TEAL + '" stroke-width="2.6"/>' + arrowW(GX(1), GY(4), ex, ey, TEAL, 3.8) + boy(ex, ey);
+  o += txt(17, GY(4) + 5, 'বাসা', { h: 1 }) + txt(GX(4) + 30, GY(0) - 20, 'স্কুল', { h: 1, a: 'start' });
+  o += '<g transform="translate(346 296) scale(.62)"><path d="M0 14V-8" stroke="#12302c" stroke-width="2"/><path d="M0-14l5 9h-10Z" fill="#12302c"/></g>' + txt(336, 300, 'উত্তর', { a: 'end' });
+  o += ln(14, 296, 66, 296, '#12302c', 2) + ln(14, 291, 14, 301, '#12302c', 2) + ln(66, 291, 66, 301, '#12302c', 2) + txt(74, 300, 'এক ঘর = 100 m', { a: 'start' });
+  el('dSvg').innerHTML = o;
+}
+function roadInfo() {
+  const N = dPath.length - 1, q = dPath[N], e = (q[0] - HOME[0]) * 100, n = (HOME[1] - q[1]) * 100, D = N * 100, s = Math.hypot(e, n), at = q[0] === SCH[0] && q[1] === SCH[1];
+  el('dDist').textContent = D + ' m'; el('dDisp').textContent = (Number.isInteger(s) ? s : '≈ ' + s.toFixed(0)) + ' m';
+  if (at) dDone[0] = 1; if (D >= 400 && s === 0) dDone[1] = 1; if (D === 400 && s === 400) dDone[2] = 1;
+  el('dMsg').innerHTML = !N ? 'বোতাম চেপে হাঁটো। হাঁটার আগে ভাবো: কোনটি বেশি হবে, দূরত্ব না সরণ?' : at && D === 700 ? '<b>স্কুলে পৌঁছেছ।</b> হেঁটেছ 700 m, কিন্তু সরণ √(300² + 400²) = 500 m।' : !s ? '<b>শুরুর জায়গায় ফিরেছ:</b> সরণ শূন্য, দূরত্ব নয়।' : 'সরণের দিক: ' + heading(e, n) + '।' + (s === D ? ' সোজা চলেছ, তাই দুটি সমান।' : ' পথ বেঁকেছে, তাই সরণ কম।');
+  el('dList').innerHTML = ['স্কুলে পৌঁছাও। দূরত্ব ও সরণ লিখে রাখো।', 'অন্তত 400 m হেঁটেও সরণ শূন্য বানাও।', 'দূরত্ব 400 m আর সরণও 400 m বানাও।'].map((t, i) => '<div class="task' + (dDone[i] ? ' ok' : '') + '"><i></i><span>' + t + (dDone[i] ? ' <b>হয়েছে</b>' : '') + '</span></div>').join('');
+}
+function step(dx, dy) {
+  if (dAnim) { dAnim = null; } const q = dPath[dPath.length - 1], n = [q[0] + dx, q[1] + dy];
+  if (n[0] < 0 || n[0] > 6 || n[1] < 0 || n[1] > 4) { el('dMsg').textContent = 'মানচিত্র এখানেই শেষ, অন্য দিকে যাও।'; return; }
+  if (dPath.length > 40) { el('dMsg').textContent = 'অনেক হেঁটেছ। “নতুন করে” চাপো।'; return; }
+  dPath.push(n); roadInfo(); if (reduced) return drawRoad();
+  const me = dAnim = { f: 0 }; let t0 = null;
+  const go = t => { if (dAnim !== me) return; t0 = t0 ?? t; me.f = Math.min(1, (t - t0) / 380); if (me.f === 1 || active !== 'distance') dAnim = null; drawRoad(); if (dAnim) requestAnimationFrame(go); };
+  requestAnimationFrame(go);
+}
+el('dN').onclick = () => step(0, -1); el('dS').onclick = () => step(0, 1); el('dE').onclick = () => step(1, 0); el('dW').onclick = () => step(-1, 0);
+el('dUndo').onclick = () => { dAnim = null; if (dPath.length > 1) dPath.pop(); drawRoad(); roadInfo(); }; el('dReset').onclick = () => { dAnim = null; dPath = [HOME.slice()]; drawRoad(); roadInfo(); };
+function drawField() {
+  const A = +el('dAng').value, th = A * Math.PI / 180, R = 70, k = 1.5, cx = 180, cy = 142, P = a => [cx + R * k * Math.cos(a), cy - R * k * Math.sin(a)], S = P(0), E = P(th), D = R * th, s = 2 * R * Math.sin(th / 2);
+  let o = gdefs('d') + '<rect width="360" height="306" fill="url(#dgr)"/>' + tree(26, 40, 15, 'd') + tree(54, 24, 11, 'd') + tree(22, 236, 14, 'd') + tree(336, 252, 14, 'd') + tree(330, 34, 13, 'd') + tree(306, 18, 10, 'd');
+  o += '<circle cx="' + (cx + 3) + '" cy="' + (cy + 4) + '" r="119" fill="#1f3a22" opacity=".18"/><circle cx="' + cx + '" cy="' + cy + '" r="118" fill="#c9764a" stroke="#8b4520" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + R * k + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 5" opacity=".9"/><circle cx="' + cx + '" cy="' + cy + '" r="92" fill="#8cc266" stroke="#fff" stroke-width="2"/>';
+  for (let i = -4; i <= 4; i += 2) { const h = Math.sqrt(91 * 91 - (i * 18) ** 2); o += '<rect x="' + (cx + i * 18 - 9) + '" y="' + (cy - h * .97) + '" width="18" height="' + h * 1.94 + '" fill="#9dd077" opacity=".5"/>'; }
+  if (A) o += '<path d="M' + S + (A === 360 ? 'A105 105 0 1 0 ' + (cx - 105) + ' ' + cy + 'A105 105 0 1 0 ' + S : 'A105 105 0 ' + (A > 180 ? 1 : 0) + ' 0 ' + E) + '" fill="none" stroke="#fff" stroke-width="8"/><path d="M' + S + (A === 360 ? 'A105 105 0 1 0 ' + (cx - 105) + ' ' + cy + 'A105 105 0 1 0 ' + S : 'A105 105 0 ' + (A > 180 ? 1 : 0) + ' 0 ' + E) + '" fill="none" stroke="' + AMB + '" stroke-width="4.5"/>';
+  o += (A === 360 ? '' : arrowW(S[0], S[1], E[0], E[1], TEAL, 3.8)) + '<circle cx="' + S[0] + '" cy="' + S[1] + '" r="5" fill="#fff" stroke="' + TEAL + '" stroke-width="2.6"/>' + boy(E[0], E[1]);
+  o += txt(S[0] + 18, S[1] + 26, 'শুরু', { h: 1, a: 'start' }) + '<rect y="282" width="360" height="24" fill="#fff"/>' + txt(180, 299, 'মাঠের ব্যাসার্ধ 70 m, এক পাক ≈ 440 m');
+  el('dSvg').innerHTML = o; el('dAngL').innerHTML = 'ঘুরেছে <span class="val">' + A + '°</span>';
+  el('fDist').textContent = (A ? '≈ ' : '') + D.toFixed(0) + ' m'; const s0 = A % 360 === 0 ? 0 : s; el('fDisp').textContent = (A === 180 || !s0 ? '' : '≈ ') + s0.toFixed(0) + ' m';
+  el('fMsg').innerHTML = A === 180 ? '<b>অর্ধেক পাক:</b> দূরত্ব πr ≈ 220 m, সরণ ব্যাসের সমান 2r = 140 m।' : A === 360 ? '<b>পুরো পাক:</b> দূরত্ব 2πr ≈ 440 m, সরণ শূন্য।' : A === 0 ? 'স্লাইডার টেনে দৌড় শুরু করো।' : A < 180 ? 'দূরত্ব বাড়ছে, সরণও বাড়ছে। 180°-এর পরে সরণের কী হবে?' : 'দূরত্ব এখনো বাড়ছে, কিন্তু সরণ কমছে।';
+}
+const setMode = m => { dMode = m; dAnim = null; const r = m === 'r'; el('dRoad').hidden = el('dTasks').hidden = !r; el('dField').hidden = r; el('dModeR').setAttribute('aria-pressed', r); el('dModeF').setAttribute('aria-pressed', !r); if (r) { drawRoad(); roadInfo(); } else drawField(); };
+el('dModeR').onclick = () => setMode('r'); el('dModeF').onclick = () => setMode('f'); el('dAng').oninput = drawField;
 
-    <div class="action-bar">
-      <div class="btn-row">
-        <button class="action-btn primary" id="playBtn" onclick="togglePlay()">▶️ যাত্রা শুরু</button>
-        <button class="action-btn" onclick="stepSim(0.5)">⏭️ +0.5 s ধাপ</button>
-        <button class="action-btn" onclick="resetSim()">🔄 রিসেট</button>
-      </div>
-      <button class="action-btn quiz-toggle" id="quizBtn" onclick="toggleQuizMode()">🎯 কুইজ মোড চালু করো</button>
-    </div>
+/* ---------- shared graph ---------- */
+const nice = m => { for (const s of [5, 10, 20, 25, 40, 50, 60, 80, 100, 150, 200, 250, 300, 400]) if (m <= s + 1e-9) return s; return Math.ceil(m / 100) * 100; };
+function plot(o) { // o: x,y,w,h box; tm, ym; title; f(t); now; c; area; more curves
+  const X = t => o.x + t / o.tm * o.w, Y = v => o.y + o.h - v / o.ym * o.h; let r = '<rect x="' + o.x + '" y="' + o.y + '" width="' + o.w + '" height="' + o.h + '" fill="#fbfdfd"/>';
+  const ts = o.tm > 8 ? 4 : o.tm > 4 ? 2 : 1; for (let t = 0; t <= o.tm + 1e-9; t += ts) r += ln(X(t), o.y, X(t), o.y + o.h, '#dfe9e7') + (t || !o.z ? txt(X(t), o.y + o.h + 15, t) : '');
+  for (const v of [0, o.ym / 2, o.ym]) r += ln(o.x, Y(v), o.x + o.w, Y(v), '#dfe9e7') + (v ? txt(o.x - 4, Y(v) + 4.5, v, { a: 'end' }) : '');
+  const path = (f, to, n = 60) => { let d = ''; for (let i = 0; i <= n; i++) { const t = to * i / n; d += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(f(t)).toFixed(1); } return d; };
+  if (o.area && o.now > 0) r += '<path d="' + path(o.f, o.now) + 'L' + X(o.now).toFixed(1) + ' ' + Y(0) + 'L' + X(0) + ' ' + Y(0) + 'Z" fill="' + o.c + '" opacity=".2"/>';
+  r += ln(o.x, o.y - 4, o.x, o.y + o.h, '#33505c', 1.6) + ln(o.x, o.y + o.h, o.x + o.w + 4, o.y + o.h, '#33505c', 1.6);
+  if (o.ghost) r += '<path d="' + path(o.f, o.te) + '" fill="none" stroke="' + o.c + '" stroke-width="1.4" stroke-dasharray="4 4" opacity=".6"/>';
+  for (const k of [o, ...(o.more || [])]) { const n = Math.min(o.now, k.te); if (n > 0) r += '<path d="' + path(k.f, n) + '" fill="none" stroke="' + k.c + '" stroke-width="2.8" stroke-linejoin="round"/>'; r += '<circle cx="' + X(n) + '" cy="' + Y(k.f(n)) + '" r="4" fill="' + k.c + '" stroke="#fff" stroke-width="1.4"/>'; }
+  return r + txt(o.x - 22, o.y - 9, o.title, { a: 'start', f: o.c }) + (o.xl === false ? '' : txt(o.x + o.w + 2, o.y - 9, 't (s)', { a: 'end', f: '#4b635f' }));
+}
 
-    <div class="quiz-box" id="quizBox">
-      <div class="quiz-prompt" id="quizPrompt"></div>
-      <div class="quiz-input-row">
-        <input class="quiz-input" id="quizAnswer" type="number" step="any" placeholder="উত্তর লিখো..." onkeydown="if(event.key==='Enter') checkQuizAnswer()">
-        <button class="action-btn primary" onclick="checkQuizAnswer()">যাচাই করো</button>
-        <button class="action-btn" onclick="generateQuiz()">🔄 নতুন প্রশ্ন</button>
-      </div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-    </div>
+/* ---------- 2.7 equations of motion ---------- */
+let E = { u: 0, a: 2, T: 5, t: 0, run: false, g: 12, done: false };
+const eEnd = () => E.a < 0 ? Math.min(E.T, E.u / -E.a) : E.T, eV = t => E.u + E.a * t, eS = t => E.u * t + .5 * E.a * t * t;
+const r2 = v => String(+v.toFixed(2)).replace('-', '−');
+function car(x, y, roll, brake) {
+  const w = c => '<g transform="translate(' + c + ' -8)"><circle r="8.5" fill="#22282d" stroke="#0e1215"/><circle r="5" fill="#cfd8dd" stroke="#7b8a93"/><g transform="rotate(' + (roll % 360).toFixed(0) + ')"><path d="M0-4.5V4.5M-4.5 0H4.5" stroke="#66757e" stroke-width="1.5"/></g><circle r="1.3" fill="#3b464d"/></g>';
+  return '<g transform="translate(' + x.toFixed(1) + ' ' + y + ')"><ellipse cx="-36" cy="1" rx="42" ry="4" fill="#0c1a20" opacity=".35"/>'
+    + '<path d="M-74-9q-2-10 3-13l14-3q8-12 19-13h15q10 1 19 13 5 1 5 6l-1 10q0 2-3 2h-68q-3 0-3-2Z" fill="url(#ecar)" stroke="#7d1f16" stroke-width="1.7" stroke-linejoin="round"/>'
+    + '<path d="M-52-25q6-9 14-10h3v10ZM-31-35h7q7 1 14 10h-21Z" fill="url(#egls)" stroke="#5d1a13" stroke-width="1.2" stroke-linejoin="round"/><path d="M-33-25v17M-70-17h66" stroke="#7d1f16" stroke-width=".900" opacity=".7"/><path d="M-70-21l14-3M-9-25l6 2" stroke="#ffc6b8" stroke-width="1.6" stroke-linecap="round" opacity=".9"/><path d="M-30-21h5" stroke="#5d1a13" stroke-width="1.5"/>'
+    + '<path d="M-1-21q3 1 2 5h-4v-5Z" fill="#fff3b8" stroke="#9a7a1a" stroke-width=".700"/><path d="M-74-20h4v6h-4Z" fill="' + (brake ? '#ff2d1c' : '#8f1c12') + '"/>' + (brake ? '<circle cx="-75" cy="-17" r="6" fill="#ff5a45" opacity=".35"/>' : '') + w(-58) + w(-15) + '</g>';
+}
+const eSky = (() => { let o = '<rect width="360" height="152" fill="url(#esk)"/><path d="M0 92q40-22 84-10t92-6 90 2 94-8v40H0Z" fill="#b9d8b0"/><path d="M0 100q60-12 120-4t130-4 110 2v18H0Z" fill="#94c283"/>';
+  for (const [x, r] of [[18, 13], [48, 10], [132, 12], [236, 11], [262, 14], [340, 12]]) o += tree(x, 92, r, 'e');
+  o += hut(190, 90, 'e');
+  return o + '<path d="M0 104h360v28H0Z" fill="url(#erd)"/><path d="M0 104h360M0 131h360" stroke="#e8edef" stroke-width="1.6"/><path d="M6 118h360" stroke="#f4e3a1" stroke-width="2" stroke-dasharray="16 13"/><rect y="132" width="360" height="26" fill="#e9dfc6"/>'; })();
+function drawE() {
+  const te = eEnd(), t = Math.min(E.t, te), s = eS(t), v = Math.abs(eV(t)) < 1e-9 ? 0 : eV(t), smax = nice(Math.max(eS(te), 5)), vmax = nice(Math.max(E.u, eV(te), 5)), X = m => 80 + m / smax * 264;
+  let o = '<defs>' + grad('esk', [[0, '#cfe8f3'], [1, '#f3fafb']]) + grad('erd', [[0, '#7c878d'], [1, '#5f6a70']]) + grad('ecar', [[0, '#f0705c'], [.45, '#d8412d'], [1, '#a32a1a']]) + grad('egls', [[0, '#e6f6fb'], [1, '#8fbfd0']]) + rad('elf', [[0, '#a5d67f'], [.6, '#5fa755'], [1, '#3b7f41']]) + grad('erf', [[0, '#e07a55'], [1, '#b64a2b']]) + '</defs><rect width="360" height="336" fill="#fff"/>' + eSky;
+  for (let i = 0; i <= 5; i++) { const m = smax * i / 5; o += ln(X(m), 131, X(m), 139, '#33505c', 1.8) + txt(X(m) - (i === 5 ? 6 : 0), 153, i === 5 ? r2(m) + ' m' : r2(m)); }
+  const gx = X(E.g / 100 * smax); o += '<path d="M' + gx + ' 131V84" stroke="#4a3a78" stroke-width="2.2"/><path d="M' + gx + ' 84l-17 6 17 7Z" fill="#7c5cc4" stroke="#4a3a78" stroke-width="1.2"/>' ;
+  const c = X(s); o += car(c, 127, s / smax * 264 / 8.5 * 57.3, E.a < 0 && v > 0);
+  o += arrow(c - 72, 75, c - 72 + v * 1.8, 75, TEAL, 3.6);
+  const live = E.a && (v > 0 || E.t === 0) && !(E.a < 0 && v === 0); if (live) { const L = Math.abs(E.a) * 11; o += E.a > 0 ? arrow(c - 72, 60, c - 72 + L, 60, AMB, 3) : arrow(c, 60, c - L, 60, AMB, 3); }
+  o += '<rect x="6" y="6" width="348" height="25" rx="8" fill="#fff" opacity=".88"/>' + txt(16, 23, 't = ' + t.toFixed(1) + ' s', { a: 'start' }) + txt(170, 23, 'v = ' + v.toFixed(1) + ' m/s', { f: TEAL }) + txt(346, 23, 's = ' + s.toFixed(1) + ' m', { a: 'end' });
+  if (live) o += txt(Math.min(306, Math.max(50, c - 36)), 49, 'a = ' + r2(E.a) + ' m/s²', { f: AMB, h: 1 });
+  const vf = x => E.a < 0 && x > te ? 0 : eV(x), sf = x => eS(Math.min(x, te)), now = Math.min(E.t, E.T);
+  o += plot({ x: 34, y: 192, w: 132, h: 118, tm: E.T, ym: vmax, title: 'v (m/s)', f: vf, te: E.T, now, c: TEAL, area: true, ghost: true }) + plot({ x: 216, y: 192, w: 132, h: 118, tm: E.T, ym: smax, title: 's (m)', f: sf, te: E.T, now, c: '#7c3aed', ghost: false });
+  el('eSvg').innerHTML = o;
+  el('eUv').textContent = E.u + ' m/s'; el('eAv').textContent = r2(E.a) + ' m/s²'; el('eTv').textContent = E.T + ' s'; el('eGv').textContent = r2(E.g / 100 * smax) + ' m';
+  const still = E.u === 0 && E.a <= 0, S = eS(te), g = E.g / 100 * smax, stop = E.a < 0 && te < E.T;
+  el('ePlay').disabled = still; el('ePlay').textContent = E.run ? 'থামাও' : E.t > 0 && !E.done ? 'আবার চালু করো' : 'গাড়ি চালাও';
+  el('eMsg').innerHTML = still ? 'গাড়ি স্থির এবং ত্বরণ ধনাত্মক নয়, তাই চলবে না। আদিবেগ বা ত্বরণ বাড়াও।' : E.done ? (Math.abs(g - S) <= smax * .04 ? '<b>দারুণ অনুমান।</b> ' : '<b>পতাকা ছিল ' + r2(g) + ' m-এ।</b> ') + 'গাড়ির সামনের মাথা গেছে ' + r2(S) + ' m।' + (stop ? ' গাড়ি ' + r2(te) + ' s-এই থেমে গেছে।' : '') : E.t > 0 ? 'লক্ষ করো: বেগের রেখা ' + (E.a ? 'সমান ঢালে ' + (E.a > 0 ? 'উঠছে' : 'নামছে') + ', সরণের রেখা বাঁকছে।' : 'সমান উচ্চতায়, সরণের রেখা সোজা উঠছে।') : 'গাড়ির মাথা ' + E.T + ' s-এ কোথায় পৌঁছাবে? অনুমান স্লাইডারে বেগুনি পতাকা বসাও, তারপর চালাও।';
+  const V = eV(te), neg = x => x < 0 ? '(' + r2(x) + ')' : r2(x), T = r2(te);
+  el('eEq').innerHTML = still ? '<li>এখানে v = 0 এবং s = 0।</li>' : [(stop ? 'গাড়ি থামে t = ' + T + ' s-এ, তাই এই সময় পর্যন্ত হিসাব' : 'পুরো ' + T + ' s-এর হিসাব'), 'v = u + at = ' + r2(E.u) + ' + ' + neg(E.a) + ' × ' + T + ' = ' + r2(V) + ' m/s', 's = (u + v)t/2 = (' + r2(E.u) + ' + ' + r2(V) + ') × ' + T + '/2 = ' + r2(S) + ' m', 's = ut + ½at² = ' + r2(E.u) + ' × ' + T + ' + ½ × ' + neg(E.a) + ' × ' + T + '² = ' + r2(S) + ' m', 'v² = u² + 2as = ' + r2(E.u * E.u) + ' + 2 × ' + neg(E.a) + ' × ' + r2(S) + ' = ' + r2(V * V)].map((x, i) => '<li' + (i ? '' : ' class="lbl"') + '>' + x + '</li>').join('');
+}
+let eLast = 0;
+function eTick(now) { if (!E.run) return; if (active !== 'equation') { E.run = false; drawE(); return; } const dt = Math.min(.1, (now - eLast) / 1000); eLast = now; E.t += dt; if (E.t >= E.T) { E.t = E.T; E.run = false; E.done = true; } drawE(); if (E.run) requestAnimationFrame(eTick); }
+el('ePlay').onclick = () => { if (E.run) { E.run = false; return drawE(); } if (E.done || E.t === 0) { E.t = 0; E.done = false; } if (reduced) { E.t = E.T; E.done = true; return drawE(); } E.run = true; eLast = performance.now(); drawE(); requestAnimationFrame(eTick); };
+const eStop = () => { E.run = false; E.t = 0; E.done = false; drawE(); };
+el('eReset').onclick = eStop;
+for (const [i, k] of [['eU', 'u'], ['eA', 'a'], ['eT', 'T'], ['eG', 'g']]) { el(i).value = E[k]; el(i).oninput = e => { E[k] = +e.target.value; if (k === 'g' && !E.done) drawE(); else eStop(); }; }
+all('[data-pre]').forEach(b => b.onclick = () => { [E.u, E.a, E.T] = b.dataset.pre.split(',').map(Number); el('eU').value = E.u; el('eA').value = E.a; el('eT').value = E.T; eStop(); });
 
-    <div class="grid">
-      <div class="card"><div class="title">অতিবাহিত সময় (t)</div><div class="val" id="tVal">0.00 s</div></div>
-      <div class="card"><div class="title">তাৎক্ষণিক বেগ (v)</div><div class="val" id="vVal">0.00 m/s</div></div>
-      <div class="card accent"><div class="title">মোট সরণ (s)</div><div class="val" id="sVal">0.00 m</div></div>
-      <div class="card"><div class="title">ত্বরণ (a)</div><div class="val" id="dispA">+2.00 m/s²</div></div>
-    </div>
+/* ---------- 2.8 falling bodies ---------- */
+const g0 = 9.8; let G = { H: 44.1, air: 0, t: 0, run: false, done: false, g: '' };
+// air resistance grows with the square of speed; terminal speeds 42 m/s (ball) and 6.8 m/s (shuttlecock)
+const lnch = z => z + Math.log1p(Math.exp(-2 * z)) - Math.LN2;
+const fy = (t, vt) => vt ? vt * vt / g0 * lnch(g0 * t / vt) : .5 * g0 * t * t, fv = (t, vt) => vt ? vt * Math.tanh(g0 * t / vt) : g0 * t;
+const land = vt => { if (!vt) return Math.sqrt(2 * G.H / g0); let a = 0, b = 60; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; fy(m, vt) < G.H ? a = m : b = m; } return a; };
+const FY = m => 326 - m * 3.45;
+const ball = (x, y, o = 1) => '<g opacity="' + o + '"><circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="7" fill="url(#gbl)" stroke="#6d150d" stroke-width="1.2"/><path d="M' + (x - 2) + ' ' + (y - 6.5).toFixed(1) + 'q5 6.5 0 13" fill="none" stroke="#f7e6d8" stroke-width="1.2" stroke-dasharray="1.6 1.3"/></g>';
+const cock = (x, y, o = 1) => '<g opacity="' + o + '" transform="translate(' + x + ' ' + y.toFixed(1) + ')"><path d="M-3.5 2L-8-13q8-3 16 0L3.5 2Z" fill="#fdfefe" stroke="#6d7f88" stroke-width="1.1" stroke-linejoin="round"/><path d="M-1.5 2L-3.5-13.5M1.5 2L3.5-13.5M-6-7q6-2 12 0" stroke="#93a5ae" stroke-width=".900" fill="none"/><path d="M-4 1.5h8v2.5a4 4 0 0 1-8 0Z" fill="#e6c48f" stroke="#8a6532" stroke-width="1.1"/><path d="M-4 2.3h8" stroke="#c0392b" stroke-width="1.5"/></g>';
+function drawG() {
+  const vb = G.air ? 42 : 0, vs = G.air ? 6.8 : 0, tb = land(vb), ts = land(vs), end = Math.max(tb, ts), roof = FY(G.H), yb = fy(Math.min(G.t, tb), vb), ys = fy(Math.min(G.t, ts), vs);
+  let o = '<defs>' + grad('gsk', [[0, '#c9e4f1'], [1, '#f4fafb']]) + grad('gwl', [[0, '#f0d9b4'], [.7, '#dcbd8c'], [1, '#b8935d']], false) + grad('ggl', [[0, '#d9eff6'], [1, '#7fb0c2']]) + rad('gbl', [[0, '#f59a86'], [.5, '#c4301f'], [1, '#7d150c']]) + rad('glf', [[0, '#a5d67f'], [.6, '#5fa755'], [1, '#3b7f41']]) + '</defs><rect width="360" height="352" fill="#fff"/><rect width="186" height="352" fill="url(#gsk)"/>';
+  o += '<path d="M0 326h186v26H0Z" fill="#9cc78a"/><path d="M0 326h186" stroke="#5f9341" stroke-width="2"/>' + tree(170, 312, 13, 'g');
+  o += '<path d="M58 ' + roof + 'l8 4V326h-8Z" fill="#a07d4b"/><rect x="0" y="' + roof + '" width="58" height="' + (326 - roof) + '" fill="url(#gwl)" stroke="#7a5a2c" stroke-width="1.5"/>';
+  const fl = G.H / Math.round(G.H / 4.9); for (let m = G.H, i = 0; m > .5; m -= fl, i++) { const y = FY(m), h = fl * 3.45; if (i) o += ln(0, y, 58, y, '#a8834e', 1); const gd = m - fl < .5; for (const x of [8, 34]) o += gd && x === 34 ? '<rect x="34" y="' + (y + 3.5) + '" width="13" height="' + (h - 3.5) + '" fill="#7a4a24" stroke="#4e2d12"/>' : '<rect x="' + x + '" y="' + (y + 4) + '" width="14" height="' + (h - 7.5) + '" fill="url(#ggl)" stroke="#7a5a2c" stroke-width="1"/>'; }
+  o += '<path d="M-2 ' + (roof - 5) + 'h72v5h-72Z" fill="#c9a66d" stroke="#7a5a2c" stroke-width="1.3"/><path d="M69 ' + (roof - 5) + 'h96" stroke="#6b7d86" stroke-width="3"/><path d="M69 ' + (roof - 4) + 'l20 0" stroke="#6b7d86" stroke-width="5"/>';
+  // ruler showing distance fallen
+  const top = roof + 6, D = m => top + m * (326 - 7 - top) / G.H; o += ln(82, top, 82, 319, '#33505c', 1.6);
+  for (let m = 0; m <= G.H; m += 10) o += ln(78, D(m), 86, D(m), '#33505c', 1.5) + (G.H - m > 3.5 || m === 0 ? txt(89, D(m) + 4.5, m || '0 m', { a: 'start', h: 1 }) : '');
+  const n = Math.floor(Math.min(G.t, tb) + 1e-6); for (let k = 1; k <= n; k++) if (D(fy(k, vb)) < 316) o += ball(124, D(fy(k, vb)), .32);
+  const ns = Math.floor(Math.min(G.t, ts) + 1e-6); for (let k = 1; k <= ns; k++) if (D(fy(k, vs)) < 316) o += cock(152, D(fy(k, vs)), .32);
+  o += ball(124, D(yb)) + cock(152, D(ys)); const vB = G.t >= tb ? 0 : fv(G.t, vb), vS = G.t >= ts ? 0 : fv(G.t, vs);
+  if (G.t && vB) o += arrow(124, D(yb) + 9, 124, Math.min(336, D(yb) + 9 + vB * 1.6), TEAL, 3); if (G.t && vS) o += arrow(152, D(ys) + 9, 152, Math.min(336, D(ys) + 9 + vS * 1.6), AMB, 3);
+  o += '<rect x="6" y="6" width="98" height="24" rx="8" fill="#fff" opacity=".9"/>' + txt(14, 23, 't = ' + G.t.toFixed(1) + ' s', { a: 'start' }) + txt(66, 345, G.air ? 'বাতাস আছে' : 'ধরো, বাতাস নেই', { f: '#1f3a22' }) ;
+  const tm = Math.max(2, Math.ceil(end - 1e-6)), hm = G.H > 50 ? 80 : G.H > 20 ? 50 : 20, vm = G.H > 20 ? 40 : 20;
+  const mv = G.air ? [{ f: t => fv(t, vs), te: ts, c: AMB }] : [], mh = G.air ? [{ f: t => fy(t, vs), te: ts, c: AMB }] : [];
+  o += plot({ x: 222, y: 34, w: 124, h: 118, tm, ym: hm, title: 'h (m)', f: t => fy(t, vb), te: tb, now: G.t, c: TEAL, more: mh }) + plot({ x: 222, y: 206, w: 124, h: 118, tm, ym: vm, title: 'v (m/s)', f: t => fv(t, vb), te: tb, now: G.t, c: TEAL, more: mv });
+  el('fSvg').innerHTML = o;
+  el('gPlay').textContent = G.run ? 'থামাও' : 'ছেড়ে দাও'; el('gPlay').disabled = !G.g;
+  const right = G.air ? 'b' : 'e'; el('gMsg').innerHTML = !G.g ? 'একটি উত্তর বেছে নাও, তারপর ছাড়ো।' : !G.done ? (G.t ? '' : 'এবার ছাড়ো। ঝাপসা ছবিগুলো প্রতি 1 s-এর অবস্থান।') : '<span class="note" style="display:block">' + (G.g === right ? '<b>অনুমান ঠিক।</b> ' : '<b>অনুমান মেলেনি।</b> ') + (G.air ? 'বল পড়েছে ' + tb.toFixed(1) + ' s-এ, শাটলকক ' + ts.toFixed(1) + ' s-এ। হালকা, ছড়ানো শাটলকককে বাতাস বেশি থামায়; তার বেগ একসময় আর বাড়ে না।' : 'দুটিই ' + tb.toFixed(1) + ' s-এ পড়েছে। বাতাস না থাকলে ভর যা-ই হোক, ত্বরণ একই: 9.8 m/s²।') + '</span>';
+  const T = Math.round(Math.sqrt(2 * G.H / g0)); el('gEq').innerHTML = '<li>v = gt = 9.8 × ' + T + ' = ' + r2(9.8 * T) + ' m/s</li><li>h = ½gt² = ½ × 9.8 × ' + T + '² = ' + r2(4.9 * T * T) + ' m</li><li>v² = 2gh = 2 × 9.8 × ' + G.H + ' = ' + r2(2 * 9.8 * G.H) + '</li>';
+  G.end = end;
+}
+let gLast = 0;
+function gTick(now) { if (!G.run) return; if (active !== 'fall') { G.run = false; drawG(); return; } G.t += Math.min(.1, (now - gLast) / 1000); gLast = now; if (G.t >= G.end) { G.t = G.end; G.run = false; G.done = true; } drawG(); if (G.run) requestAnimationFrame(gTick); }
+const gStop = () => { G.run = false; G.t = 0; G.done = false; drawG(); };
+el('gPlay').onclick = () => { if (G.run) { G.run = false; return drawG(); } if (G.done) { G.t = 0; G.done = false; } if (reduced) { G.t = G.end; G.done = true; return drawG(); } G.run = true; gLast = performance.now(); drawG(); requestAnimationFrame(gTick); };
+el('gReset').onclick = gStop;
+const press = (sel, b) => all(sel).forEach(x => x.setAttribute('aria-pressed', x === b));
+all('[data-g]').forEach(b => b.onclick = () => { G.g = b.dataset.g; press('[data-g]', b); gStop(); });
+all('[data-air]').forEach(b => b.onclick = () => { G.air = +b.dataset.air; G.g = ''; press('[data-air]', b); press('[data-g]', null); gStop(); });
+all('[data-h]').forEach(b => b.onclick = () => { G.H = +b.dataset.h; press('[data-h]', b); gStop(); });
+document.addEventListener('labtab', e => { active = e.detail; });
+setMode('r'); drawE(); drawG();
 
-    <div class="charts-row">
-      <div class="chart-box">
-        <div class="chart-title">
-          <span>📈 বেগ বনাম সময় (v–t লেখচিত্র)</span>
-          <span style="color:#4f46e5">ছায়াযুক্ত ক্ষেত্রফল = সরণ (s)</span>
-        </div>
-        <svg id="vtSvg" class="chart-svg" viewBox="0 0 360 135"></svg>
-      </div>
-      <div class="chart-box">
-        <div class="chart-title">
-          <span>📊 সরণ বনাম সময় (s–t লেখচিত্র)</span>
-          <span style="color:#4f46e5">s = ut + ½at²</span>
-        </div>
-        <svg id="stSvg" class="chart-svg" viewBox="0 0 360 135"></svg>
-      </div>
-    </div>
-
-    <div class="eq-grid" id="eqGrid">
-      <div class="eq-card" id="eq1"></div>
-      <div class="eq-card" id="eq2"></div>
-      <div class="eq-card" id="eq3"></div>
-      <div class="eq-card" id="eq4"></div>
-    </div>
-  </div>
-
-  <script>
-    let u = 0, a = 2, tMax = 5;
-    let t = 0, v = 0, s = 0;
-    let running = false, lastTs = 0;
-    let quizActive = false, quizProblem = null;
-
-    function computeState(timeSec) {
-      let effectiveT = timeSec;
-      let stoppedEarly = false;
-      if (a < 0) {
-        const stopT = -u / a;
-        if (timeSec >= stopT) {
-          effectiveT = Math.max(0, stopT);
-          stoppedEarly = true;
-        }
-      }
-      const curV = Math.max(0, u + a * effectiveT);
-      const curS = Math.max(0, u * effectiveT + 0.5 * a * effectiveT * effectiveT);
-      return { curV, curS, effectiveT, stoppedEarly };
-    }
-
-    function getTrackMaxMeters() {
-      const endState = computeState(tMax);
-      return Math.max(25, Math.ceil(endState.curS / 10) * 10 + 10);
-    }
-
-    function applyPreset(newU, newA, newTMax, btn) {
-      if (quizActive) toggleQuizMode();
-      document.getElementById('uSlide').value = newU;
-      document.getElementById('aSlide').value = newA;
-      document.getElementById('tMaxSlide').value = newTMax;
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      onParamChange(true);
-    }
-
-    function onParamChange(keepPreset) {
-      if (!keepPreset) {
-        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      }
-      u = parseFloat(document.getElementById('uSlide').value);
-      a = parseFloat(document.getElementById('aSlide').value);
-      tMax = parseFloat(document.getElementById('tMaxSlide').value);
-      resetSim();
-    }
-
-    function updateSliderFills() {
-      const uEl = document.getElementById('uSlide');
-      const aEl = document.getElementById('aSlide');
-      const tEl = document.getElementById('tMaxSlide');
-      uEl.style.setProperty('--fill', (u / 20 * 100) + '%');
-      aEl.style.setProperty('--fill', (((a + 5) / 10) * 100) + '%');
-      tEl.style.setProperty('--fill', (((tMax - 2) / 8) * 100) + '%');
-    }
-
-    function renderRoad(trackMax) {
-      const svg = document.getElementById('roadSvg');
-      const padLeft = 52, padRight = 612;
-      const spanPx = padRight - padLeft;
-      const pxPerM = spanPx / trackMax;
-
-      const roadY = 118;
-      const carX = padLeft + Math.min(s, trackMax) * pxPerM;
-
-      // Sky gradient & grid
-      let html = `
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f8fbff"/>
-            <stop offset="100%" stop-color="#e0f2fe"/>
-          </linearGradient>
-          <linearGradient id="carBody" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#38bdf8"/>
-          </linearGradient>
-        </defs>
-        <rect x="0" y="0" width="660" height="${roadY}" fill="url(#skyGrad)"/>
-        <rect x="0" y="${roadY}" width="660" height="57" fill="#475569"/>
-        <line x1="0" y1="${roadY}" x2="660" y2="${roadY}" stroke="#4f46e5" stroke-width="2.5"/>
-        <line x1="0" y1="${roadY + 24}" x2="660" y2="${roadY + 24}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="16 14" opacity="0.5"/>
-      `;
-
-      // Distance scale ticks
-      const stepM = trackMax <= 50 ? 5 : (trackMax <= 120 ? 10 : 25);
-      for (let m = 0; m <= trackMax; m += stepM) {
-        const x = padLeft + m * pxPerM;
-        html += `
-          <line x1="${x}" y1="${roadY}" x2="${x}" y2="${roadY + 9}" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="${x}" y="${roadY + 43}" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">${m} m</text>
-        `;
-      }
-
-      // 1-second strobe breadcrumb markers showing s proportional to t^2
-      const maxWholeSec = Math.floor(t);
-      for (let sec = 1; sec <= maxWholeSec; sec++) {
-        const st = computeState(sec);
-        const mx = padLeft + Math.min(st.curS, trackMax) * pxPerM;
-        html += `
-          <circle cx="${mx}" cy="${roadY - 4}" r="3.5" fill="#d97706" opacity="0.9"/>
-          <text x="${mx}" y="${roadY - 13}" fill="#b45309" font-size="13" font-weight="700" text-anchor="middle">${sec}s</text>
-        `;
-      }
-
-      // Car drawing
-      const wheelRot = (s * 45) % 360;
-      const cy = roadY - 34;
-      html += `
-        <g transform="translate(${carX - 30}, 0)">
-          <!-- Shadow -->
-          <ellipse cx="32" cy="${roadY + 1}" rx="30" ry="4" fill="rgba(0,0,0,0.45)"/>
-          <!-- Body -->
-          <path d="M 4 ${cy + 14} L 14 ${cy + 2} L 46 ${cy + 2} L 58 ${cy + 14} L 64 ${cy + 16} L 64 ${cy + 28} L 0 ${cy + 28} L 0 ${cy + 16} Z" fill="url(#carBody)" stroke="#e0f2fe" stroke-width="1.5"/>
-          <!-- Window -->
-          <path d="M 16 ${cy + 4} L 43 ${cy + 4} L 52 ${cy + 14} L 10 ${cy + 14} Z" fill="#0f172a" opacity="0.85"/>
-          <!-- Headlight beam -->
-          <polygon points="64,${cy + 18} 96,${cy + 10} 96,${cy + 28}" fill="rgba(253, 224, 71, 0.25)"/>
-          <!-- Wheels -->
-          <g transform="translate(15, ${roadY - 4}) rotate(${wheelRot})">
-            <circle r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
-            <line x1="-5" y1="0" x2="5" y2="0" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="0" y1="-5" x2="0" y2="5" stroke="#cbd5e1" stroke-width="1.5"/>
-          </g>
-          <g transform="translate(49, ${roadY - 4}) rotate(${wheelRot})">
-            <circle r="8" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
-            <line x1="-5" y1="0" x2="5" y2="0" stroke="#cbd5e1" stroke-width="1.5"/>
-            <line x1="0" y1="-5" x2="0" y2="5" stroke="#cbd5e1" stroke-width="1.5"/>
-          </g>
-          <!-- Velocity vector arrow -->
-          ${v > 0.2 ? `
-            <line x1="32" y1="${cy - 10}" x2="${32 + Math.min(75, v * 2.4)}" y2="${cy - 10}" stroke="#059669" stroke-width="3"/>
-            <polygon points="${32 + Math.min(75, v * 2.4) + 7},${cy - 10} ${32 + Math.min(75, v * 2.4) - 1},${cy - 15} ${32 + Math.min(75, v * 2.4) - 1},${cy - 5}" fill="#059669"/>
-            <text x="32" y="${cy - 18}" fill="#047857" font-size="14.5" font-weight="800" text-anchor="middle">v = ${v.toFixed(1)} m/s</text>
-          ` : `
-            <text x="32" y="${cy - 12}" fill="#475569" font-size="14.5" font-weight="800" text-anchor="middle">স্থির (v = 0)</text>
-          `}
-        </g>
-      `;
-
-      // Acceleration indicator badge top-right
-      const aColor = a > 0 ? '#0284c7' : (a < 0 ? '#dc2626' : '#475569');
-      const aLabel = a > 0 ? `ত্বরণ a = +${a.toFixed(1)} m/s² →` : (a < 0 ? `← মন্দন a = ${a.toFixed(1)} m/s²` : 'সমবেগ (a = 0)');
-      html += `
-        <rect x="430" y="9" width="218" height="30" rx="6" fill="rgba(255,255,255,0.94)" stroke="${aColor}" stroke-width="1"/>
-        <text x="539" y="29" fill="${aColor}" font-size="15" font-weight="800" text-anchor="middle">${aLabel}</text>
-      `;
-
-      svg.innerHTML = html;
-    }
-
-    function renderCharts(trackMax) {
-      // v-t chart
-      const vtSvg = document.getElementById('vtSvg');
-      const padL = 38, padR = 345, padT = 12, padB = 112;
-      const w = padR - padL, h = padB - padT;
-
-      const maxV = Math.max(20, u, computeState(tMax).curV) * 1.15;
-      const toX = (time) => padL + (time / tMax) * w;
-      const toY_v = (vel) => padB - (vel / maxV) * h;
-
-      let vtPoints = [];
-      let areaPoints = [`${toX(0)},${padB}`];
-      const steps = 40;
-      for (let i = 0; i <= steps; i++) {
-        const ti = (t * i) / steps;
-        const st = computeState(ti);
-        const px = toX(ti).toFixed(1);
-        const py = toY_v(st.curV).toFixed(1);
-        vtPoints.push(`${px},${py}`);
-        areaPoints.push(`${px},${py}`);
-      }
-      areaPoints.push(`${toX(t).toFixed(1)},${padB}`);
-
-      // Dashed reference full curve up to tMax
-      let fullVt = [];
-      for (let i = 0; i <= 20; i++) {
-        const ti = (tMax * i) / 20;
-        fullVt.push(`${toX(ti).toFixed(1)},${toY_v(computeState(ti).curV).toFixed(1)}`);
-      }
-
-      vtSvg.innerHTML = `
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padB}" stroke="#94a3b8" stroke-width="1.5"/>
-        <line x1="${padL}" y1="${padB}" x2="${padR}" y2="${padB}" stroke="#94a3b8" stroke-width="1.5"/>
-        <text x="${padL - 5}" y="${padT + 9}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">${Math.round(maxV)}</text>
-        <text x="${padL - 5}" y="${padB}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">0</text>
-        <text x="${padR}" y="${padB + 16}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">${tMax}s</text>
-        <text x="${padL}" y="${padB + 16}" fill="#475569" font-size="12" font-weight="600">0s</text>
-        <polyline points="${fullVt.join(' ')}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <polygon points="${areaPoints.join(' ')}" fill="rgba(56, 189, 248, 0.22)"/>
-        <polyline points="${vtPoints.join(' ')}" fill="none" stroke="#0284c7" stroke-width="2.5"/>
-        <circle cx="${toX(t)}" cy="${toY_v(v)}" r="4" fill="#fff" stroke="#0284c7" stroke-width="2"/>
-      `;
-
-      // s-t chart
-      const stSvg = document.getElementById('stSvg');
-      const maxS = Math.max(trackMax, 10);
-      const toY_s = (dist) => padB - (Math.min(dist, maxS) / maxS) * h;
-
-      let stPoints = [];
-      for (let i = 0; i <= steps; i++) {
-        const ti = (t * i) / steps;
-        const st = computeState(ti);
-        stPoints.push(`${toX(ti).toFixed(1)},${toY_s(st.curS).toFixed(1)}`);
-      }
-      let fullSt = [];
-      for (let i = 0; i <= 20; i++) {
-        const ti = (tMax * i) / 20;
-        fullSt.push(`${toX(ti).toFixed(1)},${toY_s(computeState(ti).curS).toFixed(1)}`);
-      }
-
-      stSvg.innerHTML = `
-        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padB}" stroke="#94a3b8" stroke-width="1.5"/>
-        <line x1="${padL}" y1="${padB}" x2="${padR}" y2="${padB}" stroke="#94a3b8" stroke-width="1.5"/>
-        <text x="${padL - 5}" y="${padT + 9}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">${Math.round(maxS)}m</text>
-        <text x="${padL - 5}" y="${padB}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">0</text>
-        <text x="${padR}" y="${padB + 16}" fill="#475569" font-size="12" font-weight="600" text-anchor="end">${tMax}s</text>
-        <text x="${padL}" y="${padB + 16}" fill="#475569" font-size="12" font-weight="600">0s</text>
-        <polyline points="${fullSt.join(' ')}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <polyline points="${stPoints.join(' ')}" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
-        <circle cx="${toX(t)}" cy="${toY_s(s)}" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
-      `;
-    }
-
-    function updateEquations(effT) {
-      document.getElementById('eq1').innerHTML =
-        `<b>১. v = u + at</b><br>${u.toFixed(1)} + (${a.toFixed(1)} × ${effT.toFixed(2)}) = <b>${v.toFixed(2)} m/s</b>`;
-      document.getElementById('eq2').innerHTML =
-        `<b>২. s = ½(u + v)t</b><br>½(${u.toFixed(1)} + ${v.toFixed(2)}) × ${effT.toFixed(2)} = <b>${s.toFixed(2)} m</b>`;
-      document.getElementById('eq3').innerHTML =
-        `<b>৩. s = ut + ½at²</b><br>(${u.toFixed(1)}×${effT.toFixed(2)}) + ½(${a.toFixed(1)})(${effT.toFixed(2)})² = <b>${s.toFixed(2)} m</b>`;
-      document.getElementById('eq4').innerHTML =
-        `<b>৪. v² = u² + 2as</b><br>${(u * u).toFixed(1)} + 2(${a.toFixed(1)})(${s.toFixed(2)}) = ${(v * v).toFixed(1)} ⇒ v = <b>${v.toFixed(2)} m/s</b>`;
-    }
-
-    function updateAll() {
-      const st = computeState(t);
-      v = st.curV;
-      s = st.curS;
-      const trackMax = getTrackMaxMeters();
-
-      document.getElementById('uDisp').textContent = u.toFixed(1) + ' m/s';
-      document.getElementById('aDisp').textContent = (a > 0 ? '+' : '') + a.toFixed(1) + ' m/s²';
-      document.getElementById('tMaxDisp').textContent = tMax.toFixed(1) + ' s';
-
-      document.getElementById('tVal').textContent = t.toFixed(2) + ' s';
-      document.getElementById('vVal').textContent = v.toFixed(2) + ' m/s';
-      document.getElementById('sVal').textContent = s.toFixed(2) + ' m';
-      document.getElementById('dispA').textContent = (a > 0 ? '+' : '') + a.toFixed(2) + ' m/s²';
-
-      updateSliderFills();
-      renderRoad(trackMax);
-      renderCharts(trackMax);
-      updateEquations(st.effectiveT);
-    }
-
-    function togglePlay() {
-      if (t >= tMax) {
-        t = 0;
-      }
-      running = !running;
-      const btn = document.getElementById('playBtn');
-      if (running) {
-        btn.textContent = '⏸️ বিরতি';
-        lastTs = performance.now();
-        requestAnimationFrame(loop);
-      } else {
-        btn.textContent = '▶️ যাত্রা শুরু';
-      }
-    }
-
-    function stepSim(dt) {
-      running = false;
-      document.getElementById('playBtn').textContent = '▶️ যাত্রা শুরু';
-      t = Math.min(tMax, Math.round((t + dt) * 100) / 100);
-      updateAll();
-    }
-
-    function resetSim() {
-      running = false;
-      document.getElementById('playBtn').textContent = '▶️ যাত্রা শুরু';
-      t = 0;
-      updateAll();
-    }
-
-    function loop(ts) {
-      if (!running) return;
-      const dt = Math.min((ts - lastTs) / 1000, 0.05);
-      lastTs = ts;
-      t = Math.min(tMax, t + dt);
-
-      const st = computeState(t);
-      if (t >= tMax || st.stoppedEarly) {
-        running = false;
-        document.getElementById('playBtn').textContent = '▶️ আবার চালাও';
-      }
-      updateAll();
-      if (running) requestAnimationFrame(loop);
-    }
-
-    function toggleQuizMode() {
-      quizActive = !quizActive;
-      const box = document.getElementById('quizBox');
-      const btn = document.getElementById('quizBtn');
-      if (quizActive) {
-        box.classList.add('active');
-        btn.classList.add('active');
-        btn.textContent = '❌ কুইজ বন্ধ করো';
-        generateQuiz();
-      } else {
-        box.classList.remove('active');
-        btn.classList.remove('active');
-        btn.textContent = '🎯 কুইজ মোড চালু করো';
-      }
-    }
-
-    function generateQuiz() {
-      const scenarios = [
-        { u: 0, a: 2, t: 4, ask: 's' },
-        { u: 2, a: 3, t: 4, ask: 'v' },
-        { u: 5, a: 2, t: 5, ask: 's' },
-        { u: 16, a: -2, t: 5, ask: 'v' },
-        { u: 10, a: 2, t: 6, ask: 's' },
-        { u: 0, a: 4, t: 3, ask: 'v' },
-      ];
-      const pick = scenarios[Math.floor(Math.random() * scenarios.length)];
-      const randExtra = Math.floor(Math.random() * 2);
-      const qU = pick.u + randExtra * 2;
-      const qA = pick.a;
-      const qT = pick.t;
-
-      quizProblem = { u: qU, a: qA, t: qT, ask: pick.ask };
-      document.getElementById('uSlide').value = qU;
-      document.getElementById('aSlide').value = qA;
-      document.getElementById('tMaxSlide').value = qT;
-      u = qU; a = qA; tMax = qT;
-      resetSim();
-
-      const promptEl = document.getElementById('quizPrompt');
-      if (pick.ask === 'v') {
-        quizProblem.expected = Math.max(0, qU + qA * qT);
-        promptEl.innerHTML = `🎯 কুইজ: একটি গাড়ি <b>u = ${qU} m/s</b> আদিবেগে ও <b>a = ${qA} m/s²</b> ত্বরণে <b>t = ${qT} s</b> চললে শেষ বেগ <b>v</b> (m/s) কত হবে?`;
-      } else {
-        quizProblem.expected = qU * qT + 0.5 * qA * qT * qT;
-        promptEl.innerHTML = `🎯 কুইজ: একটি গাড়ি <b>u = ${qU} m/s</b> আদিবেগে ও <b>a = ${qA} m/s²</b> ত্বরণে <b>t = ${qT} s</b> চললে মোট সরণ <b>s</b> (m) কত হবে?`;
-      }
-
-      document.getElementById('quizAnswer').value = '';
-      document.getElementById('quizFeedback').innerHTML = '';
-    }
-
-    function checkQuizAnswer() {
-      if (!quizProblem) return;
-      const val = parseFloat(document.getElementById('quizAnswer').value);
-      const fb = document.getElementById('quizFeedback');
-      if (Number.isNaN(val)) {
-        fb.innerHTML = '<span style="color:#fbbf24">দয়া করে একটি সংখ্যা লিখো।</span>';
-        return;
-      }
-
-      const exp = quizProblem.expected;
-      const unit = quizProblem.ask === 'v' ? 'm/s' : 'm';
-      if (Math.abs(val - exp) <= 0.2) {
-        fb.innerHTML = `<span style="color:#34d399">🎉 সঠিক উত্তর! (${exp.toFixed(1)} ${unit}) — নিচে গাড়িটি চালিয়ে প্রমাণ দেখানো হচ্ছে!</span>`;
-        t = 0;
-        running = true;
-        document.getElementById('playBtn').textContent = '⏸️ বিরতি';
-        lastTs = performance.now();
-        requestAnimationFrame(loop);
-      } else {
-        const hint = quizProblem.ask === 'v'
-          ? 'সূত্র: v = u + at ব্যবহার করো।'
-          : 'সূত্র: s = ut + ½at² ব্যবহার করো।';
-        fb.innerHTML = `<span style="color:#f87171">❌ উত্তর মেলেনি। ${hint}</span>`;
-      }
-    }
-
-    updateAll();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+renderQuiz(); fromHash();
+</script>
+</body></html>

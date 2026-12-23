@@ -1,989 +1,262 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>মুক্ত পতনে যান্ত্রিক শক্তির সংরক্ষণশীলতা ল্যাব</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; padding: 14px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-    .container { max-width: 720px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-    header { text-align: center; }
-    h1 { font-size: 1.15rem; color: #38bdf8; margin-bottom: 3px; }
-    p { font-size: 0.8rem; color: #94a3b8; }
-    .canvas-wrap { background: #1e293b; border-radius: 12px; border: 1px solid #334155; overflow: hidden; width: 100%; position: relative; }
-    svg { display: block; width: 100%; height: 210px; }
-    .controls { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .control-group { display: flex; flex-direction: column; gap: 4px; }
-    label { font-size: 0.75rem; color: #cbd5e1; display: flex; justify-content: space-between; font-weight: 700; }
-    .custom-range {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; outline: none;
-      background: linear-gradient(90deg, #38bdf8 var(--fill, 50%), #334155 var(--fill, 50%)); cursor: pointer;
-    }
-    .custom-range::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #38bdf8; border: 2px solid #fff; cursor: pointer;
-    }
-    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-    button { padding: 5px 12px; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #fff; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-    button.primary { background: #0284c7; border-color: #0284c7; }
-    button:hover { filter: brightness(1.15); }
-    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 8px 6px; text-align: center; }
-    .card .title { font-size: 0.62rem; color: #94a3b8; text-transform: uppercase; }
-    .card .val { font-size: 0.95rem; font-weight: 800; color: #38bdf8; }
-    .card.highlight { border-color: #10b981; background: #064e3b; }
-    .card.highlight .val { color: #6ee7b7; }
-    .readout { background: #1e293b; border-left: 3px solid #10b981; padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.8rem; color: #cbd5e1; }
-    @media(max-width: 600px) {
-      .controls { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    /* === PORI UNIFIED SIMULATOR THEME === */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-panel: #f8fafc;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-
-    body {
-      background: var(--pori-bg) !important;
-      color: var(--pori-ink) !important;
-      padding: 14px !important;
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif !important;
-      margin: 0 !important;
-      display: block !important;
-      min-height: auto !important;
-      line-height: 1.5 !important;
-    }
-
-    .container,
-    .caliper-card {
-      max-width: 920px !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      margin: 0 auto !important;
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 18px !important;
-      padding: 18px !important;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-
-    header {
-      text-align: left !important;
-    }
-
-    .eyebrow {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
-      color: var(--pori-indigo-ink) !important;
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      padding: 4px 10px !important;
-      border-radius: 999px !important;
-      margin-bottom: 6px !important;
-    }
-
-    header h1,
-    .caliper-card-title {
-      font-size: 1.24rem !important;
-      font-weight: 800 !important;
-      color: var(--pori-heading) !important;
-      margin: 0 0 4px !important;
-      line-height: 1.35 !important;
-    }
-
-    header p,
-    .subtitle,
-    .caliper-card-desc {
-      font-size: 0.84rem !important;
-      color: var(--pori-muted) !important;
-      line-height: 1.55 !important;
-      margin: 0 !important;
-    }
-
-    .badge {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-radius: 999px !important;
-      font-weight: 750 !important;
-    }
-
-    .canvas-wrap,
-    canvas,
-    #waveCanvas,
-    .chart-box {
-      background: #f8fbff !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 14px !important;
-      overflow: hidden !important;
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.03) !important;
-    }
-
-    .canvas-wrap svg,
-    .chart-box svg {
-      background: transparent !important;
-      max-width: 100% !important;
-    }
-
-    .chart-box {
-      padding: 12px !important;
-    }
-
-    .chart-title {
-      color: var(--pori-heading) !important;
-      font-weight: 800 !important;
-    }
-
-    .controls,
-    .control-panel {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 14px !important;
-      padding: 14px !important;
-      box-shadow: none !important;
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 14px !important;
-    }
-
-    .control-group {
-      min-width: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-    }
-
-    label,
-    .slider-label {
-      font-size: 0.82rem !important;
-      font-weight: 750 !important;
-      color: var(--pori-heading) !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 8px !important;
-    }
-
-    label b,
-    label span:last-child {
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .slider-container {
-      width: 100% !important;
-      padding: 0 !important;
-    }
-
-    .pori-stepper-row {
-      display: flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      width: 100% !important;
-    }
-
-        button.pori-step-btn {
-      width: 34px !important;
-      height: 34px !important;
-      min-width: 34px !important;
-      flex: 0 0 34px !important;
-      border-radius: 9px !important;
-      border: 1px solid var(--pori-border) !important;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-      color: #334155 !important;
-      font-size: 1.05rem !important;
-      font-weight: 800 !important;
-      line-height: 1 !important;
-      padding: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      user-select: none !important;
-      -webkit-tap-highlight-color: transparent !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff !important;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s !important;
-    }
-
-    button.pori-step-btn:hover {
-      background: var(--pori-indigo-soft) !important;
-      border-color: #4f46e5 !important;
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    button.pori-step-btn:active {
-      transform: scale(0.95);
-      background: #e0e7ff !important;
-    }
-
-    button.pori-step-btn:disabled {
-      opacity: 0.45 !important;
-      cursor: not-allowed !important;
-      pointer-events: none !important;
-    }
-
-    input[type="range"],
-    input[type="range"].custom-range,
-    input[type="range"].range {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      flex: 1 1 0% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 10px !important;
-      margin: 0 !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 999px !important;
-      outline: none !important;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff !important;
-      cursor: pointer !important;
-      background-color: #e2e8f0 !important;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%) !important;
-      background-position: 0 0, 0 0 !important;
-      background-size: var(--fill, 50%) 100%, 100% 100% !important;
-      background-repeat: no-repeat, no-repeat !important;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track,
-    input[type="range"].custom-range::-webkit-slider-runnable-track,
-    input[type="range"].range::-webkit-slider-runnable-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]::-moz-range-track,
-    input[type="range"].custom-range::-moz-range-track,
-    input[type="range"].range::-moz-range-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]:disabled,
-    input[type="range"].custom-range:disabled {
-      opacity: 0.5 !important;
-      cursor: not-allowed !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb,
-    input[type="range"].custom-range::-webkit-slider-thumb,
-    input[type="range"].range::-webkit-slider-thumb {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      margin-top: -7px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover,
-    input[type="range"].custom-range::-webkit-slider-thumb:hover,
-    input[type="range"].range::-webkit-slider-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active,
-    input[type="range"].custom-range::-webkit-slider-thumb:active,
-    input[type="range"].range::-webkit-slider-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    input[type="range"]::-moz-range-thumb,
-    input[type="range"].custom-range::-moz-range-thumb,
-    input[type="range"].range::-moz-range-thumb {
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-moz-range-thumb:hover,
-    input[type="range"].custom-range::-moz-range-thumb:hover,
-    input[type="range"].range::-moz-range-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-moz-range-thumb:active,
-    input[type="range"].custom-range::-moz-range-thumb:active,
-    input[type="range"].range::-moz-range-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    .slider-indicator-wrap {
-      padding: 0 42px !important;
-      margin-top: 4px !important;
-    }
-
-    .slider-tick {
-      background: #cbd5e1 !important;
-    }
-
-    .slider-tick.major {
-      background: #94a3b8 !important;
-    }
-
-    .slider-indicator-dot {
-      background: var(--pori-indigo) !important;
-      box-shadow: 0 0 5px rgba(79, 70, 229, 0.45) !important;
-    }
-
-    .slider-labels {
-      color: #64748b !important;
-    }
-
-    .btn-row,
-    .preset-row,
-    .mat-btn-row {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .action-bar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-    }
-
-    .action-bar .btn-row {
-      width: auto !important;
-      flex: 1 1 auto !important;
-    }
-
-    button:not(.pori-step-btn),
-    .preset-btn,
-    .action-btn,
-    .btn-step,
-    .mat-btn-row button {
-      background: #ffffff !important;
-      color: #334155 !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 999px !important;
-      padding: 6px 12px !important;
-      font-family: inherit !important;
-      font-size: 0.78rem !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      line-height: 1.3 !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
-    }
-
-    button:not(.pori-step-btn):hover,
-    .preset-btn:hover,
-    .action-btn:hover,
-    .mat-btn-row button:hover {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-hover) !important;
-      border-color: #a5b4fc !important;
-    }
-
-    button.active,
-    .preset-btn.active,
-    .mat-btn-row button.active {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22) !important;
-    }
-
-    button.primary,
-    .action-btn.primary {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2) !important;
-    }
-
-    button.primary:hover,
-    .action-btn.primary:hover {
-      background: var(--pori-indigo-hover) !important;
-      border-color: var(--pori-indigo-hover) !important;
-      color: #ffffff !important;
-    }
-
-    button.quiz-toggle {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border-color: var(--pori-indigo-border) !important;
-      border-radius: 10px !important;
-    }
-
-    button.quiz-toggle.active {
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-      border-color: #fca5a5 !important;
-      box-shadow: none !important;
-    }
-
-    select,
-    .select-custom {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 100% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 10px center !important;
-      background-size: 15px !important;
-      color: var(--pori-heading) !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 10px !important;
-      padding: 8px 34px 8px 12px !important;
-      font-size: 0.8rem !important;
-      font-weight: 700 !important;
-      outline: none !important;
-      cursor: pointer !important;
-    }
-
-    .grid,
-    .calc-grid {
-      gap: 10px !important;
-      margin: 0 !important;
-    }
-
-    .grid .card,
-    .calc-grid .calc-item {
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 12px !important;
-      padding: 10px !important;
-      box-shadow: none !important;
-      text-align: center !important;
-    }
-
-    .grid .card .title,
-    .calc-grid .calc-item .title {
-      color: var(--pori-muted) !important;
-      font-weight: 800 !important;
-    }
-
-    .grid .card .val,
-    .calc-grid .calc-item .value {
-      color: var(--pori-heading) !important;
-      font-weight: 900 !important;
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .grid .card.highlight,
-    .grid .card.accent,
-    .calc-grid .calc-item.highlight {
-      background: var(--pori-indigo-soft) !important;
-      border-color: var(--pori-indigo-border) !important;
-    }
-
-    .grid .card.highlight .val,
-    .grid .card.accent .val,
-    .calc-grid .calc-item.highlight .value {
-      color: var(--pori-indigo-ink) !important;
-    }
-
-    .grid .card.warm {
-      background: #fffbeb !important;
-      border-color: #fde68a !important;
-    }
-
-    .grid .card.warm .val {
-      color: #92400e !important;
-    }
-
-    .readout,
-    .info-card {
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-left: 4px solid var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      padding: 10px 14px !important;
-      color: #312e81 !important;
-      font-size: 0.84rem !important;
-      font-weight: 650 !important;
-      line-height: 1.55 !important;
-      text-align: left !important;
-    }
-
-    .readout.ok {
-      background: #ecfdf5 !important;
-      border-color: #a7f3d0 !important;
-      border-left: 4px solid #059669 !important;
-      color: #065f46 !important;
-    }
-
-    .readout.fail {
-      background: #fef2f2 !important;
-      border-color: #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      color: #991b1b !important;
-    }
-
-    .readout .formula-math {
-      color: var(--pori-indigo-hover) !important;
-      font-weight: 700 !important;
-    }
-
-    .readout p {
-      color: #334155 !important;
-    }
-
-    .balance-item {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 10px !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .warn {
-      background: #fef2f2 !important;
-      border: 1px solid #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      border-radius: 10px !important;
-      color: #991b1b !important;
-    }
-
-    .quiz-box {
-      background: #fffbeb !important;
-      border: 1px solid #fde68a !important;
-      border-radius: 12px !important;
-      color: #78350f !important;
-      margin: 0 !important;
-    }
-
-    .quiz-prompt {
-      color: #92400e !important;
-    }
-
-    .quiz-input {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border) !important;
-      color: var(--pori-ink) !important;
-    }
-
-    .eq-card {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-left: 3px solid var(--pori-indigo) !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .eq-card b {
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 8px !important; }
-      .container,
-      .caliper-card { padding: 14px !important; border-radius: 14px !important; gap: 10px !important; }
-      .controls,
-      .control-panel { grid-template-columns: 1fr !important; padding: 12px !important; }
-      .controls > .btn-row { grid-column: span 1 !important; }
-      .grid,
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      .charts-row,
-      .eq-grid,
-      .balance-box { grid-template-columns: 1fr !important; }
-    }
-    /* === END PORI UNIFIED SIMULATOR THEME === */
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>যান্ত্রিক শক্তির সংরক্ষণ</title>
+<style>
+/* Shared look of every lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.svgdefs{position:absolute;width:0;height:0;overflow:hidden}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;font-size:14px;fill:#12302c}
+svg .m{fill:#4b635f;font-size:13px}
+svg .b{font-weight:700}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.aF{fill:#ea580c;stroke:#9a3412;stroke-width:1.2;stroke-linejoin:round}.tF{fill:#b23c06!important;font-weight:700}
+.aV{fill:#2f74d0;stroke:#1c4587;stroke-width:1.2;stroke-linejoin:round}.tV{fill:#1d4f9e!important;font-weight:700}
+.aR{fill:#8b5cf6;stroke:#5b21b6;stroke-width:1.2;stroke-linejoin:round}.tR{fill:#5b21b6!important;font-weight:700}
+.aG{fill:#64748b;stroke:#334155;stroke-width:1.2;stroke-linejoin:round}.tG{fill:#334155!important;font-weight:700}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;margin:0 0 12px}
+.ro>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 2px;text-align:center;line-height:1.35}
+.ro span{display:block;font-size:13px;color:var(--mut)}
+.ro b{font-size:14px;color:var(--teal-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step .btn{min-width:44px;padding:8px 0;font-size:20px;line-height:1}
+.step .val{min-width:66px;text-align:center}
+.lead{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.row .btn{flex:1 1 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৪</div>
-      <h1>⚡ মুক্ত পতনে যান্ত্রিক শক্তির সংরক্ষণশীলতা ল্যাব</h1>
-      <p>উচ্চতা (<i>H</i>), বস্তুর ভর (<i>m</i>) ও পতন দূরত্ব (<i>x</i>) পরিবর্তন করো; গতিশক্তি ও বিভবশক্তির নিত্যতা (<i>E</i><sub>p</sub> + <i>E</i><sub>k</sub> = <i>E</i>) প্রত্যক্ষ করো।</p>
-    </header>
+<body><div class="wrap">
+<h1>যান্ত্রিক শক্তির সংরক্ষণ</h1>
+<svg class="svgdefs" aria-hidden="true"><defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ecf3"/><stop offset="1" stop-color="#f7fbfa"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4f3"/><stop offset="1" stop-color="#fbfdfc"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3ced6"/><stop offset=".22" stop-color="#f6f9fa"/><stop offset=".6" stop-color="#b3c0ca"/><stop offset="1" stop-color="#7f8f9c"/></linearGradient>
+<linearGradient id="gSteelH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c5ce"/><stop offset=".25" stop-color="#f7fafb"/><stop offset=".65" stop-color="#aebbc6"/><stop offset="1" stop-color="#768692"/></linearGradient>
+<linearGradient id="gBrassH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c79a3f"/><stop offset=".28" stop-color="#fbe7a8"/><stop offset=".65" stop-color="#d3a443"/><stop offset="1" stop-color="#8f6a1f"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecc38c"/><stop offset=".5" stop-color="#dba766"/><stop offset="1" stop-color="#b98044"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58a7a"/><stop offset=".35" stop-color="#dd5143"/><stop offset="1" stop-color="#a9322a"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbdf0"/><stop offset=".35" stop-color="#4682cc"/><stop offset="1" stop-color="#285a9b"/></linearGradient>
+<linearGradient id="gYel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbdc85"/><stop offset=".5" stop-color="#eeb43c"/><stop offset="1" stop-color="#bb7f14"/></linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcbb7"/><stop offset=".5" stop-color="#2f9a83"/><stop offset="1" stop-color="#176554"/></linearGradient>
+<linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf2"/><stop offset="1" stop-color="#3f9fcb"/></linearGradient>
+<linearGradient id="gHeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcb27c"/><stop offset="1" stop-color="#e2632b"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#d7eef2" stop-opacity=".35"/><stop offset="1" stop-color="#9cc3cc" stop-opacity=".55"/></linearGradient>
+<radialGradient id="gRub" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#7b838c"/><stop offset=".55" stop-color="#474e57"/><stop offset="1" stop-color="#2c3138"/></radialGradient>
+<radialGradient id="gHub" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#c4ced6"/><stop offset="1" stop-color="#83929e"/></radialGradient>
+<radialGradient id="gBall" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffd9cf"/><stop offset=".35" stop-color="#e76a58"/><stop offset="1" stop-color="#93291f"/></radialGradient>
+<radialGradient id="gBrassB" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff6d6"/><stop offset=".4" stop-color="#e2b34e"/><stop offset="1" stop-color="#86621b"/></radialGradient>
+<radialGradient id="gSh"><stop offset="0" stop-color="#1f3a36" stop-opacity=".38"/><stop offset=".6" stop-color="#1f3a36" stop-opacity=".16"/><stop offset="1" stop-color="#1f3a36" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="tabs" role="tablist" aria-label="ল্যাবের অংশ">
+  <button role="tab" data-lab-tab="pendulum">পেন্ডুলাম</button>
+  <button role="tab" data-lab-tab="fall">পড়ন্ত বল</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-pendulum">
+  <p class="lead">গোলকটি টেনে একপাশে তোলো, ছেড়ে দিলেই দুলবে। ডান পাশের স্তম্ভে শক্তির রূপবদল দেখো।</p>
+  <div class="card stage"><svg id="ns" viewBox="0 0 360 262" role="img" aria-label="দুলন্ত পেন্ডুলাম ও শক্তির স্তম্ভ" style="touch-action:pan-y"></svg></div>
+  <div class="row" style="margin-bottom:10px"><button class="btn pri" id="ngo">ছেড়ে দাও</button><button class="btn" id="nsl" aria-pressed="false">ধীর গতি</button><button class="btn" id="nair" aria-pressed="false">বাতাসের বাধা</button></div>
+  <div class="ro"><div><span>উচ্চতা h</span><b id="nh"></b></div><div><span>বেগ v</span><b id="nv"></b></div><div><span>মোট শক্তি</span><b id="ne"></b></div></div>
+  <p class="note" id="nn" role="status"></p>
+  <div class="card" style="padding-bottom:6px"><div class="ctl"><label for="nA">কত কোণে তুলবে</label><span class="val" id="nvA"></span></div><input type="range" id="nA" min="10" max="50" step="1" value="45"></div>
+</section>
+<section class="panel" id="p-fall">
+  <p class="lead">বল ছাড়ো, অথবা স্লাইডার টেনে যেকোনো উচ্চতায় থামিয়ে শক্তির ভাগ দেখো।</p>
+  <div class="card stage"><svg id="fs" viewBox="0 0 360 304" role="img" aria-label="উঁচু দালান থেকে পড়া বল ও শক্তির স্তম্ভ"></svg></div>
+  <div class="card" style="padding-bottom:6px"><div class="ctl"><label for="fx">ভূমি থেকে উচ্চতা h</label><span class="val" id="fvh"></span></div><input type="range" id="fx" min="0" max="1000" step="1" value="1000"></div>
+  <div class="row" style="margin-bottom:10px"><button class="btn pri" id="fgo">বল ছাড়ো</button><button class="btn" id="fhalf">ঠিক মাঝখানে</button><button class="btn" id="ftop">ওপরে তোলো</button></div>
+  <p class="note" id="fn" role="status"></p>
+  <div class="card"><div class="ctl"><span>ছাদের উচ্চতা H</span><span class="step"><button class="btn" id="fHm" aria-label="উচ্চতা কমাও">−</button><span class="val" id="fvH"></span><button class="btn" id="fHp" aria-label="উচ্চতা বাড়াও">+</button></span></div><div class="ctl" style="margin-top:8px"><span>বলের ভর m</span><span class="step"><button class="btn" id="fMm" aria-label="ভর কমাও">−</button><span class="val" id="fvM"></span><button class="btn" id="fMp" aria-label="ভর বাড়াও">+</button></span></div></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="btn-row">
-      <button class="primary" onclick="setPreset(50, 2, 0)">১. আদর্শ পতন (50m, 2kg)</button>
-      <button onclick="setPreset(100, 5, 0)">২. উঁচু টাওয়ার (100m, 5kg)</button>
-      <button onclick="setPreset(60, 2, 30)">৩. মাঝামাঝি বিন্দু (Ek = Ep)</button>
-      <button onclick="setPreset(50, 2, 48)">৪. ভূমি স্পর্শের প্রাক্কালে</button>
-      <button id="animBtn" onclick="togglePlay()">▶️ অ্যানিমেশন চালান</button>
-    </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'পেন্ডুলামের কোন অবস্থানে গতিশক্তি সবচেয়ে বেশি?', opts: ['সবচেয়ে নিচু অবস্থানে', 'সবচেয়ে উঁচু অবস্থানে', 'সব অবস্থানে সমান', 'মাঝামাঝি উচ্চতায়'], a: 0, why: 'সেখানে উচ্চতা সবচেয়ে কম, তাই বিভব শক্তির প্রায় সবটাই গতিশক্তি হয়ে গেছে; বেগও সর্বোচ্চ।' },
+  { q: '40 m উঁচু থেকে পড়া বলের গতিশক্তি ও বিভব শক্তি কত উচ্চতায় সমান হবে?', opts: ['20 m', '10 m', '30 m', '40 m'], a: 0, why: 'ঠিক অর্ধেক উচ্চতায় বিভব শক্তি অর্ধেক থাকে, বাকি অর্ধেক গতিশক্তি। বলের ভর যাই হোক।' },
+  { q: 'বাতাসের বাধায় পেন্ডুলামের দোল কমে আসে। হারানো যান্ত্রিক শক্তি কোথায় যায়?', opts: ['তাপ হয়ে ছড়িয়ে পড়ে', 'ধ্বংস হয়ে যায়', 'সুতায় জমা থাকে', 'গোলকের ভর বাড়ায়'], a: 0, why: 'শক্তি ধ্বংস হয় না, রূপ বদলায়। তাপ ধরলে মোট শক্তি একই থাকে।' },
+  { q: 'বাতাসের বাধা না থাকলে 2 kg ও 5 kg বল একই উচ্চতা থেকে পড়লে কোনটি বেশি বেগে মাটিতে পৌঁছাবে?', opts: ['দুটি সমান বেগে', '5 kg বলটি', '2 kg বলটি', 'উচ্চতা না জানলে বলা যায় না'], a: 0, why: 'mgh = ½mv² সমীকরণে দুই পাশের m কেটে যায়, থাকে v = √(2gh)।' },
+  { q: '2 kg বল 50 m ওপর থেকে পড়ে 30 m উচ্চতায় এলে গতিশক্তি কত? (g = 9.8 m/s²)', opts: ['392 J', '588 J', '980 J', '196 J'], a: 0, why: 'নেমেছে 20 m। গতিশক্তি = mg × 20 = 2 × 9.8 × 20 = 392 J। 588 J হলো তখনকার বিভব শক্তি।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
 
-    <div class="canvas-wrap">
-      <svg id="simSvg" viewBox="0 0 700 210"></svg>
-    </div>
+// ---- shared drawing and timing helpers ----
+const E = id => document.getElementById(id), G = 9.8;
+const setT = (id, t) => { const e = E(id); if (e.textContent !== t) e.textContent = t; };
+const fx = (n, d = 2) => (Math.abs(n) < 0.5 * 10 ** -d ? 0 : n).toFixed(d).replace('-', '−');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Runs sim(dt) in small fixed steps of real elapsed time while its tab is visible, then draw() once per frame.
+function ticker(tab, sim, draw, h = 1 / 240) {
+  let raf = 0, last = 0, on = false; const api = { run: false };
+  const loop = t => { raf = 0; if (!on || document.hidden || !api.run) { last = 0; return; }
+    let dt = last ? Math.min((t - last) / 1000, .25) : 0; last = t;
+    while (dt > 1e-9 && api.run) { const s = Math.min(dt, h); sim(s); dt -= s; }
+    draw(); if (api.run) raf = requestAnimationFrame(loop); else last = 0; };
+  const kick = () => { if (!raf && on && api.run && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
+  api.start = () => { api.run = true; kick(); }; api.stop = () => { api.run = false; };
+  document.addEventListener('labtab', e => { on = e.detail === tab; if (on) draw(); kick(); });
+  document.addEventListener('visibilitychange', kick);
+  return api;
+}
+function arrow(id, x, y, dx, dy, w = 5) {
+  const p = typeof id === 'string' ? E(id) : id, L = Math.hypot(dx, dy);
+  if (L < 2) { p.setAttribute('d', ''); return; }
+  const h = Math.min(13, L * .65), a = Math.min(w / 2, L * .2), b = Math.min(w * 1.45, L * .5);
+  p.setAttribute('d', `M0 ${-a}H${L - h}V${-b}L${L} 0L${L - h} ${b}V${a}H0Z`);
+  p.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`);
+}
+function springPath(x1, x2, y, n, r) { // side view of a coil spring: the slanted front halves of n turns
+  const a = Math.min(6, (x2 - x1) / 6), q = (x2 - x1 - 2 * a) / n; let d = `M${x1} ${y}h${a}L${x1 + a + q * .25} ${y - r}`;
+  for (let i = 0; i < n; i++) { const p = x1 + a + q * i; d += `L${p + q * .75} ${y + r}` + (i < n - 1 ? `L${p + q * 1.25} ${y - r}` : ''); }
+  return d + `L${x2 - a} ${y}H${x2}`;
+}
+const wheel = (x, y, r, cls = 'wh') => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gRub)" stroke="#23282e" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r * .62}" fill="url(#gHub)" stroke="#6b7a86" stroke-width="1"/><g transform="translate(${x} ${y})"><g class="${cls}" data-r="${r}" stroke="#6b7a86" stroke-width="1.6" stroke-linecap="round"><path d="M0 ${-r * .5}V${r * .5}M${-r * .5} 0H${r * .5}"/></g></g><circle cx="${x}" cy="${y}" r="${r * .18}" fill="#5c6a75"/>`;
+const weight = (x, y, w = 26, h = 11, lab) => `<rect x="${x - w / 2}" y="${y - h}" width="${w}" height="${h}" rx="2.5" fill="url(#gBrassH)" stroke="#7d5c1a" stroke-width="1.4"/><path d="M${x - w / 2 + 3} ${y - h + 2.2}h${w - 6}" stroke="#fff6d8" stroke-width="1.3" opacity=".8"/>`;
+const press = (sel, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(val)));
+function poly(pts) { return pts.length ? 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') : ''; }
 
-    <div class="controls">
-      <div class="control-group">
-        <label>প্রারম্ভিক উচ্চতা (H): <span id="hDisp" style="color:#4f46e5">50.0 m</span></label>
-        <input id="hSlide" class="custom-range" type="range" min="20" max="100" value="50" step="5" oninput="onH(this.value)">
-      </div>
-      <div class="control-group">
-        <label>বস্তুর ভর (m): <span id="mDisp" style="color:#4f46e5">2.0 kg</span></label>
-        <input id="mSlide" class="custom-range" type="range" min="1" max="10" value="2" step="0.5" oninput="onM(this.value)">
-      </div>
-      <div class="control-group" style="grid-column: 1 / -1">
-        <label>পতন দূরত্ব (x): <span id="xDisp" style="color:#4f46e5">0.0 m</span> (ভূমি থেকে উচ্চতা h = <span id="currHDisp" style="color:#10b981">50.0 m</span>)</label>
-        <input id="xSlide" class="custom-range" type="range" min="0" max="50" value="0" step="0.5" oninput="onX(this.value)">
-      </div>
-    </div>
+// ---- this lab ----
+const bar3 = (x, y, w, h, g, st) => h < .4 ? '' : `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="url(#${g})" stroke="${st}" stroke-width="1.300"/>`;
+// Stacked energy column: heat (bottom), kinetic, potential. The dashed line is the starting total.
+function column(x, y, H, w, V, T, Q, tot) {
+  const k = H / tot, q = Q * k, t = T * k, v = V * k; let s = `<rect x="${x - 3}" y="${y - H - 3}" width="${w + 6}" height="${H + 6}" rx="4" fill="#fff" stroke="#9fb3af" stroke-width="1.500"/>`;
+  s += bar3(x, y, w, q, 'gSteel', '#64748b') + bar3(x, y - q, w, t, 'gBlue', '#1f4a80') + bar3(x, y - q - t, w, v, 'gGreen', '#176554');
+  return s + `<path d="M${x - 9} ${y - H}h${w + 18}" stroke="#12302c" stroke-width="1.800" stroke-dasharray="5 3"/>`;
+}
+// ---- tab 1: pendulum, L = 1.6 m, m = 1 kg, RK4 ----
+const n = { th: Math.PI / 4, w: 0, L: 1.6, m: 1, slow: false, air: false, A: 45, E0: 0, held: true }, PXM = 96, OX = 140, OY = 36, LP = 1.6 * PXM;
+const nV = () => n.m * G * n.L * (1 - Math.cos(n.th)), nT = () => .5 * n.m * (n.L * n.w) ** 2;
+E('ns').innerHTML = `<rect width="360" height="262" fill="url(#gWall)"/><path d="M0 238h360v24H0z" fill="url(#gWood)" stroke="#8a5c2c" stroke-width="1.500"/><path d="M0 250q90 5 180 0t180 0" stroke="#a9713a" fill="none"/>
+  <g><ellipse cx="34" cy="239" rx="34" ry="4" fill="url(#gSh)"/><rect x="6" y="228" width="56" height="10" rx="3" fill="url(#gSteel)" stroke="#5c6a75" stroke-width="1.500"/><rect x="17" y="14" width="8" height="215" fill="url(#gSteelH)" stroke="#5c6a75" stroke-width="1.300"/><rect x="12" y="26" width="136" height="7" rx="3" fill="url(#gSteel)" stroke="#5c6a75" stroke-width="1.300"/><rect x="11" y="21" width="20" height="17" rx="3" fill="url(#gBrassH)" stroke="#7d5c1a" stroke-width="1.400"/><circle cx="${OX}" cy="${OY - 1}" r="4.500" fill="url(#gBrassB)" stroke="#7d5c1a" stroke-width="1.300"/></g>
+  <path id="narc" fill="none" stroke="#8fb5ad" stroke-width="1.600" stroke-dasharray="5 4"/><path d="M44 ${OY + LP}H252" stroke="#5f8f85" stroke-width="1.300" stroke-dasharray="3 3"/><path id="nhl" stroke="#0f766e" stroke-width="1.800"/><text id="nht" class="b halo" style="fill:#115e59"></text>
+  <ellipse id="nsh" cy="239" rx="20" ry="4" fill="url(#gSh)"/><path id="nst" stroke="#4b4334" stroke-width="1.600"/><g id="nb" style="cursor:grab"><circle r="30" fill="transparent"/><path d="M-3 -21h6v6h-6z" fill="url(#gBrassH)" stroke="#7d5c1a"/><circle r="16" fill="url(#gBall)" stroke="#7a221a" stroke-width="1.800"/><ellipse cx="-5.500" cy="-6.500" rx="4.500" ry="3" fill="#fff" opacity=".75" transform="rotate(-35 -5.500 -6.500)"/></g><path id="nva" class="aV"/>
+  <g id="ncol"></g><text x="318" y="20" text-anchor="middle" class="m">শুরুর মোট</text><g id="nlab"></g>`;
+function nDraw() {
+  const s = Math.sin(n.th), c = Math.cos(n.th), x = OX + LP * s, y = OY + LP * c, V = nV(), T = nT(), Q = Math.max(0, n.E0 - V - T), a = n.A * Math.PI / 180;
+  E('narc').setAttribute('d', `M${OX - LP * Math.sin(a)} ${OY + LP * Math.cos(a)}A${LP} ${LP} 0 0 0 ${OX + LP * Math.sin(a)} ${OY + LP * Math.cos(a)}`);
+  E('nst').setAttribute('d', `M${OX} ${OY}L${x - 18 * s} ${y - 18 * c}`); E('nb').setAttribute('transform', `translate(${x} ${y}) rotate(${-n.th * 57.2958})`); E('nsh').setAttribute('cx', x);
+  const v = n.L * n.w, h = n.L * (1 - c), hy = OY + LP; E('nhl').setAttribute('d', hy - y > 9 ? `M${x} ${y}V${hy}M${x - 4} ${hy}h8` : ''); const ht = E('nht'), big = hy - y > 34; ht.setAttribute('x', x + (s > 0 ? -7 : 7)); ht.setAttribute('text-anchor', s > 0 ? 'end' : 'start'); ht.setAttribute('y', hy - 6); setT('nht', big ? 'h' : '');
+  arrow('nva', x, y, v * 17 * c, -v * 17 * s, 6);
+  E('ncol').innerHTML = column(296, 226, 190, 44, V, T, Q, n.E0); const k = 190 / n.E0; let l = '';
+  const yv = 226 - (Q + T + V / 2) * k + 5, yt = 226 - (Q + T / 2) * k + 5, yq = 226 - Q / 2 * k + 5; const sm = 15 / k;
+  if (V > sm) l += `<text x="318" y="${yv}" text-anchor="middle" class="b" style="fill:#fff">V</text>`; if (T > sm) l += `<text x="318" y="${yt}" text-anchor="middle" class="b" style="fill:#fff">T</text>`; if (Q > sm) l += `<text x="318" y="${yq}" text-anchor="middle" class="b">তাপ</text>`;
+  E('nlab').innerHTML = l;
+  setT('nh', fx(h) + ' m'); setT('nv', fx(Math.abs(v)) + ' m/s'); setT('ne', fx(V + T + Q, 1) + ' J'); setT('nvA', n.A + '°'); setT('ngo', nt.run ? 'থামাও' : n.held ? 'ছেড়ে দাও' : 'চালিয়ে যাও');
+  let w = `<span class="eq"><b style="color:#176554">V</b> (বিভব) = mgh = ${fx(V, 1)} J, <b style="color:#285a9b">T</b> (গতি) = ½mv² = ${fx(T, 1)} J${n.air || Q > .05 ? `, তাপ = ${fx(Q, 1)} J` : ''}</span><br>`;
+  w += n.held ? 'গোলক স্থির, সব শক্তি বিভব শক্তি। ছাড়লে কোথায় সবচেয়ে জোরে ছুটবে?' : n.air ? 'দোল ছোট হচ্ছে: যান্ত্রিক শক্তি কমে তাপ হচ্ছে, তবু তিনটির যোগফল একই।' : 'V যত কমে T ঠিক তত বাড়ে, তাই স্তম্ভের মোট উচ্চতা বদলায় না। গোলক দুই পাশে সমান উঁচুতে ওঠে।';
+  if (E('nn').dataset.h !== w) { E('nn').innerHTML = w; E('nn').dataset.h = w; }
+}
+const nt = ticker('pendulum', dt0 => { const dt = n.slow ? dt0 * .25 : dt0, b = n.air ? .22 : 0, f = (th, w) => -G / n.L * Math.sin(th) - b * w;
+  const k1 = n.w, l1 = f(n.th, n.w), k2 = n.w + l1 * dt / 2, l2 = f(n.th + k1 * dt / 2, k2), k3 = n.w + l2 * dt / 2, l3 = f(n.th + k2 * dt / 2, k3), k4 = n.w + l3 * dt, l4 = f(n.th + k3 * dt, k4);
+  n.th += (k1 + 2 * k2 + 2 * k3 + k4) * dt / 6; n.w += (l1 + 2 * l2 + 2 * l3 + l4) * dt / 6; }, nDraw);
+function nSet(deg) { nt.stop(); n.th = deg * Math.PI / 180; n.A = Math.round(Math.abs(deg)); n.w = 0; n.held = true; n.E0 = nV(); E('nA').value = n.A; nDraw(); }
+E('ngo').onclick = () => { if (nt.run) nt.stop(); else { n.held = false; nt.start(); } nDraw(); };
+E('nA').oninput = e => nSet(+e.target.value);
+E('nsl').onclick = () => { n.slow = !n.slow; E('nsl').setAttribute('aria-pressed', n.slow); };
+E('nair').onclick = () => { n.air = !n.air; E('nair').setAttribute('aria-pressed', n.air); if (!n.air) nSet(n.A); else nDraw(); };
+{ const sv = E('ns'); let drag = false; const at = e => { const r = sv.getBoundingClientRect(), k = 360 / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  const mv = e => { const [x, y] = at(e); let d = Math.atan2(x - OX, y - OY) * 57.2958; d = Math.sign(d || 1) * clamp(Math.abs(d), 10, 50); nSet(d); };
+  E('nb').addEventListener('pointerdown', e => { drag = true; sv.setPointerCapture(e.pointerId); mv(e); e.preventDefault(); });
+  sv.addEventListener('pointermove', e => { if (drag) mv(e); }); const up = () => { if (drag) { drag = false; n.held = false; nt.start(); nDraw(); } }; sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
+  sv.addEventListener('touchstart', e => { if (e.target.closest('#nb')) e.preventDefault(); }, { passive: false }); }
 
-    <div class="grid">
-      <div class="card"><div class="title">উচ্চতা (h)</div><div class="val" id="valH">50.0 m</div></div>
-      <div class="card"><div class="title">বেগ (v)</div><div class="val" id="valV">0.0 m/s</div></div>
-      <div class="card"><div class="title">বিভবশক্তি (Ep)</div><div class="val" id="valEp">980 J</div></div>
-      <div class="card"><div class="title">গতিশক্তি (Ek)</div><div class="val" id="valEk">0 J</div></div>
-      <div class="card highlight"><div class="title">মোট শক্তি (E)</div><div class="val" id="valE">980 J</div></div>
-    </div>
+// ---- tab 2: ball dropped from a roof ----
+const f = { H: 50, m: 2, x: 0, t: 0, tr: [] }, FY = 270, FH = 226; // ground y, roof height in px (scale changes with H)
+function fBuild() {
+  const top = FY - FH, fl = Math.max(4, Math.round(f.H / 6.5)), fh = FH / fl; let w = '';
+  for (let i = 0; i < fl; i++) { const y = top + i * fh; w += `<path d="M16 ${y + fh}h74" stroke="#a9654a" stroke-width="1.500"/>`; if (i < fl - 1) for (const x of [24, 58]) w += `<rect x="${x}" y="${y + fh * .22}" width="23" height="${fh * .52}" rx="1.500" fill="#bfe0ee" stroke="#7c4a34" stroke-width="1.300"/><path d="M${x + 11.500} ${y + fh * .22}v${fh * .52}" stroke="#7c4a34"/><path d="M${x + 3} ${y + fh * .22 + fh * .3}l6 ${-fh * .22}" stroke="#fff" stroke-width="1.800" opacity=".8"/>`; }
+  let sc = ''; for (let i = 0; i <= 5; i++) { const y = FY - FH * i / 5; sc += `<path d="M128 ${y}h8" stroke="#4b635f" stroke-width="1.500"/><text x="124" y="${y + 5}" text-anchor="end" class="m halo">${+(f.H * i / 5).toFixed(1)}</text>`; }
+  E('fs').innerHTML = `<rect width="360" height="304" fill="url(#gSky)"/><path d="M0 238q60 -26 130 -8t130 -2t100 4v40H0z" fill="#cfe5dc"/><path d="M0 ${FY}h360v34H0z" fill="#a9d0bc" stroke="#6ea58a" stroke-width="1.500"/><path d="M0 ${FY + 9}h360" stroke="#8fbfa6" stroke-width="2"/>
+  <ellipse cx="60" cy="${FY + 1}" rx="58" ry="5" fill="url(#gSh)"/><rect x="16" y="${top}" width="74" height="${FH}" fill="#e2a98e" stroke="#8a4f37" stroke-width="1.800"/><path d="M18 ${top}v${FH}" stroke="#f5d3c2" stroke-width="3"/><path d="M82 ${top}h8v${FH}h-8z" fill="#8a4f37" opacity=".22"/>${w}<rect x="42" y="${FY - fh * .74}" width="20" height="${fh * .74}" fill="#7c4a34" stroke="#55301f"/><path d="M10 ${top - 5}h98v6H10z" fill="url(#gSteel)" stroke="#5c6a75" stroke-width="1.300"/><path d="M14 ${top - 5}v-9h66v9M36 ${top - 14}v9M58 ${top - 14}v9" fill="none" stroke="#5c6a75" stroke-width="1.600"/>
+  <path d="M136 ${top}V${FY}" stroke="#4b635f" stroke-width="1.500"/>${sc}<text x="140" y="${top - 14}" class="m halo" text-anchor="middle">মিটার</text>
+  <path d="M136 ${FY - FH / 2}H214" stroke="#b45309" stroke-width="1.400" stroke-dasharray="4 3"/><g id="ftr"></g><ellipse id="fsh" cx="166" cy="${FY + 3}" ry="4" fill="url(#gSh)"/><g id="fb"></g><path id="fva" class="aV"/><text id="fvt" class="tV halo"></text>
+  <g id="fcol"></g><text x="276" y="26" text-anchor="middle" class="m">মোট</text><g id="flab"></g>`;
+}
+function fDraw() {
+  const k = FH / f.H, r = 7 + f.m * .7, y = FY - (f.H - f.x) * k, h = f.H - f.x, v = Math.sqrt(2 * G * f.x), V = f.m * G * h, T = f.m * G * f.x, tot = V + T;
+  E('fb').innerHTML = `<circle cx="166" cy="${y - r}" r="${r}" fill="url(#gBall)" stroke="#7a221a" stroke-width="1.700"/><ellipse cx="${166 - r * .35}" cy="${y - r * 1.4}" rx="${r * .28}" ry="${r * .18}" fill="#fff" opacity=".8"/>`; E('fsh').setAttribute('rx', 8 + 12 * (1 - h / f.H) + r * .3);
+  E('ftr').innerHTML = f.tr.map(x => `<circle cx="166" cy="${FY - (f.H - x) * k - r}" r="${r}" fill="none" stroke="#e76a58" stroke-width="1.300" opacity=".5"/>`).join('');
+  arrow('fva', 166, y - r, 0, v * 1.5, 6); const vt = E('fvt'); vt.setAttribute('x', 182); vt.setAttribute('y', clamp(y - r + v * .75 + 5, 40, FY - 4)); setT('fvt', v > .05 ? fx(v, 1) + ' m/s' : '');
+  E('fcol').innerHTML = column(254, FY - 4, 218, 44, V, T, 0, tot); const q = 218 / tot; let l = ''; const lab = (yy, a, b, c) => { l += `<text x="308" y="${yy}" class="b" style="fill:${c}">${a}</text><text x="308" y="${yy + 18}" class="m">${b}</text>`; };
+  if (V * q > 34) lab(FY - 4 - (T + V / 2) * q - 3, 'বিভব', fx(V, 0) + ' J', '#176554'); if (T * q > 34) lab(FY - 4 - T / 2 * q - 3, 'গতি', fx(T, 0) + ' J', '#285a9b'); E('flab').innerHTML = l;
+  setT('fvh', fx(h, 1) + ' m'); E('fx').value = Math.round(h / f.H * 1000); setT('fvH', f.H + ' m'); setT('fvM', f.m + ' kg'); setT('fgo', ft.run ? 'থামাও' : 'বল ছাড়ো');
+  const eq = `<span class="eq">V = mgh = ${f.m} × 9.8 × ${fx(h)} = ${fx(V, 0)} J<br>T = ½mv² = ½ × ${f.m} × ${fx(v)}² = ${fx(T, 0)} J<br>মোট = ${fx(tot, 0)} J</span>`;
+  const w = f.x < .01 * f.H ? '<br>ওপরে সব শক্তিই বিভব শক্তি।' : h < .01 * f.H ? '<br>ভূমির ঠিক ওপরে সব শক্তিই গতিশক্তি। আঘাতের পরে তা তাপ ও শব্দ হয়ে যাবে।' : Math.abs(h / f.H - .5) < .006 ? '<br><b>ঠিক অর্ধেক উচ্চতায় দুটি সমান।</b> ভর বা H বদলে দেখো, এটি বদলায় না।' : `<br>${fx(f.x, 1)} m নেমেছে; যতটুকু বিভব শক্তি কমেছে ততটুকুই গতিশক্তি হয়েছে।`;
+  const hh = eq + w; if (E('fn').dataset.h !== hh) { E('fn').innerHTML = hh; E('fn').dataset.h = hh; }
+}
+const ft = ticker('fall', dt => { const o = Math.floor(f.t / .5); f.t += dt; f.x = Math.min(f.H, G * f.t * f.t / 2); if (Math.floor(f.t / .5) > o && f.x < f.H) f.tr.push(f.x); if (f.x >= f.H) ft.stop(); }, fDraw);
+const fTo = x => { ft.stop(); f.x = clamp(x, 0, f.H); f.t = Math.sqrt(2 * f.x / G); f.tr = []; fDraw(); };
+E('fgo').onclick = () => { if (ft.run) { ft.stop(); fDraw(); return; } if (f.x >= f.H) fTo(0); if (reduced) fTo(f.H); else { ft.start(); fDraw(); } };
+E('fx').oninput = e => fTo(f.H * (1 - e.target.value / 1000)); E('fhalf').onclick = () => fTo(f.H / 2); E('ftop').onclick = () => fTo(0);
+const fP = (H, m) => { f.H = clamp(H, 20, 100); f.m = clamp(m, 1, 10); fBuild(); fTo(0); };
+E('fHm').onclick = () => fP(f.H - 10, f.m); E('fHp').onclick = () => fP(f.H + 10, f.m); E('fMm').onclick = () => fP(f.H, f.m - 1); E('fMp').onclick = () => fP(f.H, f.m + 1);
+nSet(45); fBuild(); fDraw();
 
-    <div class="readout" id="readout">
-      মোট যান্ত্রিক শক্তি E = Ep + Ek = 980.0 J + 0.0 J = 980.0 J (ধ্রুবক)
-    </div>
-  </div>
-
-  <script>
-    const g = 9.8;
-    let H = 50.0;
-    let m = 2.0;
-    let x = 0.0;
-    let animRunning = false;
-    let animTimer = null;
-
-    function render() {
-      const svg = document.getElementById('simSvg');
-      const groundY = 180;
-      const topY = 30;
-      const usableH = groundY - topY; // 150px
-      const ballY = topY + (x / H) * usableH;
-      const h = H - x;
-      const v = Math.sqrt(2 * g * x);
-      const Ep = m * g * h;
-      const Ek = 0.5 * m * v * v;
-      const E = Ep + Ek;
-
-      // Bar chart scaling
-      const maxBarH = 120;
-      const epBarH = E > 0 ? (Ep / E) * maxBarH : 0;
-      const ekBarH = E > 0 ? (Ek / E) * maxBarH : 0;
-      const eBarH = maxBarH;
-
-      svg.innerHTML = `
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f8fbff"/>
-            <stop offset="100%" stop-color="#eef2ff"/>
-          </linearGradient>
-          <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e2e8f0"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-          <radialGradient id="ballGrad" cx="35%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#67e8f9"/>
-            <stop offset="60%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#0369a1"/>
-          </radialGradient>
-        </defs>
-
-        <!-- Sky Background -->
-        <rect x="0" y="0" width="700" height="210" fill="url(#skyGrad)"/>
-
-        <!-- Ground Line -->
-        <rect x="0" y="${groundY}" width="700" height="30" fill="url(#groundGrad)"/>
-        <line x1="0" y1="${groundY}" x2="700" y2="${groundY}" stroke="#94a3b8" stroke-width="2"/>
-        <text x="75" y="198" fill="#475569" font-size="11" font-weight="700">ভূমি (Ground, h = 0)</text>
-
-        <!-- Tower & Vertical Height Scale -->
-        <rect x="60" y="${topY}" width="16" height="${usableH}" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
-        <line x1="76" y1="${topY}" x2="150" y2="${topY}" stroke="#64748b" stroke-dasharray="3,3"/>
-        <text x="155" y="${topY + 4}" fill="#0369a1" font-size="10" font-weight="700">শীর্ষবিন্দু H = ${H.toFixed(0)}m</text>
-
-        <!-- Current Height Indicator -->
-        <line x1="50" y1="${ballY}" x2="160" y2="${ballY}" stroke="#0284c7" stroke-dasharray="2,2"/>
-        <text x="165" y="${ballY + 4}" fill="#334155" font-size="10" font-weight="700">h = ${h.toFixed(1)}m (পতন x = ${x.toFixed(1)}m)</text>
-
-        <!-- Falling Ball -->
-        <circle cx="110" cy="${ballY}" r="12" fill="url(#ballGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
-        <text x="110" y="${ballY + 4}" fill="#082f49" font-size="9" font-weight="800" text-anchor="middle">${m.toFixed(0)}kg</text>
-
-        <!-- Velocity Vector Arrow -->
-        ${v > 0.5 ? `
-          <line x1="110" y1="${ballY + 12}" x2="110" y2="${Math.min(groundY, ballY + 12 + Math.min(v * 1.5, 40))}" stroke="#f97316" stroke-width="2.5" marker-end="url(#arrow)"/>
-          <text x="126" y="${ballY + 24}" fill="#c2410c" font-size="9" font-weight="800">v = ${v.toFixed(1)}m/s</text>
-        ` : ''}
-
-        <!-- Energy Bar Chart Panel -->
-        <rect x="360" y="20" width="320" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-        <text x="520" y="38" fill="#1e293b" font-size="11" font-weight="800" text-anchor="middle">📊 শক্তির নিত্যতা বার-চার্ট (Joules)</text>
-
-        <!-- Baseline -->
-        <line x1="390" y1="145" x2="650" y2="145" stroke="#cbd5e1" stroke-width="1"/>
-
-        <!-- Ep Bar (Blue) -->
-        <rect x="410" y="${145 - epBarH}" width="45" height="${epBarH}" fill="#0284c7" rx="3"/>
-        <text x="432" y="160" fill="#0369a1" font-size="10" font-weight="800" text-anchor="middle">Ep</text>
-        <text x="432" y="${Math.max(48, 140 - epBarH)}" fill="#0369a1" font-size="9" font-weight="700" text-anchor="middle">${Math.round(Ep)}J</text>
-
-        <!-- Ek Bar (Orange) -->
-        <rect x="495" y="${145 - ekBarH}" width="45" height="${ekBarH}" fill="#f97316" rx="3"/>
-        <text x="517" y="160" fill="#c2410c" font-size="10" font-weight="800" text-anchor="middle">Ek</text>
-        <text x="517" y="${Math.max(48, 140 - ekBarH)}" fill="#c2410c" font-size="9" font-weight="700" text-anchor="middle">${Math.round(Ek)}J</text>
-
-        <!-- Total Energy Bar (Green) -->
-        <rect x="580" y="${145 - eBarH}" width="45" height="${eBarH}" fill="#10b981" rx="3"/>
-        <text x="602" y="160" fill="#047857" font-size="10" font-weight="800" text-anchor="middle">E (মোট)</text>
-        <text x="602" y="${140 - eBarH}" fill="#047857" font-size="9" font-weight="800" text-anchor="middle">${Math.round(E)}J</text>
-      `;
-    }
-
-    function update() {
-      const h = H - x;
-      const v = Math.sqrt(2 * g * x);
-      const Ep = m * g * h;
-      const Ek = 0.5 * m * v * v;
-      const E = Ep + Ek;
-
-      document.getElementById('hDisp').innerText = H.toFixed(1) + ' m';
-      document.getElementById('mDisp').innerText = m.toFixed(1) + ' kg';
-      document.getElementById('xDisp').innerText = x.toFixed(1) + ' m';
-      document.getElementById('currHDisp').innerText = h.toFixed(1) + ' m';
-
-      document.getElementById('valH').innerText = h.toFixed(1) + ' m';
-      document.getElementById('valV').innerText = v.toFixed(1) + ' m/s';
-      document.getElementById('valEp').innerText = Math.round(Ep) + ' J';
-      document.getElementById('valEk').innerText = Math.round(Ek) + ' J';
-      document.getElementById('valE').innerText = Math.round(E) + ' J';
-
-      document.getElementById('hSlide').style.setProperty('--fill', ((H - 20) / 80 * 100) + '%');
-      document.getElementById('mSlide').style.setProperty('--fill', ((m - 1) / 9 * 100) + '%');
-      document.getElementById('xSlide').max = H;
-      document.getElementById('xSlide').style.setProperty('--fill', (x / H * 100) + '%');
-
-      document.getElementById('readout').innerText =
-        'মোট যান্ত্রিক শক্তি E = Ep + Ek = ' + Ep.toFixed(1) + ' J + ' + Ek.toFixed(1) + ' J = ' + E.toFixed(1) + ' J (সর্বদা ধ্রুবক)';
-
-      render();
-    }
-
-    function onH(val) {
-      H = parseFloat(val);
-      if (x > H) x = H;
-      update();
-    }
-
-    function onM(val) {
-      m = parseFloat(val);
-      update();
-    }
-
-    function onX(val) {
-      x = parseFloat(val);
-      update();
-    }
-
-    function setPreset(hVal, mVal, xVal) {
-      H = hVal;
-      m = mVal;
-      x = xVal;
-      document.getElementById('hSlide').value = H;
-      document.getElementById('mSlide').value = m;
-      document.getElementById('xSlide').value = x;
-      stopAnim();
-      update();
-    }
-
-    function stopAnim() {
-      if (animTimer) {
-        clearInterval(animTimer);
-        animTimer = null;
-      }
-      animRunning = false;
-      document.getElementById('animBtn').innerText = '▶️ অ্যানিমেশন চালান';
-    }
-
-    function togglePlay() {
-      if (animRunning) {
-        stopAnim();
-      } else {
-        if (x >= H) x = 0;
-        animRunning = true;
-        document.getElementById('animBtn').innerText = '⏸️ বিরতি দিন';
-        animTimer = setInterval(() => {
-          x += 0.8;
-          if (x >= H) {
-            x = H;
-            stopAnim();
-          }
-          document.getElementById('xSlide').value = x;
-          update();
-        }, 30);
-      }
-    }
-
-    update();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+renderQuiz(); fromHash();
+</script>
+</body></html>

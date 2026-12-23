@@ -1,624 +1,349 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সলিনয়েড, তড়িৎচুম্বক ও DC মোটর ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    h1 { margin: 0; font-size: 1.35rem; color: var(--pori-heading); }
-    .sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--pori-muted); }
-    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .ctrl { margin-bottom: 14px; }
-    .ctrl:last-child { margin-bottom: 0; }
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-    .ctrl label span.val { color: var(--pori-indigo); font-variant-numeric: tabular-nums; }
-    select.ctrl-select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-indigo) var(--fill, 50%), #e2e8f0 var(--fill, 50%));
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-    }
-    .stage {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 10px;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-    .calc-item .title { font-size: 0.72rem; font-weight: 800; color: var(--pori-muted); margin-bottom: 4px; }
-    .calc-item .value { font-size: 0.96rem; font-weight: 900; color: var(--pori-heading); font-variant-numeric: tabular-nums; }
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: #312e81;
-      font-weight: 600;
-    }
-
-    /* === PORI LIGHT CONTROL & MOBILE POLISH === */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    .pori-step-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-    input[type="range"],
-    .pori-stepper-row input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 0%;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 50%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout > :not(.panel) { order: 1; min-width: 0; }
-      .layout > .panel { order: 2; }
-    }
-    /* === END PORI LIGHT CONTROL & MOBILE POLISH === */
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>চৌম্বক ক্ষেত্র, তাড়িতচুম্বক ও মোটর ল্যাব</title>
+<style>
+/* Shared look of every poRi lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* physics labs */
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .btn{flex:1 1 auto}
+.btn.good{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}.btn.wrong{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:center}.ctl label{font-weight:600;font-size:14px}.ctl .val{min-width:58px;text-align:right}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0 0}.read div{border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:13px;color:var(--mut);line-height:1.45}.read b{display:block;font-size:16px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.stage text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif}
+.warn{background:var(--warn-l);color:#7a3d05;border-radius:10px;padding:9px 12px;font-size:14px}
+[data-tap]{cursor:pointer}
+</style>
 </head>
-<body>
-  <div class="app">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ১২</div>
-        <h1>সলিনয়েড, তড়িৎচুম্বক ও DC মোটর ল্যাব</h1>
-        <p class="sub">কয়েলের পাকসংখ্যা (N), প্রবাহ (I), প্রবাহের দিক এবং নরম লোহার কোর বদলে তড়িৎচুম্বকের মেরু ও DC মোটরের ঘূর্ণন পর্যবেক্ষণ করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" data-mode="electromagnet" data-n="350" data-i="6" data-core="iron" data-dir="1">শক্তিশালী ক্রেন (লোহা)</button>
-        <button class="preset" data-mode="electromagnet" data-n="150" data-i="2" data-core="air" data-dir="1">বায়ু কোর সলিনয়েড</button>
-        <button class="preset" data-mode="motor" data-n="300" data-i="5" data-core="iron" data-dir="1">DC মোটর (ডানাবর্ত)</button>
-        <button class="preset" data-mode="motor" data-n="300" data-i="5" data-core="iron" data-dir="-1">DC মোটর (বিপরীত প্রবাহ)</button>
-      </div>
-    </div>
+<body><div class="wrap">
+<h1>চৌম্বক ক্ষেত্র, তাড়িতচুম্বক ও মোটর ল্যাব</h1>
+<div class="tabs" role="tablist">
+<button role="tab" data-lab-tab="field">বলরেখা</button>
+  <button role="tab" data-lab-tab="magnet">প্রবাহ থেকে চুম্বক</button>
+  <button role="tab" data-lab-tab="motor">বল ও মোটর</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-field">
+<div class="card stage"><svg id="fd" viewBox="0 0 360 330" role="img" aria-label="দণ্ড চুম্বক, বলরেখা ও সরানো যায় এমন কম্পাস" style="touch-action:pan-y"></svg></div>
+<div class="card"><p>কম্পাসটি আঙুল দিয়ে টেনে সরাও। লাল মাথাটি কাঁটার N মেরু।</p>
+<div class="seg" id="fMode"><button class="btn" data-v="one">একটি চুম্বক</button><button class="btn" data-v="ns">N-এর সামনে S</button><button class="btn" data-v="nn">N-এর সামনে N</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="fLine" aria-pressed="true">বলরেখা</button><button class="btn" id="fIron" aria-pressed="false">লোহার গুঁড়া</button><button class="btn" id="fFlip">চুম্বক উল্টাও</button></div>
+<p class="note" id="fWhy" role="status"></p></div>
+<div class="card" id="fPred"></div>
+</section>
+<section class="panel" id="p-magnet">
+<div class="seg" id="mMode" style="margin-bottom:10px"><button class="btn" data-v="nail">তাড়িতচুম্বক</button><button class="btn" data-v="wire">সোজা তার</button></div>
+<div id="mNail"><div class="card stage"><svg id="em" viewBox="0 0 360 330" role="img" aria-label="পেরেকে প্যাঁচানো তার, ব্যাটারি ও আলপিন"></svg></div>
+<div class="card"><div class="ctl"><label for="tn">প্যাঁচ</label><input type="range" id="tn" min="10" max="40" step="5" value="20"><span class="val" id="tnV"></span><label for="cu">প্রবাহ</label><input type="range" id="cu" min="0.5" max="2" step="0.5" value="1"><span class="val" id="cuV"></span></div>
+<div class="row"><button class="btn pri" id="eSw"></button><button class="btn" id="eCore" aria-pressed="true">লোহার পেরেক</button><button class="btn" id="eRev">ব্যাটারি উল্টাও</button></div>
+<div class="read" id="eRead"></div><p class="note" id="eWhy" role="status"></p></div><div class="card" id="ePred"></div></div>
+<div id="mWire" hidden><div class="card stage"><svg id="wr" viewBox="0 0 360 316" role="img" aria-label="খাড়া তারের চারপাশে কার্ডের ওপর কম্পাস"></svg></div>
+<div class="card"><div class="seg" id="wDir"><button class="btn" data-v="0">প্রবাহ নেই</button><button class="btn" data-v="1">উপরের দিকে</button><button class="btn" data-v="-1">নিচের দিকে</button></div><p class="note" id="wWhy" role="status"></p></div><div class="card" id="wPred"></div></div>
+</section>
+<section class="panel" id="p-motor">
+<div class="seg" id="oMode" style="margin-bottom:10px"><button class="btn" data-v="mot">ডিসি মোটর</button><button class="btn" data-v="frc">তারের ওপর বল</button></div>
+<div id="oMot"><div class="card stage"><svg id="mo" viewBox="0 0 360 330" role="img" aria-label="স্থায়ী চুম্বকের মাঝে আর্মেচার, কম্যুটেটর ও ব্যাটারি"></svg></div>
+<div class="card"><div class="row"><button class="btn pri" id="oSw"></button><button class="btn" id="oRev">ব্যাটারি উল্টাও</button><button class="btn" id="oCom" aria-pressed="true">কম্যুটেটর আছে</button></div>
+<div class="ctl" style="margin-top:6px"><label for="oI">প্রবাহ</label><input type="range" id="oI" min="0.5" max="2" step="0.5" value="1"><span class="val" id="oIV"></span></div>
+<p class="note" id="oWhy" role="status"></p></div><div class="card" id="oPred"></div></div>
+<div id="oFrc" hidden><div class="card stage"><svg id="fo" viewBox="0 0 360 300" role="img" aria-label="দুই মেরুর মাঝে বিদ্যুৎবাহী তারের মাথা ও বলরেখা"></svg></div>
+<div class="card"><div class="seg" id="kDir"><button class="btn" data-v="0">প্রবাহ নেই</button><button class="btn" data-v="1">তোমার দিকে</button><button class="btn" data-v="-1">তোমার থেকে দূরে</button></div><div class="row" style="margin-top:8px"><button class="btn" id="kSwap">মেরু অদলবদল</button></div><p class="note" id="kWhy" role="status"></p></div><div class="card" id="kPred"></div></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label for="modeSel">পরীক্ষার মোড</label>
-          <select id="modeSel" class="ctrl-select">
-            <option value="electromagnet">১২.২.১–১২.২.২ সলিনয়েড ও তড়িৎচুম্বক</option>
-            <option value="motor">১২.২.৩–১২.২.৪ ফ্লেমিং বল ও DC মোটর</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <label for="nRange">কুণ্ডলীর পাকসংখ্যা (N) <span class="val" id="nVal">350 পাক</span></label>
-          <input id="nRange" type="range" min="50" max="500" step="25" value="350" />
-        </div>
-        <div class="ctrl">
-          <label for="iRange">তড়িৎ প্রবাহ (I) <span class="val" id="iVal">6.0 A</span></label>
-          <input id="iRange" type="range" min="0.5" max="10" step="0.5" value="6" />
-        </div>
-        <div class="ctrl">
-          <label for="coreSel">মজ্জা বা কোর উপাদান</label>
-          <select id="coreSel" class="ctrl-select">
-            <option value="iron">নরম লোহার কোর (উচ্চ চুম্বকত্ব)</option>
-            <option value="air">বায়ু কোর (শূন্য/হালকা)</option>
-          </select>
-        </div>
-        <div class="ctrl">
-          <label for="dirSel">ব্যাটারি প্রবাহের দিক</label>
-          <select id="dirSel" class="ctrl-select">
-            <option value="1">স্বাভাবিক (+ থেকে −)</option>
-            <option value="-1">উল্টানো (− থেকে +)</option>
-          </select>
-        </div>
-      </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+{q:'দণ্ড চুম্বকের ভেতরে বলরেখার দিক কোনটি?',opts:['N থেকে S','S থেকে N','কোনো দিক নেই','মাঝখান থেকে দুই দিকে'],a:1,why:'বলরেখা আবদ্ধ। বাইরে N থেকে S-এ যায়, তাই ভেতর দিয়ে S থেকে N-এ ফেরে।'},
+{q:'কোন ঘটনায় নিশ্চিত হওয়া যায় দণ্ডটি চুম্বক?',opts:['চুম্বকের N মেরু একে আকর্ষণ করে','চুম্বকের S মেরু একে আকর্ষণ করে','চুম্বকের একটি মেরু একে বিকর্ষণ করে','এটি বিদ্যুৎ পরিবহন করে'],a:2,why:'সাধারণ লোহাও দুই মেরুতেই আকৃষ্ট হয়। বিকর্ষণ হয় শুধু একই ধরনের দুই মেরুতে।'},
+{q:'তাড়িতচুম্বকের শক্তি বাড়ায় না কোনটি?',opts:['প্রবাহ বাড়ানো','প্যাঁচ বাড়ানো','ভেতরে লোহা দেওয়া','ব্যাটারির দিক উল্টানো'],a:3,why:'ব্যাটারি উল্টালে শুধু N ও S মেরু অদলবদল হয়, শক্তি একই থাকে।'},
+{q:'ডিসি মোটরে কম্যুটেটরের কাজ কী?',opts:['ভোল্টেজ বাড়ানো','আধা পাক পরপর কয়েলের প্রবাহ উল্টে দেওয়া','কয়েল ঠান্ডা রাখা','এসি তৈরি করা'],a:1,why:'প্রবাহ উল্টালে কয়েলের মেরু বদলায়, আকর্ষণের জায়গায় বিকর্ষণ হয়, তাই কয়েল থেমে না গিয়ে একই দিকে ঘোরে।'},
+{q:'তারের নিচে বলরেখা ঘন, উপরে পাতলা। তার কোন দিকে যাবে?',opts:['উপরে','নিচে','N মেরুর দিকে','S মেরুর দিকে'],a:0,why:'তার ঘন বলরেখার দিক থেকে পাতলা দিকে ঠেলা খায়।'}
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+// ---- drawing kit: light comes from the upper left, contours are a darker shade of the same hue ----
+const byId = i => document.getElementById(i);
+const bnf = (v, d = 2) => bn(Number(v).toFixed(d));
+const lg = (id, stops, x2, y2) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const STEEL = [[0, '#f6f9fa'], [.3, '#d3dce1'], [.7, '#93a2ab'], [1, '#6d7d87']];
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+${lg('gSteelV', STEEL, 0, 1)}${lg('gSteelH', STEEL, 1, 0)}
+${lg('gIronV', [[0, '#c6ced3'], [.35, '#95a2aa'], [.75, '#5f6e77'], [1, '#48565f']], 0, 1)}${lg('gIronD', [[0, '#a9b5bc'], [.5, '#82919a'], [1, '#64737c']], 1, 1)}
+${lg('gBrassV', [[0, '#fbe9b0'], [.35, '#e2b659'], [.8, '#a97a27'], [1, '#8a6119']], 0, 1)}${lg('gBrassH', [[0, '#fbe9b0'], [.35, '#e2b659'], [.8, '#a97a27'], [1, '#8a6119']], 1, 0)}
+${lg('gCopperV', [[0, '#f8c9a4'], [.35, '#d98850'], [.8, '#a4552a'], [1, '#843f1c']], 0, 1)}${lg('gCopperH', [[0, '#f8c9a4'], [.35, '#d98850'], [.8, '#a4552a'], [1, '#843f1c']], 1, 0)}
+${lg('gN', [[0, '#f08b82'], [.3, '#d8473e'], [1, '#a32a23']], 0, 1)}${lg('gS', [[0, '#8fb5e4'], [.3, '#3f78bd'], [1, '#24528c']], 0, 1)}
+${lg('gWood', [[0, '#e6bd84'], [.5, '#cf9a57'], [1, '#b07c3d']], 0, 1)}${lg('gDark', [[0, '#6d7f89'], [.3, '#43535d'], [1, '#25323a']], .4, 1)}
+${lg('gCell', [[0, '#7d8b94'], [.25, '#46555f'], [.8, '#1f2b32'], [1, '#18222a']], 0, 1)}${lg('gGold', [[0, '#fbdf9a'], [.3, '#e0a63c'], [.85, '#a86f16'], [1, '#8b590e']], 0, 1)}
+${lg('gCeram', [[0, '#fdf6e6'], [.4, '#ecd9b4'], [1, '#bfa272']], 0, 1)}${lg('gWhite', [[0, '#ffffff'], [.6, '#eef3f4'], [1, '#cfdadd']], .3, 1)}
+${lg('gSky', [[0, '#edf6fa'], [1, '#fbfdfd']], 0, 1)}${lg('gBench', [[0, '#e9c48e'], [.12, '#d4a05e'], [1, '#bd8644']], 0, 1)}${lg('gGreen', [[0, '#8fd0a4'], [.4, '#3f9a5f'], [1, '#26693f']], 0, 1)}
+<radialGradient id="gGlass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#e3eef2" stop-opacity=".6"/><stop offset="1" stop-color="#a9bfc8" stop-opacity=".75"/></radialGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#ffe88a" stop-opacity="1"/><stop offset=".35" stop-color="#ffd85a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd85a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gHot"><stop offset="0" stop-color="#ff7a3c" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="gFace" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4ecec"/></radialGradient>
+<filter id="fSh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+<marker id="mR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker>
+<marker id="mT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+</defs></svg>`);
+const WC = { red: ['#8c2a20', '#d14b3c', '#f6b3a8'], black: ['#1d2930', '#47565f', '#93a3ac'], blue: ['#1f4373', '#3f74b8', '#a9c6ea'], green: ['#1f5c37', '#3d9a5e', '#a9dcb9'], copper: ['#84431f', '#cf8049', '#f7d0b0'] };
+const wire = (d, c = 'red', w = 4.6, extra = '') => { const k = WC[c]; return `<g fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}><path d="${d}" stroke="${k[0]}" stroke-width="${w}"/><path d="${d}" stroke="${k[1]}" stroke-width="${w - 1.8}"/><path d="${d}" stroke="${k[2]}" stroke-width="${w * .2}" transform="translate(-.5 -.8)"/></g>`; };
+const shadow = (cx, cy, rx, ry = 5, o = .28) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2b3b36" opacity="${o}" filter="url(#fSh)"/>`;
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 13}" font-weight="${o.w || 600}" fill="${o.c || '#12302c'}" ${o.id ? `id="${o.id}"` : ''} ${o.x || ''}>${s}</text>`;
+// label outside the drawing with a thin leader line that ends in a dot on the part
+const lab = (x, y, s, px, py, o = {}) => { const a = o.a || 'middle', sx = o.sx ?? (a === 'start' ? x - 4 : a === 'end' ? x + 4 : x), sy = o.sy ?? (a === 'middle' ? (py > y ? y + 5 : y - 13) : y - 4.5); return `<path d="M${sx} ${sy}L${px} ${py}" stroke="#5d7771" stroke-width="1" fill="none"/><circle cx="${px}" cy="${py}" r="2" fill="#5d7771"/>${txt(x, y, s, { ...o, a })}`; };
+// one dry cell lying along x, plus end on the right
+const cell = (x, y, w, h) => `<rect x="${x + w - 1.5}" y="${y + h * .32}" width="4" height="${h * .36}" rx="1" fill="url(#gSteelV)" stroke="#5d6c75" stroke-width=".8"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#gCell)" stroke="#131c22" stroke-width="1.4"/><path d="M${x + w * .66} ${y + .7}H${x + w - 3}a2.4 2.4 0 0 1 2.4 2.4V${y + h - 3}a2.4 2.4 0 0 1 -2.4 2.4H${x + w * .66}z" fill="url(#gGold)"/><path d="M${x + 3} ${y + h * .2}H${x + w - 3}" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M${x + w * .83 - 3} ${y + h / 2}h6M${x + w * .83} ${y + h / 2 - 3}v6" stroke="#4e3205" stroke-width="1.6"/><path d="M${x + 5} ${y + h / 2}h6" stroke="#e8eef0" stroke-width="1.6"/>`;
+const bulb = (id, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle id="${id}-glow" cx="0" cy="-30" r="52" fill="url(#gGlow)" opacity="0"/><path d="M-6 -12C-6 -19 -18 -21 -18 -34a18 18 0 0 1 36 0C18 -21 6 -19 6 -12z" fill="url(#gGlass)" stroke="#7b929c" stroke-width="1.4"/><path d="M-3.2 -11L-5 -30M3.2 -11L5 -30" stroke="#7a8a92" stroke-width="1"/><path id="${id}-fil" d="M-5 -30l2 -4 2 4 2 -4 2 4 2 -4" fill="none" stroke="#8a6a4a" stroke-width="1.5" stroke-linejoin="round"/><path d="M-11 -41q3 -7 9 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/><rect x="-7" y="-12" width="14" height="11" rx="2" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.2"/><path d="M-7 -8.4h14M-7 -4.8h14" stroke="#7d5817" stroke-width="1"/><path d="M-3.4 -1h6.8l-1.4 3h-4z" fill="#3a4850"/></g>`;
+const setBulb = (id, b) => { b = Math.max(0, Math.min(1, b)); byId(id + '-glow').setAttribute('opacity', b.toFixed(3)); byId(id + '-fil').setAttribute('stroke', b > .02 ? `rgb(${255},${Math.round(120 + 120 * b)},${Math.round(40 + 130 * b)})` : '#8a6a4a'); };
+// box meter: pivot at (x, y + 19), scale spans -A..A degrees, needle angle is linear in the value
+const MET = {};
+function meter(id, x, y, o) {
+  const A = 40, m = MET[id] = { ...o, A }, ang = v => -A + (v - o.min) / (o.max - o.min) * 2 * A, P = (r, d) => { const t = d * Math.PI / 180; return [x + r * Math.sin(t), y + 19 - r * Math.cos(t)]; };
+  let s = shadow(x + 2, y + 45, 42, 5, .3) + `<rect x="${x - 45}" y="${y - 42}" width="90" height="85" rx="10" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.8"/><path d="M${x - 38} ${y - 38.5}H${x + 34}" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><rect x="${x - 41}" y="${y - 37}" width="82" height="59" rx="5" fill="url(#gFace)" stroke="#1b262c" stroke-width="1.2"/>`;
+  const n = Math.round((o.max - o.min) / o.minor);
+  for (let i = 0; i <= n; i++) { const v = o.min + i * o.minor, q = v / o.major, big = Math.abs(q - Math.round(q)) < 1e-6, [a, b] = P(36, ang(v)), [c, d] = P(big ? 29 : 32.5, ang(v)); s += `<path d="M${a.toFixed(2)} ${b.toFixed(2)}L${c.toFixed(2)} ${d.toFixed(2)}" stroke="#2c3e44" stroke-width="${big ? 1.4 : .7}"/>`; if (big) { const [e, f] = P(45.5, ang(v)); s += txt(e.toFixed(1), (f + 4.2).toFixed(1), bn(Math.round(Math.abs(v) * 100) / 100), { s: 12.4 }); } }
+  s += `<path id="${id}-n" d="M${x - 1.4} ${y + 23}L${x - .4} ${y - 15}L${x + .4} ${y - 15}L${x + 1.4} ${y + 23}z" fill="#c5281c"/><path d="M${x - 11} ${y + 22}a11 9 0 0 1 22 0z" fill="#2c3a42"/>`;
+  return s + txt(x, y + 37, o.unit, { c: '#fff', s: 13.5, w: 700 });
+}
+function setMeter(id, v, x, y) { const m = MET[id], r = m.max - m.min, c = Math.max(m.min - r * .03, Math.min(m.max + r * .03, v)), e = byId(id + '-n'); if (!m.o) { const p = e.getAttribute('d').match(/-?[\d.]+/g).map(Number); m.o = [p[0] + 1.4, p[1] - 4]; } e.setAttribute('transform', `rotate(${(-m.A + (c - m.min) / r * 2 * m.A).toFixed(2)} ${m.o[0]} ${m.o[1]})`); }
+// knife switch, hinge on the left
+const knife = (id, x, y) => `${shadow(x + 24, y + 13, 30, 4)}<rect x="${x - 8}" y="${y + 2}" width="64" height="10" rx="3" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.4"/><rect x="${x - 3}" y="${y - 6}" width="7" height="10" rx="1.5" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.1"/><path d="M${x + 43} ${y + 3}v-10h2.5v6h4v-6h2.5v10z" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.1"/><g id="${id}"><rect x="${x - 1}" y="${y - 6}" width="52" height="4.6" rx="1.5" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.1"/><circle cx="${x + 53}" cy="${y - 3.7}" r="6" fill="url(#gN)" stroke="#7a1f18" stroke-width="1.2"/></g><circle cx="${x + .5}" cy="${y - 3.6}" r="2.2" fill="#6d4b12"/>`;
+const setKnife = (id, x, y, on, a = 32) => { const e = byId(id); e.style.transition = 'transform .18s'; e.style.transformOrigin = `${x + .5}px ${y - 3.6}px`; e.style.transform = `rotate(${on ? 0 : -a}deg)`; };
+// bar magnet, N on the left unless flip
+const barMagnet = (x, y, w, h, flip) => { const l = flip ? 'S' : 'N', r = flip ? 'N' : 'S', d = Math.min(9, h * .28), f = c => c === 'N' ? 'url(#gN)' : 'url(#gS)', e = c => c === 'N' ? '#7f1f19' : '#1c3f6e', top = c => c === 'N' ? '#f5aaa3' : '#abc8ec'; return `<path d="M${x} ${y}l${d} ${-d}H${x + w / 2 + d}l${-d} ${d}z" fill="${top(l)}" stroke="${e(l)}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x + w / 2} ${y}l${d} ${-d}H${x + w + d}l${-d} ${d}z" fill="${top(r)}" stroke="${e(r)}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z" fill="${r === 'N' ? '#8f251e' : '#1f4678'}" stroke="${e(r)}" stroke-width="1.5" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w / 2}" height="${h}" fill="${f(l)}" stroke="${e(l)}" stroke-width="1.8"/><rect x="${x + w / 2}" y="${y}" width="${w / 2}" height="${h}" fill="${f(r)}" stroke="${e(r)}" stroke-width="1.8"/>${txt(x + w * .13 + 3, y + h / 2 + 7, l, { s: 20, w: 800, c: '#fff' })}${txt(x + w * .87 - 3, y + h / 2 + 7, r, { s: 20, w: 800, c: '#fff' })}`; };
+// charges moving on a path: equal spacing, speed proportional to the current of that branch
+class Flow {
+  constructor(g, d, o = {}) { this.g = byId(g); this.gap = o.gap || 16; this.ph = 0; this.r = o.r || 2.7; this.c = o.c || '#2f6fc4'; this.set(d); }
+  set(d) { this.g.innerHTML = ''; const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); this.g.append(p); this.L = p.getTotalLength(); this.pts = []; for (let i = 0; i <= Math.ceil(this.L); i++) { const q = p.getPointAtLength(i); this.pts.push([q.x, q.y]); } this.el = []; for (let i = 0; i < Math.max(1, Math.floor(this.L / this.gap)); i++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); e.setAttribute('r', this.r); e.setAttribute('fill', this.c); e.setAttribute('stroke', '#fff'); e.setAttribute('stroke-width', '.9'); this.g.append(e); this.el.push(e); } this.move(0); }
+  move(ds) { this.ph += ds; const n = this.el.length, g = this.L / n; this.el.forEach((e, i) => { const s = (((i * g + this.ph) % this.L) + this.L) % this.L, k = Math.min(this.pts.length - 1, Math.round(s)); e.setAttribute('cx', this.pts[k][0].toFixed(1)); e.setAttribute('cy', this.pts[k][1].toFixed(1)); }); }
+  show(b) { this.g.style.display = b ? '' : 'none'; }
+}
+// one animation loop; only the open tab runs, in real elapsed time
+const LOOP = {}; let curTab = null, lastT = 0;
+document.addEventListener('labtab', e => { curTab = e.detail; lastT = 0; if (LOOP[curTab]) LOOP[curTab](0); });
+function frame(t) { const dt = lastT ? Math.min(.05, (t - lastT) / 1000) : 0; lastT = t; if (!document.hidden && LOOP[curTab]) LOOP[curTab](dt); requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+// a group of buttons that behaves like a radio group: pick(value)
+function seg(id, fn) { const b = [...byId(id).querySelectorAll('button')]; const pick = (v, quiet) => { b.forEach(e => e.setAttribute('aria-pressed', e.dataset.v === v)); if (!quiet) fn(v); }; b.forEach(e => e.onclick = () => pick(e.dataset.v)); return pick; }
+// prediction card: the answer unlocks the explanation and may run the experiment
+function predict(id, p) { const box = byId(id); box.innerHTML = `<p><b>আগে অনুমান করো:</b> ${p.q}</p><div class="row">${p.opts.map((o, i) => `<button class="btn" data-i="${i}">${o}</button>`).join('')}</div><p class="note" role="status" hidden></p>`; const n = box.querySelector('.note'); box.querySelectorAll('button').forEach(b => b.onclick = () => { const ok = +b.dataset.i === p.a; box.querySelectorAll('button').forEach(x => { x.classList.toggle('good', +x.dataset.i === p.a); x.classList.toggle('wrong', x === b && !ok); }); n.hidden = false; n.innerHTML = `<b>${ok ? 'ঠিক ধরেছ।' : 'আরেকবার ভাবো।'}</b> ${p.why}`; if (p.run) p.run(); }); }
 
-      <div>
-        <div class="stage">
-          <svg id="magSvg" viewBox="0 0 660 280" width="100%" style="display:block;border-radius:10px;background:#f8fbff"></svg>
-        </div>
+const NS = 'http://www.w3.org/2000/svg';
+// ---------- bar magnet field: uniformly magnetised bars, solved exactly in 2D ----------
+// pole sheets on the end faces give H; inside the bar B = H + M, so every line closes on itself
+const fs = { mode: 'one', flip: false, line: true, iron: false, cx: 262, cy: 92 };
+const HW = 54, HH = 17;
+const mags = () => { const d = fs.flip ? -1 : 1; if (fs.mode === 'one') return [{ x: 180, y: 160, s: -d }]; return fs.mode === 'ns' ? [{ x: 84, y: 160, s: d }, { x: 276, y: 160, s: d }] : [{ x: 84, y: 160, s: d }, { x: 276, y: 160, s: -d }]; }; // s=+1: N on the right
+function sheet(dx, dy) { const a = dy + HH, b = dy - HH; return [(Math.atan2(a * dx, dx * dx) - Math.atan2(b * dx, dx * dx)) / (2 * Math.PI), Math.log((dx * dx + a * a) / (dx * dx + b * b)) / (4 * Math.PI)]; }
+function Bf(x, y, M) { let bx = 0, by = 0; for (const m of M) { const dx = x - m.x, dy = y - m.y, p = sheet((dx - HW) || 1e-6, dy), q = sheet((dx + HW) || 1e-6, dy); bx += m.s * (p[0] - q[0]); by += m.s * (p[1] - q[1]); if (Math.abs(dx) < HW && Math.abs(dy) < HH) bx += m.s; } return [bx, by]; }
+function trace(x, y, sg, M) { const P = [[x, y]]; let n = 0; for (; n < 900; n++) { const f = (a, b) => { const [u, v] = Bf(a, b, M), h = Math.hypot(u, v) || 1; return [u / h * sg, v / h * sg]; }; const st = 2.2, k = f(x, y), k2 = f(x + k[0] * st / 2, y + k[1] * st / 2); x += k2[0] * st; y += k2[1] * st; P.push([x, y]); if (x < -60 || x > 420 || y < -60 || y > 390) break; if (n > 12 && Math.hypot(x - P[0][0], y - P[0][1]) < 2.4) { P.push(P[0]); return { P, closed: true }; } } return { P, closed: false }; }
+function drawField() {
+  const M = mags(); let s = `<rect width="360" height="330" fill="#fbfcf9"/><rect x="6" y="6" width="348" height="318" rx="6" fill="#fff" stroke="#e2ddcf" stroke-width="1.5"/>`;
+  if (fs.iron) { let d = ''; let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 2300; i++) { const x = 10 + rnd() * 340, y = 10 + rnd() * 310; if (M.some(m => Math.abs(x - m.x) < HW + 2 && Math.abs(y - m.y) < HH + 2)) continue; const [u, v] = Bf(x, y, M), h = Math.hypot(u, v); if (rnd() > .18 + h * 5) continue; const l = 2 + Math.min(3, h * 22), j = (rnd() - .5) * .35, c = Math.cos(j), e = Math.sin(j), a = (u * c - v * e) / h * l, b = (u * e + v * c) / h * l; d += `M${(x - a).toFixed(1)} ${(y - b).toFixed(1)}L${(x + a).toFixed(1)} ${(y + b).toFixed(1)}`; } s += `<path d="${d}" stroke="#4d5a60" stroke-width="1.15" stroke-linecap="round"/>`; }
+  let arrows = '';
+  if (fs.line) { let d = ''; const N = 12; M.forEach((m, mi) => { for (let i = 0; i < N; i++) { const y0 = m.y - HH + (i + .5) * 2 * HH / N; if (fs.mode === 'ns' && mi === 1 && 0) continue; const t = trace(m.x, y0, 1, M), all = [t.P]; if (!t.closed) all.push(trace(m.x, y0, -1, M).P); if (fs.mode === 'ns' && mi === 1 && t.P.some(p => Math.abs(p[0] - M[0].x) < 3 && Math.abs(p[1] - M[0].y) < HH)) continue; all.forEach((P, k) => { d += 'M' + P.filter((_, j) => j % 2 === 0 || j === P.length - 1).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'); const sg = k ? -1 : 1; let L = 0; const out = P.filter(p => !M.some(q => Math.abs(p[0] - q.x) < HW + 6 && Math.abs(p[1] - q.y) < HH + 9) && p[0] > 14 && p[0] < 346 && p[1] > 14 && p[1] < 316); if (out.length > 16) { const q = out[Math.floor(out.length * (t.closed ? .5 : .42))], [u, v] = Bf(q[0], q[1], M), h = Math.hypot(u, v); if (Math.hypot(q[0] - fs.cx, q[1] - fs.cy) > 0) arrows += `<path d="M5 0L-4 4L-2 0L-4 -4z" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${(Math.atan2(v, u) * 57.2958).toFixed(1)})" fill="#0f766e"/>`; } }); } }); s += `<clipPath id="cf"><rect x="7" y="7" width="346" height="316"/></clipPath><g clip-path="url(#cf)"><path d="${d}" fill="none" stroke="#2c9389" stroke-width="1.5"/>${arrows}</g>`; }
+  M.forEach(m => { s += shadow(m.x + 4, m.y + HH + 3, HW + 4, 5, .25) + barMagnet(m.x - HW, m.y - HH, 2 * HW, 2 * HH, m.s > 0); if (fs.line) s += `<path d="M${m.x - m.s * 15} ${m.y}H${m.x + m.s * 13}" stroke="#fff" stroke-width="2.4"/><path d="M${m.x + m.s * 19} ${m.y}l${-m.s * 9} -5v10z" fill="#fff"/>`; });
+  s += `<g id="cmp" data-tap="c" tabindex="0" role="slider" aria-label="কম্পাস, তীর বোতাম দিয়ে সরাও" aria-valuetext=""></g>`; byId('fd').innerHTML = s; drawComp(); byId('cmp').onkeydown = e => { const k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (k) { e.preventDefault(); moveComp(fs.cx + k[0], fs.cy + k[1]); } };
+}
+const compass = (r, a) => `<circle r="${r + 4}" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.6"/><circle r="${r}" fill="url(#gFace)" stroke="#a97a27" stroke-width="1"/>${[...Array(12)].map((_, i) => `<path d="M0 ${-r + 1.5}v${i % 3 ? 2.5 : 5}" stroke="#4b635f" stroke-width="1" transform="rotate(${i * 30})"/>`).join('')}<g transform="rotate(${a})"><path d="M${r - 4} 0L0 ${r * .2}V${-r * .2}z" fill="#d1382d"/><path d="M${r - 4} 0L0 ${r * .2}V0z" fill="#9c241b"/><path d="M${-r + 4} 0L0 ${r * .2}V${-r * .2}z" fill="#dfe6e8"/><path d="M${-r + 4} 0L0 ${r * .2}V0z" fill="#93a2ab"/></g><circle r="2.6" fill="url(#gBrassV)" stroke="#7d5817" stroke-width=".8"/><path d="M${-r * .6} ${-r * .6}a${r * .85} ${r * .85} 0 0 1 ${r * .6} ${-r * .24}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+function drawComp() { const M = mags(), [u, v] = Bf(fs.cx, fs.cy, M), a = Math.atan2(v, u) * 57.2958, g = byId('cmp'); g.setAttribute('transform', `translate(${fs.cx} ${fs.cy})`); g.innerHTML = `<ellipse cx="3" cy="6" rx="27" ry="25" fill="#2b3b36" opacity=".25" filter="url(#fSh)"/>` + compass(22, a.toFixed(1));
+  let n = null, dmin = 1e9; M.forEach(m => [1, -1].forEach(e => { const px = m.x + e * HW, d = Math.hypot(fs.cx - px, fs.cy - m.y); if (d < dmin) { dmin = d; n = e === m.s ? 'N' : 'S'; } }));
+  const B = Math.hypot(u, v), st = B > .12 ? 'খুব শক্তিশালী' : B > .05 ? 'শক্তিশালী' : B > .02 ? 'মাঝারি' : 'দুর্বল'; const gap = fs.mode === 'nn' && Math.abs(fs.cx - 180) < 12 && Math.abs(fs.cy - 160) < 12;
+  byId('fWhy').innerHTML = gap ? 'ঠিক মাঝখানে দুই চুম্বকের ক্ষেত্র সমান ও বিপরীত, তাই যোগফল প্রায় শূন্য। এখানে কাঁটা কোনো দিক পায় না।' : `কাছের মেরু <b>${n}</b>। কাঁটার N মাথা ${n === 'N' ? 'সেটি থেকে সরে গেছে (একই মেরু, বিকর্ষণ)' : 'সেটির দিকে টান খেয়েছে (ভিন্ন মেরু, আকর্ষণ)'}। এখানে ক্ষেত্র ${st}, রেখা ${B > .05 ? 'ঘন' : 'পাতলা'}।`; g.setAttribute('aria-valuetext', `কাছের মেরু ${n}`); }
+function moveComp(x, y) { x = Math.max(34, Math.min(326, x)); y = Math.max(34, Math.min(296, y)); for (const m of mags()) { if (Math.abs(x - m.x) < HW + 27 && Math.abs(y - m.y) < HH + 30) { const inX = HW + 27 - Math.abs(x - m.x), inY = HH + 30 - Math.abs(y - m.y); if (inY < inX) y = m.y + Math.sign(y - m.y || -1) * (HH + 30); else if (m.x + Math.sign(x - m.x) * (HW + 27) > 34 && m.x + Math.sign(x - m.x) * (HW + 27) < 326) x = m.x + Math.sign(x - m.x) * (HW + 27); else y = m.y + Math.sign(y - m.y || -1) * (HH + 30); } } fs.cx = x; fs.cy = y; drawComp(); }
+{ const el = byId('fd'); let drag = false; const at = e => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * 360 / r.width, (e.clientY - r.top) * 330 / r.height]; };
+  el.addEventListener('touchstart', e => { const [x, y] = at(e.touches[0]); if (Math.hypot(x - fs.cx, y - fs.cy) < 34) e.preventDefault(); }, { passive: false });
+  el.addEventListener('pointerdown', e => { const [x, y] = at(e); if (Math.hypot(x - fs.cx, y - fs.cy) < 34) { drag = true; el.setPointerCapture(e.pointerId); } }); el.addEventListener('pointermove', e => { if (drag) moveComp(...at(e)); }); ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, () => drag = false)); }
+const fPick = seg('fMode', v => { fs.mode = v; if (v !== 'one') { fs.cx = 180; fs.cy = v === 'ns' ? 160 : 98; } else { fs.cx = 262; fs.cy = 92; } drawField(); }); fPick('one', 1);
+const tog = (id, k) => byId(id).onclick = e => { fs[k] = !fs[k]; e.target.setAttribute('aria-pressed', fs[k]); drawField(); }; tog('fLine', 'line'); tog('fIron', 'iron'); byId('fFlip').onclick = () => { fs.flip = !fs.flip; drawField(); };
+predict('fPred', { q: 'দুটি N মেরু মুখোমুখি রাখলে মাঝের জায়গায় বলরেখা কেমন হবে?', opts: ['এক মেরু থেকে অন্য মেরুতে সোজা', 'দুদিকে বেঁকে সরে যাবে', 'মাঝখানে শেষ হয়ে যাবে'], a: 1, why: 'দুটি N মেরু থেকেই রেখা বের হয়; রেখা একে অন্যকে কাটতে পারে না, তাই বেঁকে সরে যায়। ঠিক মাঝখানে ক্ষেত্র শূন্য। একই মেরুর বিকর্ষণ এভাবেই দেখা যায়।', run: () => { fs.flip = false; fPick('nn'); } });
+drawField();
 
-        <div class="calc-grid">
-          <div class="calc-item highlight">
-            <div class="title">অ্যাম্পিয়ার-পাক (N·I)</div>
-            <div class="value" id="niStat">2100 A·turns</div>
-          </div>
-          <div class="calc-item highlight">
-            <div class="title" id="statTitle2">আপেক্ষিক চৌম্বক শক্তি</div>
-            <div class="value" id="statVal2">105 k-ইউনিট</div>
-          </div>
-          <div class="calc-item">
-            <div class="title" id="statTitle3">সৃষ্ট মেরু বিন্যাস</div>
-            <div class="value" id="statVal3">বাম N · ডান S</div>
-          </div>
-          <div class="calc-item">
-            <div class="title" id="statTitle4">ব্যবহারিক অবস্থা</div>
-            <div class="value" id="statVal4">ভারী লোহা আকর্ষণ</div>
-          </div>
-        </div>
+// ---------- electromagnet ----------
+const em = { n: 20, i: 1, on: true, core: true, rev: false }; let ef;
+const pinsOf = () => !em.on ? 0 : em.core ? Math.round(em.n * em.i * .3) : Math.round(em.n * em.i / 80);
+function drawEM() {
+  const x0 = 96, x1 = 262, y = 116, H = 15, n = em.n, w = (x1 - x0) / 40, start = 179 - n * w / 2, col = 'url(#gCopperV)';
+  let s = `<rect width="360" height="330" fill="url(#gSky)"/><rect y="296" width="360" height="34" fill="url(#gBench)"/><path d="M0 296h360" stroke="#96672f" stroke-width="1.6"/>`;
+  // leads and battery
+  s += shadow(180, 290, 60, 5, .35) + cell(122, 256, 56, 32) + cell(182, 256, 56, 32);
+  const L = start + 1, R = start + n * w - 1;
+  const l = `M${L} ${y + H}V196H60V272H122`, r = `M${R} ${y + H}V196H300V272H242`;
+  // stand
+  s += `<path d="M70 ${y + 8}v-44h-8v230h-20v8h48v-8h-20v-150" fill="none"/>`;
+  // back halves of the turns
+  for (let i = 0; i < n; i++) { const x = start + i * w; s += `<path d="M${(x + w * .75).toFixed(1)} ${y - H}q${(w * .5).toFixed(1)} ${H} ${(w * .25).toFixed(1)} ${2 * H}" stroke="#7c3b1a" stroke-width="2.4" fill="none"/>`; }
+  s += em.core ? `<path d="M68 ${y - 18}q-6 18 0 36h7q3 0 3 -8h196l22 -10l-22 -10h-196q0 -8 -3 -8z" fill="url(#gIronV)" stroke="#414f58" stroke-width="1.7" stroke-linejoin="round"/><path d="M82 ${y - 6}h188" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>` : `<rect x="82" y="${y - 12}" width="194" height="24" rx="4" fill="#dfeaf0" fill-opacity=".7" stroke="#8ba0a3" stroke-width="1.5"/><path d="M88 ${y - 7}h180" stroke="#fff" stroke-width="2.4"/><ellipse cx="276" cy="${y}" rx="4" ry="12" fill="#c6d6dc" stroke="#8ba0a3" stroke-width="1.3"/>`;
+  // tiny magnets inside the iron
+  if (em.core) { let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, d = (em.rev ? 180 : 0); for (let i = 0; i < 17; i++) { const a = em.on ? d + (rnd() - .5) * 60 / (em.n * em.i / 10) : rnd() * 360; const xx = 88 + i * 10.6; if (xx > start - 4 && xx < start + n * w + 4) continue; s += `<g transform="translate(${xx} ${y + 1}) rotate(${a.toFixed(0)})"><path d="M-4 -1.8h4v3.6h-4z" fill="#8fb5e4"/><path d="M0 -2.6l5 2.6l-5 2.6z" fill="#f08b82"/></g>`; } }
+  // front halves
+  for (let i = 0; i < n; i++) { const x = start + i * w; s += `<path d="M${x.toFixed(1)} ${y + H}Q${(x + w * .1).toFixed(1)} ${y} ${(x + w * .75).toFixed(1)} ${y - H}" stroke="#7c3b1a" stroke-width="${Math.min(4.1, w)}" stroke-linecap="round" fill="none"/><path d="M${x.toFixed(1)} ${y + H - 1}Q${(x + w * .1).toFixed(1)} ${y} ${(x + w * .75).toFixed(1)} ${y - H + 1}" stroke="#d98850" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M${(x - .4).toFixed(1)} ${y + 2}Q${(x + w * .1).toFixed(1)} ${y - 6} ${(x + w * .5).toFixed(1)} ${y - H + 3}" stroke="#fbdcc3" stroke-width=".9" fill="none"/>`; }
+  s += wire(l, em.rev ? 'red' : 'black', 4) + wire(r, em.rev ? 'black' : 'red', 4) + `<g id="efl"></g>`;
+  if (em.rev) s += `<g transform="rotate(180 180 272)">${cell(122, 256, 56, 32)}${cell(182, 256, 56, 32)}</g>`;
+  s += `<g id="pins"></g>`;
+  // poles: at x -> right the front wires carry I upward when the + end is on the right lead
+  const NR = !em.rev; s += em.on ? txt(em.core ? 310 : 296, y + 7, NR ? 'N' : 'S', { s: 21, w: 800, c: NR ? '#b42318' : '#24528c' }) + txt(50, y + 7, NR ? 'S' : 'N', { s: 21, w: 800, c: NR ? '#24528c' : '#b42318' }) : '';
+  s += lab(110, 60, `${bn(n)} প্যাঁচ`, start + n * w * .3, y - H) + lab(230, 60, em.core ? 'লোহার পেরেক' : 'ফাঁপা নল', 270, y - 8) + txt(180, 316, `ব্যাটারি, প্রবাহ ${bnf(em.on ? em.i : 0, 1)} A`, { c: '#3f2b0e' }) + (em.on ? txt(180, 28, 'মাথার চিহ্ন: লাল N মেরু, নীল S মেরু', { s: 13, c: '#4b635f', w: 500 }) : '');
+  byId('em').innerHTML = s; ef = new Flow('efl', em.rev ? `M122 272H60V196H${L}V${y + H}` : `M242 272H300V196H${R}V${y + H}`, { c: '#ffd34d', gap: 18 }); ef.b = ef; ef2 = null; drawPins();
+  byId('tnV').textContent = bn(n); byId('cuV').textContent = bnf(em.i, 1) + ' A'; byId('eSw').textContent = em.on ? 'সুইচ বন্ধ করো' : 'সুইচ চালু করো'; byId('eCore').textContent = em.core ? 'পেরেক বের করো' : 'পেরেক ঢোকাও';
+  const p = pinsOf(); byId('eRead').innerHTML = `<div>প্যাঁচ × প্রবাহ<b>${bn(n * em.i)}</b></div><div>আলপিন উঠেছে<b>${bn(p)}টি</b></div>`;
+  byId('eWhy').innerHTML = !em.on ? 'প্রবাহ নেই। তাপশক্তির জন্য লোহার ছোট চুম্বকগুলো এলোমেলো হয়ে গেছে, তাই আলপিন পড়ে গেছে।' : em.core ? `কয়েলের ক্ষেত্র লোহার ছোট চুম্বকগুলোকে সারিবদ্ধ করেছে। দুই ক্ষেত্র যোগ হয়ে ${bn(p)}টি আলপিন তুলেছে।` : 'শুধু কয়েলের ক্ষেত্র আছে, লোহার ক্ষেত্র নেই। তাই একই প্যাঁচ ও প্রবাহেও চুম্বক খুব দুর্বল।';
+}
+let ef2;
+function drawPins() {
+  const N = 24, p = pinsOf(), y = 116; let s = '', r = 5; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const pin = (x, y, a) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})"><path d="M0 0V17" stroke="#586770" stroke-width="2"/><path d="M-.4 0V16" stroke="#dfe7ea" stroke-width=".8"/><circle cy="-1.5" r="2.6" fill="url(#gSteelV)" stroke="#586770" stroke-width=".8"/></g>`;
+  for (let k = 0; k < N; k++) { const a = rnd(), b = rnd(), c = rnd(); if (k < p) { const row = Math.floor(k / 7), i = k % 7; const tx = em.core ? 252 + i * 6.4 : 268 + i * 5, base = em.core ? y + 8 - Math.max(0, i - 3.5) * 2.2 : y + 12; s += pin(tx - row * 1.5, base + 4 + row * 17, (i - 3) * -7 + (a - .5) * 10); } else { s += pin(258 + a * 74, 282 + b * 8, 65 + c * 60); } }
+  byId('pins').innerHTML = s;
+}
+byId('tn').oninput = e => { em.n = +e.target.value; drawEM(); }; byId('cu').oninput = e => { em.i = +e.target.value; drawEM(); };
+byId('eSw').onclick = () => { em.on = !em.on; drawEM(); }; byId('eCore').onclick = e => { em.core = !em.core; e.target.setAttribute('aria-pressed', em.core); drawEM(); }; byId('eRev').onclick = () => { em.rev = !em.rev; em.on = true; drawEM(); byId('eWhy').innerHTML = 'প্রবাহ উল্টেছে, তাই N ও S মেরু অদলবদল হয়েছে। আলপিনের সংখ্যা একই, কারণ শক্তি বদলায়নি।'; };
+predict('ePred', { q: '৪০ প্যাঁচ ও ২ A প্রবাহ একই রেখে লোহার পেরেকটি বের করলে আলপিন কতটি উঠবে?', opts: ['প্রায় সমান', 'অর্ধেক', 'প্রায় কিছুই না'], a: 2, why: 'ক্ষেত্রের বেশির ভাগই আসছিল লোহার সারিবদ্ধ ছোট চুম্বক থেকে। লোহা না থাকলে শুধু প্রবাহের দুর্বল ক্ষেত্রটুকু থাকে।', run: () => { em.n = 40; em.i = 2; em.on = true; em.core = false; byId('tn').value = 40; byId('cu').value = 2; byId('eCore').setAttribute('aria-pressed', 'false'); drawEM(); } });
+drawEM();
 
-        <div class="readout" id="readoutBox">
-          নরম লোহার কোরের ওপর ৩৫০ পাক ও ৬.০ A প্রবাহে শক্তিশালী অস্থায়ী তড়িৎচুম্বক তৈরি হয়েছে।
-        </div>
-      </div>
-    </div>
-  </div>
+// ---------- straight wire through a card, seen from above at a slant ----------
+const ws = { d: 1, a: [] }; const WX = 180, WY = 176, SQ = .52, RR = 92; let wfl;
+const ringPts = r => [WX - r, WY, r, r * SQ];
+function wireField(px, py) { // card coordinates: x east, y north; wire field plus a weaker Earth field toward north
+  const r2 = px * px + py * py, k = ws.d * 260; return [-k * py / r2, k * px / r2 + (ws.d ? .35 : 1)]; }
+function drawWire() {
+  let s = `<rect width="360" height="316" fill="url(#gSky)"/>` + shadow(184, 262, 140, 9, .2);
+  s += wire(`M${WX} ${WY + 8}V312`, 'copper', 9);
+  s += `<path d="M70 104H290L346 252H14z" fill="#fdf8ec" stroke="#b9a77d" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 252h332v7H14z" fill="#d9c79c" stroke="#b9a77d" stroke-width="1.4"/>`;
+  [30, 50, 71, 92, 118].forEach((r, i) => { s += `<ellipse cx="${WX}" cy="${WY}" rx="${r}" ry="${r * SQ}" fill="none" stroke="#2c9389" stroke-width="${1.9 - i * .25}" opacity="${ws.d ? .95 - i * .13 : 0}"/>`; });
+  if (ws.d) [[50, 200], [50, 20], [118, 65], [118, 250], [71, 112], [30, 270]].forEach(([r, a]) => { const t = a * Math.PI / 180, x = WX + r * Math.cos(t), y = WY + r * SQ * Math.sin(t), dir = Math.atan2(SQ * Math.cos(t), -Math.sin(t)) + (ws.d > 0 ? Math.PI : 0); s += `<path d="M6 0L-4 4.5L-2 0L-4 -4.5z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(dir * 57.2958).toFixed(1)})" fill="#0f766e"/>`; });
+  s += `<g id="wc"></g><ellipse cx="${WX}" cy="${WY}" rx="7" ry="4" fill="#7a6a45"/>` + wire(`M${WX} ${WY}V26`, 'copper', 9) + `<g id="wfl"></g>`;
+  if (ws.d) s += ws.d > 0 ? `<path d="M204 74V38" stroke="#b42318" stroke-width="3" marker-end="url(#mR)"/>` : `<path d="M204 38V74" stroke="#b42318" stroke-width="3" marker-end="url(#mR)"/>`;
+  s += (ws.d ? txt(216, 62, 'I', { a: 'start', s: 17, w: 800, c: '#b42318' }) : '') + `<path d="M330 92L318 64" stroke="#4b635f" stroke-width="2" marker-end="url(#mT)"/>` + txt(314, 54, 'উত্তর', { c: '#4b635f' }) + txt(66, 90, 'কার্ডবোর্ড') + txt(66, 282, 'তামার তার') + `<path d="M98 278H172" stroke="#5d7771"/>`;
+  byId('wr').innerHTML = s; wfl = new Flow('wfl', `M${WX} 312V264M${WX} ${WY - 4}V26`, { c: '#ffd34d', gap: 24, r: 3 }); wfl.show(ws.d); needles();
+  byId('wWhy').innerHTML = !ws.d ? 'প্রবাহ নেই। কাঁটায় কাজ করছে শুধু পৃথিবীর চৌম্বক ক্ষেত্র, তাই সব লাল মাথা উত্তরে।' : `ডান হাতের বুড়ো আঙুল ${ws.d > 0 ? 'উপরে' : 'নিচে'} রাখো, আঙুলগুলো তারকে ঘিরে ঘুরবে। উপর থেকে দেখলে ক্ষেত্র ঘড়ির কাঁটার <b>${ws.d > 0 ? 'উল্টো দিকে' : 'দিকে'}</b>, কাঁটাগুলোও সেভাবে সেজেছে।`;
+}
+function needles() { let s = ''; for (let i = 0; i < 8; i++) { const t = i * Math.PI / 4 + Math.PI / 8, px = RR * Math.cos(t), py = RR * Math.sin(t), [u, v] = wireField(px, py), target = Math.atan2(v, u); if (ws.a[i] === undefined || reduced) ws.a[i] = target; ws.t = ws.t || []; ws.t[i] = target; const a = ws.a[i], cx = WX + px, cy = WY - py * SQ, R = 15, p = (r, o) => `${(r * Math.cos(a) - o * Math.sin(a)).toFixed(1)} ${(-(r * Math.sin(a) + o * Math.cos(a)) * SQ).toFixed(1)}`; s += `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><ellipse cx="2" cy="6" rx="20" ry="11" fill="#2b3b36" opacity=".22"/><path d="M-19 0v4a19 ${19 * SQ} 0 0 0 38 0v-4z" fill="url(#gBrassH)" stroke="#7d5817" stroke-width="1.2"/><ellipse rx="19" ry="${19 * SQ}" fill="url(#gBrassV)" stroke="#7d5817" stroke-width="1.2"/><ellipse rx="16" ry="${16 * SQ}" fill="url(#gFace)"/><path d="M${p(R, 0)}L${p(0, 3.6)}L${p(0, -3.6)}z" fill="#d1382d"/><path d="M${p(-R, 0)}L${p(0, 3.6)}L${p(0, -3.6)}z" fill="#8494a0"/><ellipse rx="1.8" ry="1.2" fill="#7d5817"/></g>`; } byId('wc').innerHTML = s; }
+const wP = seg('wDir', v => { ws.d = +v; drawWire(); }); wP('1', 1); drawWire();
+predict('wPred', { q: 'প্রবাহের দিক উল্টে দিলে কাঁটাগুলো কী করবে?', opts: ['আগের মতোই থাকবে', 'উল্টো দিকে ঘুরে যাবে', 'তারের দিকে মুখ করবে'], a: 1, why: 'বলরেখা বৃত্তাকারই থাকে, শুধু ঘোরার দিক পাল্টায়। কাঁটা ক্ষেত্রের দিকেই থাকে, তাই প্রতিটি উল্টো দিকে ঘুরে যায়।', run: () => wP(ws.d > 0 ? '-1' : '1') });
+const mP = seg('mMode', v => { byId('mNail').hidden = v !== 'nail'; byId('mWire').hidden = v !== 'wire'; }); mP('nail', 1);
+LOOP.magnet = dt => { if (!dt || reduced) return; if (em.on && ef) ef.move(em.i * 26 * dt); if (ws.d) wfl.move(ws.d * 34 * dt); if (!byId('mWire').hidden && ws.t) { let mv = false; ws.t.forEach((t, i) => { let e = t - ws.a[i]; e = Math.atan2(Math.sin(e), Math.cos(e)); if (Math.abs(e) > Math.PI - .02) e = Math.PI - .02; if (Math.abs(e) > .004) { mv = true; ws.a[i] += e * Math.min(1, dt * 5); } }); if (mv) needles(); } };
 
-  <script>
-    (function () {
-      const modeEl = document.getElementById('modeSel');
-      const nEl = document.getElementById('nRange');
-      const iEl = document.getElementById('iRange');
-      const coreEl = document.getElementById('coreSel');
-      const dirEl = document.getElementById('dirSel');
-      const svg = document.getElementById('magSvg');
+// ---------- DC motor seen along its axle ----------
+const mt = { on: true, rev: false, com: true, i: 1, f: 2.4, w: 0, hold: 1 }; const OX = 180, OY = 128;
+// f: direction of armature end A, measured counter-clockwise from the right (toward the fixed S pole)
+const sgn = () => { const u = Math.sin(mt.f), dead = Math.abs(u) < .14; if (!mt.on || (mt.com && dead)) return 0; const s = mt.com ? (u > 0 ? -1 : 1) : 1; return mt.rev ? -s : s; }; // +1: end A is N
+function drawMotor() {
+  let s = `<rect width="360" height="330" fill="url(#gSky)"/><rect y="300" width="360" height="30" fill="url(#gBench)"/><path d="M0 300h360" stroke="#96672f" stroke-width="1.6"/>`;
+  s += shadow(180, 300, 150, 5, .3);
+  const pole = (x, flip, c, t, k) => `<g ${flip ? `transform="translate(360 0) scale(-1 1)"` : ''}><path d="M10 62l9 -10h125l-9 10z" fill="${t}" stroke="${k}" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 62H135A80 80 0 0 0 135 194H10z" fill="${c}" stroke="${k}" stroke-width="1.8" stroke-linejoin="round"/><path d="M135 62l9 -10A80 80 0 0 0 110 122L101 ${OY}A80 80 0 0 1 135 62z" fill="${t}" stroke="${k}" stroke-width="1.2" stroke-linejoin="round" opacity=".9"/><path d="M17 69h104" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>`;
+  s += pole(0, 0, 'url(#gN)', '#f5aaa3', '#7f1f19') + pole(0, 1, 'url(#gS)', '#abc8ec', '#1c3f6e') + txt(48, OY + 11, 'N', { s: 30, w: 800, c: '#fff' }) + txt(312, OY + 11, 'S', { s: 30, w: 800, c: '#fff' });
+  s += [104, 128, 152].map(y => `<path d="M108 ${y}H250" stroke="#2c9389" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#mT)" opacity=".7"/>`).join('');
+  // terminals and battery
+  s += wire(`M${OX} ${OY + 45}V222H96V262H122`, mt.rev ? 'red' : 'black', 4) + wire(`M${OX} ${OY - 45}V26H350V262H242`, mt.rev ? 'black' : 'red', 4);
+  s += `<g id="arm"></g>` + `<g id="brs">${[-1, 1].map(k => `<rect x="${OX - 5}" y="${k < 0 ? OY - 48 : OY + 27}" width="10" height="21" rx="2" fill="url(#gDark)" stroke="#1b262c" stroke-width="1.3"/>`).join('')}</g>`;
+  s += `<g ${mt.rev ? 'transform="rotate(180 180 262)"' : ''}>${cell(122, 246, 56, 32)}${cell(182, 246, 56, 32)}</g><g id="sp"></g>`;
+  s += txt(180, 320, 'লাল পাশ N মেরু, নীল পাশ S মেরু', { c: '#3f2b0e' }) + lab(206, 232, 'টার্মিনাল', OX + 5, OY + 44, { a: 'start', sx: 214, sy: 219 }) + txt(50, 214, 'স্থির চুম্বক') + txt(306, 214, 'স্থির চুম্বক') + txt(12, 20, '', { id: 'rpm', a: 'start', s: 14, w: 700, c: '#115e59' });
+  byId('mo').innerHTML = s; drawArm();
+  byId('oIV').textContent = bnf(mt.i, 1) + ' A'; byId('oSw').textContent = mt.on ? 'সুইচ বন্ধ করো' : 'সুইচ চালু করো'; byId('oCom').textContent = mt.com ? 'কম্যুটেটর আছে' : 'কম্যুটেটর নেই';
+}
+let lastS = 9, turns = 0;
+function drawArm() {
+  const c = sgn(), a = -mt.f * 57.2958, cl = { '1': ['url(#gN)', '#7f1f19'], '-1': ['url(#gS)', '#1c3f6e'], '0': ['url(#gIronV)', '#48565f'] }, A = cl[c], B = cl[-c || 0];
+  const half = (k, f) => `<path d="M${k * 30} -17H${k * 48}Q${k * 58} 0 ${k * 48} 17H${k * 30}z" fill="${f[0]}" stroke="${f[1]}" stroke-width="1.8"/>`;
+  let s = `<g transform="translate(${OX} ${OY}) scale(1.27)"><g transform="rotate(${a.toFixed(1)})">${half(1, A)}${half(-1, B)}<rect x="-32" y="-12" width="64" height="24" fill="url(#gIronV)" stroke="#48565f" stroke-width="1.5"/>`;
+  for (const k of [-1, 1]) for (let i = 0; i < 3; i++) { const x = k * (16 + i * 6); s += `<path d="M${x} -16V16" stroke="#7c3b1a" stroke-width="5.4" stroke-linecap="round"/><path d="M${x - .6} -15V15" stroke="#d98850" stroke-width="3.2" stroke-linecap="round"/><path d="M${x - 1.2} -14V6" stroke="#fbdcc3" stroke-width="1" stroke-linecap="round"/>`; }
+  s += `</g>`;
+  // commutator: two halves (or a plain disc) fixed to the axle, in front of the armature
+  s += `<circle r="13" cx="1.5" cy="3" fill="#2b3b36" opacity=".25"/><path d="M0 -14V-24M0 14V24" stroke="none"/><g transform="rotate(${a.toFixed(1)})">${mt.com ? `<path d="M2 -13.5A13.600 13.600 0 0 1 2 13.500z" fill="url(#gCopperH)" stroke="#843f1c" stroke-width="1.5"/><path d="M-2 -13.500A13.600 13.600 0 0 0 -2 13.500z" fill="url(#gCopperH)" stroke="#843f1c" stroke-width="1.5"/>` : `<circle r="13.6" fill="url(#gCopperV)" stroke="#843f1c" stroke-width="1.5"/>`}</g><circle r="4.4" fill="url(#gSteelV)" stroke="#5d6c75" stroke-width="1.3"/></g>`;
+  // brushes reach the ring
+  s += `<path d="M${OX} ${OY - 28}V${OY - 14}M${OX} ${OY + 28}V${OY + 14}" stroke="#3a4850" stroke-width="5"/>`;
+  byId('arm').innerHTML = s;
+  const r = Math.abs(mt.w) / 6.283; byId('rpm').textContent = `সেকেন্ডে ${bnf(r, 1)} পাক`;
+  if (c !== lastS) { lastS = c; say(); }
+}
+function say() { byId('oWhy').innerHTML = !mt.on ? 'সুইচ বন্ধ। কয়েল এখন সাধারণ লোহা ও তার, কোনো মেরু নেই।' : !mt.com ? 'কম্যুটেটর নেই, তাই কয়েলের মেরু আর উল্টায় না। লাল পাশ স্থির S মেরুর সামনে গিয়ে কয়েকবার দুলে থেমে যাবে: এটিই সাম্যাবস্থা।' : 'লাল পাশ স্থির S মেরুর দিকে টান খেয়ে ঘোরে। পৌঁছানোমাত্র কম্যুটেটর প্রবাহ উল্টে দেয়, লাল পাশ নীল হয়ে যায়, আকর্ষণ হয়ে যায় বিকর্ষণ। তাই ঘোরা থামে না।'; }
+byId('oSw').onclick = () => { mt.on = !mt.on; drawMotor(); say(); }; byId('oRev').onclick = () => { mt.rev = !mt.rev; drawMotor(); }; byId('oCom').onclick = e => { mt.com = !mt.com; e.target.setAttribute('aria-pressed', mt.com); drawMotor(); say(); }; byId('oI').oninput = e => { mt.i = +e.target.value; byId('oIV').textContent = bnf(mt.i, 1) + ' A'; };
+predict('oPred', { q: 'কম্যুটেটর না থাকলে, অর্থাৎ প্রবাহের দিক কখনো না উল্টালে মোটরের কী হবে?', opts: ['আরও জোরে ঘুরবে', 'কয়েকবার দুলে থেমে যাবে', 'উল্টো দিকে ঘুরবে'], a: 1, why: 'কয়েলের N পাশ স্থির S মেরুর সামনে এসে আটকে যায়। ঠিক ওই সময় প্রবাহ উল্টে দেওয়াই কম্যুটেটরের কাজ।', run: () => { mt.on = true; if (mt.com) byId('oCom').click(); else drawMotor(); } });
+drawMotor(); say();
 
-      function update() {
-        const mode = modeEl.value;
-        const N = Math.max(50, parseInt(nEl.value, 10));
-        const I = Math.max(0.5, parseFloat(iEl.value));
-        const hasIron = coreEl.value === 'iron';
-        const dir = parseInt(dirEl.value, 10);
-
-        document.getElementById('nVal').textContent = N + ' পাক';
-        document.getElementById('iVal').textContent = I.toFixed(1) + ' A';
-
-        const NI = N * I;
-        const factor = hasIron ? 50 : 1;
-        const strength = NI * factor;
-
-        document.getElementById('niStat').textContent = NI.toFixed(0) + ' A·turns';
-
-        if (mode === 'electromagnet') {
-          const leftPole = dir === 1 ? 'N' : 'S';
-          const rightPole = dir === 1 ? 'S' : 'N';
-          const leftColor = leftPole === 'N' ? '#ef4444' : '#2563eb';
-          const rightColor = rightPole === 'N' ? '#ef4444' : '#2563eb';
-
-          document.getElementById('statTitle2').textContent = 'আপেক্ষিক চৌম্বক শক্তি';
-          document.getElementById('statVal2').textContent = hasIron
-            ? (strength / 1000).toFixed(1) + ' k-ইউনিট'
-            : strength.toFixed(0) + ' ইউনিট';
-          document.getElementById('statTitle3').textContent = 'সৃষ্ট মেরু বিন্যাস';
-          document.getElementById('statVal3').textContent = `বাম ${leftPole} · ডান ${rightPole}`;
-          document.getElementById('statTitle4').textContent = 'কার্যকর ক্ষমতা';
-          document.getElementById('statVal4').textContent = strength > 80000 ? 'অতি প্রবল' : (strength > 15000 ? 'মাঝারি-উচ্চ' : 'হালকা');
-
-          const turnsDrawn = Math.min(12, Math.max(4, Math.round(N / 42)));
-          let loops = '';
-          const startX = 190, spanX = 280, step = spanX / turnsDrawn;
-          for (let k = 0; k < turnsDrawn; k++) {
-            const x = startX + k * step + step * 0.5;
-            loops += `<ellipse cx="${x.toFixed(1)}" cy="135" rx="11" ry="44" fill="none" stroke="#4f46e5" stroke-width="4" />`;
-          }
-
-          svg.innerHTML = `
-            <rect x="14" y="14" width="632" height="252" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-            <text x="330" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">সলিনয়েড ও তড়িৎচুম্বক (${hasIron ? 'নরম লোহার কোরসহ' : 'বায়ু কোর'})</text>
-            ${hasIron ? '<rect x="170" y="110" width="320" height="50" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>' : '<rect x="170" y="110" width="320" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 4" stroke-width="2"/>'}
-            ${loops}
-            <circle cx="135" cy="135" r="24" fill="${leftColor}"/>
-            <text x="135" y="143" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">${leftPole}</text>
-            <circle cx="525" cy="135" r="24" fill="${rightColor}"/>
-            <text x="525" y="143" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">${rightPole}</text>
-            <path d="M 195 178 V 224 H 465 V 178" fill="none" stroke="#334155" stroke-width="3.5"/>
-            <rect x="275" y="206" width="110" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-            <text x="330" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">প্রবাহ I = ${I.toFixed(1)} A (${dir === 1 ? 'ডান' : 'বাম'})</text>
-          `;
-
-          document.getElementById('readoutBox').textContent =
-            `${hasIron ? 'নরম লোহার কোর' : 'বায়ু কোর'} ও N = ${N} পাকে বাম প্রান্তে ${leftPole} এবং ডান প্রান্তে ${rightPole} মেরু তৈরি হয়েছে। প্রবাহ উল্টালে মেরু অদলবদল হয়।`;
-        } else {
-          const rotLabel = dir === 1 ? 'ঘড়ির কাঁটার দিকে (CW)' : 'বিপরীত দিকে (CCW)';
-          const relSpeed = Math.round((NI * (hasIron ? 1.8 : 1)) / 25);
-          const leftArrow = dir === 1 ? 'M 278 130 V 66 M 268 82 L 278 62 L 288 82' : 'M 278 130 V 194 M 268 178 L 278 198 L 288 178';
-          const rightArrow = dir === 1 ? 'M 382 130 V 194 M 372 178 L 382 198 L 392 178' : 'M 382 130 V 66 M 372 82 L 382 62 L 392 82';
-
-          document.getElementById('statTitle2').textContent = 'আপেক্ষিক টর্ক সূচক';
-          document.getElementById('statVal2').textContent = relSpeed + ' RPM*';
-          document.getElementById('statTitle3').textContent = 'ঘূর্ণনের দিক';
-          document.getElementById('statVal3').textContent = dir === 1 ? 'ডানাবর্ত (CW)' : 'বামাবর্ত (CCW)';
-          document.getElementById('statTitle4').textContent = 'কমিউটেটর ভূমিকা';
-          document.getElementById('statVal4').textContent = '১৮০° পরে দিক বদল';
-
-          svg.innerHTML = `
-            <rect x="14" y="14" width="632" height="252" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-            <text x="330" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">DC মোটর: ফ্লেমিংয়ের বামহস্ত নিয়মে ঘূর্ণন (${rotLabel})</text>
-            <rect x="52" y="70" width="90" height="124" rx="10" fill="#ef4444"/>
-            <text x="97" y="141" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff">N</text>
-            <rect x="518" y="70" width="90" height="124" rx="10" fill="#2563eb"/>
-            <text x="563" y="141" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff">S</text>
-            <line x1="142" y1="132" x2="518" y2="132" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5"/>
-            <rect x="260" y="92" width="140" height="80" rx="6" fill="${hasIron ? '#eef2ff' : '#ffffff'}" stroke="#4f46e5" stroke-width="5"/>
-            <path d="${leftArrow}" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
-            <path d="${rightArrow}" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="315" cy="212" r="14" fill="#f59e0b" opacity="0.85"/>
-            <circle cx="345" cy="212" r="14" fill="#f59e0b" opacity="0.85"/>
-            <rect x="328" y="196" width="4" height="32" fill="#ffffff"/>
-            <text x="330" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">স্প্লিট-রিং কমিউটেটর (অবিরাম একমুখী ঘূর্ণন নিশ্চিত করে)</text>
-          `;
-
-          document.getElementById('readoutBox').textContent =
-            `DC মোটরে N = ${N} পাক ও I = ${I.toFixed(1)} A প্রবাহে বিপরীত বাহুতে বিপরীত বল তৈরি হয়ে কুণ্ডলীটি ${rotLabel} ঘুরছে।`;
-        }
-
-        if (window.syncPoriRange) {
-          [nEl, iEl].forEach(window.syncPoriRange);
-        }
-      }
-
-      document.querySelectorAll('.preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          modeEl.value = btn.dataset.mode;
-          nEl.value = btn.dataset.n;
-          iEl.value = btn.dataset.i;
-          coreEl.value = btn.dataset.core;
-          dirEl.value = btn.dataset.dir;
-          update();
-        });
-      });
-
-      [nEl, iEl].forEach(el => el.addEventListener('input', update));
-      [modeEl, coreEl, dirEl].forEach(el => el.addEventListener('change', update));
-      update();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+// ---------- force on a wire: lines are contours of A = B0 y - k ln r ----------
+const kf = { d: 1, s: 1, y: 0, v: 0 }; const KX = 180, KY = 142;
+function drawForce() {
+  const X0 = 92, X1 = 268, k = kf.d * 26, W = KY - kf.y; let d = '', ar = '';
+  const B = (x, y) => { const dx = x - KX, dy = y - W, r2 = Math.max(60, dx * dx + dy * dy); return [kf.s + k * dy / r2, -k * dx / r2]; }; // screen y down; current toward the viewer turns counter-clockwise
+  for (let i = 0; i < 13; i++) { let x = kf.s > 0 ? X0 : X1, y = 58 + i * 14; const P = [[x, y]]; for (let n = 0; n < 700; n++) { const f = (a, b) => { const [u, v] = B(a, b), h = Math.hypot(u, v) || 1; return [u / h, v / h]; }, a = f(x, y), b = f(x + a[0], y + a[1]); x += b[0] * 2; y += b[1] * 2; P.push([x, y]); if (x < X0 || x > X1 || y < 20 || y > 262) break; } d += 'M' + P.filter((_, j) => !(j % 3) || j === P.length - 1).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'); const q = P[Math.floor(P.length * .22)], z = P[Math.floor(P.length * .8)]; [q, z].forEach(q => { if (!q) return; const [u, v] = B(q[0], q[1]); ar += `<path d="M5 0L-4 4L-2 0L-4 -4z" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${(Math.atan2(v, u) * 57.2958).toFixed(1)})" fill="#0f766e"/>`; }); }
+  let s = `<rect width="360" height="300" fill="url(#gSky)"/><g fill="none" stroke="#2c9389" stroke-width="1.7"><path d="${d}"/>${kf.d ? [11, 15.5].map(r => `<circle cx="${KX}" cy="${W}" r="${r}" stroke-dasharray="4 3" opacity=".8"/>`).join('') : ''}</g>${ar}`;
+  const pole = (r, n) => `<g ${r ? 'transform="translate(360 0) scale(-1 1)"' : ''}><path d="M8 54l9 -10h74l-9 10z" fill="${n ? '#f5aaa3' : '#abc8ec'}" stroke="${n ? '#7f1f19' : '#1c3f6e'}" stroke-width="1.5"/><path d="M82 54l9 -10v176l-9 10z" fill="${n ? '#8f251e' : '#1f4678'}" stroke="${n ? '#7f1f19' : '#1c3f6e'}" stroke-width="1.5"/><rect x="8" y="54" width="74" height="176" fill="url(#${n ? 'gN' : 'gS'})" stroke="${n ? '#7f1f19' : '#1c3f6e'}" stroke-width="1.8"/><path d="M15 61h58" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>`;
+  const L = kf.s > 0; s += pole(0, L) + pole(1, !L) + txt(45, 153, L ? 'N' : 'S', { s: 32, w: 800, c: '#fff' }) + txt(315, 153, L ? 'S' : 'N', { s: 32, w: 800, c: '#fff' });
+  s += `<circle cx="${KX}" cy="${W}" r="9.5" fill="url(#gCopperV)" stroke="#843f1c" stroke-width="1.8"/>` + (kf.d > 0 ? `<circle cx="${KX}" cy="${W}" r="3" fill="#3c1c0a"/>` : kf.d < 0 ? `<path d="M${KX - 4} ${W - 4}l8 8m0 -8l-8 8" stroke="#3c1c0a" stroke-width="2.4"/>` : '');
+  const up = kf.d * kf.s; if (up) s += `<path d="M${KX} ${W - up * 14}v${-up * 40}" stroke="#b42318" stroke-width="5" marker-end="url(#mR)"/>` + txt(KX + 16, W - up * 44 + 5, 'বল', { a: 'start', c: '#b42318', w: 800, s: 15, x: 'stroke="#fff" stroke-width="4" paint-order="stroke"' });
+  s += txt(180, 266, kf.d ? (kf.d > 0 ? 'বিন্দু চিহ্ন: প্রবাহ তোমার দিকে আসছে' : 'ক্রস চিহ্ন: প্রবাহ তোমার থেকে দূরে যাচ্ছে') : 'তারে প্রবাহ নেই') + txt(180, 287, 'সবুজ রেখা: দুই ক্ষেত্রের মিলিত বলরেখা', { c: '#4b635f', w: 500 });
+  byId('fo').innerHTML = s;
+}
+function kSay() { const up = kf.d * kf.s; byId('kWhy').innerHTML = !up ? 'তারে প্রবাহ নেই, তাই শুধু চুম্বকের সমান দূরত্বের সোজা বলরেখা। তারে কোনো বল নেই।' : `তারের ক্ষেত্র ঘড়ির কাঁটার ${kf.d > 0 ? 'উল্টো দিকে' : 'দিকে'}। ${up > 0 ? 'নিচে' : 'উপরে'} দুই ক্ষেত্র একদিকে মিলে রেখা ঘন, ${up > 0 ? 'উপরে' : 'নিচে'} উল্টো দিকে বলে পাতলা। তাই তার <b>${up > 0 ? 'উপরে' : 'নিচে'}</b> ঠেলা খায়।`; }
+const kP = seg('kDir', v => { kf.d = +v; if (reduced) kf.y = kf.d * kf.s * 26; drawForce(); kSay(); }); kP('1', 1); byId('kSwap').onclick = () => { kf.s = -kf.s; if (reduced) kf.y = kf.d * kf.s * 26; drawForce(); kSay(); };
+predict('kPred', { q: 'বাঁয়ে N, ডানে S, প্রবাহ তোমার দিকে: তার উপরে ওঠে। প্রবাহ আর মেরু দুটোই একসঙ্গে উল্টালে?', opts: ['উপরে উঠবে', 'নিচে নামবে', 'কোনো বল থাকবে না'], a: 0, why: 'একবার উল্টালে বল নিচে হয়, দ্বিতীয়বার উল্টালে আবার উপরে। দুটি পরিবর্তন একে অন্যকে বাতিল করে।', run: () => { kf.s = -1; kP('-1'); } });
+drawForce(); kSay();
+const oP = seg('oMode', v => { byId('oMot').hidden = v !== 'mot'; byId('oFrc').hidden = v !== 'frc'; }); oP('mot', 1);
+LOOP.motor = dt => { if (!dt || reduced) return;
+  if (!byId('oMot').hidden) { const n = 4, h = dt / n; for (let i = 0; i < n; i++) { const c = sgn(); mt.w += (-c * Math.sin(mt.f) * 16 * mt.i - (mt.com ? 1.7 : 1.5) * mt.w) * h; mt.f += mt.w * h; } drawArm(); }
+  else { const t = kf.d * kf.s * 26, ac = (t - kf.y) * 34 - kf.v * 7; kf.v += ac * dt; const o = kf.y; kf.y += kf.v * dt; if (Math.abs(kf.y - o) > .02) drawForce(); } };
+renderQuiz(); fromHash();
+</script>
+</body></html>

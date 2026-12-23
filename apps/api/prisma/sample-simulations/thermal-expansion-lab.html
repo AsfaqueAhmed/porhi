@@ -1,967 +1,328 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>পদার্থের তাপীয় প্রসারণ সিমুলেশন ল্যাব</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; padding: 14px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-    .container { max-width: 740px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-    header { text-align: center; }
-    h1 { font-size: 1.15rem; color: #fb923c; margin-bottom: 3px; }
-    p { font-size: 0.8rem; color: #94a3b8; }
-    .canvas-wrap { background: #1e293b; border-radius: 12px; border: 1px solid #334155; overflow: hidden; width: 100%; position: relative; }
-    svg { display: block; width: 100%; height: 180px; }
-    .btn-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    button { padding: 6px 12px; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #e2e8f0; font-size: 0.78rem; font-weight: 750; cursor: pointer; transition: all 0.15s ease; }
-    button.active { background: #ea580c; border-color: #fb923c; color: #fff; box-shadow: 0 0 10px rgba(234, 88, 12, 0.4); }
-    button:hover { filter: brightness(1.15); }
-    .controls { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .control-group { display: flex; flex-direction: column; gap: 4px; }
-    label { font-size: 0.75rem; color: #cbd5e1; display: flex; justify-content: space-between; font-weight: 700; }
-    .custom-range {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; outline: none;
-      background: #334155; cursor: pointer;
-    }
-    .custom-range::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #ea580c; border: 2px solid #fff; cursor: pointer;
-    }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 8px; text-align: center; }
-    .card .title { font-size: 0.65rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
-    .card .val { font-size: 1.05rem; font-weight: 800; color: #fb923c; }
-    .readout { background: #1e293b; border-left: 3px solid #ea580c; padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.82rem; color: #cbd5e1; line-height: 1.6; }
-    .formula-math { color: #fde047; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
-    /* === PORI UNIFIED SIMULATOR THEME === */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-panel: #f8fafc;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-
-    body {
-      background: var(--pori-bg) !important;
-      color: var(--pori-ink) !important;
-      padding: 14px !important;
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif !important;
-      margin: 0 !important;
-      display: block !important;
-      min-height: auto !important;
-      line-height: 1.5 !important;
-    }
-
-    .container,
-    .caliper-card {
-      max-width: 920px !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      margin: 0 auto !important;
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 18px !important;
-      padding: 18px !important;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-
-    header {
-      text-align: left !important;
-    }
-
-    .eyebrow {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
-      color: var(--pori-indigo-ink) !important;
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      padding: 4px 10px !important;
-      border-radius: 999px !important;
-      margin-bottom: 6px !important;
-    }
-
-    header h1,
-    .caliper-card-title {
-      font-size: 1.24rem !important;
-      font-weight: 800 !important;
-      color: var(--pori-heading) !important;
-      margin: 0 0 4px !important;
-      line-height: 1.35 !important;
-    }
-
-    header p,
-    .subtitle,
-    .caliper-card-desc {
-      font-size: 0.84rem !important;
-      color: var(--pori-muted) !important;
-      line-height: 1.55 !important;
-      margin: 0 !important;
-    }
-
-    .badge {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-radius: 999px !important;
-      font-weight: 750 !important;
-    }
-
-    .canvas-wrap,
-    canvas,
-    #waveCanvas,
-    .chart-box {
-      background: #f8fbff !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 14px !important;
-      overflow: hidden !important;
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.03) !important;
-    }
-
-    .canvas-wrap svg,
-    .chart-box svg {
-      background: transparent !important;
-      max-width: 100% !important;
-    }
-
-    .chart-box {
-      padding: 12px !important;
-    }
-
-    .chart-title {
-      color: var(--pori-heading) !important;
-      font-weight: 800 !important;
-    }
-
-    .controls,
-    .control-panel {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 14px !important;
-      padding: 14px !important;
-      box-shadow: none !important;
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 14px !important;
-    }
-
-    .control-group {
-      min-width: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-    }
-
-    label,
-    .slider-label {
-      font-size: 0.82rem !important;
-      font-weight: 750 !important;
-      color: var(--pori-heading) !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 8px !important;
-    }
-
-    label b,
-    label span:last-child {
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .slider-container {
-      width: 100% !important;
-      padding: 0 !important;
-    }
-
-    .pori-stepper-row {
-      display: flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      width: 100% !important;
-    }
-
-        button.pori-step-btn {
-      width: 34px !important;
-      height: 34px !important;
-      min-width: 34px !important;
-      flex: 0 0 34px !important;
-      border-radius: 9px !important;
-      border: 1px solid var(--pori-border) !important;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-      color: #334155 !important;
-      font-size: 1.05rem !important;
-      font-weight: 800 !important;
-      line-height: 1 !important;
-      padding: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      user-select: none !important;
-      -webkit-tap-highlight-color: transparent !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff !important;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s !important;
-    }
-
-    button.pori-step-btn:hover {
-      background: var(--pori-indigo-soft) !important;
-      border-color: #4f46e5 !important;
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    button.pori-step-btn:active {
-      transform: scale(0.95);
-      background: #e0e7ff !important;
-    }
-
-    button.pori-step-btn:disabled {
-      opacity: 0.45 !important;
-      cursor: not-allowed !important;
-      pointer-events: none !important;
-    }
-
-    input[type="range"],
-    input[type="range"].custom-range,
-    input[type="range"].range {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      flex: 1 1 0% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 10px !important;
-      margin: 0 !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 999px !important;
-      outline: none !important;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff !important;
-      cursor: pointer !important;
-      background-color: #e2e8f0 !important;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%) !important;
-      background-position: 0 0, 0 0 !important;
-      background-size: var(--fill, 50%) 100%, 100% 100% !important;
-      background-repeat: no-repeat, no-repeat !important;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track,
-    input[type="range"].custom-range::-webkit-slider-runnable-track,
-    input[type="range"].range::-webkit-slider-runnable-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]::-moz-range-track,
-    input[type="range"].custom-range::-moz-range-track,
-    input[type="range"].range::-moz-range-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]:disabled,
-    input[type="range"].custom-range:disabled {
-      opacity: 0.5 !important;
-      cursor: not-allowed !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb,
-    input[type="range"].custom-range::-webkit-slider-thumb,
-    input[type="range"].range::-webkit-slider-thumb {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      margin-top: -7px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover,
-    input[type="range"].custom-range::-webkit-slider-thumb:hover,
-    input[type="range"].range::-webkit-slider-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active,
-    input[type="range"].custom-range::-webkit-slider-thumb:active,
-    input[type="range"].range::-webkit-slider-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    input[type="range"]::-moz-range-thumb,
-    input[type="range"].custom-range::-moz-range-thumb,
-    input[type="range"].range::-moz-range-thumb {
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-moz-range-thumb:hover,
-    input[type="range"].custom-range::-moz-range-thumb:hover,
-    input[type="range"].range::-moz-range-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-moz-range-thumb:active,
-    input[type="range"].custom-range::-moz-range-thumb:active,
-    input[type="range"].range::-moz-range-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    .slider-indicator-wrap {
-      padding: 0 42px !important;
-      margin-top: 4px !important;
-    }
-
-    .slider-tick {
-      background: #cbd5e1 !important;
-    }
-
-    .slider-tick.major {
-      background: #94a3b8 !important;
-    }
-
-    .slider-indicator-dot {
-      background: var(--pori-indigo) !important;
-      box-shadow: 0 0 5px rgba(79, 70, 229, 0.45) !important;
-    }
-
-    .slider-labels {
-      color: #64748b !important;
-    }
-
-    .btn-row,
-    .preset-row,
-    .mat-btn-row {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .action-bar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-    }
-
-    .action-bar .btn-row {
-      width: auto !important;
-      flex: 1 1 auto !important;
-    }
-
-    button:not(.pori-step-btn),
-    .preset-btn,
-    .action-btn,
-    .btn-step,
-    .mat-btn-row button {
-      background: #ffffff !important;
-      color: #334155 !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 999px !important;
-      padding: 6px 12px !important;
-      font-family: inherit !important;
-      font-size: 0.78rem !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      line-height: 1.3 !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
-    }
-
-    button:not(.pori-step-btn):hover,
-    .preset-btn:hover,
-    .action-btn:hover,
-    .mat-btn-row button:hover {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-hover) !important;
-      border-color: #a5b4fc !important;
-    }
-
-    button.active,
-    .preset-btn.active,
-    .mat-btn-row button.active {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22) !important;
-    }
-
-    button.primary,
-    .action-btn.primary {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2) !important;
-    }
-
-    button.primary:hover,
-    .action-btn.primary:hover {
-      background: var(--pori-indigo-hover) !important;
-      border-color: var(--pori-indigo-hover) !important;
-      color: #ffffff !important;
-    }
-
-    button.quiz-toggle {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border-color: var(--pori-indigo-border) !important;
-      border-radius: 10px !important;
-    }
-
-    button.quiz-toggle.active {
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-      border-color: #fca5a5 !important;
-      box-shadow: none !important;
-    }
-
-    select,
-    .select-custom {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 100% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 10px center !important;
-      background-size: 15px !important;
-      color: var(--pori-heading) !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 10px !important;
-      padding: 8px 34px 8px 12px !important;
-      font-size: 0.8rem !important;
-      font-weight: 700 !important;
-      outline: none !important;
-      cursor: pointer !important;
-    }
-
-    .grid,
-    .calc-grid {
-      gap: 10px !important;
-      margin: 0 !important;
-    }
-
-    .grid .card,
-    .calc-grid .calc-item {
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 12px !important;
-      padding: 10px !important;
-      box-shadow: none !important;
-      text-align: center !important;
-    }
-
-    .grid .card .title,
-    .calc-grid .calc-item .title {
-      color: var(--pori-muted) !important;
-      font-weight: 800 !important;
-    }
-
-    .grid .card .val,
-    .calc-grid .calc-item .value {
-      color: var(--pori-heading) !important;
-      font-weight: 900 !important;
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .grid .card.highlight,
-    .grid .card.accent,
-    .calc-grid .calc-item.highlight {
-      background: var(--pori-indigo-soft) !important;
-      border-color: var(--pori-indigo-border) !important;
-    }
-
-    .grid .card.highlight .val,
-    .grid .card.accent .val,
-    .calc-grid .calc-item.highlight .value {
-      color: var(--pori-indigo-ink) !important;
-    }
-
-    .grid .card.warm {
-      background: #fffbeb !important;
-      border-color: #fde68a !important;
-    }
-
-    .grid .card.warm .val {
-      color: #92400e !important;
-    }
-
-    .readout,
-    .info-card {
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-left: 4px solid var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      padding: 10px 14px !important;
-      color: #312e81 !important;
-      font-size: 0.84rem !important;
-      font-weight: 650 !important;
-      line-height: 1.55 !important;
-      text-align: left !important;
-    }
-
-    .readout.ok {
-      background: #ecfdf5 !important;
-      border-color: #a7f3d0 !important;
-      border-left: 4px solid #059669 !important;
-      color: #065f46 !important;
-    }
-
-    .readout.fail {
-      background: #fef2f2 !important;
-      border-color: #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      color: #991b1b !important;
-    }
-
-    .readout .formula-math {
-      color: var(--pori-indigo-hover) !important;
-      font-weight: 700 !important;
-    }
-
-    .readout p {
-      color: #334155 !important;
-    }
-
-    .balance-item {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 10px !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .warn {
-      background: #fef2f2 !important;
-      border: 1px solid #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      border-radius: 10px !important;
-      color: #991b1b !important;
-    }
-
-    .quiz-box {
-      background: #fffbeb !important;
-      border: 1px solid #fde68a !important;
-      border-radius: 12px !important;
-      color: #78350f !important;
-      margin: 0 !important;
-    }
-
-    .quiz-prompt {
-      color: #92400e !important;
-    }
-
-    .quiz-input {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border) !important;
-      color: var(--pori-ink) !important;
-    }
-
-    .eq-card {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-left: 3px solid var(--pori-indigo) !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .eq-card b {
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 8px !important; }
-      .container,
-      .caliper-card { padding: 14px !important; border-radius: 14px !important; gap: 10px !important; }
-      .controls,
-      .control-panel { grid-template-columns: 1fr !important; padding: 12px !important; }
-      .controls > .btn-row { grid-column: span 1 !important; }
-      .grid,
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      .charts-row,
-      .eq-grid,
-      .balance-box { grid-template-columns: 1fr !important; }
-    }
-    /* === END PORI UNIFIED SIMULATOR THEME === */
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তাপে পদার্থের প্রসারণ</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.stage{max-width:560px;margin-left:auto;margin-right:auto;background:#fbfdfd}
+.stage text{font:600 13px 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:#24433e}
+.stage text.s{font-weight:500;fill:#4b635f}
+.stage text.n{font-variant-numeric:tabular-nums}
+.ctl{display:grid;gap:2px 14px;grid-template-columns:1fr 1fr}
+.ctl>div{min-width:0}
+.ctl label{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:var(--mut)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.out div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.out b{display:block;font-size:15px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.ask{font-weight:600;margin:0 0 8px}
+.good{background:var(--ok-l)}.no{background:var(--bad-l)}
+@media(max-width:350px){.ctl{grid-template-columns:1fr}}
+.btn:disabled{opacity:.45;cursor:default}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৬</div>
-      <h1>🔥 পদার্থের তাপীয় প্রসারণ সিমুলেশন ল্যাব</h1>
-      <p>বিভিন্ন ধাতু নির্বাচন করো এবং তাপমাত্রা ও দৈর্ঘ্য পরিবর্তন করে দৈর্ঘ্য বৃদ্ধি (Δ<i>L</i>) পর্যবেক্ষণ করো।</p>
-    </header>
+<body><div class="wrap">
+<h1>তাপে পদার্থের প্রসারণ</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="rail">রেললাইন</button>
+  <button role="tab" data-lab-tab="plate">পাত ও ছিদ্র</button>
+  <button role="tab" data-lab-tab="liquid">তরল</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
 
-    <div class="canvas-wrap">
-      <svg id="expansionSvg" viewBox="0 0 700 180">
-        <defs>
-          <linearGradient id="clampGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#475569"/>
-            <stop offset="100%" stop-color="#334155"/>
-          </linearGradient>
-          <linearGradient id="rodGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fdba74"/>
-            <stop offset="50%" stop-color="#ea580c"/>
-            <stop offset="100%" stop-color="#9a3412"/>
-          </linearGradient>
-        </defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#8fa1ac"/><stop offset=".22" stop-color="#f2f6f8"/><stop offset=".55" stop-color="#c2ced5"/><stop offset="1" stop-color="#7f919c"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#f1f8fa"/></linearGradient>
+<linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dcae"/><stop offset="1" stop-color="#94b777"/></linearGradient>
+<linearGradient id="gBal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8bd"/><stop offset="1" stop-color="#a89d8e"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a55"/><stop offset="1" stop-color="#7f5629"/></linearGradient>
+<linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset=".35" stop-color="#b9c5cd"/><stop offset="1" stop-color="#7d8d98"/></linearGradient>
+<linearGradient id="gWeb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74838d"/><stop offset=".5" stop-color="#a3b0b9"/><stop offset="1" stop-color="#8695a0"/></linearGradient>
+<radialGradient id="gSun"><stop offset="0" stop-color="#fff6c9"/><stop offset=".45" stop-color="#ffd860"/><stop offset="1" stop-color="#ffd860" stop-opacity="0"/></radialGradient>
+<linearGradient id="pcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9bd"/><stop offset=".5" stop-color="#e09a6a"/><stop offset="1" stop-color="#b9683a"/></linearGradient>
+<linearGradient id="pfe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7f9"/><stop offset=".5" stop-color="#bccad2"/><stop offset="1" stop-color="#8b9ca7"/></linearGradient>
+<linearGradient id="pau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#eec55c"/><stop offset="1" stop-color="#bf8d24"/></linearGradient>
+<radialGradient id="gBall" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c8d3da"/><stop offset="1" stop-color="#667782"/></radialGradient>
+<radialGradient id="gBulb" cx=".32" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".15"/><stop offset="1" stop-color="#2d5a66" stop-opacity=".22"/></radialGradient>
+<linearGradient id="gFl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347" stop-opacity=".85"/><stop offset=".6" stop-color="#5aa9e6" stop-opacity=".85"/><stop offset="1" stop-color="#2f6fc0" stop-opacity=".9"/></linearGradient>
+<linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8e6"/><stop offset="1" stop-color="#f4f8f7"/></linearGradient>
+<filter id="fSoft" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs></svg>
+<section class="panel" id="p-rail">
+<p class="lbl">20°C-এ লাইন বসছে। গরমে 55°C হবে। কত ফাঁক রাখবে?</p>
+<div class="card stage"><svg id="svR" viewBox="0 0 360 306" role="img" aria-label="রেললাইন ও দুই পাতের জোড়ার ফাঁক"></svg></div>
+<div class="card"><div class="ctl"><div><label for="rG">বসানোর সময় ফাঁক <span class="val" id="rGv"></span></label><input type="range" id="rG" min="0" max="20" step="1" value="6"></div><div><label for="rL">এক পাতের দৈর্ঘ্য <span class="val" id="rLv"></span></label><input type="range" id="rL" min="10" max="50" step="5" value="30"></div></div>
+<label class="lbl" for="rT">তাপমাত্রা <span class="val" id="rTv"></span></label><input type="range" id="rT" min="10" max="60" step="1" value="20">
+<div class="row"><button class="btn pri" id="rGo">55°C পর্যন্ত গরম করো</button><button class="btn" id="rBack">20°C-এ ফেরাও</button></div>
+<p class="note" id="rMsg" role="status"></p></div>
+<div class="out"><div>পাত বেড়েছে<b id="oD"></b></div><div>এখন ফাঁক<b id="oG"></b></div><div>লাইনের অবস্থা<b id="oS"></b></div></div>
+</section>
+<section class="panel" id="p-plate">
+<p class="lbl">পাত গরম করো, কোন অংশটুকু নতুন যোগ হয় দেখো।</p>
+<div class="card stage"><svg id="svP" viewBox="0 0 360 282" role="img" aria-label="গরমে ধাতব পাতের প্রসারণ"></svg></div>
+<div class="card"><div class="row" id="pK"></div><div class="row" id="pM" style="margin-top:8px"></div>
+<label class="lbl" for="pT">তাপমাত্রা <span class="val" id="pTv"></span></label><input type="range" id="pT" min="20" max="320" step="1" value="20">
+<div id="pQ"><p class="ask" id="pAsk">পাত গরম করলে মাঝের ছিদ্রটির কী হবে?</p><div class="row"><button class="btn" id="pBig">বড় হবে</button><button class="btn" id="pSmall">ছোট হবে</button><button class="btn" id="pBall">গোলকটি ফেলো</button></div></div>
+<p class="note" id="pMsg" role="status"></p></div>
+<div class="out" id="pOut"></div>
+</section>
+<section class="panel" id="p-liquid">
+<p class="lbl">তরল A দাগ পর্যন্ত আছে। নিচে আগুন জ্বালালে কী হবে?</p>
+<div class="card stage"><svg id="svL" viewBox="0 0 360 356" role="img" aria-label="বাল্বযুক্ত নলে তরলের প্রকৃত ও আপাত প্রসারণ"></svg></div>
+<div class="card"><p class="ask" id="lAsk">প্রথম কয়েক মুহূর্তে তরলের তল কোন দিকে যাবে?</p>
+<div class="row"><button class="btn" id="lUp">ওপরে উঠবে</button><button class="btn" id="lDn">নিচে নামবে</button><button class="btn" id="lRe">ঠান্ডা করে আবার</button></div>
+<div class="row" id="lK" style="margin-top:8px"></div>
+<p class="note" id="lMsg" role="status"></p></div>
+<div class="out"><div>পাত্রের V<sub>B</sub><b id="oB"></b></div><div>প্রকৃত V<sub>L</sub><b id="oL"></b></div><div>আপাত V<sub>a</sub><b id="oA"></b></div></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-        <!-- Background grid lines -->
-        <line x1="50" y1="140" x2="650" y2="140" stroke="#cbd5e1" stroke-dasharray="4 4"/>
-        <line x1="50" y1="60" x2="650" y2="60" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "20 m লম্বা ইস্পাতের পাতের তাপমাত্রা 20°C থেকে 50°C হলো। পাতটি কত বাড়বে? (α = 11 × 10⁻⁶ K⁻¹)",
+  "opts": [
+   "6.6 mm",
+   "11 mm",
+   "0.66 mm",
+   "66 mm"
+  ],
+  "a": 0,
+  "why": "ΔL = 11 × 10⁻⁶ × 20 × 30 = 0.0066 m = 6.6 mm।"
+ },
+ {
+  "q": "ছিদ্রওয়ালা ধাতব পাত সমানভাবে গরম করলে ছিদ্রটির কী হয়?",
+  "opts": [
+   "ছোট হয়",
+   "বড় হয়",
+   "একই থাকে",
+   "আকৃতি চারকোনা হয়"
+  ],
+  "a": 1,
+  "why": "ছিদ্রের ধারের ধাতুও বাড়ে। তাই ছিদ্রের ব্যাস পাতের মতো একই অনুপাতে বাড়ে।"
+ },
+ {
+  "q": "কোনো ধাতুর α = 14 × 10⁻⁶ K⁻¹ হলে তার γ কত?",
+  "opts": [
+   "14 × 10⁻⁶ K⁻¹",
+   "28 × 10⁻⁶ K⁻¹",
+   "42 × 10⁻⁶ K⁻¹",
+   "196 × 10⁻⁶ K⁻¹"
+  ],
+  "a": 2,
+  "why": "γ = 3α = 42 × 10⁻⁶ K⁻¹। 28 × 10⁻⁶ হলো β, অর্থাৎ 2α।"
+ },
+ {
+  "q": "বাল্ব ও নলের তরল গরম করতে শুরু করলে তল আগে একটু নামে কেন?",
+  "opts": [
+   "তরল আগে সংকুচিত হয়",
+   "তরল উড়ে যায়",
+   "নলে বাতাস ঢোকে",
+   "পাত্র আগে গরম হয়ে বড় হয়"
+  ],
+  "a": 3,
+  "why": "তাপ আগে পাত্রে পৌঁছায়। পাত্রের আয়তন বাড়ায় তরল কিছুটা নেমে যায়।"
+ },
+ {
+  "q": "পাত্রের প্রসারণ 0.10 cm³ আর আপাত প্রসারণ 0.90 cm³ হলে প্রকৃত প্রসারণ কত?",
+  "opts": [
+   "0.80 cm³",
+   "0.90 cm³",
+   "1.00 cm³",
+   "0.09 cm³"
+  ],
+  "a": 2,
+  "why": "আপাত প্রসারণ = প্রকৃত প্রসারণ − পাত্রের প্রসারণ। তাই প্রকৃত প্রসারণ = 0.90 + 0.10 = 1.00 cm³।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+const E = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const num = (n, d = 0) => { const [a, b] = n.toFixed(d).split('.'); return (a.replace('-', '').length > 4 ? a.replace(/\B(?=(\d{3})+$)/g, ',') : a) + (b ? '.' + b : ''); };
+const txt = (x, y, s, o = '') => `<text x="${x}" y="${y}" ${o}>${s}</text>`;
+// Solid arrow from (x,y) in direction deg (0 = right, 90 = down); its length follows the value it stands for.
+function arrow(x, y, len, deg, color, w = 6) {
+  if (len < 2) return '';
+  const h = Math.min(len, w * 1.9), b = len - h, k = w / 2, q = w * 1.15;
+  return `<path transform="translate(${x} ${y}) rotate(${deg})" d="M0 ${-k}H${b}V${-q}L${len} 0L${b} ${q}V${k}H0Z" fill="${color}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
+}
+// One animation loop for the visible tab only, driven by elapsed time.
+const loops = {}; let curTab = '', lastT = 0, raf = 0;
+function frame(t) { const dt = Math.min(.05, (t - lastT) / 1000 || 0); lastT = t; raf = 0; if (document.hidden) return; if (loops[curTab] && loops[curTab](dt)) run(); }
+function run() { if (!raf) { raf = requestAnimationFrame(t => { if (t - lastT > 200) lastT = t - 16; frame(t); }); } }
+document.addEventListener('labtab', e => { curTab = e.detail; run(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
 
-        <!-- Left Rigid Wall Clamp -->
-        <rect x="40" y="30" width="30" height="110" fill="url(#clampGrad)" rx="4"/>
-        <line x1="30" y1="30" x2="70" y2="30" stroke="#64748b" stroke-width="3"/>
-        <line x1="30" y1="140" x2="70" y2="140" stroke="#64748b" stroke-width="3"/>
-        <circle cx="55" cy="50" r="4" fill="#94a3b8"/>
-        <circle cx="55" cy="120" r="4" fill="#94a3b8"/>
-        <text x="55" y="160" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">দৃঢ় অবলম্বন</text>
+function chips(box, map, get, set) { E(box).innerHTML = Object.keys(map).map(k => '<button class="btn" data-k="' + k + '">' + map[k][0] + '</button>').join(''); const mark = () => E(box).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === get())); E(box).onclick = e => { const k = e.target.dataset.k; if (k) { set(k); mark(); } }; mark(); return mark; }
+/* ---------- Tab 1: rail joint. Steel 11e-6 per K (textbook). ---------- */
+const AS = 11e-6; let rT = 20, rAim = null;
+const rail = () => { const L = +E('rL').value, g = +E('rG').value, d = AS * L * (rT - 20) * 1000, gap = g - d; return { L, g, d, gap: Math.max(0, gap), over: Math.max(0, -gap) }; };
+// fixed stone texture for the ballast
+let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647; const stones = Array.from({ length: 90 }, () => [rnd() * 360, 268 + rnd() * 36, 3 + rnd() * 5, rnd()]);
+function track(r) {
+  // true perspective: eye 2.6 m above the ground, gauge 1.676 m. If the gap has closed, one rail length bows sideways: extra length e gives a bow of (2/pi)*sqrt(L*e), drawn 4 times larger and captioned so.
+  const hy = 52, f = 190, H = 2.6, A = 4 * 2 / Math.PI * Math.sqrt(r.L * r.over / 1000), z0 = 4, sx = (X, Z) => 168 + X * f / Z, sy = Z => hy + H * f / Z, off = Z => Z > z0 && Z < z0 + r.L ? A * Math.sin(Math.PI * (Z - z0) / r.L) ** 2 : 0;
+  let s = ''; const zs = []; for (let z = 4.4; z < 160; z *= 1.045) zs.push(z);
+  const edge = (X, o) => zs.map(z => sx(X + (o ? off(z) : 0), z).toFixed(1) + ' ' + sy(z).toFixed(1));
+  s += '<path d="M' + edge(-1.9).join('L') + 'L' + edge(1.9).reverse().join('L') + 'Z" fill="url(#gBal)"/>';
+  for (let z = 60; z > 4.4; z -= .75) { const o = off(z), y1 = sy(z), y2 = sy(z + .28); s += '<path d="M' + sx(o - 1.35, z).toFixed(1) + ' ' + y1.toFixed(1) + 'L' + sx(o + 1.35, z).toFixed(1) + ' ' + y1.toFixed(1) + 'L' + sx(o + 1.35, z + .28).toFixed(1) + ' ' + y2.toFixed(1) + 'L' + sx(o - 1.35, z + .28).toFixed(1) + ' ' + y2.toFixed(1) + 'Z" fill="' + (z > 26 ? '#9a7a55' : '#8a6238') + '"/>'; }
+  for (const X of [-.838, .838]) { s += '<path d="M' + edge(X - .07, 1).join('L') + 'L' + edge(X + .07, 1).reverse().join('L') + 'Z" fill="#5f707b"/><path d="M' + edge(X - .045, 1).join('L') + 'L' + edge(X + .01, 1).reverse().join('L') + 'Z" fill="#eef3f5"/>'; }
+  return s;
+}
+function drawRail() {
+  const r = rail(), hot = clamp((rT - 10) / 50, 0, 1), px = 8, x0 = 74, x1 = x0 + r.gap * px;
+  let s = '<clipPath id="cT"><rect width="360" height="146"/></clipPath><g clip-path="url(#cT)"><rect width="360" height="54" fill="url(#gSky)"/><circle cx="312" cy="22" r="' + (16 + hot * 14) + '" fill="url(#gSun)"/><circle cx="312" cy="22" r="10" fill="#ffd34d" stroke="#e0a21b" stroke-width="1.2"/><path d="M0 52q40 -14 82 -5t70 1 70 -3 74 2 64 -4V60H0Z" fill="#86a86d"/><rect y="52" width="360" height="96" fill="url(#gField)"/>' + track(r) + '</g>';
+  s += '<path d="M8 14h52a6 6 0 0 1 6 6v14a6 6 0 0 1 -6 6h-92z" fill="#fff" opacity=".88"/>' + txt(16, 32, Math.round(rT) + '°C', 'class="n" style="font-size:16px"') + (r.over > .005 ? txt(352, 76, 'বাঁক ৪ গুণ বড় করে আঁকা', 'text-anchor="end" class="s" style="fill:#24433e"') : '') + '<path d="M0 146H360" stroke="#5d707b" stroke-width="2"/>';
+  // enlarged joint
+  s += '<rect y="147" width="360" height="159" fill="#f4f8f8"/>' + txt(180, 164, 'জোড়াটি পাশ থেকে, বড় করে', 'text-anchor="middle" class="s"');
+  s += '<rect y="270" width="360" height="36" fill="#a89d8e"/>' + stones.map(q => '<ellipse cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" rx="' + q[2].toFixed(1) + '" ry="' + (q[2] * .72).toFixed(1) + '" fill="' + ['#c9c0b3', '#8f8475', '#b7ad9e', '#d8d1c6'][Math.floor(q[3] * 4)] + '" stroke="#7a6f61" stroke-width=".7"/>').join('');
+  s += '<rect x="40" y="263" width="300" height="24" rx="2" fill="url(#gWood)" stroke="#5e3e1c" stroke-width="1.6"/><path d="M50 270q80 4 140 0t140 1M46 279q120 -4 286 1" stroke="#5e3e1c" stroke-width=".9" fill="none" opacity=".6"/>';
+  const seg = (a, b) => '<path d="M' + a + ' 253H' + b + 'V263H' + a + 'Z" fill="url(#gHead)" stroke="#4d5e69" stroke-width="1.4"/><path d="M' + a + ' 222H' + b + 'V253H' + a + 'Z" fill="url(#gWeb)" stroke="#4d5e69" stroke-width="1.2"/><path d="M' + a + ' 206H' + b + 'V223H' + a + 'Z" fill="url(#gHead)" stroke="#4d5e69" stroke-width="1.6"/>';
+  s += seg(-5, x0) + seg(x1, 366);
+  // ruler: its zero sits on the end of the left rail, 1 mm = 8 px
+  s += '<rect x="' + (x0 - 6) + '" y="174" width="' + (26 * px + 12) + '" height="27" fill="#f8ecc9" stroke="#a87726" stroke-width="1.3"/>'; for (let i = 0; i <= 26; i++) { const m = i % 5 === 0; s += '<path d="M' + (x0 + i * px) + ' 201v' + (m ? -10 : -6) + '" stroke="#5a4313" stroke-width="' + (m ? 1.5 : .9) + '"/>' + (m ? txt(x0 + i * px, 188, i, 'text-anchor="middle" class="n" style="font-size:12.5px"') : ''); } s += txt(x0 + 26 * px + 12, 188, 'mm', 'class="s n"');
+  if (r.gap > .05) s += '<path d="M' + x1 + ' 200V206" stroke="#c2410c" stroke-width="2.4"/>' + (r.gap > 5.6 ? txt(x0 + r.gap * px / 2, 243, r.gap.toFixed(1), 'text-anchor="middle" class="n" style="fill:#a13c0a"') : '');
+  else { const n = clamp(r.over * 7, 6, 46); s += '<path d="M' + x0 + ' 206V263" stroke="#a11a10" stroke-width="2.4"/>' + (r.over > .05 ? arrow(x0 - 2 - n, 237, n, 0, '#c22a1c', 8) + arrow(x0 + 2 + n, 237, n, 180, '#c22a1c', 8) + txt(x0 + 58, 242, 'পাত দুটি একে অন্যকে ঠেলছে', 'style="fill:#fff" paint-order="stroke" stroke="#46565f" stroke-width="3"') : ''); }
+  E('svR').innerHTML = s;
+  E('rTv').textContent = Math.round(rT) + '°C'; E('rT').value = Math.round(rT); E('rGv').textContent = r.g + ' mm'; E('rLv').textContent = r.L + ' m'; E('oD').textContent = (r.d < 0 ? '−' : '') + Math.abs(r.d).toFixed(2) + ' mm'; E('oG').textContent = r.gap.toFixed(2) + ' mm'; E('oS').textContent = r.over > .005 ? 'বেঁকে গেছে' : 'সোজা'; E('oS').style.color = r.over > .005 ? '#b42318' : '';
+}
+function sayRail() {
+  const r = rail(), need = AS * r.L * 35 * 1000; let c = 'note', m;
+  if (rT >= 55) { const calc = 'ΔL = αL₁ΔT = 11 × 10⁻⁶ × ' + r.L + ' × ' + Math.round(rT - 20) + ' m = ' + r.d.toFixed(2) + ' mm। '; if (r.over > .005) { c += ' no'; m = '<b>লাইন বেঁকে গেল।</b> ' + calc + 'রাখা ' + r.g + ' mm ফাঁক কম পড়েছে।'; } else { c += ' good'; m = '<b>লাইন সোজা আছে।</b> ' + calc + (r.gap > 5 ? 'তবে ফাঁক দরকারের চেয়ে বেশি, চাকা ধাক্কা খাবে।' : 'ফাঁকটি যথেষ্ট, বাড়তিও নয়।'); } }
+  else m = rT < 20 ? 'ঠান্ডায় পাত ছোট হয়, তাই ফাঁক বাড়ে।' : r.over > .005 ? '<b>ফাঁক শেষ।</b> বাড়ার জায়গা না পেয়ে লাইন পাশে বেঁকেছে।' : 'ফাঁক আর পাতের দৈর্ঘ্য ঠিক করে লাইন গরম করো। ইস্পাতের α = 11 × 10⁻⁶ K⁻¹।';
+  E('rMsg').className = c; E('rMsg').innerHTML = m;
+}
+loops.rail = dt => { if (rAim === null) return false; const st = 12 * dt; if (Math.abs(rAim - rT) <= st) { rT = rAim; rAim = null; drawRail(); sayRail(); return false; } rT += Math.sign(rAim - rT) * st; drawRail(); return true; };
+const heat = t => { rAim = t; if (reduced) { rT = t; rAim = null; drawRail(); sayRail(); } else run(); };
+E('rGo').onclick = () => heat(55); E('rBack').onclick = () => heat(20); E('rT').oninput = () => { rAim = null; rT = +E('rT').value; drawRail(); sayRail(); }; E('rG').oninput = E('rL').oninput = () => { drawRail(); sayRail(); };
 
-        <!-- Animated Heated Metal Rod -->
-        <rect id="metalRod" x="70" y="70" width="400" height="28" fill="url(#rodGrad)" rx="3"/>
+/* ---------- Tab 2: plate, side 1 m at 20 C. Growth drawn 40 times larger. ---------- */
+const PM = { cu: ['তামা', 16.7, 'তামার', '#8f4a22'], au: ['সোনা', 14, 'সোনার', '#8f6a14'], fe: ['ইস্পাত', 11, 'ইস্পাতের', '#54656f'] }, PK = { full: ['নিরেট পাত'], hole: ['ছিদ্রওয়ালা পাত'] };
+let pm = 'cu', pk = 'full', pT = 20, pAim = null, ball = null, guess = ''; const BALL = 1.002, EX = 40;
+const pl = () => { const a = PM[pm][1] * 1e-6, x = a * (pT - 20); return { a, x, dl: x * 1000, da: 2 * x * 1e4, c: x * x * 1e4 }; };
+function thermo(x, T) { const y = t => 214 - (t - 20) / 300 * 158; let s = '<path d="M' + (x - 7) + ' 44a7 7 0 0 1 14 0V220a13 13 0 1 1 -14 0Z" fill="#fff" stroke="#5f7f88" stroke-width="1.8"/><circle cx="' + x + '" cy="230" r="9" fill="#cf3527"/><rect x="' + (x - 3) + '" y="' + y(T) + '" width="6" height="' + (226 - y(T)) + '" fill="#cf3527"/><path d="M' + (x - 4) + ' 48V214" stroke="#fff" stroke-width="1.6" opacity=".7"/>'; for (let t = 20; t <= 320; t += 20) { const m = (t - 20) % 100 === 0; s += '<path d="M' + (x + 8) + ' ' + y(t) + 'h' + (m ? 9 : 5) + '" stroke="#3f5a61" stroke-width="' + (m ? 1.4 : .9) + '"/>' + (m ? txt(x + 20, y(t) + 5, t, 'class="n s"') : ''); } return s + txt(x - 6, 28, '°C', 'class="s"'); }
+function drawPlate() {
+  const p = pl(), S = 150, g = S * p.x * EX, x0 = 52, yb = 226, heatC = clamp((pT - 20) / 300, 0, 1), W = S + g, col = PM[pm][3];
+  let s = '<rect width="360" height="282" fill="#fbfdfd"/>';
+  if (pk === 'full') {
+    s += '<rect x="' + (x0 + 5) + '" y="' + (yb - W + 7) + '" width="' + W + '" height="' + W + '" fill="#2b4147" opacity=".25" filter="url(#fSoft)"/><rect x="' + x0 + '" y="' + (yb - W) + '" width="' + W + '" height="' + W + '" fill="url(#p' + pm + ')"/><rect x="' + x0 + '" y="' + (yb - W) + '" width="' + W + '" height="' + W + '" fill="#e2401c" opacity="' + heatC * .16 + '"/>';
+    if (g > .3) s += '<rect x="' + (x0 + S) + '" y="' + (yb - S) + '" width="' + g + '" height="' + S + '" fill="#86cfc3"/><rect x="' + x0 + '" y="' + (yb - W) + '" width="' + S + '" height="' + g + '" fill="#86cfc3"/><rect x="' + (x0 + S) + '" y="' + (yb - W) + '" width="' + g + '" height="' + g + '" fill="#b45309" opacity=".85"/><path d="M' + x0 + ' ' + (yb - S) + 'h' + S + 'v' + S + '" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s += '<rect x="' + x0 + '" y="' + (yb - W) + '" width="' + W + '" height="' + W + '" fill="none" stroke="' + col + '" stroke-width="2"/>' + txt(x0 + S / 2, yb - S / 2 - 4, 'আদি পাত', 'text-anchor="middle"') + txt(x0 + S / 2, yb - S / 2 + 15, '1 m × 1 m', 'text-anchor="middle" class="n"');
+    s += '<path d="M' + x0 + ' ' + (yb + 9) + 'h' + S + 'M' + x0 + ' ' + (yb + 4) + 'v10M' + (x0 + S) + ' ' + (yb + 4) + 'v10" stroke="#4b635f" stroke-width="1.3"/>' + txt(x0 + S / 2, yb + 27, 'L₁ = 1 m', 'text-anchor="middle" class="n"') + (g > 5 ? '<path d="M' + (x0 + S + g / 2) + ' ' + (yb + 2) + 'v10l12 10" fill="none" stroke="#0f766e" stroke-width="1.3"/>' + txt(x0 + S + g / 2 + 15, yb + 27, 'ΔL', 'style="fill:#0b5f58"') : '');
+  } else {
+    const cx = x0 + W / 2, cy = yb - W / 2, r = 40 * (1 + p.x * EX), r0 = 40;
+    s += '<rect x="' + (x0 + 5) + '" y="' + (yb - W + 7) + '" width="' + W + '" height="' + W + '" fill="#2b4147" opacity=".25" filter="url(#fSoft)"/>'; const ring = 'M' + x0 + ' ' + (yb - W) + 'h' + W + 'v' + W + 'h' + -W + 'ZM' + (cx + r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0Z';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#dbe7e6"/>'; const rb = r0 * (1 + (BALL - 1) * EX);
+    if (ball && ball.t > .5 && ball.ok) { const q = clamp((ball.t - .5) / .8, 0, 1); s += '<clipPath id="cH"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><g clip-path="url(#cH)" opacity="' + (1 - q * .55) + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + rb * (1 - .45 * q) + '" fill="url(#gBall)" stroke="#4d5e69" stroke-width="1.6"/></g>'; }
+    s += '<path d="' + ring + '" fill-rule="evenodd" fill="url(#p' + pm + ')" stroke="' + col + '" stroke-width="2"/><path d="' + ring + '" fill-rule="evenodd" fill="#e2401c" opacity="' + heatC * .16 + '"/><path d="M' + (cx - r * .95) + ' ' + (cy - r * .3) + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r * .3) + ' ' + (cy - r * .95) + '" stroke="' + col + '" stroke-width="4" opacity=".45" fill="none"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r0 + '" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    if (ball && !(ball.ok && ball.t > .5)) { const q = clamp(ball.t / .5, 0, 1), k = 1.35 - .35 * q * q; s += '<circle cx="' + (cx + 4 + 8 * (1 - q)) + '" cy="' + (cy + 5 + 12 * (1 - q)) + '" r="' + rb * k + '" fill="#2b4147" opacity=".25" filter="url(#fSoft)"/><circle cx="' + cx + '" cy="' + cy + '" r="' + rb * k + '" fill="url(#gBall)" stroke="#4d5e69" stroke-width="1.6"/>'; }
+    s += txt(x0 + W / 2, yb + 25, 'ভাঙা দাগ: 20°C-এর ছিদ্র', 'text-anchor="middle" class="s"');
+  }
+  s += thermo(306, pT) + txt(12, 273, 'বৃদ্ধি ৪০ গুণ বড় করে আঁকা', 'class="s"'); E('svP').innerHTML = s;
+  E('pTv').textContent = Math.round(pT) + '°C'; E('pT').value = Math.round(pT);
+  const h = 50 * (1 + p.x); E('pOut').innerHTML = pk === 'full' ? '<div>বাহু বেড়েছে ΔL<b>' + p.dl.toFixed(2) + ' mm</b></div><div>দুই সবুজ ফালি<b>' + p.da.toFixed(1) + ' cm²</b></div><div>কমলা কোণা<b>' + p.c.toFixed(3) + ' cm²</b></div>' : '<div>পাতের বাহু<b>' + (1000 + p.dl).toFixed(2) + ' mm</b></div><div>ছিদ্রের ব্যাস<b>' + h.toFixed(3) + ' mm</b></div><div>গোলকের ব্যাস<b>' + (50 * BALL).toFixed(3) + ' mm</b></div>';
+}
+function sayPlate(t, c) {
+  const p = pl(); E('pQ').style.display = pk === 'hole' ? '' : 'none'; E('pMsg').className = 'note' + (c ? ' ' + c : '');
+  E('pMsg').innerHTML = t || (pk === 'full' ? (pT > 21 ? 'কমলা কোণাটি এত ছোট যে বাদ দেওয়া যায়। থাকে দুটি ফালি, প্রতিটি L₁ × ΔL। তাই <b>β = 2α</b>। ' : 'তাপমাত্রা বাড়িয়ে দেখো পাতের কোন কোন ধারে ধাতু বাড়ে। ') + PM[pm][2] + ' α = ' + PM[pm][1] + ' × 10⁻⁶ K⁻¹।' : 'গোলকটি 20°C-এর ছিদ্রের চেয়ে সামান্য বড়। আগে অনুমান করো, তারপর গোলক ফেলে মিলিয়ে নাও।');
+}
+loops.plate = dt => { let on = false; if (pAim !== null) { const st = 110 * dt; if (pAim - pT <= st) { pT = pAim; pAim = null; sayPlate(guess === 'big' ? '<b>ঠিক ভেবেছ।</b> ছিদ্রের ধারও পাতের মতোই বাড়ে, তাই পাতের সব মাপ একই অনুপাতে বড় হয়। এবার গোলক ফেলো।' : '<b>তা হয়নি, ছিদ্র বড় হয়েছে।</b> ছিদ্রের ধারের ধাতুও লম্বা হয়, তাই পরিধি আর ব্যাস দুটিই বাড়ে। এবার গোলক ফেলো।', guess === 'big' ? 'good' : 'no'); } else { pT += st; on = true; } } if (ball) { ball.t += dt; if (ball.t < 1.6) on = true; else if (ball.ok) ball.t = 1.6; } drawPlate(); return on; };
+const predict = g => { guess = g; ball = null; pT = 20; pAim = 320; if (reduced) { pT = 319; } run(); }; E('pBig').onclick = () => predict('big'); E('pSmall').onclick = () => predict('small');
+E('pBall').onclick = () => { pAim = null; ball = { t: reduced ? 1.6 : 0, ok: pl().x >= BALL - 1 }; const need = 20 + (BALL - 1) / pl().a; sayPlate(ball.ok ? '<b>গোলক ছিদ্র দিয়ে পড়ে গেল।</b> ছিদ্রের ব্যাস এখন ' + (50 * (1 + pl().x)).toFixed(3) + ' mm, গোলকের চেয়ে বড়।' : '<b>গোলক আটকে আছে।</b> ' + PM[pm][2] + ' পাতটিকে প্রায় ' + Math.ceil(need) + '°C পর্যন্ত গরম করে আবার ফেলো।', ball.ok ? 'good' : ''); run(); };
+E('pT').oninput = () => { pAim = null; ball = null; pT = +E('pT').value; drawPlate(); sayPlate(); };
+chips('pM', PM, () => pm, k => { pm = k; ball = null; drawPlate(); sayPlate(); }); chips('pK', PK, () => pk, k => { pk = k; ball = null; pAim = null; if (k === 'hole') pT = 20; drawPlate(); sayPlate(); });
 
-        <!-- Flame Indicators -->
-        <g id="burnerFlames">
-          <circle cx="160" cy="115" r="8" fill="#f97316" opacity="0.8"/>
-          <circle cx="260" cy="115" r="8" fill="#f97316" opacity="0.8"/>
-          <circle cx="360" cy="115" r="8" fill="#f97316" opacity="0.8"/>
-        </g>
-        <line x1="120" y1="122" x2="400" y2="122" stroke="#64748b" stroke-width="3"/>
-        <text x="260" y="137" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">🔥 বার্নার তাপ উৎস</text>
+/* ---------- Tab 3: 100 cm3 of liquid, heated by 40 K. The glass warms first, the liquid after it. ---------- */
+const LQ = { gl: ['গ্লিসারিন', 5e-4, '#d98a3a', '5.0 × 10⁻⁴'], hg: ['পারদ', 1.8e-4, '#9fb0ba', '1.8 × 10⁻⁴'] }, GG = 2.7e-5; let lq = 'gl', lt = 0, lOn = false, lg = '';
+const T1 = 2.6, T2 = 8; const liq = () => { const e = x => x * x * (3 - 2 * x), g = e(clamp(lt / T1, 0, 1)), l = e(clamp((lt - T1) / (T2 - T1), 0, 1)); return { g, l, vb: 100 * GG * 40 * g, vl: 100 * LQ[lq][1] * 40 * l }; };
+function drawLiq(time) {
+  const q = liq(), k = 85, yA = 196, y = yA + (q.vb - q.vl) * k, yB = yA + 100 * GG * 40 * k, cx = 170, c = LQ[lq][2], tw = 7, by = 246, R = 36 + q.g * .8, on = lOn && lt < T2;
+  let s = '<rect width="360" height="356" fill="#fbfdfd"/><rect y="338" width="360" height="18" fill="url(#gGround)"/><path d="M0 338H360" stroke="#b9cac6" stroke-width="1.5"/><ellipse cx="' + cx + '" cy="341" rx="74" ry="4" fill="#33474d" opacity=".22" filter="url(#fSoft)"/>';
+  // tripod, gauze and burner
+  s += '<path d="M' + (cx - 48) + ' 287L' + (cx - 62) + ' 339M' + (cx + 48) + ' 287L' + (cx + 62) + ' 339" stroke="#5d707b" stroke-width="4" stroke-linecap="round"/><rect x="' + (cx - 56) + '" y="283" width="112" height="5" rx="1.5" fill="url(#gSteel)" stroke="#5d707b" stroke-width="1.2"/><path d="M' + (cx - 24) + ' 338q2 -8 14 -8v-9h20v9q12 0 14 8z" fill="url(#gSteel)" stroke="#4d5e69" stroke-width="1.5"/>';
+  if (on) { const w = reduced ? 0 : Math.sin(time * 9) * 2; s += '<path d="M' + (cx - 9) + ' 321C' + (cx - 17) + ' 308 ' + (cx - 6 + w) + ' 302 ' + (cx + w) + ' 290C' + (cx + 7 + w) + ' 302 ' + (cx + 17) + ' 308 ' + (cx + 9) + ' 321Z" fill="url(#gFl)"/><path d="M' + (cx - 4) + ' 321q-3 -9 4 -17q7 8 4 17z" fill="#e8f6ff" opacity=".9"/>'; }
+  // flask: glass outline, then liquid to the computed level
+  const body = (r, t) => 'M' + (cx - t) + ' 10V' + (by - Math.sqrt(r * r - t * t)) + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx + t) + ' ' + (by - Math.sqrt(r * r - t * t)) + 'V10'; s += '<clipPath id="cF"><path d="' + body(R, tw) + 'Z"/></clipPath><path d="' + body(R + 3, tw + 3) + 'Z" fill="#eaf4f6"/><g clip-path="url(#cF)"><rect x="100" y="' + y + '" width="140" height="' + (300 - y) + '" fill="' + c + '"/><ellipse cx="' + cx + '" cy="' + y + '" rx="' + tw + '" ry="1.8" fill="#fff" opacity=".55"/></g><circle cx="' + cx + '" cy="' + by + '" r="' + R + '" fill="url(#gBulb)"/><path d="' + body(R + 3, tw + 3) + '" fill="none" stroke="#54767f" stroke-width="2.2"/><path d="M' + (cx - 3.5) + ' 16V200" stroke="#fff" stroke-width="2" opacity=".6"/><ellipse cx="' + cx + '" cy="10" rx="' + (tw + 3) + '" ry="2.6" fill="#f4fafb" stroke="#54767f" stroke-width="1.8"/>';
+  // marks
+  const mark = (yy, n, side, col) => '<path d="M' + (cx + side * 11) + ' ' + yy + 'h' + side * 26 + '" stroke="' + col + '" stroke-width="1.7"/>' + txt(cx + side * 41, yy + 5, n, 'text-anchor="' + (side < 0 ? 'end' : 'start') + '" style="fill:' + col + ';font-size:15px"');
+  s += mark(yA, 'A', -1, '#24433e'); if (q.g >= 1) s += mark(yB, 'B', 1, '#a13c0a');
+  const br = (x, a, b, col, d) => '<path d="M' + (x - 4) + ' ' + a + 'h8M' + (x - 4) + ' ' + b + 'h8M' + x + ' ' + a + 'V' + b + '" stroke="' + col + '" stroke-width="1.7" fill="none"/>';
+  if (q.l >= 1) { s += mark(y, 'C', 1, '#0b5f58') + br(232, y, yB, '#0b5f58') + txt(242, (y + yB) / 2 - 3, 'প্রকৃত', 'style="fill:#0b5f58"') + txt(242, (y + yB) / 2 + 14, 'V<tspan dy="3" font-size="12">L</tspan><tspan dy="-3"> = ' + q.vl.toFixed(2) + ' cm³</tspan>', 'class="n" style="fill:#0b5f58"') + '<path d="M' + (cx - 11) + ' ' + y + 'H84" stroke="#4b635f" stroke-width="1.2" stroke-dasharray="4 3"/>' + br(92, y, yA, '#24433e') + txt(82, (y + yA) / 2 - 3, 'আপাত', 'text-anchor="end"') + txt(82, (y + yA) / 2 + 14, (q.vl - q.vb).toFixed(2) + ' cm³', 'text-anchor="end" class="n"'); }
+  if (q.g >= 1) s += txt(232, yB + 24, 'A থেকে B: পাত্র বেড়েছে', 'class="s" text-anchor="start"').replace('x="232"', 'x="218"');
+  s += txt(12, 24, 'পাত্র ' + Math.round(20 + 40 * q.g) + '°C', 'class="n"') + txt(12, 43, 'তরল ' + Math.round(20 + 40 * q.l) + '°C', 'class="n"'); E('svL').innerHTML = s;
+  E('oB').textContent = q.vb.toFixed(2) + ' cm³'; E('oL').textContent = q.vl.toFixed(2) + ' cm³'; E('oA').textContent = (q.vl - q.vb).toFixed(2).replace('-', '−') + ' cm³';
+}
+let lc = 0; const lBase = () => { E('lMsg').className = 'note'; E('lMsg').innerHTML = '100 cm³ ' + LQ[lq][0] + ', γ = ' + LQ[lq][3] + ' K⁻¹; কাচের γ = 2.7 × 10⁻⁵ K⁻¹। তাপমাত্রা 40 K বাড়বে।'; };
+loops.liquid = dt => { if (!lOn) return false; const was = lt; lt = Math.min(T2, lt + dt); lc += dt; drawLiq(lc); if (was < T1 && lt >= T1) { E('lMsg').className = 'note ' + (lg === 'dn' ? 'good' : 'no'); E('lMsg').innerHTML = (lg === 'dn' ? '<b>ঠিক ভেবেছ।</b>' : '<b>তা হয়নি, আগে নেমেছে।</b>') + ' কাচ আগে গরম হয়ে বড় হলো, তাই তরল A থেকে B-তে নামল।'; } if (lt >= T2) { lOn = false; drawLiq(lc); const q = liq(); E('lMsg').innerHTML += ' পরে তরল গরম হয়ে C-তে উঠল।<br><b>V<sub>a</sub> = V<sub>L</sub> − V<sub>B</sub></b> = ' + q.vl.toFixed(2) + ' − ' + q.vb.toFixed(2) + ' = ' + (q.vl - q.vb).toFixed(2) + ' cm³'; btn(); return false; } return true; };
+const btn = () => { E('lUp').disabled = E('lDn').disabled = lt > 0; E('lRe').disabled = lt < T2; }, startL = g => { lg = g; lt = .001; lOn = true; btn(); if (reduced) { loops.liquid(T1); loops.liquid(T2); } else run(); }, resetL = () => { lt = 0; lOn = false; lBase(); btn(); drawLiq(0); };
+E('lUp').onclick = () => startL('up'); E('lDn').onclick = () => startL('dn'); E('lRe').onclick = resetL; chips('lK', LQ, () => lq, k => { lq = k; resetL(); });
+drawRail(); sayRail(); drawPlate(); sayPlate(); resetL();
 
-        <!-- Right Dial Gauge Frame -->
-        <g id="gaugeGroup" transform="translate(560, 84)">
-          <circle cx="0" cy="0" r="42" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
-          <circle cx="0" cy="0" r="38" fill="#ffffff"/>
-          <!-- Dial ticks -->
-          <line x1="0" y1="-34" x2="0" y2="-28" stroke="#475569" stroke-width="2"/>
-          <line x1="34" y1="0" x2="28" y2="0" stroke="#475569" stroke-width="2"/>
-          <line x1="0" y1="34" x2="0" y2="28" stroke="#475569" stroke-width="2"/>
-          <line x1="-34" y1="0" x2="-28" y2="0" stroke="#475569" stroke-width="2"/>
-          <!-- Needle -->
-          <line id="dialNeedle" x1="0" y1="0" x2="0" y2="-28" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="0" cy="0" r="4" fill="#1e293b"/>
-          <text x="0" y="20" text-anchor="middle" fill="#475569" font-size="8" font-weight="700">মাইক্রোমিটার</text>
-          <text id="gaugeReadoutText" x="0" y="-8" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="800">0.0 mm</text>
-        </g>
-
-        <!-- Rod extension indicator line -->
-        <line id="extLine" x1="470" y1="52" x2="470" y2="114" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3"/>
-        <line id="origLine" x1="470" y1="52" x2="470" y2="114" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <text id="extDeltaText" x="480" y="62" fill="#c2410c" font-size="11" font-weight="800">+0.00 mm</text>
-      </svg>
-    </div>
-
-    <!-- Material Selector Buttons -->
-    <div class="btn-row">
-      <button class="active" onclick="selectMaterial('copper', 16.7e-6, '#ea580c', '#fdba74', this)">তামা (Copper) · 16.7×10⁻⁶</button>
-      <button onclick="selectMaterial('iron', 12.0e-6, '#64748b', '#94a3b8', this)">লোহা (Iron) · 12.0×10⁻⁶</button>
-      <button onclick="selectMaterial('brass', 19.0e-6, '#ca8a04', '#fde047', this)">পিতল (Brass) · 19.0×10⁻⁶</button>
-      <button onclick="selectMaterial('aluminum', 23.0e-6, '#0284c7', '#38bdf8', this)">অ্যালুমিনিয়াম · 23.0×10⁻⁶</button>
-      <button onclick="selectMaterial('lead', 29.0e-6, '#475569', '#cbd5e1', this)">সীসা (Lead) · 29.0×10⁻⁶</button>
-    </div>
-
-    <div class="controls">
-      <div class="control-group">
-        <label><span>আদি দৈর্ঘ্য (<i>L</i><sub>1</sub>):</span> <span id="l1Val" style="color:#ea580c">10.0 m</span></label>
-        <input id="l1Slide" class="custom-range" type="range" min="1" max="25" step="0.5" value="10" oninput="updateSimulation()">
-      </div>
-      <div class="control-group">
-        <label><span>তাপমাত্রা বৃদ্ধি (Δ<i>T</i>):</span> <span id="dtVal" style="color:#ea580c">50 °C</span></label>
-        <input id="dtSlide" class="custom-range" type="range" min="0" max="200" step="5" value="50" oninput="updateSimulation()">
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <div class="title">দৈর্ঘ্য বৃদ্ধি (ΔL)</div>
-        <div class="val" id="deltaLCard">8.35 mm</div>
-      </div>
-      <div class="card">
-        <div class="title">চূড়ান্ত দৈর্ঘ্য (L₂)</div>
-        <div class="val" id="l2Card">10.008 m</div>
-      </div>
-      <div class="card">
-        <div class="title">ক্ষেত্র সহগ (β ≈ 2α)</div>
-        <div class="val" id="betaCard">33.4×10⁻⁶</div>
-      </div>
-      <div class="card">
-        <div class="title">আয়তন সহগ (γ ≈ 3α)</div>
-        <div class="val" id="gammaCard">50.1×10⁻⁶</div>
-      </div>
-    </div>
-
-    <div class="readout" id="calcReadout">
-      <strong>গাণিতিক বিশ্লেষণ:</strong><br>
-      সূত্র: <span class="formula-math">Δ<i>L</i> = <i>L</i><sub>1</sub> · α · Δ<i>T</i></span><br>
-      মান বসিয়ে: <span id="mathSteps">Δ<i>L</i> = 10.0 m × (16.7 × 10<sup>−6</sup> K<sup>−1</sup>) × 50 K = 0.00835 m = 8.35 mm</span>
-    </div>
-  </div>
-
-  <script>
-    let currentAlpha = 16.7e-6;
-    let currentMatName = 'তামা (Copper)';
-    let baseColor = '#ea580c';
-    let lightColor = '#fdba74';
-
-    function selectMaterial(name, alpha, col1, col2, btn) {
-      document.querySelectorAll('.btn-row button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentAlpha = alpha;
-      baseColor = col1;
-      lightColor = col2;
-
-      // Update rod gradient
-      const stop0 = document.querySelector('#rodGrad stop[offset="0%"]');
-      const stop50 = document.querySelector('#rodGrad stop[offset="50%"]');
-      const stop100 = document.querySelector('#rodGrad stop[offset="100%"]');
-      if (stop0 && stop50 && stop100) {
-        stop0.setAttribute('stop-color', lightColor);
-        stop50.setAttribute('stop-color', baseColor);
-        stop100.setAttribute('stop-color', baseColor);
-      }
-
-      updateSimulation();
-    }
-
-    function updateSimulation() {
-      const l1 = parseFloat(document.getElementById('l1Slide').value);
-      const dt = parseFloat(document.getElementById('dtSlide').value);
-
-      document.getElementById('l1Val').innerText = l1.toFixed(1) + ' m';
-      document.getElementById('dtVal').innerText = dt.toFixed(0) + ' °C';
-
-      // Delta L in meters
-      const deltaL = l1 * currentAlpha * dt;
-      const deltaLmm = deltaL * 1000;
-      const l2 = l1 + deltaL;
-
-      const beta = currentAlpha * 2;
-      const gamma = currentAlpha * 3;
-
-      document.getElementById('deltaLCard').innerText = deltaLmm.toFixed(2) + ' mm';
-      document.getElementById('l2Card').innerText = l2.toFixed(4) + ' m';
-      document.getElementById('betaCard').innerText = (beta * 1e6).toFixed(1) + '×10⁻⁶';
-      document.getElementById('gammaCard').innerText = (gamma * 1e6).toFixed(1) + '×10⁻⁶';
-
-      // SVG Visual Updates
-      // Base rod width proportional to L1 (scale: 1m = 14px, starting at width 140 to 450)
-      const baseWidth = 120 + (l1 / 25) * 320;
-      // Visual extension exaggerated for clear visibility (scaled up by factor of 3)
-      const visualDelta = Math.min(60, deltaLmm * 3);
-      const totalWidth = baseWidth + visualDelta;
-
-      const metalRod = document.getElementById('metalRod');
-      metalRod.setAttribute('width', totalWidth);
-
-      // Shift gauge & extension line
-      const origLine = document.getElementById('origLine');
-      const extLine = document.getElementById('extLine');
-      const extDeltaText = document.getElementById('extDeltaText');
-      const gaugeGroup = document.getElementById('gaugeGroup');
-
-      origLine.setAttribute('x1', 70 + baseWidth);
-      origLine.setAttribute('x2', 70 + baseWidth);
-
-      extLine.setAttribute('x1', 70 + totalWidth);
-      extLine.setAttribute('x2', 70 + totalWidth);
-
-      extDeltaText.setAttribute('x', 70 + totalWidth + 8);
-      extDeltaText.innerText = '+' + deltaLmm.toFixed(2) + ' mm';
-
-      gaugeGroup.setAttribute('transform', `translate(${Math.min(640, 70 + totalWidth + 55)}, 84)`);
-
-      // Needle rotation angle (0 to 360 deg)
-      const angle = (deltaLmm * 28) % 360;
-      const dialNeedle = document.getElementById('dialNeedle');
-      dialNeedle.setAttribute('transform', `rotate(${angle}, 0, 0)`);
-
-      document.getElementById('gaugeReadoutText').innerText = deltaLmm.toFixed(2) + ' mm';
-
-      // Burner flame size and opacity
-      const flames = document.querySelectorAll('#burnerFlames circle');
-      flames.forEach(f => {
-        const r = 4 + (dt / 200) * 8;
-        f.setAttribute('r', r);
-        f.setAttribute('opacity', dt === 0 ? '0.1' : (0.4 + (dt / 200) * 0.5));
-      });
-
-      // Math steps
-      document.getElementById('mathSteps').innerHTML =
-        `Δ<i>L</i> = ${l1.toFixed(1)} m × (${(currentAlpha * 1e6).toFixed(1)} × 10<sup>−6</sup> K<sup>−1</sup>) × ${dt.toFixed(0)} K = ${deltaL.toExponential(3)} m = ${deltaLmm.toFixed(2)} mm`;
-    }
-
-    // Initialize
-    updateSimulation();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+renderQuiz(); fromHash();
+</script>
+</body></html>

@@ -1,699 +1,378 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কুলম্বের সূত্র ও তড়িৎ ক্ষেত্র ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্থির বিদ্যুৎ ল্যাব</title>
+<style>
 
-    * { box-sizing: border-box; }
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
 
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
+.stage svg{touch-action:pan-y}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;font-size:13.5px;fill:var(--ink)}
+@media (max-width:350px){svg text{font-size:15px}svg text[style*="12.5"]{font-size:15px!important}}
+svg .m{fill:var(--mut)}svg .b{font-weight:700}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.ctl{padding:10px 12px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg .btn{flex:1 1 0;padding:8px 6px;min-width:62px}
+.sl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;margin-top:4px}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.cells.two{grid-template-columns:1fr 1fr}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.cell span{display:block;font-size:12.5px;line-height:1.4;color:var(--mut)}.cell b{font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.drag{cursor:grab}.hide{display:none!important}
+.verdict{margin-top:8px}
+.task{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:14.5px}.task i{flex:0 0 22px;height:22px;border:2px solid var(--line);border-radius:50%;margin-top:1px}
+.task.done i{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 4px #fff}.task.done{color:var(--ok)}
 
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    h1 { margin: 0; font-size: 1.35rem; color: var(--pori-heading); }
-    .sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--pori-muted); }
-
-    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .ctrl { margin-bottom: 14px; }
-    .ctrl:last-child { margin-bottom: 0; }
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-    .ctrl label span.val {
-      color: var(--pori-indigo);
-      font-variant-numeric: tabular-nums;
-    }
-
-    select.ctrl-select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-indigo) var(--fill, 50%), #e2e8f0 var(--fill, 50%));
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-    }
-
-    .stage {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-    .calc-item .title { font-size: 0.72rem; font-weight: 800; color: var(--pori-muted); margin-bottom: 4px; }
-    .calc-item .value { font-size: 1rem; font-weight: 900; color: var(--pori-heading); font-variant-numeric: tabular-nums; }
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: #312e81;
-      font-weight: 600;
-    }
-
-    /* === PORI LIGHT CONTROL & MOBILE POLISH === */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    .pori-step-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-    input[type="range"],
-    .pori-stepper-row input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 0%;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 50%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout > :not(.panel) { order: 1; min-width: 0; }
-      .layout > .panel { order: 2; }
-    }
-    /* === END PORI LIGHT CONTROL & MOBILE POLISH === */
-  </style>
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <div class="app">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ১০</div>
-        <h1>কুলম্বের সূত্র ও তড়িৎ ক্ষেত্র প্রাবল্য ল্যাব</h1>
-        <p class="sub">দুটি বিন্দু আধান (q₁, q₂), দূরত্ব (r) ও মাধ্যমের পরাবৈদ্যুতিক ধ্রুবক (κ) পরিবর্তন করে বৈদ্যুতিক বল ও ক্ষেত্র প্রাবল্য বিশ্লেষণ করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" data-q1="2" data-q2="-3" data-r="30" data-k="1">বইয়ের উদাহরণ</button>
-        <button class="preset" data-q1="4" data-q2="4" data-r="20" data-k="1">সমবিকর্ষণ</button>
-        <button class="preset" data-q1="2" data-q2="-3" data-r="60" data-k="1">দূরত্ব দ্বিগুণ</button>
-        <button class="preset" data-q1="6" data-q2="-6" data-r="30" data-k="80">পানি মাধ্যম (κ=80)</button>
-      </div>
-    </div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset="1" stop-color="#eaf3f4"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b482"/><stop offset="1" stop-color="#b98a55"/></linearGradient>
+<linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a67c2a"/><stop offset=".35" stop-color="#fbe7a6"/><stop offset="1" stop-color="#8f661c"/></linearGradient>
+<linearGradient id="gBrassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#d3a847"/><stop offset="1" stop-color="#8f661c"/></linearGradient>
+<linearGradient id="gLeafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#f0c53e"/><stop offset="1" stop-color="#b98713"/></linearGradient>
+<linearGradient id="gCork" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98553"/><stop offset=".4" stop-color="#e2b98a"/><stop offset="1" stop-color="#8e5f33"/></linearGradient>
+<linearGradient id="gFl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe0e6" stop-opacity=".75"/><stop offset=".25" stop-color="#f4fbfc" stop-opacity=".35"/><stop offset=".8" stop-color="#e4f3f6" stop-opacity=".35"/><stop offset="1" stop-color="#9fcbd4" stop-opacity=".75"/></linearGradient>
+<linearGradient id="gRodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbf7"/><stop offset=".4" stop-color="#b6e3da"/><stop offset="1" stop-color="#6fb3a6"/></linearGradient>
+<linearGradient id="gRodP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ab7dd"/><stop offset=".4" stop-color="#5b82b8"/><stop offset="1" stop-color="#2f5287"/></linearGradient>
+<linearGradient id="gRodX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dcef"/><stop offset=".4" stop-color="#b59bcb"/><stop offset="1" stop-color="#7a5b95"/></linearGradient>
+<linearGradient id="gHand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efc29c"/><stop offset="1" stop-color="#c78f63"/></linearGradient>
+<radialGradient id="gBall" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d3dadd"/><stop offset="1" stop-color="#75838a"/></radialGradient>
+<radialGradient id="gPos" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffe9e4"/><stop offset=".4" stop-color="#ee8172"/><stop offset="1" stop-color="#a92d1d"/></radialGradient>
+<radialGradient id="gNeg" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#e6f0ff"/><stop offset=".4" stop-color="#6d9fe0"/><stop offset="1" stop-color="#1f4f93"/></radialGradient>
+<linearGradient id="gPole" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98f3c"/><stop offset=".35" stop-color="#f8dca6"/><stop offset="1" stop-color="#a86f20"/></linearGradient>
+<linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7480"/><stop offset="1" stop-color="#2c4049"/></linearGradient>
+</defs></svg><div class="wrap">
+<h1>স্থির বিদ্যুৎ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="electroscope">ইলেকট্রোস্কোপ</button>
+  <button role="tab" data-lab-tab="coulomb">কুলম্ব বল</button>
+  <button role="tab" data-lab-tab="field">বলরেখা</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-electroscope">
+<div class="card stage"><svg id="sG" viewBox="0 0 360 300" role="img" aria-label="সোনার পাতের ইলেকট্রোস্কোপ"></svg>
+<div class="ctl"><div class="seg" id="rod"></div>
+<div class="sl"><label for="near">দণ্ড চাকতির দিকে আনো</label><span class="val" id="nearV"></span></div><input type="range" id="near" min="0" max="100" step="1" value="0">
+<div class="row"><button class="btn pri" id="touch">ছুঁইয়ে সরাও</button><button class="btn" id="zero">হাত দিয়ে চার্জ সরাও</button></div>
+<div id="guess" class="hide"><div class="lbl" style="margin-top:8px">অজানা দণ্ডের চার্জ কী?</div><div class="seg"><button class="btn" data-g="1">ধনাত্মক</button><button class="btn" data-g="-1">ঋণাত্মক</button></div></div></div></div>
+<p class="note" id="gMsg" role="status"></p><div id="tk"></div></section>
+<section class="panel" id="p-coulomb">
+<div class="card stage"><svg id="sC" viewBox="0 0 360 190" role="img" aria-label="দুটি আহিত গোলকের মধ্যকার বল"></svg>
+<div class="ctl"><div class="sl"><label for="q1">A গোলকের চার্জ</label><span class="val" id="q1V"></span></div><input type="range" id="q1" min="-4" max="4" step="0.5" value="2">
+<div class="sl"><label for="q2">B গোলকের চার্জ</label><span class="val" id="q2V"></span></div><input type="range" id="q2" min="-4" max="4" step="0.5" value="-3">
+<div class="sl"><label for="rr">দূরত্ব</label><span class="val" id="rrV"></span></div><input type="range" id="rr" min="20" max="60" step="1" value="20">
+<div class="cells two"><div class="cell"><span>প্রতিটির উপর বল</span><b id="cF"></b></div><div class="cell"><span>ধরন</span><b id="cK"></b></div></div>
+<div class="row" style="margin-top:8px"><button class="btn pri" id="join">গোলক দুটি ছুঁইয়ে আলাদা করো</button></div></div></div>
+<p class="note" id="cMsg" role="status"></p><div id="prC"></div>
+<div class="card"><h2>দূরত্ব বাড়লে বল কীভাবে কমে</h2><svg id="sP" viewBox="0 0 336 190" role="img" aria-label="দূরত্বের সঙ্গে বলের লেখচিত্র" style="display:block;width:100%"></svg></div></section>
+<section class="panel" id="p-field">
+<div class="card stage"><svg id="sF" viewBox="0 0 360 290" role="img" aria-label="তড়িৎ বলরেখা"></svg>
+<div class="ctl"><div class="seg" id="pre"></div><div class="lbl">পরীক্ষার চার্জ</div><div class="seg" id="tst"></div>
+<div class="cells two"><div class="cell"><span>ওই বিন্দুতে তড়িৎ ক্ষেত্র</span><b id="fE"></b></div><div class="cell"><span>1 nC চার্জের উপর বল</span><b id="fF"></b></div></div></div></div>
+<p class="note" id="fMsg" role="status"></p><div id="tk3"></div></section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label for="q1Range">প্রথম আধান (q₁) <span class="val" id="q1Val">+2 μC</span></label>
-          <input id="q1Range" type="range" min="-10" max="10" step="1" value="2" />
-        </div>
-        <div class="ctrl">
-          <label for="q2Range">দ্বিতীয় আধান (q₂) <span class="val" id="q2Val">−3 μC</span></label>
-          <input id="q2Range" type="range" min="-10" max="10" step="1" value="-3" />
-        </div>
-        <div class="ctrl">
-          <label for="rRange">মধ্যবর্তী দূরত্ব (r) <span class="val" id="rVal">30 cm (0.30 m)</span></label>
-          <input id="rRange" type="range" min="10" max="100" step="5" value="30" />
-        </div>
-        <div class="ctrl">
-          <label for="kappaSelect">মাধ্যম ও পরাবৈদ্যুতিক ধ্রুবক (κ)</label>
-          <select id="kappaSelect" class="ctrl-select">
-            <option value="1">শূন্যস্থান / বায়ু (κ = 1.0)</option>
-            <option value="3.5">কাগজ (κ = 3.5)</option>
-            <option value="6">কাচ (κ = 6.0)</option>
-            <option value="80">বিশুদ্ধ পানি (κ = 80.0)</option>
-          </select>
-        </div>
-      </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "চার্জহীন ইলেকট্রোস্কোপের চাকতির কাছে, না ছুঁইয়ে, ঋণাত্মক দণ্ড ধরলে পাতে কোন চার্জ দেখা দেয়?",
+  "opts": [
+   "ঋণাত্মক",
+   "ধনাত্মক",
+   "কোনো চার্জই নয়",
+   "একটিতে ধনাত্মক, অন্যটিতে ঋণাত্মক"
+  ],
+  "a": 0,
+  "why": "দণ্ড চাকতির ইলেকট্রনকে ঠেলে পাতে পাঠায়। চাকতিতে থাকে ধনাত্মক, দুই পাতেই ঋণাত্মক।"
+ },
+ {
+  "q": "ধনাত্মক ইলেকট্রোস্কোপে একটি আহিত বস্তু ছোঁয়াতেই ফাঁক কমে গেল। বস্তুটির চার্জ কী?",
+  "opts": [
+   "ঋণাত্মক",
+   "ধনাত্মক",
+   "ধনাত্মক বা ঋণাত্মক, বলা যায় না",
+   "বস্তুটি চুম্বক"
+  ],
+  "a": 0,
+  "why": "আহিত বস্তুর ঋণাত্মক চার্জ পাতের ধনাত্মক চার্জের কিছুটা কাটাকাটি করেছে, তাই বিকর্ষণ কমেছে।"
+ },
+ {
+  "q": "দুটি চার্জের দূরত্ব তিন গুণ করলে বল কত হবে?",
+  "opts": [
+   "নয় ভাগের এক ভাগ",
+   "তিন ভাগের এক ভাগ",
+   "ছয় ভাগের এক ভাগ",
+   "নয় গুণ"
+  ],
+  "a": 0,
+  "why": "বল দূরত্বের বর্গের ব্যস্তানুপাতিক: ৩² = ৯।"
+ },
+ {
+  "q": "+4 μC ও −2 μC চার্জের কোনটির উপর বল বেশি?",
+  "opts": [
+   "দুটির উপর সমান",
+   "+4 μC-এর উপর বেশি",
+   "−2 μC-এর উপর বেশি",
+   "কোনোটির উপরই বল নেই"
+  ],
+  "a": 0,
+  "why": "দুটি একে অন্যকে সমান বলে, বিপরীত দিকে টানে।"
+ },
+ {
+  "q": "কোনো জায়গায় বলরেখা ঘন হলে কী বোঝায়?",
+  "opts": [
+   "সেখানে তড়িৎ ক্ষেত্র বেশি তীব্র",
+   "সেখানে তড়িৎ ক্ষেত্র দুর্বল",
+   "সেখানে কোনো চার্জ বল পায় না",
+   "সেখানে রেখা একে অন্যকে ছেদ করে"
+  ],
+  "a": 0,
+  "why": "রেখা যত কাছাকাছি, ক্ষেত্র তত তীব্র। রেখা কখনো ছেদ করে না।"
+ },
+ {
+  "q": "দুটি সমান ধনাত্মক চার্জের ঠিক মাঝখানে একটি ইলেকট্রন রাখলে তার উপর বল কত?",
+  "opts": [
+   "শূন্য",
+   "দুই চার্জের বলের যোগফল",
+   "বাম চার্জের দিকে বেশি",
+   "ডান চার্জের দিকে বেশি"
+  ],
+  "a": 0,
+  "why": "মাঝখানে দুই ক্ষেত্র সমান ও বিপরীত, তাই মোট ক্ষেত্র শূন্য; যেকোনো চার্জের উপরই বল শূন্য।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+renderQuiz();
 
-      <div>
-        <div class="stage">
-          <svg id="simSvg" viewBox="0 0 660 280" width="100%" style="display:block;border-radius:10px;background:#f8fbff">
-            <defs>
-              <marker id="arrForce" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#4f46e5" />
-              </marker>
-              <marker id="arrField" markerWidth="8" markerHeight="8" refX="5" refY="2.5" orient="auto">
-                <path d="M0,0 L0,5 L6,2.5 z" fill="#059669" />
-              </marker>
-            </defs>
+const by = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const RAD = Math.PI / 180;
+const f1 = n => n.toFixed(1), f2 = n => n.toFixed(2);
+const minus = s => String(s).replace(/-/g, '\u2212');
+let active = '';
+document.addEventListener('labtab', e => { active = e.detail; });
+// runs fn(seconds since last frame, total seconds) only while its tab is open
+function loop(tab, fn) {
+  let last = 0, t = 0, on = false;
+  const step = now => { if (active !== tab || document.hidden) { on = false; return; }
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt; fn(dt, t); requestAnimationFrame(step); };
+  const start = () => { if (!on && active === tab && !document.hidden) { on = true; last = 0; requestAnimationFrame(step); } };
+  document.addEventListener('labtab', () => setTimeout(start)); document.addEventListener('visibilitychange', start);
+}
+// one-of-many buttons: seg('boxId', [[value,label],...], start, onChange)
+function seg(id, items, val, fn) {
+  const box = by(id); box.innerHTML = '';
+  const set = v => { val = v; [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v))); };
+  items.forEach(([v, l]) => { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = v; b.innerHTML = l; b.onclick = () => { set(v); fn(v); }; box.append(b); });
+  set(val); return set;
+}
+// predict first, then resolve() when the student has tried it
+function predict(id, q, opts, a, act, why) {
+  const box = by(id); let pick = -1, done = false;
+  box.className = 'card';
+  box.innerHTML = `<h2>আগে ভেবে বলো</h2><p>${q}</p><div class="seg"></div><p class="note verdict" role="status" hidden></p>`;
+  const v = box.querySelector('.verdict');
+  opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'btn'; b.innerHTML = o; b.onclick = () => { if (done) return; pick = i; [...box.querySelectorAll('.btn')].forEach((x, k) => x.setAttribute('aria-pressed', k === i)); v.hidden = false; v.textContent = act; }; box.querySelector('.seg').append(b); });
+  return () => { if (done || pick < 0) return; done = true; v.hidden = false; v.innerHTML = (pick === a ? '<b>তোমার অনুমান মিলেছে।</b> ' : '<b>অনুমানটি মেলেনি।</b> ') + why; };
+}
+function tasks(id, title, list) {
+  by(id).className = 'card'; by(id).innerHTML = `<h2>${title}</h2>` + list.map(t => `<div class="task"><i></i><span>${t}</span></div>`).join('');
+  return i => by(id).querySelectorAll('.task')[i].classList.add('done');
+}
+// drag inside an svg: fn(x, y) in viewBox units; only starts when hit(x,y) is true
+function drag(svg, hit, fn) {
+  const pt = e => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) * v.width / r.width, (e.clientY - r.top) * v.height / r.height]; };
+  let on = false;
+  svg.addEventListener('pointerdown', e => { const [x, y] = pt(e); if (hit(x, y)) { on = true; svg.setPointerCapture(e.pointerId); fn(x, y); } });
+  svg.addEventListener('pointermove', e => { if (on) fn(...pt(e)); });
+  const up = () => { on = false; }; svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('touchstart', e => { const [x, y] = pt(e.touches[0]); if (hit(x, y)) e.preventDefault(); }, { passive: false });
+}
+const arrow = (x1, y1, x2, y2, c, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), h = Math.min(11, L * .6), bx = x2 - h * Math.cos(a), by_ = y2 - h * Math.sin(a), k = h * .5;
+  return L < .5 ? '' : `<path d="M${x1} ${y1}L${bx} ${by_}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M${x2} ${y2}L${bx - k * Math.sin(a)} ${by_ + k * Math.cos(a)}L${bx + k * Math.sin(a)} ${by_ - k * Math.cos(a)}Z" fill="${c}"/>`; };
 
-            <!-- Medium tint backdrop -->
-            <rect id="mediumRect" x="14" y="14" width="632" height="150" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
-            <text id="mediumBadge" x="330" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">মাধ্যম: বায়ু (κ = 1.0)</text>
+const POS = '#b42318', NEG = '#1d4f91';
+const sign = (x, y, s, r = 6.5) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${s > 0 ? '#fde3de' : '#dfeafc'}" stroke="${s > 0 ? POS : NEG}" stroke-width="1.4"/><path d="M${(x - r * .5).toFixed(1)} ${y.toFixed(1)}h${r}${s > 0 ? `M${x.toFixed(1)} ${(y - r * .5).toFixed(1)}v${r}` : ''}" stroke="${s > 0 ? POS : NEG}" stroke-width="1.8" stroke-linecap="round"/>`;
+const halo = 'style="paint-order:stroke;stroke:#fff;stroke-width:4px"';
 
-            <!-- Distance dashed axis -->
-            <line id="distLine" x1="190" y1="95" x2="470" y2="95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" />
+/* ---------- electroscope ---------- */
+const ROD = { g: ['কাচদণ্ড<br>(সিল্কে ঘষা)', 1, 'gRodG', '#4b9184'], p: ['প্লাস্টিক দণ্ড<br>(ফ্লানেলে ঘষা)', -1, 'gRodP', '#23436f'], x: ['অজানা<br>দণ্ড', 0, 'gRodX', '#5d4175'] };
+let rod = 'g', Q = 0, hid = 1, ang_ = 0, was = 0, busy = 0, unk = false;
+const doneG = tasks('tk', 'তিনটি কাজ করে দেখাও', ['দণ্ড না ছুঁইয়েই পাত দুটি ফাঁক করো।', 'দণ্ড ছুঁইয়ে আহিত করো, যেন দণ্ড সরালেও ফাঁক থাকে।', 'অজানা দণ্ডের চার্জ বের করো। আগে ইলেকট্রোস্কোপকে জানা চার্জ দাও।']);
+const rs = () => rod === 'x' ? hid : ROD[rod][1];
+const ind = () => { const d = +by('near').value; return d >= 100 ? 0 : .6 * rs() * Math.pow(d / 99, 2); }; // charge pushed down to the leaves
+function drawG() {
+  const d = +by('near').value, s = rs(), a = ind(), L = Q + a, D = Q - a, tip = 92 + d * .88, [, , g, st] = ROD[rod], HX = 214, th = ang_ * RAD;
+  let sg = '';
+  const nl = Math.min(4, Math.round(Math.abs(L) * 3)), ls = Math.sign(L), nd = Math.min(5, Math.round(Math.abs(D) * 3.4)), ds = Math.sign(D);
+  for (let i = 0; i < nl; i++) [-1, 1].forEach(k => { const r = 22 + i * 13; sg += sign(HX + k * (r * Math.sin(th) + 9 * Math.cos(th)), 190 + r * Math.cos(th) - 9 * Math.sin(th), ls, 5.6); });
+  for (let i = 0; i < nd; i++) sg += sign(HX - 26 + i * 13, 50, ds, 5.6);
+  let rodS = ''; if (rod !== 'x') for (let i = 0; i < 3; i++) rodS += sign(tip - 12 - i * 15, 66, s, 5.6);
+  const leaf = k => `<g transform="translate(${HX + k * 1.5} 188) rotate(${-k * ang_})"><path d="M-1.6 0H1.6Q${3.4 * k + 1.6} 34 ${2 * k + 2.2} 68L${2 * k - 2.2} 69Q${3.4 * k - 1.6} 34 -1.6 0Z" fill="url(#gLeafA)" stroke="#93690f" stroke-width="1.2" stroke-linejoin="round"/></g>`;
+  const eDir = Math.abs(a) > .06 ? (a < 0 ? 1 : -1) : 0;
+  by('sG').innerHTML = `<rect width="360" height="300" fill="url(#gAir)"/><rect y="276" width="360" height="24" fill="url(#gWood)"/><path d="M0 276H360" stroke="#94683a" stroke-width="1.5"/><ellipse cx="${HX + 6}" cy="280" rx="84" ry="6" fill="#12302c" opacity=".2"/>
+  <path d="M${HX - 24} 112V142Q${HX - 26} 152 ${HX - 40} 164Q${HX - 76} 196 ${HX - 76} 262Q${HX - 76} 277 ${HX - 62} 277H${HX + 62}Q${HX + 76} 277 ${HX + 76} 262Q${HX + 76} 196 ${HX + 40} 164Q${HX + 26} 152 ${HX + 24} 142V112Z" fill="url(#gFl)" stroke="#6fa3ae" stroke-width="2.6" stroke-linejoin="round"/>
+  <rect x="${HX - 4}" y="76" width="8" height="114" fill="url(#gBrass)" stroke="#7a5716" stroke-width="1.4"/>
+  <path d="M${HX - 26} 104H${HX + 26}L${HX + 20} 134H${HX - 20}Z" fill="url(#gCork)" stroke="#7b5029" stroke-width="1.8" stroke-linejoin="round"/><path d="M${HX - 14} 112h3M${HX + 9} 118h4M${HX - 10} 126h3M${HX + 14} 110h2" stroke="#7b5029" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M${HX - 34} 66Q${HX - 34} 60 ${HX - 28} 60H${HX + 28}Q${HX + 34} 60 ${HX + 34} 66Q${HX + 34} 73 ${HX + 20} 74L${HX + 5} 78H${HX - 5}L${HX - 20} 74Q${HX - 34} 73 ${HX - 34} 66Z" fill="url(#gBrassV)" stroke="#7a5716" stroke-width="1.8"/>
+  ${leaf(-1)}${leaf(1)}<circle cx="${HX}" cy="189" r="6" fill="url(#gBrass)" stroke="#7a5716" stroke-width="1.4"/>
+  <path d="M${HX - 60} 196Q${HX - 68} 220 ${HX - 67} 256" stroke="#fff" stroke-width="5" fill="none" opacity=".85" stroke-linecap="round"/><path d="M${HX - 18} 140V148" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>
+  <g class="drag"><rect x="${tip - 92}" y="57" width="92" height="18" rx="9" fill="url(#${g})" stroke="${st}" stroke-width="2"/><path d="M${tip - 56} 61.5H${tip - 10}" stroke="#fff" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>${rodS}${rod === 'x' ? `<text x="${tip - 34}" y="71" text-anchor="middle" class="b" style="fill:#fff;font-size:15px">?</text>` : ''}
+  <path d="M${tip - 190} 44H${tip - 74}Q${tip - 62} 44 ${tip - 62} 52Q${tip - 62} 58 ${tip - 74} 57L${tip - 66} 57Q${tip - 56} 58 ${tip - 58} 65Q${tip - 60} 70 ${tip - 68} 69Q${tip - 58} 71 ${tip - 61} 77Q${tip - 64} 82 ${tip - 72} 80Q${tip - 66} 84 ${tip - 70} 88Q${tip - 74} 92 ${tip - 86} 91L${tip - 190} 88Z" fill="url(#gHand)" stroke="#8f5c36" stroke-width="1.7" stroke-linejoin="round"/><path d="M${tip - 74} 57H${tip - 86}M${tip - 68} 69H${tip - 83}M${tip - 72} 80H${tip - 84}" stroke="#8f5c36" stroke-width="1.4" stroke-linecap="round"/></g>
+  ${rod === 'x' || unk ? '' : sg}
+  ${eDir && rod !== 'x' && !unk ? `${arrow(HX + 15, eDir > 0 ? 146 : 182, HX + 15, eDir > 0 ? 182 : 146, NEG, 2.4)}<text x="${HX + 56}" y="160" ${halo}>ইলেকট্রন ${eDir > 0 ? 'নিচে' : 'উপরে'}</text>` : ''}
+  ${[[HX + 30, 67, 296, 62, 'চাকতি'], [HX + 22, 120, 296, 116, 'অপরিবাহী ছিপি'], [HX + 10 + Math.sin(th) * 40, 190 + 48 * Math.cos(th), 306, 214, 'সোনার পাত']].map((l, i) => i === 1 ? `<path d="M${l[0]} ${l[1]}L${l[2] - 38} 100" stroke="#4b635f" stroke-width="1.1"/><text x="${l[2] - 30}" y="102">${l[4]}</text>`.replace('x="266"', 'x="262"') : `<path d="M${l[0]} ${l[1]}L${l[2]} ${l[3]}" stroke="#4b635f" stroke-width="1.1"/><circle cx="${l[0]}" cy="${l[1]}" r="1.8" fill="#4b635f"/><text x="${i ? 354 : l[2] + 4}" y="${i ? 210 : l[3] + 5}" ${i ? 'text-anchor="end"' : ''}>${l[4]}</text>`).join('')}`;
+}
+const target = () => Math.min(62, 46 * Math.abs(Q + ind()));
+function sayG() {
+  const d = +by('near').value, L = Math.abs(Q + ind()), b = Math.abs(Q), nm = rod === 'g' ? 'ধনাত্মক দণ্ড' : rod === 'p' ? 'ঋণাত্মক দণ্ড' : 'দণ্ড';
+  by('nearV').textContent = d >= 100 ? 'ছুঁয়েছে' : d < 25 ? 'দূরে' : d < 75 ? 'কাছে' : 'খুব কাছে';
+  by('gMsg').innerHTML = d >= 100 ? '<b>স্পর্শে আহিত হলো।</b> দণ্ডের মতো একই চার্জ চাকতি ও দুই পাতে ছড়িয়ে পড়েছে।' + (rod === 'x' ? ' তবে এতে চার্জটি কোন ধরনের, তা বোঝা গেল না।' : '')
+    : d < 25 ? (b ? 'দণ্ড দূরে, তবু পাত ফাঁক: ইলেকট্রোস্কোপে <b>স্থায়ী চার্জ</b> আছে। এবার অন্য দণ্ড কাছে এনে ফাঁক বাড়ে না কমে দেখো।' : 'পাতে বাড়তি চার্জ নেই, তাই পাত দুটি একসঙ্গে ঝুলছে। দণ্ড কাছে আনলে কী হবে, আগে ভাবো।')
+    : !b ? `<b>আবেশ।</b> ${rod === 'x' ? 'দণ্ড' : nm} স্পর্শ না করেই ইলেকট্রন সরিয়ে দিয়েছে। চাকতিতে বিপরীত চার্জ, পাতে দণ্ডের মতো চার্জ।${rod === 'x' ? ' কিন্তু যেকোনো চার্জেই পাত ফাঁক হয়, তাই ধরন বোঝা যাচ্ছে না।' : ' দণ্ড সরালে ফাঁকও থাকবে না।'}`
+    : L > b ? '<b>ফাঁক বাড়ছে।</b> দণ্ডের চার্জ ইলেকট্রোস্কোপের চার্জের <b>মতো একই ধরনের</b>।' : '<b>ফাঁক কমছে।</b> দণ্ডের চার্জ ইলেকট্রোস্কোপের চার্জের <b>বিপরীত</b>।';
+}
+function moveG() { const d = +by('near').value; if (d >= 100) { Q = rs(); was = 1; unk = rod === 'x'; } if (d > 60 && d < 100 && !Q) doneG(0); if (d < 25 && was && Q) doneG(1); if (reduced) ang_ = target(); sayG(); drawG(); }
+by('near').oninput = () => { busy = 0; moveG(); };
+by('touch').onclick = () => { if (reduced) { by('near').value = 100; moveG(); by('near').value = 0; moveG(); } else busy = 1; };
+by('zero').onclick = () => { busy = 0; Q = 0; was = 0; unk = false; by('near').value = 0; moveG(); by('gMsg').textContent = 'হাত ও শরীর দিয়ে চার্জ মাটিতে চলে গেছে, পাত দুটি আবার মিলে গেছে।'; };
+seg('rod', Object.entries(ROD).map(([k, v]) => [k, v[0]]), rod, v => { rod = v; busy = 0; if (v === 'x') hid = Math.random() < .5 ? 1 : -1; by('near').value = 0; by('guess').classList.toggle('hide', v !== 'x'); moveG(); });
+by('guess').querySelectorAll('button').forEach(b => b.onclick = () => { const ok = +b.dataset.g === hid; if (ok) doneG(2); by('gMsg').innerHTML = ok ? `<b>ঠিক ধরেছ।</b> দণ্ডটির চার্জ ${hid > 0 ? 'ধনাত্মক' : 'ঋণাত্মক'}। একই চার্জে ফাঁক বাড়ে, বিপরীত চার্জে কমে।` : '<b>মেলেনি।</b> ইলেকট্রোস্কোপকে কাচদণ্ড দিয়ে ধনাত্মক করে নাও, তারপর অজানা দণ্ড কাছে এনে ফাঁক বাড়ে না কমে দেখো।'; });
+drag(by('sG'), (x, y) => y > 36 && y < 96 && x < 92 + by('near').value * .88 + 6, x => { busy = 0; by('near').value = clamp((x - 62) / .88, 0, 100); moveG(); });
+let vel = 0;
+if (!reduced) loop('electroscope', dt => { if (busy) { let v = +by('near').value + (busy === 1 ? 110 : -130) * dt; if (v >= 100) { v = 100; busy = 2; } if (v <= 0) { v = 0; busy = 0; } by('near').value = v; if (v >= 100 || !busy || true) moveG(); }
+  const e = target() - ang_; if (Math.abs(e) > .05 || Math.abs(vel) > .05) { vel += (e * 90 - vel * 9) * dt; ang_ = clamp(ang_ + vel * dt, 0, 66); if (!ang_) vel = 0; drawG(); } });
 
-            <!-- Force vectors -->
-            <line id="fArrow1" x1="226" y1="68" x2="280" y2="68" stroke="#4f46e5" stroke-width="3.5" marker-end="url(#arrForce)" />
-            <line id="fArrow2" x1="434" y1="122" x2="380" y2="122" stroke="#4f46e5" stroke-width="3.5" marker-end="url(#arrForce)" />
-            <text id="fTxt" x="330" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">আকর্ষণ বল</text>
+/* ---------- Coulomb ---------- */
+let anim = 0, XB = 0; const AX_ = 46, PX = 4.7;
+const prc = predict('prC', 'দূরত্ব 20 cm থেকে 40 cm করলে বল কত হবে?', ['অর্ধেক', 'চার ভাগের এক ভাগ', 'দ্বিগুণ'], 1, 'এবার দূরত্ব 20 cm-এ বল দেখে নিয়ে 40 cm করো।', 'দূরত্ব ২ গুণ হলে বল ২² = ৪ ভাগের এক ভাগ, কারণ সূত্রের হরে দূরত্বের বর্গ আছে।');
+let saw20 = true;
+const sci = n => { if (!n) return '0'; const e = Math.floor(Math.log10(Math.abs(n))); return f2(n / 10 ** e) + ' × 10' + String(e).replace(/./g, c => ({ '-': '⁻' })[c] || '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); };
+const qt = q => (q > 0 ? '+' : '') + minus(q) + ' μC';
+const force = (a, b, r) => .009 * a * b / (r * r / 1e4); // N, charges in uC, r in cm
+const ball = (x, q, n) => { let s = ''; const k = Math.round(Math.abs(q) * 2); const pts = [[0, 0], [-9, -8], [9, 8], [9, -8], [-9, 8], [0, -13], [0, 13], [-13.5, 0]]; for (let i = 0; i < k; i++) s += sign(x + pts[i][0], 92 + pts[i][1], q, 4.6);
+  return `<ellipse cx="${x + 5}" cy="163" rx="24" ry="4" fill="#12302c" opacity=".2"/><rect x="${x - 4}" y="110" width="8" height="46" fill="url(#gPole)" stroke="#8a5a18" stroke-width="1.3"/><path d="M${x - 17} 163V159Q${x - 17} 154 ${x - 11} 154H${x + 11}Q${x + 17} 154 ${x + 17} 159V163Z" fill="url(#gBase)" stroke="#1d2c33" stroke-width="1.4"/><circle cx="${x}" cy="92" r="21" fill="url(#${q > 0 ? 'gPos' : q < 0 ? 'gNeg' : 'gBall'})" stroke="${q > 0 ? '#8e2014' : q < 0 ? '#173f78' : '#59666e'}" stroke-width="1.8"/><ellipse cx="${x - 8}" cy="82" rx="5.5" ry="3.4" fill="#fff" opacity=".75" transform="rotate(-35 ${x - 8} 82)"/>${s}`; };
+function drawC(shift) {
+  const a = +by('q1').value, b = +by('q2').value, r = +by('rr').value, F = force(a, b, r), xb = AX_ + (shift == null ? r : shift) * PX, L = Math.abs(F) * 12, k = F > 0 ? -1 : 1;
+  let t = ''; for (let c = 0; c <= 65; c++) t += `<path d="M${AX_ + c * PX} 163.5v${c % 10 ? (c % 5 ? 4 : 6) : 9}"/>`; let n = ''; for (let c = 0; c <= 60; c += 10) n += `<text x="${AX_ + c * PX}" y="184" text-anchor="middle" style="font-size:12.5px">${c}</text>`;
+  by('sC').innerHTML = `<rect width="360" height="190" fill="url(#gAir)"/><rect y="163" width="360" height="27" fill="#f1dcb4" stroke="#b98a55" stroke-width="1.4"/><g stroke="#6b4a22" stroke-width="1">${t}</g>${n}<text x="4" y="184" class="m" style="font-size:12.5px">cm</text>
+  ${shift == null ? `<path d="M${AX_} 124V140M${xb} 124V140M${AX_} 132H${xb}" stroke="#4b635f" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><text x="${(AX_ + xb) / 2}" y="${136}" text-anchor="middle" class="b" ${halo}>${r} cm</text>` : ''}
+  ${ball(AX_, a, 'A')}${ball(xb, b, 'B')}
+  ${shift == null && F ? arrow(AX_, 58, AX_ + k * L, 58, '#6d28a8', 3.4) + arrow(xb, 58, xb - k * L, 58, '#6d28a8', 3.4) + `<circle cx="${AX_}" cy="58" r="2.6" fill="#6d28a8"/><circle cx="${xb}" cy="58" r="2.6" fill="#6d28a8"/>` : ''}
+  <text x="${AX_}" y="40" text-anchor="middle" class="b" ${halo}>A</text><text x="${xb}" y="40" text-anchor="middle" class="b" ${halo}>B</text><text x="352" y="18" text-anchor="end" class="m" style="font-size:12.5px">তিরের দৈর্ঘ্য বলের সমানুপাতিক</text>`;
+  by('q1V').textContent = qt(a); by('q2V').textContent = qt(b); by('rrV').textContent = r + ' cm';
+  if (shift != null) return;
+  const f23 = n => Math.abs(n) < .1 ? n.toFixed(3) : f2(n); by('cF').textContent = f23(Math.abs(F)) + ' N'; by('cK').textContent = !F ? 'বল নেই' : F > 0 ? 'বিকর্ষণ' : 'আকর্ষণ';
+  by('cMsg').innerHTML = !F ? 'একটি গোলকে চার্জ নেই, তাই এখানে বল শূন্য ধরা হয়েছে। (খুব কাছে আনলে আবেশের জন্য সামান্য আকর্ষণ থাকে।)' : `<span class="eq">F = 9 × 10⁹ × (${minus(a)} × 10⁻⁶) × (${minus(b)} × 10⁻⁶) ÷ (${f2(r / 100)})² = ${minus(f23(F))} N</span><br>${F > 0 ? 'একই ধরনের চার্জ, তাই বিকর্ষণ।' : 'বিপরীত চার্জ, তাই আকর্ষণ।'} চার্জ আলাদা হলেও দুটির উপর বল সমান।`;
+  // graph
+  const M = Math.abs(force(a, b, 20)) || 1, st = [.02, .05, .1, .2, .5, 1, 2].find(s => M / s <= 5) || 2, top = Math.ceil(M / st - 1e-9) * st, gx = c => 44 + (c - 20) * 6.9, gy = f => 150 - f / top * 130;
+  let g = ''; for (let f = 0; f <= top + 1e-9; f += st) g += `<path d="M44 ${gy(f)}H322" stroke="#d5e3e0" stroke-width="1"/><text x="38" y="${gy(f) + 4.5}" text-anchor="end" style="font-size:12.5px">${+f.toFixed(2)}</text>`; for (let c = 20; c <= 60; c += 10) g += `<path d="M${gx(c)} 150v5" stroke="#4b635f"/><text x="${gx(c)}" y="169" text-anchor="middle" style="font-size:12.5px">${c}</text>`;
+  let p = ''; if (F) for (let c = 20; c <= 60; c += .5) p += (p ? 'L' : 'M') + gx(c).toFixed(1) + ' ' + gy(Math.abs(force(a, b, c))).toFixed(1);
+  by('sP').innerHTML = `${g}<path d="M44 16V150H326" fill="none" stroke="#4b635f" stroke-width="1.6"/><path d="${p}" fill="none" stroke="#6d28a8" stroke-width="2.6"/>${F ? `<path d="M44 ${gy(Math.abs(F))}H${gx(r)}V150" fill="none" stroke="#6d28a8" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="${gx(r)}" cy="${gy(Math.abs(F))}" r="6" fill="#6d28a8" stroke="#fff" stroke-width="2"/>` : ''}<text x="50" y="13" class="m" style="font-size:12.5px">বল (N)</text><text x="322" y="186" text-anchor="end" class="m" style="font-size:12.5px">দূরত্ব (cm)</text>`;
+}
+['q1', 'q2', 'rr'].forEach(i => { by(i).oninput = () => { if (anim) return; const r = +by('rr').value; drawC(); if (r === 20) saw20 = true; if (r === 40 && saw20) prc(); }; });
+by('join').onclick = () => { if (anim) return; const r = +by('rr').value, fin = () => { drawC(); by('cMsg').insertAdjacentHTML('afterbegin', '<b>মোট চার্জ দুই গোলকে সমান ভাগ হয়েছে।</b><br>'); }, share = () => { const m = (+by('q1').value + +by('q2').value) / 2; by('q1').step = by('q2').step = .25; by('q1').value = by('q2').value = m; };
+  if (reduced) { share(); fin(); return; }
+  anim = 1; let x = r, t0 = 0, sh = false; const min = 42 / PX; const stp = now => { if (!t0) t0 = now; const t = (now - t0) / 1000, T = .8; if (t < T) x = r + (min - r) * (t / T); else if (t < T + .5) { x = min; if (!sh) { sh = true; share(); } } else x = min + (r - min) * Math.min(1, (t - T - .5) / T); drawC(x); if (t < 2 * T + .5) requestAnimationFrame(stp); else { anim = 0; fin(); } }; requestAnimationFrame(stp); };
+drag(by('sC'), (x, y) => !anim && Math.abs(x - (AX_ + by('rr').value * PX)) < 26, x => { by('rr').value = clamp(Math.round((x - AX_) / PX), 20, 60); by('rr').oninput(); });
 
-            <!-- Charge circles -->
-            <circle id="c1Circle" cx="190" cy="95" r="28" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5" />
-            <circle id="c2Circle" cx="470" cy="95" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-            <text id="c1Txt" x="190" y="100" text-anchor="middle" font-size="13" font-weight="900" fill="#991b1b">+2 μC</text>
-            <text id="c2Txt" x="470" y="100" text-anchor="middle" font-size="13" font-weight="900" fill="#1e40af">−3 μC</text>
-            <text id="rSvgTxt" x="330" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">r = 0.30 m</text>
+/* ---------- field lines ---------- */
+const PRE = { p: ['একা +', [[180, 146, 1]]], n: ['একা −', [[180, 146, -1]]], pn: ['+ ও −', [[112, 146, 1], [248, 146, -1]]], pp: ['+ ও +', [[112, 146, 1], [248, 146, 1]]], p2: ['+q ও −2q', [[112, 146, 1], [248, 146, -2]]] };
+let pre = 'pn', chg, T = [180, 80], ts = 1;
+const doneF = tasks('tk3', 'বলরেখা দিয়ে খোঁজো', ['"+ ও +" নিয়ে এমন বিন্দু বের করো, যেখানে চার্জের উপর বল শূন্য।', 'পরীক্ষার চার্জটি ঋণাত্মক করে দেখো, বলের দিক বলরেখার উল্টো হয়।']);
+const E = (x, y) => chg.reduce((s, [cx, cy, q]) => { const dx = x - cx, dy = y - cy, r2 = dx * dx + dy * dy + 1e-6, k = q / (r2 * Math.sqrt(r2)); return [s[0] + k * dx, s[1] + k * dy]; }, [0, 0]);
+let lines = '';
+function trace() {
+  const tot = chg.reduce((s, c) => s + c[2], 0), src = chg.filter(c => chg.length === 1 || tot === 0 ? (chg.length === 1 || c[2] > 0) : Math.sign(c[2]) === Math.sign(tot)); lines = '';
+  src.forEach(([cx, cy, q]) => { const n = 10 * Math.abs(q), dir = q > 0 ? 1 : -1;
+    for (let i = 0; i < n; i++) { const a = (i + .5) / n * 2 * Math.PI; let x = cx + 13 * Math.cos(a), y = cy + 13 * Math.sin(a), pts = [[x, y]], h = 2.5, out = 0;
+      for (let k = 0; k < 900; k++) { const u = E(x, y), m = Math.hypot(...u); if (m < 1e-9) break; const v = E(x + dir * u[0] / m * h / 2, y + dir * u[1] / m * h / 2), w = Math.hypot(...v); x += dir * v[0] / w * h; y += dir * v[1] / w * h; pts.push([x, y]);
+        if (x < -120 || x > 480 || y < -160 || y > 450) break; if (chg.some(c => Math.sign(c[2]) !== Math.sign(q) && Math.hypot(x - c[0], y - c[1]) < 13)) break; }
+      const ins = pts.filter(p => p[0] > 0 && p[0] < 360 && p[1] > 0 && p[1] < 290);
+      lines += `<path d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}" fill="none" stroke="#2f7f77" stroke-width="1.6"/>`;
+      const j = Math.floor(ins.length * .5), A = ins[j], B = ins[j + 1]; if (A && B) { const an = Math.atan2((B[1] - A[1]) * dir, (B[0] - A[0]) * dir) / RAD; lines += `<path d="M6 0L-5 -4.6L-2.5 0L-5 4.6Z" transform="translate(${A[0].toFixed(1)} ${A[1].toFixed(1)}) rotate(${an.toFixed(1)})" fill="#0f5f57"/>`; } } });
+}
+function drawF() {
+  // 10 px = 1 cm, unit charge 1 uC
+  const e = E(T[0], T[1]), m = Math.hypot(...e), val = 9e9 * 1e-6 * m / 1e-6, zero = val < 1.2e4 && chg.length > 1, L = zero ? 0 : clamp(Math.sqrt(val) * .048, 4, 80), ux = e[0] / (m || 1) * ts, uy = e[1] / (m || 1) * ts;
+  const on = chg.some(c => Math.hypot(T[0] - c[0], T[1] - c[1]) < 22);
+  by('sF').innerHTML = `<rect width="360" height="290" fill="url(#gAir)"/>${lines}${chg.map(([x, y, q]) => `<ellipse cx="${x + 3}" cy="${y + 5}" rx="16" ry="15" fill="#12302c" opacity=".15"/><circle cx="${x}" cy="${y}" r="${Math.abs(q) > 1 ? 19 : 15}" fill="url(#${q > 0 ? 'gPos' : 'gNeg'})" stroke="${q > 0 ? '#8e2014' : '#173f78'}" stroke-width="1.8"/><text x="${x}" y="${y + 5.5}" text-anchor="middle" class="b" style="fill:#fff;font-size:${Math.abs(q) > 1 ? 16 : 20}px">${q > 0 ? '+' : Math.abs(q) > 1 ? '\u22122' : '\u2212'}</text>`).join('')}
+  ${arrow(T[0], T[1], T[0] + ux * (L + 12), T[1] + uy * (L + 12), '#b45309', 3.6)}<g class="drag"><circle cx="${T[0]}" cy="${T[1]}" r="20" fill="#b45309" opacity=".12"/><circle cx="${T[0]}" cy="${T[1]}" r="9.5" fill="#fff4dd" stroke="#b45309" stroke-width="2.2"/><path d="M${T[0] - 4.5} ${T[1]}h9${ts > 0 ? `M${T[0]} ${T[1] - 4.5}v9` : ''}" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/></g>
+  <text x="10" y="20" class="b" ${halo}>হলুদ চার্জটি টেনে সরাও</text>`;
+  by('fE').textContent = zero ? '≈ 0' : sci(val) + ' N/C'; by('fF').textContent = zero ? '≈ 0' : sci(val * 1e-9) + ' N';
+  by('fMsg').innerHTML = zero ? '<b>এখানে বল প্রায় শূন্য।</b> দুই চার্জের ক্ষেত্র সমান ও বিপরীত, তাই কাটাকাটি হয়ে গেছে। এখানে বলরেখাও নেই।' : (ts > 0 ? 'ধনাত্মক চার্জের উপর বল বলরেখার তির বরাবর।' : 'ঋণাত্মক চার্জের উপর বল বলরেখার তিরের <b>উল্টো দিকে</b>।') + (val > 6e5 ? ' রেখা এখানে ঘন, বলও বেশি।' : val < 1.5e5 ? ' রেখা এখানে ফাঁকা, বলও কম।' : '');
+  if (zero && pre === 'pp') doneF(0); if (ts < 0) doneF(1);
+}
+const setF = v => { pre = v; chg = PRE[v][1].map(c => c.slice()); if (chg.length === 1 && Math.hypot(T[0] - 180, T[1] - 146) < 95) T = [252, 84]; trace(); drawF(); };
+seg('pre', Object.entries(PRE).map(([k, v]) => [k, v[0]]), pre, setF);
+seg('tst', [[1, 'ধনাত্মক (+)'], [-1, 'ঋণাত্মক (−)']], ts, v => { ts = v; drawF(); });
+const moveT = (x, y) => { x = clamp(x, 14, 346); y = clamp(y, 14, 276); chg.forEach(c => { const d = Math.hypot(x - c[0], y - c[1]) || 1, m = 30; if (d < m) { x = c[0] + (x - c[0]) / d * m; y = c[1] + (y - c[1]) / d * m; } }); T = [x, y]; drawF(); };
+drag(by('sF'), (x, y) => Math.hypot(x - T[0], y - T[1]) < 30, moveT);
+moveG(); drawC(); setF('pn');
 
-            <!-- Inverse-square F vs r mini graph -->
-            <rect x="14" y="176" width="632" height="92" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
-            <text x="30" y="196" font-size="11" font-weight="800" fill="#475569">বিপরীত বর্গীয় লেখচিত্র: দূরত্ব (r) বনাম কুলম্ব বল (F ∝ 1/r²)</text>
-            <path id="curvePath" d="" fill="none" stroke="#4f46e5" stroke-width="2.5" />
-            <circle id="curveDot" cx="180" cy="220" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />
-            <text x="540" y="256" font-size="10" font-weight="700" fill="#64748b">r: 10 cm → 100 cm</text>
-          </svg>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-item highlight">
-            <div class="title">কুলম্ব বল (F)</div>
-            <div class="value" id="valForce">0.600 N</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">বলের প্রকৃতি</div>
-            <div class="value" id="valNature">আকর্ষণ</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">q₂ অবস্থানে প্রাবল্য (E₁)</div>
-            <div class="value" id="valField">2.00 × 10⁵ N/C</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">মাধ্যম হ্রাস অনুপাত</div>
-            <div class="value" id="valRatio">1 / 1.0</div>
-          </div>
-        </div>
-
-        <div class="readout" id="readoutBox">
-          F = (9×10⁹ × |q₁q₂|) / (κ · r²) = 0.600 N। বিপরীতধর্মী আধান পরস্পরকে আকর্ষণ করছে।
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const q1El = document.getElementById('q1Range');
-      const q2El = document.getElementById('q2Range');
-      const rEl = document.getElementById('rRange');
-      const kEl = document.getElementById('kappaSelect');
-
-      function fmtCharge(v) {
-        if (v > 0) return '+' + v + ' μC';
-        if (v < 0) return '−' + Math.abs(v) + ' μC';
-        return '0 μC';
-      }
-
-      function styleCircle(circle, txt, q) {
-        if (q > 0) {
-          circle.setAttribute('fill', '#fee2e2');
-          circle.setAttribute('stroke', '#dc2626');
-          txt.setAttribute('fill', '#991b1b');
-        } else if (q < 0) {
-          circle.setAttribute('fill', '#dbeafe');
-          circle.setAttribute('stroke', '#2563eb');
-          txt.setAttribute('fill', '#1e40af');
-        } else {
-          circle.setAttribute('fill', '#f1f5f9');
-          circle.setAttribute('stroke', '#64748b');
-          txt.setAttribute('fill', '#334155');
-        }
-        txt.textContent = fmtCharge(q);
-      }
-
-      function formatForce(f) {
-        if (f === 0) return '0 N';
-        if (f >= 10 || f < 0.001) return f.toExponential(2) + ' N';
-        return f.toPrecision(3) + ' N';
-      }
-
-      function update() {
-        const q1 = parseInt(q1El.value, 10);
-        const q2 = parseInt(q2El.value, 10);
-        const cm = Math.max(10, parseInt(rEl.value, 10));
-        const r = cm / 100;
-        const kappa = Math.max(1, parseFloat(kEl.value));
-
-        document.getElementById('q1Val').textContent = fmtCharge(q1);
-        document.getElementById('q2Val').textContent = fmtCharge(q2);
-        document.getElementById('rVal').textContent = cm + ' cm (' + r.toFixed(2) + ' m)';
-
-        const F = (9e9 * Math.abs(q1 * 1e-6) * Math.abs(q2 * 1e-6)) / (kappa * r * r);
-        const E1 = (9e9 * Math.abs(q1 * 1e-6)) / (kappa * r * r);
-
-        const sameSign = q1 * q2 > 0;
-        const zeroForce = q1 === 0 || q2 === 0;
-        const nature = zeroForce ? 'শূন্য বল' : sameSign ? 'বিকর্ষণ' : 'আকর্ষণ';
-
-        // Visual spacing
-        const halfSpan = 65 + (cm - 10) * 1.9;
-        const x1 = 330 - halfSpan;
-        const x2 = 330 + halfSpan;
-
-        const c1 = document.getElementById('c1Circle');
-        const c2 = document.getElementById('c2Circle');
-        const t1 = document.getElementById('c1Txt');
-        const t2 = document.getElementById('c2Txt');
-        c1.setAttribute('cx', x1); t1.setAttribute('x', x1);
-        c2.setAttribute('cx', x2); t2.setAttribute('x', x2);
-        styleCircle(c1, t1, q1);
-        styleCircle(c2, t2, q2);
-
-        const distLine = document.getElementById('distLine');
-        distLine.setAttribute('x1', x1);
-        distLine.setAttribute('x2', x2);
-        document.getElementById('rSvgTxt').textContent = 'r = ' + r.toFixed(2) + ' m';
-
-        const medNames = { '1': 'বায়ু / শূন্যস্থান (κ = 1.0)', '3.5': 'কাগজ (κ = 3.5)', '6': 'কাচ (κ = 6.0)', '80': 'বিশুদ্ধ পানি (κ = 80.0)' };
-        document.getElementById('mediumBadge').textContent = 'মাধ্যম: ' + (medNames[String(kEl.value)] || ('κ = ' + kappa));
-        document.getElementById('mediumRect').setAttribute('fill', kappa === 1 ? '#f1f5f9' : kappa >= 80 ? '#e0f2fe' : '#fef3c7');
-
-        const f1 = document.getElementById('fArrow1');
-        const f2 = document.getElementById('fArrow2');
-        const fTxt = document.getElementById('fTxt');
-        if (zeroForce) {
-          f1.setAttribute('opacity', '0');
-          f2.setAttribute('opacity', '0');
-          fTxt.textContent = 'কোনো একটি আধান ০ হলে কুলম্ব বল শূন্য';
-        } else {
-          f1.setAttribute('opacity', '1');
-          f2.setAttribute('opacity', '1');
-          const len = Math.min(75, Math.max(26, 22 + Math.log10(F + 1) * 32));
-          if (!sameSign) {
-            fTxt.textContent = 'আকর্ষণ বল (F₁₂ = F₂₁ = ' + formatForce(F) + ')';
-            f1.setAttribute('x1', x1 + 32); f1.setAttribute('x2', x1 + 32 + len);
-            f2.setAttribute('x1', x2 - 32); f2.setAttribute('x2', x2 - 32 - len);
-          } else {
-            fTxt.textContent = 'বিকর্ষণ বল (F₁₂ = F₂₁ = ' + formatForce(F) + ')';
-            f1.setAttribute('x1', x1 - 32); f1.setAttribute('x2', x1 - 32 - len);
-            f2.setAttribute('x1', x2 + 32); f2.setAttribute('x2', x2 + 32 + len);
-          }
-        }
-
-        // Draw inverse-square curve F(r) for current q1, q2, kappa
-        const fMax = (9e9 * Math.abs(q1 * 1e-6) * Math.abs(q2 * 1e-6)) / (kappa * 0.1 * 0.1);
-        let d = '';
-        for (let stepCm = 10; stepCm <= 100; stepCm += 2) {
-          const rm = stepCm / 100;
-          const fs = (9e9 * Math.abs(q1 * 1e-6) * Math.abs(q2 * 1e-6)) / (kappa * rm * rm);
-          const gx = 40 + ((stepCm - 10) / 90) * 580;
-          const normY = fMax > 0 ? fs / fMax : 0;
-          const gy = 256 - normY * 50;
-          d += (stepCm === 10 ? 'M ' : ' L ') + gx.toFixed(1) + ' ' + gy.toFixed(1);
-        }
-        document.getElementById('curvePath').setAttribute('d', d);
-        const curGx = 40 + ((cm - 10) / 90) * 580;
-        const curNormY = fMax > 0 ? F / fMax : 0;
-        const curGy = 256 - curNormY * 50;
-        const dot = document.getElementById('curveDot');
-        dot.setAttribute('cx', curGx.toFixed(1));
-        dot.setAttribute('cy', curGy.toFixed(1));
-
-        document.getElementById('valForce').textContent = formatForce(F);
-        document.getElementById('valNature').textContent = nature;
-        document.getElementById('valField').textContent = E1 === 0 ? '0 N/C' : E1.toExponential(2) + ' N/C';
-        document.getElementById('valRatio').textContent = '1 / ' + kappa.toFixed(1);
-
-        document.getElementById('readoutBox').textContent = zeroForce
-          ? 'যেকোনো একটি আধান শূন্য হওয়ায় পারস্পরিক বৈদ্যুতিক বল F = 0 N।'
-          : `F = (9×10⁹ × ${Math.abs(q1)}μC × ${Math.abs(q2)}μC) / (${kappa} × (${r.toFixed(2)})²) = ${formatForce(F)} (${nature})। দূরত্ব দ্বিগুণ করলে বল ১/৪ গুণ হয়।`;
-
-        if (window.syncPoriRange) {
-          [q1El, q2El, rEl].forEach(window.syncPoriRange);
-        }
-      }
-
-      document.querySelectorAll('.preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          q1El.value = btn.dataset.q1;
-          q2El.value = btn.dataset.q2;
-          rEl.value = btn.dataset.r;
-          kEl.value = btn.dataset.k;
-          update();
-        });
-      });
-
-      [q1El, q2El, rEl].forEach(el => el.addEventListener('input', update));
-      kEl.addEventListener('change', update);
-      update();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+fromHash();
+</script>
+</body></html>

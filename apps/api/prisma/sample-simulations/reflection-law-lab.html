@@ -1,719 +1,309 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আলোর প্রতিফলন ও দর্পণ ঘূর্ণন সিমুলেটর | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আলোর প্রতিফলন ও সমতল আয়না</title>
+<style>
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-
-    .app {
-      max-width: 1020px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--pori-heading);
-    }
-
-    .sub {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: var(--pori-muted);
-    }
-
-    .preset-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .ctrl { margin-bottom: 14px; }
-    .ctrl:last-child { margin-bottom: 0; }
-
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-
-    .ctrl label span.val {
-      color: var(--pori-indigo);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .seg button {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .seg button.active {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo);
-      color: var(--pori-indigo-ink);
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-indigo) var(--fill, 50%), #e2e8f0 var(--fill, 50%));
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-    }
-
-    .stage {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 640px) {
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-
-    .calc-item .title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--pori-muted);
-      margin-bottom: 4px;
-    }
-
-    .calc-item .value {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--pori-heading);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      color: #312e81;
-      font-weight: 600;
-    }
-
-    /* === PORI LIGHT CONTROL & MOBILE POLISH === */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    .pori-step-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-    input[type="range"],
-    .pori-stepper-row input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 0%;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 50%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout > :not(.panel) { order: 1; min-width: 0; }
-      .layout > .panel { order: 2; }
-    }
-    /* === END PORI LIGHT CONTROL & MOBILE POLISH === */
-  </style>
+.stage svg{touch-action:pan-y}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink);font-size:13px}
+svg .m{fill:var(--mut)} svg .b{font-weight:700}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.ctl label{font-size:14px;font-weight:600}.ctl input{grid-column:1/-1}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:8px 0 0}
+.out div{background:var(--bg);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.4;color:var(--mut)}
+.out b{display:block;font-size:16px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.seg .btn{padding:8px 11px;flex:1 1 auto}
+.hint{font-size:14px;margin:0 0 10px;color:var(--mut)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;font-variant-numeric:tabular-nums}
+.t tr.on td{background:var(--teal-l);font-weight:700}
+.stagebar{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.flip{display:flex;justify-content:center;align-items:center;gap:18px;font-size:64px;font-weight:700;line-height:1.2}.flip i{width:6px;height:84px;border-radius:3px;background:linear-gradient(90deg,#8fbccb,#f3fbfe)}.flip b:last-child{transform:scaleX(-1);color:var(--teal)}
+</style>
 </head>
-<body>
-  <div class="app">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৮</div>
-        <h1>আলোর প্রতিফলন, পৃষ্ঠের প্রকৃতি ও দর্পণ ঘূর্ণন ল্যাব</h1>
-        <p class="sub">আপতন কোণ (θ<sub>i</sub>) ও দর্পণের ঘূর্ণন কোণ (α) পরিবর্তন করে প্রতিফলিত রশ্মির 2α ঘূর্ণন ও নিয়মিত বনাম ব্যাপ্ত প্রতিফলন পর্যবেক্ষণ করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" data-surface="smooth" data-inc="35" data-tilt="0">আদর্শ প্রতিফলন (35°)</button>
-        <button class="preset" data-surface="smooth" data-inc="0" data-tilt="0">লম্ব আপতন (0°)</button>
-        <button class="preset" data-surface="smooth" data-inc="40" data-tilt="12">দর্পণ ঘূর্ণন (α=12°)</button>
-        <button class="preset" data-surface="rough" data-inc="40" data-tilt="0">ব্যাপ্ত প্রতিফলন</button>
-      </div>
-    </div>
+<body><div class="wrap">
+<h1>আলোর প্রতিফলন ও সমতল আয়না</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="8_2">প্রতিফলনের সূত্র</button>
+  <button role="tab" data-lab-tab="rough">মসৃণ ও অমসৃণ</button>
+  <button role="tab" data-lab-tab="color">রং দেখি কেন</button>
+  <button role="tab" data-lab-tab="8_3">আয়নার প্রতিবিম্ব</button>
+  <button role="tab" data-lab-tab="half">কত বড় আয়না</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbfa"/><stop offset="1" stop-color="#e6f0ed"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae73"/><stop offset=".45" stop-color="#c08a4b"/><stop offset="1" stop-color="#8d5f2e"/></linearGradient>
+<linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<radialGradient id="ball" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#d9e1e5"/><stop offset=".62" stop-color="#8797a0"/><stop offset="1" stop-color="#4b5a63"/></radialGradient>
+<linearGradient id="rul" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e2b6"/><stop offset="1" stop-color="#e6c684"/></linearGradient>
+<linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c79f"/><stop offset="1" stop-color="#c9a877"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a35"/><stop offset=".28" stop-color="#fbe2a4"/><stop offset=".6" stop-color="#dba44b"/><stop offset="1" stop-color="#93601d"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#d9ebf2" stop-opacity=".55"/><stop offset=".5" stop-color="#eef7fa" stop-opacity=".25"/><stop offset=".88" stop-color="#c3dbe4" stop-opacity=".55"/><stop offset="1" stop-color="#9dbcc8" stop-opacity=".8"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7f86"/><stop offset=".5" stop-color="#3b5a61"/><stop offset="1" stop-color="#28424a"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8b92"/><stop offset=".45" stop-color="#4e5c63"/><stop offset="1" stop-color="#2f3b41"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f3"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc27a"/><stop offset="1" stop-color="#6f9c53"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#d3c3a8"/><stop offset=".4" stop-color="#ab977a"/><stop offset="1" stop-color="#7c6a52"/></linearGradient>
+<linearGradient id="gong" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdeeb8"/><stop offset=".4" stop-color="#e0ab46"/><stop offset="1" stop-color="#8f5c18"/></linearGradient>
+<linearGradient id="jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9cbd6" stop-opacity=".75"/><stop offset=".1" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#e2f0f4" stop-opacity=".25"/><stop offset=".8" stop-color="#d3e7ee" stop-opacity=".25"/><stop offset="1" stop-color="#8fb4c1" stop-opacity=".75"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77848a"/><stop offset=".28" stop-color="#e3e9eb"/><stop offset=".6" stop-color="#929ea4"/><stop offset="1" stop-color="#525e64"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0fb"/><stop offset=".3" stop-color="#8cc6e6"/><stop offset="1" stop-color="#4f97c4"/></linearGradient>
+<g id="kid" stroke-linejoin="round" stroke-linecap="round"><path d="M36 164L33 194M44 164L49 194" stroke="#2f4a6b" stroke-width="8"/><path d="M29 195h9M45 195h10" stroke="#3a2c20" stroke-width="5"/><path d="M31 166Q29 142 33 137Q40 132 47 137Q51 143 49 166Z" fill="#d9822b" stroke="#96530f" stroke-width="1.6"/><path d="M34 142Q28 152 33 160" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M46 142Q57 143 58 131" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M38 128h6v9h-6z" fill="#a96a3e"/><path d="M33 119Q32 108 42 108Q52 109 51 118L53 122L51 124Q50 131 43 131Q34 130 33 119Z" fill="#c08050" stroke="#7d4a25" stroke-width="1.4"/><path d="M32 121Q28 105 42 104Q53 104 52 113Q44 111 40 115Q38 121 32 121Z" fill="#2a211c"/><circle cx="47" cy="118" r="1.2" fill="#2a211c"/><path d="M51 125q-4 0-4 1.5t3 1.5z" fill="#7a2320"/></g>
+<g id="candle"><path d="M-9 0L-8.5 -58Q-6 -62 0 -61Q7 -62 8.5 -57L9 0Z" fill="url(#wax)" stroke="#a88b52" stroke-width="1.8"/><path d="M-8.5 -56q2 12 4 1q2 8 4 0q3 14 6 -1" fill="#fff8e4" stroke="#cdb27a" stroke-width="1"/><path d="M0 -61V-69" stroke="#3a2c20" stroke-width="2"/><path d="M0 -100Q11 -82 8 -73Q5 -65 0 -65Q-6 -65 -8 -73Q-10 -82 0 -100Z" fill="url(#flame)" stroke="#d9822b" stroke-width="1.2"/><path d="M0 -84Q4 -76 2.5 -71Q0 -67 -2.5 -71Q-4 -76 0 -84Z" fill="#fff7cf"/></g>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6a6"/><stop offset=".35" stop-color="#fffaea"/><stop offset="1" stop-color="#d9bf85"/></linearGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8672a"/><stop offset=".55" stop-color="#f9b233"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+<linearGradient id="mir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3fbfe"/><stop offset=".5" stop-color="#b9dbe6"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+<linearGradient id="mirv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3fbfe"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+</defs></svg>
+<section class="panel" id="p-8_2"><p class="hint">টর্চটি আঙুল দিয়ে ঘোরাও। আলো ফিরে কোথায় যাবে, আগে ভাবো; তারপর ফুলটিতে আলো ফেলো।</p>
+<div class="card stage"><svg viewBox="0 0 360 292" id="lw" role="img" aria-label="কোণমাপনীর ওপর আয়নায় আলোর প্রতিফলন" style="touch-action:none"><rect width="360" height="292" fill="url(#wall)"/><g id="rot"><path d="M42 236A138 138 0 0 1 318 236Z" fill="#fff" fill-opacity=".85" stroke="#b9cdc8" stroke-width="1.5"/><g id="pt"></g><line x1="180" x2="180" y1="84" y2="236" stroke="#4b635f" stroke-width="1.6" stroke-dasharray="6 4"/><rect x="60" y="236" width="240" height="9" fill="url(#mir)" stroke="#6f9dad" stroke-width="1.5"/><rect x="60" y="245" width="240" height="5" fill="#7c898e" stroke="#58656a"/><path id="hatch" stroke="#8b979c" stroke-width="1.2"/></g>
+<path id="wi" fill="#0f766e" fill-opacity=".16" stroke="#0f766e"/><path id="wr" fill="#b45309" fill-opacity=".16" stroke="#b45309"/><path id="ri" stroke="#d9362a" stroke-width="3.2" stroke-linecap="round"/><path id="rr" stroke="#d9362a" stroke-width="3.2" stroke-linecap="round"/><path id="rh" fill="#d9362a"/><text id="ti" text-anchor="middle" class="b" fill="#0f766e"></text><text id="tr" text-anchor="middle" class="b"></text>
+<g id="torch"><path d="M-9 -12H12V12H-9Z" fill="url(#rodh)" stroke="#4d5a60" stroke-width="1.8"/><path d="M12 -8H48q4 0 4 4V4q0 4 -4 4H12Z" fill="url(#box)" stroke="#1f353b" stroke-width="1.8"/><rect x="24" y="-11" width="11" height="5" rx="2" fill="#d9362a" stroke="#8c1b12"/></g>
+<g id="tgt"><path d="M0 0Q-3 14 1 28" stroke="#4f7a39" stroke-width="3" fill="none"/><g fill="#e8a13a" stroke="#a8651a" stroke-width="1"><circle cy="-8" r="6"/><circle cx="7.6" cy="-2.5" r="6"/><circle cx="4.7" cy="6.5" r="6"/><circle cx="-4.7" cy="6.5" r="6"/><circle cx="-7.6" cy="-2.5" r="6"/></g><circle r="5.5" fill="#7a4a1e"/></g><text x="180" y="78" text-anchor="middle" class="m">অভিলম্ব</text></svg><div class="stagebar"><button class="btn" id="nt">নতুন জায়গায় ফুল</button><span class="lbl" id="hit" role="status"></span></div></div>
+<div class="card"><div class="ctl"><label for="li">আপতিত রশ্মির দিক</label><span class="val" id="liv"></span><input type="range" id="li" min="0" max="70" value="30"></div><div class="ctl"><label for="la">আয়না ঘোরাও</label><span class="val" id="lav"></span><input type="range" id="la" min="-12" max="12" value="0"></div><div class="out"><div>আপতন কোণ<b id="oi"></b></div><div>প্রতিফলন কোণ<b id="or"></b></div><div>তলের সাথে কোণ<b id="os"></b></div></div><p class="note" id="lsay"></p></div></section>
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label>প্রতিফলক পৃষ্ঠের ধরন</label>
-          <div class="seg">
-            <button type="button" id="btnSmooth" class="active">মসৃণ সমতল</button>
-            <button type="button" id="btnRough">অমসৃণ পৃষ্ঠ</button>
-          </div>
-        </div>
+<section class="panel" id="p-rough"><p class="hint">তল অমসৃণ করতে থাকো। সমান্তরাল রশ্মিগুলো ফিরে কোন দিকে যায়?</p><div class="card stage"><svg viewBox="0 0 360 262" id="rg" role="img" aria-label="মসৃণ ও অমসৃণ তলে সমান্তরাল রশ্মির প্রতিফলন"></svg></div><div class="card"><div class="ctl"><label for="ro">তলের অমসৃণতা</label><span class="val" id="rov"></span><input type="range" id="ro" min="0" max="10" value="0"></div><p class="note" id="rsay2"></p></div></section>
 
-        <div class="ctrl">
-          <label for="incSlider">আপতন কোণ (উৎস হতে θ₀) <span class="val" id="incOut">35°</span></label>
-          <input id="incSlider" type="range" min="0" max="75" step="1" value="35" />
-        </div>
+<section class="panel" id="p-color"><p class="hint">আলোর রং বদলাও। লাল আলোতে সবুজ পাতা কেমন দেখাবে, আগে ভাবো।</p><div class="card stage"><svg viewBox="0 0 360 300" id="cl" role="img" aria-label="রঙিন আলোতে গোলাপ ও পাতা"></svg></div><div class="card"><div class="lbl">বাতির আলো</div><div class="seg" id="lamp"><button class="btn" data-v="w" aria-pressed="true">সাদা</button><button class="btn" data-v="r" aria-pressed="false">লাল</button><button class="btn" data-v="g" aria-pressed="false">সবুজ</button></div><p class="note" id="csay"></p></div></section>
 
-        <div class="ctrl">
-          <label for="tiltSlider">দর্পণের ঘূর্ণন কোণ (α) <span class="val" id="tiltOut">0°</span></label>
-          <input id="tiltSlider" type="range" min="-20" max="20" step="1" value="0" />
-        </div>
+<section class="panel" id="p-8_3"><p class="hint">মোমবাতিটি টেনে আয়নার কাছে-দূরে নাও। প্রতিবিম্ব কোথায় সরে?</p><div class="card stage"><svg viewBox="0 0 360 270" id="pm" role="img" aria-label="সমতল আয়নায় মোমবাতির প্রতিবিম্ব"><rect width="180" height="270" fill="url(#wall)"/><rect x="180" width="180" height="270" fill="#eaf0f2"/><rect y="222" width="180" height="48" fill="url(#tbl)"/><path d="M0 222H180" stroke="#a88452" stroke-width="1.5"/>
+<g id="scr"><rect x="-4" y="104" width="8" height="118" fill="#fff" stroke="#6f8580" stroke-width="1.8"/><rect x="-14" y="218" width="28" height="6" rx="2" fill="#6f8580"/></g><g id="im" opacity=".55"><use href="#candle"/></g><ellipse id="osh" cy="224" rx="22" ry="4" fill="#5b431f" opacity=".3"/><g id="ob"><use href="#candle"/></g>
+<g id="ry"></g><rect x="180" y="36" width="9" height="188" fill="url(#mir)" stroke="#6f9dad" stroke-width="1.5"/><rect x="189" y="36" width="4" height="188" fill="#7c898e"/>
+<g transform="translate(30 66)"><path d="M-22 0Q0 -20 22 0Q0 18 -22 0Z" fill="#fff" stroke="#6b4a33" stroke-width="2"/><circle cx="8" r="9" fill="#7a5230" stroke="#4a2f19" stroke-width="1.4"/><circle cx="10" r="4.4" fill="#1b1410"/><circle cx="12" cy="-2" r="1.5" fill="#fff"/><path d="M-20 -10Q0 -28 22 -10" fill="none" stroke="#3a2a1e" stroke-width="3" stroke-linecap="round"/></g>
+<path id="dm" stroke="#12302c" stroke-width="1.4" fill="none"/><text id="d1" y="260" text-anchor="middle" class="b"></text><text id="d2" y="260" text-anchor="middle" class="b"></text><text x="186" y="24" text-anchor="middle" class="b">আয়না</text><text x="352" y="24" text-anchor="end" class="m">আয়নার পেছন</text></svg><div class="stagebar"><button class="btn" id="sc" aria-pressed="false">প্রতিবিম্বের জায়গায় পর্দা রাখো</button></div></div>
+<div class="card"><div class="ctl"><label for="pd">আয়না থেকে বস্তুর দূরত্ব</label><span class="val" id="pdv"></span><input type="range" id="pd" min="10" max="70" value="45"></div><p class="note" id="psay" role="status"></p></div>
+<div class="card"><h2>ডান-বাম অদলবদল</h2><div class="flip" aria-hidden="true"><b id="fl1">b</b><i></i><b id="fl2">b</b></div><div class="seg" id="ltr"><button class="btn" data-v="b" aria-pressed="true">b</button><button class="btn" data-v="R" aria-pressed="false">R</button><button class="btn" data-v="A" aria-pressed="false">A</button><button class="btn" data-v="M" aria-pressed="false">M</button><button class="btn" data-v="৩" aria-pressed="false">৩</button></div><p class="note" id="fsay2"></p></div></section>
 
-        <div class="readout" id="insightBox"></div>
-      </div>
+<section class="panel" id="p-half"><p class="hint">সবচেয়ে ছোট কত বড় আয়নায় 1.50 m লম্বা এই ছাত্র পুরো শরীর দেখতে পাবে? খুঁজে বের করো।</p><div class="card stage"><svg viewBox="0 0 360 236" id="hf" role="img" aria-label="দেয়ালের আয়নায় ছাত্রের প্রতিবিম্ব"></svg></div><div class="card"><div class="ctl"><label for="hh">আয়নার উচ্চতা</label><span class="val" id="hhv"></span><input type="range" id="hh" min="0.3" max="1.5" step="0.05" value="0.5"></div><div class="ctl"><label for="hb">নিচের প্রান্ত মেঝে থেকে</label><span class="val" id="hbv"></span><input type="range" id="hb" min="0" max="1" step="0.01" value="0.8"></div><div class="ctl"><label for="hd">আয়না থেকে দূরত্ব</label><span class="val" id="hdv"></span><input type="range" id="hd" min="0.5" max="1.4" step="0.1" value="1.2"></div><p class="note" id="hsay2" role="status"></p></div></section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-      <div>
-        <div class="stage">
-          <svg id="raySvg" viewBox="0 0 640 340" width="100%" aria-label="আলোর প্রতিফলন সিমুলেশন"></svg>
-        </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "রশ্মি আয়নার তলের সাথে 35° কোণে পড়ল। প্রতিফলন কোণ কত?",
+  "opts": [
+   "35°",
+   "55°",
+   "70°",
+   "110°"
+  ],
+  "a": 1,
+  "why": "কোণ মাপা হয় অভিলম্ব থেকে: 90° − 35° = 55°।"
+ },
+ {
+  "q": "আপতিত রশ্মি স্থির রেখে আয়না 10° ঘোরালে প্রতিফলিত রশ্মি কত ঘোরে?",
+  "opts": [
+   "5°",
+   "10°",
+   "20°",
+   "40°"
+  ],
+  "a": 2,
+  "why": "অভিলম্ব ঘোরে 10°, আপতন কোণ বদলানোয় আরও 10°।"
+ },
+ {
+  "q": "কাগজে প্রতিবিম্ব দেখা যায় না কেন?",
+  "opts": [
+   "কাগজে প্রতিফলনের সূত্র খাটে না",
+   "অভিলম্ব একেক জায়গায় একেক দিকে",
+   "কাগজ আলো প্রতিফলিত করে না",
+   "কাগজ আলোর রং বদলায়"
+  ],
+  "a": 1,
+  "why": "প্রতিটি রশ্মি সূত্র মানে, কিন্তু অমসৃণ তলে তারা নানা দিকে ছড়ায়।"
+ },
+ {
+  "q": "সবুজ আলোতে লাল গোলাপ কোন রঙের দেখায়?",
+  "opts": [
+   "লাল",
+   "সবুজ",
+   "হলুদ",
+   "কালো"
+  ],
+  "a": 3,
+  "why": "গোলাপ সবুজ আলো শোষণ করে; ফেরানোর মতো লাল আলো সেখানে নেই।"
+ },
+ {
+  "q": "সমতল আয়নার 40 cm সামনে মোমবাতি। মোমবাতি থেকে প্রতিবিম্ব কত দূরে?",
+  "opts": [
+   "20 cm",
+   "40 cm",
+   "80 cm",
+   "160 cm"
+  ],
+  "a": 2,
+  "why": "প্রতিবিম্ব আয়নার 40 cm পেছনে, তাই মোট 40 + 40 = 80 cm।"
+ },
+ {
+  "q": "1.6 m লম্বা কেউ পুরো শরীর দেখতে চাইলে আয়না অন্তত কত উঁচু হতে হবে?",
+  "opts": [
+   "0.4 m",
+   "0.8 m",
+   "1.6 m",
+   "দূরত্বের ওপর নির্ভর করে"
+  ],
+  "a": 1,
+  "why": "উচ্চতার অর্ধেক হলেই চলে; দূরত্ব বদলালেও এটি বদলায় না।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+renderQuiz();
+const NS = 'http://www.w3.org/2000/svg';
+const by = id => document.getElementById(id);
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fx = (n, d) => { const s = Math.abs(n).toFixed(d); return (n < 0 && +s !== 0 ? '−' : '') + s; };
+// solid arrow as one path, tail -> tip; w = shaft width
+function arrowPath(x1, y1, x2, y2, w = 3, h = 9) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return '';
+  h = Math.min(h, L * .7); const ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, bx = x2 - ux * h, by_ = y2 - uy * h, a = w / 2, c = h * .55;
+  const P = (x, y, k) => (x + nx * k).toFixed(1) + ' ' + (y + ny * k).toFixed(1);
+  return `M${P(x1, y1, a)}L${P(bx, by_, a)}L${P(bx, by_, c)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${P(bx, by_, -c)}L${P(bx, by_, -a)}L${P(x1, y1, -a)}Z`;
+}
+// small direction head in the middle of a ray
+const head = (x1, y1, x2, y2, k = .5, s = 7) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, x = x1 + (x2 - x1) * k + ux * s / 2, y = y1 + (y2 - y1) * k + uy * s / 2; return `M${x.toFixed(1)} ${y.toFixed(1)}L${(x - ux * s - uy * s * .5).toFixed(1)} ${(y - uy * s + ux * s * .5).toFixed(1)}L${(x - ux * s + uy * s * .5).toFixed(1)} ${(y - uy * s - ux * s * .5).toFixed(1)}Z`; };
+let curTab = '';
+const loops = {};
+document.addEventListener('labtab', e => { curTab = e.detail; });
+let last = 0;
+requestAnimationFrame(function tick(t) {
+  const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+  if (!document.hidden && loops[curTab]) loops[curTab](dt);
+  requestAnimationFrame(tick);
+});
+// pointer position in viewBox units, with drag
+function dragSvg(svg, onMove, hit) {
+  let on = false; const pt = e => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) * v.width / r.width, (e.clientY - r.top) * v.height / r.height]; };
+  svg.addEventListener('pointerdown', e => { const p = pt(e); if (hit && !hit(...p)) return; on = true; svg.setPointerCapture(e.pointerId); onMove(...p); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...pt(e)); });
+  ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => on = false));
+}
+const seg = (id, fn) => by(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { by(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }));
 
-        <div class="calc-grid">
-          <div class="calc-item highlight">
-            <div class="title">প্রকৃত আপতন কোণ (θᵢ)</div>
-            <div class="value" id="valThetaI">35°</div>
-          </div>
-          <div class="calc-item highlight">
-            <div class="title">প্রতিফলন কোণ (θᵣ)</div>
-            <div class="value" id="valThetaR">35°</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">গ্ল্যান্সিং / তল কোণ</div>
-            <div class="value" id="valGlance">55°</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">প্রতিফলিত রশ্মির ঘূর্ণন (2α)</div>
-            <div class="value" id="valTurn">0°</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <script>
-    (function () {
-      const svg = document.getElementById("raySvg");
-      const incSlider = document.getElementById("incSlider");
-      const tiltSlider = document.getElementById("tiltSlider");
-      const incOut = document.getElementById("incOut");
-      const tiltOut = document.getElementById("tiltOut");
-      const btnSmooth = document.getElementById("btnSmooth");
-      const btnRough = document.getElementById("btnRough");
-      const valThetaI = document.getElementById("valThetaI");
-      const valThetaR = document.getElementById("valThetaR");
-      const valGlance = document.getElementById("valGlance");
-      const valTurn = document.getElementById("valTurn");
-      const insightBox = document.getElementById("insightBox");
-      const presets = document.querySelectorAll(".preset");
+const RD = Math.PI / 180;
+// ---------- law: angles from the vertical; mirror tilt al (clockwise +) turns the normal by al ----------
+let ai = 30, al = 0, tg = 50; const O = [180, 236], pol = (a, r) => [O[0] + r * Math.sin(a * RD), O[1] - r * Math.cos(a * RD)];
+{ let h = ''; for (let x = 64; x < 300; x += 9) h += 'M' + x + ' 250l-6 8'; set(by('hatch'), { d: h }); for (let a = -90; a <= 90; a += 5) { const [x1, y1] = pol(a, 138), [x2, y2] = pol(a, a % 10 ? 133 : 128); el('line', { x1, y1, x2, y2, stroke: '#7d9893', 'stroke-width': a % 30 ? 1 : 1.8 }, by('pt')); if (a && a % 30 === 0 && Math.abs(a) < 90) { const [x, y] = pol(a, 115); el('text', { x, y: y + 5, 'text-anchor': 'middle', class: 'm', text: Math.abs(a) }, by('pt')); } } }
+const sector = (a, b, r) => { const p = pol(a, r), q = pol(b, r); return Math.abs(b - a) < 1 ? '' : 'M180 236L' + p + 'A' + r + ' ' + r + ' 0 0 ' + (b > a ? 1 : 0) + ' ' + q + 'Z'; };
+function drawL() { const i = ai + al, out = ai + 2 * al, p = pol(-ai, 128), q = pol(out, 190), g = pol(tg, 146);
+  set(by('rot'), { transform: 'rotate(' + al + ' 180 236)' }); set(by('ri'), { d: 'M' + p + 'L180 236' }); set(by('rr'), { d: 'M180 236L' + q }); set(by('rh'), { d: head(p[0], p[1], 180, 236, .45, 12) + head(180, 236, q[0], q[1], .42, 12) });
+  set(by('wi'), { d: sector(al, -ai, 46) }); set(by('wr'), { d: sector(al, out, 46) }); const a = pol((al - ai) / 2, 62), b = pol((al + out) / 2, 62); set(by('ti'), { x: a[0] - 4, y: a[1] + 4 }); set(by('tr'), { x: b[0] + 4, y: b[1] + 4 }); by('ti').textContent = Math.abs(i) > 9 ? i + '°' : ''; by('tr').textContent = Math.abs(i) > 9 ? i + '°' : '';
+  const t = pol(-ai, 126); set(by('torch'), { transform: 'translate(' + t + ') rotate(' + (-90 - ai) + ')' }); set(by('tgt'), { transform: 'translate(' + g + ')' }); by('hit').textContent = Math.abs(out - tg) < 2 ? 'লেগেছে! আলো ফুলে পড়ছে।' : 'আলো ফুলের ' + (out < tg ? 'বাঁয়ে' : 'ডানে') + ' যাচ্ছে';
+  by('li').value = ai; by('liv').textContent = 'খাড়া রেখা থেকে ' + ai + '°'; by('lav').textContent = fx(al, 0) + '°'; by('oi').textContent = Math.abs(i) + '°'; by('or').textContent = Math.abs(i) + '°'; by('os').textContent = 90 - Math.abs(i) + '°';
+  by('lsay').textContent = al ? 'আয়না ঘুরেছে ' + Math.abs(al) + '°, আর প্রতিফলিত রশ্মি ঘুরেছে ' + 2 * Math.abs(al) + '°, ঠিক দ্বিগুণ। আপতন ও প্রতিফলন কোণ তবু সমান।' : i === 0 ? 'লম্বভাবে পড়লে আপতন কোণ 0°, আলো একই পথে ফেরে।' : 'কোণ মাপা হয় অভিলম্ব থেকে, আয়নার তল থেকে নয়। দুটি কোণ সব সময় সমান।'; }
+by('li').oninput = e => { ai = +e.target.value; drawL(); }; by('la').oninput = e => { al = +e.target.value; drawL(); }; dragSvg(by('lw'), (x, y) => { ai = Math.round(clamp(Math.atan2(180 - x, 236 - y) / RD, 0, 70)); drawL(); }, (x, y) => x < 190 && y < 230);
+let tk = 0; by('nt').onclick = () => { tg = [24, 66, 40, 12, 58][tk++ % 5]; drawL(); }; drawL();
 
-      let surface = "smooth";
-      const CX = 320;
-      const CY = 250;
-      const RAY_LEN = 205;
+// ---------- rough surface ----------
+function drawG() { const k = +by('ro').value, g = by('rg'); g.replaceChildren(); el('rect', { width: 360, height: 262, fill: 'url(#wall)' }, g); const N = 24, hs = [198], pt = [.5, -.95, .7, -.3, .95, -.75, .2, -.6, .85, -.45, .6, -.9]; for (let i = 0; i < N; i++) { const m = (i + 1) >> 1, s = (i % 2 ? 1 : -1) * pt[(i % 2 ? m - 1 : (m + 11)) % 12]; hs.push(hs[i] + 15 * Math.tan(s * k * 1.7 * RD)); } const X = i => i * 15, pts = hs.map((h, i) => X(i) + ' ' + h.toFixed(1)).join('L');
+  el('path', { d: 'M0 262L' + pts + 'L360 262Z', fill: k ? '#e7d8bd' : 'url(#mir)', stroke: k ? '#9a8258' : '#6f9dad', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+  if (k) for (let i = 0; i < 90; i++) el('circle', { cx: (i * 73) % 360, cy: 216 + (i * 29) % 42, r: 1.1, fill: '#b79f74' }, g);
+  const dx = Math.sin(38 * RD), dy = Math.cos(38 * RD); for (let j = 0; j < 7; j++) { const sx = 52.5 + j * 30, i = Math.floor(sx / 15), y = (hs[i] + hs[i + 1]) / 2, x = X(i) + 7.5, sl = Math.atan2(hs[i + 1] - hs[i], 15), nx = Math.sin(sl), ny = -Math.cos(sl), dn = dx * nx + dy * ny, r0 = dx - 2 * dn * nx, r1 = dy - 2 * dn * ny, L = 190 / Math.max(.35, -r1), x0 = x - dx * 235, y0 = y - dy * 235;
+    el('path', { d: 'M' + x0 + ' ' + y0 + 'L' + x + ' ' + y, stroke: '#d9362a', 'stroke-width': 2 }, g); el('path', { d: head(x0, y0, x, y, .62, 9), fill: '#d9362a' }, g); el('path', { d: 'M' + x + ' ' + y + 'l' + r0 * L + ' ' + r1 * L, stroke: '#e08a1e', 'stroke-width': 2 }, g); el('path', { d: head(x, y, x + r0 * L, y + r1 * L, .42, 9), fill: '#e08a1e' }, g); el('path', { d: 'M' + x + ' ' + y + 'l' + nx * 34 + ' ' + ny * 34, stroke: '#4b635f', 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }, g); }
+  el('rect', { x: 4, y: 232, width: 352, height: 24, rx: 6, fill: '#fff', opacity: .9 }, g); el('text', { x: 180, y: 249, 'text-anchor': 'middle', text: 'লাল: আপতিত · কমলা: প্রতিফলিত · ভাঙা রেখা: অভিলম্ব' }, g);
+  by('rov').textContent = k ? bn(k) : 'মসৃণ'; by('rsay2').textContent = k < 1 ? 'নিয়মিত প্রতিফলন: সব অভিলম্ব একই দিকে, তাই রশ্মিগুলো সমান্তরালই ফেরে। আয়নায় স্পষ্ট প্রতিবিম্ব হয় এ জন্যই।' : 'ব্যাপ্ত প্রতিফলন: একেক জায়গায় অভিলম্ব একেক দিকে, তাই আলো নানা দিকে যায়। কিন্তু প্রতিটি রশ্মিতে আপতন কোণ ও প্রতিফলন কোণ সমান। কাগজ সব দিক থেকে দেখা যায় এ জন্যই।'; }
+by('ro').oninput = drawG; drawG();
 
-      function rad(deg) { return (deg * Math.PI) / 180; }
+// ---------- colour ----------
+let lc = 'w'; const CC = { w: ['#fffbe8', 'সাদা'], r: ['#f04a3c', 'লাল'], g: ['#3fae55', 'সবুজ'] };
+function drawC() { const g = by('cl'), R = lc !== 'g', G = lc !== 'r'; g.replaceChildren(); el('rect', { width: 360, height: 300, fill: { w: '#f7faf8', r: '#f6dcd8', g: '#dcefdd' }[lc] }, g); el('rect', { y: 268, width: 360, height: 32, fill: { w: '#ddc39a', r: '#c98672', g: '#94ae78' }[lc] }, g);
+  el('path', { d: 'M52 62L70 44L236 210L150 262Z', fill: CC[lc][0], opacity: lc === 'w' ? .9 : .3 }, g); const pet = R ? ['#7d1220', '#b81f31', '#d63a46', '#ee6a6e', '#fba9a4'] : ['#111412', '#1c211e', '#262c28', '#323a35', '#3f4842'], lf = G ? ['#2e6b33', '#4f9a45', '#8cc66c'] : ['#151010', '#241b1a', '#352a28'];
+  el('path', { d: 'M170 268Q176 220 168 168', stroke: lf[0], 'stroke-width': 9, fill: 'none' }, g); el('path', { d: 'M170 268Q176 220 168 168', stroke: lf[1], 'stroke-width': 5.5, fill: 'none' }, g);
+  [['M172 232Q196 188 252 204Q232 246 172 232Z', 'M172 232Q206 214 252 204M196 222l2 -16M214 215l4 -12M200 221l14 8M218 214l10 8'], ['M170 246Q146 206 96 220Q114 258 170 246Z', 'M170 246Q134 230 96 220M148 237l-4 -15M130 230l-6 -9M144 236l-12 10M126 229l-8 9']].forEach(([a, b]) => { el('path', { d: a, fill: lf[1], stroke: lf[0], 'stroke-width': 2 }, g); el('path', { d: b, fill: 'none', stroke: lf[2], 'stroke-width': 1.4 }, g); });
+  [['M168 172Q118 172 112 124Q110 92 138 88Q160 120 168 172Z', 2], ['M168 172Q220 172 226 124Q228 92 200 88Q176 120 168 172Z', 1], ['M138 88Q150 66 170 74Q192 64 200 88Q214 128 168 172Q124 128 138 88Z', 2], ['M144 96Q132 132 168 166Q206 134 194 98Q178 118 144 96Z', 3], ['M146 92Q170 78 194 94Q190 116 168 118Q148 114 146 92Z', 1], ['M154 94Q172 86 186 98Q182 110 168 110Q156 108 154 94Z', 3], ['M162 98Q172 94 178 101Q174 106 167 105Z', 0]].forEach(([p, i]) => el('path', { d: p, fill: pet[i], stroke: pet[0], 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, g)); el('path', { d: 'M122 112Q122 146 146 162M212 108Q216 140 192 160', fill: 'none', stroke: pet[4], 'stroke-width': 2.4, opacity: .6, 'stroke-linecap': 'round' }, g);
+  el('path', { d: 'M20 20L44 12L82 50L58 74Z', fill: 'url(#box)', stroke: '#1f353b', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M82 50L58 74Q82 78 82 50Z', fill: CC[lc][0], stroke: '#8a6a1f', 'stroke-width': 1.6 }, g);
+  const out = (x1, y1, x2, y2, on, c, t, ty) => { if (on) { el('path', { d: arrowPath(x1, y1, x2, y2, 5, 13), fill: c }, g); } el('text', { x: 352, y: ty, 'text-anchor': 'end', class: 'b', style: 'fill:' + (on ? c : '#2a211c'), text: t }, g); }; out(232, 110, 300, 78, R, '#c42535', R ? 'লাল আলো ফেরে' : 'আলো ফেরে না', 62); out(256, 208, 316, 180, G, '#2e7d3a', G ? 'সবুজ আলো ফেরে' : 'আলো ফেরে না', 166);
+  by('csay').textContent = { w: 'সাদা আলোতে সব রং আছে। গোলাপ লাল আর পাতা সবুজ আলো ফিরিয়ে দেয়, বাকিটা শোষণ করে।', r: 'এখানে সবুজ আলো নেই। পাতা লাল আলো শোষণ করে, ফেরানোর মতো কিছু থাকে না; তাই পাতা কালো।', g: 'এখানে লাল আলো নেই। গোলাপ সবুজ আলো শোষণ করে নেয়, তাই গোলাপ কালো; পাতা সবুজই থাকে।' }[lc]; }
+seg('lamp', v => { lc = v; drawC(); }); drawC();
 
-      function line(x1, y1, x2, y2, stroke, width, dash) {
-        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ""} stroke-linecap="round"/>`;
-      }
+// ---------- plane mirror image (2.2 px = 1 cm) ----------
+let pd = 45, scn = false; const PS = 2.2;
+function drawM() { const ox = 180 - pd * PS, ix = 180 + pd * PS, ty = 222 - 72, g = by('ry'); set(by('ob'), { transform: 'translate(' + ox + ' 222) scale(.72)' }); set(by('im'), { transform: 'translate(' + ix + ' 222) scale(-.72 .72)' }); by('im').style.display = scn ? 'none' : ''; set(by('scr'), { transform: 'translate(' + ix + ' 0)' }); by('scr').style.display = scn ? '' : 'none'; set(by('osh'), { cx: ox });
+  g.replaceChildren(); [-7, 7].forEach(o => { const ex = 41, ey = 66 + o * .6, t = (180 - ex) / (ix - ex), my = ey + (ty - ey) * t; el('path', { d: 'M180 ' + my + 'L' + ix + ' ' + ty, stroke: '#1d5fa8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, g); el('path', { d: 'M' + ox + ' ' + ty + 'L180 ' + my + 'L' + ex + ' ' + ey, fill: 'none', stroke: '#d9362a', 'stroke-width': 1.9 }, g); el('path', { d: head(ox, ty, 180, my, .55, 8) + head(180, my, ex, ey, .5, 8), fill: '#d9362a' }, g); });
+  set(by('dm'), { d: 'M' + ox + ' 236v10M' + ox + ' 241H180M180 236v10M180 241H' + ix + 'M' + ix + ' 236v10' }); set(by('d1'), { x: (ox + 180) / 2 }); set(by('d2'), { x: (ix + 180) / 2 }); by('d1').textContent = by('d2').textContent = pd + ' cm'; if (pd < 22) { set(by('d1'), { x: 150 }); set(by('d2'), { x: 214 }); } by('pd').value = pd; by('pdv').textContent = pd + ' cm';
+  by('psay').textContent = scn ? 'পর্দায় কিছুই পড়ল না। আয়নার পেছনে আলো যায় না; ভাঙা রেখা কেবল আমাদের মনে হওয়া পথ। তাই প্রতিবিম্বটি অবাস্তব।' : 'বস্তু আয়নার ' + pd + ' cm সামনে, প্রতিবিম্ব ঠিক ' + pd + ' cm পেছনে। দুটির মাঝের দূরত্ব ' + 2 * pd + ' cm, আকার সমান।'; }
+by('pd').oninput = e => { pd = +e.target.value; drawM(); }; dragSvg(by('pm'), x => { pd = Math.round(clamp((180 - x) / PS, 10, 70)); drawM(); }, (x, y) => x < 180 && y > 110); by('sc').onclick = e => { scn = !scn; e.currentTarget.setAttribute('aria-pressed', scn); drawM(); }; drawM();
+const FS = { b: '"b" উল্টে "d"-এর মতো দেখায়। ওপর-নিচ কিন্তু একই আছে।', R: '"R"-এর ডান ও বাম অর্ধেক আলাদা, তাই উল্টো দেখায়।', A: '"A"-এর দুই পাশ একই রকম, তাই অদলবদল বোঝা যায় না।', M: '"M"-এর দুই পাশ একই রকম, তাই অদলবদল বোঝা যায় না।', '৩': '"৩"-এর ডান ও বাম আলাদা, তাই উল্টো দেখায়।' }; const setL = v => { by('fl1').textContent = by('fl2').textContent = v; by('fsay2').textContent = FS[v]; }; seg('ltr', setL); setL('b');
 
-      function render() {
-        const incBase = parseFloat(incSlider.value);
-        const tilt = surface === "smooth" ? parseFloat(tiltSlider.value) : 0;
-        tiltSlider.disabled = surface === "rough";
+// ---------- how big a mirror (100 px = 1 m) ----------
+const HT = 1.5, SK = 150 / 93.5, EY = 1.28, FL = 212;
+function drawT() { const h = +by('hh').value, b = +by('hb').value, D = +by('hd').value, top = b + h, g = by('hf'); g.replaceChildren(); const mx = 186, ex = mx - D * 100, ix = mx + D * 100, Y = m => FL - m * 100; by('hhv').textContent = h.toFixed(2) + ' m'; by('hbv').textContent = b.toFixed(2) + ' m'; by('hdv').textContent = D.toFixed(1) + ' m';
+  const lo = Math.max(0, 2 * b - EY), hi = Math.min(HT, 2 * top - EY), full = lo <= .001 && hi >= HT - .001, any = hi > lo;
+  el('rect', { width: 360, height: 236, fill: 'url(#wall)' }, g); el('rect', { x: mx, width: 180, height: FL, fill: '#e3eaed' }, g); el('rect', { y: FL, width: 360, height: 24, fill: 'url(#tbl)' }, g); el('path', { d: 'M0 ' + FL + 'H360', stroke: '#a88452', 'stroke-width': 1.5 }, g);
+  const cp = el('clipPath', { id: 'cv' }, g); el('rect', { x: 187, y: Y(hi), width: 180, height: any ? Math.max(0, (hi - lo) * 100) : 0 }, cp); const kid = (x, s, o, c) => { const w = el('g', c ? { 'clip-path': 'url(#cv)', opacity: o } : { opacity: o }, g); el('use', { href: '#kid', transform: 'translate(' + x + ' ' + FL + ') scale(' + s * SK + ' ' + SK + ') translate(-47 -197.5)' }, w); };
+  kid(ix, -1, .16, false); kid(ix, -1, .85, true); el('rect', { x: mx - 4, y: 0, width: 8, height: FL, fill: '#c9b48f', stroke: '#9a8258' }, g); el('ellipse', { cx: ex - 6, cy: FL + 3, rx: 30, ry: 4, fill: '#5b431f', opacity: .3 }, g); kid(ex, 1, 1, false); el('rect', { x: mx - 8, y: Y(top), width: 7, height: h * 100, fill: 'url(#mir)', stroke: '#3f7f93', 'stroke-width': 1.8 }, g);
+  const ray = (m, c) => { const y = (m + EY) / 2, ok = y >= b - .001 && y <= top + .001, xs = ex - 4; if (ok) { el('path', { d: 'M' + xs + ' ' + Y(m) + 'L' + (mx - 8) + ' ' + Y(y) + 'L' + ex + ' ' + Y(EY), fill: 'none', stroke: c, 'stroke-width': 2 }, g); el('path', { d: head(xs, Y(m), mx - 8, Y(y), .6, 9) + head(mx - 8, Y(y), ex, Y(EY), .45, 9), fill: c }, g); el('path', { d: 'M' + (mx - 1) + ' ' + Y(y) + 'L' + ix + ' ' + Y(m), stroke: c, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }, g); } else { el('path', { d: 'M' + xs + ' ' + Y(m) + 'L' + (mx - 5) + ' ' + Y(y), stroke: '#8b979c', 'stroke-width': 1.6, 'stroke-dasharray': '3 4' }, g); el('path', { d: 'M' + (mx - 9) + ' ' + (Y(y) - 4) + 'l8 8m0 -8l-8 8', stroke: '#b42318', 'stroke-width': 2.2 }, g); } }; ray(HT, '#1d5fa8'); ray(0, '#d9362a');
+  el('text', { x: 354, y: 20, 'text-anchor': 'end', class: 'm', text: 'প্রতিবিম্ব' }, g);
+  by('hsay2').textContent = full ? (h <= .751 ? 'পেয়ে গেছ! 0.75 m আয়নাই যথেষ্ট, উচ্চতার ঠিক অর্ধেক। এবার দূরত্ব বদলে দেখো, একই আয়নাতেই চলে।' : 'পুরো শরীর দেখা যাচ্ছে। আয়না আরও ছোট করে চেষ্টা করো।') : 'দেখা যাচ্ছে না: ' + [hi < HT - .001 ? 'মাথার দিক' : '', lo > .001 ? 'পায়ের দিক' : ''].filter(Boolean).join(' ও ') + '। ' + (lo > .001 && hi >= HT - .001 ? 'আয়না নিচে নামাও।' : hi < HT - .001 && lo <= .001 ? 'আয়না ওপরে তোলো বা বড় করো।' : 'আয়না বড় করো।'); }
+['hh', 'hb', 'hd'].forEach(i => by(i).oninput = drawT); drawT();
 
-        incOut.textContent = `${incBase}°`;
-        tiltOut.textContent = `${tilt > 0 ? "+" : ""}${tilt}°`;
-
-        // Normal angle from vertical up (positive clockwise -> tilt right = +tilt)
-        // Incident beam comes from upper-left at incBase deg left of vertical: direction vector towards (CX, CY)
-        // Effective incidence wrt tilted normal:
-        const thetaEff = incBase + tilt;
-        const absTheta = Math.abs(thetaEff);
-        const glance = Math.max(0, 90 - absTheta);
-        const rayTurn = 2 * tilt;
-
-        valThetaI.textContent = `${absTheta.toFixed(0)}°`;
-        valThetaR.textContent = surface === "smooth" ? `${absTheta.toFixed(0)}°` : "বিক্ষিপ্ত";
-        valGlance.textContent = `${glance.toFixed(0)}°`;
-        valTurn.textContent = surface === "smooth" ? `${rayTurn > 0 ? "+" : ""}${rayTurn}°` : "প্রযোজ্য নয়";
-
-        const out = [];
-
-        if (surface === "smooth") {
-          // Reference horizontal dashed line when tilted
-          if (tilt !== 0) {
-            out.push(line(90, CY, 550, CY, "#cbd5e1", 1.5, "4 4"));
-            out.push(line(CX, CY, CX, CY - 190, "#cbd5e1", 1.5, "4 4"));
-          }
-
-          // Tilted mirror line
-          const mRad = rad(tilt);
-          const halfW = 210;
-          const mx1 = CX - halfW * Math.cos(mRad);
-          const my1 = CY - halfW * Math.sin(mRad);
-          const mx2 = CX + halfW * Math.cos(mRad);
-          const my2 = CY + halfW * Math.sin(mRad);
-          out.push(line(mx1, my1, mx2, my2, "#1e3a8a", 6));
-
-          // Tilted normal (perpendicular up-ward from mirror: angle = tilt from vertical up)
-          const nRad = rad(tilt);
-          const nx = CX + 195 * Math.sin(nRad);
-          const ny = CY - 195 * Math.cos(nRad);
-          out.push(line(CX, CY, nx, ny, "#64748b", 2, "6 4"));
-          out.push(`<text x="${nx + 8}" y="${ny + 6}" font-size="12" font-weight="700" fill="#475569">অভিলম্ব (N)</text>`);
-
-          // Incident ray fixed in lab frame at incBase degrees left of vertical up
-          const iAngleFromUp = -rad(incBase);
-          const ix = CX + RAY_LEN * Math.sin(iAngleFromUp);
-          const iy = CY - RAY_LEN * Math.cos(iAngleFromUp);
-          out.push(line(ix, iy, CX, CY, "#2563eb", 3.5));
-          out.push(`<text x="${ix - 10}" y="${iy + 16}" text-anchor="end" font-size="12" font-weight="800" fill="#1d4ed8">আপতিত রশ্মি</text>`);
-
-          // Reflected ray: rotated by (tilt + thetaEff) = (incBase + 2*tilt) from vertical up!
-          const rAngleFromUp = rad(incBase + 2 * tilt);
-          const rx = CX + RAY_LEN * Math.sin(rAngleFromUp);
-          const ry = CY - RAY_LEN * Math.cos(rAngleFromUp);
-          out.push(line(CX, CY, rx, ry, "#dc2626", 3.5));
-          out.push(`<text x="${rx + 8}" y="${ry + 16}" font-size="12" font-weight="800" fill="#b91c1c">প্রতিফলিত রশ্মি</text>`);
-
-          out.push(`<circle cx="${CX}" cy="${CY}" r="5" fill="#0f172a"/>`);
-          out.push(`<text x="${CX}" y="${CY + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">আপতন বিন্দু (O) • সমতল দর্পণ</text>`);
-
-          insightBox.innerHTML = tilt === 0
-            ? `নিয়মিত প্রতিফলনে আপতন কোণ <strong>${absTheta}°</strong> = প্রতিফলন কোণ <strong>${absTheta}°</strong>। সমান্তরাল রশ্মিগুচ্ছ প্রতিফলনের পরও সমান্তরাল থাকে।`
-            : `দর্পণকে <strong>${Math.abs(tilt)}°</strong> ঘোরালে অভিলম্ব <strong>${Math.abs(tilt)}°</strong> ঘোরে এবং প্রতিফলিত রশ্মি <strong>2α = ${Math.abs(rayTurn)}°</strong> কোণে ঘুরে যায়!`;
-        } else {
-          // Rough surface path + 4 parallel incident rays reflecting irregularly
-          let roughD = `M 80 ${CY}`;
-          const offsets = [0, -8, 6, -5, 9, -6, 7, -9, 5, -7, 8, -4, 0];
-          const step = 480 / (offsets.length - 1);
-          for (let i = 1; i < offsets.length; i++) {
-            roughD += ` L ${(80 + i * step).toFixed(1)} ${(CY + offsets[i]).toFixed(1)}`;
-          }
-          out.push(`<path d="${roughD}" fill="none" stroke="#9a3412" stroke-width="5" stroke-linejoin="round"/>`);
-
-          const hitXs = [150, 255, 365, 470];
-          const scatterAngles = [-34, 18, 52, -10];
-          const incRad = rad(incBase);
-          hitXs.forEach((hx, idx) => {
-            const hy = CY + (idx % 2 === 0 ? -4 : 5);
-            const sx = hx - 165 * Math.sin(incRad);
-            const sy = hy - 165 * Math.cos(incRad);
-            out.push(line(sx, sy, hx, hy, "#2563eb", 2.6));
-
-            const sr = rad(incBase + scatterAngles[idx]);
-            const ex = hx + 165 * Math.sin(sr);
-            const ey = hy - 165 * Math.cos(sr);
-            out.push(line(hx, hy, ex, ey, "#ea580c", 2.6, "6 3"));
-            out.push(`<circle cx="${hx}" cy="${hy}" r="3.5" fill="#0f172a"/>`);
-          });
-
-          out.push(`<text x="320" y="${CY + 30}" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">অমসৃণ পৃষ্ঠ (প্রতিটি বিন্দুতে θᵢ = θᵣ মানলেও অভিলম্ব ভিন্নমুখী)</text>`);
-          insightBox.innerHTML = `ব্যাপ্ত প্রতিফলনে (Diffuse Reflection) প্রতিটি বিন্দুতে প্রতিফলনের সূত্র <strong>θᵢ = θᵣ</strong> ঠিকই পালিত হয়, কিন্তু পৃষ্ঠ অসমতল হওয়ায় অভিলম্ব ভিন্ন দিকে থাকে—তাই চারপাশের সব দিক থেকে বস্তু দেখা যায়।`;
-        }
-
-        svg.innerHTML = out.join("");
-      }
-
-      btnSmooth.addEventListener("click", () => {
-        surface = "smooth";
-        btnSmooth.classList.add("active");
-        btnRough.classList.remove("active");
-        render();
-      });
-
-      btnRough.addEventListener("click", () => {
-        surface = "rough";
-        btnRough.classList.add("active");
-        btnSmooth.classList.remove("active");
-        render();
-      });
-
-      incSlider.addEventListener("input", render);
-      tiltSlider.addEventListener("input", render);
-
-      presets.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          presets.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          surface = btn.dataset.surface;
-          btnSmooth.classList.toggle("active", surface === "smooth");
-          btnRough.classList.toggle("active", surface === "rough");
-          incSlider.value = btn.dataset.inc;
-          tiltSlider.value = btn.dataset.tilt;
-          render();
-        });
-      });
-
-      render();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+fromHash();
+</script>
+</body></html>

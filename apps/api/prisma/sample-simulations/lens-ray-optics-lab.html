@@ -1,692 +1,335 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>পাতলা লেন্স, রশ্মিচিত্র ও ক্ষমতা ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লেন্স ও চশমা ল্যাব</title>
+<style>
 
-    * { box-sizing: border-box; }
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
 
-    body {
-      margin: 0;
-      padding: 18px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    h1 { margin: 0; font-size: 1.35rem; color: var(--pori-heading); }
-    .sub { margin: 4px 0 0; font-size: 0.88rem; color: var(--pori-muted); }
-
-    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; }
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 840px) { .layout { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .ctrl { margin-bottom: 14px; }
-    .ctrl:last-child { margin-bottom: 0; }
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-    .ctrl label span.val { color: var(--pori-indigo); font-variant-numeric: tabular-nums; }
-
-    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .seg button {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .seg button.active {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo);
-      color: var(--pori-indigo-ink);
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-indigo) var(--fill, 50%), #e2e8f0 var(--fill, 50%));
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-indigo);
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
-    }
-
-    .stage {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 640px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-    .calc-item .title { font-size: 0.72rem; font-weight: 800; color: var(--pori-muted); margin-bottom: 4px; }
-    .calc-item .value { font-size: 1rem; font-weight: 900; color: var(--pori-heading); font-variant-numeric: tabular-nums; }
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: #312e81;
-      font-weight: 600;
-    }
-
-    /* === PORI LIGHT CONTROL & MOBILE POLISH === */
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    .pori-step-btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
-    input[type="range"],
-    .pori-stepper-row input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 0%;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      margin: 0;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 50%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]:disabled { opacity: 0.5; cursor: not-allowed; }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout > :not(.panel) { order: 1; min-width: 0; }
-      .layout > .panel { order: 2; }
-    }
-    /* === END PORI LIGHT CONTROL & MOBILE POLISH === */
-  </style>
+.stage svg{touch-action:pan-y}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;font-size:13.5px;fill:var(--ink)}
+@media (max-width:350px){svg text{font-size:15px}svg text[style*="12.5"]{font-size:15px!important}}
+svg .m{fill:var(--mut)}svg .b{font-weight:700}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.ctl{padding:10px 12px 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg .btn{flex:1 1 0;padding:8px 6px;min-width:62px}
+.sl{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;margin-top:4px}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.cells.two{grid-template-columns:1fr 1fr}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
+.cell span{display:block;font-size:12.5px;line-height:1.4;color:var(--mut)}.cell b{font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.drag{cursor:grab}.hide{display:none!important}
+.verdict{margin-top:8px}
+.task{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:14.5px}.task i{flex:0 0 22px;height:22px;border:2px solid var(--line);border-radius:50%;margin-top:1px}
+.task.done i{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 4px #fff}.task.done{color:var(--ok)}
+.scr{display:flex;gap:12px;align-items:center;margin:6px 0 2px}.scr svg{flex:0 0 130px;width:130px;height:96px;border:2px solid var(--line);border-radius:8px;background:#fff}.scr div{font-size:14px;min-width:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <div class="app">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৯</div>
-        <h1>পাতলা লেন্স, রশ্মিচিত্র ও ডাইঅপ্টার ক্ষমতা ল্যাব</h1>
-        <p class="sub">উত্তল ও অবতল লেন্সে বস্তুর দূরত্ব (<i>u</i>), ফোকাস দূরত্ব (<i>f</i>) ও উচ্চতা (<i>h</i><sub>o</sub>) বদলে প্রতিবিম্বের অবস্থান (<i>v</i>), বিবর্ধন (<i>m</i>) ও ক্ষমতা (<i>P</i> = 1/<i>f</i>) পর্যবেক্ষণ করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" data-type="convex" data-u="32" data-f="12">উত্তল: 2F-এর বাইরে</button>
-        <button class="preset" data-type="convex" data-u="24" data-f="12">উত্তল: 2F-এ</button>
-        <button class="preset" data-type="convex" data-u="18" data-f="12">উত্তল: F ও 2F-এর মাঝে</button>
-        <button class="preset" data-type="convex" data-u="12" data-f="12">উত্তল: F-এ (u=f)</button>
-        <button class="preset" data-type="convex" data-u="7" data-f="12">উত্তল: আতশি কাচ</button>
-        <button class="preset" data-type="concave" data-u="22" data-f="12">অবতল: মায়োপিয়া চশমা</button>
-      </div>
-    </div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gAir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset="1" stop-color="#eaf3f4"/></linearGradient>
+<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8d95"/><stop offset=".3" stop-color="#eef2f4"/><stop offset="1" stop-color="#6b7880"/></linearGradient>
+<linearGradient id="gRod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8d95"/><stop offset=".35" stop-color="#f1f4f5"/><stop offset="1" stop-color="#66737b"/></linearGradient>
+<linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7480"/><stop offset="1" stop-color="#2c4049"/></linearGradient>
+<linearGradient id="gLens" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fcbe0" stop-opacity=".85"/><stop offset=".35" stop-color="#e6f7fc" stop-opacity=".8"/><stop offset="1" stop-color="#6db3cf" stop-opacity=".85"/></linearGradient>
+<linearGradient id="gWax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#f6e6c8"/><stop offset="1" stop-color="#d3b98a"/></linearGradient>
+<radialGradient id="gFlame" cx=".5" cy=".72" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#f0801a"/></radialGradient>
+<radialGradient id="gHalo"><stop offset="0" stop-color="#ffd23f" stop-opacity=".5"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+<linearGradient id="gScr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8da"/></linearGradient>
+<radialGradient id="gVit" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f7fbfd"/><stop offset="1" stop-color="#cfe2ea"/></radialGradient>
+<linearGradient id="gEl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4e6b8"/><stop offset=".4" stop-color="#fffbe9"/><stop offset="1" stop-color="#dcc17a"/></linearGradient>
+<linearGradient id="gMus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9776b"/><stop offset="1" stop-color="#a8453b"/></linearGradient>
+<linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc06a"/><stop offset="1" stop-color="#2f7d3c"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#f3fafd"/></linearGradient>
+<linearGradient id="gCover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8f86"/><stop offset="1" stop-color="#0d5c55"/></linearGradient>
+</defs></svg><div class="wrap">
+<h1>লেন্স ও চশমা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="lens">লেন্সের ছবি</button>
+  <button role="tab" data-lab-tab="eye">চোখ ও চশমা</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-lens">
+<div class="card stage"><svg id="sL" viewBox="0 0 360 246" role="img" aria-label="মোমবাতি, লেন্স ও পর্দার রশ্মিচিত্র"></svg>
+<div class="ctl"><div class="seg" id="kind"></div>
+<div class="sl"><label for="u">লেন্স থেকে মোমবাতি</label><span class="val" id="uV"></span></div><input type="range" id="u" min="5" max="50" step="0.5" value="32">
+<div class="sl"><label for="sc">লেন্স থেকে পর্দা</label><span class="val" id="scV"></span></div><input type="range" id="sc" min="5" max="54" step="0.5" value="38">
+<div class="scr"><svg id="sS" viewBox="0 0 130 96" role="img" aria-label="পর্দায় যা দেখা যাচ্ছে"></svg><div id="scT" role="status"></div></div>
+<div class="cells"><div class="cell"><span>প্রতিবিম্বের দূরত্ব</span><b id="lv"></b></div><div class="cell"><span>আকার</span><b id="lm"></b></div><div class="cell"><span>লেন্সের ক্ষমতা</span><b id="lp"></b></div></div></div></div>
+<p class="note" id="lMsg" role="status"></p>
+<div id="tk1"></div></section>
+<section class="panel" id="p-eye">
+<div class="card stage"><svg id="sE" viewBox="0 0 360 236" role="img" aria-label="চোখের ভেতরে আলোর মিলনবিন্দু"></svg>
+<div class="ctl"><div class="seg" id="who"></div><div class="seg" id="see"></div>
+<div class="sl"><label for="gp">চশমার ক্ষমতা</label><span class="val" id="gpV"></span></div><input type="range" id="gp" min="-6" max="6" step="0.5" value="0">
+<div class="scr"><svg id="sV" viewBox="0 0 130 96" role="img" aria-label="চোখ যা দেখছে"></svg><div id="vT" role="status"></div></div>
+<div class="cells two"><div class="cell"><span>চশমার লেন্স</span><b id="gk"></b></div><div class="cell"><span>ফোকাস দূরত্ব</span><b id="gf"></b></div></div></div></div>
+<p class="note" id="eMsg" role="status"></p>
+<div id="tk2"></div>
+<p class="lbl">চোখের ত্রুটির এই অংশ বইয়ের এই অধ্যায়ের বাইরে, বোঝার জন্য বাড়তি। মিলনবিন্দুর সরে যাওয়া বড় করে দেখানো হয়েছে।</p></section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label>লেন্সের প্রকৃতি</label>
-          <div class="seg">
-            <button type="button" id="btnConvex" class="active">উত্তল (f &gt; 0)</button>
-            <button type="button" id="btnConcave">অবতল (f &lt; 0)</button>
-          </div>
-        </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "উত্তল লেন্সের ফোকাস দূরত্ব ১০ cm। বড় ও উল্টো ছবি পর্দায় ফেলতে বস্তুটি কোথায় রাখবে?",
+  "opts": [
+   "লেন্স থেকে ১৫ cm দূরে",
+   "লেন্স থেকে ৫ cm দূরে",
+   "লেন্স থেকে ২০ cm দূরে",
+   "লেন্স থেকে ৪০ cm দূরে"
+  ],
+  "a": 0,
+  "why": "বড় ও বাস্তব ছবির জন্য বস্তু F (১০ cm) ও 2F (২০ cm)-এর মাঝে থাকতে হয়।"
+ },
+ {
+  "q": "অবতল লেন্সের প্রতিবিম্ব পর্দায় ফেলা যায় না কেন?",
+  "opts": [
+   "প্রতিবিম্বটি অবাস্তব, রশ্মি সত্যিই মেলে না",
+   "প্রতিবিম্বটি খুব ছোট বলে চোখে পড়ে না",
+   "লেন্সটি আলো শোষণ করে নেয়",
+   "প্রতিবিম্ব অসীম দূরত্বে তৈরি হয়"
+  ],
+  "a": 0,
+  "why": "অবতল লেন্স রশ্মিকে ছড়িয়ে দেয়; শুধু পেছনে বাড়ালে মিলছে মনে হয়।"
+ },
+ {
+  "q": "একটি লেন্সের ক্ষমতা +2.5 D। লেন্সটি কেমন?",
+  "opts": [
+   "উত্তল, f = 40 cm",
+   "অবতল, f = 40 cm",
+   "উত্তল, f = 2.5 cm",
+   "অবতল, f = 25 cm"
+  ],
+  "a": 0,
+  "why": "f = 1 ÷ 2.5 = 0.4 m = 40 cm; ক্ষমতা ধনাত্মক, তাই উত্তল।"
+ },
+ {
+  "q": "কারও চশমার ক্ষমতা −2 D। চশমা ছাড়া তার কী সমস্যা হয়?",
+  "opts": [
+   "দূরের জিনিস ঝাপসা দেখে",
+   "কাছের লেখা ঝাপসা দেখে",
+   "সব জিনিস উল্টো দেখে",
+   "রং চিনতে পারে না"
+  ],
+  "a": 0,
+  "why": "ঋণাত্মক ক্ষমতা মানে অবতল লেন্স, যা দূরের জিনিস ঝাপসা দেখলে লাগে।"
+ },
+ {
+  "q": "আতশি কাচ দিয়ে লেখা বড় করে দেখতে লেখাটি কোথায় রাখতে হয়?",
+  "opts": [
+   "লেন্সের ফোকাস দূরত্বের ভেতরে",
+   "ঠিক ফোকাস বিন্দুতে",
+   "ফোকাস দূরত্বের দ্বিগুণ দূরে",
+   "যত দূরে সম্ভব"
+  ],
+  "a": 0,
+  "why": "উত্তল লেন্সে বস্তু ফোকাস দূরত্বের ভেতরে থাকলে সোজা, বড় ও অবাস্তব প্রতিবিম্ব হয়।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+renderQuiz();
 
-        <div class="ctrl">
-          <label for="uSlider">বস্তুর দূরত্ব (u) <span class="val" id="uOut">32 cm</span></label>
-          <input id="uSlider" type="range" min="4" max="42" step="1" value="32" />
-        </div>
+const by = id => document.getElementById(id);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const RAD = Math.PI / 180;
+const f1 = n => n.toFixed(1), f2 = n => n.toFixed(2);
+const minus = s => String(s).replace(/-/g, '\u2212');
+let active = '';
+document.addEventListener('labtab', e => { active = e.detail; });
+// runs fn(seconds since last frame, total seconds) only while its tab is open
+function loop(tab, fn) {
+  let last = 0, t = 0, on = false;
+  const step = now => { if (active !== tab || document.hidden) { on = false; return; }
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; t += dt; fn(dt, t); requestAnimationFrame(step); };
+  const start = () => { if (!on && active === tab && !document.hidden) { on = true; last = 0; requestAnimationFrame(step); } };
+  document.addEventListener('labtab', () => setTimeout(start)); document.addEventListener('visibilitychange', start);
+}
+// one-of-many buttons: seg('boxId', [[value,label],...], start, onChange)
+function seg(id, items, val, fn) {
+  const box = by(id); box.innerHTML = '';
+  const set = v => { val = v; [...box.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v))); };
+  items.forEach(([v, l]) => { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = v; b.innerHTML = l; b.onclick = () => { set(v); fn(v); }; box.append(b); });
+  set(val); return set;
+}
+// predict first, then resolve() when the student has tried it
+function predict(id, q, opts, a, act, why) {
+  const box = by(id); let pick = -1, done = false;
+  box.className = 'card';
+  box.innerHTML = `<h2>আগে ভেবে বলো</h2><p>${q}</p><div class="seg"></div><p class="note verdict" role="status" hidden></p>`;
+  const v = box.querySelector('.verdict');
+  opts.forEach((o, i) => { const b = document.createElement('button'); b.className = 'btn'; b.innerHTML = o; b.onclick = () => { if (done) return; pick = i; [...box.querySelectorAll('.btn')].forEach((x, k) => x.setAttribute('aria-pressed', k === i)); v.hidden = false; v.textContent = act; }; box.querySelector('.seg').append(b); });
+  return () => { if (done || pick < 0) return; done = true; v.hidden = false; v.innerHTML = (pick === a ? '<b>তোমার অনুমান মিলেছে।</b> ' : '<b>অনুমানটি মেলেনি।</b> ') + why; };
+}
+function tasks(id, title, list) {
+  by(id).className = 'card'; by(id).innerHTML = `<h2>${title}</h2>` + list.map(t => `<div class="task"><i></i><span>${t}</span></div>`).join('');
+  return i => by(id).querySelectorAll('.task')[i].classList.add('done');
+}
+// drag inside an svg: fn(x, y) in viewBox units; only starts when hit(x,y) is true
+function drag(svg, hit, fn) {
+  const pt = e => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) * v.width / r.width, (e.clientY - r.top) * v.height / r.height]; };
+  let on = false;
+  svg.addEventListener('pointerdown', e => { const [x, y] = pt(e); if (hit(x, y)) { on = true; svg.setPointerCapture(e.pointerId); fn(x, y); } });
+  svg.addEventListener('pointermove', e => { if (on) fn(...pt(e)); });
+  const up = () => { on = false; }; svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('touchstart', e => { const [x, y] = pt(e.touches[0]); if (hit(x, y)) e.preventDefault(); }, { passive: false });
+}
+const arrow = (x1, y1, x2, y2, c, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), h = Math.min(11, L * .6), bx = x2 - h * Math.cos(a), by_ = y2 - h * Math.sin(a), k = h * .5;
+  return L < .5 ? '' : `<path d="M${x1} ${y1}L${bx} ${by_}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M${x2} ${y2}L${bx - k * Math.sin(a)} ${by_ + k * Math.cos(a)}L${bx + k * Math.sin(a)} ${by_ - k * Math.cos(a)}Z" fill="${c}"/>`; };
 
-        <div class="ctrl">
-          <label for="fSlider">ফোকাস দূরত্ব |f| <span class="val" id="fOut">12 cm</span></label>
-          <input id="fSlider" type="range" min="8" max="20" step="1" value="12" />
-        </div>
+const R1 = '#d92d20', R2 = '#1d63b8', R3 = '#157f4a';
+// candle standing on y, flame tip exactly h above it (h<0: upside down)
+const candle = (x, y, h, o = 1) => { const k = h / 34; return `<g transform="translate(${x} ${y}) scale(${Math.abs(k)} ${k})" opacity="${o}"><circle cx="0" cy="-26" r="15" fill="url(#gHalo)"/><path d="M-5 0V-17Q-5 -19 -2 -18.4Q1 -20 5 -17V0Z" fill="url(#gWax)" stroke="#a88b58" stroke-width="1.2"/><path d="M-5 -13q1.5 4 3 0V-17H-5Z" fill="#fffdf6" opacity=".9"/><path d="M0 -18V-22" stroke="#4a3a2a" stroke-width="1.3"/><path d="M0 -34C5 -28 5.4 -21 0 -20C-5.4 -21 -5 -28 0 -34Z" fill="url(#gFlame)" stroke="#d96a10" stroke-width=".8"/></g>`; };
+const KIND = { a: ['উত্তল, f = 10 cm', 10], b: ['উত্তল, f = 15 cm', 15], c: ['অবতল, f = 15 cm', -15] };
+let kind = 'a'; const LX = 176, AX = 100, S = 3.3, HO = 34;
+const done1 = tasks('tk1', 'তিনটি কাজ করে দেখাও', ['উত্তল লেন্সে পর্দায় একটি স্পষ্ট ছবি ফেলো।', 'মোমবাতির ঠিক সমান আকারের স্পষ্ট ছবি পর্দায় ফেলো।', 'মোমবাতির চেয়ে বড় ও সোজা প্রতিবিম্ব তৈরি করো।']);
+function drawLens() {
+  const u = +by('u').value, s = +by('sc').value, f = KIND[kind][1], inf = Math.abs(u - f) < .01, v = inf ? Infinity : u * f / (u - f), m = inf ? Infinity : v / u, real = v > 0 && !inf;
+  const xo = LX - u * S, xs = LX + s * S, ty = AX - HO, HL = 74;
+  // rays: [y at the lens, slope after the lens]; all leave the flame tip
+  const at = [ty, AX]; const y3 = Math.abs(u - f) < .8 ? NaN : AX - HO + (HO) * (u) / (u - f) * 1; // ray through (or towards) the near focus
+  const rays = [[ty, R1], [AX, R2]]; if (Math.abs(y3 - AX) < HL - 4) rays.push([y3, R3]);
+  const slope = y => (AX - ty) * 0 + (-(y - AX) / f + (y - ty) / u) ; // thin lens in cm along x, px along y
+  let out = '', back = '';
+  rays.forEach(([y, c]) => { const k = slope(y), xe = Math.min(356, 360), ye = y + k * (xe - LX) / S; let X = xe, Y = ye; if (Math.abs(ye - AX) > 97) { const t = (Math.sign(ye - AX) * 97 + AX - y) / k; X = LX + t * S; Y = y + k * t; }
+    const XM = Math.min(X, xs), mid = LX + (XM - LX) * .42, my = y + k * (mid - LX) / S;
+    out += `<path d="M${xo} ${ty}L${LX} ${y}" stroke="${c}" stroke-width="2"/>${arrow(xo + (LX - xo) * .3, ty + (y - ty) * .3, xo + (LX - xo) * .58, ty + (y - ty) * .58, c, 2)}${xs < X ? `<path d="M${LX} ${y}L${xs} ${y + k * s}" stroke="${c}" stroke-width="2"/><path d="M${xs} ${y + k * s}L${X} ${Y}" stroke="${c}" stroke-width="1.6" opacity=".35"/>` : `<path d="M${LX} ${y}L${X} ${Y}" stroke="${c}" stroke-width="2"/>`}${arrow(LX + (XM - LX) * .2, y + k * (XM - LX) * .2 / S, mid, my, c, 2)}`;
+    if (!real && !inf) { const xb = Math.max(2, LX + v * S), yb = y + k * (xb - LX) / S; back += `<path d="M${LX} ${y}L${xb} ${yb}" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4" opacity=".8"/>`; } });
+  const fp = (cm, t) => { const x = LX + cm * S; return x > 6 && x < 354 ? `<circle cx="${x}" cy="${AX}" r="3" fill="#12302c"/><text x="${x}" y="${AX + 18}" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">${t}</text>` : ''; };
+  const F = Math.abs(f), vis = real ? LX + v * S < 352 : !inf && LX + v * S > 8;
+  const stand = (x, top) => `<rect x="${x - 3}" y="${top}" width="6" height="${206 - top}" fill="url(#gRod)" stroke="#59666e" stroke-width="1"/><path d="M${x - 13} 212V206Q${x - 13} 202 ${x - 8} 202H${x + 8}Q${x + 13} 202 ${x + 13} 206V212Z" fill="url(#gBase)" stroke="#1d2c33" stroke-width="1.4"/>`;
+  let tick = ''; for (let c = -50; c <= 55; c += 5) tick += `<path d="M${LX + c * S} 214v${c % 10 ? 4 : 7}" stroke="#2c4049" stroke-width="1"/>`; for (let c = -40; c <= 40; c += 20) tick += `<text x="${LX + c * S}" y="238" text-anchor="middle" class="m" style="font-size:12.5px">${Math.abs(c)}${c ? '' : ' cm'}</text>`;
+  const lens = f > 0 ? `M0 -${HL}Q${f === 10 ? 26 : 18} 0 0 ${HL}Q-${f === 10 ? 26 : 18} 0 0 -${HL}Z` : `M-11 -${HL}H11Q-5 0 11 ${HL}H-11Q5 0 -11 -${HL}Z`;
+  by('sL').innerHTML = `<rect width="360" height="246" fill="url(#gAir)"/><rect y="212" width="360" height="12" fill="url(#gSteel)" stroke="#59666e" stroke-width="1"/>${tick}
+  <ellipse cx="${LX + 4}" cy="213" rx="22" ry="3" fill="#12302c" opacity=".25"/>
+  ${stand(LX, AX + HL)}${stand(xo, AX)}<path d="M${xo - 11} ${AX}H${xo + 11}L${xo + 8} ${AX + 6}H${xo - 8}Z" fill="url(#gSteel)" stroke="#59666e" stroke-width="1.2"/>
+  ${stand(xs, AX + 66)}<path d="M${xs - 2} ${AX - 66}L${xs + 7} ${AX - 72}V${AX + 60}L${xs - 2} ${AX + 66}Z" fill="url(#gScr)" stroke="#6b7880" stroke-width="1.6"/>
+  <path d="M4 ${AX}H356" stroke="#12302c" stroke-width="1.2" stroke-dasharray="9 4 2 4" opacity=".65"/>
+  ${candle(xo, AX, HO)}${back}
+  ${vis && Math.abs(m) * HO < 96 ? candle(LX + v * S, AX, -m * HO, real ? .62 : .5) : ''}
+  <path d="${lens}" transform="translate(${LX} ${AX})" fill="url(#gLens)" stroke="#2f7f9d" stroke-width="2.2" stroke-linejoin="round"/><path d="M-4 -52Q${f > 0 ? -11 : -1} -20 ${f > 0 ? -10 : 0} 8" transform="translate(${LX} ${AX})" stroke="#fff" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round"/>
+  ${out}${fp(-F, 'F')}${fp(F, 'F')}${fp(-2 * F, '2F')}${fp(2 * F, '2F')}<circle cx="${LX}" cy="${AX}" r="2.6" fill="#12302c"/>
+  <text x="${LX}" y="17" text-anchor="middle" class="b">${f > 0 ? 'উত্তল লেন্স' : 'অবতল লেন্স'}</text>${f > 0 && u < f ? '' : `<text x="${clamp(xo, 34, 130)}" y="${ty - 12}" text-anchor="middle">মোমবাতি</text>`}
+  ${vis && Math.abs(m) * HO < 96 ? (xi => `<path d="M${xi} ${real ? AX + m * HO + 3 : AX + 4}V182" stroke="#4b635f" stroke-width="1.1"/><text x="${clamp(xi, 36, 322)}" y="196" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:4px">প্রতিবিম্ব</text>`)(LX + v * S) : ''}<text x="${clamp(xs + 2, 236, 338)}" y="17" text-anchor="middle">পর্দা</text>
+  ${real && !vis ? '<text x="352" y="38" text-anchor="end" class="b" style="fill:#b45309;paint-order:stroke;stroke:#fff;stroke-width:4px">প্রতিবিম্ব আরও ডানে</text>' : ''}`;
+  by('uV').textContent = u + ' cm'; by('scV').textContent = s + ' cm'; by('lp').textContent = (f > 0 ? '+' : '\u2212') + f1(100 / F) + ' D';
+  by('lv').textContent = inf ? 'অসীম' : f1(Math.abs(v)) + ' cm'; by('lm').textContent = inf ? 'নেই' : f2(Math.abs(m)) + ' গুণ';
+  // what falls on the screen: every point spreads to a disc of |1 - s/v| of the lens opening
+  const spread = Math.abs(1 - (inf ? 0 : s / v)), sharp = real && Math.abs(s - v) <= .5, hS = real ? HO * s / u : 0, blur = clamp(spread * 26, 0, 30);
+  by('sS').innerHTML = `<defs><filter id="blr" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="${sharp ? 0 : Math.max(1.6, blur).toFixed(1)}"/></filter></defs><rect width="130" height="96" fill="#f4f1e6"/>${real && spread < 1.4 ? `<g filter="${sharp ? '' : 'url(#blr)'}">${candle(65, 48 - Math.min(80, hS) / 2, -Math.min(80, hS))}</g>` : `<rect width="130" height="96" fill="#ffe9a8" opacity=".45"/>`}`;
+  by('scT').innerHTML = !real ? '<b>পর্দায় ছবি নেই।</b> শুধু ছড়ানো আলো পড়ছে।' : sharp ? '<b>ছবি স্পষ্ট।</b> পর্দা ঠিক প্রতিবিম্বের জায়গায়।' : `<b>ছবি ঝাপসা।</b> রশ্মিগুলো পর্দার ${s < v ? 'পেছনে' : 'সামনে'} মিলছে।`;
+  const where = f < 0 ? 'অবতল লেন্সে প্রতিবিম্ব সব সময় মোমবাতির পাশে: <b>অবাস্তব, সোজা, ছোট</b>। মোমবাতি সরিয়ে দেখো, ধরন বদলায় না।' : inf ? 'মোমবাতি ঠিক F বিন্দুতে। রশ্মিগুলো সমান্তরাল হয়ে গেছে, তাই কোথাও মেলে না।' : u < f ? 'মোমবাতি F-এর ভেতরে। রশ্মি ছড়িয়ে যাচ্ছে, পেছনে বাড়ালে মেলে: <b>অবাস্তব, সোজা, বড়</b>।' : u < 2 * f ? 'মোমবাতি F ও 2F-এর মাঝে। প্রতিবিম্ব 2F-এর বাইরে: <b>বাস্তব, উল্টো, বড়</b>।' : u === 2 * f ? 'মোমবাতি ঠিক 2F-এ। প্রতিবিম্বও অপর পাশে 2F-এ: <b>বাস্তব, উল্টো, সমান</b>।' : 'মোমবাতি 2F-এর বাইরে। প্রতিবিম্ব F ও 2F-এর মাঝে: <b>বাস্তব, উল্টো, ছোট</b>।';
+  by('lMsg').innerHTML = where;
+  if (touched) { if (sharp) done1(0); if (sharp && Math.abs(m - 1) < .02) done1(1); if (f > 0 && u < f) done1(2); }
+}
+let touched = false;
+seg('kind', Object.entries(KIND).map(([k, v]) => [k, v[0].replace(', ', '<br>')]), kind, v => { kind = v; touched = true; drawLens(); });
+['u', 'sc'].forEach(i => { by(i).oninput = () => { touched = true; drawLens(); }; });
+drag(by('sL'), (x, y) => Math.abs(x - (LX - by('u').value * S)) < 20 && y > 40, x => { by('u').value = (LX - x) / S; touched = true; drawLens(); });
+drag(by('sL'), (x, y) => Math.abs(x - (LX + by('sc').value * S)) < 18, x => { by('sc').value = (x - LX) / S; touched = true; drawLens(); });
 
-        <div class="ctrl">
-          <label for="hSlider">বস্তুর উচ্চতা (h₀) <span class="val" id="hOut">4 cm</span></label>
-          <input id="hSlider" type="range" min="2" max="7" step="0.5" value="4" />
-        </div>
+/* ---------- eye ---------- */
+const WHO = { n: ['স্বাভাবিক', 0], m: ['দূরে ঝাপসা', -3], h: ['কাছে ঝাপসা', 3] }; let who = 'm', see = 'far';
+const done2 = tasks('tk2', 'চশমা ঠিক করে দাও', ['যে চোখে দূরের জিনিস ঝাপসা, তাকে দূরের সাইনবোর্ড স্পষ্ট দেখাও।', 'যে চোখে কাছের জিনিস ঝাপসা, তাকে বইয়ের লেখা স্পষ্ট দেখাও।']);
+function drawEye() {
+  const P = +by('gp').value, R = WHO[who][1], V = see === 'far' ? 0 : 4, need = V + R - P, acc = clamp(need, 0, 4), def = need - acc;
+  const A = 112, XG = 104, XL = 186, ret = 300 - R * 6, fx = ret + def * 6, cx = (156 + ret) / 2, rx = (ret - 156) / 2 + 2, ry = 66, hc = (ry + 5) * Math.sqrt(1 - ((cx - 170) / (rx + 5)) ** 2);
+  // paraxial heights; 4 D of vergence = the 74 px between book and glasses
+  const ray = h => { const sl = h * (V - P) / (4 * 74), hl = h + sl * (XL - XG), xe = Math.min(fx, ret), back = -hl / (fx - XL), hr = hl + back * (ret - XL), c = R1;
+    return `<path d="M${V ? 30 : 52} ${V ? A : A - h}L${XG} ${A - h}L${XL} ${A - hl}L${ret} ${A - hr}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>${arrow(V ? 40 : 62, A - (V ? h * 10 / 74 : h), V ? 72 : 86, A - (V ? h * 42 / 74 : h), c, 2)}${def > 0 ? `<path d="M${ret} ${A - hr}L${fx} ${A}" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3"/>` : ''}`; };
+  const th = 9 + acc * 1.5, g = Math.abs(P), gw = g * 1.1;
+  const glass = !P ? '' : P > 0 ? `M0 -34Q${3 + gw * 2} 0 0 34Q-${3 + gw * 2} 0 0 -34Z` : `M-${3 + gw} -34H${3 + gw}Q${2 - gw * .9} 0 ${3 + gw} 34H-${3 + gw}Q-${2 - gw * .9} 0 -${3 + gw} -34Z`.replace(/--/g, '');
+  const tree = `<g transform="translate(20 ${A})"><ellipse cx="8" cy="42" rx="26" ry="4" fill="#12302c" opacity=".12"/><path d="M5 42L7 14H11L14 42Z" fill="#8a5a30" stroke="#5f3c1c" stroke-width="1.3"/><path d="M9 -44C24 -46 32 -32 27 -22C38 -14 30 6 18 4C12 12 -2 12 -4 4C-18 4 -20 -14 -10 -20C-16 -34 -4 -46 9 -44Z" fill="url(#gLeaf)" stroke="#24632f" stroke-width="1.6"/><path d="M-6 -24Q0 -36 10 -36" stroke="#b9e2a8" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/></g>`;
+  const book = `<g transform="translate(20 ${A})"><path d="M-8 -34L12 -26V36L-8 30Z" fill="url(#gCover)" stroke="#083f3a" stroke-width="1.6"/><path d="M-4 -31L14 -24V32L-4 26Z" fill="#fffdf5" stroke="#b7ad92" stroke-width="1"/><path d="M0 -20L10 -16M0 -12L10 -8M0 -4L10 0M0 4L10 8M0 12L8 15" stroke="#5a6a6a" stroke-width="1.5"/></g>`;
+  by('sE').innerHTML = `<rect width="360" height="236" fill="url(#gAir)"/>${see === 'far' ? tree : book}
+  <ellipse cx="${cx}" cy="196" rx="${rx}" ry="5" fill="#12302c" opacity=".13"/>
+  <path d="M${cx + 10} ${A - 62}Q${ret} ${A - 76} 352 ${A - 58}V${A - 46}Q${ret} ${A - 62} ${cx + 16} ${A - 52}Z" fill="url(#gMus)" stroke="#8a352c" stroke-width="1.4"/><path d="M${cx + 10} ${A + 62}Q${ret} ${A + 76} 352 ${A + 58}V${A + 46}Q${ret} ${A + 62} ${cx + 16} ${A + 52}Z" fill="url(#gMus)" stroke="#8a352c" stroke-width="1.4"/>
+  <path d="M${ret - 5} ${A + 12}Q${ret + 20} ${A + 18} 356 ${A + 22}V${A + 38}Q${ret + 16} ${A + 36} ${ret - 12} ${A + 32}Z" fill="#f0d98a" stroke="#a88a34" stroke-width="1.6"/>
+  <clipPath id="ec"><rect x="169" y="0" width="191" height="236"/></clipPath><path d="M170 ${A - hc}Q136 ${A} 170 ${A + hc}Z" fill="#dff1f7"/>
+  <g clip-path="url(#ec)"><ellipse cx="${cx}" cy="${A}" rx="${rx + 5}" ry="${ry + 5}" fill="#fbf9f4" stroke="#a79f8d" stroke-width="1.8"/><ellipse cx="${cx}" cy="${A}" rx="${rx + 1}" ry="${ry + 1}" fill="#c2574a"/><ellipse cx="${cx}" cy="${A}" rx="${rx - 2}" ry="${ry - 2}" fill="#f4c98b"/><ellipse cx="${cx}" cy="${A}" rx="${rx - 5}" ry="${ry - 5}" fill="url(#gVit)"/></g>
+  <path d="M171 ${A - hc}Q136 ${A} 171 ${A + hc}" fill="none" stroke="#5d9ab0" stroke-width="3.4" stroke-linecap="round"/><path d="M163 ${A - hc * .55}Q155 ${A - 12} 154.5 ${A - 2}" fill="none" stroke="#fff" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+  ${[-1, 1].map(d => `<path d="M170 ${A + d * (hc - 1)}Q181 ${A + d * (hc - 9)} 179 ${A + d * 23}L173 ${A + d * 22}Q172 ${A + d * (hc - 12)} 169 ${A + d * (hc - 7)}Z" fill="#7a4b22" stroke="#472a10" stroke-width="1.3" stroke-linejoin="round"/>`).join('')}
+  <ellipse cx="${XL}" cy="${A}" rx="${th}" ry="26" fill="url(#gEl)" opacity=".92" stroke="#a88a3c" stroke-width="1.8"/><path d="M${XL} ${A - 26}V${A - 48}M${XL} ${A + 26}V${A + 48}" stroke="#a88a3c" stroke-width="2" stroke-dasharray="2 2"/>
+  <path d="M0 ${A}H${ret}" stroke="#12302c" stroke-width="1" stroke-dasharray="8 4 2 4" opacity=".4"/>
+  ${P ? `<g transform="translate(${XG} ${A})"><path d="${glass}" fill="url(#gLens)" stroke="#2f7f9d" stroke-width="2"/><path d="M-9 -38H9V-33H-9ZM-9 38H9V33H-9Z" fill="#3b4a52" stroke="#1d2c33" stroke-width="1"/><path d="M5 -36Q40 -42 70 -34" stroke="#3b4a52" stroke-width="3" fill="none" stroke-linecap="round"/></g>` : ''}
+  ${(V ? [9.5, -9.5, 0] : [17, -17, 0]).map(ray).join('')}
+  <circle cx="${fx}" cy="${A}" r="4.4" fill="${def ? '#fff' : '#15803d'}" stroke="${def ? R1 : '#0f5f2c'}" stroke-width="2.2"/>
+  ${[[158, A + 14, 128, 208, 'কর্নিয়া', 128, 224], [XL, A + 20, 194, 208, 'লেন্স', 198, 224], [ret - 2, A - 30, 316, 26, 'রেটিনা', 322, 20]].map(l => `<path d="M${l[0]} ${l[1]}L${l[2]} ${l[3]}" stroke="#4b635f" stroke-width="1.1"/><circle cx="${l[0]}" cy="${l[1]}" r="1.8" fill="#4b635f"/><text x="${l[5]}" y="${l[6]}" text-anchor="middle">${l[4]}</text>`).join('')}
+  ${P ? `<text x="${XG}" y="${A - 46}" text-anchor="middle">চশমা</text>` : ''}<text x="8" y="20" class="m">${see === 'far' ? 'দূরের গাছ' : 'কাছের বই, 25 cm'}</text>`;
+  const b = Math.abs(def) * 1.25;
+  by('sV').innerHTML = `<defs><filter id="blv" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${b.toFixed(2)}"/></filter></defs><g filter="${b ? 'url(#blv)' : ''}">${see === 'far' ? `<rect x="-20" y="-20" width="170" height="140" fill="url(#gSky)"/><path d="M-20 74Q40 62 150 72V120H-20Z" fill="#a9cf8e"/><path d="M22 78L24 56H28L31 78Z" fill="#8a5a30"/><circle cx="26" cy="42" r="18" fill="url(#gLeaf)" stroke="#24632f" stroke-width="1.2"/><path d="M86 82V52" stroke="#59666e" stroke-width="4"/><rect x="56" y="22" width="64" height="32" rx="4" fill="#0f766e" stroke="#0a4f49" stroke-width="2"/><text x="88" y="44" text-anchor="middle" style="fill:#fff;font-size:16px;font-weight:700">স্কুল</text>`
+    : `<rect x="-20" y="-20" width="170" height="140" fill="#fffdf3"/><text x="10" y="28" style="font-size:15px;font-weight:700">আলোর প্রতিসরণ</text><text x="10" y="50" style="font-size:13px">এক মাধ্যম থেকে</text><text x="10" y="68" style="font-size:13px">অন্য মাধ্যমে গেলে</text><text x="10" y="86" style="font-size:13px">আলো দিক বদলায়।</text>`}</g>`;
+  by('vT').innerHTML = def ? '<b>চোখ ঝাপসা দেখছে।</b>' : '<b>চোখ স্পষ্ট দেখছে।</b>';
+  by('gpV').textContent = (P > 0 ? '+' : '') + minus(f1(P)) + ' D'; by('gk').textContent = P > 0 ? 'উত্তল' : P < 0 ? 'অবতল' : 'চশমা নেই'; by('gf').textContent = P ? (P > 0 ? '+' : '\u2212') + f1(100 / g) + ' cm' : 'নেই';
+  by('eMsg').innerHTML = def < 0 ? `আলো রেটিনার <b>সামনে</b> মিলে গেছে। আলোকে আগে একটু ছড়াতে হবে; কোন লেন্স তা করে?` : def > 0 ? `আলো রেটিনার <b>পেছনে</b> মিলতে চাইছে। আলোকে আগে একটু মেলাতে হবে; কোন লেন্স তা করে?` : P === 0 ? 'চশমা ছাড়াই আলো ঠিক রেটিনায় মিলেছে।' + (who === 'n' ? '' : ' দেখার জিনিসটি বদলে দেখো।') : `${P < 0 ? 'অবতল লেন্স আলোকে আগে ছড়িয়ে দিয়েছে' : 'উত্তল লেন্স আলোকে আগে মিলিয়ে দিয়েছে'}, তাই মিলনবিন্দু ঠিক <b>রেটিনায়</b> পড়েছে।`;
+  if (!def && P) { if (who === 'm' && see === 'far') done2(0); if (who === 'h' && see === 'near') done2(1); }
+}
+seg('who', Object.entries(WHO).map(([k, v]) => [k, v[0]]), who, v => { who = v; by('gp').value = 0; if (v === 'h') { see = 'near'; setSee('near'); } if (v === 'm') { see = 'far'; setSee('far'); } drawEye(); });
+const setSee = seg('see', [['far', 'দূরের গাছ দেখো'], ['near', 'কাছের বই দেখো']], see, v => { see = v; drawEye(); });
+by('gp').oninput = drawEye;
+drawLens(); drawEye();
 
-        <div class="readout" id="formulaBox"></div>
-      </div>
-
-      <div>
-        <div class="stage">
-          <svg id="lensSvg" viewBox="0 0 720 330" width="100%" aria-label="পাতলা লেন্সের রশ্মিচিত্র"></svg>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-item highlight">
-            <div class="title">প্রতিবিম্বের দূরত্ব (v)</div>
-            <div class="value" id="valV">—</div>
-          </div>
-          <div class="calc-item highlight">
-            <div class="title">লেন্সের ক্ষমতা (P = 1/f)</div>
-            <div class="value" id="valP">—</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">বিবর্ধন (m) ও উচ্চতা (hᵢ)</div>
-            <div class="value" id="valM">—</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">প্রকৃতি ও আকার</div>
-            <div class="value" id="valNature">—</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const svg = document.getElementById("lensSvg");
-      const btnConvex = document.getElementById("btnConvex");
-      const btnConcave = document.getElementById("btnConcave");
-      const uSlider = document.getElementById("uSlider");
-      const fSlider = document.getElementById("fSlider");
-      const hSlider = document.getElementById("hSlider");
-      const uOut = document.getElementById("uOut");
-      const fOut = document.getElementById("fOut");
-      const hOut = document.getElementById("hOut");
-      const valV = document.getElementById("valV");
-      const valP = document.getElementById("valP");
-      const valM = document.getElementById("valM");
-      const valNature = document.getElementById("valNature");
-      const formulaBox = document.getElementById("formulaBox");
-      const presets = document.querySelectorAll(".preset");
-
-      let mode = "convex";
-      const PX_CM = 7.4;
-      const PX_H = 11.5;
-      const CX = 360;
-      const AXIS_Y = 165;
-
-      function line(x1, y1, x2, y2, stroke, width, dash) {
-        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${width}"${dash ? ` stroke-dasharray="${dash}"` : ""} />`;
-      }
-
-      function render() {
-        const u = parseFloat(uSlider.value);
-        const fMag = parseFloat(fSlider.value);
-        const h0 = parseFloat(hSlider.value);
-        const f = mode === "convex" ? fMag : -fMag;
-
-        uOut.textContent = `${u} cm`;
-        fOut.textContent = `${fMag} cm`;
-        hOut.textContent = `${h0} cm`;
-
-        const objH = h0 * PX_H;
-        const fPx = fMag * PX_CM;
-        const objX = CX - u * PX_CM;
-        const objTopY = AXIS_Y - objH;
-
-        const isAtFocal = mode === "convex" && Math.abs(u - fMag) < 0.01;
-        let v = Infinity;
-        let m = 0;
-        let imgX = 0;
-        let imgTopY = AXIS_Y;
-
-        if (!isAtFocal) {
-          v = 1 / (1 / f - 1 / u);
-          m = -v / u;
-          imgX = CX + v * PX_CM;
-          imgTopY = AXIS_Y - objH * m;
-        }
-
-        const out = [];
-        out.push(line(20, AXIS_Y, 700, AXIS_Y, "#64748b", 1.6, "6 4"));
-        out.push(line(CX, 22, CX, 308, "#94a3b8", 1.2, "3 3"));
-
-        if (mode === "convex") {
-          out.push(`<path d="M ${CX} 28 Q ${CX + 28} ${AXIS_Y} ${CX} 302 Q ${CX - 28} ${AXIS_Y} ${CX} 28 Z" fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2.8"/>`);
-        } else {
-          out.push(`<path d="M ${CX - 18} 28 Q ${CX - 3} ${AXIS_Y} ${CX - 18} 302 L ${CX + 18} 302 Q ${CX + 3} ${AXIS_Y} ${CX + 18} 28 Z" fill="#e0f2fe" fill-opacity="0.72" stroke="#0284c7" stroke-width="2.8"/>`);
-        }
-
-        [
-          { x: CX, label: "O" },
-          { x: CX - fPx, label: "F₁" },
-          { x: CX - 2 * fPx, label: "2F₁" },
-          { x: CX + fPx, label: "F₂" },
-          { x: CX + 2 * fPx, label: "2F₂" }
-        ].forEach((pt) => {
-          out.push(`<circle cx="${pt.x}" cy="${AXIS_Y}" r="3.8" fill="#0f172a"/>`);
-          out.push(`<text x="${pt.x}" y="${AXIS_Y + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${pt.label}</text>`);
-        });
-
-        // Object arrow
-        out.push(line(objX, AXIS_Y, objX, objTopY + 8, "#2563eb", 3.6));
-        out.push(`<polygon points="${objX},${objTopY} ${objX - 6},${objTopY + 11} ${objX + 6},${objTopY + 11}" fill="#2563eb"/>`);
-        out.push(`<text x="${objX}" y="${objTopY - 8}" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">বস্তু (${h0} cm)</text>`);
-
-        // Ray 1: Parallel to axis -> focal ray
-        out.push(line(objX, objTopY, CX, objTopY, "#4f46e5", 2.3));
-        if (mode === "convex") {
-          const dx = (CX + fPx) - CX;
-          const dy = AXIS_Y - objTopY;
-          out.push(line(CX, objTopY, CX + dx * 3.1, objTopY + dy * 3.1, "#4f46e5", 2.3));
-          if (!isAtFocal && v < 0) {
-            out.push(line(CX, objTopY, imgX, imgTopY, "#a5b4fc", 1.8, "5 4"));
-          }
-        } else {
-          const dx = CX - (CX - fPx);
-          const dy = objTopY - AXIS_Y;
-          out.push(line(CX, objTopY, CX + dx * 2.9, objTopY + dy * 2.9, "#4f46e5", 2.3));
-          out.push(line(CX - fPx, AXIS_Y, CX, objTopY, "#a5b4fc", 1.8, "5 4"));
-        }
-
-        // Ray 2: Through optical center O
-        const oDx = CX - objX;
-        const oDy = AXIS_Y - objTopY;
-        out.push(line(objX, objTopY, CX + oDx * 2.9, AXIS_Y + oDy * 2.9, "#059669", 2.3));
-        if (!isAtFocal && v < 0) {
-          out.push(line(imgX, imgTopY, objX, objTopY, "#6ee7b7", 1.8, "5 4"));
-        }
-
-        // Image arrow
-        if (!isAtFocal && imgX > 14 && imgX < 706) {
-          const isVirtual = v < 0;
-          const color = isVirtual ? "#7c3aed" : "#dc2626";
-          const tipDir = imgTopY < AXIS_Y ? 1 : -1;
-          const cy = Math.max(20, Math.min(310, imgTopY));
-          out.push(line(imgX, AXIS_Y, imgX, cy + tipDir * 8, color, 3.4, isVirtual ? "5 3" : ""));
-          out.push(`<polygon points="${imgX},${cy} ${imgX - 6},${cy + tipDir * 10} ${imgX + 6},${cy + tipDir * 10}" fill="${color}"/>`);
-          out.push(`<text x="${imgX}" y="${cy < AXIS_Y ? cy - 8 : cy + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">প্রতিবিম্ব</text>`);
-        }
-
-        svg.innerHTML = out.join("");
-
-        const power = 100 / f;
-        valP.textContent = `${power > 0 ? "+" : ""}${power.toFixed(2)} D`;
-
-        if (isAtFocal) {
-          valV.textContent = "∞ (অসীম)";
-          valM.textContent = "∞";
-          valNature.textContent = "বাস্তব, উল্টো";
-          formulaBox.innerHTML = `1/${u} + 1/v = 1/${f} &rArr; <strong>v = &infin;</strong> (রশ্মিগুচ্ছ সমান্তরাল হয়)।`;
-        } else {
-          const hi = m * h0;
-          valV.textContent = `${v.toFixed(2)} cm`;
-          valM.textContent = `${m.toFixed(2)} (${Math.abs(hi).toFixed(1)} cm)`;
-          const absM = Math.abs(m);
-          const sizeWord = Math.abs(absM - 1) < 0.03 ? "সমান" : (absM > 1 ? "বিবর্ধিত" : "খর্বিত");
-          const natureWord = v > 0 ? "বাস্তব ও উল্টো" : "অবাস্তব ও সোজা";
-          valNature.textContent = `${natureWord} (${sizeWord})`;
-          formulaBox.innerHTML = `1/v = 1/(${f}) - 1/(${u}) &rArr; <strong>v = ${v.toFixed(2)} cm</strong> (${v > 0 ? "অপর পাশে" : "বস্তু পাশে"}), বিবর্ধন <strong>m = ${m.toFixed(2)}</strong>।`;
-        }
-      }
-
-      btnConvex.addEventListener("click", () => {
-        mode = "convex";
-        btnConvex.classList.add("active");
-        btnConcave.classList.remove("active");
-        render();
-      });
-
-      btnConcave.addEventListener("click", () => {
-        mode = "concave";
-        btnConcave.classList.add("active");
-        btnConvex.classList.remove("active");
-        render();
-      });
-
-      uSlider.addEventListener("input", render);
-      fSlider.addEventListener("input", render);
-      hSlider.addEventListener("input", render);
-
-      presets.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          presets.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          mode = btn.dataset.type;
-          btnConvex.classList.toggle("active", mode === "convex");
-          btnConcave.classList.toggle("active", mode === "concave");
-          uSlider.value = btn.dataset.u;
-          fSlider.value = btn.dataset.f;
-          render();
-        });
-      });
-
-      render();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+fromHash();
+</script>
+</body></html>

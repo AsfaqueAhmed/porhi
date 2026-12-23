@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তেজস্ক্রিয়তা ও ইলেকট্রনিকস ল্যাব</title>
+<style>
+/* Shared look of every lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink)}
+.seg{display:flex;gap:6px;margin:0 0 8px}
+.seg .btn{flex:1 1 0;padding:8px 6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.45}
+.chip b{display:block;font-size:15px}
+.chip.in{background:var(--ok-l);border-color:#a9d8b8}.chip.out{background:var(--bad-l);border-color:#f0c0ba}
+.ctl{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.task{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px}
+.task i{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:2px;position:relative}
+.task.done i{background:var(--ok);border-color:var(--ok)}
+.task.done i::after{content:'';position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bar{height:14px;border-radius:7px;background:#e4ece9;overflow:hidden;margin:3px 0 8px}
+.bar span{display:block;height:100%;border-radius:7px}
+.tape{display:flex;flex-wrap:wrap;gap:5px}
+.tape button{min-width:44px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 13px/1 ui-monospace,Menlo,monospace;cursor:pointer;padding:0 5px}
+.tape button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.range{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
+.plate{transition:transform .45s ease,opacity .3s}
+.atom{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>তেজস্ক্রিয়তা ও ইলেকট্রনিকস ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="rays">আলফা, বিটা, গামা</button>
+  <button role="tab" data-lab-tab="half">অর্ধায়ু</button>
+  <button role="tab" data-lab-tab="digital">অ্যানালগ থেকে ডিজিটাল</button>
+  <button role="tab" data-lab-tab="semi">সেমিকন্ডাক্টর</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+
+<section class="panel" id="p-rays">
+  <div class="seg" id="r-mode"><button class="btn" data-v="wall">বাধা দিয়ে থামাও</button><button class="btn" data-v="field">ক্ষেত্রে বাঁকাও</button></div>
+  <div id="r-wall">
+    <div class="card stage"><svg id="r-svg" viewBox="0 0 360 286" role="img" aria-label="উৎস থেকে তিন রশ্মি তিনটি পাতের দিকে যাচ্ছে"></svg>
+      <div class="ctl"><div class="lbl" style="margin-bottom:6px">পাত বসাতে বা তুলতে চাপ দাও</div>
+        <div class="seg" id="r-plates" style="margin:0 0 10px"><button class="btn" data-p="0">কাগজ</button><button class="btn" data-p="1">অ্যালুমিনিয়াম<br><span class="lbl">৩-৫ mm</span></button><button class="btn" data-p="2">সিসা<br><span class="lbl">৩-৫ cm</span></button></div>
+        <div class="chips" id="r-chips"></div></div></div>
+    <div class="note" id="r-why" role="status"></div>
+    <div class="card" style="margin-top:12px"><h2>তিনটি কাজ করে দেখাও</h2><div id="r-tasks"></div><div class="row" style="margin-top:8px"><button class="btn" id="r-play">থামাও</button><span class="lbl">ভেতরে বাতাস নেই। বাতাসে α ৬ cm যাওয়ার আগেই থেমে যেত।</span></div></div>
+  </div>
+  <div id="r-field" hidden>
+    <div class="card stage"><svg id="f-svg" viewBox="0 0 360 300" role="img" aria-label="ক্ষেত্রের ভেতর দিয়ে তিন রশ্মির পথ"></svg>
+      <div class="ctl"><div class="seg" id="f-kind"><button class="btn" data-v="E">বৈদ্যুতিক ক্ষেত্র</button><button class="btn" data-v="B">চৌম্বক ক্ষেত্র</button></div>
+        <div class="range"><label for="f-s">ক্ষেত্রের মান</label><input type="range" id="f-s" min="0" max="100" value="70"><span class="val" id="f-v"></span></div>
+        <button class="btn" id="f-rev">ক্ষেত্রের দিক উল্টাও</button></div></div>
+    <div class="note" id="f-why" role="status"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-half">
+  <div class="card stage"><svg id="h-svg" viewBox="0 0 360 396" role="img" aria-label="পাত্রে নিউক্লিয়াস এবং সময়ের সঙ্গে অবশিষ্ট সংখ্যার লেখচিত্র"></svg>
+    <div class="ctl"><div class="row"><button class="btn pri" id="h-play">চালাও</button><button class="btn" id="h-one">এক অর্ধায়ু এগোও</button><button class="btn" id="h-reset">আবার শুরু</button></div>
+      <div class="row" style="margin-top:8px"><label class="lbl" for="h-el">মৌল</label><select id="h-el"></select></div></div></div>
+  <div class="card" id="h-pred"><h2>আগে বলো: ২ অর্ধায়ু পর কত অংশ অক্ষত থাকবে?</h2><div class="seg" style="margin:0"><button class="btn" data-k="0">কিছুই না</button><button class="btn" data-k="1">১/৪ অংশ</button><button class="btn" data-k="2">১/২ অংশ</button></div><p class="note" id="h-ans" role="status" hidden></p></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span>পার হয়েছে <b class="val" id="h-t"></b></span><span>অক্ষত <b class="val" id="h-n"></b></span></div>
+    <p class="lbl" style="margin:10px 0 0">আদি মৌলের ভর (হিসাবে): <b class="val" id="h-m"></b></p><div class="bar"><span id="h-b1" style="background:#d08a1e"></span></div>
+    <p class="lbl" style="margin:0">পাত্রের সব পদার্থের ভর: <b class="val">প্রায় ১ kg</b></p><div class="bar" style="display:flex"><span id="h-b2" style="background:#d08a1e;border-radius:7px 0 0 7px"></span><span style="background:#7f95a8;flex:1;border-radius:0 7px 7px 0"></span></div>
+    <p class="note" id="h-why"></p></div>
+</section>
+
+<section class="panel" id="p-digital">
+  <div class="seg" id="d-mode"><button class="btn" data-v="samp">মেপে সংখ্যা বানাও</button><button class="btn" data-v="noise">নয়েজ মেশাও</button></div>
+  <div id="d-samp">
+    <div class="card stage"><svg id="d-svg" viewBox="0 0 360 292" role="img" aria-label="অ্যানালগ সিগন্যাল ও তার মাপা মান"></svg>
+      <div class="ctl"><div class="range"><label for="d-n">কতবার মাপা হবে</label><input type="range" id="d-n" min="4" max="32" step="4" value="8"><span class="val" id="d-nv"></span></div>
+        <div class="seg" id="d-bits" style="margin:4px 0 0"><button class="btn" data-b="2">২ অঙ্ক</button><button class="btn" data-b="3">৩ অঙ্ক</button><button class="btn" data-b="4">৪ অঙ্ক</button></div></div></div>
+    <div class="note" id="d-why" role="status"></div>
+    <div class="card" style="margin-top:12px"><h2>যা সংরক্ষণ হলো</h2><div class="tape" id="d-tape"></div></div>
+  </div>
+  <div id="d-noise" hidden>
+    <div class="card stage"><svg id="n-svg" viewBox="0 0 360 372" role="img" aria-label="নয়েজসহ অ্যানালগ ও ডিজিটাল সিগন্যাল"></svg>
+      <div class="ctl"><div class="range"><label for="n-a">নয়েজ</label><input type="range" id="n-a" min="0" max="35" value="8"><span class="val" id="n-v"></span></div></div></div>
+    <div class="note" id="n-why" role="status"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-semi">
+  <div class="seg" id="s-mode"><button class="btn" data-v="i">বিশুদ্ধ</button><button class="btn" data-v="n">ফসফরাস মেশাও</button><button class="btn" data-v="p">বোরন মেশাও</button></div>
+  <div class="card stage"><svg id="s-svg" viewBox="0 0 360 362" role="img" aria-label="সিলিকন কেলাস, ব্যাটারি ও অ্যামিটার"></svg>
+    <div class="ctl"><p class="lbl" id="s-hint" style="margin:0 0 6px"></p>
+      <div class="range" id="s-temp"><label for="s-t">তাপমাত্রা</label><input type="range" id="s-t" min="20" max="100" step="20" value="20"><span class="val" id="s-tv"></span></div>
+      <div class="row"><button class="btn pri" id="s-bat">ব্যাটারি চালু করো</button><button class="btn" id="s-play">থামাও</button></div></div></div>
+  <div class="note" id="s-why" role="status"></div>
+  <div class="card" style="margin-top:12px"><h2>আসল কেলাস ত্রিমাত্রিক</h2><div class="stage"><svg id="t-svg" viewBox="0 0 360 210" role="img" aria-label="একটি সিলিকন পরমাণু ও তার চার প্রতিবেশী"></svg></div>
+    <div class="range"><label for="t-r">ঘোরাও</label><input type="range" id="t-r" min="0" max="360" value="62"><span></span></div>
+    <p style="font-size:14px">মাঝের পরমাণুটি চার দিকে চারটি পরমাণুকে ছুঁয়ে আছে। ওপরের ছবিতে একেই চ্যাপ্টা করে এক সমতলে আঁকা।</p></div>
+</section>
+
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'উৎস থেকে রশ্মি বের হচ্ছে। কাগজ দিলে গণনা বদলায় না, কিন্তু ৪ mm অ্যালুমিনিয়াম দিলে প্রায় শূন্য হয়। রশ্মিটি কী?', opts: ['বিটা', 'আলফা', 'গামা', 'নিউট্রিনো'], a: 0, why: 'আলফা কাগজেই থামত, আর গামার বেশির ভাগ অ্যালুমিনিয়াম পেরিয়ে যেত। কাগজ পেরিয়ে অ্যালুমিনিয়ামে থামে বিটা।' },
+  { q: 'একটি মৌলের অর্ধায়ু ৮ দিন। ৮০ g থেকে ২৪ দিন পর মৌলটির কতটুকু থাকবে?', opts: ['১০ g', '২০ g', '২৬.৭ g', '০ g'], a: 0, why: '২৪ ÷ ৮ = ৩টি অর্ধায়ু। ৮০ → ৪০ → ২০ → ১০ g।' },
+  { q: 'গামা রশ্মি চৌম্বক ক্ষেত্রে বাঁকে না কেন?', opts: ['এর চার্জ নেই', 'এর ভর বেশি', 'এর বেগ কম', 'এর শক্তি নেই'], a: 0, why: 'চৌম্বক ক্ষেত্র বল দেয় চলমান চার্জের ওপর। গামা চার্জহীন তরঙ্গ।' },
+  { q: 'বন্ধ পাত্রে ১ kg তেজস্ক্রিয় মৌল দুই অর্ধায়ু রাখা হলো। পাত্রের সব পদার্থের মোট ভর কত?', opts: ['প্রায় ১ kg', '৫০০ g', '২৫০ g', '৭৫০ g'], a: 0, why: 'আদি মৌলের ভর ২৫০ g হলেও বাকি নিউক্লিয়াস নতুন নিউক্লিয়াস হয়ে পাত্রেই আছে। তাই মোট ভর প্রায় একই।' },
+  { q: '১-এর জন্য ৫ V পাঠানো হলো, নয়েজে পৌঁছাল ৩.৯ V। সীমা ২.৫ V হলে গ্রাহক কী পড়বে?', opts: ['1', '0', '3.9', 'কিছুই না'], a: 0, why: '৩.৯ V সীমার ওপরে, তাই 1। এ কারণেই সামান্য নয়েজে ডিজিটাল তথ্য বদলায় না।' },
+  { q: 'বোরন মেশানো সিলিকনে হোলগুলো ব্যাটারির কোন প্রান্তের দিকে চলে?', opts: ['ঋণাত্মক প্রান্ত', 'ধনাত্মক প্রান্ত', 'কোনো দিকেই নয়', 'দুই দিকে সমান'], a: 0, why: 'হোল পজিটিভ চার্জের মতো আচরণ করে, তাই ঋণাত্মক প্রান্তের দিকে যায়; ইলেকট্রন যায় উল্টো দিকে।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+const by = id => document.getElementById(id);
+const E = (tag, at, par, txt) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; if (par) par.append(e); return e; };
+const T = (par, x, y, s, o = {}) => E('text', { x, y, 'font-size': 14, 'text-anchor': 'middle', ...o }, par, s);
+const seg = (id, key, fn) => { const bs = [...by(id).querySelectorAll('button')]; const set = v => bs.forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === String(v))); bs.forEach(b => b.onclick = () => { set(b.dataset[key]); fn(b.dataset[key]); }); return set; };
+const fx = (n, d) => bn(n.toFixed(d));
+let tab = '', last = 0; const loops = {};
+document.addEventListener('labtab', e => { tab = e.detail; last = 0; });
+const frame = t => { const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t; if (dt && !document.hidden && loops[tab]) loops[tab](dt); requestAnimationFrame(frame); };
+requestAnimationFrame(frame);
+const COL = { a: '#c0392b', b: '#2463a6', g: '#7a45a8' };
+const DEFS = E('defs', {}, E('svg', { width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' }, document.body)); // always rendered, so hidden tabs can share gradients
+const grad = (defs, id, stops, at = { x1: 0, y1: 0, x2: 1, y2: 1 }, type = 'linearGradient') => { const g = E(type, { id, ...at }, defs); stops.forEach(([o, c, a]) => E('stop', { offset: o, 'stop-color': c, 'stop-opacity': a ?? 1 }, g)); };
+const ball = (defs, id, hi, mid, lo) => grad(defs, id, [[0, hi], [.5, mid], [1, lo]], { cx: .34, cy: .3, r: .75 }, 'radialGradient');
+
+/* particles, shared by both ray scenes */
+function drawParticle(k, par) {
+  const g = E('g', {}, par);
+  if (k === 'a') [[-2.6, -2.4, 'uP'], [2.6, 2.4, 'uP'], [2.5, -2.5, 'uN'], [-2.5, 2.5, 'uN']].forEach(([x, y, f]) => E('circle', { cx: x, cy: y, r: 3.9, fill: `url(#${f})`, stroke: f === 'uP' ? '#8e2a1f' : '#66737d', 'stroke-width': .8 }, g));
+  else if (k === 'b') E('circle', { r: 3.6, fill: 'url(#uE)', stroke: '#1a4a7e', 'stroke-width': .8 }, g);
+  else { let d = ''; for (let i = -14; i <= 14; i++) d += (i > -14 ? 'L' : 'M') + i + ' ' + (5.5 * Math.cos(i / 14 * Math.PI / 2) * Math.sin(i * 1.25)).toFixed(2); E('path', { d, fill: 'none', stroke: COL.g, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, g); }
+  return g;
+}
+function partDefs(defs) { ball(defs, 'uP', '#ffb4a6', '#d9503f', '#a02c1e'); ball(defs, 'uN', '#f4f7f9', '#aab6bf', '#77848e'); ball(defs, 'uE', '#cfe6ff', '#4a8fd6', '#1f5c9c'); }
+function sourceBox(svg, y0, h, lanes) {
+  const g = E('g', {}, svg);
+  E('ellipse', { cx: 42, cy: y0 + h + 6, rx: 46, ry: 7, fill: '#12302c', opacity: .13 }, g);
+  E('path', { d: `M8 ${y0}l10 -10h58l-10 10z`, fill: '#a9b3bb', stroke: '#5b6770', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, g);
+  E('path', { d: `M66 ${y0}l10 -10v${h}l-10 10z`, fill: '#626e78', stroke: '#4a555e', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, g);
+  E('rect', { x: 8, y: y0, width: 58, height: h, fill: 'url(#lead)', stroke: '#4f5a63', 'stroke-width': 1.5 }, g);
+  lanes.forEach(y => { E('ellipse', { cx: 71, cy: y - 5, rx: 3.4, ry: 7.5, fill: '#2f373e' }, g); });
+  const c = [37, y0 + h / 2], w = E('g', { transform: `translate(${c})` }, g);
+  E('path', { d: 'M0 -23L22 15H-22Z', fill: '#f4c927', stroke: '#3b3413', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, w);
+  const f = E('g', { transform: 'translate(0 3.5)', fill: '#2b2610' }, w); E('circle', { r: 1.9 }, f);
+  [90, 210, 330].forEach(a => { const p = (r, d) => { const q = (a + d) * Math.PI / 180; return (r * Math.cos(q)).toFixed(2) + ' ' + (r * Math.sin(q)).toFixed(2); }; E('path', { d: `M${p(3, -30)}L${p(9.5, -30)}A9.5 9.5 0 0 1 ${p(9.5, 30)}L${p(3, 30)}A3 3 0 0 0 ${p(3, -30)}Z` }, f); });
+  return g;
+}
+
+/* ===== Tab 1a: shielding ===== */
+{
+  const svg = by('r-svg'), defs = DEFS; partDefs(defs);
+  grad(defs, 'lead', [[0, '#b7c0c7'], [.5, '#8a959e'], [1, '#6d7882']]);
+  grad(defs, 'bg1', [[0, '#fbfdfd'], [1, '#e9f2f0']], { x1: 0, y1: 0, x2: 0, y2: 1 });
+  grad(defs, 'bench', [[0, '#d9b98d'], [1, '#b98f5c']], { x1: 0, y1: 0, x2: 0, y2: 1 });
+  grad(defs, 'paper', [[0, '#fffdf6'], [1, '#efe6cd']]); grad(defs, 'alu', [[0, '#eef4f9'], [.45, '#bccbd8'], [.6, '#dbe6ee'], [1, '#9fb2c1']]);
+  grad(defs, 'pb', [[0, '#98a3ac'], [.5, '#76828c'], [1, '#5d6871']]); grad(defs, 'tube', [[0, '#f3f6f7'], [.4, '#b9c5cb'], [1, '#76858d']], { x1: 0, y1: 0, x2: 0, y2: 1 });
+  E('rect', { width: 360, height: 286, fill: 'url(#bg1)' }, svg); E('rect', { y: 236, width: 360, height: 12, fill: 'url(#bench)' }, svg); E('rect', { y: 248, width: 360, height: 38, fill: '#f1e6d4' }, svg);
+  const Y = { a: 84, b: 139, g: 194 }, KS = ['a', 'b', 'g'];
+  const P = [{ x: 108, t: 2, f: 'url(#paper)', e: '#b9a878', s: '#d8caa0', n: 'কাগজ' }, { x: 176, t: 5, f: 'url(#alu)', e: '#6f8496', s: '#8ea2b2', n: 'অ্যালুমিনিয়াম' }, { x: 242, t: 18, f: 'url(#pb)', e: '#434d55', s: '#4f5a63', n: 'সিসা' }];
+  const on = [false, false, false], W = 36, DY = 22, Y0 = 40, H = 164;
+  const cx = P.map(p => p.x + W / 2), layers = [], G = [];
+  // back to front: particles behind the last plate, lead, ..., paper, particles nearest the source
+  layers[3] = E('g', {}, svg);
+  E('rect', { x: 333, y: 60, width: 9, height: 176, fill: '#8d9aa1', stroke: '#5f6c73', 'stroke-width': 1 }, svg);
+  const lamps = KS.map(k => { const y = Y[k] - 5; E('rect', { x: 312, y: y - 11, width: 42, height: 22, rx: 7, fill: 'url(#tube)', stroke: '#56646b', 'stroke-width': 1.5 }, svg); E('ellipse', { cx: 314, cy: y, rx: 4, ry: 10, fill: '#dfeaf0', stroke: '#56646b', 'stroke-width': 1.2 }, svg); return E('circle', { cx: 340, cy: y, r: 5.5, fill: '#e8eded', stroke: '#56646b', 'stroke-width': 1.2 }, svg); });
+  T(svg, 333, 32, 'ডিটেক্টর', { 'font-size': 13.5 });
+  for (let i = 2; i >= 0; i--) {
+    const p = P[i];
+    E('path', { d: `M${p.x} ${Y0}l${W} ${DY}v${H - DY / 2}l${-W} ${-DY}z`, fill: 'none', stroke: '#9fb5b0', 'stroke-dasharray': '4 4', 'stroke-width': 1.2 }, svg);
+    E('path', { d: `M${p.x - 5} 232h${W + p.t + 10}l5 8h${-(W + p.t + 20)}z`, fill: '#7d6748', stroke: '#5d4b32', 'stroke-width': 1 }, svg);
+    const g = G[i] = E('g', { class: 'plate' }, svg); const h = 196;
+    E('path', { d: `M${p.x + W} ${Y0 + DY}l${p.t} ${-p.t * .35}v${h - DY}l${-p.t} ${p.t * .35}z`, fill: p.s, stroke: p.e, 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, g);
+    E('path', { d: `M${p.x} ${Y0}l${p.t} ${-p.t * .35}l${W} ${DY}l${-p.t} ${p.t * .35}z`, fill: p.s, stroke: p.e, 'stroke-width': 1.2, 'stroke-linejoin': 'round', 'fill-opacity': .75 }, g);
+    E('path', { d: `M${p.x} ${Y0}l${W} ${DY}V${Y0 + h}l${-W} ${-DY}z`, fill: p.f, stroke: p.e, 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'fill-opacity': i ? .94 : .9 }, g);
+    if (i === 0) for (let k = 1; k < 9; k++) E('path', { d: `M${p.x + 5} ${Y0 + 12 + k * 17}l${W - 10} ${DY * .72}`, stroke: '#cbbd96', 'stroke-width': .8 }, g);
+    if (i === 1) for (let k = 1; k < 6; k++) E('path', { d: `M${p.x + 3} ${Y0 + 6 + k * 27}l${W - 6} ${DY * .83}`, stroke: '#fff', 'stroke-width': 1, opacity: .55 }, g);
+    layers[i] = E('g', {}, svg);
+    T(svg, p.x + W / 2 + p.t / 2, 266, p.n, { 'font-size': 13.5 });
+  }
+  const box = sourceBox(svg, 52, 184, []); [Y.a, Y.b, Y.g].forEach(y => E('ellipse', { cx: 71, cy: y - 5, rx: 3.4, ry: 8, fill: '#2f373e' }, box));
+  T(svg, 40, 266, 'উৎস', { 'font-size': 13.5 });
+  KS.forEach((k, i) => T(svg, 91, Y[k] - 20, 'αβγ'[i], { 'font-size': 17, 'font-weight': 700, style: 'fill:' + COL[k] }));
+  const SP = { a: 62, b: 125, g: 150 }, GAP = { a: 62, b: 50, g: 60 };
+  let ps = [], cnt = { a: 0, b: 0, g: 0 }, run = !reduced; const glow = { a: 0, b: 0, g: 0 }, next = { a: 0, b: .2, g: .35 };
+  const plan = k => { for (let i = 0; i < 3; i++) if (on[i]) { if (k === 'a' || (k === 'b' && i) || (k === 'g' && i === 2 && Math.random() > .02)) return cx[i] + (k === 'g' ? 4 + Math.random() * 10 : 0); if (k === 'g' && i === 1 && Math.random() < .08) return cx[i] + 2; } return 999; };
+  const spawn = (k, x = 76) => ps.push({ k, x, seg: -1, el: drawParticle(k, null) });
+  function step(dt) {
+    for (const k of KS) { next[k] -= dt; if (next[k] <= 0) { spawn(k); next[k] = GAP[k] / SP[k] * (.8 + Math.random() * .4); } glow[k] = Math.max(0, glow[k] - dt * 1.6); lamps['abg'.indexOf(k)].setAttribute('fill', glow[k] > .05 ? `rgb(${Math.round(232 - 200 * glow[k])},${Math.round(237 - 50 * glow[k])},${Math.round(237 - 150 * glow[k])})` : '#e8eded'); }
+    ps = ps.filter(p => {
+      if (p.dead) { p.dead -= dt * 3; p.el.setAttribute('opacity', Math.max(0, p.dead)); p.el.setAttribute('transform', `translate(${p.x} ${Y[p.k] - 5}) scale(${1.6 - p.dead * .6})`); if (p.dead <= 0) { p.el.remove(); return false; } return true; }
+      const s = cx.filter(c => p.x > c).length; if (s !== p.seg) { p.seg = s; layers[s].append(p.el); if (s && on[s - 1]) { const stop = p.k === 'a' ? true : p.k === 'b' ? s > 1 : s === 3 ? Math.random() > .02 : s === 2 ? Math.random() < .08 : false; if (stop) { p.dead = 1; layers[s - 1].append(p.el); return true; } } }
+      p.x += SP[p.k] * dt; p.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${Y[p.k] - 5})`);
+      if (p.x > 311) { cnt[p.k]++; glow[p.k] = 1; p.el.remove(); return false; } return true;
+    });
+    chips();
+  }
+  const res = () => ({ a: !on[0] && !on[1] && !on[2], b: !on[1] && !on[2], g: !on[2] });
+  const NM = { a: 'আলফা', b: 'বিটা', g: 'গামা' };
+  let cEl;
+  function chips() { if (!cEl) { by('r-chips').innerHTML = KS.map(k => `<div class="chip" id="c-${k}"><span class="sw" style="background:${COL[k]}"></span>${NM[k]}<b></b><span class="lbl"></span></div>`).join(''); cEl = KS.map(k => { const c = by('c-' + k); return [k, c, c.querySelector('b'), c.querySelector('.lbl')]; }); } const r = res(); cEl.forEach(([k, c, b, l]) => { const cls = 'chip ' + (r[k] ? 'in' : 'out'); if (c.className !== cls) c.className = cls; const tx = r[k] ? 'পৌঁছায়' : k === 'g' ? 'প্রায় থামে' : 'থামে'; if (b.textContent !== tx) b.textContent = tx; const n = 'গণনা ' + bn(cnt[k]); if (l.textContent !== n) l.textContent = n; }); }
+  const tasks = [['শুধু α থামাও, β ও γ যেন পৌঁছায়।', () => on[0] && !on[1] && !on[2]], ['α ও β থামাও, কিন্তু γ যেন পৌঁছায়।', () => on[1] && !on[2]], ['তিনটিই থামাও।', () => on[2]]].map(t => [...t, false]);
+  function upd() {
+    G.forEach((g, i) => { g.style.transform = on[i] ? '' : 'translateY(-250px)'; g.style.opacity = on[i] ? 1 : 0; });
+    by('r-plates').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', on[i]));
+    ps.forEach(p => p.el.remove()); ps = []; KS.forEach(k => cnt[k] = 0); chips();
+    by('r-why').innerHTML = on[2] ? '<b>সিসা:</b> γ চার্জহীন, তাই সহজে শক্তি হারায় না। কয়েক সেন্টিমিটার পুরু সিসায় এর প্রায় সবটুকু শোষিত হয়, খুব কম দু-একটি পেরিয়ে যেতে পারে।' : on[1] ? '<b>অ্যালুমিনিয়াম:</b> β হালকা বলে কাগজ পেরোয়, কিন্তু কয়েক মিলিমিটার অ্যালুমিনিয়ামে শক্তি ফুরিয়ে থেমে যায়। γ-এর বেশির ভাগ পেরিয়ে যায়।' : on[0] ? '<b>কাগজ:</b> α ভারী ও +2e চার্জের। পথের পরমাণুকে তীব্র আয়নিত করে দ্রুত শক্তি হারায়, তাই একটি কাগজেই থেমে যায়।' : 'কোনো বাধা নেই, তিনটিই ডিটেক্টরে পৌঁছাচ্ছে। কোন পাতে কোনটি থামবে? আগে ভাবো, তারপর পাত বসাও।';
+    tasks.forEach(t => { if (t[1]()) t[2] = true; });
+    by('r-tasks').innerHTML = tasks.map(t => `<div class="task ${t[2] ? 'done' : ''}"><i></i><span>${t[0]}</span></div>`).join('');
+  }
+  by('r-plates').querySelectorAll('button').forEach((b, i) => b.onclick = () => { on[i] = !on[i]; upd(); });
+  by('r-play').onclick = () => { run = !run; by('r-play').textContent = run ? 'থামাও' : 'চালাও'; }; by('r-play').textContent = run ? 'থামাও' : 'চালাও';
+  upd(); for (let i = 0; i < 120; i++) step(.04); KS.forEach(k => cnt[k] = 0); chips();
+  window.rayStep = dt => { if (run) step(dt); };
+}
+
+/* ===== Tab 1b: deflection. 5 MeV alpha, 1 MeV beta; paths from the equations ===== */
+{
+  const svg = by('f-svg'), defs = DEFS;
+  E('rect', { width: 360, height: 300, fill: 'url(#bg1)' }, svg);
+  grad(defs, 'metal', [[0, '#f6f9fa'], [.4, '#c3ced3'], [1, '#7c8a91']], { x1: 0, y1: 0, x2: 0, y2: 1 }); grad(defs, 'glass', [[0, '#e9fbf1'], [1, '#bfe6d2']], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  const X0 = 112, L = 150, X1 = X0 + L, XS = 322, YC = 150;
+  const fieldG = E('g', {}, svg), pathG = E('g', {}, svg), partG = E('g', {}, svg);
+  sourceBox(svg, 104, 92, [YC + 5]); T(svg, 40, 222, 'উৎস', { 'font-size': 13.5 });
+  E('path', { d: `M${XS} 46l12 -7v214l-12 7z`, fill: 'url(#glass)', stroke: '#5c8d78', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, svg); T(svg, 322, 284, 'ZnS পর্দা', { 'font-size': 13.5 });
+  const spots = E('g', {}, svg);
+  let kind = 'E', dir = 1, s = .7, u = 0;
+  // offset (px, up positive) at x. Electric: y = qE x²/(2pv), pv: alpha 10 MeV, beta 1.338 MeV. Magnetic: circle R = p/qB, R_alpha/R_beta = 67.9 (alpha drawn 10 times larger).
+  const off = (k, x) => {
+    if (k === 'g' || !s) return 0; const sg = (k === 'a' ? 1 : -1) * dir, z = Math.min(Math.max(x - X0, 0), L), rest = Math.max(0, x - X1);
+    if (kind === 'E') { const d = 50 * s * (k === 'a' ? (2 / 10) / (1 / 1.338) : 1); return sg * (d * z * z / L / L + 2 * d / L * rest); }
+    const R = 258 / s * (k === 'a' ? 67.9 / 10 : 1); return sg * (R - Math.sqrt(R * R - z * z) + rest * L / Math.sqrt(R * R - L * L));
+  };
+  const parts = ['a', 'b', 'g'].flatMap(k => [0, 1, 2].map(i => ({ k, o: i / 3, el: drawParticle(k, partG) })));
+  const place = () => parts.forEach(p => { const sp = { a: .16, b: .34, g: .4 }[p.k], x = 78 + ((u * sp + p.o) % 1) * (XS - 78), y = YC - off(p.k, x), y2 = YC - off(p.k, x + 1); p.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(y2 - y, 1) * 57.3).toFixed(1)})`); });
+  function draw() {
+    fieldG.replaceChildren(); pathG.replaceChildren(); spots.replaceChildren();
+    if (kind === 'E') {
+      [[56, dir > 0 ? '−' : '+'], [232, dir > 0 ? '+' : '−']].forEach(([y, c]) => { E('rect', { x: X0, y, width: L, height: 12, rx: 2, fill: 'url(#metal)', stroke: '#5d6b72', 'stroke-width': 1.5 }, fieldG); for (let i = 0; i < 5; i++) T(fieldG, X0 + 15 + i * 30, y === 56 ? 49 : 260, c, { 'font-size': 17, 'font-weight': 700, style: 'fill:' + (c === '+' ? '#b42318' : '#2463a6') }); });
+      T(fieldG, X0 + L / 2, 28, dir > 0 ? 'ঋণাত্মক পাত' : 'ধনাত্মক পাত', { 'font-size': 13.5 }); T(fieldG, X0 + L / 2, 282, dir > 0 ? 'ধনাত্মক পাত' : 'ঋণাত্মক পাত', { 'font-size': 13.5 });
+      if (s) for (let i = 0; i < 5; i++) { const x = X0 + 15 + i * 30, a = dir > 0 ? 226 : 74, b = dir > 0 ? 74 : 226, h = dir > 0 ? 6 : -6; E('path', { d: `M${x} ${a}V${b}M${x - 3.5} ${b + h}L${x} ${b}L${x + 3.5} ${b + h}`, fill: 'none', stroke: '#8fb3ab', 'stroke-width': .6 + 1.2 * s, opacity: .75 }, fieldG); }
+    } else {
+      E('rect', { x: X0, y: 62, width: L, height: 176, rx: 10, fill: '#e6eef6', stroke: '#8aa3ba', 'stroke-width': 1.5 }, fieldG);
+      if (s) for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) { const x = X0 + 15 + i * 30, y = 77 + j * 29, r = 3 + 3 * s; const g = E('g', { stroke: '#7f9ab3', 'stroke-width': 1.4, fill: 'none' }, fieldG); if (dir > 0) E('path', { d: `M${x - r / 1.4} ${y - r / 1.4}l${r * 1.43} ${r * 1.43}m0 ${-r * 1.43}l${-r * 1.43} ${r * 1.43}` }, g); else { E('circle', { cx: x, cy: y, r }, g); E('circle', { cx: x, cy: y, r: 1.3, fill: '#7f9ab3' }, g); } }
+      T(fieldG, X0 + L / 2, 50, 'চৌম্বক ক্ষেত্র', { 'font-size': 13.5 }); T(fieldG, X0 + L / 2, 258, dir > 0 ? '× : ছবির ভেতরের দিকে' : '• : ছবি থেকে বাইরের দিকে', { 'font-size': 13.5 });
+    }
+    ['g', 'a', 'b'].forEach(k => { let d = ''; for (let x = 76; x <= XS; x += 3) d += (d ? 'L' : 'M') + x + ' ' + (YC - off(k, x)).toFixed(2); E('path', { d, fill: 'none', stroke: COL[k], 'stroke-width': 1.8, opacity: .55, 'stroke-dasharray': k === 'g' ? '6 4' : 'none' }, pathG); const y = YC - off(k, XS + 6); E('ellipse', { cx: XS + 6, cy: y, rx: 4, ry: 6, fill: COL[k], opacity: .8 }, spots); });
+    const ys = ['a', 'g', 'b'].map(k => [k, YC - off(k, XS + 6)]).sort((p, q) => p[1] - q[1]); if (!s) T(spots, 345, 145, 'αβγ', { 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' });
+    else { const mid = ys[1][1]; ys[0][1] = Math.min(ys[0][1], mid - 17); ys[2][1] = Math.max(ys[2][1], mid + 17); ys.forEach(([k, y]) => T(spots, 347, y + 5, { a: 'α', b: 'β', g: 'γ' }[k], { 'font-size': 17, 'font-weight': 700, style: 'fill:' + COL[k] })); }
+    by('f-v').textContent = bn(Math.round(s * 100)) + '%'; place();
+    by('f-why').innerHTML = !s ? 'ক্ষেত্র নেই, তাই তিনটিই সোজা যাচ্ছে। এবার ক্ষেত্রের মান বাড়াও।' : kind === 'E' ? '<b>α</b> ধনাত্মক, তাই ঋণাত্মক পাতের দিকে; <b>β</b> ঋণাত্মক, তাই ধনাত্মক পাতের দিকে বাঁকে। <b>γ</b>-এর চার্জ নেই, সোজা যায়। α-এর চার্জ দ্বিগুণ হলেও ভর অনেক বেশি, তাই বাঁকে কম।' : 'চলমান চার্জে চৌম্বক বল কাজ করে। <b>α</b> ও <b>β</b>-এর চার্জ বিপরীত, তাই বাঁকেও উল্টো দিকে; <b>γ</b> সোজা যায়। <span class="lbl">আসলে β বাঁকে α-এর প্রায় ৭০ গুণ বেশি; দেখার সুবিধায় α-এর বাঁক ১০ গুণ বড় করে আঁকা।</span>';
+  }
+  const setK = seg('f-kind', 'v', v => { kind = v; draw(); }); setK('E');
+  by('f-s').oninput = e => { s = e.target.value / 100; draw(); }; by('f-rev').onclick = () => { dir = -dir; draw(); };
+  u = 1.3; draw();
+  let mode = 'wall'; const setM = seg('r-mode', 'v', v => { mode = v; by('r-wall').hidden = v !== 'wall'; by('r-field').hidden = v === 'wall'; }); setM('wall');
+  loops.rays = dt => { if (mode === 'wall') rayStep(dt); else if (!reduced) { u += dt; place(); } };
+}
+
+/* ===== Tab 2: half-life ===== */
+{
+  const svg = by('h-svg'), defs = DEFS, N0 = 200;
+  ball(defs, 'par', '#ffe3a3', '#e39a2a', '#a8660c'); ball(defs, 'dau', '#eef3f7', '#9fb2c2', '#6d8294');
+  grad(defs, 'jar', [[0, '#ffffff', .9], [.12, '#d9ebf0', .55], [.5, '#f4fafb', .35], [.9, '#cfe3e9', .6], [1, '#a9c6cf', .8]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  E('rect', { width: 360, height: 396, fill: 'url(#bg1)' }, svg);
+  E('ellipse', { cx: 180, cy: 199, rx: 160, ry: 8, fill: '#12302c', opacity: .12 }, svg);
+  E('path', { d: 'M22 42Q22 30 34 30H326Q338 30 338 42V182Q338 197 322 197H38Q22 197 22 182Z', fill: '#f7fbfc' }, svg);
+  const R = [], at = E('g', {}, svg), fxG = E('g', {}, svg);
+  for (let j = 0; j < 10; j++) for (let i = 0; i < 20; i++) { const x = 37 + i * 15.05, y = 47 + j * 15; R.push({ x, y, el: E('circle', { cx: x, cy: y, r: 6.7, fill: 'url(#par)', stroke: '#a4690f', 'stroke-width': .8 }, at) }); }
+  E('path', { d: 'M22 42Q22 30 34 30H326Q338 30 338 42V182Q338 197 322 197H38Q22 197 22 182Z', fill: 'url(#jar)', 'fill-opacity': .35, stroke: '#7ba2ae', 'stroke-width': 2.2 }, svg);
+  E('path', { d: 'M26 46V176', stroke: '#fff', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: .8 }, svg);
+  E('rect', { x: 14, y: 16, width: 332, height: 15, rx: 4, fill: 'url(#metal)', stroke: '#5d6b72', 'stroke-width': 1.5 }, svg);
+  E('circle', { cx: 80, cy: 216, r: 6, fill: 'url(#par)', stroke: '#a4690f', 'stroke-width': .8 }, svg); T(svg, 91, 221, 'আদি নিউক্লিয়াস', { 'text-anchor': 'start', 'font-size': 13.5 });
+  E('circle', { cx: 215, cy: 216, r: 6, fill: 'url(#dau)', stroke: '#5d7181', 'stroke-width': .8 }, svg); T(svg, 226, 221, 'নতুন নিউক্লিয়াস', { 'text-anchor': 'start', 'font-size': 13.5 });
+  const GX = 50, GW = 292, GY = 240, GH = 112, px = t => GX + t / 5 * GW, py = f => GY + (1 - f) * GH;
+  E('rect', { x: GX, y: GY, width: GW, height: GH, fill: '#fff', stroke: '#c9dad6' }, svg);
+  [[1, '১০০%'], [.5, '৫০%'], [.25, '২৫%'], [0, '০']].forEach(([f, l]) => { if (f && f < 1) E('path', { d: `M${GX} ${py(f)}h${GW}`, stroke: '#dbe7e4', 'stroke-width': 1 }, svg); T(svg, GX - 5, py(f) + 5, l, { 'text-anchor': 'end', 'font-size': 13 }); });
+  for (let i = 0; i <= 5; i++) { if (i && i < 5) E('path', { d: `M${px(i)} ${GY}v${GH}`, stroke: '#dbe7e4' }, svg); T(svg, px(i), GY + GH + 17, bn(i), { 'font-size': 13 }); }
+  T(svg, GX + GW / 2, 389, 'পার হওয়া অর্ধায়ুর সংখ্যা', { 'font-size': 13.5 });
+  let d = ''; for (let t = 0; t <= 5.001; t += .05) d += (d ? 'L' : 'M') + px(t).toFixed(1) + ' ' + py(2 ** -t).toFixed(1); E('path', { d, fill: 'none', stroke: '#0f766e', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, svg);
+  T(svg, px(2.25), py(.84), 'ড্যাশ রেখা: সূত্রের হিসাব', { 'font-size': 13, 'text-anchor': 'start', style: 'fill:#0f766e' }); T(svg, px(2.25), py(.84) + 19, 'মোটা রেখা: পাত্রের গণনা', { 'font-size': 13, 'text-anchor': 'start', style: 'fill:#a8660c' });
+  const line = E('path', { fill: 'none', stroke: '#d08a1e', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, svg), dot = E('circle', { r: 5, fill: '#d08a1e', stroke: '#fff', 'stroke-width': 2 }, svg);
+  const EL = [['একটি মৌল (বইয়ের উদাহরণ), অর্ধায়ু ১০০ বছর', 100, 'বছর', 0], ['আয়োডিন ¹³¹I, অর্ধায়ু ৮ দিন', 8, 'দিন', 1], ['রেডন ²²²Rn, অর্ধায়ু ৩.৮ দিন', 3.8, 'দিন', 1], ['কার্বন ¹⁴C, অর্ধায়ু ৫৭৩০ বছর', 5730, 'বছর', 0]];
+  by('h-el').innerHTML = EL.map((e, i) => `<option value="${i}">${e[0]}</option>`).join('');
+  let t = 0, target = 0, play = false, el = EL[0], pts = [], pick = -1; const RATE = 1 / 4;
+  const flash = r => { if (reduced || fxG.childNodes.length > 24) return; const c = E('circle', { cx: r.x, cy: r.y, r: 6, fill: 'none', stroke: '#c0392b', 'stroke-width': 2 }, fxG); const a = Math.random() * 6.28, p = E('circle', { cx: r.x, cy: r.y, r: 2.4, fill: '#2463a6' }, fxG); const an = c.animate([{ r: '6px', opacity: 1 }, { r: '15px', opacity: 0 }], 500); p.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * 32}px,${Math.sin(a) * 32}px)`, opacity: 0 }], 520); an.onfinish = () => { c.remove(); p.remove(); }; };
+  const left = () => R.filter(r => r.td > t).length;
+  function show() {
+    const n = left(), f = 2 ** -t, yr = t * el[1];
+    R.forEach(r => { const g = r.td <= t; if (g !== r.g) { r.g = g; r.el.setAttribute('fill', g ? 'url(#dau)' : 'url(#par)'); r.el.setAttribute('stroke', g ? '#5d7181' : '#a4690f'); if (g && t) flash(r); } });
+    let q = `M${px(0)} ${py(1)}`; pts.forEach(p => q += `L${px(p[0]).toFixed(1)} ${py(p[1]).toFixed(1)}`); line.setAttribute('d', q); dot.setAttribute('cx', px(t)); dot.setAttribute('cy', py(n / N0));
+    by('h-t').textContent = `${fx(yr, el[3])} ${el[2]} (${fx(t, 1)} অর্ধায়ু)`; by('h-n').textContent = `${bn(n)}/${bn(N0)}`;
+    by('h-m').textContent = bn(Math.round(1000 * f)) + ' g'; by('h-b1').style.width = by('h-b2').style.width = 100 * f + '%';
+    by('h-why').innerHTML = t < .05 ? 'শুরুতে ১ kg-র পুরোটাই আদি মৌল। “চালাও” চাপলে নিউক্লিয়াসগুলো এলোমেলোভাবে ক্ষয় হতে থাকবে।' : 'কোন নিউক্লিয়াসটি কখন ভাঙবে বলা যায় না, কিন্তু প্রতি অর্ধায়ুতে <b>অবশিষ্টের প্রায় অর্ধেক</b> ভাঙে। ভাঙা নিউক্লিয়াস উধাও হয় না, নতুন নিউক্লিয়াস হয়ে পাত্রেই থাকে; তাই মোট ভর প্রায় একই।';
+    by('h-play').textContent = play && target === 5 ? 'থামাও' : t >= 5 ? 'শেষ' : 'চালাও';
+  }
+  function reset() { t = 0; play = false; target = 0; pts = []; fxG.replaceChildren(); R.forEach(r => { r.td = -Math.log2(1 - Math.random()); r.g = null; }); show(); }
+  function adv(dt) { t = Math.min(target, t + dt); pts.push([t, left() / N0]); if (t >= target) { play = false; if (pick >= 0 && t >= 2) answer(); } show(); }
+  const go = to => { target = Math.min(5, to); if (target <= t) return; play = true; if (reduced) while (play) adv(.05); else show(); };
+  function answer() { const a = by('h-ans'), n = left(); a.hidden = false; a.innerHTML = (pick === 1 ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + `প্রথম অর্ধায়ুতে থাকে ১/২, দ্বিতীয়টিতে তার অর্ধেক অর্থাৎ ১/৪। পাত্রে গুনে পাওয়া গেল ${bn(N0)}টির মধ্যে ${bn(n)}টি; ক্ষয় এলোমেলো বলে হিসাবের ৫০টির কাছাকাছি হয়, হুবহু সমান নাও হতে পারে।`; pick = -1; }
+  by('h-play').onclick = () => { if (play && target === 5) { play = false; show(); } else go(5); };
+  by('h-one').onclick = () => go(Math.floor(t + 1e-6) + 1); by('h-reset').onclick = reset;
+  by('h-el').onchange = e => { el = EL[e.target.value]; reset(); };
+  by('h-pred').querySelectorAll('.btn').forEach((b, i, all) => b.onclick = () => { all.forEach(x => x.setAttribute('aria-pressed', x === b)); reset(); pick = i; by('h-ans').hidden = true; go(2); });
+  loops.half = dt => { if (play) adv(dt * RATE); };
+  reset();
+}
+
+/* ===== Tab 3: sampling and noise ===== */
+{
+  const sig = x => 3.6 + 2 * Math.sin(2 * Math.PI * x + .3) + 1.0 * Math.sin(6 * Math.PI * x + .8) + .4 * Math.sin(10 * Math.PI * x);
+  const scope = (svg, h) => {
+    const defs = DEFS, id = svg.id; grad(defs, id + 'c', [[0, '#f4f1ea'], [1, '#d3cdc0']], { x1: 0, y1: 0, x2: 0, y2: 1 }); ball(defs, id + 'k', '#8b9aa0', '#55656c', '#36444a');
+    E('rect', { width: 360, height: h, fill: 'url(#bg1)' }, svg); E('rect', { x: 5, y: 5, width: 350, height: h - 12, rx: 13, fill: `url(#${id}c)`, stroke: '#9b927f', 'stroke-width': 1.8 }, svg); E('path', { d: `M18 8H342`, stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .8 }, svg);
+  };
+  const screen = (svg, x, y, w, h) => { E('rect', { x: x - 3, y: y - 3, width: w + 6, height: h + 6, rx: 6, fill: '#8f9a97' }, svg); E('rect', { x, y, width: w, height: h, rx: 4, fill: '#f3fbf6', stroke: '#6d7a76' }, svg); };
+  const svg = by('d-svg'); scope(svg, 292);
+  const X = 38, W = 304, Y = 20, H = 208, px = u => X + u * W, py = v => Y + H - 8 - v / 7.5 * (H - 16);
+  screen(svg, X, Y, W, H); for (let v = 0; v <= 7; v++) { E('path', { d: `M${X} ${py(v)}h${W}`, stroke: '#d3e6dc', 'stroke-width': 1 }, svg); T(svg, 27, py(v) + 5, bn(v), { 'font-size': 13 }); }
+  T(svg, 54, 247, 'ভোল্টেজ (V)', { 'font-size': 13 }); T(svg, 305, 247, 'সময় →', { 'font-size': 13 });
+  E('path', { d: 'M22 268h20', stroke: '#c0392b', 'stroke-width': 3 }, svg); T(svg, 47, 273, 'অ্যানালগ', { 'text-anchor': 'start', 'font-size': 13.5 }); E('path', { d: 'M118 272h8v-8h10v8h6', stroke: '#0f766e', 'stroke-width': 2.6, fill: 'none' }, svg); T(svg, 147, 273, 'ডিজিটাল থেকে ফেরানো', { 'text-anchor': 'start', 'font-size': 13.5 });
+  [[312, 40], [338, 75]].forEach(([x, a]) => { E('circle', { cx: x, cy: 267, r: 10, fill: 'url(#d-svgk)', stroke: '#2c393e' }, svg); E('path', { d: `M${x} 267l${7 * Math.cos(-a / 57.3)} ${7 * Math.sin(-a / 57.3)}`, stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round' }, svg); });
+  const g = E('g', {}, svg); let n = 8, b = 3, sel = 2;
+  const code = v => Math.max(0, Math.min(2 ** b - 1, Math.round(v / (8 / 2 ** b))));
+  function draw() {
+    g.replaceChildren(); const st = 8 / 2 ** b, S = [...Array(n)].map((_, i) => { const u = i / n, v = sig(u), c = code(v); return { u, v, c, r: c * st }; }); sel = Math.min(sel, n - 1);
+    let d = `M${px(0)} ${py(S[0].r)}`; S.forEach((q, i) => d += `V${py(q.r).toFixed(1)}H${px((i + 1) / n).toFixed(1)}`);
+    E('path', { d: d + `V${py(0)}H${px(0)}Z`, fill: '#0f766e', opacity: .1 }, g); E('path', { d, fill: 'none', stroke: '#0f766e', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);
+    let a = '', err = 0; for (let i = 0; i <= 300; i++) { const u = i / 300, v = sig(u); a += (i ? 'L' : 'M') + px(u).toFixed(1) + ' ' + py(v).toFixed(1); err += Math.abs(v - S[Math.min(n - 1, Math.floor(u * n + 1e-9))].r) / 301; } E('path', { d: a, fill: 'none', stroke: '#c0392b', 'stroke-width': 2.6 }, g);
+    S.forEach((q, i) => { E('circle', { cx: px(q.u), cy: py(q.v), r: i === sel ? 6.5 : 4, fill: i === sel ? '#f4c927' : '#fff', stroke: '#8e2a1f', 'stroke-width': 2 }, g); });
+    const q = S[sel]; E('path', { d: `M${px(q.u)} ${py(q.v) + 7}V${py(0)}`, stroke: '#8e2a1f', 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }, g);
+    by('d-nv').textContent = bn(n) + ' বার'; by('d-tape').innerHTML = S.map((s, i) => `<button class="${i === sel ? 'on' : ''}" data-i="${i}" aria-label="মাপ ${bn(i + 1)}">${s.c.toString(2).padStart(b, '0')}</button>`).join('');
+    by('d-tape').querySelectorAll('button').forEach(e => e.onclick = () => { sel = +e.dataset.i; draw(); });
+    by('d-why').innerHTML = `<b>${bn(sel + 1)} নম্বর মাপ:</b> মান ${fx(q.v, 2)} V → সবচেয়ে কাছের ধাপ ${fx(q.r, b > 3 ? 1 : 0)} V → <b>${q.c.toString(2).padStart(b, '0')}</b><br>আসলটির সঙ্গে গড় অমিল <b class="val">${fx(err, 2)} V</b>। ` + (err > .5 ? 'দুই মাপের মাঝের ওঠানামা হারিয়ে যাচ্ছে। আরও ঘন ঘন মেপে দেখো।' : b < 3 ? 'ধাপ মাত্র চারটি, তাই মান মোটা দাগে লেখা হচ্ছে। অঙ্ক বাড়িয়ে দেখো।' : 'ঘন ঘন মাপা ও সূক্ষ্ম ধাপের জন্য সিঁড়িটি ঢেউয়ের কাছাকাছি এসেছে।');
+  }
+  svg.addEventListener('click', e => { const r = svg.getBoundingClientRect(), u = ((e.clientX - r.left) / r.width * 360 - X) / W; sel = Math.max(0, Math.min(n - 1, Math.round(u * n))); draw(); });
+  by('d-n').oninput = e => { n = +e.target.value; draw(); }; const sb = seg('d-bits', 'b', v => { b = +v; draw(); }); sb(3); draw();
+
+  const nv = by('n-svg'); scope(nv, 372);
+  const RND = (() => { let s = 7; return () => (s = s * 16807 % 2147483647) / 2147483647; })(), nz = [...Array(261)].map(() => RND() * 2 - 1), BITS = [1, 0, 1, 1, 0, 0, 1, 0], P1 = 30, P2 = 176, PH = 112, vy = (p, v) => p + PH - 20 - v / 5 * (PH - 44);
+  [[P1, 'অ্যানালগ: যা পৌঁছাল'], [P2, 'ডিজিটাল: যা পৌঁছাল']].forEach(([p, l]) => { T(nv, 40, p - 8, l, { 'text-anchor': 'start', 'font-size': 13.5, 'font-weight': 700 }); screen(nv, X, p, W, PH); [0, 5].forEach(v => { E('path', { d: `M${X} ${vy(p, v)}h${W}`, stroke: '#d3e6dc' }, nv); T(nv, 25, vy(p, v) + 5, bn(v) + ' V', { 'font-size': 13 }); }); });
+  E('path', { d: `M${X} ${vy(P2, 2.5)}h${W}`, stroke: '#b45309', 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }, nv); T(nv, 24, vy(P2, 2.5) + 5, '২.৫', { 'font-size': 13, style: 'fill:#b45309' });
+  T(nv, 40, 312, 'গ্রাহক যা পড়ল (কমলা রেখার ওপরে ১, নিচে ০)', { 'text-anchor': 'start', 'font-size': 13.5 });
+  const ng = E('g', {}, nv);
+  function noise() {
+    const A = by('n-a').value / 10; ng.replaceChildren(); const as = u => 2.5 + 1.5 * Math.sin(2 * Math.PI * u * 1.5) + .8 * Math.sin(2 * Math.PI * u * 4);
+    let c = '', d = '', o = '', w = 0; const lim = v => Math.max(-1.35, Math.min(6.6, v));
+    for (let i = 0; i <= 260; i++) { const u = i / 260, x = px(u).toFixed(1), z = nz[i] * A; o += (i ? 'L' : 'M') + x + ' ' + vy(P1, as(u)).toFixed(1); c += (i ? 'L' : 'M') + x + ' ' + vy(P1, lim(as(u) + z)).toFixed(1); d += (i ? 'L' : 'M') + x + ' ' + vy(P2, lim(BITS[Math.min(7, Math.floor(u * 8))] * 5 + z)).toFixed(1); w += Math.abs(z) / 261; }
+    E('path', { d: c, fill: 'none', stroke: '#c0392b', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, ng); E('path', { d: o, fill: 'none', stroke: '#12302c', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', opacity: .65 }, ng); E('path', { d, fill: 'none', stroke: '#0f766e', 'stroke-width': 1.7, 'stroke-linejoin': 'round' }, ng);
+    let bad = 0; BITS.forEach((k, i) => { const z = nz[16 + i * 32.5 | 0] * A, r = k * 5 + z > 2.5 ? 1 : 0, x = px(i / 8) + 3; if (r !== k) bad++; E('circle', { cx: px((16 + i * 32.5 | 0) / 260), cy: vy(P2, lim(k * 5 + z)), r: 4, fill: '#f4c927', stroke: '#12302c', 'stroke-width': 1.4 }, ng); E('rect', { x, y: 322, width: 32, height: 28, rx: 6, fill: r === k ? '#e8f6ec' : '#fdecea', stroke: r === k ? '#15803d' : '#b42318', 'stroke-width': 1.6 }, ng); T(ng, x + 16, 342, r, { 'font-size': 16, 'font-weight': 700 }); });
+    by('n-v').textContent = '±' + fx(A, 1) + ' V';
+    by('n-why').innerHTML = !A ? 'নয়েজ নেই, দুটিই নিখুঁত। এবার নয়েজ বাড়াও।' : `<b>অ্যানালগ:</b> মান গড়ে ${fx(w, 2)} V সরে গেছে; কোনটুকু আসল আর কোনটুকু নয়েজ, বোঝার উপায় নেই।<br><b>ডিজিটাল:</b> ` + (bad ? `নয়েজ ২.৫ V সীমা পেরিয়ে যাওয়ায় ${bn(bad)}টি অঙ্ক ভুল পড়া হয়েছে। খুব বেশি নয়েজে ডিজিটালও ভুল করে।` : `৮টি অঙ্কই ঠিক পড়া গেছে${A > 2.5 ? ', তবে নয়েজ ২.৫ V পেরোনোয় এখন ভুলের ঝুঁকি আছে' : ', কারণ নয়েজ ২.৫ V সীমা পেরোতে পারেনি'}।`);
+  }
+  by('n-a').oninput = noise; noise();
+  const sm = seg('d-mode', 'v', v => { by('d-samp').hidden = v !== 'samp'; by('d-noise').hidden = v === 'samp'; }); sm('samp');
+}
+
+/* ===== Tab 4: silicon lattice ===== */
+{
+  const svg = by('s-svg'), defs = DEFS;
+  ball(defs, 'si', '#f3f8f7', '#a9c1bc', '#6f8f89'); ball(defs, 'ph', '#ffe0b0', '#e08a2c', '#a4570c'); ball(defs, 'bo', '#ead9fa', '#a071cf', '#6b3f9b'); ball(defs, 'el', '#d6eaff', '#3f86d0', '#1b5593');
+  grad(defs, 'bat', [[0, '#5a6a72'], [.3, '#93a4ac'], [1, '#36444b']], { x1: 0, y1: 0, x2: 0, y2: 1 }); grad(defs, 'cu', [[0, '#f0b487'], [.4, '#d07e42'], [1, '#96501f']], { x1: 0, y1: 0, x2: 0, y2: 1 }); grad(defs, 'slab', [[0, '#f7fbfb'], [1, '#dfeae9']]);
+  const CX = 5, CY = 4, DX = 60, DY = 54, X0 = 60, Y0 = 40, L = 30, RR = 330, TP = 12, BT = 232;
+  E('rect', { width: 360, height: 362, fill: 'url(#bg1)' }, svg);
+  // wires, then crystal block with end contacts
+  E('path', { d: 'M18 122H12V318H72M342 122H348V318H232', fill: 'none', stroke: '#8a4a1d', 'stroke-width': 5, 'stroke-linejoin': 'round' }, svg); E('path', { d: 'M18 122H12V318H72M342 122H348V318H232', fill: 'none', stroke: '#d98a50', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, svg);
+  E('path', { d: 'M160 318H190', stroke: '#8a4a1d', 'stroke-width': 5 }, svg); E('path', { d: 'M160 318H190', stroke: '#d98a50', 'stroke-width': 2.4 }, svg);
+  E('path', { d: `M${L} ${BT}l6 9H${RR - 6}l6 -9z`, fill: '#b3c6c3', stroke: '#6f8f89', 'stroke-width': 1.2 }, svg); E('rect', { x: L, y: TP, width: RR - L, height: BT - TP, rx: 4, fill: 'url(#slab)', stroke: '#6f8f89', 'stroke-width': 1.8 }, svg);
+  E('rect', { x: 18, y: TP + 4, width: 12, height: BT - TP - 8, rx: 2, fill: 'url(#cu)', stroke: '#8a4a1d' }, svg); E('rect', { x: 330, y: TP + 4, width: 12, height: BT - TP - 8, rx: 2, fill: 'url(#cu)', stroke: '#8a4a1d' }, svg);
+  // battery and switch state
+  const bg = E('g', {}, svg); E('ellipse', { cx: 116, cy: 338, rx: 46, ry: 4, fill: '#12302c', opacity: .14 }, bg); E('rect', { x: 72, y: 303, width: 6, height: 30, rx: 2, fill: '#aeb9be', stroke: '#5d6b72' }, bg); E('rect', { x: 78, y: 300, width: 76, height: 36, rx: 5, fill: 'url(#bat)', stroke: '#2c393e', 'stroke-width': 1.5 }, bg); E('rect', { x: 128, y: 300, width: 26, height: 36, fill: 'url(#cu)', stroke: '#8a4a1d' }, bg); E('rect', { x: 154, y: 310, width: 7, height: 16, rx: 2, fill: '#d5dde0', stroke: '#5d6b72' }, bg);
+  T(bg, 92, 324, '−', { 'font-size': 20, 'font-weight': 700, style: 'fill:#fff' }); T(bg, 141, 324, '+', { 'font-size': 19, 'font-weight': 700, style: 'fill:#fff' });
+  // ammeter: 0..10, needle -60..60 degrees
+  const am = E('g', { transform: 'translate(211 312)' }, svg); E('circle', { r: 31, fill: 'url(#metal)', stroke: '#5d6b72', 'stroke-width': 1.5 }, am); E('circle', { r: 25.5, fill: '#fffdf6', stroke: '#8b989e' }, am);
+  for (let i = 0; i <= 10; i++) { const a = (-60 + i * 12 - 90) / 57.2958, r = i % 5 ? 18.5 : 16; E('path', { d: `M${r * Math.cos(a)} ${r * Math.sin(a) + 6}L${22 * Math.cos(a)} ${22 * Math.sin(a) + 6}`, stroke: '#12302c', 'stroke-width': i % 5 ? 1 : 1.8 }, am); }
+  const nd = E('path', { d: 'M0 6V-14', stroke: '#b42318', 'stroke-width': 2, 'stroke-linecap': 'round' }, am); E('circle', { cy: 6, r: 3, fill: '#36444b' }, am); T(am, 0, 22, 'A', { 'font-size': 13, 'font-weight': 700 });
+  const amT = T(svg, 295, 285, '', { 'font-size': 13.5 }), sgn = [T(svg, 26, 260, '', { 'font-size': 19, 'font-weight': 700, style: 'fill:#2463a6' }), T(svg, 334, 260, '', { 'font-size': 19, 'font-weight': 700, style: 'fill:#b42318' })];
+  const key = E('g', {}, svg); E('circle', { cx: 56, cy: 256, r: 4.6, fill: 'url(#el)', stroke: '#1b5593' }, key); T(key, 66, 261, 'মুক্ত ইলেকট্রন', { 'text-anchor': 'start', 'font-size': 13.5 }); E('circle', { cx: 191, cy: 256, r: 5.5, fill: '#fff', stroke: '#b42318', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, key); T(key, 202, 261, 'হোল', { 'text-anchor': 'start', 'font-size': 13.5 });
+  const bondG = E('g', {}, svg), atomG = E('g', {}, svg), movG = E('g', {}, svg);
+  const A = [], B = [], ax = i => X0 + i * DX, ay = j => Y0 + j * DY;
+  for (let j = 0; j < CY; j++) for (let i = 0; i < CX; i++) A.push({ i, j, x: ax(i), y: ay(j), dop: false });
+  const addB = (x1, y1, x2, y2, as) => { const v = x1 === x2, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; E('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: '#c3d5d1', 'stroke-width': 11, 'stroke-linecap': 'round' }, bondG); const q = [[-4.5, 0], [4.5, 0]].map(p => { const [x, y] = v ? [mx, my + p[0]] : [mx + p[0], my]; return { x, y, el: E('circle', { cx: x, cy: y, r: 3.2, fill: '#4f7f9f', stroke: '#2e5670', 'stroke-width': .8 }, bondG) }; }); B.push({ x: q[0].x, y: q[0].y, mx, my, e: q, as, hole: false }); };
+  A.forEach((a, k) => { if (a.i < CX - 1) addB(a.x, a.y, a.x + DX, a.y, [k, k + 1]); if (a.j < CY - 1) addB(a.x, a.y, a.x, a.y + DY, [k, k + CX]); });
+  A.forEach(a => { [[a.i === 0, L - a.x + 3, 0], [a.i === CX - 1, RR - a.x - 3, 0], [a.j === 0, 0, TP - a.y + 4], [a.j === CY - 1, 0, BT - a.y - 4]].forEach(([c, dx, dy]) => { if (c) E('path', { d: `M${a.x} ${a.y}l${dx} ${dy}`, stroke: '#c3d5d1', 'stroke-width': 11 }, bondG); }); });
+  A.forEach((a, k) => { a.g = E('g', { class: 'atom', transform: `translate(${a.x} ${a.y})`, tabindex: 0, role: 'button' }, atomG); E('rect', { x: -22, y: -22, width: 44, height: 44, fill: 'transparent' }, a.g); a.c = E('circle', { r: 15, fill: 'url(#si)', stroke: '#55756f', 'stroke-width': 1.5 }, a.g); a.t = T(a.g, 0, 5, 'Si', { 'font-size': 14, 'font-weight': 700 }); a.q = E('g', { transform: 'translate(12 -12)', visibility: 'hidden' }, a.g); a.qc = E('circle', { r: 7.5, stroke: '#fff', 'stroke-width': 1.2 }, a.q); a.qt = T(a.q, 0, 4.8, '', { 'font-size': 14, 'font-weight': 700, style: 'fill:#fff' }); a.g.onclick = () => tap(k); a.g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(k); } }; });
+  let mode = 'i', bat = false, temp = 20, run = !reduced, free = [], holes = [], now = 0, needle = 0;
+  const mkE = (x, y, home) => { const f = { x, y, vx: 0, vy: 0, home, el: E('circle', { r: 4.6, fill: 'url(#el)', stroke: '#1b5593', 'stroke-width': 1 }, movG) }; free.push(f); return f; };
+  const mkH = (b, home) => { const h = { b, home, wait: .8 + Math.random(), mv: 0, el: E('circle', { r: 5.5, fill: '#fff', stroke: '#b42318', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, movG) }; B[b].hole = true; holes.push(h); return h; };
+  const bondsOf = k => B.map((b, i) => i).filter(i => B[i].as.includes(k));
+  function clear() { A.forEach(a => { a.dop = false; }); B.forEach(b => b.hole = false); free.forEach(f => f.el.remove()); holes.forEach(h => { h.el.remove(); h.me?.remove(); }); free = []; holes = []; }
+  function thermal() { const n = (temp - 20) / 20; while (free.length > n) { free.pop().el.remove(); const h = holes.pop(); h.el.remove(); h.me?.remove(); B[h.b].hole = false; } const seat = [12, 5, 20, 26]; while (free.length < n) { const s = seat[free.length], b = B[s].hole ? B.findIndex(q => !q.hole) : s; mkH(b, -1); mkE(B[b].mx + 10, B[b].my + 14, -1); } }
+  function tap(k) {
+    if (mode === 'i') return; const a = A[k];
+    if (!a.dop) { if (A.filter(q => q.dop).length >= 5) return paint(); a.dop = true; if (mode === 'n') mkE(a.x + 14, a.y + 14, k); else { const b = bondsOf(k).find(i => !B[i].hole); mkH(b ?? 0, k); } }
+    else { a.dop = false; if (mode === 'n') { const i = free.findIndex(f => f.home === k); free[i].el.remove(); free.splice(i, 1); } else { const i = holes.findIndex(h => h.home === k); const h = holes[i]; h.el.remove(); h.me?.remove(); B[h.b].hole = false; holes.splice(i, 1); } }
+    paint();
+  }
+  const amps = () => bat ? (mode === 'i' ? free.length * .5 : (free.length + holes.length) * 2) : 0;
+  function paint() {
+    A.forEach((a, k) => { a.c.setAttribute('fill', a.dop ? (mode === 'n' ? 'url(#ph)' : 'url(#bo)') : 'url(#si)'); a.c.setAttribute('stroke', a.dop ? (mode === 'n' ? '#8a4a0b' : '#5a3286') : '#55756f'); a.t.textContent = a.dop ? (mode === 'n' ? 'P' : 'B') : 'Si'; a.g.setAttribute('aria-label', a.dop ? (mode === 'n' ? 'ফসফরাস' : 'বোরন') : 'সিলিকন'); let ion = 0; if (a.dop) { if (mode === 'n') { const f = free.find(q => q.home === k); ion = f && Math.hypot(f.x - a.x, f.y - a.y) > 30 ? 1 : 0; } else { const h = holes.find(q => q.home === k); ion = h && !B[h.b].as.includes(k) ? -1 : 0; } } a.q.setAttribute('visibility', ion ? 'visible' : 'hidden'); a.qc.setAttribute('fill', ion > 0 ? '#b42318' : '#2463a6'); a.qt.textContent = ion > 0 ? '+' : '−'; });
+    B.forEach(b => b.e[1].el.setAttribute('visibility', b.hole ? 'hidden' : 'visible'));
+    free.forEach(f => { f.el.setAttribute('cx', f.x); f.el.setAttribute('cy', f.y); }); holes.forEach(h => { const e = B[h.mv > .5 ? h.to : h.b].e[1]; h.el.setAttribute('cx', e.x); h.el.setAttribute('cy', e.y); });
+    if (reduced || !run) needle = amps(); nd.setAttribute('transform', `rotate(${-60 + needle * 12} 0 6)`); amT.textContent = 'প্রবাহ: ' + fx(amps(), mode === 'i' ? 1 : 0) + ' দাগ'; sgn[0].textContent = bat ? '−' : ''; sgn[1].textContent = bat ? '+' : '';
+  }
+  function text() {
+    const n = A.filter(a => a.dop).length, nT = free.length;
+    by('s-temp').style.display = mode === 'i' ? '' : 'none'; by('s-tv').textContent = bn(temp) + ' °C';
+    by('s-hint').textContent = mode === 'i' ? 'তাপমাত্রা বাড়াও, ব্যাটারি চালু করো, অ্যামিটার দেখো।' : `সিলিকন পরমাণুতে চাপ দিলে সেখানে ${mode === 'n' ? 'ফসফরাস (P)' : 'বোরন (B)'} বসবে। সর্বোচ্চ ৫টি।`;
+    by('s-bat').textContent = bat ? 'ব্যাটারি বন্ধ করো' : 'ব্যাটারি চালু করো'; by('s-play').textContent = run ? 'থামাও' : 'চালাও';
+    by('s-why').innerHTML = mode === 'i' ? (nT ? `<b>তাপে মুক্ত হয়েছে ${bn(nT)}টি ইলেকট্রন,</b> পেছনে রেখে গেছে সমান সংখ্যক হোল। বাহক বেড়েছে, তাই রোধ কমেছে। তবু প্রবাহ সামান্য।` : '<b>সব ইলেকট্রন বন্ধনে আটকে।</b> প্রতিটি Si চার প্রতিবেশীর সঙ্গে দুটি করে ইলেকট্রন ভাগ করেছে, মোট আটটি। প্রবাহ বহনের মতো মুক্ত বাহক প্রায় নেই।')
+      : !n ? (mode === 'n' ? 'ফসফরাসের শেষ কক্ষপথে ৫টি ইলেকট্রন, বন্ধনে লাগে ৪টি। বাকি একটির কী হবে? একটি পরমাণু বদলে দেখো।' : 'বোরনের শেষ কক্ষপথে ৩টি ইলেকট্রন, বন্ধনে লাগে ৪টি। ঘাটতিটুকু কী করবে? একটি পরমাণু বদলে দেখো।')
+      : mode === 'n' ? `<b>n ধরন:</b> ${bn(n)}টি P থেকে ${bn(n)}টি মুক্ত ইলেকট্রন। ইলেকট্রন সরে গেলে P হয় পজিটিভ আয়ন, তাই পুরো কেলাসের মোট চার্জ শূন্য।${bat ? ' ইলেকট্রন চলছে ব্যাটারির <b>+</b> প্রান্তের দিকে।' : ''}`
+      : `<b>p ধরন:</b> ${bn(n)}টি B থেকে ${bn(n)}টি হোল। পাশের ইলেকট্রন এসে হোল ভরাট করলে হোলটি উল্টো দিকে সরে, আর B হয় নেগেটিভ আয়ন। মোট চার্জ শূন্য।${bat ? ' হোল চলছে ব্যাটারির <b>−</b> প্রান্তের দিকে।' : ''}`;
+  }
+  loops.semi = dt => {
+    if (!run) return; now += dt;
+    free.forEach(f => { f.vx += (Math.random() - .5) * 900 * dt - f.vx * 2.2 * dt + (bat ? 95 * dt : 0); f.vy += (Math.random() - .5) * 900 * dt - f.vy * 2.2 * dt; f.x += f.vx * dt; f.y += f.vy * dt; if (f.y < TP + 8 || f.y > BT - 8) { f.vy *= -1; f.y = Math.max(TP + 8, Math.min(BT - 8, f.y)); } if (f.x > RR - 6) { if (bat) f.x = L + 7; else { f.x = RR - 6; f.vx *= -1; } } if (f.x < L + 6) { f.x = L + 6; f.vx = Math.abs(f.vx); } });
+    holes.forEach(h => {
+      if (h.mv) { h.mv = Math.min(1, h.mv + dt * 2.6); const s = B[h.b].e[1], d = B[h.to].e[1], z = h.mv * h.mv * (3 - 2 * h.mv); h.me.setAttribute('cx', d.x + (s.x - d.x) * z); h.me.setAttribute('cy', d.y + (s.y - d.y) * z - 9 * Math.sin(Math.PI * z)); if (h.mv >= 1) { h.me.remove(); h.me = null; h.mv = 0; B[h.b].hole = false; h.b = h.to; h.wait = bat ? .35 : .7 + Math.random(); } return; }
+      if ((h.wait -= dt) > 0) return; const b = B[h.b];
+      if (bat && b.mx < ax(1) - 10) { const c = B.map((_, i) => i).filter(i => B[i].mx > ax(CX - 2) + 10 && !B[i].hole); b.hole = false; h.b = c[Math.random() * c.length | 0]; B[h.b].hole = true; h.wait = .5; return; }
+      let c = B.map((_, i) => i).filter(i => i !== h.b && !B[i].hole && B[i].as.some(a => b.as.includes(a))); if (bat) { const w = c.filter(i => B[i].mx < b.mx - 5); if (w.length) c = w; }
+      if (!c.length) { h.wait = .4; return; } h.to = c[Math.random() * c.length | 0]; B[h.to].hole = true; h.mv = .001; h.me = E('circle', { r: 3.6, fill: '#4f7f9f', stroke: '#2e5670' }, movG);
+    });
+    needle += (amps() - needle) * Math.min(1, dt * 5); paint();
+  };
+  const t0 = tap; const setS = seg('s-mode', 'v', v => { mode = v; clear(); if (v === 'i') thermal(); else tap(7); needle = 0; text(); paint(); });
+  A.forEach(a => a.g.addEventListener('click', text)); A.forEach(a => a.g.addEventListener('keydown', text));
+  by('s-t').oninput = e => { temp = +e.target.value; thermal(); text(); paint(); };
+  by('s-bat').onclick = () => { bat = !bat; text(); paint(); }; by('s-play').onclick = () => { run = !run; text(); };
+  setS('i'); thermal(); text(); paint();
+
+  // tetrahedral unit
+  const ts = by('t-svg'), tg = E('g', {}, ts), V = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => v.map(c => c / Math.sqrt(3)));
+  // rotate so one bond points straight up
+  const up = v => { const a = Math.PI / 4, x1 = v[0] * Math.cos(a) - v[2] * Math.sin(a), z1 = v[0] * Math.sin(a) + v[2] * Math.cos(a), b = Math.atan2(Math.SQRT2, 1); return [x1, v[1] * Math.cos(b) + z1 * Math.sin(b), z1 * Math.cos(b) - v[1] * Math.sin(b)]; };
+  const U = V.map(up);
+  function tetra() {
+    tg.replaceChildren(); E('ellipse', { cx: 180, cy: 192, rx: 74, ry: 9, fill: '#12302c', opacity: .1 }, tg);
+    const w = by('t-r').value / 57.2958, q = U.map(v => { const x = v[0] * Math.cos(w) + v[2] * Math.sin(w), z = -v[0] * Math.sin(w) + v[2] * Math.cos(w), p = .22, y = v[1] * Math.cos(p) - z * Math.sin(p), zz = z * Math.cos(p) + v[1] * Math.sin(p); return { z: zz, k: 1 + zz * .16, X: 180 + x * 88 * (1 + zz * .16), Y: 112 - y * 84 * (1 + zz * .16) }; });
+    const c = { z: 0, k: 1, X: 180, Y: 112 }; const D = [...q.map(p => ({ z: p.z / 2, f: () => { E('path', { d: `M${c.X + (p.X - c.X) * .17} ${c.Y + (p.Y - c.Y) * .17}L${p.X - (p.X - c.X) * .17} ${p.Y - (p.Y - c.Y) * .17}`, stroke: '#7d9690', 'stroke-width': 11 * p.k, 'stroke-linecap': 'round' }, tg); E('path', { d: `M${c.X + (p.X - c.X) * .17} ${c.Y + (p.Y - c.Y) * .17}L${p.X - (p.X - c.X) * .17} ${p.Y - (p.Y - c.Y) * .17}`, stroke: '#d6e4e1', 'stroke-width': 5 * p.k, 'stroke-linecap': 'round' }, tg); } })), ...[...q, c].map(p => ({ z: p.z + (p === c ? .02 : 0), f: () => { E('circle', { cx: p.X, cy: p.Y, r: 19 * p.k, fill: p === c ? 'url(#ph0)' : 'url(#si)', stroke: '#55756f', 'stroke-width': 1.6 }, tg); T(tg, p.X, p.Y + 5, 'Si', { 'font-weight': 700 }); } }))];
+    D.sort((a, b) => a.z - b.z).forEach(d => d.f());
+  }
+  ball(DEFS, 'ph0', '#eafaf6', '#5fb3a6', '#2b7a6e'); by('t-r').oninput = tetra; tetra();
+}
+renderQuiz(); fromHash();
+</script>
+</body></html>

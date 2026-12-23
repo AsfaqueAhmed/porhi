@@ -1,1045 +1,356 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>সরল স্পন্দন গতি ও দোলক সিমুলেশন ল্যাব</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #64748b;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-    body {
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      padding: 12px 14px;
-      margin: 0;
-    }
-    .container {
-      max-width: 860px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    header { text-align: center; }
-    header h1 { font-size: 1.18rem; font-weight: 800; color: var(--pori-heading); margin-bottom: 4px; }
-    header p { font-size: 0.82rem; color: var(--pori-muted); line-height: 1.5; }
-    .canvas-wrap {
-      background: #0f172a;
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-    }
-    svg { display: block; width: 100%; height: 220px; }
-    .btn-row {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 8px;
-      justify-content: safe center;
-      overflow-x: auto;
-      padding: 2px 2px 6px;
-    }
-    .btn-row > * { flex: 0 0 auto; white-space: nowrap; }
-    button {
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      padding: 7px 13px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    button:hover { background: var(--pori-indigo-soft); color: var(--pori-indigo-hover); border-color: #a5b4fc; }
-    button.active {
-      background: var(--pori-indigo);
-      color: #ffffff;
-      border-color: var(--pori-indigo);
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
-    }
-    .controls {
-      background: var(--pori-card);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .control-group { display: flex; flex-direction: column; gap: 6px; }
-    label {
-      font-size: 0.78rem;
-      font-weight: 750;
-      color: #334155;
-      display: flex;
-      justify-content: space-between;
-    }
-    label b { color: var(--pori-indigo); font-weight: 800; }
-    input[type="range"].custom-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 16px;
-      border-radius: 999px;
-      outline: none;
-      border: 2px solid #e2e8f0;
-      box-shadow: inset 0 2px 3px rgba(15, 23, 42, 0.72), 0 1px 3px rgba(15, 23, 42, 0.10);
-      cursor: pointer;
-      background-color: #232732;
-      background-image:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(255, 255, 255, 0.12) 28%, rgba(0, 0, 0, 0.26) 100%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px, transparent 4px),
-        linear-gradient(180deg, #818cf8 0%, #6366f1 32%, #4f46e5 74%, #3730a3 100%),
-        linear-gradient(180deg, #1b1e26 0%, #2a2f3a 45%, #20242d 100%);
-      background-size: 100% 100%, calc(11px + (100% - 22px) * var(--p, 0.5)) 100%, calc(11px + (100% - 22px) * var(--p, 0.5)) 100%, 100% 100%;
-      background-repeat: no-repeat;
-    }
-    input[type="range"].custom-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 78%, #cbd5e1 100%);
-      border: 1px solid #f1f5f9;
-      box-shadow: 0 0 0 1px #4f46e5, 0 1px 2px rgba(15, 23, 42, 0.40);
-      cursor: grab;
-    }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .card {
-      background: var(--pori-card);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .card .title { font-size: 0.68rem; color: var(--pori-muted); font-weight: 700; margin-bottom: 3px; }
-    .card .val { font-size: 1.05rem; font-weight: 800; color: var(--pori-indigo); }
-    .readout {
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      color: var(--pori-indigo-ink);
-      line-height: 1.55;
-    }
-    .hidden { display: none !important; }
-    @media (max-width: 600px) {
-      .controls { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* === PORI UNIFIED SIMULATOR THEME === */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-panel: #f8fafc;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-
-    body {
-      background: var(--pori-bg) !important;
-      color: var(--pori-ink) !important;
-      padding: 14px !important;
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif !important;
-      margin: 0 !important;
-      display: block !important;
-      min-height: auto !important;
-      line-height: 1.5 !important;
-    }
-
-    .container,
-    .caliper-card {
-      max-width: 920px !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      margin: 0 auto !important;
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 18px !important;
-      padding: 18px !important;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-
-    header {
-      text-align: left !important;
-    }
-
-    .eyebrow {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
-      color: var(--pori-indigo-ink) !important;
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      padding: 4px 10px !important;
-      border-radius: 999px !important;
-      margin-bottom: 6px !important;
-    }
-
-    header h1,
-    .caliper-card-title {
-      font-size: 1.24rem !important;
-      font-weight: 800 !important;
-      color: var(--pori-heading) !important;
-      margin: 0 0 4px !important;
-      line-height: 1.35 !important;
-    }
-
-    header p,
-    .subtitle,
-    .caliper-card-desc {
-      font-size: 0.84rem !important;
-      color: var(--pori-muted) !important;
-      line-height: 1.55 !important;
-      margin: 0 !important;
-    }
-
-    .badge {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-radius: 999px !important;
-      font-weight: 750 !important;
-    }
-
-    .canvas-wrap,
-    canvas,
-    #waveCanvas,
-    .chart-box {
-      background: #f8fbff !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 14px !important;
-      overflow: hidden !important;
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.03) !important;
-    }
-
-    .canvas-wrap svg,
-    .chart-box svg {
-      background: transparent !important;
-      max-width: 100% !important;
-    }
-
-    .chart-box {
-      padding: 12px !important;
-    }
-
-    .chart-title {
-      color: var(--pori-heading) !important;
-      font-weight: 800 !important;
-    }
-
-    .controls,
-    .control-panel {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 14px !important;
-      padding: 14px !important;
-      box-shadow: none !important;
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 14px !important;
-    }
-
-    .control-group {
-      min-width: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-    }
-
-    label,
-    .slider-label {
-      font-size: 0.82rem !important;
-      font-weight: 750 !important;
-      color: var(--pori-heading) !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 8px !important;
-    }
-
-    label b,
-    label span:last-child {
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .slider-container {
-      width: 100% !important;
-      padding: 0 !important;
-    }
-
-    .pori-stepper-row {
-      display: flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      width: 100% !important;
-    }
-
-        button.pori-step-btn {
-      width: 34px !important;
-      height: 34px !important;
-      min-width: 34px !important;
-      flex: 0 0 34px !important;
-      border-radius: 9px !important;
-      border: 1px solid var(--pori-border) !important;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-      color: #334155 !important;
-      font-size: 1.05rem !important;
-      font-weight: 800 !important;
-      line-height: 1 !important;
-      padding: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      user-select: none !important;
-      -webkit-tap-highlight-color: transparent !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff !important;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s !important;
-    }
-
-    button.pori-step-btn:hover {
-      background: var(--pori-indigo-soft) !important;
-      border-color: #4f46e5 !important;
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    button.pori-step-btn:active {
-      transform: scale(0.95);
-      background: #e0e7ff !important;
-    }
-
-    button.pori-step-btn:disabled {
-      opacity: 0.45 !important;
-      cursor: not-allowed !important;
-      pointer-events: none !important;
-    }
-
-    input[type="range"],
-    input[type="range"].custom-range,
-    input[type="range"].range {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      flex: 1 1 0% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 10px !important;
-      margin: 0 !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 999px !important;
-      outline: none !important;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff !important;
-      cursor: pointer !important;
-      background-color: #e2e8f0 !important;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%) !important;
-      background-position: 0 0, 0 0 !important;
-      background-size: var(--fill, 50%) 100%, 100% 100% !important;
-      background-repeat: no-repeat, no-repeat !important;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track,
-    input[type="range"].custom-range::-webkit-slider-runnable-track,
-    input[type="range"].range::-webkit-slider-runnable-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]::-moz-range-track,
-    input[type="range"].custom-range::-moz-range-track,
-    input[type="range"].range::-moz-range-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]:disabled,
-    input[type="range"].custom-range:disabled {
-      opacity: 0.5 !important;
-      cursor: not-allowed !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb,
-    input[type="range"].custom-range::-webkit-slider-thumb,
-    input[type="range"].range::-webkit-slider-thumb {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      margin-top: -7px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover,
-    input[type="range"].custom-range::-webkit-slider-thumb:hover,
-    input[type="range"].range::-webkit-slider-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active,
-    input[type="range"].custom-range::-webkit-slider-thumb:active,
-    input[type="range"].range::-webkit-slider-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    input[type="range"]::-moz-range-thumb,
-    input[type="range"].custom-range::-moz-range-thumb,
-    input[type="range"].range::-moz-range-thumb {
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-moz-range-thumb:hover,
-    input[type="range"].custom-range::-moz-range-thumb:hover,
-    input[type="range"].range::-moz-range-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-moz-range-thumb:active,
-    input[type="range"].custom-range::-moz-range-thumb:active,
-    input[type="range"].range::-moz-range-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    .slider-indicator-wrap {
-      padding: 0 42px !important;
-      margin-top: 4px !important;
-    }
-
-    .slider-tick {
-      background: #cbd5e1 !important;
-    }
-
-    .slider-tick.major {
-      background: #94a3b8 !important;
-    }
-
-    .slider-indicator-dot {
-      background: var(--pori-indigo) !important;
-      box-shadow: 0 0 5px rgba(79, 70, 229, 0.45) !important;
-    }
-
-    .slider-labels {
-      color: #64748b !important;
-    }
-
-    .btn-row,
-    .preset-row,
-    .mat-btn-row {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .action-bar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-    }
-
-    .action-bar .btn-row {
-      width: auto !important;
-      flex: 1 1 auto !important;
-    }
-
-    button:not(.pori-step-btn),
-    .preset-btn,
-    .action-btn,
-    .btn-step,
-    .mat-btn-row button {
-      background: #ffffff !important;
-      color: #334155 !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 999px !important;
-      padding: 6px 12px !important;
-      font-family: inherit !important;
-      font-size: 0.78rem !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      line-height: 1.3 !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
-    }
-
-    button:not(.pori-step-btn):hover,
-    .preset-btn:hover,
-    .action-btn:hover,
-    .mat-btn-row button:hover {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-hover) !important;
-      border-color: #a5b4fc !important;
-    }
-
-    button.active,
-    .preset-btn.active,
-    .mat-btn-row button.active {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22) !important;
-    }
-
-    button.primary,
-    .action-btn.primary {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2) !important;
-    }
-
-    button.primary:hover,
-    .action-btn.primary:hover {
-      background: var(--pori-indigo-hover) !important;
-      border-color: var(--pori-indigo-hover) !important;
-      color: #ffffff !important;
-    }
-
-    button.quiz-toggle {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border-color: var(--pori-indigo-border) !important;
-      border-radius: 10px !important;
-    }
-
-    button.quiz-toggle.active {
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-      border-color: #fca5a5 !important;
-      box-shadow: none !important;
-    }
-
-    select,
-    .select-custom {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 100% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 10px center !important;
-      background-size: 15px !important;
-      color: var(--pori-heading) !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 10px !important;
-      padding: 8px 34px 8px 12px !important;
-      font-size: 0.8rem !important;
-      font-weight: 700 !important;
-      outline: none !important;
-      cursor: pointer !important;
-    }
-
-    .grid,
-    .calc-grid {
-      gap: 10px !important;
-      margin: 0 !important;
-    }
-
-    .grid .card,
-    .calc-grid .calc-item {
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 12px !important;
-      padding: 10px !important;
-      box-shadow: none !important;
-      text-align: center !important;
-    }
-
-    .grid .card .title,
-    .calc-grid .calc-item .title {
-      color: var(--pori-muted) !important;
-      font-weight: 800 !important;
-    }
-
-    .grid .card .val,
-    .calc-grid .calc-item .value {
-      color: var(--pori-heading) !important;
-      font-weight: 900 !important;
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .grid .card.highlight,
-    .grid .card.accent,
-    .calc-grid .calc-item.highlight {
-      background: var(--pori-indigo-soft) !important;
-      border-color: var(--pori-indigo-border) !important;
-    }
-
-    .grid .card.highlight .val,
-    .grid .card.accent .val,
-    .calc-grid .calc-item.highlight .value {
-      color: var(--pori-indigo-ink) !important;
-    }
-
-    .grid .card.warm {
-      background: #fffbeb !important;
-      border-color: #fde68a !important;
-    }
-
-    .grid .card.warm .val {
-      color: #92400e !important;
-    }
-
-    .readout,
-    .info-card {
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-left: 4px solid var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      padding: 10px 14px !important;
-      color: #312e81 !important;
-      font-size: 0.84rem !important;
-      font-weight: 650 !important;
-      line-height: 1.55 !important;
-      text-align: left !important;
-    }
-
-    .readout.ok {
-      background: #ecfdf5 !important;
-      border-color: #a7f3d0 !important;
-      border-left: 4px solid #059669 !important;
-      color: #065f46 !important;
-    }
-
-    .readout.fail {
-      background: #fef2f2 !important;
-      border-color: #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      color: #991b1b !important;
-    }
-
-    .readout .formula-math {
-      color: var(--pori-indigo-hover) !important;
-      font-weight: 700 !important;
-    }
-
-    .readout p {
-      color: #334155 !important;
-    }
-
-    .balance-item {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 10px !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .warn {
-      background: #fef2f2 !important;
-      border: 1px solid #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      border-radius: 10px !important;
-      color: #991b1b !important;
-    }
-
-    .quiz-box {
-      background: #fffbeb !important;
-      border: 1px solid #fde68a !important;
-      border-radius: 12px !important;
-      color: #78350f !important;
-      margin: 0 !important;
-    }
-
-    .quiz-prompt {
-      color: #92400e !important;
-    }
-
-    .quiz-input {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border) !important;
-      color: var(--pori-ink) !important;
-    }
-
-    .eq-card {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-left: 3px solid var(--pori-indigo) !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .eq-card b {
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 8px !important; }
-      .container,
-      .caliper-card { padding: 14px !important; border-radius: 14px !important; gap: 10px !important; }
-      .controls,
-      .control-panel { grid-template-columns: 1fr !important; padding: 12px !important; }
-      .controls > .btn-row { grid-column: span 1 !important; }
-      .grid,
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      .charts-row,
-      .eq-grid,
-      .balance-box { grid-template-columns: 1fr !important; }
-    }
-    /* === END PORI UNIFIED SIMULATOR THEME === */
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সরল স্পন্দন গতি: দোলক ও স্প্রিং</title>
+<style>
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage svg{touch-action:pan-y}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink);font-size:13px}
+svg .m{fill:var(--mut)} svg .b{font-weight:700}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.ctl label{font-size:14px;font-weight:600}.ctl input{grid-column:1/-1}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:8px 0 0}
+.out div{background:var(--bg);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.4;color:var(--mut)}
+.out b{display:block;font-size:16px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.seg .btn{padding:8px 11px;flex:1 1 auto}
+.hint{font-size:14px;margin:0 0 10px;color:var(--mut)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;font-variant-numeric:tabular-nums}
+.t tr.on td{background:var(--teal-l);font-weight:700}
+.stagebar{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.logbox{overflow-x:auto}
+</style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৭</div>
-      <h1>সরল স্পন্দন গতি ও দোলক সিমুলেশন ল্যাব</h1>
-      <p>দোলকের দৈর্ঘ্য (ℓ), অভিকর্ষজ ত্বরণ (<i>g</i>), ভর (<i>m</i>) এবং স্প্রিং ধ্রুবক (<i>k</i>) বদলে দোলনকাল ও কৌণিক কম্পাঙ্ক পরীক্ষা করো</p>
-    </header>
+<body><div class="wrap">
+<h1>সরল স্পন্দন গতি: দোলক ও স্প্রিং</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="7_1">দোলক</button>
+  <button role="tab" data-lab-tab="spring">স্প্রিং</button>
+  <button role="tab" data-lab-tab="full">পূর্ণ স্পন্দন</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbfa"/><stop offset="1" stop-color="#e6f0ed"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae73"/><stop offset=".45" stop-color="#c08a4b"/><stop offset="1" stop-color="#8d5f2e"/></linearGradient>
+<linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<radialGradient id="ball" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#d9e1e5"/><stop offset=".62" stop-color="#8797a0"/><stop offset="1" stop-color="#4b5a63"/></radialGradient>
+<linearGradient id="rul" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e2b6"/><stop offset="1" stop-color="#e6c684"/></linearGradient>
+<linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c79f"/><stop offset="1" stop-color="#c9a877"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a35"/><stop offset=".28" stop-color="#fbe2a4"/><stop offset=".6" stop-color="#dba44b"/><stop offset="1" stop-color="#93601d"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#d9ebf2" stop-opacity=".55"/><stop offset=".5" stop-color="#eef7fa" stop-opacity=".25"/><stop offset=".88" stop-color="#c3dbe4" stop-opacity=".55"/><stop offset="1" stop-color="#9dbcc8" stop-opacity=".8"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7f86"/><stop offset=".5" stop-color="#3b5a61"/><stop offset="1" stop-color="#28424a"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8b92"/><stop offset=".45" stop-color="#4e5c63"/><stop offset="1" stop-color="#2f3b41"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f3"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc27a"/><stop offset="1" stop-color="#6f9c53"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#d3c3a8"/><stop offset=".4" stop-color="#ab977a"/><stop offset="1" stop-color="#7c6a52"/></linearGradient>
+<linearGradient id="gong" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdeeb8"/><stop offset=".4" stop-color="#e0ab46"/><stop offset="1" stop-color="#8f5c18"/></linearGradient>
+<linearGradient id="jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9cbd6" stop-opacity=".75"/><stop offset=".1" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#e2f0f4" stop-opacity=".25"/><stop offset=".8" stop-color="#d3e7ee" stop-opacity=".25"/><stop offset="1" stop-color="#8fb4c1" stop-opacity=".75"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77848a"/><stop offset=".28" stop-color="#e3e9eb"/><stop offset=".6" stop-color="#929ea4"/><stop offset="1" stop-color="#525e64"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0fb"/><stop offset=".3" stop-color="#8cc6e6"/><stop offset="1" stop-color="#4f97c4"/></linearGradient>
+<g id="kid" stroke-linejoin="round" stroke-linecap="round"><path d="M36 164L33 194M44 164L49 194" stroke="#2f4a6b" stroke-width="8"/><path d="M29 195h9M45 195h10" stroke="#3a2c20" stroke-width="5"/><path d="M31 166Q29 142 33 137Q40 132 47 137Q51 143 49 166Z" fill="#d9822b" stroke="#96530f" stroke-width="1.6"/><path d="M34 142Q28 152 33 160" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M46 142Q57 143 58 131" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M38 128h6v9h-6z" fill="#a96a3e"/><path d="M33 119Q32 108 42 108Q52 109 51 118L53 122L51 124Q50 131 43 131Q34 130 33 119Z" fill="#c08050" stroke="#7d4a25" stroke-width="1.4"/><path d="M32 121Q28 105 42 104Q53 104 52 113Q44 111 40 115Q38 121 32 121Z" fill="#2a211c"/><circle cx="47" cy="118" r="1.2" fill="#2a211c"/><path d="M51 125q-4 0-4 1.5t3 1.5z" fill="#7a2320"/></g>
+<g id="candle"><path d="M-9 0L-8.5 -58Q-6 -62 0 -61Q7 -62 8.5 -57L9 0Z" fill="url(#wax)" stroke="#a88b52" stroke-width="1.8"/><path d="M-8.5 -56q2 12 4 1q2 8 4 0q3 14 6 -1" fill="#fff8e4" stroke="#cdb27a" stroke-width="1"/><path d="M0 -61V-69" stroke="#3a2c20" stroke-width="2"/><path d="M0 -100Q11 -82 8 -73Q5 -65 0 -65Q-6 -65 -8 -73Q-10 -82 0 -100Z" fill="url(#flame)" stroke="#d9822b" stroke-width="1.2"/><path d="M0 -84Q4 -76 2.5 -71Q0 -67 -2.5 -71Q-4 -76 0 -84Z" fill="#fff7cf"/></g>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6a6"/><stop offset=".35" stop-color="#fffaea"/><stop offset="1" stop-color="#d9bf85"/></linearGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8672a"/><stop offset=".55" stop-color="#f9b233"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+<linearGradient id="mir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3fbfe"/><stop offset=".5" stop-color="#b9dbe6"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+<linearGradient id="mirv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3fbfe"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+</defs></svg>
+<section class="panel" id="p-7_1">
+<p class="hint">আগে ভাবো: সুতা ৪ গুণ লম্বা করলে দোলনকাল কত গুণ হবে? এবার মেপে দেখো।</p>
+<div class="card stage"><svg viewBox="0 0 360 330" id="pend" role="img" aria-label="স্ট্যান্ডে ঝোলানো সরল দোলক">
 
-    <div class="btn-row">
-      <button type="button" class="active" onclick="setMode('pendulum', this)">সরল দোলক (Pendulum)</button>
-      <button type="button" onclick="setMode('spring', this)">স্প্রিং-ভর (Spring)</button>
-      <button type="button" onclick="applyPreset(0.993, 9.8, this)">সেকেন্ড দোলক (T ≈ 2 s)</button>
-      <button type="button" onclick="applyPreset(1.0, 1.63, this)">চাঁদ (g = 1.63)</button>
-      <button type="button" onclick="togglePause()" id="pauseBtn">⏸️ বিরতি</button>
-    </div>
+<rect width="360" height="330" fill="url(#wall)"/><rect y="306" width="360" height="24" fill="url(#tbl)"/><line y1="306" y2="306" x2="360" stroke="#a88452" stroke-width="1.5"/>
+<ellipse cx="66" cy="312" rx="62" ry="5" fill="#6b4d22" opacity=".25"/>
+<rect x="38" y="18" width="9" height="282" rx="3" fill="url(#rod)" stroke="#5d6a70" stroke-width="1.5"/>
+<path d="M12 308q0-14 12-14h56q12 0 12 14z" fill="url(#wood)" stroke="#7b5228" stroke-width="2"/>
+<rect x="30" y="28" width="26" height="24" rx="5" fill="#4f5d63" stroke="#36434a" stroke-width="1.5"/><circle cx="43" cy="40" r="5" fill="#9aa7ac" stroke="#36434a"/>
+<rect x="55" y="34" width="134" height="8" rx="3" fill="url(#rodh)" stroke="#5d6a70" stroke-width="1.5"/>
+<path d="M172 30h16v16l-5 4h-6l-5-4z" fill="#c98b3c" stroke="#8a5a1f" stroke-width="1.8"/>
+<line x1="180" y1="50" x2="180" y2="300" stroke="#9db4af" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="312" y="38" width="16" height="252" rx="2" fill="url(#rul)" stroke="#a98343" stroke-width="1.5"/><line x1="318" x2="330" y1="46" y2="46" stroke="#7a5a2c" stroke-width="1"/><text x="333" y="50.5" >0.0</text><line x1="318" x2="324" y1="57.8" y2="57.8" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="69.6" y2="69.6" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="81.4" y2="81.4" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="93.2" y2="93.2" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="330" y1="105" y2="105" stroke="#7a5a2c" stroke-width="1"/><text x="333" y="109.5" >0.5</text><line x1="318" x2="324" y1="116.80000000000001" y2="116.80000000000001" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="128.60000000000002" y2="128.60000000000002" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="140.4" y2="140.4" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="152.2" y2="152.2" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="330" y1="164" y2="164" stroke="#7a5a2c" stroke-width="1"/><text x="333" y="168.5" >1.0</text><line x1="318" x2="324" y1="175.8" y2="175.8" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="187.60000000000002" y2="187.60000000000002" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="199.4" y2="199.4" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="211.20000000000002" y2="211.20000000000002" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="330" y1="223" y2="223" stroke="#7a5a2c" stroke-width="1"/><text x="333" y="227.5" >1.5</text><line x1="318" x2="324" y1="234.8" y2="234.8" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="246.60000000000002" y2="246.60000000000002" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="258.4" y2="258.4" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="324" y1="270.20000000000005" y2="270.20000000000005" stroke="#7a5a2c" stroke-width="1"/><line x1="318" x2="330" y1="282" y2="282" stroke="#7a5a2c" stroke-width="1"/><text x="333" y="286.5" >2.0</text><text x="306" y="30" class="m">মিটার</text>
+<line id="lvl" x1="180" x2="312" stroke="#0f766e" stroke-width="1" stroke-dasharray="2 3"/>
+<ellipse id="bshadow" cy="313" rx="16" ry="3.5" fill="#5b431f" opacity=".3"/>
+<path id="str" stroke="#5a4632" stroke-width="1.8" fill="none"/><g id="bob"><circle id="bobc" fill="url(#ball)" stroke="#44525a" stroke-width="1.8"/><rect x="-3" id="hook" width="6" height="6" rx="1.5" fill="#6c7a81" stroke="#44525a"/></g>
+<g id="watch"><circle cx="102" cy="96" r="29" fill="#fff" stroke="#0f766e" stroke-width="3"/><rect x="98" y="60" width="8" height="7" rx="2" fill="#0f766e"/><g id="wt"></g><line id="wh" x1="102" y1="96" x2="102" y2="74" stroke="#b42318" stroke-width="2"/><circle cx="102" cy="96" r="2.6" fill="#b42318"/></g>
+<text x="102" y="144" text-anchor="middle" id="wtxt" class="b">0.00 s</text><text x="102" y="161" text-anchor="middle" id="wn" class="m">০/৫ দোলন</text>
+</svg><div class="stagebar"><button class="btn pri" id="meas">৫ দোলনের সময় মাপো</button><button class="btn" id="pp">থামাও</button></div></div>
+<div class="card"><div class="ctl"><label for="len">সুতার দৈর্ঘ্য</label><span class="val" id="lenv"></span><input type="range" id="len" min="0.25" max="2" step="0.05" value="0.5"></div>
+<div class="lbl">ববের ভর</div><div class="seg" id="mass"><button class="btn" data-v="10" aria-pressed="false">10 g</button><button class="btn" data-v="50" aria-pressed="true">50 g</button><button class="btn" data-v="200" aria-pressed="false">200 g</button></div>
+<div class="lbl">জায়গা</div><div class="seg" id="place"><button class="btn" data-v="9.8" aria-pressed="true">পৃথিবী 9.8 m/s²</button><button class="btn" data-v="1.6" aria-pressed="false">চাঁদ 1.6 m/s²</button></div></div>
+<div class="card"><h2>তোমার মাপ</h2><div class="logbox"><table class="t"><thead><tr><th>দৈর্ঘ্য</th><th>ভর</th><th>g</th><th>৫ দোলন</th><th>দোলনকাল T</th></tr></thead><tbody id="log"><tr><td colspan="5" class="lbl">এখনো কিছু মাপা হয়নি।</td></tr></tbody></table></div>
+<p class="note" id="say">প্রথমে 0.5 m দৈর্ঘ্যে মাপো, তারপর 2 m করে আবার মাপো।</p></div></section>
 
-    <div class="canvas-wrap">
-      <svg id="simSvg" viewBox="0 0 720 220">
-        <g id="pendulumView">
-          <rect x="250" y="14" width="220" height="10" rx="4" fill="#64748b"/>
-          <line x1="360" y1="24" x2="360" y2="205" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="1.5"/>
-          <line id="pendLine" x1="360" y1="24" x2="360" y2="165" stroke="#475569" stroke-width="2.5"/>
-          <circle id="pendBob" cx="360" cy="165" r="16" fill="#6366f1" stroke="#a5b4fc" stroke-width="2.5"/>
-          <text x="20" y="34" fill="#475569" font-size="12" font-weight="700">সাম্যাবস্থা x = 0</text>
-          <text id="pendAngleTxt" x="560" y="34" fill="#4f46e5" font-size="12" font-weight="700">θ = 0.0°</text>
-        </g>
-        <g id="springView" class="hidden">
-          <rect x="260" y="14" width="200" height="10" rx="4" fill="#64748b"/>
-          <line x1="200" y1="145" x2="520" y2="145" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="1.5"/>
-          <path id="coilPath" d="" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>
-          <rect id="massRect" x="330" y="122" width="60" height="46" rx="8" fill="#6366f1" stroke="#a5b4fc" stroke-width="2"/>
-          <text id="massRectTxt" x="360" y="150" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">1.0 kg</text>
-        </g>
-      </svg>
-    </div>
+<section class="panel" id="p-spring"><p class="hint">ভরটি টেনে নিচে নামিয়ে ছেড়ে দাও। বল ও বেগের তির কখন বড়, কখন শূন্য?</p>
+<div class="card stage"><svg viewBox="0 0 360 330" id="spr" role="img" aria-label="স্প্রিংয়ে ঝোলানো ভর ও তার সরণের লেখচিত্র">
+<rect width="360" height="330" fill="url(#wall)"/>
+<rect x="8" y="10" width="124" height="14" rx="3" fill="url(#wood)" stroke="#7b5228" stroke-width="2"/><path d="M66 24v8" stroke="#66737a" stroke-width="4"/>
+<path id="coilb" fill="none" stroke="#5f6d74" stroke-width="3"/><path id="coils" fill="none" stroke="#5f6d74" stroke-width="6"/><path id="coilf" fill="none" stroke="#dbe3e6" stroke-width="3.2"/>
+<g id="blk"><path d="M-4-26v-7a4 4 0 0 1 8 0v7" fill="none" stroke="#66737a" stroke-width="3"/><rect id="blkr" rx="5" stroke="#7c3f12" stroke-width="2" fill="url(#brass)"/><text id="blkt" text-anchor="middle" y="5" class="b"></text></g>
 
-    <div class="controls" id="pendCtrl">
-      <div class="control-group">
-        <label>কার্যকর দৈর্ঘ্য (ℓ) <b id="lblL">1.00 m</b></label>
-        <input class="custom-range" id="inL" type="range" min="0.25" max="2.50" step="0.01" value="1.00">
-      </div>
-      <div class="control-group">
-        <label>অভিকর্ষজ ত্বরণ (g) <b id="lblG">9.80 m/s²</b></label>
-        <input class="custom-range" id="inG" type="range" min="1.6" max="15.0" step="0.05" value="9.80">
-      </div>
-    </div>
+<line x1="4" x2="352" y1="190" y2="190" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path id="fa" fill="#b42318"/><path id="va" fill="#1d5fa8"/>
+<g id="gr"><rect x="150" y="98" width="202" height="184" fill="#fff" stroke="#c4d6d2"/><path id="grid" stroke="#e3edea" stroke-width="1"/><line x1="150" x2="352" y1="190" y2="190" stroke="#0f766e" stroke-width="1.2"/><path id="trace" fill="none" stroke="#b45309" stroke-width="2.4"/><circle id="tdot" r="4.5" fill="#b45309"/></g><line id="link" stroke="#b45309" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="251" y="300" text-anchor="middle" class="m">সময় (শেষ 3 s)</text><text x="150" y="90" class="m">সরণ</text>
+<text x="150" y="28"><tspan fill="#b42318" class="b">লাল তির: প্রত্যয়নী বল</tspan></text><text x="150" y="50"><tspan fill="#1d5fa8" class="b">নীল তির: বেগ</tspan></text>
+<text x="14" y="318" class="m">ভাঙা রেখা: সাম্যাবস্থা</text>
+</svg><div class="stagebar"><button class="btn pri" id="spp">থামাও</button><button class="btn" id="slow" aria-pressed="false">ধীরে দেখো</button><span class="lbl" id="spos"></span></div></div>
+<div class="card"><div class="lbl">শক্তি</div><svg viewBox="0 0 340 34" style="width:100%;height:auto;display:block" aria-hidden="true"><rect x="0" y="4" width="340" height="26" rx="6" fill="#efe3c8"/><rect id="ke" x="0" y="4" width="0" height="26" rx="6" fill="#1d5fa8"/><text x="8" y="22" id="ket" style="fill:#fff">গতি</text><text x="332" y="22" text-anchor="end" id="pet">স্থিতি</text></svg><p class="lbl">নীল অংশ গতিশক্তি, হলদে অংশ স্থিতিশক্তি; যোগফল সব সময় সমান।</p>
+<div class="ctl"><label for="sm">ভর m</label><span class="val" id="smv"></span><input type="range" id="sm" min="0.1" max="1" step="0.05" value="0.4"></div><div class="ctl"><label for="sk">স্প্রিং ধ্রুবক k</label><span class="val" id="skv"></span><input type="range" id="sk" min="10" max="80" step="5" value="20"></div>
+<div class="out"><div>দোলনকাল<b id="sT"></b></div><div>কম্পাঙ্ক<b id="sf"></b></div><div>সরণ<b id="sx"></b></div><div>বল<b id="sF"></b></div><div>বেগ<b id="sv"></b></div></div></div></section>
 
-    <div class="controls hidden" id="springCtrl">
-      <div class="control-group">
-        <label>বস্তুর ভর (m) <b id="lblM">1.0 kg</b></label>
-        <input class="custom-range" id="inM" type="range" min="0.2" max="5.0" step="0.1" value="1.0">
-      </div>
-      <div class="control-group">
-        <label>স্প্রিং ধ্রুবক (k) <b id="lblK">40 N/m</b></label>
-        <input class="custom-range" id="inK" type="range" min="10" max="120" step="2" value="40">
-      </div>
-    </div>
+<section class="panel" id="p-full"><p class="hint">ববটি মাঝখান দিয়ে ডান দিকে গেলেই গোনা শুরু। ঠিক একটি পূর্ণ স্পন্দন শেষ হলে বোতাম চাপো।</p>
+<div class="card stage"><svg viewBox="0 0 360 300" id="fl" role="img" aria-label="দুলন্ত দোলক ও তার দশা">
+<rect width="360" height="300" fill="url(#wall)"/><rect x="60" y="8" width="240" height="13" rx="3" fill="url(#wood)" stroke="#7b5228" stroke-width="2"/><path d="M174 21h12v8l-6 5-6-5z" fill="#c98b3c" stroke="#8a5a1f" stroke-width="1.6"/>
+<path d="M92.4 208.5A196 196 0 0 0 267.6 208.5" fill="none" stroke="#b9cdc8" stroke-width="2" stroke-dasharray="3 5"/>
+<line x1="180" x2="180" y1="34" y2="246" stroke="#9db4af" stroke-dasharray="4 4"/>
+<path id="fpath" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path id="fstr" stroke="#5a4632" stroke-width="1.8"/><circle id="fbob" r="15" fill="url(#ball)" stroke="#44525a" stroke-width="1.8"/><path id="fvel" fill="#1d5fa8"/>
+<text x="70" y="250" text-anchor="middle" class="m">বাম প্রান্ত</text><text x="290" y="250" text-anchor="middle" class="m">ডান প্রান্ত</text><text x="180" y="286" text-anchor="middle" class="m">সাম্যাবস্থা</text>
+</svg><div class="stagebar"><button class="btn pri" id="fgo">শুরু করো</button><button class="btn" id="fhit" disabled>পূর্ণ হলো</button></div></div>
+<div class="card"><div class="out"><div>একই জায়গায়?<b id="fa1">—</b></div><div>একই দিকে চলছে?<b id="fa2">—</b></div><div>কত স্পন্দন হলো<b id="fa3">—</b></div></div><p class="note" id="fsay" role="status">পূর্ণ স্পন্দনের জন্য জায়গা ও চলার দিক, দুটিই আগের মতো হতে হবে।</p></div></section>
 
-    <div class="grid">
-      <div class="card"><div class="title">দোলনকাল (T)</div><div class="val" id="outT">2.01 s</div></div>
-      <div class="card"><div class="title">কম্পাঙ্ক (f)</div><div class="val" id="outF">0.50 Hz</div></div>
-      <div class="card"><div class="title">কৌণিক বেগ (ω)</div><div class="val" id="outW">3.13 rad/s</div></div>
-      <div class="card"><div class="title">অর্ধ-দোলন (T/2)</div><div class="val" id="outHalf">1.00 s</div></div>
-    </div>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="readout" id="formulaReadout">
-      T = 2π√(ℓ/g) = 2π√(1.00 / 9.80) = 2.01 s · কম্পাঙ্ক f = 1/T = 0.50 Hz
-    </div>
-  </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "সুতার দৈর্ঘ্য ৪ গুণ করলে সরল দোলকের দোলনকাল কত গুণ হয়?",
+  "opts": [
+   "২ গুণ",
+   "৪ গুণ",
+   "১৬ গুণ",
+   "একই থাকে"
+  ],
+  "a": 0,
+  "why": "দোলনকাল দৈর্ঘ্যের বর্গমূলের সমানুপাতিক, আর √4 = 2।"
+ },
+ {
+  "q": "একই সুতায় হালকা ববের বদলে ভারী বব ঝোলালে দোলনকালের কী হয়?",
+  "opts": [
+   "বাড়ে",
+   "কমে",
+   "একই থাকে",
+   "শূন্য হয়"
+  ],
+  "a": 2,
+  "why": "সরল দোলকের দোলনকাল কেবল দৈর্ঘ্য ও g-এর ওপর নির্ভর করে, ভরের ওপর নয়।"
+ },
+ {
+  "q": "স্প্রিংয়ে ঝোলানো ভর সাম্যাবস্থা পার হওয়ার মুহূর্তে কোনটি ঠিক?",
+  "opts": [
+   "বেগ শূন্য, বল সর্বোচ্চ",
+   "বেগ সর্বোচ্চ, বল শূন্য",
+   "দুটিই শূন্য",
+   "দুটিই সর্বোচ্চ"
+  ],
+  "a": 1,
+  "why": "সেখানে সরণ শূন্য, তাই প্রত্যয়নী বলও শূন্য; কিন্তু সব শক্তি তখন গতিশক্তি।"
+ },
+ {
+  "q": "বব মাঝখান থেকে ডান প্রান্তে গিয়ে আবার মাঝখানে ফিরল। কতটা স্পন্দন হলো?",
+  "opts": [
+   "এক-চতুর্থাংশ",
+   "অর্ধেক",
+   "পূর্ণ",
+   "দেড়"
+  ],
+  "a": 1,
+  "why": "জায়গা এক হলেও এখন সে উল্টো দিকে চলছে। বাম প্রান্ত ঘুরে এলে তবে পূর্ণ হবে।"
+ },
+ {
+  "q": "স্প্রিং ধ্রুবক ৪ গুণ করলে একই ভরের দোলনকাল কত হবে?",
+  "opts": [
+   "দ্বিগুণ",
+   "চার গুণ",
+   "অর্ধেক",
+   "চার ভাগের এক ভাগ"
+  ],
+  "a": 2,
+  "why": "দোলনকাল স্প্রিং ধ্রুবকের বর্গমূলের ব্যস্তানুপাতিক; শক্ত স্প্রিংয়ে দোলন দ্রুত হয়।"
+ },
+ {
+  "q": "একটি দোলকের দোলনকাল 0.5 s। কম্পাঙ্ক কত?",
+  "opts": [
+   "0.5 Hz",
+   "1 Hz",
+   "2 Hz",
+   "5 Hz"
+  ],
+  "a": 2,
+  "why": "f = 1/T = 1/0.5 = 2 Hz।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+renderQuiz();
+const NS = 'http://www.w3.org/2000/svg';
+const by = id => document.getElementById(id);
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fx = (n, d) => { const s = Math.abs(n).toFixed(d); return (n < 0 && +s !== 0 ? '−' : '') + s; };
+// solid arrow as one path, tail -> tip; w = shaft width
+function arrowPath(x1, y1, x2, y2, w = 3, h = 9) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return '';
+  h = Math.min(h, L * .7); const ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, bx = x2 - ux * h, by_ = y2 - uy * h, a = w / 2, c = h * .55;
+  const P = (x, y, k) => (x + nx * k).toFixed(1) + ' ' + (y + ny * k).toFixed(1);
+  return `M${P(x1, y1, a)}L${P(bx, by_, a)}L${P(bx, by_, c)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${P(bx, by_, -c)}L${P(bx, by_, -a)}L${P(x1, y1, -a)}Z`;
+}
+// small direction head in the middle of a ray
+const head = (x1, y1, x2, y2, k = .5, s = 7) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, x = x1 + (x2 - x1) * k + ux * s / 2, y = y1 + (y2 - y1) * k + uy * s / 2; return `M${x.toFixed(1)} ${y.toFixed(1)}L${(x - ux * s - uy * s * .5).toFixed(1)} ${(y - uy * s + ux * s * .5).toFixed(1)}L${(x - ux * s + uy * s * .5).toFixed(1)} ${(y - uy * s - ux * s * .5).toFixed(1)}Z`; };
+let curTab = '';
+const loops = {};
+document.addEventListener('labtab', e => { curTab = e.detail; });
+let last = 0;
+requestAnimationFrame(function tick(t) {
+  const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+  if (!document.hidden && loops[curTab]) loops[curTab](dt);
+  requestAnimationFrame(tick);
+});
+// pointer position in viewBox units, with drag
+function dragSvg(svg, onMove, hit) {
+  let on = false; const pt = e => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) * v.width / r.width, (e.clientY - r.top) * v.height / r.height]; };
+  svg.addEventListener('pointerdown', e => { const p = pt(e); if (hit && !hit(...p)) return; on = true; svg.setPointerCapture(e.pointerId); onMove(...p); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...pt(e)); });
+  ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => on = false));
+}
+const seg = (id, fn) => by(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { by(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }));
 
-  <script>
-    let mode = 'pendulum';
-    let paused = false;
-    let simTime = 0;
 
-    const inL = document.getElementById('inL');
-    const inG = document.getElementById('inG');
-    const inM = document.getElementById('inM');
-    const inK = document.getElementById('inK');
+// ---------- pendulum ----------
+let L = .5, M = 50, G = 9.8, ph = 0, run = !reduced, meas = null, log = [];
+const TH = 12 * Math.PI / 180, PX = 118, period = () => 2 * Math.PI * Math.sqrt(L / G);
+for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; el('line', { x1: 102 + 22 * Math.sin(a), y1: 96 - 22 * Math.cos(a), x2: 102 + 25 * Math.sin(a), y2: 96 - 25 * Math.cos(a), stroke: '#4b635f', 'stroke-width': 1.5 }, by('wt')); }
+function drawP() {
+  const r = M === 10 ? 8 : M === 50 ? 12 : 18, th = TH * Math.cos(ph), l = L * PX, x = 180 + l * Math.sin(th), y = 46 + l * Math.cos(th);
+  set(by('str'), { d: 'M180 46L' + x + ' ' + y }); set(by('bob'), { transform: 'translate(' + x + ' ' + y + ') rotate(' + -th * 57.3 + ')' }); set(by('bobc'), { r }); set(by('hook'), { y: -r - 4 });
+  set(by('bshadow'), { cx: x, rx: r * 1.1 }); set(by('lvl'), { y1: 46 + l, y2: 46 + l });
+  const t = meas ? meas.t : by('wh').t || 0; set(by('wh'), { transform: 'rotate(' + t * 18 + ' 102 96)' }); by('wtxt').textContent = t.toFixed(2) + ' s';
+}
+function lab1() { by('lenv').textContent = L.toFixed(2) + ' m'; drawP(); }
+loops['7_1'] = dt => {
+  if (!run) return; const T = period(); ph += 2 * Math.PI * dt / T;
+  if (meas) { meas.t += dt; const n = (ph - meas.p0) / (2 * Math.PI); by('wn').textContent = bn(Math.min(5, Math.floor(n))) + '/৫ দোলন';
+    if (n >= 5) { meas.t = 5 * T; by('wh').t = meas.t; log.unshift({ L, M, G, t: meas.t }); log = log.slice(0, 6); meas = null; by('meas').disabled = false; by('wn').textContent = '৫/৫ দোলন'; showLog(); } }
+  drawP();
+};
+function showLog() {
+  by('log').innerHTML = log.map(o => '<tr><td>' + o.L.toFixed(2) + ' m</td><td>' + o.M + ' g</td><td>' + o.G + '</td><td>' + o.t.toFixed(2) + ' s</td><td><b>' + (o.t / 5).toFixed(2) + ' s</b></td></tr>').join('');
+  const a = log[0], b = log[1]; let s = 'এক দোলনের সময় = ' + a.t.toFixed(2) + ' ÷ 5 = ' + (a.t / 5).toFixed(2) + ' s। এবার একটি জিনিস বদলে আবার মাপো।';
+  if (b) { const d = [a.L !== b.L, a.M !== b.M, a.G !== b.G], n = d.filter(Boolean).length, q = a.t / b.t;
+    if (n > 1) s = 'একসাথে একাধিক জিনিস বদলালে কোনটির প্রভাব বোঝা যায় না। একটি করে বদলাও।';
+    else if (d[1]) s = 'ভর বদলালেও দোলনকাল একই। দোলকের সূত্রে ভর নেই।';
+    else if (d[0]) s = 'দৈর্ঘ্য ' + (a.L / b.L).toFixed(2) + ' গুণ, দোলনকাল ' + q.toFixed(2) + ' গুণ। দোলনকাল দৈর্ঘ্যের বর্গমূলের সমানুপাতিক।';
+    else if (d[2]) s = 'g কম হলে টান কম, তাই দোলন ধীর: দোলনকাল ' + q.toFixed(2) + ' গুণ হলো।';
+    else s = 'কিছু না বদলালে মাপও বদলায় না। দৈর্ঘ্য, ভর বা জায়গা বদলাও।'; }
+  by('say').textContent = s.replace(/(\d+\.\d+) গুণ/g, (_, x) => bn(x) + ' গুণ');
+}
+by('meas').onclick = () => { run = true; by('pp').textContent = 'থামাও'; ph = 0; meas = { t: 0, p0: 0 }; by('meas').disabled = true; };
+const stopM = () => { if (meas) { meas = null; by('meas').disabled = false; by('wh').t = 0; by('wn').textContent = '০/৫ দোলন'; } };
+by('len').oninput = e => { L = +e.target.value; stopM(); lab1(); };
+seg('mass', v => { M = +v; stopM(); lab1(); }); seg('place', v => { G = +v; stopM(); lab1(); });
+by('pp').onclick = () => { run = !run; by('pp').textContent = run ? 'থামাও' : 'চালাও'; }; by('pp').textContent = run ? 'থামাও' : 'চালাও';
+lab1();
 
-    function setMode(m, btn) {
-      mode = m;
-      document.querySelectorAll('.btn-row button').forEach(b => {
-        if (b.id !== 'pauseBtn') b.classList.remove('active');
-      });
-      if (btn) btn.classList.add('active');
-      document.getElementById('pendulumView').classList.toggle('hidden', m !== 'pendulum');
-      document.getElementById('pendCtrl').classList.toggle('hidden', m !== 'pendulum');
-      document.getElementById('springView').classList.toggle('hidden', m !== 'spring');
-      document.getElementById('springCtrl').classList.toggle('hidden', m !== 'spring');
-      updateMetrics();
-    }
+// ---------- spring ---------- (1 m = 400 px)
+let m = .4, k = 20, A = .16, sp = 0, srun = !reduced, spd = 1, drag = false, tr = [], st = 0; const SC = 400, Y0 = 190;
+{ let d = ''; for (let i = 1; i < 6; i++) d += 'M' + (150 + i * 33.67) + ' 98V282'; for (let y = 110; y < 282; y += 20) d += 'M150 ' + y + 'H352'; set(by('grid'), { d }); }
+function coil(y2) { const n = 9, y1 = 32, h = (y2 - y1 - 14) / n; let b = '', f = '', s = 'M66 ' + y1; for (let i = 0; i < n; i++) { const y = y1 + 6 + i * h; b += 'M50 ' + (y + h * .5) + 'Q66 ' + (y + h * .95) + ' 82 ' + (y + h); f += 'M82 ' + y + 'Q66 ' + (y + h * .55) + ' 50 ' + (y + h * .5); } return [b + 'M66 ' + y1 + 'L82 ' + (y1 + 6) + 'M82 ' + (y1 + 6 + n * h) + 'L66 ' + y2, f]; }
+function drawS() {
+  const w = Math.sqrt(k / m), x = A * Math.cos(sp), v = -A * w * Math.sin(sp), F = -k * x, s = 58 + m * 14, h = 26 + m * 20, yc = Y0 + x * SC;
+  const [b, f] = coil(yc - h / 2 - 9); set(by('coilb'), { d: b }); set(by('coilf'), { d: f }); set(by('coils'), { d: f });
+  set(by('blk'), { transform: 'translate(66 ' + yc + ')' }); by('blk').firstElementChild.setAttribute('transform', 'translate(0 ' + (26 - h / 2) + ')'); set(by('blkr'), { x: -s / 2, y: -h / 2, width: s, height: h }); by('blkt').textContent = m.toFixed(2) + ' kg';
+  set(by('fa'), { d: arrowPath(14, yc, 14, yc + F * 14, 5, 11) }); set(by('va'), { d: arrowPath(120, yc, 120, yc + v * 42, 5, 11) });
+  const e = Math.pow(Math.sin(sp), 2); set(by('ke'), { width: 340 * e }); by('ket').style.opacity = e > .15 ? 1 : 0; by('pet').style.opacity = e < .85 ? 1 : 0;
+  set(by('trace'), { d: tr.map((p, i) => (i ? 'L' : 'M') + (340 - (st - p[0]) * 190 / 3).toFixed(1) + ' ' + (Y0 + p[1] * SC).toFixed(1)).join('') }); set(by('tdot'), { cx: 340, cy: yc }); set(by('link'), { x1: 102, x2: 340, y1: yc, y2: yc });
+  by('smv').textContent = m.toFixed(2) + ' kg'; by('skv').textContent = k + ' N/m'; const T = 2 * Math.PI / w; by('sT').textContent = T.toFixed(2) + ' s'; by('sf').textContent = (1 / T).toFixed(2) + ' Hz';
+  by('sx').textContent = fx(-x * 100, 1) + ' cm'; by('sF').textContent = Math.abs(F).toFixed(2) + ' N'; by('sv').textContent = Math.abs(v).toFixed(2) + ' m/s';
+  const c = Math.abs(Math.cos(sp)); by('spos').textContent = c > .93 ? 'প্রান্ত: বল সর্বোচ্চ, বেগ প্রায় শূন্য' : c < .25 ? 'সাম্যাবস্থা: বেগ সর্বোচ্চ, বল প্রায় শূন্য' : (x * v < 0 ? 'ফিরছে: বেগ বাড়ছে' : 'দূরে যাচ্ছে: বেগ কমছে');
+}
+loops.spring = dt => { if (!srun || drag) return; dt *= spd; sp += Math.sqrt(k / m) * dt; st += dt; tr.push([st, A * Math.cos(sp)]); while (tr.length && st - tr[0][0] > 3) tr.shift(); drawS(); };
+dragSvg(by('spr'), (x, y) => { drag = true; let a = clamp((y - Y0) / SC, -.2, .2); if (Math.abs(a) < .02) a = .02; A = Math.abs(a); sp = a > 0 ? 0 : Math.PI; tr = []; drawS(); }, (x, y) => x < 140 && y > 90);
+['pointerup', 'pointercancel'].forEach(n => by('spr').addEventListener(n, () => { if (drag) { drag = false; srun = true; by('spp').textContent = 'থামাও'; } }));
+by('sm').oninput = e => { m = +e.target.value; tr = []; drawS(); }; by('sk').oninput = e => { k = +e.target.value; tr = []; drawS(); };
+by('spp').onclick = () => { srun = !srun; by('spp').textContent = srun ? 'থামাও' : 'চালাও'; }; by('spp').textContent = srun ? 'থামাও' : 'চালাও';
+by('slow').onclick = e => { spd = spd === 1 ? .25 : 1; e.currentTarget.setAttribute('aria-pressed', spd < 1); };
+drawS();
 
-    function applyPreset(L, g, btn) {
-      setMode('pendulum', btn);
-      inL.value = L;
-      inG.value = g;
-      updateMetrics();
-    }
+// ---------- full oscillation ----------
+let fp = 0, frun = false; const FT = 4, FA = 24 * Math.PI / 180;
+function drawF() {
+  const at = p => { const th = FA * Math.sin(p); return [180 + 196 * Math.sin(th), 34 + 196 * Math.cos(th)]; }, [x, y] = at(fp), th = FA * Math.sin(fp), v = Math.cos(fp);
+  set(by('fstr'), { d: 'M180 34L' + x + ' ' + y }); set(by('fbob'), { cx: x, cy: y }); set(by('fvel'), { d: arrowPath(x, y + 26, x + v * 46 * Math.cos(th), y + 26 - v * 46 * Math.sin(th), 5, 11) });
+  let d = ''; const q = Math.min(fp, 2 * Math.PI); for (let a = Math.max(0, q - 1.4); a <= q; a += .06) { const [i, j] = at(a); d += (d ? 'L' : 'M') + i.toFixed(1) + ' ' + j.toFixed(1); } set(by('fpath'), { d });
+  if (frun || fp) { const same = Math.abs(Math.sin(fp)) < .16; by('fa1').textContent = same ? 'হ্যাঁ' : 'না'; by('fa2').textContent = v > 0 ? 'হ্যাঁ' : 'না'; by('fa3').textContent = bn((fp / 2 / Math.PI).toFixed(2)); }
+}
+loops.full = dt => { if (!frun) return; fp += 2 * Math.PI * dt / FT; if (fp > 2 * Math.PI * 1.6) { end(); return; } drawF(); };
+function end() { frun = false; by('fhit').disabled = true; by('fgo').textContent = 'আবার করো'; const n = fp / 2 / Math.PI;
+  by('fsay').textContent = Math.abs(n - 1) < .08 ? 'ঠিক ধরেছ। ববটি একই জায়গায়, একই দিকে চলছে; এটিই একটি পূর্ণ স্পন্দন।' : Math.abs(n - .5) < .08 ? 'জায়গা এক, কিন্তু ববটি এখন বাম দিকে যাচ্ছে। এটি অর্ধেক স্পন্দন।' : n < 1 ? 'একটু আগে চেপেছ। ববটিকে দুই প্রান্তই ঘুরে আসতে হবে।' : 'একটু দেরি হয়ে গেছে, পূর্ণ স্পন্দন আগেই শেষ হয়েছে।'; drawF(); }
+by('fgo').onclick = () => { fp = 0; frun = true; by('fhit').disabled = false; by('fgo').textContent = 'আবার শুরু'; by('fsay').textContent = 'দেখো: জায়গা আর চলার দিক কখন একসাথে আগের মতো হয়?'; };
+by('fhit').onclick = end; drawF();
 
-    function togglePause() {
-      paused = !paused;
-      document.getElementById('pauseBtn').textContent = paused ? '▶️ চালু' : '⏸️ বিরতি';
-    }
-
-    function getPeriod() {
-      if (mode === 'pendulum') {
-        return 2 * Math.PI * Math.sqrt(Math.max(0.1, parseFloat(inL.value)) / Math.max(0.5, parseFloat(inG.value)));
-      }
-      return 2 * Math.PI * Math.sqrt(Math.max(0.1, parseFloat(inM.value)) / Math.max(1, parseFloat(inK.value)));
-    }
-
-    function updateMetrics() {
-      const L = parseFloat(inL.value), g = parseFloat(inG.value);
-      const m = parseFloat(inM.value), k = parseFloat(inK.value);
-      document.getElementById('lblL').textContent = L.toFixed(2) + ' m';
-      document.getElementById('lblG').textContent = g.toFixed(2) + ' m/s²';
-      document.getElementById('lblM').textContent = m.toFixed(1) + ' kg';
-      document.getElementById('lblK').textContent = k.toFixed(0) + ' N/m';
-
-      const T = getPeriod();
-      const f = 1 / T;
-      const w = (2 * Math.PI) / T;
-      document.getElementById('outT').textContent = T.toFixed(2) + ' s';
-      document.getElementById('outF').textContent = f.toFixed(2) + ' Hz';
-      document.getElementById('outW').textContent = w.toFixed(2) + ' rad/s';
-      document.getElementById('outHalf').textContent = (T / 2).toFixed(2) + ' s';
-      document.getElementById('massRectTxt').textContent = m.toFixed(1) + ' kg';
-
-      document.getElementById('formulaReadout').textContent = mode === 'pendulum'
-        ? `T = 2π√(ℓ/g) = 2π√(${L.toFixed(2)} / ${g.toFixed(2)}) = ${T.toFixed(2)} s · f = ${f.toFixed(2)} Hz`
-        : `T = 2π√(m/k) = 2π√(${m.toFixed(1)} / ${k.toFixed(0)}) = ${T.toFixed(2)} s · f = ${f.toFixed(2)} Hz`;
-    }
-
-    function buildCoil(yEnd) {
-      const x = 360, y0 = 24, coils = 10, step = (yEnd - y0 - 16) / coils;
-      let d = `M ${x} ${y0} L ${x} ${y0 + 8}`;
-      for (let i = 0; i < coils; i++) {
-        const y1 = y0 + 8 + i * step + step * 0.25;
-        const y2 = y0 + 8 + i * step + step * 0.75;
-        const dx = i % 2 === 0 ? 18 : -18;
-        d += ` L ${x + dx} ${y1.toFixed(1)} L ${x - dx} ${y2.toFixed(1)}`;
-      }
-      return d + ` L ${x} ${yEnd}`;
-    }
-
-    let last = performance.now();
-    function tick(ts) {
-      const dt = Math.min(0.05, (ts - last) / 1000);
-      last = ts;
-      const T = getPeriod();
-      const omega = (2 * Math.PI) / T;
-      if (!paused) simTime += dt;
-
-      if (mode === 'pendulum') {
-        const L = parseFloat(inL.value);
-        const pxLen = 70 + (L / 2.5) * 100;
-        const theta = 0.36 * Math.cos(omega * simTime);
-        const cx = 360 + pxLen * Math.sin(theta);
-        const cy = 24 + pxLen * Math.cos(theta);
-        document.getElementById('pendLine').setAttribute('x2', cx.toFixed(1));
-        document.getElementById('pendLine').setAttribute('y2', cy.toFixed(1));
-        document.getElementById('pendBob').setAttribute('cx', cx.toFixed(1));
-        document.getElementById('pendBob').setAttribute('cy', cy.toFixed(1));
-        document.getElementById('pendAngleTxt').textContent = `θ = ${(theta * 180 / Math.PI).toFixed(1)}°`;
-      } else {
-        const boxY = 122 + 38 * Math.cos(omega * simTime);
-        document.getElementById('coilPath').setAttribute('d', buildCoil(boxY));
-        document.getElementById('massRect').setAttribute('y', boxY.toFixed(1));
-        document.getElementById('massRectTxt').setAttribute('y', (boxY + 28).toFixed(1));
-      }
-      requestAnimationFrame(tick);
-    }
-
-    [inL, inG, inM, inK].forEach(el => el.addEventListener('input', updateMetrics));
-    updateMetrics();
-    requestAnimationFrame(tick);
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+fromHash();
+</script>
+</body></html>

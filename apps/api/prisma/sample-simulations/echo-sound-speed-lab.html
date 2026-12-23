@@ -1,912 +1,320 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>প্রতিধ্বনি ও শব্দের বেগ সিমুলেশন ল্যাব</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #64748b;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-    body { background: var(--pori-bg); color: var(--pori-ink); padding: 12px 14px; margin: 0; }
-    .container { max-width: 860px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    header { text-align: center; }
-    header h1 { font-size: 1.18rem; font-weight: 800; color: var(--pori-heading); margin-bottom: 4px; }
-    header p { font-size: 0.82rem; color: var(--pori-muted); line-height: 1.5; }
-    .canvas-wrap { background: #0f172a; border: 1px solid var(--pori-border); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
-    svg { display: block; width: 100%; height: 180px; }
-    .btn-row { display: flex; flex-wrap: nowrap; gap: 8px; justify-content: safe center; overflow-x: auto; padding: 2px 2px 6px; }
-    .btn-row > * { flex: 0 0 auto; white-space: nowrap; }
-    button { background: #ffffff; color: #334155; border: 1px solid var(--pori-border); border-radius: 10px; padding: 7px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
-    button:hover { background: var(--pori-indigo-soft); color: var(--pori-indigo-hover); border-color: #a5b4fc; }
-    button.active { background: var(--pori-indigo); color: #ffffff; border-color: var(--pori-indigo); box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25); }
-    .controls { background: var(--pori-card); border: 1px solid var(--pori-border-soft); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .control-group { display: flex; flex-direction: column; gap: 6px; }
-    label { font-size: 0.78rem; font-weight: 750; color: #334155; display: flex; justify-content: space-between; }
-    label b { color: var(--pori-indigo); font-weight: 800; }
-    input[type="range"].custom-range {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 16px; border-radius: 999px; outline: none;
-      border: 2px solid #e2e8f0;
-      box-shadow: inset 0 2px 3px rgba(15, 23, 42, 0.72), 0 1px 3px rgba(15, 23, 42, 0.10);
-      cursor: pointer; background-color: #232732;
-      background-image:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(255, 255, 255, 0.12) 28%, rgba(0, 0, 0, 0.26) 100%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0px, rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px, transparent 4px),
-        linear-gradient(180deg, #818cf8 0%, #6366f1 32%, #4f46e5 74%, #3730a3 100%),
-        linear-gradient(180deg, #1b1e26 0%, #2a2f3a 45%, #20242d 100%);
-      background-size: 100% 100%, calc(11px + (100% - 22px) * var(--p, 0.5)) 100%, calc(11px + (100% - 22px) * var(--p, 0.5)) 100%, 100% 100%;
-      background-repeat: no-repeat;
-    }
-    input[type="range"].custom-range::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 22px; height: 10px; border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 78%, #cbd5e1 100%);
-      border: 1px solid #f1f5f9; box-shadow: 0 0 0 1px #4f46e5, 0 1px 2px rgba(15, 23, 42, 0.40); cursor: grab;
-    }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .card { background: var(--pori-card); border: 1px solid var(--pori-border-soft); border-radius: 12px; padding: 10px 8px; text-align: center; }
-    .card .title { font-size: 0.68rem; color: var(--pori-muted); font-weight: 700; margin-bottom: 3px; }
-    .card .val { font-size: 1.05rem; font-weight: 800; color: var(--pori-indigo); }
-    .readout { padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; text-align: center; }
-    .readout.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
-    .readout.fail { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-    @media (max-width: 600px) {
-      .controls { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* === PORI UNIFIED SIMULATOR THEME === */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-panel: #f8fafc;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-hover: #4338ca;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-
-    body {
-      background: var(--pori-bg) !important;
-      color: var(--pori-ink) !important;
-      padding: 14px !important;
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif !important;
-      margin: 0 !important;
-      display: block !important;
-      min-height: auto !important;
-      line-height: 1.5 !important;
-    }
-
-    .container,
-    .caliper-card {
-      max-width: 920px !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      margin: 0 auto !important;
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 18px !important;
-      padding: 18px !important;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-
-    header {
-      text-align: left !important;
-    }
-
-    .eyebrow {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      font-size: 0.72rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
-      color: var(--pori-indigo-ink) !important;
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      padding: 4px 10px !important;
-      border-radius: 999px !important;
-      margin-bottom: 6px !important;
-    }
-
-    header h1,
-    .caliper-card-title {
-      font-size: 1.24rem !important;
-      font-weight: 800 !important;
-      color: var(--pori-heading) !important;
-      margin: 0 0 4px !important;
-      line-height: 1.35 !important;
-    }
-
-    header p,
-    .subtitle,
-    .caliper-card-desc {
-      font-size: 0.84rem !important;
-      color: var(--pori-muted) !important;
-      line-height: 1.55 !important;
-      margin: 0 !important;
-    }
-
-    .badge {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-radius: 999px !important;
-      font-weight: 750 !important;
-    }
-
-    .canvas-wrap,
-    canvas,
-    #waveCanvas,
-    .chart-box {
-      background: #f8fbff !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 14px !important;
-      overflow: hidden !important;
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.03) !important;
-    }
-
-    .canvas-wrap svg,
-    .chart-box svg {
-      background: transparent !important;
-      max-width: 100% !important;
-    }
-
-    .chart-box {
-      padding: 12px !important;
-    }
-
-    .chart-title {
-      color: var(--pori-heading) !important;
-      font-weight: 800 !important;
-    }
-
-    .controls,
-    .control-panel {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 14px !important;
-      padding: 14px !important;
-      box-shadow: none !important;
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 14px !important;
-    }
-
-    .control-group {
-      min-width: 0 !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-    }
-
-    label,
-    .slider-label {
-      font-size: 0.82rem !important;
-      font-weight: 750 !important;
-      color: var(--pori-heading) !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 8px !important;
-    }
-
-    label b,
-    label span:last-child {
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .slider-container {
-      width: 100% !important;
-      padding: 0 !important;
-    }
-
-    .pori-stepper-row {
-      display: flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      width: 100% !important;
-    }
-
-        button.pori-step-btn {
-      width: 34px !important;
-      height: 34px !important;
-      min-width: 34px !important;
-      flex: 0 0 34px !important;
-      border-radius: 9px !important;
-      border: 1px solid var(--pori-border) !important;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-      color: #334155 !important;
-      font-size: 1.05rem !important;
-      font-weight: 800 !important;
-      line-height: 1 !important;
-      padding: 0 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      user-select: none !important;
-      -webkit-tap-highlight-color: transparent !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff !important;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s !important;
-    }
-
-    button.pori-step-btn:hover {
-      background: var(--pori-indigo-soft) !important;
-      border-color: #4f46e5 !important;
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    button.pori-step-btn:active {
-      transform: scale(0.95);
-      background: #e0e7ff !important;
-    }
-
-    button.pori-step-btn:disabled {
-      opacity: 0.45 !important;
-      cursor: not-allowed !important;
-      pointer-events: none !important;
-    }
-
-    input[type="range"],
-    input[type="range"].custom-range,
-    input[type="range"].range {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      flex: 1 1 0% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 10px !important;
-      margin: 0 !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 999px !important;
-      outline: none !important;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff !important;
-      cursor: pointer !important;
-      background-color: #e2e8f0 !important;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%) !important;
-      background-position: 0 0, 0 0 !important;
-      background-size: var(--fill, 50%) 100%, 100% 100% !important;
-      background-repeat: no-repeat, no-repeat !important;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track,
-    input[type="range"].custom-range::-webkit-slider-runnable-track,
-    input[type="range"].range::-webkit-slider-runnable-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]::-moz-range-track,
-    input[type="range"].custom-range::-moz-range-track,
-    input[type="range"].range::-moz-range-track {
-      background: transparent !important;
-      border: none !important;
-      height: 100% !important;
-    }
-
-    input[type="range"]:disabled,
-    input[type="range"].custom-range:disabled {
-      opacity: 0.5 !important;
-      cursor: not-allowed !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb,
-    input[type="range"].custom-range::-webkit-slider-thumb,
-    input[type="range"].range::-webkit-slider-thumb {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      margin-top: -7px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover,
-    input[type="range"].custom-range::-webkit-slider-thumb:hover,
-    input[type="range"].range::-webkit-slider-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-webkit-slider-thumb:active,
-    input[type="range"].custom-range::-webkit-slider-thumb:active,
-    input[type="range"].range::-webkit-slider-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    input[type="range"]::-moz-range-thumb,
-    input[type="range"].custom-range::-moz-range-thumb,
-    input[type="range"].range::-moz-range-thumb {
-      box-sizing: border-box !important;
-      width: 22px !important;
-      height: 22px !important;
-      border-radius: 50% !important;
-      border: 2.5px solid #4f46e5 !important;
-      background-color: #ffffff !important;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%) !important;
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff !important;
-      cursor: grab !important;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease !important;
-    }
-
-    input[type="range"]::-moz-range-thumb:hover,
-    input[type="range"].custom-range::-moz-range-thumb:hover,
-    input[type="range"].range::-moz-range-thumb:hover {
-      border-color: #4338ca !important;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
-      transform: scale(1.06);
-    }
-
-    input[type="range"]::-moz-range-thumb:active,
-    input[type="range"].custom-range::-moz-range-thumb:active,
-    input[type="range"].range::-moz-range-thumb:active {
-      cursor: grabbing !important;
-      border-color: #3730a3 !important;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18) !important;
-      transform: scale(1.10);
-    }
-
-    .slider-indicator-wrap {
-      padding: 0 42px !important;
-      margin-top: 4px !important;
-    }
-
-    .slider-tick {
-      background: #cbd5e1 !important;
-    }
-
-    .slider-tick.major {
-      background: #94a3b8 !important;
-    }
-
-    .slider-indicator-dot {
-      background: var(--pori-indigo) !important;
-      box-shadow: 0 0 5px rgba(79, 70, 229, 0.45) !important;
-    }
-
-    .slider-labels {
-      color: #64748b !important;
-    }
-
-    .btn-row,
-    .preset-row,
-    .mat-btn-row {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      justify-content: flex-start !important;
-      align-items: center !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      padding: 0 !important;
-      margin: 0 !important;
-    }
-
-    .action-bar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-    }
-
-    .action-bar .btn-row {
-      width: auto !important;
-      flex: 1 1 auto !important;
-    }
-
-    button:not(.pori-step-btn),
-    .preset-btn,
-    .action-btn,
-    .btn-step,
-    .mat-btn-row button {
-      background: #ffffff !important;
-      color: #334155 !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 999px !important;
-      padding: 6px 12px !important;
-      font-family: inherit !important;
-      font-size: 0.78rem !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 5px !important;
-      line-height: 1.3 !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
-    }
-
-    button:not(.pori-step-btn):hover,
-    .preset-btn:hover,
-    .action-btn:hover,
-    .mat-btn-row button:hover {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-hover) !important;
-      border-color: #a5b4fc !important;
-    }
-
-    button.active,
-    .preset-btn.active,
-    .mat-btn-row button.active {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22) !important;
-    }
-
-    button.primary,
-    .action-btn.primary {
-      background: var(--pori-indigo) !important;
-      color: #ffffff !important;
-      border-color: var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2) !important;
-    }
-
-    button.primary:hover,
-    .action-btn.primary:hover {
-      background: var(--pori-indigo-hover) !important;
-      border-color: var(--pori-indigo-hover) !important;
-      color: #ffffff !important;
-    }
-
-    button.quiz-toggle {
-      background: var(--pori-indigo-soft) !important;
-      color: var(--pori-indigo-ink) !important;
-      border-color: var(--pori-indigo-border) !important;
-      border-radius: 10px !important;
-    }
-
-    button.quiz-toggle.active {
-      background: #fee2e2 !important;
-      color: #991b1b !important;
-      border-color: #fca5a5 !important;
-      box-shadow: none !important;
-    }
-
-    select,
-    .select-custom {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 100% !important;
-      background-color: #ffffff !important;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
-      background-repeat: no-repeat !important;
-      background-position: right 10px center !important;
-      background-size: 15px !important;
-      color: var(--pori-heading) !important;
-      border: 1px solid var(--pori-border) !important;
-      border-radius: 10px !important;
-      padding: 8px 34px 8px 12px !important;
-      font-size: 0.8rem !important;
-      font-weight: 700 !important;
-      outline: none !important;
-      cursor: pointer !important;
-    }
-
-    .grid,
-    .calc-grid {
-      gap: 10px !important;
-      margin: 0 !important;
-    }
-
-    .grid .card,
-    .calc-grid .calc-item {
-      background: var(--pori-card) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 12px !important;
-      padding: 10px !important;
-      box-shadow: none !important;
-      text-align: center !important;
-    }
-
-    .grid .card .title,
-    .calc-grid .calc-item .title {
-      color: var(--pori-muted) !important;
-      font-weight: 800 !important;
-    }
-
-    .grid .card .val,
-    .calc-grid .calc-item .value {
-      color: var(--pori-heading) !important;
-      font-weight: 900 !important;
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    .grid .card.highlight,
-    .grid .card.accent,
-    .calc-grid .calc-item.highlight {
-      background: var(--pori-indigo-soft) !important;
-      border-color: var(--pori-indigo-border) !important;
-    }
-
-    .grid .card.highlight .val,
-    .grid .card.accent .val,
-    .calc-grid .calc-item.highlight .value {
-      color: var(--pori-indigo-ink) !important;
-    }
-
-    .grid .card.warm {
-      background: #fffbeb !important;
-      border-color: #fde68a !important;
-    }
-
-    .grid .card.warm .val {
-      color: #92400e !important;
-    }
-
-    .readout,
-    .info-card {
-      background: var(--pori-indigo-soft) !important;
-      border: 1px solid var(--pori-indigo-border) !important;
-      border-left: 4px solid var(--pori-indigo) !important;
-      border-radius: 10px !important;
-      padding: 10px 14px !important;
-      color: #312e81 !important;
-      font-size: 0.84rem !important;
-      font-weight: 650 !important;
-      line-height: 1.55 !important;
-      text-align: left !important;
-    }
-
-    .readout.ok {
-      background: #ecfdf5 !important;
-      border-color: #a7f3d0 !important;
-      border-left: 4px solid #059669 !important;
-      color: #065f46 !important;
-    }
-
-    .readout.fail {
-      background: #fef2f2 !important;
-      border-color: #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      color: #991b1b !important;
-    }
-
-    .readout .formula-math {
-      color: var(--pori-indigo-hover) !important;
-      font-weight: 700 !important;
-    }
-
-    .readout p {
-      color: #334155 !important;
-    }
-
-    .balance-item {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-radius: 10px !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .warn {
-      background: #fef2f2 !important;
-      border: 1px solid #fecaca !important;
-      border-left: 4px solid #dc2626 !important;
-      border-radius: 10px !important;
-      color: #991b1b !important;
-    }
-
-    .quiz-box {
-      background: #fffbeb !important;
-      border: 1px solid #fde68a !important;
-      border-radius: 12px !important;
-      color: #78350f !important;
-      margin: 0 !important;
-    }
-
-    .quiz-prompt {
-      color: #92400e !important;
-    }
-
-    .quiz-input {
-      background: #ffffff !important;
-      border: 1px solid var(--pori-border) !important;
-      color: var(--pori-ink) !important;
-    }
-
-    .eq-card {
-      background: var(--pori-panel) !important;
-      border: 1px solid var(--pori-border-soft) !important;
-      border-left: 3px solid var(--pori-indigo) !important;
-      color: var(--pori-heading) !important;
-    }
-
-    .eq-card b {
-      color: var(--pori-indigo-hover) !important;
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 8px !important; }
-      .container,
-      .caliper-card { padding: 14px !important; border-radius: 14px !important; gap: 10px !important; }
-      .controls,
-      .control-panel { grid-template-columns: 1fr !important; padding: 12px !important; }
-      .controls > .btn-row { grid-column: span 1 !important; }
-      .grid,
-      .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      .charts-row,
-      .eq-grid,
-      .balance-box { grid-template-columns: 1fr !important; }
-    }
-    /* === END PORI UNIFIED SIMULATOR THEME === */
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>শব্দ: প্রতিধ্বনি, মাধ্যম ও বেগ</title>
+<style>
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage svg{touch-action:pan-y}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink);font-size:13px}
+svg .m{fill:var(--mut)} svg .b{font-weight:700}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.ctl label{font-size:14px;font-weight:600}.ctl input{grid-column:1/-1}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:8px 0 0}
+.out div{background:var(--bg);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.4;color:var(--mut)}
+.out b{display:block;font-size:16px;color:var(--teal-d);font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.seg .btn{padding:8px 11px;flex:1 1 auto}
+.hint{font-size:14px;margin:0 0 10px;color:var(--mut)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;font-variant-numeric:tabular-nums}
+.t tr.on td{background:var(--teal-l);font-weight:700}
+.stagebar{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+
+</style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ৭</div>
-      <h1>প্রতিধ্বনি ও শব্দের বেগ সিমুলেশন ল্যাব</h1>
-      <p>তাপমাত্রা, মাধ্যম এবং প্রতিফলকের দূরত্ব পরিবর্তন করে প্রতিধ্বনির শর্ত (<i>t</i> ≥ 0.1 s) ও <i>d</i> = <i>vt</i> / 2 সূত্র যাচাই করো</p>
-    </header>
+<body><div class="wrap">
+<h1>শব্দ: প্রতিধ্বনি, মাধ্যম ও বেগ</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="7_3">প্রতিধ্বনি</button>
+  <button role="tab" data-lab-tab="jar">বেলজার</button>
+  <button role="tab" data-lab-tab="speed">শব্দের দৌড়</button>
+  <button role="tab" data-lab-tab="hear">কে কী শোনে</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbfa"/><stop offset="1" stop-color="#e6f0ed"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcae73"/><stop offset=".45" stop-color="#c08a4b"/><stop offset="1" stop-color="#8d5f2e"/></linearGradient>
+<linearGradient id="rod" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<linearGradient id="rodh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b979c"/><stop offset=".3" stop-color="#f3f6f7"/><stop offset=".6" stop-color="#aab6ba"/><stop offset="1" stop-color="#66737a"/></linearGradient>
+<radialGradient id="ball" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#d9e1e5"/><stop offset=".62" stop-color="#8797a0"/><stop offset="1" stop-color="#4b5a63"/></radialGradient>
+<linearGradient id="rul" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6e2b6"/><stop offset="1" stop-color="#e6c684"/></linearGradient>
+<linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c79f"/><stop offset="1" stop-color="#c9a877"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98a35"/><stop offset=".28" stop-color="#fbe2a4"/><stop offset=".6" stop-color="#dba44b"/><stop offset="1" stop-color="#93601d"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#d9ebf2" stop-opacity=".55"/><stop offset=".5" stop-color="#eef7fa" stop-opacity=".25"/><stop offset=".88" stop-color="#c3dbe4" stop-opacity=".55"/><stop offset="1" stop-color="#9dbcc8" stop-opacity=".8"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c7f86"/><stop offset=".5" stop-color="#3b5a61"/><stop offset="1" stop-color="#28424a"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8b92"/><stop offset=".45" stop-color="#4e5c63"/><stop offset="1" stop-color="#2f3b41"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f3"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc27a"/><stop offset="1" stop-color="#6f9c53"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#d3c3a8"/><stop offset=".4" stop-color="#ab977a"/><stop offset="1" stop-color="#7c6a52"/></linearGradient>
+<linearGradient id="gong" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdeeb8"/><stop offset=".4" stop-color="#e0ab46"/><stop offset="1" stop-color="#8f5c18"/></linearGradient>
+<linearGradient id="jar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9cbd6" stop-opacity=".75"/><stop offset=".1" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#e2f0f4" stop-opacity=".25"/><stop offset=".8" stop-color="#d3e7ee" stop-opacity=".25"/><stop offset="1" stop-color="#8fb4c1" stop-opacity=".75"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#77848a"/><stop offset=".28" stop-color="#e3e9eb"/><stop offset=".6" stop-color="#929ea4"/><stop offset="1" stop-color="#525e64"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0fb"/><stop offset=".3" stop-color="#8cc6e6"/><stop offset="1" stop-color="#4f97c4"/></linearGradient>
+<g id="kid" stroke-linejoin="round" stroke-linecap="round"><path d="M36 164L33 194M44 164L49 194" stroke="#2f4a6b" stroke-width="8"/><path d="M29 195h9M45 195h10" stroke="#3a2c20" stroke-width="5"/><path d="M31 166Q29 142 33 137Q40 132 47 137Q51 143 49 166Z" fill="#d9822b" stroke="#96530f" stroke-width="1.6"/><path d="M34 142Q28 152 33 160" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M46 142Q57 143 58 131" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M38 128h6v9h-6z" fill="#a96a3e"/><path d="M33 119Q32 108 42 108Q52 109 51 118L53 122L51 124Q50 131 43 131Q34 130 33 119Z" fill="#c08050" stroke="#7d4a25" stroke-width="1.4"/><path d="M32 121Q28 105 42 104Q53 104 52 113Q44 111 40 115Q38 121 32 121Z" fill="#2a211c"/><circle cx="47" cy="118" r="1.2" fill="#2a211c"/><path d="M51 125q-4 0-4 1.5t3 1.5z" fill="#7a2320"/></g>
+<g id="candle"><path d="M-9 0L-8.5 -58Q-6 -62 0 -61Q7 -62 8.5 -57L9 0Z" fill="url(#wax)" stroke="#a88b52" stroke-width="1.8"/><path d="M-8.5 -56q2 12 4 1q2 8 4 0q3 14 6 -1" fill="#fff8e4" stroke="#cdb27a" stroke-width="1"/><path d="M0 -61V-69" stroke="#3a2c20" stroke-width="2"/><path d="M0 -100Q11 -82 8 -73Q5 -65 0 -65Q-6 -65 -8 -73Q-10 -82 0 -100Z" fill="url(#flame)" stroke="#d9822b" stroke-width="1.2"/><path d="M0 -84Q4 -76 2.5 -71Q0 -67 -2.5 -71Q-4 -76 0 -84Z" fill="#fff7cf"/></g>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d6a6"/><stop offset=".35" stop-color="#fffaea"/><stop offset="1" stop-color="#d9bf85"/></linearGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8672a"/><stop offset=".55" stop-color="#f9b233"/><stop offset="1" stop-color="#ffe58a"/></linearGradient>
+<linearGradient id="mir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3fbfe"/><stop offset=".5" stop-color="#b9dbe6"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+<linearGradient id="mirv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3fbfe"/><stop offset="1" stop-color="#8fbccb"/></linearGradient>
+</defs></svg>
+<section class="panel" id="p-7_3"><p class="hint">পাহাড়ের দূরত্ব ঠিক করো, তারপর অনুমান করো: প্রতিধ্বনি আলাদা শোনা যাবে?</p>
+<div class="card stage"><svg viewBox="0 0 360 224" id="ec" role="img" aria-label="পাহাড়ের সামনে চিৎকার করা মানুষ"><rect width="360" height="224" fill="url(#sky)"/>
+<path d="M0 158Q50 120 104 146T210 138T360 150V190H0Z" fill="#b9d3c4"/><path d="M0 170Q80 146 170 162T360 160V200H0Z" fill="#a3c4a4"/><rect y="180" width="360" height="44" fill="url(#grass)"/><path d="M0 180H360" stroke="#5d8745" stroke-width="1.5"/>
+<g id="arcs" fill="none" stroke-width="2.6" stroke-linecap="round"></g>
+<g id="cliff"><path d="M0 184L4 150L-2 128L6 96L1 70L12 44L30 34L60 40L96 26L380 30V196L0 196Z" fill="url(#rock)" stroke="#5f4f3a" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 96L30 104L42 92M4 150L34 142L52 156M12 44L26 70L22 88M60 40L54 74L70 96M34 142L40 120M96 26L88 66L104 92M70 96L78 130L64 160" fill="none" stroke="#6f5d46" stroke-width="1.5" opacity=".7"/><path d="M12 44L30 34L60 40L96 26L380 30V37L98 35L62 49L32 43L16 52Z" fill="#7fa764" stroke="#4f7a39" stroke-width="1.4"/></g>
+<ellipse cx="42" cy="196" rx="19" ry="4" fill="#3d5c2c" opacity=".35"/>
+<g id="man" stroke-linejoin="round" stroke-linecap="round"><path d="M36 164L33 194M44 164L49 194" stroke="#2f4a6b" stroke-width="8"/><path d="M29 195h9M45 195h10" stroke="#3a2c20" stroke-width="5"/><path d="M31 166Q29 142 33 137Q40 132 47 137Q51 143 49 166Z" fill="#d9822b" stroke="#96530f" stroke-width="1.6"/><path d="M34 142Q28 152 33 160" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M46 142Q57 143 58 131" stroke="#a96a3e" stroke-width="5" fill="none"/><path d="M38 128h6v9h-6z" fill="#a96a3e"/><path d="M33 119Q32 108 42 108Q52 109 51 118L53 122L51 124Q50 131 43 131Q34 130 33 119Z" fill="#c08050" stroke="#7d4a25" stroke-width="1.4"/><path d="M32 121Q28 105 42 104Q53 104 52 113Q44 111 40 115Q38 121 32 121Z" fill="#2a211c"/><circle cx="47" cy="118" r="1.2" fill="#2a211c"/><path d="M51 125q-4 0-4 1.5t3 1.5z" fill="#7a2320"/></g>
+<path id="dl" stroke="#12302c" stroke-width="1.6" fill="none"/><rect id="dlb" width="60" height="19" rx="5" fill="#fff" stroke="#c4d6d2" y="201"/><text id="dt" y="215" text-anchor="middle" class="b"></text><text x="8" y="18" class="m">৮ গুণ ধীরে দেখানো</text></svg>
+<svg viewBox="0 0 360 104" id="tm" role="img" aria-label="মূল শব্দ ও প্রতিধ্বনির সময়রেখা"></svg>
+<div class="stagebar"><button class="btn" id="py">আলাদা শোনা যাবে</button><button class="btn" id="pn">মিশে যাবে</button></div></div>
+<div class="card"><div class="ctl"><label for="ed">পাহাড়ের দূরত্ব d</label><span class="val" id="edv"></span><input type="range" id="ed" min="6" max="50" step="0.5" value="14"></div><div class="ctl"><label for="et">বাতাসের তাপমাত্রা</label><span class="val" id="etv"></span><input type="range" id="et" min="0" max="40" step="1" value="0"></div>
+<div class="out"><div>শব্দের বেগ<b id="ev"></b></div><div>ফিরতে সময় 2d/v<b id="ett">?</b></div><div>ন্যূনতম দূরত্ব<b id="emin">?</b></div></div><p class="note" id="esay" role="status">শব্দের অনুভূতি কানে 0.1 s থাকে। তাই প্রতিধ্বনি তার পরে আসতে হবে।</p><button class="btn" id="eau">আসল গতিতে শব্দ শোনো</button></div></section>
 
-    <div class="btn-row">
-      <button type="button" class="active" onclick="setMedium('air', this)">বায়ু (Air)</button>
-      <button type="button" onclick="setMedium('water', this)">পানি (Water)</button>
-      <button type="button" onclick="setMedium('iron', this)">লোহা (Iron)</button>
-      <button type="button" onclick="firePulse()">🔊 শব্দ পালস ছুড়ুন</button>
-    </div>
+<section class="panel" id="p-jar"><p class="hint">পাম্প চালিয়ে বাতাস বের করো। ঘণ্টা কাঁপছে, তবু শব্দের কী হয়?</p>
+<div class="card stage"><svg viewBox="0 0 360 310" id="jr" role="img" aria-label="বেলজারের ভেতর বৈদ্যুতিক ঘণ্টা"><rect width="360" height="310" fill="url(#wall)"/><rect y="282" width="360" height="28" fill="url(#tbl)"/><path d="M0 282H360" stroke="#a88452" stroke-width="1.5"/>
+<g id="jarcs" fill="none" stroke="#1d5fa8" stroke-width="2.6"></g>
+<ellipse cx="160" cy="288" rx="118" ry="7" fill="#6b4d22" opacity=".25"/><path d="M58 262h204l8 14q0 8-8 8H58q-8 0-8-8z" fill="url(#iron)" stroke="#434e53" stroke-width="2"/>
+<path d="M262 272q26 0 26-26" fill="none" stroke="#23312f" stroke-width="11"/><path d="M262 272q26 0 26-26" fill="none" stroke="#5a6d69" stroke-width="6.5"/><rect x="268" y="150" width="40" height="98" rx="6" fill="url(#box)" stroke="#1f353b" stroke-width="2"/><g id="pist"><rect x="284" y="112" width="8" height="44" fill="url(#rod)" stroke="#5d6a70"/><rect x="266" y="104" width="44" height="11" rx="5" fill="url(#wood)" stroke="#7b5228" stroke-width="1.8"/></g><rect x="264" y="146" width="48" height="9" rx="3" fill="url(#rodh)" stroke="#5d6a70" stroke-width="1.4"/>
+<circle cx="288" cy="198" r="16" fill="#fff" stroke="#d3dede" stroke-width="3"/><path d="M278 206A13 13 0 1 1 298 206" fill="none" stroke="#4b635f" stroke-width="1.6"/><path id="gau" stroke="#b42318" stroke-width="2"/>
+<path id="air" stroke="#5b93bd" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M160 60V98" stroke="#39464c" stroke-width="2.2"/><path d="M160 60q18 14 6 38" stroke="#b42318" stroke-width="2" fill="none"/><rect x="138" y="96" width="44" height="26" rx="4" fill="url(#wood)" stroke="#7b5228" stroke-width="2"/><rect x="145" y="102" width="30" height="12" rx="3" fill="#b6632b" stroke="#75380f" stroke-width="1.2"/><path d="M149 102v12M154 102v12M159 102v12M164 102v12M169 102v12" stroke="#75380f"/>
+<g id="gongg"><path d="M118 190Q118 140 160 140Q202 140 202 190Z" fill="url(#gong)" stroke="#7a4c12" stroke-width="2.2"/><path d="M113 190h94" stroke="#7a4c12" stroke-width="6" stroke-linecap="round"/><path d="M115 189h90" stroke="#efc873" stroke-width="2.4" stroke-linecap="round"/><path d="M130 176Q133 154 150 148" stroke="#fff6d8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M160 122v18" stroke="#66737a" stroke-width="5"/></g><g id="ham"><path d="M180 112Q226 122 220 176" fill="none" stroke="#66737a" stroke-width="3.4"/><circle cx="219" cy="180" r="7.5" fill="url(#ball)" stroke="#44525a" stroke-width="1.6"/></g>
+<path d="M72 262V130Q72 36 160 36Q248 36 248 130V262Z" fill="url(#jar)" stroke="#7fa6b3" stroke-width="2.4"/><path d="M66 262h188" stroke="#7fa6b3" stroke-width="5" stroke-linecap="round"/><path d="M151 36v-9q0-8 9-8t9 8v9" fill="#dcecf1" stroke="#7fa6b3" stroke-width="2.2"/><path d="M88 240V134Q88 76 122 58" stroke="#fff" stroke-width="5" fill="none" opacity=".85" stroke-linecap="round"/>
+<text x="288" y="236" text-anchor="middle" style="fill:#fff" class="b" id="jp"></text><text x="6" y="22" class="m">বেলজার</text><path d="M56 20L103 66" stroke="#4b635f" fill="none"/><circle cx="103" cy="66" r="2" fill="#4b635f"/><text x="288" y="94" text-anchor="middle" class="m">পাম্প</text></svg><div class="stagebar"><button class="btn pri" id="jpu">বাতাস বের করো</button><button class="btn" id="jin">বাতাস ঢোকাও</button><button class="btn" id="jau">শব্দ চালু</button></div></div>
+<div class="card"><div class="lbl">বাইরে শব্দ কতটা জোরে শোনা যাচ্ছে</div><svg viewBox="0 0 340 26" style="width:100%;height:auto;display:block" aria-hidden="true"><rect y="3" width="340" height="20" rx="6" fill="#e3edea"/><rect id="jb" y="3" height="20" rx="6" fill="#1d5fa8"/></svg><p class="note" id="jsay" role="status"></p></div></section>
 
-    <div class="canvas-wrap">
-      <svg id="echoSvg" viewBox="0 0 720 180">
-        <circle cx="66" cy="95" r="24" fill="#4f46e5" stroke="#a5b4fc" stroke-width="2"/>
-        <text x="66" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">উৎস</text>
-        <line x1="94" y1="95" x2="640" y2="95" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="1.5"/>
-        <rect id="wallBox" x="580" y="24" width="24" height="134" rx="5" fill="#64748b"/>
-        <text id="wallLabel" x="592" y="172" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">প্রতিফলক</text>
-        <circle id="pulseDot" cx="96" cy="95" r="10" fill="#0284c7" opacity="0"/>
-        <text id="svgDist" x="360" y="34" text-anchor="middle" fill="#0284c7" font-size="13" font-weight="800">দূরত্ব d = 25 m</text>
-      </svg>
-    </div>
+<section class="panel" id="p-speed"><p class="hint">চারটি মাধ্যমেই পথ 1 km। কোনটিতে শব্দ আগে পৌঁছাবে? অনুমান বেছে নিয়ে দৌড় শুরু করো।</p>
+<div class="card stage"><svg viewBox="0 0 360 296" id="rc" role="img" aria-label="চার মাধ্যমে শব্দের দৌড়"></svg><div class="stagebar"><button class="btn pri" id="rgo">দৌড় শুরু</button><span class="lbl">অর্ধেক গতিতে দেখানো</span></div></div>
+<div class="card"><div class="lbl">তোমার অনুমান</div><div class="seg" id="rp"></div><div class="ctl"><label for="rt">বাতাসের তাপমাত্রা</label><span class="val" id="rtv"></span><input type="range" id="rt" min="0" max="40" value="0"></div><p class="note" id="rsay" role="status">বাতাসের তাপমাত্রা বাড়িয়ে আবার দৌড়াও, সময় কতটা কমে দেখো।</p></div></section>
 
-    <div class="controls">
-      <div class="control-group">
-        <label>বায়ুর তাপমাত্রা (θ) <b id="lblTemp">25 °C</b></label>
-        <input class="custom-range" id="inTemp" type="range" min="0" max="50" step="1" value="25">
-      </div>
-      <div class="control-group">
-        <label>প্রতিফলকের দূরত্ব (d) <b id="lblDist">25 m</b></label>
-        <input class="custom-range" id="inDist" type="range" min="5" max="120" step="1" value="25">
-      </div>
-    </div>
+<section class="panel" id="p-hear"><p class="hint">কম্পাঙ্ক বদলাও। কোন শব্দ মানুষ শোনে না, কিন্তু অন্য প্রাণী শোনে?</p>
+<div class="card stage"><svg viewBox="0 0 360 290" id="hr" role="img" aria-label="মানুষ ও প্রাণীর শ্রাব্যতার সীমা"></svg></div><div class="card"><div class="ctl"><label for="hf">কম্পাঙ্ক</label><span class="val" id="hfv"></span><input type="range" id="hf" min="0" max="100" value="45"></div><div class="row"><button class="btn" id="hau">এই শব্দটি শোনো</button><span class="lbl">আগে ফোনের ভলিউম কমিয়ে নাও</span></div><p class="note" id="hsay" role="status"></p></div></section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="grid">
-      <div class="card"><div class="title">শব্দের বেগ (v)</div><div class="val" id="outV">344.8 m/s</div></div>
-      <div class="card"><div class="title">ফিরতি সময় (t)</div><div class="val" id="outT">0.145 s</div></div>
-      <div class="card"><div class="title">ন্যূনতম দূরত্ব (d_min)</div><div class="val" id="outMin">17.24 m</div></div>
-      <div class="card"><div class="title">মোট অতিক্রান্ত পথ (2d)</div><div class="val" id="outPath">50 m</div></div>
-    </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+ {
+  "q": "শব্দের বেগ 330 m/s হলে প্রতিধ্বনি আলাদা শুনতে দেয়াল অন্তত কত দূরে থাকতে হবে?",
+  "opts": [
+   "8.25 m",
+   "16.5 m",
+   "33 m",
+   "66 m"
+  ],
+  "a": 1,
+  "why": "0.1 s-এ শব্দ যায় 33 m; যাওয়া-আসা মিলিয়ে এই পথ, তাই দূরত্ব তার অর্ধেক।"
+ },
+ {
+  "q": "বেলজারের বাতাস বের করলে ঘণ্টার শব্দ মিলিয়ে যায় কেন?",
+  "opts": [
+   "ঘণ্টা কাঁপা বন্ধ করে",
+   "শব্দের মাধ্যম থাকে না",
+   "কাচ শব্দ শুষে নেয়",
+   "কম্পাঙ্ক বেড়ে যায়"
+  ],
+  "a": 1,
+  "why": "ঘণ্টা কাঁপতেই থাকে, কিন্তু কম্পন বয়ে নেওয়ার মতো বাতাস থাকে না।"
+ },
+ {
+  "q": "তাপমাত্রা বাড়লে প্রতিধ্বনির ন্যূনতম দূরত্বের কী হয়?",
+  "opts": [
+   "বাড়ে",
+   "কমে",
+   "একই থাকে",
+   "শূন্য হয়"
+  ],
+  "a": 0,
+  "why": "বেগ বাড়ে, তাই 0.1 s-এ শব্দ বেশি পথ যায়।"
+ },
+ {
+  "q": "কোন মাধ্যমে শব্দ সবচেয়ে দ্রুত চলে?",
+  "opts": [
+   "বাতাস",
+   "হাইড্রোজেন",
+   "পানি",
+   "লোহা"
+  ],
+  "a": 3,
+  "why": "লোহায় বেগ 5130 m/s, বাকিগুলোতে অনেক কম।"
+ },
+ {
+  "q": "বাদুড় পথ চেনে কোন শব্দ দিয়ে?",
+  "opts": [
+   "শব্দেতর",
+   "শ্রাব্য শব্দ",
+   "শব্দোত্তর",
+   "সুরযুক্ত শব্দ"
+  ],
+  "a": 2,
+  "why": "বাদুড় প্রায় 100 kHz কম্পাঙ্কের শব্দ ছুড়ে তার প্রতিধ্বনি শোনে।"
+ },
+ {
+  "q": "বাতাসে শব্দের বেগ দ্বিগুণ করতে কেলভিন তাপমাত্রা কত গুণ করতে হবে?",
+  "opts": [
+   "২ গুণ",
+   "৪ গুণ",
+   "৮ গুণ",
+   "১৬ গুণ"
+  ],
+  "a": 1,
+  "why": "বেগ কেলভিন তাপমাত্রার বর্গমূলের সমানুপাতিক।"
+ }
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+renderQuiz();
+const NS = 'http://www.w3.org/2000/svg';
+const by = id => document.getElementById(id);
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) k === 'text' ? e.textContent = a[k] : e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fx = (n, d) => { const s = Math.abs(n).toFixed(d); return (n < 0 && +s !== 0 ? '−' : '') + s; };
+// solid arrow as one path, tail -> tip; w = shaft width
+function arrowPath(x1, y1, x2, y2, w = 3, h = 9) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return '';
+  h = Math.min(h, L * .7); const ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, bx = x2 - ux * h, by_ = y2 - uy * h, a = w / 2, c = h * .55;
+  const P = (x, y, k) => (x + nx * k).toFixed(1) + ' ' + (y + ny * k).toFixed(1);
+  return `M${P(x1, y1, a)}L${P(bx, by_, a)}L${P(bx, by_, c)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${P(bx, by_, -c)}L${P(bx, by_, -a)}L${P(x1, y1, -a)}Z`;
+}
+// small direction head in the middle of a ray
+const head = (x1, y1, x2, y2, k = .5, s = 7) => { const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, x = x1 + (x2 - x1) * k + ux * s / 2, y = y1 + (y2 - y1) * k + uy * s / 2; return `M${x.toFixed(1)} ${y.toFixed(1)}L${(x - ux * s - uy * s * .5).toFixed(1)} ${(y - uy * s + ux * s * .5).toFixed(1)}L${(x - ux * s + uy * s * .5).toFixed(1)} ${(y - uy * s - ux * s * .5).toFixed(1)}Z`; };
+let curTab = '';
+const loops = {};
+document.addEventListener('labtab', e => { curTab = e.detail; });
+let last = 0;
+requestAnimationFrame(function tick(t) {
+  const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+  if (!document.hidden && loops[curTab]) loops[curTab](dt);
+  requestAnimationFrame(tick);
+});
+// pointer position in viewBox units, with drag
+function dragSvg(svg, onMove, hit) {
+  let on = false; const pt = e => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) * v.width / r.width, (e.clientY - r.top) * v.height / r.height]; };
+  svg.addEventListener('pointerdown', e => { const p = pt(e); if (hit && !hit(...p)) return; on = true; svg.setPointerCapture(e.pointerId); onMove(...p); });
+  svg.addEventListener('pointermove', e => { if (on) onMove(...pt(e)); });
+  ['pointerup', 'pointercancel'].forEach(n => svg.addEventListener(n, () => on = false));
+}
+const seg = (id, fn) => by(id).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { by(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }));
 
-    <div class="readout ok" id="verdictBox">✅ স্পষ্ট প্রতিধ্বনি শোনা যাবে (t ≥ 0.1 s)</div>
-  </div>
 
-  <script>
-    let medium = 'air';
-    const inTemp = document.getElementById('inTemp');
-    const inDist = document.getElementById('inDist');
+// ---------- audio: created only after a tap ----------
+let AC = null; const ac = () => { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); return AC; };
+function shout(at, g) { const c = ac(), o = c.createOscillator(), v = c.createGain(); o.type = 'triangle'; o.frequency.value = 620; o.connect(v).connect(c.destination); v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(g, at + .006); v.gain.exponentialRampToValueAtTime(.0008, at + .07); o.start(at); o.stop(at + .08); }
+const airV = T => 330 * Math.sqrt((273 + T) / 273);
+// ---------- echo ----------
+let d = 14, Tc = 0, eT = 0, eRun = false, gs = null; const X0 = 54, EP = 5.4, tE = () => 2 * d / airV(Tc);
+function timeline(shown) { const g = by('tm'), t = tE(), px = 300 / .35, X = 48; g.replaceChildren(); el('rect', { width: 360, height: 104, fill: '#fff' }, g);
+  const u = Math.min(eT, .35); for (let i = 0; i <= 3; i++) { el('line', { x1: X + i * .1 * px, x2: X + i * .1 * px, y1: 8, y2: 76, stroke: i === 1 ? '#0f766e' : '#e3edea', 'stroke-width': i === 1 ? 1.8 : 1, 'stroke-dasharray': i === 1 ? '4 3' : '' }, g); el('text', { x: X + i * .1 * px, y: 94, 'text-anchor': 'middle', class: i === 1 ? 'b' : 'm', text: (i / 10).toFixed(1) + ' s' }, g); }
+  el('line', { x1: X, x2: 352, y1: 78, y2: 78, stroke: '#4b635f', 'stroke-width': 1.4 }, g); el('text', { x: 4, y: 28, text: 'মূল' }, g); el('text', { x: 4, y: 62, text: 'ফেরা' }, g);
+  if (u > 0) el('rect', { x: X, y: 12, width: Math.min(u, .1) * px, height: 23, rx: 4, fill: '#d9822b' }, g); if (u > .06) el('text', { x: X + 6, y: 28, style: 'fill:#fff', text: 'অনুভূতি' }, g);
+  if (shown && u > t) { el('rect', { x: X + t * px, y: 46, width: Math.min(u - t, .1) * px, height: 23, rx: 4, fill: '#1d5fa8' }, g); if (t < .1) el('rect', { x: X + t * px, y: 12, width: Math.max(0, Math.min(u, .1) - t) * px, height: 57, fill: '#b42318', opacity: .22 }, g); } }
+function drawE() { const v = airV(Tc), cx = X0 + d * EP; set(by('cliff'), { transform: 'translate(' + cx + ' 0)' }); set(by('dl'), { d: 'M' + X0 + ' 205v-10M' + X0 + ' 200H' + cx + 'M' + cx + ' 205v-10' }); const mx = clamp((X0 + cx) / 2, 70, 300); set(by('dlb'), { x: mx - 30, y: 203 }); set(by('dt'), { x: mx, y: 217 }); by('dt').textContent = d.toFixed(1) + ' m';
+  by('edv').textContent = d.toFixed(1) + ' m'; by('etv').textContent = Tc + ' °C'; by('ev').textContent = v.toFixed(1) + ' m/s';
+  const a = by('arcs'); a.replaceChildren(); if (eT > 0) for (let i = 0; i < 4; i++) { const s = (eT - i * .012) * v; if (s <= 0 || s > 2 * d) continue; const back = s > d, x = X0 + (back ? 2 * d - s : s) * EP, r = 10 + (back ? s - d : s) * EP * .35, h = Math.min(46, r), b = back ? -1 : 1; el('path', { d: 'M' + (x - b * h * .28) + ' ' + (124 - h) + 'Q' + (x + b * h * .28) + ' 124 ' + (x - b * h * .28) + ' ' + (124 + h), stroke: back ? '#1d5fa8' : '#d9822b', opacity: 1 - i * .2 }, a); } timeline(true); }
+const eReset = () => { eT = 0; eRun = false; gs = null; by('ett').textContent = by('emin').textContent = '?'; ['py', 'pn'].forEach(i => by(i).removeAttribute('aria-pressed')); by('esay').textContent = 'দূরত্ব বা তাপমাত্রা বদলেছ। এবার অনুমান করে চিৎকার পাঠাও।'; drawE(); };
+loops['7_3'] = dt => { if (!eRun) return; eT += dt / 8; const t = tE(); if (eT >= Math.max(t + .1, .12)) { eRun = false; const m = airV(Tc) * .05, y = t >= .1; by('ett').textContent = t.toFixed(3) + ' s'; by('emin').textContent = m.toFixed(1) + ' m';
+  by('esay').textContent = ((gs === 'y') === y ? 'ঠিক অনুমান। ' : 'অনুমান মেলেনি। ') + 'শব্দ মোট ' + (2 * d).toFixed(0) + ' m পথ গিয়ে ' + t.toFixed(3) + ' s পরে ফিরেছে। ' + (y ? '0.1 s-এর পরে এসেছে, তাই প্রতিধ্বনি আলাদা শোনা যাবে।' : '0.1 s-এর আগেই এসেছে, তাই মূল শব্দের সাথে মিশে যাবে।'); } drawE(); };
+[['py', 'y'], ['pn', 'n']].forEach(([i, g]) => by(i).onclick = () => { gs = g; by('py').setAttribute('aria-pressed', g === 'y'); by('pn').setAttribute('aria-pressed', g === 'n'); eT = .0001; eRun = true; by('esay').textContent = 'কমলা: পাঠানো শব্দ। নীল: ফেরা শব্দ।'; });
+by('ed').oninput = e => { d = +e.target.value; eReset(); }; by('et').oninput = e => { Tc = +e.target.value; eReset(); };
+by('eau').onclick = () => { const t = ac().currentTime + .05; shout(t, .35); shout(t + tE(), .16); }; drawE();
 
-    function setMedium(m, btn) {
-      medium = m;
-      document.querySelectorAll('.btn-row button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      inTemp.disabled = (m !== 'air');
-      updateSim();
-    }
+// ---------- bell jar ----------
+let air = 1, tgt = 1, jt = 0, bell = null; const AP = []; for (let i = 0, s = 11; i < 260; i++) { s = s * 16807 % 2147483647; const a = s / 2147483647; s = s * 16807 % 2147483647; const y = 50 + s / 2147483647 * 206, hw = y > 130 ? 82 : 82 * Math.sqrt(Math.max(0, 1 - Math.pow((130 - y) / 92, 2))); AP.push([160 + (a - .5) * 2 * hw, y]); }
+function drawB() { const n = Math.round(air * 260); let q = ''; for (let i = 0; i < n; i++) { const [x, y] = AP[i], k = jt * 1.3 + i; q += 'M' + (x + 3 * Math.sin(k)).toFixed(1) + ' ' + (y + 3 * Math.cos(k * 1.2)).toFixed(1) + 'h.01'; } set(by('air'), { d: q });
+  const h = Math.sin(jt * 38); set(by('ham'), { transform: 'rotate(' + (h > 0 ? h * 5 : 0) + ' 180 112)' }); set(by('gongg'), { transform: 'translate(' + Math.sin(jt * 90) * .8 + ' 0)' }); set(by('gau'), { d: 'M288 198L' + (288 + 11 * Math.cos((-150 + air * 240 - 60) * Math.PI / 180)) + ' ' + (198 + 11 * Math.sin((-150 + air * 240 - 60) * Math.PI / 180)) });
+  set(by('pist'), { transform: 'translate(0 ' + (tgt < air - .01 ? Math.abs(Math.sin(jt * 6)) * 26 : 0) + ')' }); by('jp').textContent = Math.round(air * 100) + '%';
+  const g = by('jarcs'); g.replaceChildren(); const R = [0, 1, 2]; for (const i of R) { const u = ((jt * .7 + i / 3) % 1), r = 96 + u * 62; el('path', { d: 'M' + (160 - r * .95) + ' ' + (150 - r * .55) + 'A' + r + ' ' + r + ' 0 0 0 ' + (160 - r * .95) + ' ' + (150 + r * .55), opacity: (air * (1 - u)).toFixed(2) }, g); }
+  set(by('jb'), { width: 340 * air }); by('jsay').textContent = air > .9 ? 'ভেতরে বাতাস আছে। ঘণ্টার কম্পন বাতাস বেয়ে কাচে, কাচ থেকে বাইরের বাতাসে, তারপর কানে পৌঁছায়।' : air > .06 ? 'বাতাস কমছে, কম্পন বয়ে নেওয়ার কণাও কমছে; তাই শব্দ ক্ষীণ হচ্ছে।' : 'হাতুড়ি এখনো ঘণ্টায় পড়ছে, কিন্তু শব্দ প্রায় নেই। আলো আসছে বলে ঘণ্টা দেখা যায়। শব্দের মাধ্যম লাগে, আলোর লাগে না।';
+  if (bell) bell.g.gain.setTargetAtTime(.12 * air * air, AC.currentTime, .05); }
+loops.jar = dt => { jt += reduced ? 0 : dt; const s = dt * .28; if (Math.abs(tgt - air) > .001) air = tgt < air ? Math.max(tgt, air - s) : Math.min(tgt, air + s * 2); drawB(); };
+by('jpu').onclick = () => tgt = .02; by('jin').onclick = () => tgt = 1;
+const bellOff = () => { if (bell) { bell.o.stop(); bell.l.stop(); bell = null; by('jau').textContent = 'শব্দ চালু'; } };
+by('jau').onclick = () => { if (bell) return bellOff(); const c = ac(), o = c.createOscillator(), g = c.createGain(), a = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.type = 'triangle'; o.frequency.value = 1250; l.type = 'sawtooth'; l.frequency.value = 9; lg.gain.value = .5; a.gain.value = .5; g.gain.value = 0; l.connect(lg).connect(a.gain); o.connect(a).connect(g).connect(c.destination); o.start(); l.start(); bell = { o, l, g }; by('jau').textContent = 'শব্দ বন্ধ'; }; drawB();
 
-    function speedForMedium(tempC) {
-      if (medium === 'air') return 330 * Math.sqrt((tempC + 273) / 273);
-      if (medium === 'water') return 1493;
-      return 5130;
-    }
+// ---------- race ----------
+const LN = [['বাতাস', () => airV(rT)], ['হাইড্রোজেন', () => 1284], ['পানি', () => 1493], ['লোহা', () => 5130]]; let rT = 0, rt_ = 0, rRun = false, rg = null; const LX = 34, LW = 284;
+{ const g = by('rc'); el('rect', { width: 360, height: 296, fill: 'url(#wall)' }, g); LN.forEach((l, i) => { const y = 40 + i * 64; el('ellipse', { cx: LX + LW / 2, cy: y + 33, rx: LW / 2, ry: 3, fill: '#12302c', opacity: .12 }, g); if (i === 1) el('rect', { x: LX, y, width: LW, height: 30, fill: '#fbeecb' }, g); el('rect', { x: LX, y, width: LW, height: 30, rx: i === 3 ? 3 : 2, fill: ['#eef6fb', 'none', 'url(#water)', 'url(#iron)'][i], stroke: i === 3 ? '#434e53' : '#7fa6b3', 'stroke-width': 2 }, g); el('g', { id: 'rw' + i, fill: 'none', 'stroke-width': 2.4 }, g); if (i < 3) el('rect', { x: LX, y, width: LW, height: 30, fill: 'url(#glass)' }, g);
+  el('path', { d: 'M8 ' + (y + 6) + 'h10l10 -6v30l-10 -6h-10z', fill: 'url(#cone)', stroke: '#28343a', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g); el('circle', { id: 'rl' + i, cx: 336, cy: y + 15, r: 9, fill: '#dfe8e6', stroke: '#6f8580', 'stroke-width': 2 }, g); el('text', { x: LX, y: y - 7, class: 'b', text: l[0] }, g); el('text', { id: 'rs' + i, x: LX + LW, y: y - 7, 'text-anchor': 'end' }, g); }); el('text', { x: LX, y: 290, class: 'm', text: '0' }, g); el('text', { x: LX + LW, y: 290, 'text-anchor': 'end', class: 'm', text: '1 km' }, g); }
+function drawR() { by('rtv').textContent = rT + ' °C'; LN.forEach((l, i) => { const v = l[1](), t = 1000 / v, f = rt_ * v / 1000, y = 40 + i * 64, g = by('rw' + i); g.replaceChildren(); if (f > 0 && f < 1) for (let j = 0; j < 4; j++) { const x = LX + (f - j * .02) * LW; if (x > LX + 2 && x < LX + LW - 2) el('path', { d: 'M' + (x - 3) + ' ' + (y + 3) + 'q7 12 0 24', stroke: '#d9362a', opacity: 1 - j * .22 }, g); }
+  by('rl' + i).setAttribute('fill', f >= 1 ? '#22a35a' : '#dfe8e6'); by('rs' + i).textContent = f >= 1 ? t.toFixed(2) + ' s' : rRun || rt_ ? Math.min(rt_, t).toFixed(2) + ' s' : Math.round(v) + ' m/s'; }); }
+loops.speed = dt => { if (!rRun) return; rt_ += dt / 2; if (rt_ > 1000 / airV(rT)) { rt_ += .001; rRun = false; const a = 1000 / airV(rT); by('rsay').textContent = (rg == null ? '' : rg === 3 ? 'ঠিক অনুমান। ' : 'অনুমান মেলেনি। ') + 'লোহায় লেগেছে 0.19 s, বাতাসে ' + a.toFixed(2) + ' s, প্রায় ' + bn((5130 / airV(rT)).toFixed(0)) + ' গুণ বেশি। হাইড্রোজেন গ্যাস হলেও হালকা, তাই তাতে শব্দ বাতাসের চেয়ে অনেক দ্রুত।' + (rT ? ' ' + rT + ' °C-এ বাতাসে বেগ ' + airV(rT).toFixed(0) + ' m/s; 0 °C-এ ছিল 330 m/s।' : ''); } drawR(); };
+LN.forEach((l, i) => { const b = document.createElement('button'); b.className = 'btn'; b.dataset.v = i; b.textContent = l[0]; by('rp').append(b); }); seg('rp', v => rg = +v); by('rgo').onclick = () => { rt_ = 0; rRun = true; }; by('rt').oninput = e => { rT = +e.target.value; rt_ = 0; rRun = false; drawR(); }; drawR();
 
-    function updateSim() {
-      const temp = parseFloat(inTemp.value);
-      const d = parseFloat(inDist.value);
-      const v = speedForMedium(temp);
-      const t = (2 * d) / v;
-      const dMin = (v * 0.1) / 2;
+// ---------- hearing ----------
+const HR = [['মানুষ', 20, 20000], ['কুকুর', 67, 45000], ['হাতি', 16, 12000], ['বাদুড়', 2000, 110000]], HX = 66, HW = 280, lx = f => HX + (Math.log10(f) - .7) / 4.4 * HW; let hf = 440, tone = null, ht = 0;
+function drawH() { const g = by('hr'); g.replaceChildren(); el('rect', { width: 360, height: 290, fill: 'url(#wall)' }, g); el('path', { d: 'M10 48h16l22 -20v66l-22 -20h-16z', fill: 'url(#cone)', stroke: '#28343a', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g); el('path', { d: 'M48 28q8 33 0 66', fill: '#8c9aa1', stroke: '#28343a', 'stroke-width': 2 }, g);
+  const n = 1.5 + (Math.log10(hf) - .7) * 4.2, k = TAU_ * n / 280; let p = ''; for (let x = 60; x <= 350; x += 1) p += (p ? 'L' : 'M') + x + ' ' + (61 - 26 * Math.sin(k * (x - 60) - ht * 3)).toFixed(1); const c = hf < 20 ? '#7a5aa6' : hf > 20000 ? '#b45309' : '#0f766e'; el('path', { d: p, fill: 'none', stroke: c, 'stroke-width': 2.4 }, g);
+  el('text', { x: 205, y: 118, 'text-anchor': 'middle', class: 'b', style: 'font-size:16px;fill:' + c, text: hf < 20 ? 'শব্দেতর (ইনফ্রাসাউন্ড)' : hf > 20000 ? 'শব্দোত্তর (আলট্রাসাউন্ড)' : 'শ্রাব্য শব্দ' }, g);
+  HR.forEach(([t, a, b], i) => { const y = 136 + i * 30, on = hf >= a && hf <= b; el('text', { x: 6, y: y + 14, class: on ? 'b' : 'm', text: t }, g); el('rect', { x: HX, y, width: HW, height: 19, rx: 5, fill: '#fff', stroke: '#d5e3e0' }, g); el('rect', { x: lx(a), y, width: lx(b) - lx(a), height: 19, rx: 5, fill: on ? '#0f766e' : '#b7cdc8' }, g); const mc = (lx(a) + lx(b)) / 2, dx = Math.abs(mc - lx(hf)) < 32 ? (lx(hf) > mc ? lx(hf) - 34 : lx(hf) + 34) : mc; el('text', { x: dx, y: y + 14, 'text-anchor': 'middle', style: 'fill:' + (on ? '#fff' : '#12302c'), text: on ? 'শোনে' : 'শোনে না' }, g); });
+  [[10, '10'], [100, '100'], [1000, '1k'], [10000, '10k'], [100000, '100k']].forEach(([f, t]) => { el('line', { x1: lx(f), x2: lx(f), y1: 254, y2: 260, stroke: '#4b635f' }, g); el('text', { x: lx(f), y: 276, 'text-anchor': 'middle', class: 'm', text: t }, g); }); el('text', { x: 6, y: 276, class: 'm', text: 'Hz' }, g); el('line', { x1: lx(hf), x2: lx(hf), y1: 128, y2: 258, stroke: '#b42318', 'stroke-width': 2.4 }, g); el('circle', { cx: lx(hf), cy: 128, r: 4.5, fill: '#b42318' }, g); }
+const TAU_ = 2 * Math.PI; loops.hear = dt => { if (reduced) return; ht += dt; drawH(); };
+function hset() { const x = +by('hf').value / 100 * 4.4 + .7, r = Math.pow(10, x), m = Math.pow(10, Math.floor(x) - 1); hf = Math.round(r / m) * m; by('hfv').textContent = hf >= 1000 ? +(hf / 1000).toFixed(1) + ' kHz' : +hf.toFixed(1) + ' Hz'; const w = HR.filter(h => hf >= h[1] && hf <= h[2]).map(h => h[0]);
+  by('hsay').textContent = (hf < 20 ? '20 Hz-এর কম, তাই মানুষ শোনে না।' : hf > 20000 ? '20 kHz-এর বেশি, তাই মানুষ শোনে না। বাদুড় প্রায় 100 kHz শব্দের প্রতিধ্বনি শুনে পথ চেনে।' : 'এটি মানুষের শ্রাব্যতার সীমার ভেতরে। কম্পাঙ্ক বাড়লে শব্দ তীক্ষ্ণ হয়।') + (w.length ? ' শুনতে পায়: ' + w.join(', ') + '।' : ' ছকের কেউই শোনে না।') + ' প্রাণীদের সীমা আনুমানিক।'; const ok = hf >= 80 && hf <= 12000; by('hau').disabled = !ok; by('hau').style.opacity = ok ? 1 : .5; if (tone) ok ? tone.o.frequency.setTargetAtTime(hf, AC.currentTime, .02) : toneOff(); drawH(); }
+const toneOff = () => { if (tone) { tone.g.gain.setTargetAtTime(0, AC.currentTime, .02); tone.o.stop(AC.currentTime + .15); tone = null; by('hau').textContent = 'এই শব্দটি শোনো'; } };
+by('hau').onclick = () => { if (tone) return toneOff(); const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = hf; g.gain.value = 0; g.gain.setTargetAtTime(.07, c.currentTime, .03); o.connect(g).connect(c.destination); o.start(); tone = { o, g }; by('hau').textContent = 'থামাও'; }; by('hf').oninput = hset; hset();
+document.addEventListener('labtab', () => { toneOff(); bellOff(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { toneOff(); bellOff(); } });
 
-      document.getElementById('lblTemp').textContent = medium === 'air' ? `${temp} °C` : 'স্থির';
-      document.getElementById('lblDist').textContent = `${d} m`;
-      document.getElementById('outV').textContent = `${v.toFixed(1)} m/s`;
-      document.getElementById('outT').textContent = `${t.toFixed(3)} s`;
-      document.getElementById('outMin').textContent = `${dMin.toFixed(2)} m`;
-      document.getElementById('outPath').textContent = `${2 * d} m`;
-      document.getElementById('svgDist').textContent = `দূরত্ব d = ${d} m`;
-
-      const wallX = 160 + (d / 120) * 480;
-      document.getElementById('wallBox').setAttribute('x', wallX.toFixed(0));
-      document.getElementById('wallLabel').setAttribute('x', (wallX + 12).toFixed(0));
-
-      const box = document.getElementById('verdictBox');
-      if (t >= 0.1) {
-        box.className = 'readout ok';
-        box.textContent = `✅ স্পষ্ট প্রতিধ্বনি শোনা যাবে (ফিরতি সময় ${t.toFixed(3)} s ≥ 0.100 s)`;
-      } else {
-        box.className = 'readout fail';
-        box.textContent = `❌ প্রতিধ্বনি আলাদা শোনা যাবে না (ফিরতি সময় ${t.toFixed(3)} s < 0.100 s; ন্যূনতম দূরত্ব ${dMin.toFixed(2)} m)`;
-      }
-    }
-
-    let animId = null;
-    function firePulse() {
-      if (animId) cancelAnimationFrame(animId);
-      const dot = document.getElementById('pulseDot');
-      const wallX = parseFloat(document.getElementById('wallBox').getAttribute('x'));
-      const startX = 96;
-      dot.setAttribute('opacity', '0.95');
-      const t0 = performance.now();
-      const dur = 1100;
-      function frame(now) {
-        const p = Math.min(1, (now - t0) / dur);
-        if (p < 0.5) {
-          dot.setAttribute('fill', '#0284c7');
-          dot.setAttribute('cx', (startX + (wallX - startX) * p * 2).toFixed(1));
-        } else {
-          dot.setAttribute('fill', '#4f46e5');
-          dot.setAttribute('cx', (wallX - (wallX - startX) * (p - 0.5) * 2).toFixed(1));
-        }
-        if (p < 1) animId = requestAnimationFrame(frame);
-        else dot.setAttribute('opacity', '0');
-      }
-      animId = requestAnimationFrame(frame);
-    }
-
-    inTemp.addEventListener('input', updateSim);
-    inDist.addEventListener('input', updateSim);
-    updateSim();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-        var row = el.closest && el.closest('.pori-stepper-row');
-        if (row) {
-          var disabled = !!el.disabled;
-          row.querySelectorAll('.pori-step-btn').forEach(function (b) {
-            b.disabled = disabled;
-          });
-        }
-      }
-      window.syncPoriRange = syncRangeFill;
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          var step = parseFloat(el.step);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+fromHash();
+</script>
+</body></html>

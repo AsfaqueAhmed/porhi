@@ -15,6 +15,7 @@ import { seedChapter9 } from './seed-chapter-9';
 import { seedChapter10 } from './seed-chapter-10';
 import { seedChapter11 } from './seed-chapter-11';
 import { seedChapter12 } from './seed-chapter-12';
+import { seedChapter13 } from './seed-chapter-13';
 import { seedBiologyChapter1 } from './seed-biology-chapter-1';
 import { seedBiologyChapter2 } from './seed-biology-chapter-2';
 import { seedBiologyChapter3 } from './seed-biology-chapter-3';
@@ -489,6 +490,9 @@ export async function seed(prisma: PrismaClient) {
 
   // 17. Seed Chapter 12 full curriculum and question bank
   await seedChapter12(prisma);
+
+  // Seed Chapter 13 full curriculum and question bank
+  await seedChapter13(prisma);
 
   // 18. Seed SSC Biology Chapters 1 to 14 full curriculum and question bank
   await seedBiologyChapter1(prisma);

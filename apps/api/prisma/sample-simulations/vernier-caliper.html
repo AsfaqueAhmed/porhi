@@ -1,860 +1,292 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>স্লাইড ক্যালিপার্স (ভার্নিয়ার স্কেল) ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-indigo: #4f46e5;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1080px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--pori-indigo-ink);
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    h1 { margin: 0; font-size: 1.28rem; color: var(--pori-heading); }
-    .sub { margin: 4px 0 0; font-size: 0.86rem; color: var(--pori-muted); }
-    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    button.preset {
-      border: 1px solid var(--pori-border);
-      background: #ffffff;
-      color: var(--pori-heading);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-    button.preset:hover { border-color: #a5b4fc; background: #f8fafc; }
-    button.preset.active {
-      background: var(--pori-indigo);
-      border-color: var(--pori-indigo);
-      color: #ffffff;
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: 315px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-    .stage-col { min-width: 0; }
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    @media (max-width: 820px) {
-      body { padding: 10px; }
-      .app { padding: 14px; border-radius: 14px; }
-      .layout { grid-template-columns: 1fr; }
-      .stage-col { order: 1; }
-      .panel { order: 2; }
-    }
-    .ctrl { margin-bottom: 14px; }
-    .ctrl:last-child { margin-bottom: 0; }
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 8px;
-    }
-    .ctrl label span.val { color: var(--pori-indigo); font-variant-numeric: tabular-nums; font-weight: 800; }
-    .pori-stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pori-step-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
-      border-radius: 9px;
-      border: 1px solid #cbd5e1;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      color: #334155;
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-    }
-    .pori-step-btn:hover { background: #eef2ff; border-color: #4f46e5; color: #4338ca; }
-    .pori-step-btn:active { transform: scale(0.95); background: #e0e7ff; }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      flex: 1 1 auto;
-      width: 100%;
-      min-width: 0;
-      height: 10px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.10), 0 1px 0 #ffffff;
-      background-color: #e2e8f0;
-      background-image:
-        linear-gradient(180deg, #818cf8 0%, #6366f1 45%, #4f46e5 100%),
-        linear-gradient(180deg, #dde5ef 0%, #e2e8f0 45%, #f1f5f9 100%);
-      background-position: 0 0, 0 0;
-      background-size: var(--fill, 31%) 100%, 100% 100%;
-      background-repeat: no-repeat, no-repeat;
-      outline: none;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-moz-range-track {
-      background: transparent;
-      border: none;
-      height: 100%;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      margin-top: -7px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    input[type="range"]::-moz-range-thumb {
-      box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2.5px solid #4f46e5;
-      background-color: #ffffff;
-      background-image:
-        radial-gradient(circle at center, #4f46e5 0, #4f46e5 3px, transparent 3.6px),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
-      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20), 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 0 #ffffff;
-      cursor: grab;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-    }
-    input[type="range"]::-moz-range-thumb:hover {
-      border-color: #4338ca;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25), 0 0 0 3px rgba(79, 70, 229, 0.12);
-      transform: scale(1.06);
-    }
-    input[type="range"]::-moz-range-thumb:active {
-      cursor: grabbing;
-      border-color: #3730a3;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.18);
-      transform: scale(1.10);
-    }
-    .scale-marks {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      color: #64748b;
-      margin-top: 6px;
-      padding: 0 42px;
-      font-variant-numeric: tabular-nums;
-    }
-    .fine-tune-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-      margin-top: 10px;
-    }
-    .btn-step {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.78rem;
-      cursor: pointer;
-      color: #334155;
-      transition: all 0.15s ease;
-    }
-    .btn-step:hover { background: #eef2ff; color: #4f46e5; border-color: #a5b4fc; }
-    .quiz-toggle-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #c7d2fe;
-      background: #eef2ff;
-      color: #4338ca;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .quiz-toggle-btn.active {
-      background: #fee2e2;
-      border-color: #fca5a5;
-      color: #991b1b;
-    }
-    .caliper-svg-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      background: linear-gradient(180deg, #f8fbff 0%, #f1f5f9 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-    .caliper-svg { display: block; width: 100%; min-width: 680px; height: auto; }
-    .zoom-section {
-      background: #f8fbff;
-      border: 1px solid #c7d2fe;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .zoom-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .zoom-badge {
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: #e0e7ff;
-      color: #3730a3;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #c7d2fe;
-    }
-    .zoom-svg-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 8px;
-    }
-    .zoom-svg { display: block; width: 100%; min-width: 560px; height: auto; }
-    .quiz-box {
-      display: none;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .quiz-box.active { display: block; }
-    .quiz-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .quiz-input {
-      padding: 8px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 0.9rem;
-      font-weight: 700;
-      width: 145px;
-      outline: none;
-    }
-    .quiz-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
-    .quiz-submit {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: none;
-      background: #4f46e5;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (max-width: 640px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .calc-item {
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-    .calc-item.highlight {
-      background: var(--pori-indigo-soft);
-      border-color: var(--pori-indigo-border);
-    }
-    .calc-item .title { font-size: 0.72rem; font-weight: 800; color: var(--pori-muted); margin-bottom: 4px; }
-    .calc-item .value { font-size: 0.98rem; font-weight: 900; color: var(--pori-heading); font-variant-numeric: tabular-nums; }
-    .calc-item.highlight .value { color: var(--pori-indigo-ink); }
-    .readout {
-      margin-top: 12px;
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-left: 4px solid var(--pori-indigo);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: #312e81;
-      font-weight: 700;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্লাইড ক্যালিপার্স ও স্ক্রু-গেইজ</title>
+<style>
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.steps{margin:6px 0 0;padding-left:22px}.steps li{margin:4px 0}
+.step{flex:1 1 0;min-width:44px;padding:8px 6px}
+.chips{display:grid;grid-template-columns:1fr 1fr}
+.ans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.ans label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;justify-content:space-between;gap:4px;line-height:1.4}
+.ans input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:600 16px/1.3 inherit;font-family:inherit;color:var(--ink);background:#fff}
+.good{background:var(--ok-l)}.wrong{background:var(--bad-l)}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif}
+</style>
 </head>
-<body>
-  <div class="app" id="caliper-lab">
-    <div class="head">
-      <div>
-        <div class="eyebrow">🔬 ইন্টারেক্টিভ ল্যাব · SSC পদার্থবিজ্ঞান অধ্যায় ১</div>
-        <h1>স্লাইড ক্যালিপার্স (ভার্নিয়ার স্কেল) · লাইভ সিমুলেটর</h1>
-        <p class="sub">বস্তু নির্বাচন করে বা চোয়াল সরিয়ে মূল স্কেল পাঠ (<i>M</i>) ও ভার্নিয়ার সমাপতন (<i>V</i>) সরাসরি পর্যবেক্ষণ করো।</p>
-      </div>
-      <div class="preset-row">
-        <button class="preset active" onclick="setMeasurement(1.87, this)">মার্বেল (1.87 cm)</button>
-        <button class="preset" onclick="setMeasurement(3.24, this)">সিলিন্ডার (3.24 cm)</button>
-        <button class="preset" onclick="setMeasurement(0.85, this)">মোটা মুদ্রা (0.85 cm)</button>
-        <button class="preset" onclick="setMeasurement(1.03, this)">বইয়ের চিত্র ১.০৬ (1.03 cm)</button>
-        <button class="preset" onclick="setMeasurement(0.00, this)">চোয়াল বন্ধ (0.00 cm)</button>
-      </div>
-    </div>
+<body><div class="wrap">
+<h1>স্লাইড ক্যালিপার্স ও স্ক্রু-গেইজ</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="vernier">স্লাইড ক্যালিপার্স</button>
+  <button role="tab" data-lab-tab="screw">স্ক্রু-গেইজ</button>
+  <button role="tab" data-lab-tab="practice">পাঠ নেওয়া</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
+</div>
+<section class="panel" id="p-vernier">
+<div class="card stage"><svg id="vSvg" viewBox="0 0 360 350" role="img" aria-label="স্লাইড ক্যালিপার্স ও তার বড় করে দেখানো স্কেল"></svg></div>
+<div class="card">
+  <div class="row"><button class="btn step" id="vMinus" aria-label="০.১ mm কমাও">− ০.১ mm</button><button class="btn step" id="vPlus" aria-label="০.১ mm বাড়াও">+ ০.১ mm</button></div>
+  <input type="range" id="vRange" min="0" max="600" step="1" aria-label="চোয়ালের ফাঁক">
+  <p id="vMsg" role="status"></p>
+  <div class="row chips" id="vObj"></div>
+</div>
+<div class="card"><h2>আগে নিজে পড়ো, তারপর মেলাও</h2>
+  <p>ওপরের বড় করা স্কেলে ভার্নিয়ারের 0 দাগ কোন দাগ পেরিয়েছে (M)? কোন ভার্নিয়ার দাগটি মিলে গেছে (V)?</p>
+  <button class="btn pri" id="vShow">পাঠ মিলিয়ে দেখাও</button><div id="vOut"></div></div>
+</section>
+<section class="panel" id="p-screw">
+<div class="card stage"><svg id="sSvg" viewBox="0 0 360 350" role="img" aria-label="স্ক্রু-গেইজ ও তার বড় করে দেখানো স্কেল"></svg></div>
+<div class="card">
+  <div class="row"><button class="btn step" id="sTurnM">− ১ পাক</button><button class="btn step" id="sMinus">− ১ ভাগ</button><button class="btn step" id="sPlus">+ ১ ভাগ</button><button class="btn step" id="sTurnP">+ ১ পাক</button></div>
+  <input type="range" id="sRange" min="0" max="1000" step="1" aria-label="স্ক্রুর ফাঁক">
+  <p id="sMsg" role="status"></p>
+  <div class="row chips" id="sObj"></div>
+</div>
+<div class="card"><h2>আগে নিজে পড়ো, তারপর মেলাও</h2>
+  <p>রৈখিক স্কেলে শেষ কোন দাগটি দেখা যাচ্ছে? মাঝের রেখা বরাবর বৃত্তাকার স্কেলের কোন দাগ?</p>
+  <button class="btn pri" id="sShow">পাঠ মিলিয়ে দেখাও</button><div id="sOut"></div></div>
+</section>
+<section class="panel" id="p-practice">
+<div class="card stage"><svg id="pSvg" viewBox="0 170 360 184" role="img" aria-label="পাঠ নেওয়ার স্কেল"></svg></div>
+<div class="card"><h2 id="pQ"></h2>
+  <div class="ans"><label><span id="pL1"></span><input id="p1" inputmode="decimal" autocomplete="off"></label><label><span id="pL2"></span><input id="p2" inputmode="decimal" autocomplete="off"></label><label><span id="pL3"></span><input id="p3" inputmode="decimal" autocomplete="off"></label></div>
+  <div class="row"><button class="btn pri" id="pCheck">যাচাই করো</button><button class="btn" id="pNext">নতুন পাঠ</button><span class="lbl" id="pScore"></span></div>
+  <div id="pOut" role="status"></div></div>
+<div class="row"><button class="btn" id="pV" aria-pressed="true">স্লাইড ক্যালিপার্স</button><button class="btn" id="pS" aria-pressed="false">স্ক্রু-গেইজ</button></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id }));
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-    <div class="layout">
-      <div class="panel">
-        <div class="ctrl">
-          <label for="jawSlider">চোয়ালের ফাঁক <span class="val" id="valDisplay">1.87 cm</span></label>
-          <input id="jawSlider" type="range" min="0" max="600" value="187" step="1" oninput="onSliderMove(this.value)" />
-          <div class="scale-marks">
-            <span>0.0</span><span>1.5</span><span>3.0</span><span>4.5</span><span>6.0 cm</span>
-          </div>
-        </div>
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  {q:'ভার্নিয়ারের 0 দাগ 3.4 cm ও 3.5 cm-এর মাঝে, 3.5 cm-এর খুব কাছে। প্রধান স্কেলের পাঠ M কত?', opts:['3.4 cm','3.5 cm','3.45 cm','3.49 cm'], a:0, why:'0 দাগ যেটি পেরিয়ে এসেছে সেটিই M, যত কাছেই থাকুক পরের দাগটি নয়।'},
+  {q:'M = 1.8 cm, V = 6 এবং ভার্নিয়ার ধ্রুবক 0.01 cm। দৈর্ঘ্য কত?', opts:['1.86 cm','2.4 cm','1.806 cm','7.8 cm'], a:0, why:'1.8 + 6 × 0.01 = 1.86 cm।'},
+  {q:'স্ক্রু-গেইজের পিচ 1 mm, বৃত্তাকার স্কেলে 100 ভাগ। ন্যূনাঙ্ক কত?', opts:['0.01 mm','0.1 mm','1 mm','100 mm'], a:0, why:'ন্যূনাঙ্ক = পিচ ÷ ভাগসংখ্যা = 1/100 = 0.01 mm।'},
+  {q:'একটি চুলের পুরুত্ব মাপতে কোনটি নেবে?', opts:['স্ক্রু-গেইজ','মিটার স্কেল','স্লাইড ক্যালিপার্স','থামা ঘড়ি'], a:0, why:'চুলের পুরুত্ব 0.1 mm-এর কম। স্ক্রু-গেইজ 0.01 mm পর্যন্ত মাপতে পারে।'},
+  {q:'স্ক্রু-গেইজে রৈখিক পাঠ 5 mm, বৃত্তাকার পাঠ 8 (ন্যূনাঙ্ক 0.01 mm)। মাপ কত?', opts:['5.08 mm','5.8 mm','13 mm','5.008 mm'], a:0, why:'5 + 8 × 0.01 = 5.08 mm। 8 ভাগ মানে 0.8 mm নয়, 0.08 mm।'}
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
 
-        <div class="ctrl">
-          <label style="margin-bottom:4px">সূক্ষ্ম সমন্বয়</label>
-          <div class="fine-tune-grid">
-            <button type="button" class="btn-step" onclick="stepCaliper(-1)">− 0.1 mm (0.01 cm)</button>
-            <button type="button" class="btn-step" onclick="stepCaliper(1)">+ 0.1 mm (0.01 cm)</button>
-            <button type="button" class="btn-step" onclick="stepCaliper(-10)">− 1.0 mm (0.10 cm)</button>
-            <button type="button" class="btn-step" onclick="stepCaliper(10)">+ 1.0 mm (0.10 cm)</button>
-          </div>
-        </div>
+const el = id => document.getElementById(id);
+const txt = (x, y, s, o = {}) => '<text x="' + x + '" y="' + y + '" font-size="' + (o.s || 13) + '" font-weight="' + (o.w || 600) + '" fill="' + (o.f || '#12302c') + '" text-anchor="' + (o.a || 'middle') + '"' + (o.h ? ' paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"' : '') + '>' + s + '</text>';
+const ln = (x1, y1, x2, y2, c = '#1f3340', w = 1) => '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2) + '" y2="' + y2.toFixed(2) + '" stroke="' + c + '" stroke-width="' + w + '"/>';
+const grad = (id, stops, v = true) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (v ? 0 : 1) + '" y2="' + (v ? 1 : 0) + '">' + stops.map(s => '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"/>').join('') + '</linearGradient>';
+// Each drawing carries its own gradients, because a hidden tab cannot lend them.
+const defs = p => '<defs>' + grad(p + 'st', [[0, '#f3f7f9'], [.18, '#dbe4e9'], [.7, '#b9c6ce'], [1, '#93a4ae']])
+  + grad(p + 'jw', [[0, '#e9eff2'], [.5, '#c3ced5'], [1, '#8fa0ab']], false) + grad(p + 'sl', [[0, '#e4ecef'], [.5, '#c9d5db'], [1, '#9fb0ba']])
+  + grad(p + 'pl', [[0, '#eef3f5'], [1, '#cfdae0']]) + grad(p + 'cy', [[0, '#7f919c'], [.22, '#f2f6f8'], [.55, '#c9d4db'], [1, '#6f828e']])
+  + grad(p + 'th', [[0, '#5d7280'], [.24, '#eaf0f3'], [.55, '#b6c4cc'], [1, '#516673']]) + grad(p + 'fr', [[0, '#3f8a83'], [.4, '#2a716a'], [1, '#164a45']])
+  + grad(p + 'wd', [[0, '#f0b35c'], [.5, '#d98f33'], [1, '#a9661b']]) + grad(p + 'cu', [[0, '#f0b48a'], [.5, '#c8733e'], [1, '#8a4419']]) + grad(p + 'gl', [[0, '#d6eef2'], [.5, '#a9d3dc'], [1, '#79adba']], false)
+  + '<radialGradient id="' + p + 'ball" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#d9e2e7"/><stop offset=".7" stop-color="#8799a4"/><stop offset="1" stop-color="#4d5f6b"/></radialGradient>'
+  + '<filter id="' + p + 'sh" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="2.5" dy="4" stdDeviation="2.4" flood-color="#1b3440" flood-opacity=".28"/></filter></defs>';
+const EDGE = '#4a5f6c';
 
-        <div class="ctrl">
-          <button type="button" class="quiz-toggle-btn" id="quizToggleBtn" onclick="toggleQuizMode()">🎯 কুইজ মোড চালু করো</button>
-        </div>
-      </div>
+/* ---------- slide calipers: d is in tenths of a millimetre ---------- */
+const VS = 20, VX = 80; // enlarged view: units per mm, x of the vernier zero
+function vernierLens(p, d, mark) {
+  const X = mm => VX + (mm - d / 10) * VS; let o = '<clipPath id="' + p + 'cl"><rect x="6" y="180" width="348" height="164" rx="10"/></clipPath><g clip-path="url(#' + p + 'cl)"><rect x="6" y="180" width="348" height="164" fill="#eaf3f2"/>';
+  o += '<rect x="6" y="190" width="348" height="72" fill="url(#' + p + 'pl)"/><rect x="6" y="190" width="348" height="1.5" fill="#fff"/>';
+  const V = d % 10, M = (d - V) / 10;
+  for (let m = Math.max(0, Math.ceil(d / 10 - 4)); X(m) < 360; m++) {
+    const h = m % 10 === 0 ? 34 : m % 5 === 0 ? 26 : 18, hit = mark && (m === M + V);
+    o += ln(X(m), 262, X(m), 262 - h, hit ? '#c2410c' : mark && m === M ? '#0f766e' : '#1f3340', hit || (mark && m === M) ? 2.6 : 1.3);
+    if (m % 10 === 0) o += txt(X(m), 225, m / 10, { s: 17, w: 700 });
+  }
+  o += txt(346, 203, 'প্রধান স্কেল (cm)', { a: 'end', s: 13, f: '#33505c' });
+  const L = VX - 34, R = VX + 9 * VS + 34;
+  o += '<path d="M' + L + ' 262H' + R + 'V322q0 8-8 8H' + (L + 8) + 'q-8 0-8-8Z" fill="url(#' + p + 'sl)" stroke="' + EDGE + '" stroke-width="1.6"/>' + ln(6, 262, 354, 262, EDGE, 1.2);
+  for (let k = 0; k <= 10; k++) {
+    const x = VX + k * .9 * VS, hit = mark && k === V, h = k % 5 === 0 ? 26 : 18;
+    o += ln(x, 262, x, 262 + h, hit ? '#c2410c' : '#1f3340', hit ? 2.6 : 1.3);
+    if (k % 5 === 0 || hit) o += txt(x, 304, k, { s: 15, w: 700, f: hit ? '#c2410c' : '#12302c' });
+  }
+  o += txt(VX + 81, 324, 'ভার্নিয়ার স্কেল', { s: 13, f: '#33505c' });
+  if (mark) { const x = VX + V * .9 * VS; o += '<ellipse cx="' + x + '" cy="262" rx="8" ry="24" fill="none" stroke="#c2410c" stroke-width="2"/>'; }
+  return o + '</g><rect x="6" y="180" width="348" height="164" rx="10" fill="none" stroke="#0f766e" stroke-width="2"/>';
+}
+const V0 = 56, VK = 3;
+const VOBJ = [
+  { n: 'ধাতব গোলক', d: 226, w: 'গোলকের ব্যাস' }, { n: 'পেনসিল', d: 74, w: 'পেনসিলের পুরুত্ব' }, { n: 'দেয়াশলাই বাক্স', d: 518, w: 'বাক্সের দৈর্ঘ্য' }, { n: 'বস্তু নেই', d: 0, w: '' }];
+function vernierObject(p, i) {
+  const w = VOBJ[i].d / 10 * VK, c = V0 + w / 2;
+  if (i === 0) return '<circle cx="' + c + '" cy="122" r="' + w / 2 + '" fill="url(#' + p + 'ball)" stroke="#43555f" stroke-width="1.2"/>';
+  if (i === 1) { const r = w / 2, h = r * 1.1547; const pt = [[r, h / 2], [r, -h / 2], [0, -h], [-r, -h / 2], [-r, h / 2], [0, h]].map(q => (c + q[0]).toFixed(1) + ',' + (126 + q[1]).toFixed(1)).join(' ');
+    return '<polygon points="' + pt + '" fill="#e9b44c" stroke="#8a5a12" stroke-width="1.4"/><circle cx="' + c + '" cy="126" r="7.6" fill="#f3d9a8"/><circle cx="' + c + '" cy="126" r="3.2" fill="#3a3a3a"/>'; }
+  if (i === 2) return '<rect x="' + V0 + '" y="98" width="' + w + '" height="44" rx="1.5" fill="#d8523c" stroke="#7d2415" stroke-width="1.4"/><rect x="' + V0 + '" y="98" width="' + w + '" height="7" fill="#f08a72" opacity=".7"/><rect x="' + (V0 + 1) + '" y="132" width="' + (w - 2) + '" height="9" fill="#5b3a2a"/><rect x="' + (V0 + 38) + '" y="107" width="' + (w - 76) + '" height="21" rx="2" fill="#fbe7bd" stroke="#a5681c"/><path d="M' + (c - 24) + ' 118H' + (c + 14) + '" stroke="#c79a5b" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + (c + 16) + '" cy="118" r="4" fill="#8f2d1c"/>';
+  return '';
+}
+function vernierWhole(p, d, i) {
+  const x = V0 + d / 10 * VK; let o = '<rect width="360" height="350" fill="#fbfdfd"/><ellipse cx="180" cy="163" rx="165" ry="6" fill="#1b3440" opacity=".09"/><path d="M' + (x - 3) + ' 92L8 180M' + (x + 43) + ' 92L352 180" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/><g filter="url(#' + p + 'sh)">';
+  // fixed jaws and beam
+  o += '<path d="M' + V0 + ' 64V34q8 8 11 16l13 14Z" fill="url(#' + p + 'jw)" stroke="' + EDGE + '" stroke-width="1.5" stroke-linejoin="round"/>';
+  o += '<path d="M' + V0 + ' 156V62H26q-8 0-8 8v22q2 16 20 28 6 14 10 36Z" fill="url(#' + p + 'jw)" stroke="' + EDGE + '" stroke-width="1.7" stroke-linejoin="round"/>';
+  o += '<rect x="' + V0 + '" y="62" width="292" height="26" rx="2" fill="url(#' + p + 'st)" stroke="' + EDGE + '" stroke-width="1.6"/></g>';
+  for (let m = 0; m <= 90; m++) o += ln(V0 + m * VK, 80, V0 + m * VK, m % 10 === 0 ? 70 : m % 5 === 0 ? 73 : 75.5, '#33454f', .7);
+  o += vernierObject(p, i);
+  // sliding part
+  o += '<g filter="url(#' + p + 'sh)"><path d="M' + x + ' 64V34q-8 8-11 16l-13 14Z" fill="url(#' + p + 'jw)" stroke="' + EDGE + '" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<path d="M' + x + ' 156V80h64v10q0 6-6 6h-22q-2 14-20 24-6 14-10 36Z" fill="url(#' + p + 'jw)" stroke="' + EDGE + '" stroke-width="1.7" stroke-linejoin="round"/>'
+    + '<path d="M' + x + ' 56h58q6 0 6 6v3H' + x + 'Z" fill="url(#' + p + 'sl)" stroke="' + EDGE + '" stroke-width="1.4"/><rect x="' + (x + 24) + '" y="46" width="13" height="10" rx="2" fill="url(#' + p + 'jw)" stroke="' + EDGE + '" stroke-width="1.3"/><path d="M' + (x + 28) + ' 47v8M' + (x + 33) + ' 47v8" stroke="' + EDGE + '" stroke-width=".9"/></g>';
+  for (let k = 0; k <= 10; k++) o += ln(x + 8 + k * .9 * VK, 81, x + 8 + k * .9 * VK, k % 5 ? 85 : 88, '#33454f', .7);
+  // lens
+  o += '<rect x="' + (x - 3) + '" y="67" width="46" height="25" rx="5" fill="none" stroke="#0f766e" stroke-width="2"/>';
+  o += txt(8, 20, 'স্থির চোয়াল', { a: 'start', s: 13 }) + '<path d="M30 25L36 60" stroke="#4b635f" stroke-width="1"/>';
+  const lx = Math.min(300, Math.max(150, x + 40)); o += txt(lx, 20, 'সরানো যায় এমন চোয়াল', { s: 13 }) + '<path d="M' + (lx - 14) + ' 25L' + (x + 8) + ' 55" stroke="#4b635f" stroke-width="1" fill="none"/>';
+  return o;
+}
+let vD = 400, vI = 0, vMark = false;
+const cm = d => (d / 100).toFixed(2);
+function drawV() {
+  el('vSvg').innerHTML = defs('v') + vernierWhole('v', vD, vI) + vernierLens('v', vD, vMark); el('vRange').value = vD;
+  const min = VOBJ[vI].d, touch = vI < 3 && vD === min;
+  el('vMsg').innerHTML = vI === 3 ? 'স্লাইডার টেনে দেখো: ভার্নিয়ারের দাগগুলো একটার পর একটা মিলছে।' : touch ? '<b>চোয়াল বস্তু ছুঁয়েছে।</b> এখন পাঠ নাও: ' + VOBJ[vI].w + ' কত?' : 'স্লাইডার বাঁয়ে টেনে চোয়াল দুটি বস্তুর গায়ে লাগাও।';
+  const V = vD % 10, M = (vD - V) / 10;
+  el('vShow').textContent = vMark ? 'উত্তর লুকাও' : 'পাঠ মিলিয়ে দেখাও';
+  el('vOut').innerHTML = !vMark ? '' : '<ol class="steps"><li>0 দাগ পেরিয়েছে <span class="val">M = ' + (M / 10).toFixed(1) + ' cm</span></li><li>মিলেছে <span class="val">V = ' + V + '</span> নম্বর দাগ (কমলা)</li><li>ভার্নিয়ার ধ্রুবক = 1 mm ÷ 10 = 0.1 mm = 0.01 cm</li></ol><p class="note eq">দৈর্ঘ্য = ' + (M / 10).toFixed(1) + ' + ' + V + ' × 0.01 = <span class="val">' + cm(vD) + ' cm</span></p>' + (touch || vI === 3 ? '' : '<p class="lbl">এটি এখনকার ফাঁকের মাপ, বস্তুর নয়; চোয়াল এখনো বস্তু ছোঁয়নি।</p>');
+}
+const setV = d => { vD = Math.max(VOBJ[vI].d, Math.min(600, d)); drawV(); };
+VOBJ.forEach((b, i) => { const t = document.createElement('button'); t.className = 'btn'; t.textContent = b.n; t.setAttribute('aria-pressed', i === 0); t.onclick = () => { vI = i; vMark = false; [...el('vObj').children].forEach((c, k) => c.setAttribute('aria-pressed', k === i)); setV(i === 3 ? 137 : Math.min(600, b.d + 82)); }; el('vObj').append(t); });
+el('vRange').oninput = e => setV(+e.target.value); el('vMinus').onclick = () => setV(vD - 1); el('vPlus').onclick = () => setV(vD + 1);
+el('vShow').onclick = () => { vMark = !vMark; drawV(); };
 
-      <div class="stage-col">
-        <div class="caliper-svg-wrap">
-          <svg id="realCaliperSvg" class="caliper-svg" viewBox="0 0 980 295" role="img" aria-label="বাস্তব স্লাইড ক্যালিপার্স"></svg>
-        </div>
+/* ---------- screw gauge: d is in hundredths of a millimetre ---------- */
+const SX = 30, SK = 26, SR = 84, SY = 262;
+function screwLens(p, d, mark) {
+  const e = SX + d / 100 * SK, C = d % 100, L = (d - C) / 100;
+  let o = '<clipPath id="' + p + 'cl"><rect x="6" y="174" width="348" height="172" rx="10"/></clipPath><g clip-path="url(#' + p + 'cl)"><rect x="6" y="174" width="348" height="172" fill="#eaf3f2"/>';
+  o += '<rect x="0" y="' + (SY - 44) + '" width="' + (e + 14) + '" height="88" fill="url(#' + p + 'cy)" stroke="' + EDGE + '" stroke-width="1.5"/>' + ln(6, SY, e, SY, '#1f3340', 1.6);
+  for (let m = 0; m <= L; m++) { const hit = mark && m === L, x = SX + m * SK; o += ln(x, SY, x, SY - (m % 5 ? 13 : 19), hit ? '#0f766e' : '#1f3340', hit ? 2.8 : 1.4); if (m % 5 === 0 || hit) o += txt(x, SY - 24, m, { a: 'end', s: 14, w: 700, f: hit ? '#0b5d56' : '#12302c' }); }
+  // thimble
+  o += '<path d="M' + (e + 5) + ' ' + (SY - SR) + 'H372V' + (SY + SR) + 'H' + (e + 5) + 'q-8 -' + SR + ' 0 -' + 2 * SR + 'Z" fill="url(#' + p + 'th)" stroke="#3d505c" stroke-width="1.8"/>';
+  const edge = y => e + 5 - 4 * (1 - Math.pow((y - SY) / SR, 2));
+  for (let k = C - 23; k <= C + 23; k++) { const n = (k + 100) % 100, a = (k - C) * 3.6 * Math.PI / 180, y = SY - SR * Math.sin(a), hit = mark && k === C, x = edge(y);
+    o += ln(x, y, x + (n % 10 === 0 ? 20 : n % 5 === 0 ? 15 : 9), y, hit ? '#c2410c' : '#14252f', hit ? 2.8 : Math.max(.6, 1.2 * Math.cos(a)));
+    if ((n % 5 === 0 && Math.abs(k - C) <= 16 && !(mark && !hit && Math.abs(k - C) < 3)) || hit) o += txt(x + 25, y + 4.8, n, { a: 'start', s: 14, w: 700, f: hit ? '#b43a08' : '#12302c' }); }
+  o += '</g><rect x="6" y="174" width="348" height="172" rx="10" fill="none" stroke="#0f766e" stroke-width="2"/>';
+  return o + (e > 150 ? txt(14, 196, 'রৈখিক স্কেল (mm)', { a: 'start', s: 13, f: '#33505c' }) : '');
+}
+const SA = 80, SQ = 8, SOBJ = [{ n: 'তামার তার', d: 246, w: 'তারের ব্যাস' }, { n: 'কাচের স্লাইড', d: 118, w: 'কাচের পুরুত্ব' }, { n: 'চুল', d: 7, w: 'চুলের পুরুত্ব' }, { n: 'বস্তু নেই', d: 0, w: '' }];
+function screwWhole(p, d, i) {
+  const g = d / 100 * SQ, s = SA + g, e = 194 + g; let o = '<rect width="360" height="350" fill="#fbfdfd"/><ellipse cx="150" cy="163" rx="130" ry="5" fill="#1b3440" opacity=".1"/><path d="M' + (e - 16) + ' 80L8 174M' + (e + 18) + ' 80L352 174" stroke="#0f766e" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>';
+  o += '<g filter="url(#' + p + 'sh)"><rect x="' + s + '" y="50" width="' + (190 - s) + '" height="16" fill="url(#' + p + 'cy)" stroke="' + EDGE + '" stroke-width="1.3"/><rect x="60" y="50" width="' + (SA - 60) + '" height="16" fill="url(#' + p + 'cy)" stroke="' + EDGE + '" stroke-width="1.3"/>'
+    + '<path d="M48 50q0-9 9-9h9q4 0 4 5v24q1 46 54 48 50-2 52-48V44q0-6 6-6h10q5 0 5 6v28q-3 78-73 80Q51 150 48 74Z" fill="url(#' + p + 'fr)" stroke="#0e3d38" stroke-width="1.8" stroke-linejoin="round"/><path d="M53 52q0-6 6-6h5" fill="none" stroke="#a9d8d2" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M58 84q8 50 66 52" fill="none" stroke="#7fc0b8" stroke-width="2" stroke-linecap="round" opacity=".6"/>'
+    + '<rect x="196" y="47" width="' + (e - 140) + '" height="22" fill="url(#' + p + 'cy)" stroke="' + EDGE + '" stroke-width="1.3"/></g>' + ln(196, 58, e, 58, '#1f3340', 1);
+  for (let m = 0; m * SQ <= g; m++) o += ln(194 + m * SQ, 58, 194 + m * SQ, m % 5 ? 53 : 50, '#1f3340', .9);
+  o += '<g filter="url(#' + p + 'sh)"><path d="M' + e + ' 41l8-2h50v38h-50l-8-2Z" fill="url(#' + p + 'th)" stroke="#3d505c" stroke-width="1.6"/><rect x="' + (e + 58) + '" y="46" width="16" height="24" rx="3" fill="url(#' + p + 'cy)" stroke="#3d505c" stroke-width="1.4"/></g>';
+  for (let k = 0; k < 13; k++) { const y = 58 - 18 * Math.sin((k - 6) * .25 + (d % 7) * .035); o += ln(e + .8, y, e + 6, y, '#14252f', .8); }
+  for (let k = 0; k < 9; k++) o += ln(e + 20, 43 + k * 3.7, e + 54, 43 + k * 3.7, '#51656f', .7);
+  const w = SOBJ[i].d / 100 * SQ;
+  if (i === 0) o += '<circle cx="' + (SA + w / 2) + '" cy="58" r="' + w / 2 + '" fill="#c8733e" stroke="#7a3d17" stroke-width="1.2"/><circle cx="' + (SA + w / 2 - 3) + '" cy="54.5" r="2.6" fill="#f7cba9"/>';
+  if (i === 1) o += '<rect x="' + SA + '" y="22" width="' + w + '" height="72" fill="url(#' + p + 'gl)" stroke="#4f8795" stroke-width="1.1"/>';
+  if (i === 2) o += '<path d="M' + (SA + .3) + ' 12q-5 20 0 46t-3 38" fill="none" stroke="#2b1a12" stroke-width="1.2"/>';
+  o += '<rect x="' + (e - 16) + '" y="36" width="34" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="2"/>';
+  o += txt(124, 22, SOBJ[i].w ? SOBJ[i].n : 'স্ক্রুর ফাঁক', { s: 13 }) + '<path d="M' + (SOBJ[i].w ? 100 : 124) + ' 27L' + (SOBJ[i].w ? SA + w / 2 : SA + g / 2) + ' 46" stroke="#4b635f" fill="none"/>';
+  o += txt(240, 122, 'রৈখিক স্কেল', { s: 13, h: 1 }) + '<path d="M232 108L206 71" stroke="#4b635f" fill="none"/>';
+  return o + txt(300, 22, 'বৃত্তাকার স্কেল', { s: 13 }) + '<path d="M286 27L' + (e + 6) + ' 40" stroke="#4b635f" fill="none"/>';
+}
+let sD = 560, sI = 0, sMark = false;
+function drawS() {
+  el('sSvg').innerHTML = defs('s') + screwWhole('s', sD, sI) + screwLens('s', sD, sMark); el('sRange').value = sD;
+  const touch = sI < 3 && sD === SOBJ[sI].d;
+  el('sMsg').innerHTML = sI === 3 ? '“+ ১ পাক” চাপো: রৈখিক স্কেলে ঠিক 1 mm বাড়ে। এটিই পিচ।' : touch ? '<b>স্ক্রু বস্তু ছুঁয়েছে।</b> এখন পাঠ নাও: ' + SOBJ[sI].w + ' কত?' : 'স্ক্রু ঘুরিয়ে বস্তুর গায়ে লাগাও (স্লাইডার বাঁয়ে, বা “−” বোতাম)।';
+  const C = sD % 100, L = (sD - C) / 100; el('sShow').textContent = sMark ? 'উত্তর লুকাও' : 'পাঠ মিলিয়ে দেখাও';
+  el('sOut').innerHTML = !sMark ? '' : '<ol class="steps"><li>রৈখিক স্কেলে শেষ দেখা দাগ <span class="val">' + L + ' mm</span></li><li>মাঝের রেখায় বৃত্তাকার দাগ <span class="val">' + C + '</span> (কমলা)</li><li>ন্যূনাঙ্ক = 1 mm ÷ 100 = 0.01 mm</li></ol><p class="note eq">মাপ = ' + L + ' + ' + C + ' × 0.01 = <span class="val">' + (sD / 100).toFixed(2) + ' mm</span></p>' + (touch || sI === 3 ? '' : '<p class="lbl">এটি এখনকার ফাঁকের মাপ, বস্তুর নয়; স্ক্রু এখনো বস্তু ছোঁয়নি।</p>');
+}
+const setS = d => { sD = Math.max(SOBJ[sI].d, Math.min(1000, d)); drawS(); };
+SOBJ.forEach((b, i) => { const t = document.createElement('button'); t.className = 'btn'; t.textContent = b.n; t.setAttribute('aria-pressed', i === 0); t.onclick = () => { sI = i; sMark = false; [...el('sObj').children].forEach((c, k) => c.setAttribute('aria-pressed', k === i)); setS(i === 3 ? 300 : b.d + 314); }; el('sObj').append(t); });
+el('sRange').oninput = e => setS(+e.target.value); el('sMinus').onclick = () => setS(sD - 1); el('sPlus').onclick = () => setS(sD + 1); el('sTurnM').onclick = () => setS(sD - 100); el('sTurnP').onclick = () => setS(sD + 100);
+el('sShow').onclick = () => { sMark = !sMark; drawS(); };
 
-        <div class="zoom-section">
-          <div class="zoom-header">
-            <div>
-              <strong style="color:#1e293b;font-size:0.86rem">🔍 বিবর্ধিত স্কেল ভিউ (পাঠ্যবইয়ের চিত্র ১.০৬ ও ১.০৭)</strong>
-              <div style="font-size:0.75rem;color:#64748b">লাল দাগটি যে ঘরের সাথে হুবহু মিলেছে, সেটিই ভার্নিয়ার সমাপতন (<i>V</i>)।</div>
-            </div>
-            <span class="zoom-badge" id="zoomBadge">ভার্নিয়ার সমাপতন V = 7</span>
-          </div>
-          <div class="zoom-svg-wrap">
-            <svg id="zoomedScaleSvg" class="zoom-svg" viewBox="0 0 760 185" role="img" aria-label="বিবর্ধিত ভার্নিয়ার স্কেল"></svg>
-          </div>
-        </div>
+/* ---------- reading practice ---------- */
+let pT = 'v', pD = 274, pMark = false, pOk = 0, pAll = 0, pDone = false;
+const num = s => { const t = s.trim().replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(',', '.'); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+function drawP() {
+  el('pSvg').innerHTML = defs('p') + '<rect y="170" width="360" height="184" fill="#fbfdfd"/>' + (pT === 'v' ? vernierLens('p', pD, pMark) : screwLens('p', pD, pMark));
+  const v = pT === 'v'; el('pQ').textContent = v ? 'স্লাইড ক্যালিপার্সের পাঠ কত?' : 'স্ক্রু-গেইজের পাঠ কত?';
+  el('pL1').textContent = v ? 'M (cm)' : 'রৈখিক (mm)'; el('pL2').textContent = v ? 'V' : 'বৃত্তাকার'; el('pL3').textContent = v ? 'দৈর্ঘ্য (cm)' : 'মাপ (mm)';
+  el('pV').setAttribute('aria-pressed', v); el('pS').setAttribute('aria-pressed', !v);
+  el('pScore').innerHTML = pAll ? 'প্রথম চেষ্টায় ঠিক <span class="val">' + bn(pOk) + '/' + bn(pAll) + '</span>' : '';
+}
+function nextP() { pMark = false; pDone = false; const old = pD; do pD = pT === 'v' ? 10 + Math.floor(Math.random() * 560) : 20 + Math.floor(Math.random() * 930); while (pD === old); ['p1', 'p2', 'p3'].forEach(i => el(i).value = ''); el('pOut').innerHTML = ''; drawP(); }
+el('pCheck').onclick = () => {
+  const v = pT === 'v', b = v ? 10 : 100, small = pD % b, main = (pD - small) / b, M = v ? main / 10 : main, tot = pD / 100, [a1, a2, a3] = ['p1', 'p2', 'p3'].map(i => num(el(i).value)), eq = (x, y) => Math.abs(x - y) < 1e-6;
+  if ([a1, a2, a3].some(isNaN)) { el('pOut').innerHTML = '<p class="note">তিনটি ঘরেই সংখ্যা লেখো।</p>'; return; }
+  const u = v ? ' cm' : ' mm', sm2 = small === 0 && v && a2 === 10 && eq(a1, M - .1), ok1 = eq(a1, M), ok2 = a2 === small, ok3 = eq(a3, tot); let m = '';
+  if ((ok1 && ok2 && ok3) || (sm2 && ok3)) m = '<b>ঠিক হয়েছে।</b>';
+  else if (!ok1) m = v && eq(a1, M + .1) ? '<b>M আবার দেখো।</b> কাছের দাগ নয়, 0 দাগ যেটি পেরিয়ে এসেছে সেটি নাও।' : v && eq(a1, M * 10) ? '<b>M লিখতে হবে cm-এ।</b> তুমি mm-এ লিখেছ।' : '<b>প্রথম পাঠটি ঠিক হয়নি।</b> ' + (v ? '0 দাগের ঠিক বাঁয়ে প্রধান স্কেলের কোন দাগ আছে দেখো।' : 'বৃত্তাকার অংশের কিনারার বাঁয়ে শেষ কোন দাগ দেখা যায় গোনো।');
+  else if (!ok2) m = '<b>দ্বিতীয় পাঠটি ঠিক হয়নি।</b> ' + (v ? 'কোন ভার্নিয়ার দাগটি ওপরের একটি দাগের সঙ্গে এক রেখায়?' : 'মাঝের লম্বা রেখাটি কোন দাগে গিয়ে ঠেকেছে?');
+  else m = '<b>যোগে ভুল আছে।</b> ছোট স্কেলের পাঠকে 0.01 দিয়ে গুণ করে তারপর যোগ করো।';
+  const right = m.includes('ঠিক হয়েছে'); if (!pDone) { pAll++; if (right) pOk++; pDone = true; }
+  if (right) pMark = true;
+  el('pOut').innerHTML = '<p class="note ' + (right ? 'good' : 'wrong') + '">' + m + '</p>' + (right ? '<p class="eq">' + (v ? M.toFixed(1) : M) + ' + ' + small + ' × 0.01 = ' + tot.toFixed(2) + u + '</p>' : '<button class="btn" id="pTell">উত্তর দেখাও</button>');
+  if (!right) el('pTell').onclick = () => { pMark = true; el('pOut').innerHTML = '<p class="note eq">' + (v ? M.toFixed(1) : M) + ' + ' + small + ' × 0.01 = ' + tot.toFixed(2) + u + '</p>'; drawP(); };
+  drawP();
+};
+el('pNext').onclick = nextP; el('pV').onclick = () => { pT = 'v'; nextP(); }; el('pS').onclick = () => { pT = 's'; nextP(); };
+drawV(); drawS(); drawP();
 
-        <div class="quiz-box" id="quizBox">
-          <p style="margin:0 0 8px;font-weight:800;font-size:0.86rem;color:#92400e">🎯 কুইজ: বিবর্ধিত স্কেল দেখে মোট পাঠ (cm এককে) নির্ণয় করো</p>
-          <div class="quiz-input-row">
-            <input type="number" step="0.01" inputmode="decimal" id="studentAnswer" class="quiz-input" placeholder="যেমন: 1.87" onkeydown="if(event.key==='Enter')checkQuizAnswer()" />
-            <button type="button" class="quiz-submit" onclick="checkQuizAnswer()">যাচাই করো</button>
-            <span id="quizFeedback" style="font-weight:800;font-size:0.82rem"></span>
-          </div>
-        </div>
-
-        <div class="calc-grid" id="calcGrid">
-          <div class="calc-item">
-            <div class="title">মূল স্কেল পাঠ (M)</div>
-            <div class="value" id="msrVal">1.8 cm</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">ভার্নিয়ার সমাপতন (V)</div>
-            <div class="value" id="vsdVal">7</div>
-          </div>
-          <div class="calc-item">
-            <div class="title">ভার্নিয়ার ধ্রুবক (VC)</div>
-            <div class="value">0.01 cm</div>
-          </div>
-          <div class="calc-item highlight">
-            <div class="title">মোট পাঠ (L)</div>
-            <div class="value" id="totalVal">1.87 cm</div>
-          </div>
-        </div>
-
-        <div class="readout" id="detailedReadout">
-          মোট দৈর্ঘ্য <i>L</i> = <i>M</i> + (<i>V</i> × <i>VC</i>) = 1.8 cm + (7 × 0.01 cm) = 1.87 cm
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let currentReadingCm = 1.87;
-    let quizActive = false;
-    let quizAnswered = false;
-
-    function calculateParts(readingCm) {
-      const total = Math.round(readingCm * 100) / 100;
-      const msr = Math.floor(total * 10 + 1e-9) / 10;
-      const vsd = Math.round((total - msr) * 100);
-      return { total, msr, vsd };
-    }
-
-    function setMeasurement(val, btn) {
-      currentReadingCm = Math.max(0, Math.min(6, Math.round(val * 100) / 100));
-      const slider = document.getElementById('jawSlider');
-      slider.value = Math.round(currentReadingCm * 100);
-      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderAll();
-    }
-
-    function onSliderMove(sliderVal) {
-      currentReadingCm = Number(sliderVal) / 100;
-      document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
-      renderAll();
-    }
-
-    function stepCaliper(steps) {
-      const next = Math.max(0, Math.min(6, Math.round((currentReadingCm + steps * 0.01) * 100) / 100));
-      setMeasurement(next, null);
-    }
-
-    function toggleQuizMode() {
-      quizActive = !quizActive;
-      quizAnswered = false;
-      const box = document.getElementById('quizBox');
-      const btn = document.getElementById('quizToggleBtn');
-      const grid = document.getElementById('calcGrid');
-      const readout = document.getElementById('detailedReadout');
-
-      if (quizActive) {
-        box.classList.add('active');
-        btn.classList.add('active');
-        btn.textContent = '❌ কুইজ বন্ধ করো';
-        const randomVal = Math.round((0.8 + Math.random() * 3.8) * 100) / 100;
-        setMeasurement(randomVal, null);
-        grid.style.display = 'none';
-        readout.style.display = 'none';
-        document.getElementById('studentAnswer').value = '';
-        document.getElementById('quizFeedback').textContent = '';
-      } else {
-        box.classList.remove('active');
-        btn.classList.remove('active');
-        btn.textContent = '🎯 কুইজ মোড চালু করো';
-        grid.style.display = 'grid';
-        readout.style.display = 'block';
-        renderAll();
-      }
-    }
-
-    function checkQuizAnswer() {
-      const input = document.getElementById('studentAnswer').value.trim();
-      const num = parseFloat(input);
-      const feedback = document.getElementById('quizFeedback');
-      const { total } = calculateParts(currentReadingCm);
-      if (Number.isFinite(num) && Math.abs(num - total) < 0.005) {
-        quizAnswered = true;
-        feedback.innerHTML = '<span style="color:#059669">🎉 চমৎকার! সঠিক পাঠ: ' + total.toFixed(2) + ' cm</span>';
-        document.getElementById('calcGrid').style.display = 'grid';
-        document.getElementById('detailedReadout').style.display = 'block';
-        renderAll();
-      } else {
-        feedback.innerHTML = '<span style="color:#dc2626">❌ মেলেনি — ভার্নিয়ার ০ এর বামে মূল স্কেল (M) ও মিলে যাওয়া দাগ (V) দেখো।</span>';
-      }
-    }
-
-    function renderAll() {
-      const { total, msr, vsd } = calculateParts(currentReadingCm);
-
-      if (quizActive && !quizAnswered) {
-        document.getElementById('valDisplay').textContent = '?.?? cm (কুইজ)';
-        document.getElementById('msrVal').textContent = '?';
-        document.getElementById('vsdVal').textContent = '?';
-        document.getElementById('totalVal').textContent = '?';
-        document.getElementById('detailedReadout').textContent = 'কুইজের সঠিক উত্তর দিলে হিসাব এখানে দেখা যাবে।';
-        document.getElementById('zoomBadge').textContent = 'ভার্নিয়ার সমাপতন V = ?';
-      } else {
-        document.getElementById('valDisplay').textContent = total.toFixed(2) + ' cm';
-        document.getElementById('msrVal').textContent = msr.toFixed(1) + ' cm';
-        document.getElementById('vsdVal').textContent = vsd;
-        document.getElementById('totalVal').textContent = total.toFixed(2) + ' cm';
-        document.getElementById('detailedReadout').innerHTML =
-          `মোট দৈর্ঘ্য <i>L</i> = <i>M</i> + (<i>V</i> × <i>VC</i>) = ${msr.toFixed(1)} cm + (${vsd} × 0.01 cm) = <strong>${total.toFixed(2)} cm</strong>`;
-        document.getElementById('zoomBadge').textContent = `ভার্নিয়ার সমাপতন V = ${vsd}`;
-      }
-
-      renderRealCaliperSvg(total, msr, vsd);
-      renderZoomedScaleSvg(total, msr, vsd);
-    }
-
-    function renderRealCaliperSvg(total, msr, vsd) {
-      const svg = document.getElementById('realCaliperSvg');
-      const originX = 140;
-      const pxPerCm = 70;
-      const jawGapPx = total * pxPerCm;
-      const sliderX = originX + jawGapPx;
-      const beamRightX = 840;
-      const depthRodRightX = beamRightX + jawGapPx;
-
-      let ticks = [];
-      for (let i = 0; i <= 90; i++) {
-        const x = originX + i * 7;
-        const isCm = (i % 10 === 0);
-        const isHalfCm = (i % 5 === 0);
-        const tickLen = isCm ? 18 : (isHalfCm ? 13 : 8);
-        ticks.push(`<line x1="${x}" y1="${105 - tickLen}" x2="${x}" y2="105" stroke="#1e293b" stroke-width="${isCm ? 1.8 : 1}"/>`);
-        if (isCm) {
-          ticks.push(`<text x="${x}" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${i / 10}</text>`);
-        }
-      }
-
-      let vernierTicks = [];
-      const showHighlight = (!quizActive || quizAnswered);
-
-      for (let j = 0; j <= 10; j++) {
-        const vx = sliderX + j * (7 * 0.9);
-        const isMatch = showHighlight && (j === vsd);
-        const tickLen = isMatch ? 17 : ((j === 0 || j === 10 || j === 5) ? 12 : 8);
-        vernierTicks.push(`<line x1="${vx.toFixed(1)}" y1="105" x2="${vx.toFixed(1)}" y2="${105 + tickLen}" stroke="${isMatch ? '#dc2626' : '#1e1b4b'}" stroke-width="${isMatch ? 2.6 : 1.2}"/>`);
-        if (j % 2 === 0 || j === 5) {
-          vernierTicks.push(`<text x="${vx.toFixed(1)}" y="132" text-anchor="middle" font-size="9" font-weight="${isMatch ? 900 : 600}" fill="${isMatch ? '#dc2626' : '#475569'}">${j}</text>`);
-        }
-      }
-
-      let objectMarkup = '';
-      if (total > 0.05) {
-        const objW = Math.max(3, jawGapPx);
-        const objText = (quizActive && !quizAnswered) ? '?' : `${total.toFixed(2)} cm`;
-        objectMarkup = `
-          <defs>
-            <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#b45309"/>
-              <stop offset="25%" stop-color="#fde047"/>
-              <stop offset="50%" stop-color="#f59e0b"/>
-              <stop offset="85%" stop-color="#fde047"/>
-              <stop offset="100%" stop-color="#92400e"/>
-            </linearGradient>
-          </defs>
-          <rect x="${originX}" y="195" width="${objW}" height="42" rx="6" fill="url(#brassGrad)" stroke="#78350f" stroke-width="1.5"/>
-          <text x="${originX + objW / 2}" y="221" text-anchor="middle" font-size="${(quizActive && !quizAnswered) ? '16' : '11'}" font-weight="800" fill="#451a03">${objText}</text>
-        `;
-      }
-
-      svg.innerHTML = `
-        <defs>
-          <linearGradient id="steelBeam" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f8fafc"/>
-            <stop offset="30%" stop-color="#e2e8f0"/>
-            <stop offset="70%" stop-color="#cbd5e1"/>
-            <stop offset="100%" stop-color="#94a3b8"/>
-          </linearGradient>
-          <linearGradient id="sliderSteel" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="25%" stop-color="#e2e8f0"/>
-            <stop offset="75%" stop-color="#94a3b8"/>
-            <stop offset="100%" stop-color="#64748b"/>
-          </linearGradient>
-          <linearGradient id="screwGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#475569"/>
-            <stop offset="50%" stop-color="#94a3b8"/>
-            <stop offset="100%" stop-color="#334155"/>
-          </linearGradient>
-        </defs>
-
-        <rect x="740" y="99" width="${Math.max(40, depthRodRightX - 740)}" height="6" fill="#94a3b8" stroke="#475569" stroke-width="1"/>
-        <line x1="${depthRodRightX}" y1="95" x2="${depthRodRightX}" y2="109" stroke="#475569" stroke-width="2"/>
-        <text x="${depthRodRightX + 6}" y="104" font-size="10" font-weight="700" fill="#475569">গভীরতা রড</text>
-
-        <rect x="130" y="65" width="710" height="60" rx="3" fill="url(#steelBeam)" stroke="#475569" stroke-width="2"/>
-        <line x1="${originX}" y1="105" x2="800" y2="105" stroke="#334155" stroke-width="1.5"/>
-        ${ticks.join('')}
-        <text x="815" y="102" font-size="11" font-weight="800" fill="#334155">cm</text>
-
-        <path d="M 130 65 L 130 260 L 115 260 L 70 170 L 70 65 Z" fill="url(#steelBeam)" stroke="#475569" stroke-width="2"/>
-        <path d="M 130 125 L 140 145 L 140 260 L 130 260 Z" fill="url(#steelBeam)" stroke="#475569" stroke-width="1.5"/>
-        <path d="M 130 65 L 140 55 L 140 20 L 105 20 L 85 65 Z" fill="url(#steelBeam)" stroke="#475569" stroke-width="2"/>
-        <text x="75" y="278" font-size="11" font-weight="800" fill="#334155">স্থির চোয়াল</text>
-        <text x="140" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">অভ্যন্তরীণ চোয়াল</text>
-
-        ${objectMarkup}
-
-        <g id="movingSliderGroup">
-          <rect x="${sliderX + 22}" y="42" width="18" height="23" rx="3" fill="url(#screwGrad)" stroke="#334155" stroke-width="1.5"/>
-          <line x1="${sliderX + 24}" y1="49" x2="${sliderX + 38}" y2="49" stroke="#cbd5e1" stroke-width="1.2"/>
-          <line x1="${sliderX + 24}" y1="55" x2="${sliderX + 38}" y2="55" stroke="#cbd5e1" stroke-width="1.2"/>
-
-          <path d="M ${sliderX} 145 Q ${sliderX + 10} 185 ${sliderX + 35} 180 L ${sliderX + 45} 175 L ${sliderX + 60} 145 Z" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
-          <line x1="${sliderX + 20}" y1="165" x2="${sliderX + 32}" y2="165" stroke="#475569" stroke-width="1.5"/>
-          <line x1="${sliderX + 22}" y1="170" x2="${sliderX + 34}" y2="170" stroke="#475569" stroke-width="1.5"/>
-
-          <path d="M ${sliderX} 125 L ${sliderX} 260 L ${sliderX + 16} 260 L ${sliderX + 65} 165 L ${sliderX + 65} 125 Z" fill="url(#sliderSteel)" stroke="#475569" stroke-width="2"/>
-          <path d="M ${sliderX} 65 L ${sliderX} 20 L ${sliderX + 32} 20 L ${sliderX + 50} 55 L ${sliderX + 65} 65 Z" fill="url(#sliderSteel)" stroke="#475569" stroke-width="2"/>
-          <rect x="${sliderX}" y="65" width="85" height="80" rx="4" fill="url(#sliderSteel)" stroke="#334155" stroke-width="2"/>
-          <rect x="${sliderX}" y="88" width="70" height="52" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
-          ${vernierTicks.join('')}
-          <text x="${sliderX + 35}" y="78" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">VERNIER</text>
-          <text x="${sliderX + 30}" y="278" font-size="11" font-weight="800" fill="#4338ca">চলনশীল চোয়াল</text>
-        </g>
-      `;
-    }
-
-    function renderZoomedScaleSvg(total, msr, vsd) {
-      const svg = document.getElementById('zoomedScaleSvg');
-      const zoomPxPerMm = 38;
-      const viewStartMm = Math.max(0, (msr * 10) - 3.5);
-      const seamY = 85;
-
-      let mainTicks = [];
-      for (let mm = Math.floor(viewStartMm); mm <= viewStartMm + 18; mm++) {
-        const x = 50 + (mm - viewStartMm) * zoomPxPerMm;
-        const isCm = (mm % 10 === 0);
-        const isHalfCm = (mm % 5 === 0);
-        const tickH = isCm ? 42 : (isHalfCm ? 30 : 20);
-        mainTicks.push(`<line x1="${x}" y1="${seamY}" x2="${x}" y2="${seamY + tickH}" stroke="#1e293b" stroke-width="${isCm ? 2.6 : 1.5}"/>`);
-        if (isCm) {
-          mainTicks.push(`<text x="${x}" y="${seamY + 62}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${mm / 10} cm</text>`);
-        } else if (isHalfCm) {
-          mainTicks.push(`<text x="${x}" y="${seamY + 48}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">${mm % 10}</text>`);
-        }
-      }
-
-      const vernierZeroX = 50 + (total * 10 - viewStartMm) * zoomPxPerMm;
-      const vernierStepPx = 0.9 * zoomPxPerMm;
-      let vTicks = [];
-      let matchIndicator = '';
-      const showHighlight = (!quizActive || quizAnswered);
-
-      for (let v = 0; v <= 10; v++) {
-        const vx = vernierZeroX + v * vernierStepPx;
-        const isMatched = showHighlight && (v === vsd);
-        const tickH = isMatched ? 40 : ((v === 0 || v === 5 || v === 10) ? 28 : 18);
-
-        vTicks.push(`<line x1="${vx}" y1="${seamY}" x2="${vx}" y2="${seamY - tickH}" stroke="${isMatched ? '#dc2626' : '#4338ca'}" stroke-width="${isMatched ? 3.5 : 1.8}"/>`);
-        vTicks.push(`<text x="${vx}" y="${seamY - tickH - 6}" text-anchor="middle" font-size="12" font-weight="${isMatched ? 900 : 700}" fill="${isMatched ? '#dc2626' : '#4338ca'}">${v}</text>`);
-
-        if (isMatched) {
-          matchIndicator = `
-            <rect x="${vx - 8}" y="12" width="16" height="150" rx="4" fill="rgba(220, 38, 38, 0.12)"/>
-            <line x1="${vx}" y1="12" x2="${vx}" y2="${seamY + 45}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="3 3"/>
-            <polygon points="${vx},${seamY - 45} ${vx - 5},${seamY - 56} ${vx + 5},${seamY - 56}" fill="#dc2626"/>
-            <text x="${vx}" y="10" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">সমাপতন (${v})</text>
-          `;
-        }
-      }
-
-      svg.innerHTML = `
-        <rect x="${vernierZeroX - 12}" y="20" width="${10 * vernierStepPx + 24}" height="${seamY - 20}" rx="4" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
-        <text x="${vernierZeroX - 16}" y="40" text-anchor="end" font-size="11" font-weight="800" fill="#4338ca">ভার্নিয়ার স্কেল</text>
-        ${vTicks.join('')}
-
-        <line x1="25" y1="${seamY}" x2="735" y2="${seamY}" stroke="#1e293b" stroke-width="2.5"/>
-        <text x="32" y="${seamY + 30}" font-size="12" font-weight="800" fill="#1e293b">মূল স্কেল</text>
-        ${mainTicks.join('')}
-
-        ${matchIndicator}
-
-        <polygon points="${vernierZeroX},${seamY + 6} ${vernierZeroX - 5},${seamY + 18} ${vernierZeroX + 5},${seamY + 18}" fill="#4f46e5"/>
-        <text x="${vernierZeroX}" y="${seamY + 34}" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">ভার্নিয়ার ০</text>
-      `;
-
-      const zoomWrap = document.querySelector('.zoom-svg-wrap');
-      if (zoomWrap) {
-        zoomWrap.scrollLeft = Math.max(0, vernierZeroX - zoomWrap.clientWidth / 2);
-      }
-    }
-
-    renderAll();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        if (!el || el.type !== 'range') return;
-        var min = parseFloat(el.min);
-        var max = parseFloat(el.max);
-        var val = parseFloat(el.value);
-        if (Number.isNaN(min)) min = 0;
-        if (Number.isNaN(max)) max = 100;
-        if (Number.isNaN(val)) val = min;
-        var ratio = max === min ? 0 : (val - min) / (max - min);
-        ratio = Math.max(0, Math.min(1, ratio));
-        var pctStr = (ratio * 100).toFixed(2) + '%';
-        el.style.setProperty('--p', ratio.toFixed(4));
-        el.style.setProperty('--fill', pctStr);
-        el.style.setProperty('--fill-pct', pctStr);
-      }
-
-      function mountSteppers(el) {
-        if (!el || el.type !== 'range' || el.dataset.poriStepperMounted === '1') return;
-        el.dataset.poriStepperMounted = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-stepper-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.setAttribute('aria-label', 'মান কমান');
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.setAttribute('aria-label', 'মান বাড়ান');
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-
-        function nudge(dir) {
-          if (el.disabled) return;
-          var step = parseFloat(el.step);
-          var min = parseFloat(el.min);
-          var max = parseFloat(el.max);
-          if (Number.isNaN(min)) min = 0;
-          if (Number.isNaN(max)) max = 100;
-          if (Number.isNaN(step) || step <= 0) step = (max - min) / 50 || 1;
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var decimals = (String(step).split('.')[1] || '').length;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(decimals + 2)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-
-      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-      if (desc && desc.get && desc.set) {
-        Object.defineProperty(HTMLInputElement.prototype, 'value', {
-          configurable: true,
-          get: function () { return desc.get.call(this); },
-          set: function (v) {
-            desc.set.call(this, v);
-            if (this.type === 'range') syncRangeFill(this);
-          }
-        });
-      }
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.type === 'range') syncRangeFill(e.target);
-      }, true);
-      document.addEventListener('click', function () {
-        setTimeout(syncAllRanges, 0);
-      }, true);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncAllRanges);
-      } else {
-        syncAllRanges();
-      }
-      setTimeout(syncAllRanges, 50);
-    })();
-  </script>
-</body>
-</html>
+renderQuiz(); fromHash();
+</script>
+</body></html>
