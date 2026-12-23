@@ -7,6 +7,7 @@ import 'package:porhi/features/dashboard/presentation/dashboard/controller/dashb
 import 'package:porhi/features/dashboard/presentation/dashboard/widgets/dashboard_banner_card.dart';
 import 'package:porhi/features/dashboard/presentation/shared/quick_search_sheet.dart';
 import 'package:porhi/features/lesson/domain/entities/lesson_entities.dart';
+import 'package:porhi/features/practice/domain/entities/practice_entities.dart';
 import 'package:porhi/features/shell/presentation/main_shell/controller/main_shell_controller.dart';
 import 'package:porhi/routes/app_routes.dart';
 
@@ -177,6 +178,13 @@ class DashboardView extends GetView<DashboardController> {
                 lang: lang,
                 lastStudiedTopic: data.lastStudiedTopic,
                 onOpenSubjects: () => _selectShellTab(1),
+                onOpenPractice: data.lastStudiedTopic == null
+                    ? null
+                    : () => _openPractice(
+                        chapterId: data.lastStudiedTopic!.chapterId,
+                        chapterTitle: data.lastStudiedTopic!.chapterTitle,
+                        subjectId: data.subjectId,
+                      ),
                 onContinueLesson: data.lastStudiedTopic == null
                     ? null
                     : () => _openLesson(
@@ -240,6 +248,28 @@ class DashboardView extends GetView<DashboardController> {
     _selectShellTab(1);
   }
 
+  Future<void> _openPractice({
+    required String chapterId,
+    required String chapterTitle,
+    required String subjectId,
+  }) async {
+    final route = AppRoutes.practiceForChapter(chapterId);
+    if (chapterId.isEmpty || Get.routeTree.matchRoute(route).route == null) {
+      _selectShellTab(1);
+      return;
+    }
+    await controller.runLessonNavigation(() async {
+      await Get.toNamed(
+        route,
+        arguments: PracticeRouteArgs(
+          chapterTitle: chapterTitle,
+          subjectId: subjectId,
+        ),
+      );
+      await controller.refreshLanguageAndUser();
+    });
+  }
+
   void _selectShellTab(int index) {
     if (Get.isRegistered<MainShellController>()) {
       Get.find<MainShellController>().selectTab(index);
@@ -297,11 +327,15 @@ class _ContinueLearningCard extends StatelessWidget {
   final VoidCallback onOpenSubjects;
   final VoidCallback? onContinueLesson;
 
+  /// MCQ practice of the last studied chapter; null before the first lesson.
+  final VoidCallback? onOpenPractice;
+
   const _ContinueLearningCard({
     required this.lang,
     required this.lastStudiedTopic,
     required this.onOpenSubjects,
     this.onContinueLesson,
+    this.onOpenPractice,
   });
 
   @override
@@ -448,7 +482,8 @@ class _ContinueLearningCard extends StatelessWidget {
           Align(
             alignment: Alignment.center,
             child: TextButton.icon(
-              onPressed: onOpenSubjects,
+              key: const Key('dashboard_practice_button'),
+              onPressed: onOpenPractice ?? onOpenSubjects,
               icon: const Icon(Icons.edit_note_rounded, size: 19),
               label: Text(
                 AppStrings.tr(

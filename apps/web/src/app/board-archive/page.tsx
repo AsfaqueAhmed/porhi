@@ -2,6 +2,7 @@
 
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   BOARD_METADATA,
   PROGRAM_TRACK_METADATA,
@@ -21,6 +22,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { apiClient } from '@/lib/api-client';
+import { useUserStore } from '@/store/user-store';
 import { RichContentRenderer } from '@/components/content/rich-content-renderer';
 
 const YEAR_PILLS: Array<{ value: string; label: string }> = [
@@ -88,8 +90,11 @@ function BoardArchiveContent() {
 
   const [selectedBoard, setSelectedBoard] = useState<string>('ALL');
   const [selectedYear, setSelectedYear] = useState<string>('ALL');
-  const [selectedProgram, setSelectedProgram] = useState<string>('ALL');
-  const [selectedSubject, setSelectedSubject] = useState<string>('ALL');
+  // The class chosen in the account; the student does not pick it again here.
+  const program = useUserStore((state) => state.user?.selectedClass) || 'SSC';
+  const [selectedSubject, setSelectedSubject] = useState<string>(
+    useSearchParams()?.get('subjectId') || 'ALL',
+  );
   const [selectedType, setSelectedType] = useState<string>('ALL');
   const [verifiedOnly, setVerifiedOnly] = useState<boolean>(true);
   const [searchInput, setSearchInput] = useState<string>('');
@@ -121,7 +126,7 @@ function BoardArchiveContent() {
       const params = new URLSearchParams();
       if (selectedBoard !== 'ALL') params.set('board', selectedBoard);
       if (selectedYear !== 'ALL') params.set('year', selectedYear);
-      if (selectedProgram !== 'ALL') params.set('program', selectedProgram);
+      params.set('program', program);
       if (selectedSubject !== 'ALL') params.set('subjectId', selectedSubject);
       if (selectedType !== 'ALL') params.set('type', selectedType);
       params.set('verifiedOnly', verifiedOnly ? 'true' : 'false');
@@ -142,7 +147,7 @@ function BoardArchiveContent() {
     page,
     searchInput,
     selectedBoard,
-    selectedProgram,
+    program,
     selectedSubject,
     selectedType,
     selectedYear,
@@ -164,6 +169,10 @@ function BoardArchiveContent() {
       count: 0,
     }));
   }, [filters]);
+
+  const subjectOptions = (filters?.subjects || []).filter((sub) => sub.program === program);
+  const programLabel =
+    PROGRAM_TRACK_METADATA.find((track) => track.program === program)?.labelBangla ?? program;
 
   const handleToggleExplanation = (qId: string) => {
     setExpandedExplanations((prev) => ({ ...prev, [qId]: !prev[qId] }));
@@ -215,9 +224,9 @@ function BoardArchiveContent() {
             <Filter className="h-4 w-4 text-emerald-600" />
             বোর্ড ও বছর ফিল্টার
           </div>
-          {filters && (
+          {archive && (
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              মোট যাচাইকৃত প্রশ্ন: {filters.totalVerifiedQuestions}টি
+              {archive.total}টি প্রশ্ন • {programLabel}
             </span>
           )}
         </div>
@@ -286,7 +295,7 @@ function BoardArchiveContent() {
         </div>
 
         {/* Secondary Controls */}
-        <div className="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-3">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -302,24 +311,6 @@ function BoardArchiveContent() {
           </div>
 
           <select
-            aria-label="প্রোগ্রাম ফিল্টার"
-            value={selectedProgram}
-            onChange={(e) => {
-              setSelectedProgram(e.target.value);
-              setSelectedSubject('ALL');
-              setPage(1);
-            }}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-          >
-            <option value="ALL">সকল প্রোগ্রাম</option>
-            {PROGRAM_TRACK_METADATA.map((track) => (
-              <option key={track.program} value={track.program}>
-                {track.labelBangla}
-              </option>
-            ))}
-          </select>
-
-          <select
             aria-label="বিষয় ফিল্টার"
             value={selectedSubject}
             onChange={(e) => {
@@ -329,7 +320,7 @@ function BoardArchiveContent() {
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           >
             <option value="ALL">সকল বিষয়</option>
-            {(filters?.subjects || []).map((sub) => (
+            {subjectOptions.map((sub) => (
               <option key={sub.id} value={sub.id}>
                 {sub.nameBangla} ({sub.count})
               </option>
@@ -388,7 +379,7 @@ function BoardArchiveContent() {
             এই ফিল্টারে কোনো বোর্ড প্রশ্ন পাওয়া যায়নি
           </p>
           <p className="mt-1 text-sm text-slate-500">
-            অন্য বোর্ড, বছর অথবা সকল প্রোগ্রাম নির্বাচন করে আবার চেষ্টা করুন।
+            অন্য বোর্ড, বছর অথবা বিষয় নির্বাচন করে আবার চেষ্টা করুন।
           </p>
         </div>
       ) : (

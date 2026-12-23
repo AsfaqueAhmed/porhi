@@ -20,7 +20,7 @@ import {
 import { useUserStore, ServerOverviewPayload } from '@/store/user-store';
 import { useLanguageStore } from '@/store/language-store';
 import { toBanglaDigits } from '@/lib/formatters';
-import { ChapterItem } from '@/lib/curriculum-data';
+import { ChapterItem, countCompletedTopics } from '@/lib/curriculum-data';
 import { apiClient } from '@/lib/api-client';
 import { ensureGuestSession } from '@/lib/guest-session';
 import { getDueTasks } from '@/lib/reminders';
@@ -99,7 +99,7 @@ export default function DashboardPage() {
     const fromChapters = chapters.reduce((sum, ch) => sum + (ch.topics?.length || 0), 0);
     return fromChapters > 0 ? fromChapters : serverTotalTopics ?? 0;
   }, [chapters, serverTotalTopics]);
-  const completedCount = completedTopics.length;
+  const completedCount = useMemo(() => countCompletedTopics(chapters, completedTopics), [chapters, completedTopics]);
   const syllabusPct =
     totalTopics > 0 ? Math.min(100, Math.round((completedCount / totalTopics) * 100)) : 0;
 

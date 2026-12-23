@@ -99,6 +99,13 @@ export function findContentProblems(
     stems.add(q.stem);
   }
 
+  for (const q of cqs) {
+    // A list or table must start on its own line, or the app shows its raw "-", "1." or "|".
+    if (/এর উত্তর:\*\* *(?:[-*] |\d+\. |\|)/.test(q.explanation.stepDerivation ?? '')) {
+      problems.push(`${q.id}: answer list or table on the same line as its label`);
+    }
+  }
+
   const giveaways: string[] = [];
   for (const q of mcqs) {
     const correct = q.options.filter((o: any) => o.isCorrect);

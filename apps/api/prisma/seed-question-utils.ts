@@ -62,7 +62,12 @@ export function prepareQuestions(
       ({ key, label, mark }) => `**${label}.** ${parts[key].question} [${mark}]`,
     ).join('\n\n');
     const solution = CQ_PARTS.map(
-      ({ key, label }) => `**${label}-এর উত্তর:** ${parts[key].answer}`,
+      ({ key, label }) => {
+        const answer = parts[key].answer.trim();
+        // Markdown needs a list or table to start on its own line.
+        const startsBlock = /^(?:[-*] |\d+\. |\|)/.test(answer);
+        return `**${label}-এর উত্তর:**${startsBlock ? '\n\n' : ' '}${answer}`;
+      },
     ).join('\n\n');
 
     return {

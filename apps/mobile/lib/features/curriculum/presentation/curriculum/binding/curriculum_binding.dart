@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
+import 'package:porhi/features/board_archive/domain/usecases/board_archive_usecases.dart';
 import 'package:porhi/features/curriculum/domain/usecases/curriculum_usecases.dart';
 import 'package:porhi/features/curriculum/presentation/curriculum/controller/chapter_index_controller.dart';
 import 'package:porhi/features/dashboard/domain/usecases/student_usecases.dart';
@@ -32,6 +33,10 @@ class CurriculumBinding extends Bindings {
           patchCachedBookmarkUseCase: Get.find<PatchCachedBookmarkUseCase>(),
           getCachedUserUseCase: Get.find<GetCachedUserUseCase>(),
           getLanguageUseCase: Get.find<GetLanguageUseCase>(),
+          getBoardArchiveFiltersUseCase:
+              Get.isRegistered<GetBoardArchiveFiltersUseCase>()
+                  ? Get.find<GetBoardArchiveFiltersUseCase>()
+                  : null,
         ),
       );
     }

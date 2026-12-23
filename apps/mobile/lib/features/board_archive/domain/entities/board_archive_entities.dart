@@ -260,3 +260,13 @@ class BoardArchiveQueryParams extends Equatable {
         limit,
       ];
 }
+
+/// Opens the board bank already filtered to one subject.
+class BoardArchiveRouteArgs extends Equatable {
+  final String subjectId;
+
+  const BoardArchiveRouteArgs({required this.subjectId});
+
+  @override
+  List<Object?> get props => <Object?>[subjectId];
+}

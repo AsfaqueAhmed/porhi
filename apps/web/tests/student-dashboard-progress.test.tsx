@@ -102,6 +102,36 @@ describe('DashboardPage & ProgressPage Dynamic Analytics', () => {
     );
   });
 
+  it('counts only the active subject topics as completed', async () => {
+    vi.mocked(apiClient.get).mockImplementation(async (url: string) => {
+      if (url.includes('/chapters')) {
+        return [
+          {
+            id: 'chap_ssc_physics_ch1',
+            subjectId: 'sub_ssc_physics',
+            orderIndex: 1,
+            titleBangla: 'প্রথম অধ্যায়: ভৌত রাশি ও পরিমাপ',
+            topics: [1, 2, 3, 4].map((n) => ({
+              id: `top_ssc_physics_ch1_${n}`,
+              chapterId: 'chap_ssc_physics_ch1',
+              orderIndex: n,
+              titleBangla: `টপিক ${n}`,
+            })),
+          },
+        ] as any;
+      }
+      throw new Error('offline');
+    });
+    useUserStore.setState({
+      completedTopics: ['top_ssc_physics_ch1_1', 'top_ssc_biology_ch1_1', 'top_ssc_chemistry_ch1_1'],
+    });
+
+    const { container } = render(<DashboardPage />);
+
+    await waitFor(() => expect(container.textContent).toMatch(/১\s*\/\s*৪/));
+    expect(container.textContent).not.toMatch(/৩\s*\/\s*৪/);
+  });
+
   it('hydrates DashboardPage from GET /student/overview when server responds with StudentOverviewResponse', async () => {
     vi.mocked(apiClient.get).mockResolvedValueOnce({
       subjectId: 'sub_ssc_physics',

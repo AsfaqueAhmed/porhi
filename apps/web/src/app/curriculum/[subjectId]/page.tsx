@@ -30,7 +30,7 @@ import {
   saveChapterPack,
   removeChapterPack,
 } from '@/lib/offline-store';
-import type { OfflineChapterPackDTO } from '@pori/shared';
+import type { BoardArchiveFiltersDTO, OfflineChapterPackDTO } from '@pori/shared';
 
 type TopicFilterMode = 'ALL' | 'LAB' | 'INCOMPLETE' | 'BOOKMARKED';
 
@@ -114,6 +114,22 @@ export default function CurriculumPage() {
   const expandAll = () => {
     setCollapsedIds(new Set());
   };
+
+  // Hidden only once the server says the bank has nothing for this subject.
+  const [hasBoardQuestions, setHasBoardQuestions] = useState(true);
+  useEffect(() => {
+    let cancelled = false;
+    setHasBoardQuestions(true);
+    Promise.resolve(apiClient.get<BoardArchiveFiltersDTO>('/board-archive/filters'))
+      .then((res) => {
+        if (cancelled || !Array.isArray(res?.subjects)) return;
+        setHasBoardQuestions(res.subjects.some((s) => s.id === subjectId && s.count > 0));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [subjectId]);
 
   const collapseAll = () => {
     setCollapsedIds(new Set(chapters.map((c) => c.id)));
@@ -230,12 +246,14 @@ export default function CurriculumPage() {
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
                 <span>{tr('পূর্ণ বিষয় মডেল টেস্ট', 'Full Subject Model Test')}</span>
               </Link>
-              <Link
-                href="/board-archive"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-colors"
-              >
-                <span>{tr('বোর্ড প্রশ্ন ব্যাংক', 'Board Archive')}</span>
-              </Link>
+              {hasBoardQuestions && (
+                <Link
+                  href={`/board-archive?subjectId=${encodeURIComponent(subjectId)}`}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-colors"
+                >
+                  <span>{tr('বোর্ড প্রশ্ন ব্যাংক', 'Board Archive')}</span>
+                </Link>
+              )}
             </div>
           </div>
         </div>

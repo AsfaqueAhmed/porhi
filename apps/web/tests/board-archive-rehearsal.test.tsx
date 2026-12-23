@@ -147,6 +147,14 @@ describe('Phase 2 Track A & B: Verified Board Archive + Multi-Subject Exam Rehea
       expect(screen.getByText(/একটি গাড়ি স্থির অবস্থান/i)).toBeDefined();
     });
 
+    // The program comes from the account, so there is no program filter
+    expect(screen.queryByLabelText('প্রোগ্রাম ফিল্টার')).toBeNull();
+    const questionCalls = vi
+      .mocked(apiClient.get)
+      .mock.calls.map(([url]) => url)
+      .filter((url) => url.startsWith('/board-archive/questions'));
+    expect(questionCalls.every((url) => url.includes('program=SSC'))).toBe(true);
+
     // Reveal CQ rubric
     fireEvent.click(screen.getByRole('button', { name: /নম্বর বণ্টন ও উত্তর দেখো/i }));
     expect(screen.getByText(/ত্বরণ কাকে বলে\?/i)).toBeDefined();

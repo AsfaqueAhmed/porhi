@@ -148,6 +148,19 @@ Map<String, dynamic> _sampleCqJson({
   };
 }
 
+/// Chapters start collapsed; opens one so its topics and buttons are shown.
+Future<void> _expandChapter(WidgetTester tester, String chapterId) async {
+  final header = find.byKey(Key('chapter_header_$chapterId'));
+  await tester.scrollUntilVisible(
+    header,
+    150,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(header);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(() {
     registerFallbackValue(
@@ -2060,6 +2073,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await _expandChapter(tester, 'chap_dt_1');
       final practiceBtn = find.byKey(const Key('chapter_practice_btn_chap_dt_1'));
       await tester.ensureVisible(practiceBtn);
       await tester.tap(practiceBtn);

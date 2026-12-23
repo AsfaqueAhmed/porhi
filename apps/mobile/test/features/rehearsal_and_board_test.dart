@@ -202,6 +202,33 @@ MultiExamRehearsalEntity _sampleRehearsal({
   );
 }
 
+ChapterIndexController _buildChapterIndex(
+  _MockCurriculumRepository curriculumRepo,
+  _MockStudentRepository studentRepo,
+  _MockAuthRepository authRepo,
+  _MockBoardArchiveRepository boardRepo,
+) =>
+    ChapterIndexController(
+      getChaptersUseCase: GetChaptersUseCase(curriculumRepo),
+      getCachedChaptersUseCase: GetCachedChaptersUseCase(curriculumRepo),
+      filterChaptersUseCase: FilterChaptersUseCase(),
+      downloadChapterPackUseCase:
+          DownloadChapterPackUseCase(curriculumRepo),
+      removeChapterPackUseCase: RemoveChapterPackUseCase(curriculumRepo),
+      getDownloadedChaptersUseCase:
+          GetDownloadedChaptersUseCase(curriculumRepo),
+      getOfflineChapterPackUseCase:
+          GetOfflineChapterPackUseCase(curriculumRepo),
+      getActiveSubjectUseCase:
+          GetActiveCurriculumSubjectUseCase(curriculumRepo),
+      getCachedOverviewUseCase: GetCachedOverviewUseCase(studentRepo),
+      toggleBookmarkUseCase: ToggleBookmarkUseCase(studentRepo),
+      patchCachedBookmarkUseCase: PatchCachedBookmarkUseCase(studentRepo),
+      getCachedUserUseCase: GetCachedUserUseCase(authRepo),
+      getLanguageUseCase: GetLanguageUseCase(authRepo),
+      getBoardArchiveFiltersUseCase: GetBoardArchiveFiltersUseCase(boardRepo),
+    );
+
 BoardArchiveFiltersEntity _sampleFilters() => const BoardArchiveFiltersEntity(
       boards: <BoardFacetItemEntity>[
         BoardFacetItemEntity(
@@ -820,6 +847,7 @@ void main() {
         submitCqSelfAssessUseCase: SubmitCqSelfAssessUseCase(practiceRepo),
         toggleBookmarkUseCase: ToggleBookmarkUseCase(studentRepo),
         getLanguageUseCase: GetLanguageUseCase(authRepo),
+        getCachedUserUseCase: GetCachedUserUseCase(authRepo),
         envConfig: const EnvConfig(apiBaseUrl: 'http://localhost:3001'),
       );
     }
@@ -1022,7 +1050,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('board_retry_btn')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.byKey(const Key('board_retry_btn')), findsOneWidget);
+      expect(find.text('Server unreachable'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('board_retry_btn')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('board_retry_btn')));
@@ -1110,6 +1144,7 @@ void main() {
         Get.put(SubmitCqSelfAssessUseCase(practiceRepo));
         Get.put(ToggleBookmarkUseCase(studentRepo));
         Get.put(GetLanguageUseCase(authRepo));
+        Get.put(GetCachedUserUseCase(authRepo));
 
         await tester.pumpWidget(
           GetMaterialApp(
@@ -1350,39 +1385,38 @@ void main() {
           submitCqSelfAssessUseCase: SubmitCqSelfAssessUseCase(practiceRepo),
           toggleBookmarkUseCase: ToggleBookmarkUseCase(studentRepo),
           getLanguageUseCase: GetLanguageUseCase(authRepo),
+          getCachedUserUseCase: GetCachedUserUseCase(authRepo),
           envConfig: const EnvConfig(
             apiBaseUrl: 'https://example.test',
           ),
         );
 
     test(
-      'selectedProgram forwards program param, clears mismatched subject, and resetFilters clears it',
+      'uses the account track as program and keeps it after resetFilters',
       () async {
+        when(() => authRepo.getCachedUser()).thenReturn(
+          const AuthUserEntity(id: 'stu_1', selectedClass: StudentTrack.hsc),
+        );
         final c = Get.put(buildController());
         await Future<void>.delayed(const Duration(milliseconds: 20));
 
-        c.selectSubject('sub_phy');
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-        expect(c.selectedSubjectId.value, 'sub_phy');
-
-        c.selectProgram('HSC');
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-
-        expect(c.selectedProgram.value, 'HSC');
-        expect(c.selectedSubjectId.value, 'ALL');
-        final captured = verify(() => boardRepo.getQuestions(captureAny()))
-            .captured
-            .cast<BoardArchiveQueryParams>();
-        expect(captured.last.program, 'HSC');
-
+        c.selectBoard('DHAKA');
         c.resetFilters();
         await Future<void>.delayed(const Duration(milliseconds: 20));
-        expect(c.selectedProgram.value, isNull);
+
+        final programs = verify(() => boardRepo.getQuestions(captureAny()))
+            .captured
+            .cast<BoardArchiveQueryParams>()
+            .map((q) => q.program)
+            .toSet();
+        expect(programs, <String>{'HSC'});
+        expect(c.filteredSubjects.every((s) => s.program == 'HSC'), isTrue);
+        expect(c.hasActiveFilters, isFalse);
       },
     );
 
     test(
-      'search debounce is cancelled when selectBoard/goToPage/selectProgram runs',
+      'search debounce is cancelled when selectBoard/goToPage runs',
       () async {
         final c = Get.put(buildController());
         await Future<void>.delayed(const Duration(milliseconds: 20));
@@ -1530,7 +1564,7 @@ void main() {
     );
 
     testWidgets(
-      'BoardArchiveView renders program chips, updates total badge to totalQuestions, and has zero 320dp + 1.3x textScale overflow',
+      'BoardArchiveView picks filters from sheets, shows the account track instead of program chips, updates total badge to totalQuestions, and has zero 320dp + 1.3x textScale overflow',
       (tester) async {
         tester.view.physicalSize = const Size(320, 760);
         tester.view.devicePixelRatio = 1.0;
@@ -1555,7 +1589,10 @@ void main() {
         Get.put(buildController());
         await tester.pumpWidget(
           MediaQuery(
-            data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+            data: const MediaQueryData(
+              size: Size(320, 760),
+              textScaler: TextScaler.linear(1.3),
+            ),
             child: GetMaterialApp(
               theme: PorhiTheme.light,
               home: const BoardArchiveView(),
@@ -1564,12 +1601,56 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(
-          find.byKey(const Key('board_archive_program_chip_HSC')),
-          findsOneWidget,
-        );
+        expect(find.textContaining('HSC'), findsNothing);
+        expect(find.textContaining('এসএসসি (SSC)'), findsOneWidget);
+
+        await tester.ensureVisible(find.byKey(const Key('board_board_field')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('board_board_field')));
+        await tester.pumpAndSettle();
+        expect(find.text('সকল বোর্ড'), findsNWidgets(2)); // field and sheet
+        await tester.tap(find.byKey(const Key('board_option_RAJSHAHI')));
+        await tester.pumpAndSettle();
+        expect(Get.find<BoardArchiveController>().selectedBoard.value, 'RAJSHAHI');
+        expect(find.text('রাজশাহী বোর্ড'), findsOneWidget);
         expect(find.textContaining('৭'), findsWidgets);
         expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'shows the subject name when the filter list arrives after the questions',
+      (tester) async {
+        final pending = Completer<Either<ErrorResponse, BoardArchiveFiltersEntity>>();
+        when(() => boardRepo.getFilters()).thenAnswer((_) => pending.future);
+
+        final controller = Get.put(buildController());
+        controller.selectedSubjectId.value = 'sub_ssc_physics';
+        await tester.pumpWidget(
+          GetMaterialApp(
+            theme: PorhiTheme.light,
+            home: const BoardArchiveView(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('সকল বিষয়'), findsOneWidget);
+
+        pending.complete(
+          const Right(
+            BoardArchiveFiltersEntity(
+              subjects: <BoardSubjectFacetEntity>[
+                BoardSubjectFacetEntity(
+                  id: 'sub_ssc_physics',
+                  nameBangla: 'পদার্থবিজ্ঞান',
+                  count: 6,
+                ),
+              ],
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('সকল বিষয়'), findsNothing);
+        expect(find.text('পদার্থবিজ্ঞান'), findsOneWidget);
       },
     );
   });
@@ -1803,6 +1884,7 @@ void main() {
         Get.put(SubmitCqSelfAssessUseCase(practiceRepo));
         Get.put(ToggleBookmarkUseCase(studentRepo));
         Get.put(GetLanguageUseCase(authRepo));
+        Get.put(GetCachedUserUseCase(authRepo));
 
         final examSetup = Get.put(
           ExamSetupController(
@@ -1820,25 +1902,7 @@ void main() {
         );
 
         Get.put(
-          ChapterIndexController(
-            getChaptersUseCase: GetChaptersUseCase(curriculumRepo),
-            getCachedChaptersUseCase: GetCachedChaptersUseCase(curriculumRepo),
-            filterChaptersUseCase: FilterChaptersUseCase(),
-            downloadChapterPackUseCase:
-                DownloadChapterPackUseCase(curriculumRepo),
-            removeChapterPackUseCase: RemoveChapterPackUseCase(curriculumRepo),
-            getDownloadedChaptersUseCase:
-                GetDownloadedChaptersUseCase(curriculumRepo),
-            getOfflineChapterPackUseCase:
-                GetOfflineChapterPackUseCase(curriculumRepo),
-            getActiveSubjectUseCase:
-                GetActiveCurriculumSubjectUseCase(curriculumRepo),
-            getCachedOverviewUseCase: GetCachedOverviewUseCase(studentRepo),
-            toggleBookmarkUseCase: ToggleBookmarkUseCase(studentRepo),
-            patchCachedBookmarkUseCase: PatchCachedBookmarkUseCase(studentRepo),
-            getCachedUserUseCase: GetCachedUserUseCase(authRepo),
-            getLanguageUseCase: GetLanguageUseCase(authRepo),
-          ),
+          _buildChapterIndex(curriculumRepo, studentRepo, authRepo, boardRepo),
         );
 
         await tester.pumpWidget(
@@ -1867,7 +1931,12 @@ void main() {
         await tester.tap(boardBtn, warnIfMissed: false);
         await tester.pumpAndSettle();
         expect(find.byType(BoardArchiveView), findsOneWidget);
-        verify(() => boardRepo.getQuestions(any())).called(1);
+        final opened = verify(() => boardRepo.getQuestions(captureAny()))
+          ..called(1);
+        expect(
+          (opened.captured.single as BoardArchiveQueryParams).subjectId,
+          'sub_phy',
+        );
 
         Get.back<void>();
         await tester.pumpAndSettle();
@@ -1878,6 +1947,51 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(RehearsalView), findsOneWidget);
         verify(() => rehearsalRepo.getRehearsalHistory()).called(1);
+      },
+    );
+
+    testWidgets(
+      'ChapterIndexView hides the board bank button when the bank has nothing for the subject',
+      (tester) async {
+        final curriculumRepo = _MockCurriculumRepository();
+        final studentRepo = _MockStudentRepository();
+        final authRepo = _MockAuthRepository();
+        final boardRepo = _MockBoardArchiveRepository();
+        when(() => authRepo.getLanguage()).thenReturn('bn');
+        when(() => authRepo.getCachedUser()).thenReturn(null);
+        when(() => curriculumRepo.getCachedChapters(any()))
+            .thenAnswer((_) async => const <ChapterEntity>[]);
+        when(() => curriculumRepo.getChapters(any()))
+            .thenAnswer((_) async => const Right(<ChapterEntity>[]));
+        when(() => curriculumRepo.getActiveSubjectId(any()))
+            .thenReturn('sub_without_board_questions');
+        when(
+          () => curriculumRepo.getDownloadedChapters(
+            subjectId: any(named: 'subjectId'),
+          ),
+        ).thenAnswer((_) async => const <DownloadedChapterEntity>[]);
+        when(
+          () => studentRepo.getCachedOverview(
+            subjectId: any(named: 'subjectId'),
+          ),
+        ).thenAnswer((_) async => null);
+        when(() => boardRepo.getFilters())
+            .thenAnswer((_) async => Right(_sampleFilters()));
+
+        Get.put(
+          _buildChapterIndex(curriculumRepo, studentRepo, authRepo, boardRepo),
+        );
+        await tester.pumpWidget(
+          GetMaterialApp(
+            theme: PorhiTheme.light,
+            home: const ChapterIndexView(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ChapterIndexView), findsOneWidget);
+        expect(find.byKey(const Key('board_archive_btn')), findsNothing);
+        expect(tester.takeException(), isNull);
       },
     );
   });

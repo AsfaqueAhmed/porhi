@@ -13,6 +13,7 @@ import 'package:porhi/core/database/app_database.dart';
 import 'package:porhi/core/storage/preferences_storage_service.dart';
 import 'package:porhi/core/sync/offline_sync_service.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
+import 'package:porhi/core/widgets/interactive_lab/interactive_lab_card.dart';
 import 'package:porhi/core/widgets/lesson_audio_player.dart';
 import 'package:porhi/core/widgets/rich_content/audio_player_tile.dart';
 import 'package:porhi/core/widgets/rich_content/rich_content_view.dart';
@@ -225,6 +226,35 @@ Map<String, dynamic> _sampleQuickQuestionJson({
       'explanation': ?explanation,
       'difficulty': 'MEDIUM',
     };
+
+/// Chapters start collapsed; opens one so its topics and buttons are shown.
+Future<void> _expandChapter(WidgetTester tester, String chapterId) async {
+  final header = find.byKey(Key('chapter_header_$chapterId'));
+  await tester.scrollUntilVisible(
+    header,
+    150,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(header);
+  await tester.pumpAndSettle();
+}
+
+/// The lab opens on its own screen from the floating button of the lesson.
+Future<void> _openAndCloseLab(WidgetTester tester, String lessonId) async {
+  await tester.tap(find.byKey(const Key('lesson_lab_fab')));
+  await tester.pumpAndSettle();
+  final lab = find.byKey(ValueKey<String>('lesson_lab_screen_$lessonId'));
+  expect(lab, findsOneWidget);
+  expect(
+    tester.widget<InteractiveLabCard>(lab).widgetUrl,
+    '/labs/motion-simulator.html',
+  );
+  expect(find.byKey(const Key('injected_webview_lab')), findsOneWidget);
+  await tester.tap(find.byTooltip('বন্ধ করুন'));
+  await tester.pumpAndSettle();
+  expect(lab, findsNothing);
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -907,7 +937,7 @@ void main() {
     }
 
     testWidgets(
-      'LessonView renders RichContent, Audio, WebView lab, quick check, notes, bookmark, completion, feedback, report sheet & prev/next navigation',
+      'LessonView renders RichContent, WebView lab, quick check, notes, bookmark, completion, feedback, report sheet & prev/next navigation',
       (tester) async {
         final lesson1 = LessonDetailModel.fromJson(_sampleLessonJson()).toEntity();
         final lesson2 = LessonDetailModel.fromJson(
@@ -923,8 +953,13 @@ void main() {
 
         when(() => mockLessonRepo.getLessonByTopic('top_motion_eq'))
             .thenAnswer((_) async => Right(lesson1));
-        when(() => mockLessonRepo.getLessonByTopic('top_free_fall'))
-            .thenAnswer((_) async => Right(lesson2));
+        // Takes longer than one frame, as a real fetch does.
+        when(() => mockLessonRepo.getLessonByTopic('top_free_fall')).thenAnswer(
+          (_) => Future<Either<ErrorResponse, LessonDetailEntity>>.delayed(
+            const Duration(milliseconds: 250),
+            () => Right(lesson2),
+          ),
+        );
         when(
           () => mockLessonRepo.getTopicQuickQuestions(
             chapterId: 'chap_ssc_phy_2',
@@ -1065,10 +1100,12 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Lesson title, audio player, injected lab webview, important terms
+        // Lesson title, explanation, lab screen, important terms. The audio
+        // player was taken out of the lesson screen in the redesign.
         expect(find.text('গতির সমীকরণসমূহ'), findsWidgets);
-        expect(find.byType(LessonAudioPlayer), findsOneWidget);
-        expect(find.byKey(const Key('injected_webview_lab')), findsOneWidget);
+        expect(find.byType(LessonAudioPlayer), findsNothing);
+        expect(find.byType(RichContentView), findsWidgets);
+        await _openAndCloseLab(tester, 'lesson_motion_1');
         await tester.scrollUntilVisible(
           find.text('আদিবেগ'),
           250,
@@ -1120,6 +1157,10 @@ void main() {
           -250,
           scrollable: find.byType(Scrollable).first,
         );
+        await tester.ensureVisible(
+          find.byKey(const Key('lesson_feedback_helpful_btn')),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('lesson_feedback_helpful_btn')));
         await tester.pumpAndSettle();
         verify(
@@ -1350,17 +1391,24 @@ void main() {
         await tester.pumpAndSettle();
         Get.toNamed<void>(AppRoutes.chaptersForSubject('sub_ssc_physics'));
         await tester.pumpAndSettle();
-        await tester.drag(find.byType(ListView).first, const Offset(0, -250));
+        // The lab filter hides topics of the list, not of the opened lesson.
+        await tester.tap(find.byKey(const Key('topic_filter_lab')));
         await tester.pumpAndSettle();
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         await tester.tap(find.text('গতির সমীকরণসমূহ'));
         await tester.pumpAndSettle();
         expect(find.byType(LessonView), findsOneWidget);
         expect(find.text('গতির সমীকরণসমূহ'), findsWidgets);
+        expect(
+          Get.find<LessonController>().totalTopicsInChapter.value,
+          chapterTopics.length,
+        );
+        expect(Get.find<LessonController>().nextTopic.value, isNotNull);
       },
     );
 
     testWidgets(
-      'Prev/Next rapid topic switching discards stale loadTopic & mid-flight completions and swaps player keys',
+      'Prev/Next rapid topic switching discards stale loadTopic & mid-flight completions and swaps the lab screen',
       (tester) async {
         final lesson1 = LessonDetailModel.fromJson(_sampleLessonJson()).toEntity();
         final lesson2 = LessonDetailModel.fromJson(
@@ -1440,10 +1488,7 @@ void main() {
         final controller = Get.find<LessonController>();
         expect(controller.nextTopic.value?.id, 'top_free_fall');
 
-        expect(
-          find.byKey(const ValueKey<String>('lesson_audio_lesson_motion_1')),
-          findsOneWidget,
-        );
+        await _openAndCloseLab(tester, 'lesson_motion_1');
 
         // Trigger mid-flight completion on topic 1, then immediately switch to topic 2
         unawaited(controller.completeLesson());
@@ -1461,10 +1506,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(controller.topicId.value, 'top_free_fall');
-        expect(
-          find.byKey(const ValueKey<String>('lesson_audio_lesson_free_fall')),
-          findsOneWidget,
-        );
+        await _openAndCloseLab(tester, 'lesson_free_fall');
 
         // Stale completion from topic 1 finishes late -> must be ignored
         slowCompleteCompleter.complete(
@@ -1926,8 +1968,7 @@ void main() {
         expect(chapterController.completedTopicIds, isEmpty);
 
         // Open LessonView from ChapterIndexView, complete lesson, pop back -> overlay refreshes
-        await tester.drag(find.byType(ListView).first, const Offset(0, -250));
-        await tester.pumpAndSettle();
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         await tester.tap(find.text('গতির সমীকরণসমূহ'));
         await tester.pumpAndSettle();
 

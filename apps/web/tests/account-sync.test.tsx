@@ -71,7 +71,7 @@ describe('Guest session bootstrap, bookmark/note hydration & /account page', () 
     vi.mocked(apiClient.get).mockResolvedValueOnce({
       guestLoginEnabled: false,
     });
-    const enabled = await fetchGuestLoginEnabled(true);
+    const enabled = await fetchGuestLoginEnabled();
     expect(enabled).toBe(false);
     expect(apiClient.get).toHaveBeenCalledWith('/auth/config');
 

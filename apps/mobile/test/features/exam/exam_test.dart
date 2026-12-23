@@ -167,6 +167,19 @@ Future<void> _seedCachedQuestions(
   );
 }
 
+/// Chapters start collapsed; opens one so its topics and buttons are shown.
+Future<void> _expandChapter(WidgetTester tester, String chapterId) async {
+  final header = find.byKey(Key('chapter_header_$chapterId'));
+  await tester.scrollUntilVisible(
+    header,
+    150,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(header);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(() {
     registerFallbackValue(ExamTestType.chapterTest);
@@ -2067,6 +2080,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await _expandChapter(tester, 'chap_chem_1');
       await tester.ensureVisible(
         find.byKey(const Key('chapter_exam_btn_chap_chem_1')),
       );

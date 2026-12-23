@@ -18,7 +18,7 @@ import { useUserStore, ServerOverviewPayload } from '@/store/user-store';
 import { useLanguageStore } from '@/store/language-store';
 import { toBanglaDigits } from '@/lib/formatters';
 import { LatexRenderer } from '@/components/math/latex-renderer';
-import { ChapterItem, findTopicHierarchy } from '@/lib/curriculum-data';
+import { ChapterItem, countCompletedTopics, findTopicHierarchy } from '@/lib/curriculum-data';
 import { apiClient } from '@/lib/api-client';
 import { ensureGuestSession } from '@/lib/guest-session';
 import type {
@@ -130,7 +130,7 @@ export default function ProgressPage() {
     const fromChapters = chapters.reduce((sum, ch) => sum + (ch.topics?.length || 0), 0);
     return fromChapters > 0 ? fromChapters : serverTotalTopics ?? 0;
   }, [chapters, serverTotalTopics]);
-  const completedCount = completedTopics.length;
+  const completedCount = useMemo(() => countCompletedTopics(chapters, completedTopics), [chapters, completedTopics]);
   const coveragePct =
     totalTopics > 0 ? Math.min(100, Math.round((completedCount / totalTopics) * 100)) : 0;
 

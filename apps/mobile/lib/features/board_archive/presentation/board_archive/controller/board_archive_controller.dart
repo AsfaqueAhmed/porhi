@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:porhi/app/env.dart';
 import 'package:porhi/core/i18n/app_strings.dart';
+import 'package:porhi/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
 import 'package:porhi/features/board_archive/domain/entities/board_archive_entities.dart';
 import 'package:porhi/features/board_archive/domain/usecases/board_archive_usecases.dart';
@@ -28,6 +29,7 @@ class BoardArchiveController extends GetxController {
   final SubmitCqSelfAssessUseCase _submitCqSelfAssessUseCase;
   final ToggleBookmarkUseCase _toggleBookmarkUseCase;
   final GetLanguageUseCase _getLanguageUseCase;
+  final GetCachedUserUseCase _getCachedUserUseCase;
   final EnvConfig? envConfig;
 
   BoardArchiveController({
@@ -36,6 +38,7 @@ class BoardArchiveController extends GetxController {
     required this._submitCqSelfAssessUseCase,
     required this._toggleBookmarkUseCase,
     required this._getLanguageUseCase,
+    required this._getCachedUserUseCase,
     this.envConfig,
   });
 
@@ -50,7 +53,9 @@ class BoardArchiveController extends GetxController {
 
   final RxString selectedBoard = 'ALL'.obs;
   final RxString selectedYear = 'ALL'.obs;
-  final RxnString selectedProgram = RxnString();
+
+  /// The track chosen in the account; the student does not pick it again here.
+  final Rx<StudentTrack> track = StudentTrack.ssc.obs;
   final RxString selectedSubjectId = 'ALL'.obs;
   final RxString selectedType = 'ALL'.obs;
   final RxBool verifiedOnly = true.obs;
@@ -78,44 +83,21 @@ class BoardArchiveController extends GetxController {
   int _filtersGeneration = 0;
   Timer? _searchDebounce;
 
-  static const List<String> fallbackPrograms = <String>[
-    'SSC',
-    'HSC',
-    'ADMISSION',
-  ];
-
   List<int> get availableYears {
     final dynamicYears =
         filters.value?.years.map((y) => y.year).toList() ?? const <int>[];
     return dynamicYears.isNotEmpty ? dynamicYears : fallbackYears;
   }
 
-  List<String> get availablePrograms {
-    final subjects = filters.value?.subjects ?? const <BoardSubjectFacetEntity>[];
-    final seen = <String>{};
-    final result = <String>[];
-    for (final s in subjects) {
-      final p = s.program.trim().toUpperCase();
-      if (p.isNotEmpty && seen.add(p)) {
-        result.add(p);
-      }
-    }
-    return result.isNotEmpty ? result : fallbackPrograms;
-  }
-
-  List<BoardSubjectFacetEntity> get filteredSubjects {
-    final all = filters.value?.subjects ?? const <BoardSubjectFacetEntity>[];
-    final prog = selectedProgram.value?.trim().toUpperCase();
-    if (prog == null || prog.isEmpty) return all;
-    return all
-        .where((s) => s.program.trim().toUpperCase() == prog)
-        .toList();
-  }
+  /// Subjects of the student's own track.
+  List<BoardSubjectFacetEntity> get filteredSubjects =>
+      (filters.value?.subjects ?? const <BoardSubjectFacetEntity>[])
+          .where((s) => s.program.trim().toUpperCase() == track.value.apiValue)
+          .toList();
 
   bool get hasActiveFilters =>
       selectedBoard.value != 'ALL' ||
       selectedYear.value != 'ALL' ||
-      (selectedProgram.value != null && selectedProgram.value!.isNotEmpty) ||
       selectedSubjectId.value != 'ALL' ||
       selectedType.value != 'ALL' ||
       !verifiedOnly.value ||
@@ -137,6 +119,11 @@ class BoardArchiveController extends GetxController {
   void onInit() {
     super.onInit();
     language.value = AppLanguage.fromCode(_getLanguageUseCase());
+    track.value = _getCachedUserUseCase()?.selectedClass ?? StudentTrack.ssc;
+    final args = Get.arguments;
+    if (args is BoardArchiveRouteArgs && args.subjectId.isNotEmpty) {
+      selectedSubjectId.value = args.subjectId;
+    }
     unawaited(loadFilters());
     unawaited(loadQuestions());
   }
@@ -170,7 +157,7 @@ class BoardArchiveController extends GetxController {
     final query = BoardArchiveQueryParams(
       board: selectedBoard.value,
       year: selectedYear.value,
-      program: selectedProgram.value,
+      program: track.value.apiValue,
       subjectId: selectedSubjectId.value,
       type: selectedType.value,
       verifiedOnly: verifiedOnly.value,
@@ -241,22 +228,6 @@ class BoardArchiveController extends GetxController {
     unawaited(loadQuestions());
   }
 
-  void selectProgram(String? program) {
-    _searchDebounce?.cancel();
-    final trimmed = program?.trim().toUpperCase() ?? '';
-    final normalized = (trimmed.isEmpty || trimmed == 'ALL') ? null : trimmed;
-    if (selectedProgram.value == normalized) return;
-    selectedProgram.value = normalized;
-    if (normalized != null &&
-        selectedSubjectId.value != 'ALL' &&
-        !filteredSubjects.any((s) => s.id == selectedSubjectId.value)) {
-      selectedSubjectId.value = 'ALL';
-    }
-    currentPage.value = 1;
-    _clearQuestionInteractionState();
-    unawaited(loadQuestions());
-  }
-
   void selectSubject(String subjectId) {
     _searchDebounce?.cancel();
     if (selectedSubjectId.value == subjectId) return;
@@ -289,7 +260,6 @@ class BoardArchiveController extends GetxController {
     searchController.clear();
     selectedBoard.value = 'ALL';
     selectedYear.value = 'ALL';
-    selectedProgram.value = null;
     selectedSubjectId.value = 'ALL';
     selectedType.value = 'ALL';
     verifiedOnly.value = true;

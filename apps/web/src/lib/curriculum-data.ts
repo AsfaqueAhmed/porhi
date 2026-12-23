@@ -141,3 +141,12 @@ export function findTopicHierarchy(
     subjectId: '',
   };
 }
+
+/** How many topics of these chapters are completed. `completedTopics` holds every subject's topics. */
+export function countCompletedTopics(chapters: ChapterItem[], completedTopics: string[]): number {
+  const completed = new Set(completedTopics);
+  return chapters.reduce(
+    (sum, ch) => sum + (ch.topics || []).filter((t) => completed.has(t.id)).length,
+    0,
+  );
+}

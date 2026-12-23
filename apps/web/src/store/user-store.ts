@@ -89,6 +89,7 @@ export interface ServerOverviewPayload {
     totalPublishedQuestions: number;
   };
   completedTopicIds?: string[];
+  allCompletedTopicIds?: string[];
   streakDays?: number;
   studyDates?: string[];
   activityDays?: string[];
@@ -454,10 +455,8 @@ export const useUserStore = create<UserState>()(
           if (!overview) return state;
 
           const mergedCompleted = new Set(state.completedTopics);
-          if (Array.isArray(overview.completedTopicIds)) {
-            for (const tId of overview.completedTopicIds) {
-              mergedCompleted.add(tId);
-            }
+          for (const tId of overview.allCompletedTopicIds ?? overview.completedTopicIds ?? []) {
+            mergedCompleted.add(tId);
           }
 
           const mergedMastery: Record<string, TopicMasteryStats> = { ...state.topicMastery };

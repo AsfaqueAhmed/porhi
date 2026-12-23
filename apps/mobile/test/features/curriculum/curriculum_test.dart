@@ -19,6 +19,7 @@ import 'package:porhi/features/auth/data/datasources/firebase_auth_gateway.dart'
 import 'package:porhi/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:porhi/features/auth/domain/repositories/auth_repository.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
+import 'package:porhi/features/auth/presentation/account/view/account_view.dart';
 import 'package:porhi/features/curriculum/data/datasources/curriculum_local_datasource.dart';
 import 'package:porhi/features/curriculum/data/datasources/curriculum_remote_datasource.dart';
 import 'package:porhi/features/curriculum/data/models/curriculum_models.dart';
@@ -264,6 +265,35 @@ Map<String, dynamic> _sampleOfflinePackJson({
         },
       ],
     };
+
+/// Registers what the real account tab of [MainShellView] needs.
+void _registerAccountUseCases(AuthRepository repository) {
+  Get.put<GetMeUseCase>(GetMeUseCase(repository));
+  Get.put<UpdateProfileUseCase>(UpdateProfileUseCase(repository));
+  Get.put<SignOutUseCase>(SignOutUseCase(repository));
+  Get.put<SetLanguageUseCase>(SetLanguageUseCase(repository));
+  Get.put<ClearOfflineDataUseCase>(ClearOfflineDataUseCase(repository));
+}
+
+Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Chapters start collapsed; opens one so its topics and buttons are shown.
+Future<void> _expandChapter(WidgetTester tester, String chapterId) async {
+  final header = find.byKey(Key('chapter_header_$chapterId'));
+  await tester.scrollUntilVisible(
+    header,
+    150,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(header);
+  await tester.pumpAndSettle();
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -713,30 +743,40 @@ void main() {
         expect(find.byType(SubjectsView), findsOneWidget);
         expect(find.byType(IndexedStack), findsNothing);
 
-        // Verify all 5 track filter chips + ALL are present.
-        expect(find.byKey(const Key('subject_track_ALL')), findsOneWidget);
-        for (final track in StudentTrack.values) {
-          expect(
-            find.byKey(Key('subject_track_${track.apiValue}')),
-            findsOneWidget,
+        // The catalog follows the track of the profile: go through all 5 tracks.
+        final homeTab = find.text(AppStrings.t('nav.home', AppLanguage.bn));
+        final subjectsTab =
+            find.text(AppStrings.t('nav.subjects', AppLanguage.bn));
+        Future<void> openCatalogFor(StudentTrack track) async {
+          when(() => mockAuthRepo.getCachedUser()).thenReturn(
+            AuthUserEntity(
+              id: 'stu_1',
+              fullName: 'তানজিম',
+              selectedClass: track,
+            ),
           );
+          await tester.tap(homeTab);
+          await tester.pumpAndSettle();
+          await tester.tap(subjectsTab);
+          await tester.pumpAndSettle();
         }
 
-        // Filter by HSC track.
-        await tester.tap(find.byKey(const Key('subject_track_HSC')));
-        await tester.pumpAndSettle();
-        expect(find.text('HSC পদার্থবিজ্ঞান ১ম পত্র'), findsOneWidget);
-        expect(find.text('অষ্টম শ্রেণির বিজ্ঞান'), findsNothing);
+        for (final track in StudentTrack.values) {
+          await openCatalogFor(track);
+          for (final subject in subjects) {
+            expect(
+              find.byKey(
+                Key('subject_card_${subject.id}'),
+                skipOffstage: false,
+              ),
+              subject.program == track ? findsOneWidget : findsNothing,
+              reason: '${subject.id} in ${track.apiValue}',
+            );
+          }
+        }
 
-        // Filter by BCS track.
-        await tester.tap(find.byKey(const Key('subject_track_BCS')));
-        await tester.pumpAndSettle();
-        expect(find.text('BCS প্রিলিমিনারি: সাধারণ বিজ্ঞান'), findsOneWidget);
-        expect(find.text('HSC পদার্থবিজ্ঞান ১ম পত্র'), findsNothing);
-
-        // Switch back to ALL and select HSC subject -> syncs activeSubjectId & navigates.
-        await tester.tap(find.byKey(const Key('subject_track_ALL')));
-        await tester.pumpAndSettle();
+        // Select the HSC subject -> syncs activeSubjectId & navigates.
+        await openCatalogFor(StudentTrack.hsc);
 
         when(() => mockStudentRepo.getActiveSubjectId(any()))
             .thenReturn('sub_hsc_physics_1');
@@ -892,6 +932,8 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('গতি (Motion)'), findsOneWidget);
+        expect(find.byKey(const Key('topic_row_top_motion_eq')), findsNothing);
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         expect(find.text('গতির সমীকরণ ল্যাব'), findsOneWidget);
         expect(find.text('পড়ন্ত বস্তুর সূত্র'), findsOneWidget);
 
@@ -949,13 +991,14 @@ void main() {
           findsNothing,
         );
 
-        // Expand/Collapse All hides and restores topic rows.
-        await tester.tap(find.byKey(const Key('expand_collapse_all_btn')));
+        // Collapse All hides the topic rows; opening the chapter restores them.
+        final collapseAllBtn = find.byKey(const Key('collapse_all_chapters_btn'));
+        await tester.tap(collapseAllBtn);
         await tester.pumpAndSettle();
         expect(find.text('গতির সমীকরণ ল্যাব'), findsNothing);
+        expect(tester.widget<IconButton>(collapseAllBtn).onPressed, isNull);
 
-        await tester.tap(find.byKey(const Key('expand_collapse_all_btn')));
-        await tester.pumpAndSettle();
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         expect(find.text('গতির সমীকরণ ল্যাব'), findsOneWidget);
       },
     );
@@ -1048,6 +1091,7 @@ void main() {
         );
 
         // Tap topic row to open offline preview sheet with lesson details.
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         final topicRow = find.byKey(const Key('topic_row_top_motion_eq'));
         await tester.scrollUntilVisible(
           topicRow,
@@ -1062,7 +1106,7 @@ void main() {
     );
 
     testWidgets(
-      'Returning from /account on another tab refreshes SubjectsView language & downloadedChapters, offline loadSubjects marks isOfflineCache=true, search filters, and double-tapping SubjectCard navigates once',
+      'Changing settings in the account tab refreshes SubjectsView language & downloadedChapters, offline loadSubjects marks isOfflineCache=true, search filters, and double-tapping SubjectCard navigates once',
       (tester) async {
         final subjects = SubjectListModel.fromJson(<String, dynamic>{
           'json': _sampleSubjectsJson(),
@@ -1088,6 +1132,17 @@ void main() {
         var curriculumBuildCount = 0;
 
         when(() => mockAuthRepo.getLanguage()).thenAnswer((_) => currentLang);
+        when(() => mockAuthRepo.setLanguage(any())).thenAnswer((inv) async {
+          currentLang = inv.positionalArguments.single as String;
+        });
+        when(() => mockAuthRepo.clearOfflineData()).thenAnswer((_) async {
+          currentDownloaded = <DownloadedChapterEntity>[];
+        });
+        when(() => mockAuthRepo.getMe()).thenAnswer(
+          (_) async => Right<ErrorResponse, AuthUserEntity>(
+            mockAuthRepo.getCachedUser()!,
+          ),
+        );
         when(() => mockCurriculumRepo.getSubjects(program: any(named: 'program')))
             .thenAnswer((_) async {
           if (failSubjectsNetwork) {
@@ -1107,6 +1162,7 @@ void main() {
             .thenAnswer((_) async => const Right(<ChapterEntity>[]));
 
         registerTestDeps();
+        _registerAccountUseCases(mockAuthRepo);
 
         await tester.pumpWidget(
           GetMaterialApp(
@@ -1121,20 +1177,6 @@ void main() {
                   ),
                 ),
                 binding: MainShellBinding(),
-              ),
-              GetPage<dynamic>(
-                name: AppRoutes.account,
-                page: () => Scaffold(
-                  body: ElevatedButton(
-                    key: const Key('mock_account_clear_and_switch_lang'),
-                    onPressed: () {
-                      currentLang = 'en';
-                      currentDownloaded = <DownloadedChapterEntity>[];
-                      Get.back<void>();
-                    },
-                    child: const Text('Update Prefs & Clear Cache'),
-                  ),
-                ),
               ),
               GetPage<dynamic>(
                 name: AppRoutes.chapters,
@@ -1155,17 +1197,17 @@ void main() {
         expect(find.text('বিষয় ক্যাটালগ'), findsOneWidget);
         expect(find.byKey(const Key('downloaded_chapters_summary')), findsOneWidget);
 
-        // Switch to Tab 2 (Planner) and open /account from _ShellPlaceholderSlot.
-        await tester.tap(find.text(AppStrings.t('nav.planner', AppLanguage.bn)));
+        // Open the account tab, clear the offline downloads and switch to EN.
+        await tester.tap(find.text(AppStrings.t('nav.account', AppLanguage.bn)));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const Key('slot_account_button')));
-        await tester.pumpAndSettle();
-
-        // Simulate clearing offline cache and switching language to EN in /account, then popping back.
-        await tester.tap(
-          find.byKey(const Key('mock_account_clear_and_switch_lang')),
+        expect(find.byType(AccountView), findsOneWidget);
+        await _tapVisible(
+          tester,
+          find.byKey(const Key('clear_offline_cache_button')),
         );
-        await tester.pumpAndSettle();
+        verify(() => mockAuthRepo.clearOfflineData()).called(1);
+        await _tapVisible(tester, find.byKey(const Key('language_toggle_en')));
+        verify(() => mockAuthRepo.setLanguage('en')).called(1);
 
         // Switch back to Tab 1 (Subjects): language and downloadedChapters must already reflect changes.
         await tester.tap(find.text(AppStrings.t('nav.subjects', AppLanguage.en)));
@@ -1183,37 +1225,37 @@ void main() {
         // Verify search filtering narrows visible subjects cleanly.
         await tester.enterText(
           find.byKey(const Key('subjects_search_input')),
-          'BCS',
+          'math',
         );
         await tester.pumpAndSettle();
-        expect(find.text('BCS প্রিলিমিনারি: সাধারণ বিজ্ঞান'), findsOneWidget);
+        expect(find.text('সাধারণ গণিত'), findsOneWidget);
         expect(find.text('পদার্থবিজ্ঞান'), findsNothing);
         await tester.tap(find.byKey(const Key('subjects_search_clear_btn')));
         await tester.pumpAndSettle();
 
         // Verify rapid double-tap on SubjectCard only navigates to /curriculum/:subjectId once.
         final setActiveCompleter = Completer<void>();
-        when(() => mockCurriculumRepo.setActiveSubjectId('sub_hsc_physics_1'))
+        when(() => mockCurriculumRepo.setActiveSubjectId('sub_ssc_physics'))
             .thenAnswer((_) => setActiveCompleter.future);
 
-        final hscCard = find.byKey(const Key('subject_card_sub_hsc_physics_1'));
+        final physicsCard = find.byKey(const Key('subject_card_sub_ssc_physics'));
         await tester.scrollUntilVisible(
-          hscCard,
+          physicsCard,
           200,
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
 
-        await tester.tap(hscCard);
+        await tester.tap(physicsCard);
         await tester.pump();
-        await tester.tap(hscCard);
+        await tester.tap(physicsCard);
         await tester.pump();
 
         setActiveCompleter.complete();
         await tester.pumpAndSettle();
 
         verify(
-          () => mockCurriculumRepo.setActiveSubjectId('sub_hsc_physics_1'),
+          () => mockCurriculumRepo.setActiveSubjectId('sub_ssc_physics'),
         ).called(1);
         expect(curriculumBuildCount, 1);
       },
@@ -1317,6 +1359,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         final bookmarkBtn =
             find.byKey(const Key('topic_bookmark_btn_top_motion_eq'));
         await tester.ensureVisible(bookmarkBtn);
@@ -1542,6 +1585,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        await _expandChapter(tester, 'chap_ssc_phy_2');
         final topicRow = find.byKey(const Key('topic_row_top_motion_eq'));
         await tester.scrollUntilVisible(
           topicRow,
@@ -1552,7 +1596,14 @@ void main() {
         await tester.tap(topicRow);
         await tester.pumpAndSettle();
 
-        expect(find.byType(SingleChildScrollView), findsOneWidget);
+        // The filter row of the page scrolls too, so look inside the sheet only.
+        expect(
+          find.descendant(
+            of: find.byType(BottomSheet),
+            matching: find.byType(SingleChildScrollView),
+          ),
+          findsOneWidget,
+        );
         expect(find.text('দীর্ঘ লেসন'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },

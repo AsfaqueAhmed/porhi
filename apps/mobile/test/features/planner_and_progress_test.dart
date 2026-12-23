@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:common/common.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:mocktail/mocktail.dart';
@@ -1405,17 +1406,41 @@ void main() {
       expect(find.text('নিউটনের প্রথম সূত্র পড়ো'), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.byKey(const Key('planner_title_input')),
+        find.byKey(const Key('planner_open_task_composer_btn')),
         -200,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('planner_open_task_composer_btn')));
+      await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const Key('planner_title_input')),
         'ভেক্টর অনুশীলন',
       );
-      await tester.enterText(
-        find.byKey(const Key('planner_time_input')),
-        '১৯:০০',
+      // Reminder time comes from the time picker: 7:00 PM -> 19:00.
+      final timeTile = find.byKey(const Key('planner_time_input'));
+      await tester.ensureVisible(timeTile);
+      await tester.pumpAndSettle();
+      await tester.tap(timeTile);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.keyboard_outlined));
+      await tester.pumpAndSettle();
+      final timeFields = find.descendant(
+        of: find.byType(TimePickerDialog),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(timeFields.at(0), '7');
+      await tester.enterText(timeFields.at(1), '00');
+      // Flutter's own picker is a little wider than 320dp, so press the visible
+      // left part of the OK button.
+      await tester.tapAt(
+        tester.getRect(find.widgetWithText(TextButton, 'OK')).centerLeft +
+            const Offset(8, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: timeTile, matching: find.text('19:00')),
+        findsOneWidget,
       );
       await tester.ensureVisible(
         find.byKey(const Key('planner_create_submit_btn')),
@@ -2313,6 +2338,18 @@ void main() {
     testWidgets(
       'PlannerView and ProgressView render cleanly at 320dp with 1.3x text scale and tap WEAK_AREA filter chip',
       (tester) async {
+        // The test font draws every letter as a wide square, which overflows
+        // here on its own. Measure with the font the app really uses.
+        await tester.runAsync(() {
+          final loader = FontLoader(PorhiTheme.fontFamily)
+            ..addFont(
+              rootBundle.load(
+                'assets/fonts/noto_sans_bengali/NotoSansBengali.ttf',
+              ),
+            );
+          return loader.load();
+        });
+
         SharedPreferences.setMockInitialValues(<String, Object>{});
         final prefs = PreferencesStorageService();
         await prefs.init();
@@ -2474,8 +2511,21 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        final composerBtn =
+            find.byKey(const Key('planner_open_task_composer_btn'));
+        await tester.scrollUntilVisible(
+          composerBtn,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(composerBtn);
+        await tester.pumpAndSettle();
         expect(find.byKey(const Key('planner_date_input')), findsOneWidget);
         expect(find.byKey(const Key('planner_time_input')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        Get.back<void>();
+        await tester.pumpAndSettle();
 
         await tester.pumpWidget(
           MediaQuery(
@@ -2493,6 +2543,8 @@ void main() {
         expect(tester.takeException(), isNull);
 
         await tester.scrollUntilVisible(find.text('দুর্বল'), 200);
+        await tester.ensureVisible(find.text('দুর্বল'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('দুর্বল'));
         await tester.pumpAndSettle();
         verify(

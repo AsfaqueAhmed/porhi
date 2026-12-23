@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:network/network.dart' show ErrorResponse;
 import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
+import 'package:porhi/features/board_archive/domain/usecases/board_archive_usecases.dart';
 import 'package:porhi/features/curriculum/domain/entities/curriculum_entities.dart';
 import 'package:porhi/features/curriculum/domain/usecases/curriculum_usecases.dart';
 import 'package:porhi/features/dashboard/domain/usecases/student_usecases.dart';
@@ -23,6 +24,7 @@ class ChapterIndexController extends GetxController {
   final PatchCachedBookmarkUseCase _patchCachedBookmarkUseCase;
   final GetCachedUserUseCase _getCachedUserUseCase;
   final GetLanguageUseCase _getLanguageUseCase;
+  final GetBoardArchiveFiltersUseCase? _getBoardArchiveFiltersUseCase;
 
   ChapterIndexController({
     required this._getChaptersUseCase,
@@ -39,6 +41,7 @@ class ChapterIndexController extends GetxController {
     required this._patchCachedBookmarkUseCase,
     required this._getCachedUserUseCase,
     required this._getLanguageUseCase,
+    this._getBoardArchiveFiltersUseCase,
   });
 
   final TextEditingController searchController = TextEditingController();
@@ -57,6 +60,9 @@ class ChapterIndexController extends GetxController {
       <String, DownloadedChapterEntity>{}.obs;
   final RxSet<String> downloadingChapterIds = <String>{}.obs;
   final RxSet<String> togglingBookmarkIds = <String>{}.obs;
+
+  /// False once the server says the board bank has nothing for this subject.
+  final RxBool hasBoardQuestions = true.obs;
 
   final RxBool isLoading = false.obs;
   final RxBool isOfflineMode = false.obs;
@@ -89,6 +95,20 @@ class ChapterIndexController extends GetxController {
     language.value = AppLanguage.fromCode(_getLanguageUseCase());
     subjectId.value = _resolveSubjectId();
     loadChapters();
+    _checkBoardQuestions();
+  }
+
+  Future<void> _checkBoardQuestions() async {
+    final getFilters = _getBoardArchiveFiltersUseCase;
+    if (getFilters == null) return;
+    final result = await getFilters();
+    if (isClosed) return;
+    result.fold(
+      (_) {},
+      (filters) => hasBoardQuestions.value = filters.subjects.any(
+        (s) => s.id == subjectId.value && s.count > 0,
+      ),
+    );
   }
 
   String _resolveSubjectId() {

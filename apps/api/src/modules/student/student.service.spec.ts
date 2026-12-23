@@ -254,6 +254,11 @@ describe('StudentService', () => {
           payload: { topicId: 'top_done' },
           timestamp: new Date(Date.UTC(2026, 0, 1)),
         },
+        {
+          eventType: 'LESSON_COMPLETE',
+          payload: { topicId: 'top_other_subject' },
+          timestamp: new Date(Date.UTC(2026, 0, 1)),
+        },
       ];
       prisma.eventLog.findMany.mockImplementation(async (args: any) =>
         events
@@ -264,6 +269,7 @@ describe('StudentService', () => {
       const overview = await studentService.getOverview('sub_1', 'user-1');
 
       expect(overview.completedTopicIds).toEqual(['top_done']);
+      expect(overview.allCompletedTopicIds).toEqual(['top_done', 'top_other_subject']);
       expect(overview.lastStudiedTopic?.topicId).toBe('top_opened');
     });
   });

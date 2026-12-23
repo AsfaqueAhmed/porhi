@@ -15,7 +15,10 @@ export interface StudentOverviewResponse {
     totalPublishedLessons: number;
     totalPublishedQuestions: number;
   };
+  /** Completed topics of the requested subject only. */
   completedTopicIds: string[];
+  /** Completed topics of every subject. */
+  allCompletedTopicIds: string[];
   lastStudiedTopic: {
     topicId: string;
     topicTitle: string;
@@ -199,6 +202,7 @@ export class StudentService {
           totalPublishedQuestions,
         },
         completedTopicIds: [],
+        allCompletedTopicIds: [],
         lastStudiedTopic: null,
         practiceStats: {
           totalAttempts: 0,
@@ -449,7 +453,8 @@ export class StudentService {
         totalPublishedLessons,
         totalPublishedQuestions,
       },
-      completedTopicIds: Array.from(completedSet),
+      completedTopicIds: Array.from(completedSet).filter((id) => topicMap.has(id)),
+      allCompletedTopicIds: Array.from(completedSet),
       lastStudiedTopic,
       practiceStats: {
         totalAttempts,

@@ -6,6 +6,7 @@ import 'package:porhi/core/theme/porhi_theme.dart';
 import 'package:porhi/core/widgets/feature_intro_card.dart';
 import 'package:porhi/core/widgets/rich_content/rich_content_view.dart';
 import 'package:porhi/features/board_archive/domain/entities/board_archive_entities.dart';
+import 'package:porhi/features/board_archive/domain/utils/board_parser.dart';
 import 'package:porhi/features/board_archive/presentation/board_archive/controller/board_archive_controller.dart';
 import 'package:porhi/features/content_report/domain/entities/content_report_entity.dart';
 import 'package:porhi/features/content_report/presentation/report_sheet/report_content_sheet.dart';
@@ -139,95 +140,48 @@ class _BoardFilterPanel extends StatelessWidget {
     required this.lang,
   });
 
+  // Its own Obx: the filter list can arrive after the questions, and the page's
+  // Obx does not track what this child reads.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Obx(_buildPanel);
+
+  Widget _buildPanel() {
     final filters = controller.filters.value;
-    final boards = filters?.boards ?? const <BoardFacetItemEntity>[];
-    final subjects = controller.filteredSubjects;
-    final programs = controller.availablePrograms;
-    final years = controller.availableYears;
-    final selectedBoard = controller.selectedBoard.value;
-    final selectedYear = controller.selectedYear.value;
-    final selectedProgram = controller.selectedProgram.value;
-    final selectedSubject = controller.selectedSubjectId.value;
-    final selectedType = controller.selectedType.value;
-    final verifiedOnly = controller.verifiedOnly.value;
-    final searchQuery = controller.searchQuery.value;
-    final totalBadgeCount =
-        (controller.hasActiveFilters || controller.hasLoadedQuestions.value)
-            ? controller.totalQuestions.value
-            : (filters?.totalVerifiedQuestions ??
-                controller.totalQuestions.value);
+    final track = controller.track.value;
+    final count = controller.hasActiveFilters || controller.hasLoadedQuestions.value
+        ? controller.totalQuestions.value
+        : filters?.totalVerifiedQuestions ?? controller.totalQuestions.value;
+
+    final subjects = <_FilterOption>[
+      _FilterOption('ALL', AppStrings.tr('সকল বিষয়', 'All subjects', lang)),
+      for (final s in controller.filteredSubjects)
+        _FilterOption(s.id, s.nameBangla, count: s.count),
+    ];
+    final boards = <_FilterOption>[
+      _FilterOption('ALL', AppStrings.tr('সকল বোর্ড', 'All boards', lang)),
+      for (final b in filters?.boards ?? const <BoardFacetItemEntity>[])
+        if (b.key != BoardKey.allBoards)
+          _FilterOption(
+            b.key.apiValue,
+            lang == AppLanguage.en ? b.labelEnglish : b.labelBangla,
+          ),
+    ];
+    final years = <_FilterOption>[
+      _FilterOption('ALL', AppStrings.tr('সকল বছর', 'All years', lang)),
+      _FilterOption(
+        '2024+',
+        AppStrings.tr('২০২৪ ও পরের', '2024 and later', lang),
+      ),
+      for (final y in controller.availableYears)
+        _FilterOption('$y', AppStrings.formatNumber(y, lang)),
+    ];
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: <Widget>[
-                    ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: constraints.maxWidth),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Icon(
-                            Icons.verified_rounded,
-                            size: 18,
-                            color: PorhiTheme.indigo600,
-                          ),
-                          const SizedBox(width: 6),
-                          Flexible(
-                            child: Text(
-                              AppStrings.tr(
-                                'বোর্ড ও বছর ফিল্টার',
-                                'Board & Year Filters',
-                                lang,
-                              ),
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w800,
-                                color: PorhiTheme.slate900,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      key: const Key('board_total_badge'),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: PorhiTheme.indigo50,
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: PorhiTheme.indigo200),
-                      ),
-                      child: Text(
-                        AppStrings.tr(
-                          'মোট: ${AppStrings.formatNumber(totalBadgeCount, lang)}টি',
-                          'Total: $totalBadgeCount',
-                          lang,
-                        ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: PorhiTheme.indigo600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-            const SizedBox(height: 10),
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
             TextField(
               key: const Key('board_search_input'),
               controller: controller.searchController,
@@ -237,11 +191,11 @@ class _BoardFilterPanel extends StatelessWidget {
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search_rounded),
                 hintText: AppStrings.tr(
-                  'প্রশ্ন, বোর্ড বা টপিক খুঁজুন...',
-                  'Search questions, boards, or topics...',
+                  'প্রশ্ন বা টপিক খুঁজুন...',
+                  'Search questions or topics...',
                   lang,
                 ),
-                suffixIcon: searchQuery.isEmpty
+                suffixIcon: controller.searchQuery.value.isEmpty
                     ? null
                     : IconButton(
                         key: const Key('board_clear_search_btn'),
@@ -251,243 +205,306 @@ class _BoardFilterPanel extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Text(
-              AppStrings.tr('শিক্ষা বোর্ড', 'Education Board', lang),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: PorhiTheme.slate600,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: <Widget>[
-                _FilterPill(
-                  key: const Key('board_chip_ALL'),
-                  label: AppStrings.tr('সকল বোর্ড', 'All Boards', lang),
-                  selected: selectedBoard == 'ALL',
-                  activeColor: PorhiTheme.indigo600,
-                  onTap: () => controller.selectBoard('ALL'),
-                ),
-                for (final b in boards)
-                  _FilterPill(
-                    key: Key('board_chip_${b.key.apiValue}'),
-                    label: lang == AppLanguage.en
-                        ? '${b.labelEnglish} (${b.count})'
-                        : '${b.labelBangla} (${AppStrings.formatNumber(b.count, lang)})',
-                    selected: selectedBoard == b.key.apiValue,
-                    activeColor: PorhiTheme.indigo600,
-                    onTap: () => controller.selectBoard(b.key.apiValue),
-                  ),
-              ],
+            _TypeSwitch(
+              selected: controller.selectedType.value,
+              lang: lang,
+              onSelect: controller.selectType,
             ),
             const SizedBox(height: 12),
-            Text(
-              AppStrings.tr('পরীক্ষার বছর', 'Exam Year', lang),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: PorhiTheme.slate600,
-              ),
+            _FilterField(
+              key: const Key('board_subject_field'),
+              label: AppStrings.tr('বিষয়', 'Subject', lang),
+              options: subjects,
+              selected: controller.selectedSubjectId.value,
+              lang: lang,
+              onSelect: controller.selectSubject,
             ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
+            const SizedBox(height: 8),
+            Row(
               children: <Widget>[
-                _FilterPill(
-                  key: const Key('board_year_ALL'),
-                  label: AppStrings.tr('সকল বছর', 'All Years', lang),
-                  selected: selectedYear == 'ALL',
-                  activeColor: PorhiTheme.indigo600,
-                  onTap: () => controller.selectYear('ALL'),
-                ),
-                _FilterPill(
-                  key: const Key('board_year_2024+'),
-                  label: AppStrings.tr('২০২৪+', '2024+', lang),
-                  selected: selectedYear == '2024+',
-                  activeColor: PorhiTheme.indigo600,
-                  onTap: () => controller.selectYear('2024+'),
-                ),
-                for (final y in years)
-                  _FilterPill(
-                    key: Key('board_year_$y'),
-                    label: AppStrings.formatNumber(y, lang),
-                    selected: selectedYear == '$y',
-                    activeColor: PorhiTheme.indigo600,
-                    onTap: () => controller.selectYear('$y'),
+                Expanded(
+                  child: _FilterField(
+                    key: const Key('board_board_field'),
+                    label: AppStrings.tr('বোর্ড', 'Board', lang),
+                    options: boards,
+                    selected: controller.selectedBoard.value,
+                    lang: lang,
+                    onSelect: controller.selectBoard,
                   ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _FilterField(
+                    key: const Key('board_year_field'),
+                    label: AppStrings.tr('বছর', 'Year', lang),
+                    options: years,
+                    selected: controller.selectedYear.value,
+                    lang: lang,
+                    onSelect: controller.selectYear,
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: 12),
-            Text(
-              AppStrings.tr('প্রোগ্রাম / বিভাগ', 'Program', lang),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: PorhiTheme.slate600,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: <Widget>[
-                _FilterPill(
-                  key: const Key('board_archive_program_chip_ALL'),
-                  label: AppStrings.tr('সব প্রোগ্রাম', 'All Programs', lang),
-                  selected: selectedProgram == null,
-                  activeColor: PorhiTheme.indigo600,
-                  onTap: () => controller.selectProgram(null),
-                ),
-                for (final prog in programs)
-                  _FilterPill(
-                    key: Key('board_archive_program_chip_$prog'),
-                    label: prog,
-                    selected: selectedProgram == prog,
-                    activeColor: PorhiTheme.indigo600,
-                    onTap: () => controller.selectProgram(prog),
-                  ),
-              ],
-            ),
-            if (subjects.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 12),
-              KeyedSubtree(
-                key: ValueKey<String>(
-                  'board_subject_wrap_${selectedProgram ?? 'ALL'}_$selectedSubject',
-                ),
-                child: DropdownButtonFormField<String>(
-                  key: const Key('board_subject_dropdown'),
-                  initialValue: subjects.any((s) => s.id == selectedSubject)
-                      ? selectedSubject
-                      : 'ALL',
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: AppStrings.tr('বিষয়', 'Subject', lang),
-                  isDense: true,
-                ),
-                items: <DropdownMenuItem<String>>[
-                  DropdownMenuItem<String>(
-                    value: 'ALL',
-                    child: Text(AppStrings.tr('সকল বিষয়', 'All Subjects', lang)),
-                  ),
-                  for (final s in subjects)
-                    DropdownMenuItem<String>(
-                      value: s.id,
-                      child: Text(
-                        '${s.nameBangla} (${AppStrings.formatNumber(s.count, lang)})',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-                onChanged: (val) {
-                  if (val != null) controller.selectSubject(val);
-                },
-                ),
-              ),
-            ],
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Wrap(
               spacing: 8,
-              runSpacing: 8,
+              runSpacing: 4,
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: <Widget>[
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: <Widget>[
-                    _FilterPill(
-                      key: const Key('board_type_ALL'),
-                      label: AppStrings.tr('সব', 'All', lang),
-                      selected: selectedType == 'ALL',
-                      activeColor: PorhiTheme.slate900,
-                      onTap: () => controller.selectType('ALL'),
-                    ),
-                    _FilterPill(
-                      key: const Key('board_type_MCQ'),
-                      label: 'MCQ',
-                      selected: selectedType == 'MCQ',
-                      activeColor: PorhiTheme.slate900,
-                      onTap: () => controller.selectType('MCQ'),
-                    ),
-                    _FilterPill(
-                      key: const Key('board_type_CQ_CREATIVE'),
-                      label: 'CQ',
-                      selected: selectedType == 'CQ_CREATIVE',
-                      activeColor: PorhiTheme.slate900,
-                      onTap: () => controller.selectType('CQ_CREATIVE'),
-                    ),
-                  ],
+                Text(
+                  AppStrings.tr(
+                    '${AppStrings.formatNumber(count, lang)}টি প্রশ্ন • ${track.labelBn}',
+                    '$count questions • ${track.labelEn}',
+                    lang,
+                  ),
+                  key: const Key('board_total_badge'),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: PorhiTheme.slate700,
+                  ),
                 ),
-                FilterChip(
-                  key: const Key('board_verified_toggle'),
-                  label: Text(
-                    AppStrings.tr('শুধু ভেরিফায়েড', 'Verified Only', lang),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                if (controller.hasActiveFilters)
+                  TextButton.icon(
+                    key: const Key('board_reset_filters_btn'),
+                    onPressed: controller.resetFilters,
+                    icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                    label: Text(
+                      AppStrings.tr('ফিল্টার মুছুন', 'Clear filters', lang),
                     ),
                   ),
-                  selected: verifiedOnly,
-                  selectedColor: PorhiTheme.indigo50,
-                  checkmarkColor: PorhiTheme.indigo600,
-                  onSelected: controller.toggleVerifiedOnly,
-                ),
               ],
             ),
+            SwitchListTile.adaptive(
+              key: const Key('board_verified_toggle'),
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(
+                AppStrings.tr('শুধু ভেরিফায়েড', 'Verified only', lang),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: PorhiTheme.slate700,
+                ),
+              ),
+              activeTrackColor: PorhiTheme.indigo600,
+              value: controller.verifiedOnly.value,
+              onChanged: controller.toggleVerifiedOnly,
+            ),
           ],
-        );
-          },
         ),
       ),
     );
   }
 }
 
-class _FilterPill extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final Color activeColor;
-  final VoidCallback onTap;
+/// All, MCQ or CQ: three choices of equal width.
+class _TypeSwitch extends StatelessWidget {
+  final String selected;
+  final AppLanguage lang;
+  final ValueChanged<String> onSelect;
 
-  const _FilterPill({
-    super.key,
-    required this.label,
+  const _TypeSwitch({
     required this.selected,
-    required this.activeColor,
-    required this.onTap,
+    required this.lang,
+    required this.onSelect,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: selected ? activeColor : PorhiTheme.slate100,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(
-            color: selected ? activeColor : PorhiTheme.slate200,
-          ),
+    final types = <(String, String)>[
+      ('ALL', AppStrings.tr('সব', 'All', lang)),
+      ('MCQ', 'MCQ'),
+      ('CQ_CREATIVE', AppStrings.tr('সৃজনশীল', 'CQ', lang)),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: PorhiTheme.slate100,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: <Widget>[
+          for (final (value, label) in types)
+            Expanded(
+              child: Semantics(
+                selected: selected == value,
+                button: true,
+                child: Material(
+                  color: selected == value
+                      ? PorhiTheme.indigo600
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(11),
+                  child: InkWell(
+                    key: Key('board_type_$value'),
+                    borderRadius: BorderRadius.circular(11),
+                    onTap: () => onSelect(value),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      alignment: Alignment.center,
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                          color: selected == value
+                              ? PorhiTheme.onBrand
+                              : PorhiTheme.slate700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterOption {
+  final String value;
+  final String label;
+  final int? count;
+
+  const _FilterOption(this.value, this.label, {this.count});
+}
+
+/// Shows the current choice; tapping it lists every option in a sheet.
+class _FilterField extends StatelessWidget {
+  final String label;
+  final List<_FilterOption> options;
+  final String selected;
+  final AppLanguage lang;
+  final ValueChanged<String> onSelect;
+
+  const _FilterField({
+    super.key,
+    required this.label,
+    required this.options,
+    required this.selected,
+    required this.lang,
+    required this.onSelect,
+  });
+
+  Future<void> _open(BuildContext context) async {
+    final value = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      backgroundColor: PorhiTheme.canvas,
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.75,
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                label,
+                style: Theme.of(sheetContext).textTheme.titleLarge,
+              ),
+            ),
+            Flexible(
+              child: ListView(
+                shrinkWrap: true,
+                padding: const EdgeInsets.only(bottom: 12),
+                children: <Widget>[
+                  for (final o in options)
+                    ListTile(
+                      key: Key('board_option_${o.value}'),
+                      selected: o.value == selected,
+                      selectedColor: PorhiTheme.indigo600,
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 20),
+                      title: Text(
+                        o.count == null
+                            ? o.label
+                            : '${o.label} (${AppStrings.formatNumber(o.count!, lang)})',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      trailing: o.value == selected
+                          ? const Icon(Icons.check_rounded)
+                          : null,
+                      onTap: () => Navigator.of(sheetContext).pop(o.value),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
+      ),
+    );
+    if (value != null) onSelect(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final current = options.firstWhere(
+      (o) => o.value == selected,
+      orElse: () => options.first,
+    );
+    final active = current.value != 'ALL';
+    return Material(
+      color: active ? PorhiTheme.indigo50 : PorhiTheme.slate50,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(
+          color: active ? PorhiTheme.indigo200 : PorhiTheme.slate200,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => _open(context),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      label,
+                      style: TextStyle(fontSize: 12, color: PorhiTheme.slate600),
+                    ),
+                    Text(
+                      current.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: active
+                            ? PorhiTheme.indigo600
+                            : PorhiTheme.slate900,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.expand_more_rounded, color: PorhiTheme.slate600),
+            ],
           ),
         ),
       ),
     );
   }
 }
+
+String _difficultyLabel(String difficulty, AppLanguage lang) =>
+    switch (difficulty.toUpperCase()) {
+      'EASY' => AppStrings.tr('সহজ', 'Easy', lang),
+      'HARD' => AppStrings.tr('কঠিন', 'Hard', lang),
+      _ => AppStrings.tr('মধ্যম', 'Medium', lang),
+    };
 
 class _BoardQuestionCard extends StatefulWidget {
   final BoardArchiveController controller;
@@ -621,7 +638,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
                             fg: PorhiTheme.indigo700,
                           ),
                           _SmallBadge(
-                            text: q.difficulty,
+                            text: _difficultyLabel(q.difficulty, lang),
                             bg: PorhiTheme.slate100,
                             fg: PorhiTheme.slate700,
                           ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
+import 'package:porhi/features/board_archive/domain/entities/board_archive_entities.dart';
 import 'package:porhi/features/curriculum/domain/entities/curriculum_entities.dart';
 import 'package:porhi/features/curriculum/presentation/curriculum/controller/chapter_index_controller.dart';
 import 'package:porhi/features/curriculum/presentation/curriculum/widgets/chapter_accordion_card.dart';
@@ -189,11 +190,16 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                   ),
                   lang,
                 ),
-                onOpenBoardArchive: () => _openNamedRouteOrNotice(
-                  context,
-                  AppRoutes.boardArchive,
-                  lang,
-                ),
+                onOpenBoardArchive: !controller.hasBoardQuestions.value
+                    ? null
+                    : () => _openNamedRouteOrNotice(
+                        context,
+                        AppRoutes.boardArchive,
+                        lang,
+                        arguments: BoardArchiveRouteArgs(
+                          subjectId: controller.subjectId.value,
+                        ),
+                      ),
               ),
               const SizedBox(height: 14),
               Row(
@@ -299,7 +305,13 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
   ) async {
     final lessonRoute = AppRoutes.lessonForTopic(topic.id);
     if (_isRouteRegistered(lessonRoute)) {
-      final siblingTopics = chapter.topics
+      // A filter or search shortens the chapter shown here; previous/next in the
+      // lesson must still go through the whole chapter.
+      final fullChapter = controller.allChapters.firstWhere(
+        (c) => c.id == chapter.id,
+        orElse: () => chapter,
+      );
+      final siblingTopics = fullChapter.topics
           .map(
             (item) => LessonSiblingTopicEntity(
               id: item.id,
@@ -472,7 +484,9 @@ class _CurriculumHeaderCard extends StatelessWidget {
   final VoidCallback onClearSearch;
   final ValueChanged<TopicFilterMode> onSelectFilter;
   final VoidCallback onOpenSubjectExam;
-  final VoidCallback onOpenBoardArchive;
+
+  /// Null hides the button: the bank has no question of this subject.
+  final VoidCallback? onOpenBoardArchive;
 
   const _CurriculumHeaderCard({
     required this.language,
@@ -579,24 +593,26 @@ class _CurriculumHeaderCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    second: OutlinedButton(
-                      key: const Key('board_archive_btn'),
-                      onPressed: onOpenBoardArchive,
-                      style: OutlinedButton.styleFrom(
-                        padding: _HeaderActions.buttonPadding,
-                        backgroundColor: PorhiTheme.indigo50,
-                        foregroundColor: PorhiTheme.indigo600,
-                        side: BorderSide(color: PorhiTheme.indigo200),
-                      ),
-                      child: _HeaderActionLabel(
-                        icon: Icons.account_balance_outlined,
-                        label: AppStrings.tr(
-                          'বোর্ড প্রশ্ন ব্যাংক',
-                          'Board Archive',
-                          language,
-                        ),
-                      ),
-                    ),
+                    second: onOpenBoardArchive == null
+                        ? null
+                        : OutlinedButton(
+                            key: const Key('board_archive_btn'),
+                            onPressed: onOpenBoardArchive,
+                            style: OutlinedButton.styleFrom(
+                              padding: _HeaderActions.buttonPadding,
+                              backgroundColor: PorhiTheme.indigo50,
+                              foregroundColor: PorhiTheme.indigo600,
+                              side: BorderSide(color: PorhiTheme.indigo200),
+                            ),
+                            child: _HeaderActionLabel(
+                              icon: Icons.account_balance_outlined,
+                              label: AppStrings.tr(
+                                'বোর্ড প্রশ্ন ব্যাংক',
+                                'Board Archive',
+                                language,
+                              ),
+                            ),
+                          ),
                   ),
                   const SizedBox(height: 14),
                   TextField(
@@ -668,7 +684,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
   }
 }
 
-/// Two buttons of the same size: side by side, or one above the other when the
+/// One full-width button, or two of the same size: side by side, or stacked when the
 /// phone is narrow or the text is large.
 class _HeaderActions extends StatelessWidget {
   static const EdgeInsets buttonPadding = EdgeInsets.symmetric(
@@ -677,12 +693,16 @@ class _HeaderActions extends StatelessWidget {
   );
 
   final Widget first;
-  final Widget second;
+  final Widget? second;
 
   const _HeaderActions({required this.first, required this.second});
 
   @override
   Widget build(BuildContext context) {
+    final second = this.second;
+    if (second == null) {
+      return SizedBox(width: double.infinity, child: first);
+    }
     return LayoutBuilder(
       builder: (context, constraints) {
         final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;

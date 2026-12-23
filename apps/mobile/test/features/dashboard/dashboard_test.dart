@@ -16,6 +16,7 @@ import 'package:porhi/features/auth/data/datasources/firebase_auth_gateway.dart'
 import 'package:porhi/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:porhi/features/auth/domain/repositories/auth_repository.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
+import 'package:porhi/features/auth/presentation/account/view/account_view.dart';
 import 'package:porhi/features/dashboard/data/datasources/student_local_datasource.dart';
 import 'package:porhi/features/dashboard/data/datasources/student_remote_datasource.dart';
 import 'package:porhi/features/dashboard/data/models/student_overview_model.dart';
@@ -115,6 +116,22 @@ Map<String, dynamic> _sampleOverviewJson({
 
 extension on String {
   String slice(int start, int end) => substring(start, end);
+}
+
+/// Registers what the real account tab of [MainShellView] needs.
+void _registerAccountUseCases(AuthRepository repository) {
+  Get.put<GetMeUseCase>(GetMeUseCase(repository));
+  Get.put<UpdateProfileUseCase>(UpdateProfileUseCase(repository));
+  Get.put<SignOutUseCase>(SignOutUseCase(repository));
+  Get.put<SetLanguageUseCase>(SetLanguageUseCase(repository));
+  Get.put<ClearOfflineDataUseCase>(ClearOfflineDataUseCase(repository));
+}
+
+Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -447,6 +464,49 @@ void main() {
     );
 
     testWidgets(
+      'DashboardView practice button opens MCQ practice of the last studied chapter',
+      (tester) async {
+        final overview = StudentOverviewModel.fromJson(
+          _sampleOverviewJson(),
+        ).toEntity();
+        when(() => mockStudentRepo.getOverview(
+              subjectId: any(named: 'subjectId'),
+            )).thenAnswer((_) async => Right(overview));
+        when(() => mockStudentRepo.getPlannerSummary()).thenAnswer(
+          (_) async => const Right(
+            PlannerOverviewEntity(
+              tasks: <PlannerTaskSummaryEntity>[],
+              todayDueCount: 0,
+            ),
+          ),
+        );
+
+        registerDashboardDependencies();
+        MainShellBinding().dependencies();
+
+        await tester.pumpWidget(
+          GetMaterialApp(
+            theme: PorhiTheme.light,
+            getPages: <GetPage<dynamic>>[
+              GetPage<dynamic>(
+                name: AppRoutes.practice,
+                page: () => Text('practice ${Get.parameters['chapterId']}'),
+              ),
+            ],
+            home: const MainShellView(),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await _tapVisible(
+          tester,
+          find.byKey(const Key('dashboard_practice_button')),
+        );
+        expect(find.text('practice chap_ssc_physics_ch2'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
       'QuickSearchSheet filters topics from curriculum catalog',
       (tester) async {
         final overview = StudentOverviewModel.fromJson(
@@ -541,7 +601,7 @@ void main() {
     );
 
     testWidgets(
-      'DashboardView navigates to /account and shows offline badge when serving cached data',
+      'DashboardView opens the account tab and shows offline badge when serving cached data',
       (tester) async {
         final cachedOverview = StudentOverviewModel.fromJson(
           _sampleOverviewJson(streakDays: 3, topicTitle: 'কাজ ও শক্তি'),
@@ -558,18 +618,19 @@ void main() {
           ),
         );
 
+        when(() => mockAuthRepo.getMe()).thenAnswer(
+          (_) async => Right<ErrorResponse, AuthUserEntity>(
+            mockAuthRepo.getCachedUser()!,
+          ),
+        );
+
         registerDashboardDependencies();
+        _registerAccountUseCases(mockAuthRepo);
         MainShellBinding().dependencies();
 
         await tester.pumpWidget(
           GetMaterialApp(
             theme: PorhiTheme.light,
-            getPages: <GetPage<dynamic>>[
-              GetPage<dynamic>(
-                name: AppRoutes.account,
-                page: () => const Scaffold(body: Text('Account Route Target')),
-              ),
-            ],
             home: const MainShellView(),
           ),
         );
@@ -581,9 +642,10 @@ void main() {
         );
         expect(find.text('কাজ ও শক্তি'), findsOneWidget);
 
-        await tester.tap(find.byKey(const Key('dashboard_account_button')));
+        await tester.tap(find.text(AppStrings.t('nav.account', AppLanguage.bn)));
         await tester.pumpAndSettle();
-        expect(find.text('Account Route Target'), findsOneWidget);
+        expect(find.byType(AccountView), findsOneWidget);
+        expect(find.byType(DashboardView), findsNothing);
       },
     );
   });
@@ -737,7 +799,7 @@ void main() {
     }
 
     testWidgets(
-      'Logout from /account via offAllNamed(/login) does not resurrect DashboardController or MainShellController',
+      'Logout from the account tab via offAllNamed(/login) does not resurrect DashboardController or MainShellController',
       (tester) async {
         final overview = StudentOverviewModel.fromJson(
           _sampleOverviewJson(),
@@ -751,7 +813,16 @@ void main() {
           ),
         );
 
+        when(() => mockAuthRepo.getMe()).thenAnswer(
+          (_) async => Right<ErrorResponse, AuthUserEntity>(
+            mockAuthRepo.getCachedUser()!,
+          ),
+        );
+        when(() => mockAuthRepo.signOut())
+            .thenAnswer((_) async => const Right<ErrorResponse, void>(null));
+
         registerDependencies();
+        _registerAccountUseCases(mockAuthRepo);
 
         await tester.pumpWidget(
           GetMaterialApp(
@@ -768,16 +839,6 @@ void main() {
                 binding: MainShellBinding(),
               ),
               GetPage<dynamic>(
-                name: AppRoutes.account,
-                page: () => Scaffold(
-                  body: ElevatedButton(
-                    key: const Key('mock_logout_btn'),
-                    onPressed: () => Get.offAllNamed(AppRoutes.login),
-                    child: const Text('Logout'),
-                  ),
-                ),
-              ),
-              GetPage<dynamic>(
                 name: AppRoutes.login,
                 page: () => const Scaffold(body: Text('Login Route')),
               ),
@@ -789,12 +850,10 @@ void main() {
         verify(() => mockStudentRepo.getOverview(subjectId: 'sub_ssc_physics'))
             .called(1);
 
-        await tester.tap(find.byKey(const Key('dashboard_account_button')));
+        await tester.tap(find.text(AppStrings.t('nav.account', AppLanguage.bn)));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('mock_logout_btn')), findsOneWidget);
-
-        await tester.tap(find.byKey(const Key('mock_logout_btn')));
-        await tester.pumpAndSettle();
+        await _tapVisible(tester, find.byKey(const Key('logout_button')));
+        verify(() => mockAuthRepo.signOut()).called(1);
 
         expect(find.text('Login Route'), findsOneWidget);
         expect(Get.isRegistered<DashboardController>(), isFalse);
@@ -806,7 +865,7 @@ void main() {
     );
 
     testWidgets(
-      'Returning from /account after track and language change updates DashboardController and clears stale subject cache',
+      'Changing track and language in the account tab updates DashboardController and clears stale subject cache',
       (tester) async {
         final sscOverview = StudentOverviewModel.fromJson(
           _sampleOverviewJson(topicTitle: 'এসএসসি পদার্থ টপিক'),
@@ -826,7 +885,35 @@ void main() {
           ),
         );
 
+        when(() => mockAuthRepo.setLanguage('en')).thenAnswer((_) async {
+          when(() => mockAuthRepo.getLanguage()).thenReturn('en');
+        });
+        when(() => mockAuthRepo.getMe()).thenAnswer(
+          (_) async => Right<ErrorResponse, AuthUserEntity>(
+            mockAuthRepo.getCachedUser()!,
+          ),
+        );
+        when(
+          () => mockAuthRepo.updateProfile(
+            fullName: any(named: 'fullName'),
+            selectedClass: StudentTrack.hsc,
+            boardName: any(named: 'boardName'),
+            dailyStudyGoalMinutes: any(named: 'dailyStudyGoalMinutes'),
+          ),
+        ).thenAnswer((_) async {
+          const updated = AuthUserEntity(
+            id: 'stu_1',
+            fullName: 'রাফি আহমেদ',
+            selectedClass: StudentTrack.hsc,
+          );
+          when(() => mockAuthRepo.getCachedUser()).thenReturn(updated);
+          when(() => mockStudentRepo.getActiveSubjectId(StudentTrack.hsc))
+              .thenReturn('sub_hsc_physics_1');
+          return const Right<ErrorResponse, AuthUserEntity>(updated);
+        });
+
         registerDependencies();
+        _registerAccountUseCases(mockAuthRepo);
 
         await tester.pumpWidget(
           GetMaterialApp(
@@ -842,29 +929,6 @@ void main() {
                 ),
                 binding: MainShellBinding(),
               ),
-              GetPage<dynamic>(
-                name: AppRoutes.account,
-                page: () => Scaffold(
-                  body: ElevatedButton(
-                    key: const Key('mock_save_track_btn'),
-                    onPressed: () {
-                      when(() => mockAuthRepo.getLanguage()).thenReturn('en');
-                      when(() => mockAuthRepo.getCachedUser()).thenReturn(
-                        const AuthUserEntity(
-                          id: 'stu_1',
-                          fullName: 'রাফি আহমেদ',
-                          selectedClass: StudentTrack.hsc,
-                        ),
-                      );
-                      when(() => mockStudentRepo.getActiveSubjectId(
-                            StudentTrack.hsc,
-                          )).thenReturn('sub_hsc_physics_1');
-                      Get.back<void>();
-                    },
-                    child: const Text('Save & Back'),
-                  ),
-                ),
-              ),
             ],
           ),
         );
@@ -872,23 +936,20 @@ void main() {
 
         expect(find.text('এসএসসি পদার্থ টপিক'), findsOneWidget);
 
-        // Switch to Planner placeholder slot and navigate to /account from there
-        // to also verify cross-tab refresh on return.
-        await tester.tap(find.text(AppStrings.t('nav.planner', AppLanguage.bn)));
+        // Switch to EN and to the HSC track in the account tab.
+        await tester.tap(find.text(AppStrings.t('nav.account', AppLanguage.bn)));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const Key('slot_account_button')));
-        await tester.pumpAndSettle();
-
-        await tester.tap(find.byKey(const Key('mock_save_track_btn')));
+        await _tapVisible(tester, find.byKey(const Key('language_toggle_en')));
+        await _tapVisible(tester, find.text(StudentTrack.ssc.labelEn).last);
+        await _tapVisible(
+          tester,
+          find.byKey(const Key('account_track_option_HSC')),
+        );
+        await tester.tap(find.byKey(const Key('account_save_button')));
         await tester.pumpAndSettle();
 
         // Bottom nav label should now be English ('Home').
-        await tester.tap(
-          find.descendant(
-            of: find.byType(NavigationBar),
-            matching: find.text(AppStrings.t('nav.home', AppLanguage.en)),
-          ),
-        );
+        await tester.tap(find.byKey(const Key('shell_nav_Home')));
         await tester.pumpAndSettle();
 
         expect(find.text('এইচএসসি ভেক্টর টপিক'), findsOneWidget);

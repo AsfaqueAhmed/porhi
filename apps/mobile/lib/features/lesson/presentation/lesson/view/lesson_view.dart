@@ -134,8 +134,16 @@ class LessonView extends GetView<LessonController> {
         return RefreshIndicator(
           onRefresh: () => controller.loadTopic(),
           child: ListView(
+            // A new lesson starts at its top, even when the old one was scrolled.
+            key: ValueKey<String>('lesson_scroll_${currentLesson.id}'),
             controller: controller.scrollController,
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+            // The floating lab button must not cover the previous/next buttons.
+            padding: EdgeInsets.fromLTRB(
+              18,
+              16,
+              18,
+              _findLessonLab(currentLesson) == null ? 28 : 96,
+            ),
             children: <Widget>[
               if (statusMsg != null) ...<Widget>[
                 _StatusBanner(message: statusMsg, isError: isStatusErr),

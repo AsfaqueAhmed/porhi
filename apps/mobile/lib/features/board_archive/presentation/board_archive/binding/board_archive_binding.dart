@@ -19,6 +19,7 @@ class BoardArchiveBinding extends Bindings {
           submitCqSelfAssessUseCase: Get.find<SubmitCqSelfAssessUseCase>(),
           toggleBookmarkUseCase: Get.find<ToggleBookmarkUseCase>(),
           getLanguageUseCase: Get.find<GetLanguageUseCase>(),
+          getCachedUserUseCase: Get.find<GetCachedUserUseCase>(),
           envConfig: Get.isRegistered<EnvConfig>() ? Get.find<EnvConfig>() : null,
         ),
       );

@@ -6,6 +6,7 @@ import { CheckCircle2, Clock, BookMarked, ArrowRight, Search, Layers, BookOpen }
 import { useUserStore, ActiveSubject } from '@/store/user-store';
 import { useLanguageStore } from '@/store/language-store';
 import { apiClient } from '@/lib/api-client';
+import { ChapterItem, countCompletedTopics } from '@/lib/curriculum-data';
 import { toBanglaDigits } from '@/lib/formatters';
 import { SubjectsPageSkeleton } from '@/components/ui/shimmer';
 
@@ -26,6 +27,7 @@ export default function SubjectsPage() {
   const { activeSubject, setActiveSubject, completedTopics } = useUserStore();
   const { tr, language } = useLanguageStore();
   const [subjects, setSubjects] = useState<SubjectItem[]>([]);
+  const [activeChapters, setActiveChapters] = useState<ChapterItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filter, setFilter] = useState<'ALL' | 'CLASS_6_8' | 'SSC' | 'HSC' | 'ADMISSION' | 'BCS'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,6 +65,23 @@ export default function SubjectsPage() {
     }
     loadSubjects();
   }, []);
+
+  const activeSubjectId = activeSubject?.id;
+  useEffect(() => {
+    let cancelled = false;
+    setActiveChapters([]);
+    if (!activeSubjectId) return;
+    Promise.resolve(
+      apiClient.get<ChapterItem[]>(`/curriculum/subjects/${encodeURIComponent(activeSubjectId)}/chapters`),
+    )
+      .then((data) => {
+        if (!cancelled && Array.isArray(data)) setActiveChapters(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSubjectId]);
 
   const handleSelectSubject = (s: SubjectItem) => {
     if (!s.isReady) return;
@@ -166,7 +185,7 @@ export default function SubjectsPage() {
           const isSelected = activeSubject?.id === item.id;
           const chaptersCount = item.chapterCount ?? 0;
           const topicsCount = item.topicCount ?? 0;
-          const completedForSubject = isSelected ? completedTopics.length : 0;
+          const completedForSubject = isSelected ? countCompletedTopics(activeChapters, completedTopics) : 0;
           const progressPct =
             topicsCount > 0 ? Math.min(100, Math.round((completedForSubject / topicsCount) * 100)) : 0;
 
