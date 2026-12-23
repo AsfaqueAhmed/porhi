@@ -40,7 +40,7 @@ class ReportContentSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.white,
+      backgroundColor: PorhiTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -178,10 +178,10 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                   width: 34,
                   height: 34,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF1F2),
+                    color: PorhiTheme.rose50,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.flag_rounded,
                     size: 18,
                     color: PorhiTheme.rose600,
@@ -197,7 +197,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.slate900,
@@ -225,7 +225,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                         color: PorhiTheme.emerald50,
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.check_circle_rounded,
                         size: 28,
                         color: PorhiTheme.emerald600,
@@ -239,7 +239,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                         lang,
                       ),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -253,7 +253,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                         lang,
                       ),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
                         color: PorhiTheme.slate600,
                       ),
@@ -283,7 +283,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                         widget.contentType == ReportContentType.lesson
                             ? AppStrings.tr('পাঠ:', 'Lesson:', lang)
                             : AppStrings.tr('প্রশ্ন:', 'Question:', lang),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.slate900,
@@ -295,7 +295,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                           widget.contentLabel!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             color: PorhiTheme.slate700,
                           ),
@@ -308,7 +308,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
               ],
               Text(
                 AppStrings.tr('ভুলের ধরন', 'Issue Category', lang),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: PorhiTheme.slate700,
@@ -329,11 +329,14 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                     ),
                     selected: selected,
                     selectedColor: PorhiTheme.indigo600,
-                    backgroundColor: Colors.white,
+                    checkmarkColor: PorhiTheme.onBrand,
+                    backgroundColor: PorhiTheme.surface,
                     labelStyle: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: selected ? Colors.white : PorhiTheme.slate700,
+                      color: selected
+                          ? PorhiTheme.onBrand
+                          : PorhiTheme.slate700,
                     ),
                     onSelected: _isSubmitting
                         ? null
@@ -344,7 +347,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
               const SizedBox(height: 14),
               Text(
                 AppStrings.tr('সমস্যার বিবরণ', 'Details', lang),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: PorhiTheme.slate700,
@@ -375,7 +378,7 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                 Text(
                   _errorMessage!,
                   key: const Key('report_error_text'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.rose600,
@@ -400,15 +403,15 @@ class _ReportContentSheetState extends State<ReportContentSheet> {
                     onPressed: _isSubmitting ? null : _submit,
                     style: FilledButton.styleFrom(
                       backgroundColor: PorhiTheme.rose600,
-                      foregroundColor: Colors.white,
+                      foregroundColor: PorhiTheme.onBrand,
                     ),
                     icon: _isSubmitting
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 14,
                             height: 14,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: PorhiTheme.onBrand,
                             ),
                           )
                         : const Icon(Icons.send_rounded, size: 16),

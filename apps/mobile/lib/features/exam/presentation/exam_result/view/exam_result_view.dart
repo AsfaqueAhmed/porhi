@@ -51,7 +51,7 @@ class ExamResultView extends GetView<ExamResultController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.error_outline,
                     size: 40,
                     color: PorhiTheme.rose600,
@@ -88,13 +88,13 @@ class ExamResultView extends GetView<ExamResultController> {
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF1F2),
+                      color: PorhiTheme.rose50,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFFECDD3)),
+                      border: Border.all(color: PorhiTheme.rose200),
                     ),
                     child: Row(
                       children: <Widget>[
-                        const Icon(
+                        Icon(
                           Icons.error_outline,
                           size: 18,
                           color: PorhiTheme.rose600,
@@ -103,7 +103,7 @@ class ExamResultView extends GetView<ExamResultController> {
                         Expanded(
                           child: Text(
                             error,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                               color: PorhiTheme.rose600,
@@ -118,8 +118,10 @@ class ExamResultView extends GetView<ExamResultController> {
                   result: res,
                   title: controller.headerTitle.value,
                   formattedScore: _formatScoreValue(res.score, lang),
-                  formattedDeduction:
-                      _formatScoreValue(res.negativeDeduction, lang),
+                  formattedDeduction: _formatScoreValue(
+                    res.negativeDeduction,
+                    lang,
+                  ),
                   formattedNegRatio: _formatScoreValue(res.negativeRatio, lang),
                   lang: lang,
                   onRetake: controller.retakeExam,
@@ -132,7 +134,7 @@ class ExamResultView extends GetView<ExamResultController> {
                     'Question-by-Question Review',
                     lang,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.slate900,
@@ -153,8 +155,9 @@ class ExamResultView extends GetView<ExamResultController> {
                     ),
                   )
                 else
-                  ...List<Widget>.generate(res.answersWithExplanation.length,
-                      (index) {
+                  ...List<Widget>.generate(res.answersWithExplanation.length, (
+                    index,
+                  ) {
                     final item = res.answersWithExplanation[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -164,8 +167,9 @@ class ExamResultView extends GetView<ExamResultController> {
                         lang: lang,
                         envConfig: controller.envConfig,
                         isPendingServerGrading: res.isPendingServerGrading,
-                        isExpanded: controller.expandedExplanationIds
-                            .contains(item.questionId),
+                        isExpanded: controller.expandedExplanationIds.contains(
+                          item.questionId,
+                        ),
                         onToggleExplanation: () =>
                             controller.toggleExplanation(item.questionId),
                       ),
@@ -216,13 +220,13 @@ class _ScoreSummaryCard extends StatelessWidget {
               width: 56,
               height: 56,
               decoration: BoxDecoration(
-                color: const Color(0xFFFEF3C7),
+                color: PorhiTheme.amber100,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.emoji_events_rounded,
                 size: 30,
-                color: Color(0xFFD97706),
+                color: PorhiTheme.amber600,
               ),
             ),
             const SizedBox(height: 10),
@@ -230,7 +234,7 @@ class _ScoreSummaryCard extends StatelessWidget {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: PorhiTheme.slate600,
@@ -267,7 +271,7 @@ class _ScoreSummaryCard extends StatelessWidget {
                       'Accuracy: $accuracyStr%',
                       lang,
                     ),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.indigo600,
@@ -289,7 +293,7 @@ class _ScoreSummaryCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: PorhiTheme.indigo50,
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: const Color(0xFFC7D2FE)),
+                      border: Border.all(color: PorhiTheme.indigo200),
                     ),
                     child: Text(
                       AppStrings.tr(
@@ -297,7 +301,7 @@ class _ScoreSummaryCard extends StatelessWidget {
                         'Percentile: ${result.percentile}%',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.indigo700,
@@ -312,9 +316,9 @@ class _ScoreSummaryCard extends StatelessWidget {
                       vertical: 8,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBEB),
+                      color: PorhiTheme.amber50,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFFDE68A)),
+                      border: Border.all(color: PorhiTheme.amber200),
                     ),
                     child: Text(
                       AppStrings.tr(
@@ -323,10 +327,10 @@ class _ScoreSummaryCard extends StatelessWidget {
                         lang,
                       ),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF92400E),
+                        color: PorhiTheme.amber800,
                       ),
                     ),
                   ),
@@ -338,9 +342,9 @@ class _ScoreSummaryCard extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFEF3C7),
+                      color: PorhiTheme.amber100,
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: const Color(0xFFFDE68A)),
+                      border: Border.all(color: PorhiTheme.amber200),
                     ),
                     child: Text(
                       AppStrings.tr(
@@ -348,10 +352,10 @@ class _ScoreSummaryCard extends StatelessWidget {
                         'Queued for Offline Sync',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF92400E),
+                        color: PorhiTheme.amber800,
                       ),
                     ),
                   ),
@@ -360,50 +364,50 @@ class _ScoreSummaryCard extends StatelessWidget {
             const SizedBox(height: 14),
             if (!result.isPendingServerGrading)
               Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              alignment: WrapAlignment.center,
-              children: <Widget>[
-                _BreakdownPill(
-                  label: AppStrings.tr(
-                    'সঠিক: ${AppStrings.formatNumber(result.correctCount, lang)}',
-                    'Correct: ${result.correctCount}',
-                    lang,
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: <Widget>[
+                  _BreakdownPill(
+                    label: AppStrings.tr(
+                      'সঠিক: ${AppStrings.formatNumber(result.correctCount, lang)}',
+                      'Correct: ${result.correctCount}',
+                      lang,
+                    ),
+                    bg: PorhiTheme.emerald50,
+                    fg: PorhiTheme.emerald600,
                   ),
-                  bg: PorhiTheme.emerald50,
-                  fg: PorhiTheme.emerald600,
-                ),
-                _BreakdownPill(
-                  label: AppStrings.tr(
-                    'ভুল: ${AppStrings.formatNumber(result.wrongCount, lang)}',
-                    'Wrong: ${result.wrongCount}',
-                    lang,
+                  _BreakdownPill(
+                    label: AppStrings.tr(
+                      'ভুল: ${AppStrings.formatNumber(result.wrongCount, lang)}',
+                      'Wrong: ${result.wrongCount}',
+                      lang,
+                    ),
+                    bg: PorhiTheme.rose50,
+                    fg: PorhiTheme.rose600,
                   ),
-                  bg: const Color(0xFFFFF1F2),
-                  fg: PorhiTheme.rose600,
-                ),
-                _BreakdownPill(
-                  label: AppStrings.tr(
-                    'বাদ দেওয়া: ${AppStrings.formatNumber(result.skippedCount, lang)}',
-                    'Skipped: ${result.skippedCount}',
-                    lang,
+                  _BreakdownPill(
+                    label: AppStrings.tr(
+                      'বাদ দেওয়া: ${AppStrings.formatNumber(result.skippedCount, lang)}',
+                      'Skipped: ${result.skippedCount}',
+                      lang,
+                    ),
+                    bg: PorhiTheme.slate100,
+                    fg: PorhiTheme.slate700,
                   ),
-                  bg: PorhiTheme.slate100,
-                  fg: PorhiTheme.slate700,
-                ),
-                _BreakdownPill(
-                  label: result.negativeRatio > 0
-                      ? AppStrings.tr(
-                          'নেগেটিভ কাটা: -$formattedDeduction (-$formattedNegRatio/ভুল)',
-                          'Negative: -$formattedDeduction (-$formattedNegRatio/wrong)',
-                          lang,
-                        )
-                      : AppStrings.tr('নেগেটিভ কাটা: ০', 'Negative: 0', lang),
-                  bg: const Color(0xFFFFFBEB),
-                  fg: const Color(0xFF92400E),
-                ),
-              ],
-            ),
+                  _BreakdownPill(
+                    label: result.negativeRatio > 0
+                        ? AppStrings.tr(
+                            'নেগেটিভ কাটা: -$formattedDeduction (-$formattedNegRatio/ভুল)',
+                            'Negative: -$formattedDeduction (-$formattedNegRatio/wrong)',
+                            lang,
+                          )
+                        : AppStrings.tr('নেগেটিভ কাটা: ০', 'Negative: 0', lang),
+                    bg: PorhiTheme.amber50,
+                    fg: PorhiTheme.amber800,
+                  ),
+                ],
+              ),
             const SizedBox(height: 16),
             Wrap(
               spacing: 10,
@@ -415,7 +419,7 @@ class _ScoreSummaryCard extends StatelessWidget {
                   onPressed: onRetake,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: PorhiTheme.indigo600,
-                    foregroundColor: Colors.white,
+                    foregroundColor: PorhiTheme.onBrand,
                   ),
                   icon: const Icon(Icons.replay_rounded, size: 18),
                   label: Text(
@@ -460,11 +464,7 @@ class _BreakdownPill extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: fg,
-        ),
+        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fg),
       ),
     );
   }
@@ -506,8 +506,9 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
         contentType: ReportContentType.question,
         contentId: item.questionId,
         topicId: item.topicId,
-        contentLabel:
-            item.stem.length > 80 ? item.stem.substring(0, 80) : item.stem,
+        contentLabel: item.stem.length > 80
+            ? item.stem.substring(0, 80)
+            : item.stem,
         language: widget.lang,
       );
     } finally {
@@ -526,27 +527,28 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
     final isExpanded = widget.isExpanded;
     final isSkipped =
         item.selectedOptionId == null || item.selectedOptionId!.isEmpty;
-    final hasLocalAnswerKey = item.correctOptionId != null ||
+    final hasLocalAnswerKey =
+        item.correctOptionId != null ||
         item.options.any((opt) => opt.isCorrect != null);
     final isUngraded = widget.isPendingServerGrading && !hasLocalAnswerKey;
 
     final statusColor = isSkipped
         ? PorhiTheme.slate600
         : isUngraded
-            ? PorhiTheme.indigo700
-            : (item.isCorrect ? PorhiTheme.emerald600 : PorhiTheme.rose600);
+        ? PorhiTheme.indigo700
+        : (item.isCorrect ? PorhiTheme.emerald600 : PorhiTheme.rose600);
     final statusBg = isSkipped
         ? PorhiTheme.slate100
         : isUngraded
-            ? PorhiTheme.indigo50
-            : (item.isCorrect ? PorhiTheme.emerald50 : const Color(0xFFFFF1F2));
+        ? PorhiTheme.indigo50
+        : (item.isCorrect ? PorhiTheme.emerald50 : PorhiTheme.rose50);
     final statusLabel = isSkipped
         ? AppStrings.tr('বাদ দেওয়া হয়েছে', 'Skipped', lang)
         : isUngraded
-            ? AppStrings.tr('উত্তরিত', 'Answered', lang)
-            : (item.isCorrect
-                ? AppStrings.tr('সঠিক', 'Correct', lang)
-                : AppStrings.tr('ভুল', 'Wrong', lang));
+        ? AppStrings.tr('উত্তরিত', 'Answered', lang)
+        : (item.isCorrect
+              ? AppStrings.tr('সঠিক', 'Correct', lang)
+              : AppStrings.tr('ভুল', 'Wrong', lang));
 
     final hasExplanation =
         item.explanation != null && item.explanation!.hasAnyContent;
@@ -585,7 +587,7 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
                   key: Key('exam_report_q_${item.questionId}'),
                   tooltip: AppStrings.tr('রিপোর্ট করুন', 'Report Issue', lang),
                   onPressed: _handleOpenReport,
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.flag_outlined,
                     size: 18,
                     color: PorhiTheme.slate600,
@@ -597,7 +599,7 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
             RichContentView(
               content: item.stem,
               envConfig: envConfig,
-              baseStyle: const TextStyle(
+              baseStyle: TextStyle(
                 fontSize: 14.5,
                 fontWeight: FontWeight.w700,
                 height: 1.45,
@@ -628,7 +630,7 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
                 icon = Icons.check_circle_rounded;
                 iconColor = PorhiTheme.emerald600;
               } else if (isSelected && !item.isCorrect) {
-                bg = const Color(0xFFFFF1F2);
+                bg = PorhiTheme.rose50;
                 border = PorhiTheme.rose600;
                 icon = Icons.cancel_rounded;
                 iconColor = PorhiTheme.rose600;
@@ -651,7 +653,7 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
                       child: RichContentView(
                         content: opt.text,
                         envConfig: envConfig,
-                        baseStyle: const TextStyle(
+                        baseStyle: TextStyle(
                           fontSize: 13.5,
                           color: PorhiTheme.slate900,
                         ),
@@ -680,8 +682,16 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
                   ),
                   label: Text(
                     isExpanded
-                        ? AppStrings.tr('ব্যাখ্যা লুকাও', 'Hide Explanation', lang)
-                        : AppStrings.tr('৬-স্তরের ব্যাখ্যা দেখো', 'Show 6-Layer Explanation', lang),
+                        ? AppStrings.tr(
+                            'ব্যাখ্যা লুকাও',
+                            'Hide Explanation',
+                            lang,
+                          )
+                        : AppStrings.tr(
+                            '৬-স্তরের ব্যাখ্যা দেখো',
+                            'Show 6-Layer Explanation',
+                            lang,
+                          ),
                   ),
                 ),
               ),

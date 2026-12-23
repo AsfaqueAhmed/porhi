@@ -30,7 +30,7 @@ class SplashView extends GetView<SplashController> {
                 children: [
                   Text(
                     AppStrings.appName(AppLanguage.bn),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.indigo900,
@@ -39,7 +39,7 @@ class SplashView extends GetView<SplashController> {
                   const SizedBox(width: 8),
                   Text(
                     AppStrings.appName(AppLanguage.en),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.slate600,
@@ -51,10 +51,7 @@ class SplashView extends GetView<SplashController> {
               Text(
                 AppStrings.t('app.tagline', AppLanguage.bn),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: PorhiTheme.slate600,
-                ),
+                style: TextStyle(fontSize: 14, color: PorhiTheme.slate600),
               ),
             ],
           ),

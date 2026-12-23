@@ -58,7 +58,7 @@ class ImageLightboxViewer extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       alignment: Alignment.center,
       color: PorhiTheme.slate100,
-      child: const Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.broken_image_outlined, color: PorhiTheme.slate400, size: 32),
@@ -187,7 +187,7 @@ class ImageLightboxViewer extends StatelessWidget {
             Text(
               alt.trim(),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 color: PorhiTheme.slate600,
                 fontWeight: FontWeight.w500,

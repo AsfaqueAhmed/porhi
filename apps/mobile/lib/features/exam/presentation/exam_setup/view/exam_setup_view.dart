@@ -179,7 +179,7 @@ class ExamSetupView extends GetView<ExamSetupController> {
                                 'No topics found for this chapter; questions will be drawn from the whole chapter.',
                                 lang,
                               ),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 color: PorhiTheme.slate600,
                                 fontWeight: FontWeight.w500,
@@ -296,18 +296,18 @@ class ExamSetupView extends GetView<ExamSetupController> {
                   onPressed: isBusy ? null : controller.startExam,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: PorhiTheme.indigo600,
-                    foregroundColor: Colors.white,
+                    foregroundColor: PorhiTheme.onBrand,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                   icon: starting
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: PorhiTheme.onBrand,
                           ),
                         )
                       : const Icon(Icons.play_arrow_rounded),
@@ -331,7 +331,7 @@ class ExamSetupView extends GetView<ExamSetupController> {
                       isBusy ? null : controller.openMultiSubjectRehearsal,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: PorhiTheme.indigo700,
-                    side: const BorderSide(color: Color(0xFFC7D2FE)),
+                    side: BorderSide(color: PorhiTheme.indigo200),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -374,11 +374,7 @@ class _SetupHeaderCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: <Color>[PorhiTheme.indigo600, PorhiTheme.indigo700],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: PorhiTheme.brandGradient,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -453,20 +449,16 @@ class _ResumeDraftBanner extends StatelessWidget {
       key: const Key('exam_resume_banner'),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: PorhiTheme.amber50,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFFDE68A)),
+        border: Border.all(color: PorhiTheme.amber200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
-                Icons.history_rounded,
-                size: 18,
-                color: Color(0xFFB45309),
-              ),
+              Icon(Icons.history_rounded, size: 18, color: PorhiTheme.amber600),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -475,10 +467,10 @@ class _ResumeDraftBanner extends StatelessWidget {
                     'Unfinished Exam Found',
                     lang,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF92400E),
+                    color: PorhiTheme.amber800,
                   ),
                 ),
               ),
@@ -491,10 +483,10 @@ class _ResumeDraftBanner extends StatelessWidget {
               'Answered: ${draft.answers.values.where((v) => v != null && v.isNotEmpty).length}/${draft.questionIds.length} • Remaining ~${mins}m',
               lang,
             ),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF78350F),
+              color: PorhiTheme.amber800,
             ),
           ),
           const SizedBox(height: 10),
@@ -506,8 +498,8 @@ class _ResumeDraftBanner extends StatelessWidget {
                 key: const Key('exam_resume_btn'),
                 onPressed: isBusy ? null : onResume,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFD97706),
-                  foregroundColor: Colors.white,
+                  backgroundColor: PorhiTheme.amber600,
+                  foregroundColor: PorhiTheme.onBrand,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -524,8 +516,8 @@ class _ResumeDraftBanner extends StatelessWidget {
                 key: const Key('exam_discard_draft_btn'),
                 onPressed: isBusy ? null : onDiscard,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF92400E),
-                  side: const BorderSide(color: Color(0xFFF59E0B)),
+                  foregroundColor: PorhiTheme.amber800,
+                  side: BorderSide(color: PorhiTheme.amber500),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -556,18 +548,18 @@ class _ErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF1F2),
+        color: PorhiTheme.rose50,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFECDD3)),
+        border: Border.all(color: PorhiTheme.rose200),
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.error_outline, size: 18, color: PorhiTheme.rose600),
+          Icon(Icons.error_outline, size: 18, color: PorhiTheme.rose600),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
                 color: PorhiTheme.rose600,
@@ -589,7 +581,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 13.5,
         fontWeight: FontWeight.w800,
         color: PorhiTheme.slate900,
@@ -629,7 +621,7 @@ class _ChoicePill extends StatelessWidget {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,
-            color: selected ? Colors.white : PorhiTheme.slate700,
+            color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
           ),
         ),
       ),

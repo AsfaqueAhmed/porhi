@@ -35,18 +35,18 @@ class LoginView extends GetView<LoginController> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(999),
                           ),
-                          side: const BorderSide(color: PorhiTheme.slate200),
-                          backgroundColor: Colors.white,
+                          side: BorderSide(color: PorhiTheme.slate200),
+                          backgroundColor: PorhiTheme.surface,
                         ),
                         onPressed: controller.toggleLanguage,
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.translate_rounded,
                           size: 16,
                           color: PorhiTheme.indigo600,
                         ),
                         label: Text(
                           lang == AppLanguage.bn ? 'English' : 'বাংলা',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: PorhiTheme.slate700,
@@ -109,7 +109,7 @@ class LoginView extends GetView<LoginController> {
                                           fontSize: 36,
                                           height: 1.0,
                                           fontWeight: FontWeight.w900,
-                                          color: PorhiTheme.canvas,
+                                          color: Colors.white,
                                         ),
                                       ),
                                     ),
@@ -127,7 +127,7 @@ class LoginView extends GetView<LoginController> {
                                 style: const TextStyle(
                                   fontSize: 13.5,
                                   height: 1.4,
-                                  color: Color(0xFFD2E6D9),
+                                  color: PorhiTheme.onHeroMuted,
                                 ),
                               ),
                             ],
@@ -157,7 +157,7 @@ class LoginView extends GetView<LoginController> {
                       ),
                       child: Row(
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.error_outline_rounded,
                             size: 18,
                             color: PorhiTheme.rose600,
@@ -166,7 +166,7 @@ class LoginView extends GetView<LoginController> {
                           Expanded(
                             child: Text(
                               err,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: PorhiTheme.rose600,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -179,7 +179,7 @@ class LoginView extends GetView<LoginController> {
                   }),
                   Container(
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: PorhiTheme.surface,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: PorhiTheme.slate200),
                       boxShadow: PorhiTheme.cardShadow,
@@ -198,11 +198,11 @@ class LoginView extends GetView<LoginController> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
-                              side: const BorderSide(
+                              side: BorderSide(
                                 color: PorhiTheme.slate200,
                                 width: 1.2,
                               ),
-                              backgroundColor: Colors.white,
+                              backgroundColor: PorhiTheme.surface,
                             ),
                             onPressed: controller.isBusy
                                 ? null
@@ -221,7 +221,7 @@ class LoginView extends GetView<LoginController> {
                                       color: PorhiTheme.indigo50,
                                       borderRadius: BorderRadius.circular(8),
                                     ),
-                                    child: const Icon(
+                                    child: Icon(
                                       Icons.g_mobiledata_rounded,
                                       size: 26,
                                       color: PorhiTheme.indigo600,
@@ -233,7 +233,7 @@ class LoginView extends GetView<LoginController> {
                                 'Continue with Google',
                                 lang,
                               ),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                                 color: PorhiTheme.slate900,
@@ -262,7 +262,7 @@ class LoginView extends GetView<LoginController> {
                                   ),
                                   child: Text(
                                     AppStrings.tr('অথবা', 'OR', lang),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
                                       color: PorhiTheme.slate500,
@@ -306,7 +306,7 @@ class LoginView extends GetView<LoginController> {
                                       ),
                                       child: Text(
                                         AppStrings.tr('অথবা', 'OR', lang),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w700,
                                           color: PorhiTheme.slate500,
@@ -326,7 +326,7 @@ class LoginView extends GetView<LoginController> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(14),
                                   ),
-                                  side: const BorderSide(
+                                  side: BorderSide(
                                     color: PorhiTheme.indigo600,
                                     width: 1.2,
                                   ),
@@ -342,7 +342,7 @@ class LoginView extends GetView<LoginController> {
                                           strokeWidth: 2,
                                         ),
                                       )
-                                    : const Icon(
+                                    : Icon(
                                         Icons.bolt_rounded,
                                         size: 22,
                                         color: PorhiTheme.indigo600,
@@ -353,7 +353,7 @@ class LoginView extends GetView<LoginController> {
                                     'Continue as Guest',
                                     lang,
                                   ),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
                                     color: PorhiTheme.indigo600,

@@ -1,58 +1,78 @@
 import 'package:common/common.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:porhi/core/theme/porhi_palette.dart';
 
-/// porhi's warm study-room palette: deep evergreen, paper, and citrus.
+export 'package:porhi/core/theme/porhi_palette.dart';
+
+/// porhi's colours, shadows and widget styles, read from the active [palette].
+///
+/// The names below are older than the colour choices: `indigo` is the brand
+/// colour, `slate` the neutrals, and `emerald`, `rose` and `amber` mean correct,
+/// wrong and warning.
 class PorhiTheme {
-  // Keep legacy token names to avoid touching learning widgets and contracts.
-  // Shared selected-state colors sampled from the curriculum picker.
-  static const Color selectedSurface = Color(0xFFE5F1EC);
-  static const Color selectedBorder = Color(0xFF007B63);
-  static const Color selectedForeground = Color(0xFF00624F);
-  static const Color navigationSurface = Color(0xFF2E7162);
+  /// Set by the app when the student changes colour or light/dark mode.
+  static PorhiPalette palette = PorhiPalette.of(
+    PorhiColorTheme.evergreen,
+    Brightness.light,
+  );
 
-  // Keep legacy token names while all screens move to the same mint selection.
-  static const Color indigo600 = selectedBorder;
-  static const Color indigo700 = selectedForeground;
-  static const Color indigo800 = Color(0xFF10483B);
-  static const Color indigo900 = Color(0xFF0B392F);
-  static const Color indigo50 = selectedSurface;
-  static const Color indigo100 = Color(0xFFD5E8DB);
+  static Color get selectedSurface => palette.brandTint;
+  static Color get selectedBorder => palette.brand;
+  static Color get selectedForeground => palette.brandText;
+  static Color get navigationSurface => palette.navigation;
+  static Color get indigo600 => palette.brand;
+  static Color get indigo700 => palette.brandText;
+  static Color get indigo800 => palette.brandDeep;
+  static Color get indigo900 => palette.brandDeepest;
+  static Color get indigo50 => palette.brandTint;
+  static Color get indigo100 => palette.brandTintStrong;
+  static Color get indigo200 => palette.brandBorder;
+  static Color get emerald600 => palette.success;
+  static Color get emerald500 => palette.successBright;
+  static Color get emerald50 => palette.successTint;
+  static Color get emerald100 => palette.successTintStrong;
+  static Color get emerald200 => palette.successBorder;
+  static Color get emerald800 => palette.successText;
+  static Color get amber500 => palette.warningBright;
+  static Color get amber600 => palette.warning;
+  static Color get amber50 => palette.warningTint;
+  static Color get amber100 => palette.warningTintStrong;
+  static Color get amber200 => palette.warningBorder;
+  static Color get amber800 => palette.warningText;
+  static Color get violet600 => palette.note;
+  static Color get violet50 => palette.noteTint;
+  static Color get violet200 => palette.noteBorder;
+  static Color get sky600 => palette.info;
+  static Color get sky50 => palette.infoTint;
+  static Color get slate900 => palette.n900;
+  static Color get slate800 => palette.n800;
+  static Color get slate700 => palette.n700;
+  static Color get slate600 => palette.n600;
+  static Color get slate500 => palette.n500;
+  static Color get slate400 => palette.n400;
+  static Color get slate300 => palette.n300;
+  static Color get slate200 => palette.n200;
+  static Color get slate100 => palette.n100;
+  static Color get slate50 => palette.n50;
+  static Color get canvas => palette.canvas;
+  static Color get surface => palette.surface;
+  static Color get onBrand => palette.onBrand;
+  static Color get inkPanel => palette.inkPanel;
+  static Color get rose600 => palette.danger;
+  static Color get rose50 => palette.dangerTint;
+  static Color get rose200 => palette.dangerBorder;
+  static Color get rose800 => palette.dangerText;
+  static Color get citrus => palette.accent;
+  static Color get onCitrus => palette.onAccent;
 
-  static const Color emerald600 = Color(0xFF059669);
-  static const Color emerald500 = Color(0xFF10B981);
-  static const Color emerald50 = Color(0xFFECFDF5);
-  static const Color emerald100 = Color(0xFFD1FAE5);
+  /// Bundled, so Bangla looks the same on every phone and works offline.
+  static const String fontFamily = 'NotoSansBengali';
 
-  static const Color amber500 = Color(0xFFF59E0B);
-  static const Color amber600 = Color(0xFFD97706);
-  static const Color amber50 = Color(0xFFFFFBEB);
-  static const Color amber100 = Color(0xFFFEF3C7);
-
-  static const Color violet600 = Color(0xFF8A5B35);
-  static const Color violet500 = Color(0xFFB87549);
-  static const Color violet50 = Color(0xFFF7EEE4);
-
-  static const Color sky600 = Color(0xFF0284C7);
-  static const Color sky500 = Color(0xFF0EA5E9);
-  static const Color sky50 = Color(0xFFF0F9FF);
-
-  static const Color slate900 = Color(0xFF18241F);
-  static const Color slate800 = Color(0xFF293832);
-  static const Color slate700 = Color(0xFF405047);
-  static const Color slate600 = Color(0xFF5F6D63);
-  static const Color slate500 = Color(0xFF778279);
-  static const Color slate400 = Color(0xFF9AA39A);
-  static const Color slate300 = Color(0xFFC2C9C0);
-  static const Color slate200 = Color(0xFFE0E4DB);
-  static const Color slate100 = Color(0xFFEEF0E9);
-  static const Color slate50 = Color(0xFFF7F7F1);
-  static const Color canvas = Color(0xFFF4F2E8);
-  static const Color rose600 = Color(0xFFE11D48);
-  static const Color rose500 = Color(0xFFF43F5E);
-  static const Color rose50 = Color(0xFFFFF1F2);
-  static const Color citrus = Color(0xFFD8EF83);
-  static const Color terracotta = Color(0xFFD97855);
+  /// Secondary text on [heroGradient] and [brandGradient].
+  static const Color onHeroMuted = Color(0xD9FFFFFF);
+  static const Color terracotta = Color(0xFFC96340);
 
   // Modern soft shadows for depth & visual hierarchy
   static List<BoxShadow> get subtleShadow => const <BoxShadow>[
@@ -67,56 +87,44 @@ class PorhiTheme {
     BoxShadow(color: Color(0x140F172A), blurRadius: 24, offset: Offset(0, 8)),
   ];
 
-  static List<BoxShadow> get brandShadow => const <BoxShadow>[
-    BoxShadow(color: Color(0x33176B58), blurRadius: 18, offset: Offset(0, 6)),
-  ];
-
-  static List<BoxShadow> get glowShadow => const <BoxShadow>[
+  static List<BoxShadow> get brandShadow => <BoxShadow>[
     BoxShadow(
-      color: Color(0x26176B58),
-      blurRadius: 28,
-      spreadRadius: -4,
-      offset: Offset(0, 10),
+      color: palette.heroStart.withValues(alpha: 0.2),
+      blurRadius: 18,
+      offset: const Offset(0, 6),
     ),
   ];
 
-  // Modern gradient presets
-  static const LinearGradient heroGradient = LinearGradient(
-    colors: <Color>[Color(0xFF1F725D), Color(0xFF103F35)],
+  static List<BoxShadow> get glowShadow => <BoxShadow>[
+    BoxShadow(
+      color: palette.heroStart.withValues(alpha: 0.15),
+      blurRadius: 28,
+      spreadRadius: -4,
+      offset: const Offset(0, 10),
+    ),
+  ];
+
+  static LinearGradient get heroGradient => LinearGradient(
+    colors: <Color>[palette.heroStart, palette.heroEnd],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
-  static const LinearGradient brandGradient = LinearGradient(
-    colors: <Color>[Color(0xFF2D8C70), Color(0xFF176B58)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const LinearGradient emeraldGradient = LinearGradient(
-    colors: <Color>[Color(0xFF10B981), Color(0xFF059669)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const LinearGradient amberGradient = LinearGradient(
-    colors: <Color>[Color(0xFFFBBF24), Color(0xFFD97706)],
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-  );
-
-  static const LinearGradient roseGradient = LinearGradient(
-    colors: <Color>[Color(0xFFFB7185), Color(0xFFE11D48)],
+  static LinearGradient get brandGradient => LinearGradient(
+    colors: <Color>[
+      palette.heroStart,
+      Color.lerp(palette.heroStart, palette.heroEnd, 0.45)!,
+    ],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static AppButtonStyle get primaryButtonStyle => AppButtonStyle(
-    textColor: Colors.white,
-    textStyle: const TextStyle(
+    textColor: onBrand,
+    textStyle: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w700,
-      color: Colors.white,
+      color: onBrand,
     ),
     bgColor: indigo600,
     borderRadius: 16,
@@ -125,7 +133,7 @@ class PorhiTheme {
 
   static AppButtonStyle get secondaryButtonStyle => AppButtonStyle(
     textColor: slate900,
-    textStyle: const TextStyle(
+    textStyle: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w600,
       color: slate900,
@@ -138,32 +146,28 @@ class PorhiTheme {
 
   static AppButtonStyle get dangerButtonStyle => AppButtonStyle(
     textColor: rose600,
-    textStyle: const TextStyle(
+    textStyle: TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w700,
       color: rose600,
     ),
     bgColor: rose50,
-    borderColor: const Color(0xFFFECDD3),
+    borderColor: rose200,
     borderRadius: 14,
     buttonHeight: 48,
   );
 
   static ConfirmationDialogStyle get confirmationDialogStyle =>
       ConfirmationDialogStyle(
-        bgColor: Colors.white,
+        bgColor: surface,
         dialogBorderRadius: 22,
         iconSize: 40,
-        titleStyle: const TextStyle(
+        titleStyle: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w700,
           color: slate900,
         ),
-        contentStyle: const TextStyle(
-          fontSize: 14,
-          height: 1.5,
-          color: slate600,
-        ),
+        contentStyle: TextStyle(fontSize: 14, height: 1.5, color: slate600),
         rightButtonStyle: primaryButtonStyle,
         leftButtonStyle: secondaryButtonStyle,
       );
@@ -181,30 +185,57 @@ class PorhiTheme {
     );
   }
 
-  static ThemeData get light {
-    const colorScheme = ColorScheme.light(
+  /// Light and dark versions of the student's current colour.
+  static ThemeData get light => _withBrightness(Brightness.light);
+  static ThemeData get dark => _withBrightness(Brightness.dark);
+
+  static ThemeData _withBrightness(Brightness brightness) {
+    final active = palette;
+    if (active.brightness == brightness) return current;
+    palette = PorhiPalette.of(active.theme, brightness);
+    try {
+      return current;
+    } finally {
+      palette = active;
+    }
+  }
+
+  static ThemeData get current {
+    final base = palette.isDark
+        ? const ColorScheme.dark()
+        : const ColorScheme.light();
+    final colorScheme = base.copyWith(
       primary: indigo600,
-      onPrimary: Colors.white,
+      onPrimary: onBrand,
       primaryContainer: indigo50,
       onPrimaryContainer: indigo700,
-      secondary: emerald600,
-      onSecondary: Colors.white,
-      secondaryContainer: emerald50,
-      onSecondaryContainer: emerald600,
-      surface: Colors.white,
+      secondary: indigo600,
+      onSecondary: onBrand,
+      secondaryContainer: indigo50,
+      onSecondaryContainer: indigo700,
+      surface: surface,
       onSurface: slate900,
+      onSurfaceVariant: slate600,
+      surfaceContainerLowest: surface,
+      surfaceContainerLow: surface,
+      surfaceContainer: surface,
+      surfaceContainerHigh: surface,
+      surfaceContainerHighest: slate100,
       error: rose600,
-      onError: Colors.white,
+      onError: onBrand,
       outline: slate200,
+      outlineVariant: slate200,
     );
 
     return ThemeData(
+      fontFamily: fontFamily,
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: canvas,
       visualDensity: VisualDensity.standard,
-      textTheme: const TextTheme(
+      textTheme: TextTheme(
         headlineSmall: TextStyle(
+          fontFamily: fontFamily,
           fontSize: 24,
           height: 1.2,
           fontWeight: FontWeight.w800,
@@ -212,6 +243,7 @@ class PorhiTheme {
           color: slate900,
         ),
         titleLarge: TextStyle(
+          fontFamily: fontFamily,
           fontSize: 19,
           height: 1.25,
           fontWeight: FontWeight.w700,
@@ -219,39 +251,58 @@ class PorhiTheme {
           color: slate900,
         ),
         titleMedium: TextStyle(
+          fontFamily: fontFamily,
           fontSize: 15,
           height: 1.3,
           fontWeight: FontWeight.w700,
           color: slate900,
         ),
-        bodyLarge: TextStyle(fontSize: 15, height: 1.5, color: slate700),
-        bodyMedium: TextStyle(fontSize: 13.5, height: 1.45, color: slate600),
-        labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        bodyLarge: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 15,
+          height: 1.5,
+          color: slate700,
+        ),
+        bodyMedium: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 13.5,
+          height: 1.45,
+          color: slate600,
+        ),
+        labelLarge: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 14,
+          fontWeight: FontWeight.w700,
+        ),
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: canvas,
         foregroundColor: slate900,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        systemOverlayStyle: palette.isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
         titleTextStyle: TextStyle(
+          fontFamily: fontFamily,
           fontSize: 18,
           fontWeight: FontWeight.w700,
           color: slate900,
         ),
       ),
       cardTheme: CardThemeData(
-        color: Colors.white,
+        color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: Color(0xFFE5E5D9), width: 1),
+          side: BorderSide(color: slate200, width: 1),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: 72,
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         elevation: 0,
         indicatorColor: indigo50,
         indicatorShape: const StadiumBorder(),
@@ -266,6 +317,7 @@ class PorhiTheme {
         labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
+            fontFamily: fontFamily,
             fontSize: 11,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? indigo700 : slate500,
@@ -273,16 +325,18 @@ class PorhiTheme {
         }),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         selectedColor: indigo50,
-        side: const BorderSide(color: slate200),
+        side: BorderSide(color: slate200),
         shape: const StadiumBorder(),
-        labelStyle: const TextStyle(
+        labelStyle: TextStyle(
+          fontFamily: fontFamily,
           fontSize: 12,
           fontWeight: FontWeight.w600,
           color: slate700,
         ),
-        secondaryLabelStyle: const TextStyle(
+        secondaryLabelStyle: TextStyle(
+          fontFamily: fontFamily,
           fontSize: 12,
           fontWeight: FontWeight.w700,
           color: indigo700,
@@ -298,52 +352,64 @@ class PorhiTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: slate200),
+          borderSide: BorderSide(color: slate200),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: slate200),
+          borderSide: BorderSide(color: slate200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: indigo600, width: 1.6),
+          borderSide: BorderSide(color: indigo600, width: 1.6),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: indigo600,
-          foregroundColor: Colors.white,
+          foregroundColor: onBrand,
           minimumSize: const Size(0, 50),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: indigo600,
-          foregroundColor: Colors.white,
+          foregroundColor: onBrand,
           minimumSize: const Size(0, 50),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: slate900,
           minimumSize: const Size(0, 50),
-          side: const BorderSide(color: slate200, width: 1.2),
+          side: BorderSide(color: slate200, width: 1.2),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
-      dividerTheme: const DividerThemeData(color: slate200, thickness: 1),
+      dividerTheme: DividerThemeData(color: slate200, thickness: 1),
     );
   }
 }

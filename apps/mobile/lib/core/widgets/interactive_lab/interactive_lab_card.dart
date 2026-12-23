@@ -475,7 +475,7 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
             child: Container(
               color: PorhiTheme.slate50,
               child: _isFullscreenOpen
-                  ? const Center(
+                  ? Center(
                       child: Text(
                         'সিমুলেশন পূর্ণস্ক্রীনে খোলা আছে',
                         style: TextStyle(
@@ -495,7 +495,7 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: PorhiTheme.slate200),
         boxShadow: PorhiTheme.subtleShadow,
@@ -516,7 +516,7 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
             height: widget.height,
             color: PorhiTheme.slate50,
             child: _isFullscreenOpen
-                ? const Center(
+                ? Center(
                     child: Text(
                       'সিমুলেশন পূর্ণস্ক্রীনে খোলা আছে',
                       style: TextStyle(
@@ -565,7 +565,7 @@ class _LabCrashedMessage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'ল্যাবটি হঠাৎ বন্ধ হয়ে গেছে।',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -608,8 +608,8 @@ class _LabTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: PorhiTheme.surface,
         border: Border(bottom: BorderSide(color: PorhiTheme.slate200)),
       ),
       child: Row(
@@ -618,7 +618,7 @@ class _LabTopBar extends StatelessWidget {
             IconButton(
               onPressed: onClose,
               tooltip: 'বন্ধ করুন',
-              icon: const Icon(
+              icon: Icon(
                 Icons.arrow_back_rounded,
                 size: 20,
                 color: PorhiTheme.slate700,
@@ -631,7 +631,7 @@ class _LabTopBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               border: Border.all(color: PorhiTheme.indigo100),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.bolt_rounded, size: 13, color: PorhiTheme.indigo600),
@@ -653,7 +653,7 @@ class _LabTopBar extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate800,
@@ -663,7 +663,7 @@ class _LabTopBar extends StatelessWidget {
           IconButton(
             onPressed: onReload,
             tooltip: 'পুনরায় শুরু',
-            icon: const Icon(
+            icon: Icon(
               Icons.refresh_rounded,
               size: 18,
               color: PorhiTheme.slate600,

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:porhi/core/theme/app_theme_controller.dart';
@@ -6,95 +7,58 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUp(() {
-    Get.reset();
+  setUp(Get.reset);
+
+  Future<AppThemeController> start(Map<String, Object> stored) async {
+    SharedPreferences.setMockInitialValues(stored);
+    final controller = AppThemeController()..onInit();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    return controller;
+  }
+
+  test('starts green and light', () async {
+    final controller = await start({});
+    expect(controller.selected.value, PorhiColorTheme.evergreen);
+    expect(controller.mode.value, ThemeMode.light);
   });
 
-  group('PorhiColorTheme', () {
-    test('contains all expected 8 theme variants', () {
-      expect(PorhiColorTheme.values, containsAll([
-        PorhiColorTheme.evergreen,
-        PorhiColorTheme.indigo,
-        PorhiColorTheme.blue,
-        PorhiColorTheme.teal,
-        PorhiColorTheme.orange,
-        PorhiColorTheme.red,
-        PorhiColorTheme.golden,
-        PorhiColorTheme.monochrome,
-      ]));
-      expect(PorhiColorTheme.values.length, 8);
-    });
+  test('remembers colour and mode', () async {
+    final controller = await start({});
+    await controller.select(PorhiColorTheme.purple);
+    await controller.selectMode(ThemeMode.dark);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('porhi_color_theme'), 'purple');
+    expect(prefs.getString('porhi_theme_mode'), 'dark');
+
+    final restored = AppThemeController()..onInit();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    expect(restored.selected.value, PorhiColorTheme.purple);
+    expect(restored.mode.value, ThemeMode.dark);
   });
 
-  group('AppThemeController', () {
-    test('initializes with evergreen theme and null colorFilter', () async {
-      SharedPreferences.setMockInitialValues({});
-      final controller = AppThemeController();
-      controller.onInit();
-      // Allow async _restore to complete
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-
-      expect(controller.selected.value, PorhiColorTheme.evergreen);
-      expect(controller.colorFilter, isNull);
+  const migrated = {
+    'indigo': PorhiColorTheme.purple,
+    'blue': PorhiColorTheme.blue,
+    'teal': PorhiColorTheme.evergreen,
+    'orange': PorhiColorTheme.orange,
+    'red': PorhiColorTheme.orange,
+    'golden': PorhiColorTheme.orange,
+    'monochrome': PorhiColorTheme.evergreen,
+    'unknown_theme_xyz': PorhiColorTheme.evergreen,
+  };
+  for (final MapEntry(key: old, value: now) in migrated.entries) {
+    test('saved colour "$old" becomes ${now.name}', () async {
+      final controller = await start({'porhi_color_theme': old});
+      expect(controller.selected.value, now);
     });
+  }
 
-    test('select persists theme and updates reactive value', () async {
-      SharedPreferences.setMockInitialValues({});
-      final controller = AppThemeController();
-      controller.onInit();
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-
-      for (final theme in PorhiColorTheme.values) {
-        await controller.select(theme);
-        expect(controller.selected.value, theme);
-
-        final prefs = await SharedPreferences.getInstance();
-        expect(prefs.getString('porhi_color_theme'), theme.name);
-
-        if (theme == PorhiColorTheme.evergreen) {
-          expect(controller.colorFilter, isNull);
-        } else {
-          expect(controller.colorFilter, isNotNull);
-        }
-      }
-    });
-
-    test('restores stored theme from SharedPreferences', () async {
-      SharedPreferences.setMockInitialValues({
-        'porhi_color_theme': 'golden',
-      });
-      final controller = AppThemeController();
-      controller.onInit();
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-
-      expect(controller.selected.value, PorhiColorTheme.golden);
-      expect(controller.colorFilter, isNotNull);
-    });
-
-    test('falls back to evergreen when stored theme is invalid', () async {
-      SharedPreferences.setMockInitialValues({
-        'porhi_color_theme': 'unknown_theme_xyz',
-      });
-      final controller = AppThemeController();
-      controller.onInit();
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-
-      expect(controller.selected.value, PorhiColorTheme.evergreen);
-      expect(controller.colorFilter, isNull);
-    });
-
-    test('colorFilter is null while theme picker is open', () async {
-      SharedPreferences.setMockInitialValues({});
-      final controller = AppThemeController();
-      controller.onInit();
-      await controller.select(PorhiColorTheme.blue);
-      expect(controller.colorFilter, isNotNull);
-
-      controller.isThemePickerOpen.value = true;
-      expect(controller.colorFilter, isNull);
-
-      controller.isThemePickerOpen.value = false;
-      expect(controller.colorFilter, isNotNull);
-    });
+  test('system mode follows the phone', () async {
+    final controller = await start({'porhi_theme_mode': 'system'});
+    expect(controller.paletteFor(Brightness.dark).isDark, isTrue);
+    expect(controller.paletteFor(Brightness.light).isDark, isFalse);
+    await controller.selectMode(ThemeMode.light);
+    expect(controller.paletteFor(Brightness.dark).isDark, isFalse);
   });
 }

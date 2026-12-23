@@ -66,3 +66,8 @@ flutter:
     - assets/audio/lesson-intro.wav
     - assets/branding/porhi-logo.png
     - assets/branding/porhi-emblem.png
+    - assets/fonts/noto_sans_bengali/OFL.txt
+  fonts:
+    - family: NotoSansBengali
+      fonts:
+        - asset: assets/fonts/noto_sans_bengali/NotoSansBengali.ttf

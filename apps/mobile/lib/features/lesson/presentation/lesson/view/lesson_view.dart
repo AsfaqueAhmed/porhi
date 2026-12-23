@@ -57,17 +57,17 @@ class LessonView extends GetView<LessonController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -93,7 +93,7 @@ class LessonView extends GetView<LessonController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.menu_book_outlined,
                     size: 48,
                     color: PorhiTheme.slate400,
@@ -102,7 +102,7 @@ class LessonView extends GetView<LessonController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: PorhiTheme.slate700),
+                    style: TextStyle(color: PorhiTheme.slate700),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -120,7 +120,7 @@ class LessonView extends GetView<LessonController> {
           return Center(
             child: Text(
               AppStrings.t('common.noData', lang),
-              style: const TextStyle(color: PorhiTheme.slate600),
+              style: TextStyle(color: PorhiTheme.slate600),
             ),
           );
         }
@@ -254,8 +254,8 @@ class LessonView extends GetView<LessonController> {
           child: Container(
             key: const Key('lesson_sticky_footer'),
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: PorhiTheme.surface,
               border: Border(top: BorderSide(color: PorhiTheme.slate200)),
             ),
             child: Row(
@@ -270,23 +270,25 @@ class LessonView extends GetView<LessonController> {
                       backgroundColor: completed
                           ? PorhiTheme.emerald600
                           : PorhiTheme.indigo600,
-                      foregroundColor: Colors.white,
+                      foregroundColor: PorhiTheme.onBrand,
                       disabledBackgroundColor: completed
                           ? PorhiTheme.emerald600
                           : null,
-                      disabledForegroundColor: completed ? Colors.white : null,
+                      disabledForegroundColor: completed
+                          ? PorhiTheme.onBrand
+                          : null,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 12,
                       ),
                     ),
                     icon: completing
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 16,
                             height: 16,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: PorhiTheme.onBrand,
                             ),
                           )
                         : Icon(
@@ -320,7 +322,7 @@ class LessonView extends GetView<LessonController> {
                         ? Icons.bookmark_rounded
                         : Icons.bookmark_border_rounded,
                     color: bookmarked
-                        ? const Color(0xFFD97706)
+                        ? PorhiTheme.amber600
                         : PorhiTheme.slate700,
                   ),
                 ),
@@ -333,7 +335,7 @@ class LessonView extends GetView<LessonController> {
                   icon: Badge(
                     isLabelVisible: hasNote,
                     smallSize: 8,
-                    child: const Icon(
+                    child: Icon(
                       Icons.sticky_note_2_outlined,
                       color: PorhiTheme.slate700,
                     ),
@@ -345,10 +347,7 @@ class LessonView extends GetView<LessonController> {
                   tooltip: AppStrings.tr('ভুল রিপোর্ট', 'Report', lang),
                   onPressed: () =>
                       _openReportSheet(context, currentLesson, lang),
-                  icon: const Icon(
-                    Icons.flag_outlined,
-                    color: PorhiTheme.rose600,
-                  ),
+                  icon: Icon(Icons.flag_outlined, color: PorhiTheme.rose600),
                 ),
               ],
             ),
@@ -444,10 +443,10 @@ class _StatusBanner extends StatelessWidget {
       key: const Key('lesson_status_banner'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: isError ? const Color(0xFFFFF1F2) : PorhiTheme.emerald50,
+        color: isError ? PorhiTheme.rose50 : PorhiTheme.emerald50,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isError ? const Color(0xFFFECDD3) : const Color(0xFFA7F3D0),
+          color: isError ? PorhiTheme.rose200 : PorhiTheme.emerald200,
         ),
       ),
       child: Row(
@@ -514,7 +513,7 @@ class _LessonHeaderCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        const Icon(
+                        Icon(
                           Icons.menu_book_rounded,
                           size: 14,
                           color: PorhiTheme.indigo600,
@@ -531,7 +530,7 @@ class _LessonHeaderCard extends StatelessWidget {
                                   ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: PorhiTheme.indigo700,
@@ -557,7 +556,7 @@ class _LessonHeaderCard extends StatelessWidget {
                       language == AppLanguage.bn
                           ? 'টপিক ${AppStrings.formatNumber(topicPosition, language)}/${AppStrings.formatNumber(totalTopics, language)}'
                           : 'Topic $topicPosition/$totalTopics',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: PorhiTheme.slate700,
@@ -570,7 +569,7 @@ class _LessonHeaderCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               lesson.titleBangla,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 height: 1.3,
@@ -600,19 +599,19 @@ class _LearningGoalCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: PorhiTheme.emerald50,
+        color: PorhiTheme.indigo50,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFA7F3D0)),
+        border: Border.all(color: PorhiTheme.indigo200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.track_changes_rounded,
                 size: 18,
-                color: PorhiTheme.emerald600,
+                color: PorhiTheme.indigo600,
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -620,10 +619,10 @@ class _LearningGoalCard extends StatelessWidget {
                   AppStrings.tr('পাঠের শিখনফল', 'Learning Goals', language),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
-                    color: PorhiTheme.emerald600,
+                    color: PorhiTheme.indigo600,
                   ),
                 ),
               ),
@@ -633,7 +632,7 @@ class _LearningGoalCard extends StatelessWidget {
           RichContentView(
             content: learningGoal,
             envConfig: envConfig,
-            baseStyle: const TextStyle(
+            baseStyle: TextStyle(
               fontSize: 13.5,
               height: 1.55,
               color: PorhiTheme.slate900,
@@ -674,7 +673,7 @@ class _ExplanationCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Icon(
+                Icon(
                   Icons.auto_stories_outlined,
                   size: 18,
                   color: PorhiTheme.indigo600,
@@ -687,7 +686,7 @@ class _ExplanationCard extends StatelessWidget {
                       'Core Concept & Mathematical Derivation',
                       language,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.slate900,
@@ -709,7 +708,7 @@ class _ExplanationCard extends StatelessWidget {
                 'Was this Bengali explanation clear and helpful?',
                 language,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate700,
@@ -728,7 +727,7 @@ class _ExplanationCard extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     backgroundColor: feedbackChoice == true
                         ? PorhiTheme.emerald50
-                        : Colors.white,
+                        : PorhiTheme.surface,
                     foregroundColor: feedbackChoice == true
                         ? PorhiTheme.emerald600
                         : PorhiTheme.slate700,
@@ -751,14 +750,14 @@ class _ExplanationCard extends StatelessWidget {
                       : () => onSubmitFeedback(false),
                   style: OutlinedButton.styleFrom(
                     backgroundColor: feedbackChoice == false
-                        ? const Color(0xFFFFFBEB)
-                        : Colors.white,
+                        ? PorhiTheme.amber50
+                        : PorhiTheme.surface,
                     foregroundColor: feedbackChoice == false
-                        ? const Color(0xFF92400E)
+                        ? PorhiTheme.amber800
                         : PorhiTheme.slate700,
                     side: BorderSide(
                       color: feedbackChoice == false
-                          ? const Color(0xFFF59E0B)
+                          ? PorhiTheme.amber500
                           : PorhiTheme.slate200,
                     ),
                   ),
@@ -802,7 +801,7 @@ class _ImportantTermsCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Icon(
+                Icon(
                   Icons.bookmark_added_outlined,
                   size: 18,
                   color: PorhiTheme.indigo600,
@@ -815,7 +814,7 @@ class _ImportantTermsCard extends StatelessWidget {
                       'Essential Terminology & Definitions',
                       language,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.slate900,
@@ -841,7 +840,7 @@ class _ImportantTermsCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             terms[i].termBangla,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w800,
                               color: PorhiTheme.slate900,
@@ -855,7 +854,7 @@ class _ImportantTermsCard extends StatelessWidget {
                               terms[i].termEnglish,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: PorhiTheme.slate600,
@@ -870,7 +869,7 @@ class _ImportantTermsCard extends StatelessWidget {
                       RichContentView(
                         content: terms[i].definition,
                         envConfig: envConfig,
-                        baseStyle: const TextStyle(
+                        baseStyle: TextStyle(
                           fontSize: 13,
                           height: 1.5,
                           color: PorhiTheme.slate700,
@@ -910,10 +909,10 @@ class _WorkedExampleCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const Icon(
+                Icon(
                   Icons.calculate_outlined,
                   size: 18,
-                  color: Color(0xFF7E22CE),
+                  color: PorhiTheme.violet600,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -923,7 +922,7 @@ class _WorkedExampleCard extends StatelessWidget {
                       'Worked Example & Step-by-Step Solution',
                       language,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.slate900,
@@ -936,26 +935,26 @@ class _WorkedExampleCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFAF5FF),
+                color: PorhiTheme.violet50,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFE9D5FF)),
+                border: Border.all(color: PorhiTheme.violet200),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
                     AppStrings.tr('সমস্যা:', 'Problem:', language),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF6B21A8),
+                      color: PorhiTheme.violet600,
                     ),
                   ),
                   const SizedBox(height: 6),
                   RichContentView(
                     content: example.problem,
                     envConfig: envConfig,
-                    baseStyle: const TextStyle(
+                    baseStyle: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
                       height: 1.55,
@@ -971,7 +970,7 @@ class _WorkedExampleCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: PorhiTheme.emerald50,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFA7F3D0)),
+                border: Border.all(color: PorhiTheme.emerald200),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -982,7 +981,7 @@ class _WorkedExampleCard extends StatelessWidget {
                       'Step-by-Step Solution:',
                       language,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.emerald600,
@@ -992,7 +991,7 @@ class _WorkedExampleCard extends StatelessWidget {
                   RichContentView(
                     content: example.stepByStepSolution,
                     envConfig: envConfig,
-                    baseStyle: const TextStyle(
+                    baseStyle: TextStyle(
                       fontSize: 13.5,
                       height: 1.55,
                       color: PorhiTheme.slate900,
@@ -1024,18 +1023,14 @@ class _MemoryAidCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: PorhiTheme.amber50,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFFDE68A)),
+        border: Border.all(color: PorhiTheme.amber200),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Icon(
-            Icons.lightbulb_rounded,
-            size: 20,
-            color: Color(0xFFD97706),
-          ),
+          Icon(Icons.lightbulb_rounded, size: 20, color: PorhiTheme.amber600),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -1047,20 +1042,20 @@ class _MemoryAidCard extends StatelessWidget {
                     'Memory Aids & Shortcuts',
                     language,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF78350F),
+                    color: PorhiTheme.amber800,
                   ),
                 ),
                 const SizedBox(height: 6),
                 RichContentView(
                   content: memoryAid,
                   envConfig: envConfig,
-                  baseStyle: const TextStyle(
+                  baseStyle: TextStyle(
                     fontSize: 13,
                     height: 1.5,
-                    color: Color(0xFF78350F),
+                    color: PorhiTheme.amber800,
                   ),
                 ),
               ],
@@ -1097,7 +1092,7 @@ class _PrevNextTopicRow extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.all(12),
                 alignment: Alignment.centerLeft,
-                backgroundColor: Colors.white,
+                backgroundColor: PorhiTheme.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -1118,7 +1113,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
                             color: PorhiTheme.slate600,
@@ -1128,7 +1123,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                           prevTopic!.titleBangla,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w800,
                             color: PorhiTheme.slate900,
@@ -1152,7 +1147,7 @@ class _PrevNextTopicRow extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.all(12),
                 alignment: Alignment.centerRight,
-                backgroundColor: Colors.white,
+                backgroundColor: PorhiTheme.surface,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -1167,7 +1162,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                           AppStrings.tr('পরবর্তী টপিক', 'Next Topic', language),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w700,
                             color: PorhiTheme.indigo600,
@@ -1178,7 +1173,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.end,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w800,
                             color: PorhiTheme.slate900,
@@ -1188,7 +1183,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  const Icon(
+                  Icon(
                     Icons.arrow_forward_rounded,
                     size: 16,
                     color: PorhiTheme.indigo600,

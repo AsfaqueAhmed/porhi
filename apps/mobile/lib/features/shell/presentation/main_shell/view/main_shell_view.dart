@@ -292,7 +292,7 @@ class _ShellPlaceholderSlot extends GetView<MainShellController> {
                 Text(
                   AppStrings.tr(titleBn, titleEn, lang),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.slate900,
@@ -302,7 +302,7 @@ class _ShellPlaceholderSlot extends GetView<MainShellController> {
                 Text(
                   AppStrings.tr(subtitleBn, subtitleEn, lang),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     color: PorhiTheme.slate600,
                     height: 1.4,

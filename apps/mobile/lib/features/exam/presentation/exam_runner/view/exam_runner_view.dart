@@ -181,14 +181,12 @@ class _ExamRunnerViewState extends State<ExamRunnerView> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: isUrgent
-                        ? const Color(0xFFFFF1F2)
-                        : PorhiTheme.indigo50,
+                    color: isUrgent ? PorhiTheme.rose50 : PorhiTheme.indigo50,
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(
                       color: isUrgent
-                          ? const Color(0xFFFECDD3)
-                          : const Color(0xFFC7D2FE),
+                          ? PorhiTheme.rose200
+                          : PorhiTheme.indigo200,
                     ),
                   ),
                   child: Row(
@@ -275,7 +273,7 @@ class _ExamRunnerViewState extends State<ExamRunnerView> {
                               'Resumed from saved draft',
                               lang,
                             ),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: PorhiTheme.indigo700,
@@ -288,13 +286,13 @@ class _ExamRunnerViewState extends State<ExamRunnerView> {
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFF1F2),
+                            color: PorhiTheme.rose50,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: const Color(0xFFFECDD3)),
+                            border: Border.all(color: PorhiTheme.rose200),
                           ),
                           child: Text(
                             error,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                               color: PorhiTheme.rose600,
@@ -345,7 +343,7 @@ class _ExamRunnerViewState extends State<ExamRunnerView> {
                                   : null,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: PorhiTheme.indigo600,
-                                foregroundColor: Colors.white,
+                                foregroundColor: PorhiTheme.onBrand,
                               ),
                               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
                               label: Text(
@@ -372,7 +370,7 @@ class _ExamRunnerViewState extends State<ExamRunnerView> {
                           ),
                           child: Row(
                             children: <Widget>[
-                              const Icon(
+                              Icon(
                                 Icons.info_outline_rounded,
                                 size: 18,
                                 color: PorhiTheme.indigo700,
@@ -385,7 +383,7 @@ class _ExamRunnerViewState extends State<ExamRunnerView> {
                                     'You are on the last question. Review your answers and tap "Submit Exam" above when ready.',
                                     lang,
                                   ),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
                                     color: PorhiTheme.indigo700,
@@ -496,7 +494,7 @@ class _RunnerProgressHeader extends StatelessWidget {
                       'Question ${currentIndex + 1} / $totalQuestions',
                       lang,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.slate700,
@@ -508,7 +506,7 @@ class _RunnerProgressHeader extends StatelessWidget {
                       'Answered: $answeredCount',
                       lang,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.emerald600,
@@ -521,15 +519,15 @@ class _RunnerProgressHeader extends StatelessWidget {
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF3C7),
+                        color: PorhiTheme.amber100,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         AppStrings.t('common.offline', lang),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF92400E),
+                          color: PorhiTheme.amber800,
                         ),
                       ),
                     ),
@@ -542,7 +540,7 @@ class _RunnerProgressHeader extends StatelessWidget {
               onPressed: isSubmitting ? null : onSubmitTap,
               style: FilledButton.styleFrom(
                 backgroundColor: PorhiTheme.emerald600,
-                foregroundColor: Colors.white,
+                foregroundColor: PorhiTheme.onBrand,
                 minimumSize: const Size(0, 36),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
@@ -550,17 +548,18 @@ class _RunnerProgressHeader extends StatelessWidget {
                 ),
                 shape: const StadiumBorder(),
                 textStyle: const TextStyle(
+                  fontFamily: PorhiTheme.fontFamily,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                 ),
               ),
               icon: isSubmitting
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 14,
                       height: 14,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: Colors.white,
+                        color: PorhiTheme.onBrand,
                       ),
                     )
                   : const Icon(Icons.check_circle_outline_rounded, size: 16),
@@ -579,7 +578,7 @@ class _RunnerProgressHeader extends StatelessWidget {
             value: progress,
             minHeight: 6,
             backgroundColor: PorhiTheme.slate200,
-            valueColor: const AlwaysStoppedAnimation<Color>(PorhiTheme.indigo600),
+            valueColor: AlwaysStoppedAnimation<Color>(PorhiTheme.indigo600),
           ),
         ),
       ],
@@ -624,7 +623,7 @@ class _ExamQuestionCard extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     '${AppStrings.tr('প্রশ্ন', 'Q', lang)} ${AppStrings.formatNumber(questionNumber, lang)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.indigo600,
@@ -663,12 +662,12 @@ class _ExamQuestionCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: isFlagged
-                                ? const Color(0xFFFEF3C7)
+                                ? PorhiTheme.amber100
                                 : PorhiTheme.slate100,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: isFlagged
-                                  ? const Color(0xFFF59E0B)
+                                  ? PorhiTheme.amber500
                                   : PorhiTheme.slate200,
                             ),
                           ),
@@ -681,7 +680,7 @@ class _ExamQuestionCard extends StatelessWidget {
                                     : Icons.outlined_flag_rounded,
                                 size: 15,
                                 color: isFlagged
-                                    ? const Color(0xFFB45309)
+                                    ? PorhiTheme.amber600
                                     : PorhiTheme.slate600,
                               ),
                               const SizedBox(width: 4),
@@ -693,7 +692,7 @@ class _ExamQuestionCard extends StatelessWidget {
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
                                   color: isFlagged
-                                      ? const Color(0xFFB45309)
+                                      ? PorhiTheme.amber600
                                       : PorhiTheme.slate700,
                                 ),
                               ),
@@ -709,7 +708,7 @@ class _ExamQuestionCard extends StatelessWidget {
               RichContentView(
                 content: question.stem,
                 envConfig: controller.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   height: 1.5,
@@ -756,7 +755,7 @@ class _ExamQuestionCard extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? PorhiTheme.indigo600
-                                  : Colors.white,
+                                  : PorhiTheme.surface,
                               shape: BoxShape.circle,
                               border: Border.all(
                                 color: isSelected
@@ -770,7 +769,7 @@ class _ExamQuestionCard extends StatelessWidget {
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 color: isSelected
-                                    ? Colors.white
+                                    ? PorhiTheme.onBrand
                                     : PorhiTheme.slate700,
                               ),
                             ),
@@ -780,7 +779,7 @@ class _ExamQuestionCard extends StatelessWidget {
                             child: RichContentView(
                               content: opt.text,
                               envConfig: controller.envConfig,
-                              baseStyle: const TextStyle(
+                              baseStyle: TextStyle(
                                 fontSize: 14,
                                 height: 1.4,
                                 color: PorhiTheme.slate900,

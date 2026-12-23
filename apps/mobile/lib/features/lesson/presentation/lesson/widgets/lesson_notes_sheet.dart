@@ -27,7 +27,7 @@ class LessonNotesSheet extends StatefulWidget {
       useSafeArea: true,
       isDismissible: false,
       enableDrag: false,
-      backgroundColor: Colors.white,
+      backgroundColor: PorhiTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -113,13 +113,13 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                     width: 34,
                     height: 34,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3E8FF),
+                      color: PorhiTheme.violet50,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.sticky_note_2_outlined,
                       size: 18,
-                      color: Color(0xFF7E22CE),
+                      color: PorhiTheme.violet600,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -135,7 +135,7 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
                             color: PorhiTheme.slate900,
@@ -146,7 +146,7 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                             title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               color: PorhiTheme.slate600,
                             ),
@@ -192,13 +192,13 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFF1F2),
+                    color: PorhiTheme.rose50,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFFECDD3)),
+                    border: Border.all(color: PorhiTheme.rose200),
                   ),
                   child: Row(
                     children: <Widget>[
-                      const Icon(
+                      Icon(
                         Icons.error_outline_rounded,
                         size: 16,
                         color: PorhiTheme.rose600,
@@ -207,7 +207,7 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                       Expanded(
                         child: Text(
                           _errorMessage!,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: PorhiTheme.rose600,
@@ -234,12 +234,12 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                     key: const Key('lesson_note_save_btn'),
                     onPressed: _isSaving ? null : _handleSave,
                     icon: _isSaving
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 14,
                             height: 14,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: PorhiTheme.onBrand,
                             ),
                           )
                         : const Icon(Icons.save_outlined, size: 16),

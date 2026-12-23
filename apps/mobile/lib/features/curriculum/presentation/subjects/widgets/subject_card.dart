@@ -31,7 +31,7 @@ class SubjectCard extends StatelessWidget {
       key: Key('subject_card_${subject.id}'),
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isActive ? PorhiTheme.indigo600 : PorhiTheme.slate200,
@@ -59,7 +59,7 @@ class SubjectCard extends StatelessWidget {
                         gradient: subject.isReady
                             ? (isActive
                                   ? PorhiTheme.brandGradient
-                                  : const LinearGradient(
+                                  : LinearGradient(
                                       colors: <Color>[
                                         PorhiTheme.indigo50,
                                         PorhiTheme.indigo100,
@@ -102,8 +102,8 @@ class SubjectCard extends StatelessWidget {
                                     'Active',
                                     language,
                                   ),
-                                  bgColor: PorhiTheme.emerald50,
-                                  textColor: PorhiTheme.emerald600,
+                                  bgColor: PorhiTheme.indigo50,
+                                  textColor: PorhiTheme.indigo600,
                                 ),
                               if (!subject.isReady)
                                 _BadgeChip(
@@ -122,7 +122,7 @@ class SubjectCard extends StatelessWidget {
                                     '$downloadedChapterCount offline',
                                     language,
                                   ),
-                                  bgColor: const Color(0xFFECFDF5),
+                                  bgColor: PorhiTheme.emerald50,
                                   textColor: PorhiTheme.emerald600,
                                 ),
                             ],
@@ -151,7 +151,7 @@ class SubjectCard extends StatelessWidget {
                           color: PorhiTheme.slate50,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.chevron_right_rounded,
                           color: PorhiTheme.slate400,
                           size: 20,
@@ -168,7 +168,7 @@ class SubjectCard extends StatelessWidget {
                         language == AppLanguage.bn
                             ? '$chapterTextটি অধ্যায় • $topicTextটি টপিক'
                             : '$chapterText chapters • $topicText topics',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
                           color: PorhiTheme.slate500,
@@ -178,7 +178,7 @@ class SubjectCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       AppStrings.formatNumber(subject.syllabusYear, language),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: PorhiTheme.slate400,
                         fontWeight: FontWeight.w600,

@@ -99,16 +99,16 @@ class DashboardBannerCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.local_fire_department_rounded,
                             size: 16,
-                            color: PorhiTheme.indigo900,
+                            color: PorhiTheme.onCitrus,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             '${AppStrings.formatNumber(streakDays, lang)} ${AppStrings.tr('দিন', 'day streak', lang)}',
-                            style: const TextStyle(
-                              color: PorhiTheme.indigo900,
+                            style: TextStyle(
+                              color: PorhiTheme.onCitrus,
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                             ),
@@ -150,7 +150,7 @@ class DashboardBannerCard extends StatelessWidget {
                               backgroundColor: Colors.white.withValues(
                                 alpha: 0.16,
                               ),
-                              valueColor: const AlwaysStoppedAnimation<Color>(
+                              valueColor: AlwaysStoppedAnimation<Color>(
                                 PorhiTheme.citrus,
                               ),
                             ),
@@ -178,7 +178,7 @@ class DashboardBannerCard extends StatelessWidget {
                               lang,
                             ),
                             style: const TextStyle(
-                              color: Color(0xFFCAE1D5),
+                              color: PorhiTheme.onHeroMuted,
                               fontSize: 10,
                               letterSpacing: 0.8,
                               fontWeight: FontWeight.w800,
@@ -204,7 +204,7 @@ class DashboardBannerCard extends StatelessWidget {
                               backgroundColor: Colors.white.withValues(
                                 alpha: 0.15,
                               ),
-                              valueColor: const AlwaysStoppedAnimation<Color>(
+                              valueColor: AlwaysStoppedAnimation<Color>(
                                 PorhiTheme.citrus,
                               ),
                             ),
@@ -237,7 +237,7 @@ class DashboardBannerCard extends StatelessWidget {
                                   : day.labelEn,
                               style: TextStyle(
                                 color: active
-                                    ? PorhiTheme.indigo900
+                                    ? PorhiTheme.onCitrus
                                     : Colors.white.withValues(alpha: 0.8),
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
@@ -250,7 +250,7 @@ class DashboardBannerCard extends StatelessWidget {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: active
-                                    ? PorhiTheme.indigo900
+                                    ? PorhiTheme.onCitrus
                                     : Colors.white.withValues(alpha: 0.3),
                               ),
                             ),

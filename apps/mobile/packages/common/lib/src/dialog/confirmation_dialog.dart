@@ -198,7 +198,7 @@ class ConfirmationDialog extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(resolvedRadius),
-        side: const BorderSide(color: Color(0xFFE5E5D9)),
+        side: BorderSide(color: Theme.of(context).colorScheme.outline),
       ),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 380),

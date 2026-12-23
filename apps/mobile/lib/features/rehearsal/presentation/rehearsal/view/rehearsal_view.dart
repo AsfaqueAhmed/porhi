@@ -126,11 +126,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: <Color>[PorhiTheme.indigo600, PorhiTheme.indigo700],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            gradient: PorhiTheme.brandGradient,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -168,7 +164,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
         if (subjects.isNotEmpty) ...<Widget>[
           Text(
             AppStrings.tr('দ্রুত প্রিসেট টেমপ্লেট', 'Quick Presets', lang),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w800,
               color: PorhiTheme.slate900,
@@ -181,7 +177,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
             children: RehearsalController.presetTemplates.map((preset) {
               return ActionChip(
                 key: Key('rehearsal_preset_${preset.id}'),
-                avatar: const Icon(
+                avatar: Icon(
                   Icons.bolt_rounded,
                   size: 16,
                   color: PorhiTheme.indigo600,
@@ -194,7 +190,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                       lang == AppLanguage.en
                           ? preset.titleEnglish
                           : preset.titleBangla,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -204,7 +200,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                       lang == AppLanguage.en
                           ? preset.subtitleEnglish
                           : preset.subtitleBangla,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10.5,
                         color: PorhiTheme.slate600,
                       ),
@@ -212,7 +208,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                   ],
                 ),
                 backgroundColor: PorhiTheme.indigo50,
-                side: const BorderSide(color: Color(0xFFC7D2FE)),
+                side: BorderSide(color: PorhiTheme.indigo200),
                 onPressed: isStarting
                     ? null
                     : () => controller.applyPreset(preset.id),
@@ -229,7 +225,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
               children: <Widget>[
                 Text(
                   AppStrings.tr('রিহার্সালের শিরোনাম', 'Rehearsal Title', lang),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.slate900,
@@ -254,7 +250,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                     'Negative Marking',
                     lang,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.slate900,
@@ -275,10 +271,11 @@ class _SetupAndHistoryStage extends StatelessWidget {
                       ),
                       selected: selected,
                       selectedColor: PorhiTheme.indigo600,
+                      checkmarkColor: PorhiTheme.onBrand,
                       labelStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: selected ? Colors.white : PorhiTheme.slate700,
+                        color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
                       ),
                       onSelected: (_) => controller.selectNegativeRatio(r),
                     );
@@ -297,7 +294,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                         'Papers (${papers.length}/5)',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -329,7 +326,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                             'No subjects found. Retry loading.',
                             lang,
                           ),
-                          style: const TextStyle(color: PorhiTheme.slate600),
+                          style: TextStyle(color: PorhiTheme.slate600),
                         ),
                         const SizedBox(height: 8),
                         OutlinedButton(
@@ -370,18 +367,18 @@ class _SetupAndHistoryStage extends StatelessWidget {
                         : controller.startRehearsal,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: PorhiTheme.indigo600,
-                      foregroundColor: Colors.white,
+                      foregroundColor: PorhiTheme.onBrand,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     icon: isStarting
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 18,
                             height: 18,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: PorhiTheme.onBrand,
                             ),
                           )
                         : const Icon(Icons.play_arrow_rounded),
@@ -408,7 +405,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             AppStrings.tr('সাম্প্রতিক রিহার্সাল', 'Recent Rehearsals', lang),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
               color: PorhiTheme.slate900,
@@ -548,7 +545,7 @@ class _PaperConfigCardState extends State<_PaperConfigCard> {
                     'Paper ${widget.index + 1}',
                     lang,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.indigo700,
@@ -560,7 +557,7 @@ class _PaperConfigCardState extends State<_PaperConfigCard> {
                   key: Key('rehearsal_remove_paper_${widget.index}'),
                   visualDensity: VisualDensity.compact,
                   tooltip: AppStrings.tr('সরান', 'Remove', lang),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.delete_outline_rounded,
                     color: PorhiTheme.rose600,
                     size: 18,
@@ -696,7 +693,7 @@ class _ActivePaperRunnerStage extends StatelessWidget {
           decoration: BoxDecoration(
             color: PorhiTheme.indigo50,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFC7D2FE)),
+            border: Border.all(color: PorhiTheme.indigo200),
           ),
           child: Wrap(
             spacing: 10,
@@ -714,7 +711,7 @@ class _ActivePaperRunnerStage extends StatelessWidget {
                           'Paper ${rehearsal.currentPaperIndex + 1} / ${rehearsal.papers.length}',
                           lang,
                         ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.indigo700,
@@ -727,7 +724,7 @@ class _ActivePaperRunnerStage extends StatelessWidget {
                       'Question ${qIdx + 1}/${questions.length} • Answered: ${controller.answeredCount}',
                       lang,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: PorhiTheme.slate700,
@@ -741,8 +738,8 @@ class _ActivePaperRunnerStage extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: controller.remainingSeconds.value <= 30
-                      ? const Color(0xFFFFF1F2)
-                      : Colors.white,
+                      ? PorhiTheme.rose50
+                      : PorhiTheme.surface,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: controller.remainingSeconds.value <= 30
@@ -788,7 +785,7 @@ class _ActivePaperRunnerStage extends StatelessWidget {
                   RichContentView(
                     content: currentQ.stem,
                     envConfig: controller.envConfig,
-                    baseStyle: const TextStyle(
+                    baseStyle: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       height: 1.5,
@@ -867,18 +864,18 @@ class _ActivePaperRunnerStage extends StatelessWidget {
                 : () => controller.submitActivePaper(),
             style: ElevatedButton.styleFrom(
               backgroundColor: PorhiTheme.emerald600,
-              foregroundColor: Colors.white,
+              foregroundColor: PorhiTheme.onBrand,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
             icon: isSubmitting
-                ? const SizedBox(
+                ? SizedBox(
                     width: 18,
                     height: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: PorhiTheme.onBrand,
                     ),
                   )
                 : const Icon(Icons.check_circle_outline_rounded),
@@ -913,7 +910,7 @@ class _ActivePaperStepper extends StatelessWidget {
       key: const Key('rehearsal_active_stepper'),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: PorhiTheme.slate200),
       ),
@@ -936,7 +933,7 @@ class _ActivePaperStepper extends StatelessWidget {
                 final fg = isCompleted
                     ? PorhiTheme.emerald600
                     : isCurrent
-                        ? Colors.white
+                        ? PorhiTheme.onBrand
                         : PorhiTheme.slate600;
                 final borderColor = isCompleted
                     ? PorhiTheme.emerald600
@@ -1005,10 +1002,10 @@ class _MissingSessionRecoveryStage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.sync_problem_rounded,
               size: 40,
-              color: Color(0xFFD97706),
+              color: PorhiTheme.amber600,
             ),
             const SizedBox(height: 10),
             Text(
@@ -1018,7 +1015,7 @@ class _MissingSessionRecoveryStage extends StatelessWidget {
                 lang,
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
                 color: PorhiTheme.slate900,
@@ -1038,7 +1035,7 @@ class _MissingSessionRecoveryStage extends StatelessWidget {
                       lang,
                     ),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 color: PorhiTheme.slate600,
                 height: 1.4,
@@ -1052,7 +1049,7 @@ class _MissingSessionRecoveryStage extends StatelessWidget {
                   : () => controller.resumeOrViewRehearsal(rehearsal.id),
               style: ElevatedButton.styleFrom(
                 backgroundColor: PorhiTheme.indigo600,
-                foregroundColor: Colors.white,
+                foregroundColor: PorhiTheme.onBrand,
               ),
               icon: const Icon(Icons.refresh_rounded),
               label: Text(
@@ -1121,7 +1118,7 @@ class _OptionTile extends StatelessWidget {
               height: 26,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected ? PorhiTheme.indigo600 : Colors.white,
+                color: selected ? PorhiTheme.indigo600 : PorhiTheme.surface,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: selected ? PorhiTheme.indigo600 : PorhiTheme.slate200,
@@ -1132,7 +1129,7 @@ class _OptionTile extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  color: selected ? Colors.white : PorhiTheme.slate700,
+                  color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
                 ),
               ),
             ),
@@ -1141,7 +1138,7 @@ class _OptionTile extends StatelessWidget {
               child: RichContentView(
                 content: option.text,
                 envConfig: envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13.5,
                   height: 1.45,
                   color: PorhiTheme.slate900,
@@ -1179,10 +1176,10 @@ class _IntermissionStage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.coffee_rounded,
               size: 40,
-              color: Color(0xFFD97706),
+              color: PorhiTheme.amber600,
             ),
             const SizedBox(height: 10),
             Text(
@@ -1192,7 +1189,7 @@ class _IntermissionStage extends StatelessWidget {
                 lang,
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
                 color: PorhiTheme.slate900,
@@ -1205,14 +1202,14 @@ class _IntermissionStage extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: PorhiTheme.emerald50,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFA7F3D0)),
+                  border: Border.all(color: PorhiTheme.emerald200),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
                       completedPaper.labelBangla,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -1225,7 +1222,7 @@ class _IntermissionStage extends StatelessWidget {
                         'Score: ${completedPaper.score ?? 0} / ${completedPaper.effectiveTotalMarks} • Correct: ${completedPaper.correctCount ?? 0} • Wrong: ${completedPaper.wrongCount ?? 0}',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                         color: PorhiTheme.emerald600,
@@ -1285,18 +1282,18 @@ class _IntermissionStage extends StatelessWidget {
                 onPressed: isStarting ? null : controller.startNextPaper,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: PorhiTheme.indigo600,
-                  foregroundColor: Colors.white,
+                  foregroundColor: PorhiTheme.onBrand,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
                 icon: isStarting
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 18,
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: PorhiTheme.onBrand,
                         ),
                       )
                     : const Icon(Icons.play_arrow_rounded),
@@ -1348,11 +1345,11 @@ class _FinalSummaryStage extends StatelessWidget {
           decoration: BoxDecoration(
             color: PorhiTheme.emerald50,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFA7F3D0)),
+            border: Border.all(color: PorhiTheme.emerald200),
           ),
           child: Column(
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.emoji_events_rounded,
                 size: 40,
                 color: PorhiTheme.emerald600,
@@ -1365,7 +1362,7 @@ class _FinalSummaryStage extends StatelessWidget {
                   lang,
                 ),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                   color: PorhiTheme.slate900,
@@ -1375,7 +1372,7 @@ class _FinalSummaryStage extends StatelessWidget {
               Text(
                 rehearsal.titleBangla,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: PorhiTheme.slate700,
                 ),
@@ -1416,7 +1413,7 @@ class _FinalSummaryStage extends StatelessWidget {
                     children: <Widget>[
                       Text(
                         paper.labelBangla,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.slate900,
@@ -1424,7 +1421,7 @@ class _FinalSummaryStage extends StatelessWidget {
                       ),
                       Text(
                         '${AppStrings.formatNumber(paper.score ?? 0, lang)} / ${AppStrings.formatNumber(paper.effectiveTotalMarks, lang)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.emerald600,
@@ -1443,7 +1440,7 @@ class _FinalSummaryStage extends StatelessWidget {
                           'Correct: ${paper.correctCount ?? 0}',
                           lang,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: PorhiTheme.emerald600,
                           fontWeight: FontWeight.w600,
@@ -1455,7 +1452,7 @@ class _FinalSummaryStage extends StatelessWidget {
                           'Wrong: ${paper.wrongCount ?? 0}',
                           lang,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: PorhiTheme.rose600,
                           fontWeight: FontWeight.w600,
@@ -1467,7 +1464,7 @@ class _FinalSummaryStage extends StatelessWidget {
                           'Skipped: ${paper.unansweredCount ?? 0}',
                           lang,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: PorhiTheme.slate600,
                           fontWeight: FontWeight.w600,
@@ -1479,7 +1476,7 @@ class _FinalSummaryStage extends StatelessWidget {
                           'Time: ${paper.timeSpentSeconds ?? 0}s',
                           lang,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: PorhiTheme.slate600,
                           fontWeight: FontWeight.w600,
@@ -1499,7 +1496,7 @@ class _FinalSummaryStage extends StatelessWidget {
             onPressed: controller.resetToSetup,
             style: ElevatedButton.styleFrom(
               backgroundColor: PorhiTheme.indigo600,
-              foregroundColor: Colors.white,
+              foregroundColor: PorhiTheme.onBrand,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -1531,15 +1528,15 @@ class _MetricChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFA7F3D0)),
+        border: Border.all(color: PorhiTheme.emerald200),
       ),
       child: Column(
         children: <Widget>[
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: PorhiTheme.slate600,
@@ -1548,7 +1545,7 @@ class _MetricChip extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
               color: PorhiTheme.slate900,
@@ -1570,18 +1567,18 @@ class _RehearsalErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF1F2),
+        color: PorhiTheme.rose50,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFECDD3)),
+        border: Border.all(color: PorhiTheme.rose200),
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.error_outline, size: 18, color: PorhiTheme.rose600),
+          Icon(Icons.error_outline, size: 18, color: PorhiTheme.rose600),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
                 color: PorhiTheme.rose600,

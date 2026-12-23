@@ -10,23 +10,22 @@ import 'package:porhi/core/theme/porhi_theme.dart';
 import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-typedef VideoPlayerWidgetBuilder = Widget Function(
-  BuildContext context,
-  String resolvedUrl,
-  void Function(VoidCallback disposeCallback) onRegisterDispose,
-);
+typedef VideoPlayerWidgetBuilder =
+    Widget Function(
+      BuildContext context,
+      String resolvedUrl,
+      void Function(VoidCallback disposeCallback) onRegisterDispose,
+    );
 
-typedef YoutubeWidgetBuilder = Widget Function(
-  BuildContext context,
-  String videoId,
-  String title,
-);
+typedef YoutubeWidgetBuilder =
+    Widget Function(BuildContext context, String videoId, String title);
 
-typedef VideoControllerFactory = VideoPlayerController Function(
-  String resolvedUrl,
-  String? localFilePath,
-  Uri? webUri,
-);
+typedef VideoControllerFactory =
+    VideoPlayerController Function(
+      String resolvedUrl,
+      String? localFilePath,
+      Uri? webUri,
+    );
 
 const Set<String> _allowedYoutubeHosts = <String>{
   'www.youtube-nocookie.com',
@@ -219,7 +218,7 @@ class _VideoPlayerTileState extends State<VideoPlayerTile> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        color: PorhiTheme.slate900,
+        color: PorhiTheme.inkPanel,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: PorhiTheme.slate200),
       ),
@@ -230,9 +229,9 @@ class _VideoPlayerTileState extends State<VideoPlayerTile> {
           if (widget.title.trim().isNotEmpty)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: const BoxDecoration(
-                color: Color(0xFF1E293B),
-                border: Border(bottom: BorderSide(color: PorhiTheme.slate700)),
+              decoration: BoxDecoration(
+                color: PorhiTheme.inkPanel,
+                border: Border(bottom: BorderSide(color: Colors.white24)),
               ),
               child: Row(
                 children: [
@@ -247,10 +246,10 @@ class _VideoPlayerTileState extends State<VideoPlayerTile> {
                       widget.title.trim(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: PorhiTheme.slate200,
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -388,7 +387,7 @@ class _YoutubeVideoTileState extends State<YoutubeVideoTile> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        color: PorhiTheme.slate900,
+        color: PorhiTheme.inkPanel,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: PorhiTheme.slate200),
       ),
@@ -398,7 +397,7 @@ class _YoutubeVideoTileState extends State<YoutubeVideoTile> {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            color: const Color(0xFF1E293B),
+            color: PorhiTheme.inkPanel,
             child: Row(
               children: [
                 const Icon(
@@ -412,10 +411,10 @@ class _YoutubeVideoTileState extends State<YoutubeVideoTile> {
                     displayTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: PorhiTheme.slate200,
+                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -426,10 +425,10 @@ class _YoutubeVideoTileState extends State<YoutubeVideoTile> {
             aspectRatio: 16 / 9,
             child: _showEmbed
                 ? (widget.embedBuilder != null
-                    ? widget.embedBuilder!(context, embedUri)
-                    : (_controller != null
-                        ? WebViewWidget(controller: _controller!)
-                        : const SizedBox.shrink()))
+                      ? widget.embedBuilder!(context, embedUri)
+                      : (_controller != null
+                            ? WebViewWidget(controller: _controller!)
+                            : const SizedBox.shrink()))
                 : InkWell(
                     onTap: _openEmbed,
                     child: Container(

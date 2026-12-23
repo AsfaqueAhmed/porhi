@@ -36,7 +36,7 @@ class FeatureIntroCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(17),
               border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
             ),
-            child: Icon(icon, color: PorhiTheme.indigo100, size: 27),
+            child: Icon(icon, color: Colors.white, size: 27),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -45,8 +45,8 @@ class FeatureIntroCard extends StatelessWidget {
               children: <Widget>[
                 Text(
                   eyebrow.toUpperCase(),
-                  style: TextStyle(
-                    color: PorhiTheme.indigo100,
+                  style: const TextStyle(
+                    color: PorhiTheme.onHeroMuted,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.05,
@@ -66,7 +66,7 @@ class FeatureIntroCard extends StatelessWidget {
                 Text(
                   description,
                   style: const TextStyle(
-                    color: Color(0xFFD2E6D9),
+                    color: PorhiTheme.onHeroMuted,
                     fontSize: 12.5,
                     height: 1.4,
                   ),

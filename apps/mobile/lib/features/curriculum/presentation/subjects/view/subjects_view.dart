@@ -35,17 +35,17 @@ class SubjectsView extends GetView<SubjectsController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -74,7 +74,7 @@ class SubjectsView extends GetView<SubjectsController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.cloud_off_rounded,
                     size: 48,
                     color: PorhiTheme.slate400,
@@ -83,7 +83,7 @@ class SubjectsView extends GetView<SubjectsController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: PorhiTheme.slate700),
+                    style: TextStyle(color: PorhiTheme.slate700),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -116,7 +116,7 @@ class SubjectsView extends GetView<SubjectsController> {
                       'What will you learn today?',
                       lang,
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: PorhiTheme.slate800,
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
@@ -127,7 +127,7 @@ class SubjectsView extends GetView<SubjectsController> {
               const SizedBox(height: 8),
               Text(
                 AppStrings.tr('একটি বিষয় বেছে নাও', 'Choose a subject', lang),
-                style: const TextStyle(
+                style: TextStyle(
                   color: PorhiTheme.slate900,
                   fontSize: 25,
                   height: 1.15,
@@ -142,10 +142,7 @@ class SubjectsView extends GetView<SubjectsController> {
                   'Your track’s subjects, chapters, and practice live here.',
                   lang,
                 ),
-                style: const TextStyle(
-                  fontSize: 13.5,
-                  color: PorhiTheme.slate600,
-                ),
+                style: TextStyle(fontSize: 13.5, color: PorhiTheme.slate600),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -188,7 +185,7 @@ class SubjectsView extends GetView<SubjectsController> {
                         Text(
                           error,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(color: PorhiTheme.slate700),
+                          style: TextStyle(color: PorhiTheme.slate700),
                         ),
                         const SizedBox(height: 10),
                         OutlinedButton.icon(
@@ -208,7 +205,7 @@ class SubjectsView extends GetView<SubjectsController> {
                   child: Center(
                     child: Text(
                       AppStrings.t('common.noData', lang),
-                      style: const TextStyle(color: PorhiTheme.slate600),
+                      style: TextStyle(color: PorhiTheme.slate600),
                     ),
                   ),
                 )
@@ -277,19 +274,19 @@ class _DownloadedChaptersCard extends StatelessWidget {
       key: const Key('downloaded_chapters_summary'),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: PorhiTheme.emerald50,
+        color: PorhiTheme.indigo50,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFA7F3D0)),
+        border: Border.all(color: PorhiTheme.indigo200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Row(
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.offline_pin_rounded,
                 size: 18,
-                color: PorhiTheme.emerald600,
+                color: PorhiTheme.indigo600,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -301,7 +298,7 @@ class _DownloadedChaptersCard extends StatelessWidget {
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.slate900,
@@ -317,18 +314,18 @@ class _DownloadedChaptersCard extends StatelessWidget {
             children: downloaded.take(4).map((chapter) {
               return ActionChip(
                 key: Key('offline_chapter_shortcut_${chapter.chapterId}'),
-                avatar: const Icon(
+                avatar: Icon(
                   Icons.download_done_rounded,
                   size: 15,
-                  color: PorhiTheme.emerald600,
+                  color: PorhiTheme.indigo600,
                 ),
                 label: Text(
                   chapter.titleBangla,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                backgroundColor: Colors.white,
-                side: const BorderSide(color: Color(0xFFA7F3D0)),
+                backgroundColor: PorhiTheme.surface,
+                side: BorderSide(color: PorhiTheme.indigo200),
                 onPressed: () => onOpenSubject(chapter.subjectId),
               );
             }).toList(),

@@ -64,7 +64,7 @@ class RichContentView extends StatelessWidget {
 
     final defaultTextStyle =
         baseStyle ??
-        const TextStyle(fontSize: 15, height: 1.6, color: PorhiTheme.slate700);
+        TextStyle(fontSize: 15, height: 1.6, color: PorhiTheme.slate700);
 
     final tokens = parseRichTokens(raw);
     final children = <Widget>[];
@@ -182,7 +182,7 @@ class MarkdownBlockView extends StatelessWidget {
       return Container(
         margin: const EdgeInsets.only(top: 12, bottom: 10),
         padding: const EdgeInsets.only(bottom: 8),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(color: PorhiTheme.indigo50, width: 2),
           ),
@@ -190,7 +190,7 @@ class MarkdownBlockView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
@@ -229,7 +229,7 @@ class MarkdownBlockView extends StatelessWidget {
       return Container(
         margin: const EdgeInsets.only(top: 12, bottom: 8),
         padding: const EdgeInsets.only(bottom: 6),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: PorhiTheme.slate200)),
         ),
         child: LatexText(
@@ -294,7 +294,7 @@ class MarkdownBlockView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
         children: [
-          const Expanded(child: Divider(color: PorhiTheme.slate200)),
+          Expanded(child: Divider(color: PorhiTheme.slate200)),
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 10),
             width: 6,
@@ -304,7 +304,7 @@ class MarkdownBlockView extends StatelessWidget {
               shape: BoxShape.circle,
             ),
           ),
-          const Expanded(child: Divider(color: PorhiTheme.slate200)),
+          Expanded(child: Divider(color: PorhiTheme.slate200)),
         ],
       ),
     );
@@ -320,23 +320,23 @@ class MarkdownBlockView extends StatelessWidget {
     ) = switch (b.calloutKind) {
       CalloutKind.definition => (
         PorhiTheme.indigo50,
-        const Color(0xFFC7D2FE),
+        PorhiTheme.indigo200,
         PorhiTheme.indigo600,
         PorhiTheme.slate900,
         Icons.auto_awesome_rounded,
       ),
       CalloutKind.tip => (
-        const Color(0xFFFFFBEB),
-        const Color(0xFFFDE68A),
-        const Color(0xFFF59E0B),
-        const Color(0xFF451A03),
+        PorhiTheme.amber50,
+        PorhiTheme.amber200,
+        PorhiTheme.amber500,
+        PorhiTheme.amber800,
         Icons.lightbulb_rounded,
       ),
       CalloutKind.warning => (
-        const Color(0xFFFFF1F2),
-        const Color(0xFFFECDD3),
+        PorhiTheme.rose50,
+        PorhiTheme.rose200,
         PorhiTheme.rose600,
-        const Color(0xFF4C0519),
+        PorhiTheme.rose800,
         Icons.warning_amber_rounded,
       ),
       CalloutKind.normal => (
@@ -375,7 +375,7 @@ class MarkdownBlockView extends StatelessWidget {
                           color: accent,
                           borderRadius: BorderRadius.circular(7),
                         ),
-                        child: Icon(icon, size: 14, color: Colors.white),
+                        child: Icon(icon, size: 14, color: PorhiTheme.onBrand),
                       ),
                       const SizedBox(width: 10),
                     ],
@@ -412,7 +412,7 @@ class MarkdownBlockView extends StatelessWidget {
                       margin: const EdgeInsets.only(top: 8, right: 10),
                       width: 7,
                       height: 7,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: PorhiTheme.indigo600,
                         shape: BoxShape.circle,
                       ),
@@ -459,11 +459,11 @@ class MarkdownBlockView extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: PorhiTheme.indigo50,
                         borderRadius: BorderRadius.circular(6),
-                        border: Border.all(color: const Color(0xFFC7D2FE)),
+                        border: Border.all(color: PorhiTheme.indigo200),
                       ),
                       child: Text(
                         item.num,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: PorhiTheme.indigo700,
@@ -519,7 +519,7 @@ class MarkdownBlockView extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         child: SelectableText(
           b.code,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'monospace',
             fontSize: 13,
             color: PorhiTheme.slate100,
@@ -546,11 +546,11 @@ class MarkdownBlockView extends StatelessWidget {
         child: Table(
           defaultColumnWidth: const IntrinsicColumnWidth(),
           border: TableBorder.symmetric(
-            inside: const BorderSide(color: PorhiTheme.slate200, width: 0.75),
+            inside: BorderSide(color: PorhiTheme.slate200, width: 0.75),
           ),
           children: [
             TableRow(
-              decoration: const BoxDecoration(color: PorhiTheme.slate100),
+              decoration: BoxDecoration(color: PorhiTheme.slate100),
               children: b.headers
                   .map(
                     (h) => Padding(
@@ -574,7 +574,7 @@ class MarkdownBlockView extends StatelessWidget {
             for (var rIdx = 0; rIdx < b.rows.length; rIdx++)
               TableRow(
                 decoration: BoxDecoration(
-                  color: rIdx.isOdd ? PorhiTheme.slate50 : Colors.white,
+                  color: rIdx.isOdd ? PorhiTheme.slate50 : PorhiTheme.surface,
                 ),
                 children: List.generate(colCount, (cIdx) {
                   final cell = cIdx < b.rows[rIdx].length
@@ -728,7 +728,7 @@ class LatexText extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: PorhiTheme.indigo50,
                   borderRadius: BorderRadius.circular(5),
-                  border: Border.all(color: const Color(0xFFC7D2FE)),
+                  border: Border.all(color: PorhiTheme.indigo200),
                 ),
                 child: Text(
                   token.content,

@@ -42,17 +42,17 @@ class PracticeView extends GetView<PracticeController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -224,7 +224,7 @@ class _PracticeHeaderFilterCard extends StatelessWidget {
                         ? AppStrings.tr('প্রশ্ন ০ / ০', 'Question 0 / 0', lang)
                         : '${AppStrings.tr('প্রশ্ন ', 'Question ', lang)}${AppStrings.formatNumber(index, lang)} / ${AppStrings.formatNumber(total, lang)}',
                     key: const Key('practice_progress_text'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.slate900,
@@ -325,7 +325,7 @@ class _ModeTabButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
         decoration: BoxDecoration(
-          color: selected ? Colors.white : Colors.transparent,
+          color: selected ? PorhiTheme.surface : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           boxShadow: selected
               ? const <BoxShadow>[
@@ -371,13 +371,13 @@ class _FilterChipButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bg = selected
         ? (isRose ? PorhiTheme.rose600 : PorhiTheme.indigo600)
-        : (isRose ? const Color(0xFFFFF1F2) : PorhiTheme.slate100);
+        : (isRose ? PorhiTheme.rose50 : PorhiTheme.slate100);
     final fg = selected
-        ? Colors.white
+        ? PorhiTheme.onBrand
         : (isRose ? PorhiTheme.rose600 : PorhiTheme.slate700);
     final borderColor = selected
         ? bg
-        : (isRose ? const Color(0xFFFECDD3) : PorhiTheme.slate200);
+        : (isRose ? PorhiTheme.rose200 : PorhiTheme.slate200);
 
     return InkWell(
       onTap: onTap,
@@ -534,7 +534,7 @@ class _QuestionCardState extends State<_QuestionCard> {
                           ),
                           child: Text(
                             question.boardSource!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: PorhiTheme.slate700,
@@ -557,7 +557,7 @@ class _QuestionCardState extends State<_QuestionCard> {
                               ? Icons.bookmark_rounded
                               : Icons.bookmark_border_rounded,
                           color: isBookmarked
-                              ? const Color(0xFFD97706)
+                              ? PorhiTheme.amber600
                               : PorhiTheme.slate600,
                         ),
                       ),
@@ -566,7 +566,7 @@ class _QuestionCardState extends State<_QuestionCard> {
                         tooltip:
                             AppStrings.tr('ভুল রিপোর্ট', 'Report Error', lang),
                         onPressed: _openReportSheet,
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.flag_outlined,
                           color: PorhiTheme.rose600,
                         ),
@@ -579,7 +579,7 @@ class _QuestionCardState extends State<_QuestionCard> {
               RichContentView(
                 content: question.stem,
                 envConfig: controller.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                   height: 1.5,
@@ -646,17 +646,17 @@ class _DifficultyBadge extends StatelessWidget {
     if (normalized == 'EASY') {
       bg = PorhiTheme.emerald50;
       fg = PorhiTheme.emerald600;
-      border = const Color(0xFFA7F3D0);
+      border = PorhiTheme.emerald200;
       label = AppStrings.tr('সহজ', 'Easy', lang);
     } else if (normalized == 'HARD') {
-      bg = const Color(0xFFFFF1F2);
+      bg = PorhiTheme.rose50;
       fg = PorhiTheme.rose600;
-      border = const Color(0xFFFECDD3);
+      border = PorhiTheme.rose200;
       label = AppStrings.tr('কঠিন', 'Hard', lang);
     } else {
-      bg = const Color(0xFFFFFBEB);
-      fg = const Color(0xFF92400E);
-      border = const Color(0xFFFDE68A);
+      bg = PorhiTheme.amber50;
+      fg = PorhiTheme.amber800;
+      border = PorhiTheme.amber200;
       label = AppStrings.tr('মধ্যম', 'Medium', lang);
     }
 
@@ -707,7 +707,7 @@ class _McqOptionTile extends StatelessWidget {
             option.isCorrect == true;
 
     var borderColor = PorhiTheme.slate200;
-    var bgColor = Colors.white;
+    var bgColor = PorhiTheme.surface;
     IconData? trailingIcon;
     Color? trailingColor;
 
@@ -719,7 +719,7 @@ class _McqOptionTile extends StatelessWidget {
         trailingColor = PorhiTheme.emerald600;
       } else if (isChosen) {
         borderColor = PorhiTheme.rose600;
-        bgColor = const Color(0xFFFFF1F2);
+        bgColor = PorhiTheme.rose50;
         trailingIcon = Icons.cancel_rounded;
         trailingColor = PorhiTheme.rose600;
       }
@@ -754,7 +754,7 @@ class _McqOptionTile extends StatelessWidget {
               ),
               child: Text(
                 letter,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w800,
                   color: PorhiTheme.slate700,
@@ -766,7 +766,7 @@ class _McqOptionTile extends StatelessWidget {
               child: RichContentView(
                 content: option.text,
                 envConfig: envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 14,
                   color: PorhiTheme.slate900,
                 ),
@@ -804,7 +804,7 @@ class _PracticeSummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: PorhiTheme.indigo50,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFC7D2FE)),
+        border: Border.all(color: PorhiTheme.indigo200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -818,9 +818,9 @@ class _PracticeSummaryCard extends StatelessWidget {
                   color: PorhiTheme.indigo600,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.emoji_events_outlined,
-                  color: Colors.white,
+                  color: PorhiTheme.onBrand,
                 ),
               ),
               const SizedBox(width: 12),
@@ -834,7 +834,7 @@ class _PracticeSummaryCard extends StatelessWidget {
                         'Practice Session Summary',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -845,7 +845,7 @@ class _PracticeSummaryCard extends StatelessWidget {
                       lang == AppLanguage.bn
                           ? 'সঠিক: ${AppStrings.formatNumber(correct, lang)}টি • ভুল: ${AppStrings.formatNumber(wrong, lang)}টি • নির্ভুলতা: ${AppStrings.formatNumber(accuracy, lang)}%'
                           : 'Correct: $correct • Wrong: $wrong • Accuracy: $accuracy%',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                         color: PorhiTheme.slate700,
@@ -867,7 +867,7 @@ class _PracticeSummaryCard extends StatelessWidget {
                   onPressed: controller.retrySessionMistakes,
                   style: FilledButton.styleFrom(
                     backgroundColor: PorhiTheme.rose600,
-                    foregroundColor: Colors.white,
+                    foregroundColor: PorhiTheme.onBrand,
                   ),
                   icon: const Icon(Icons.refresh_rounded, size: 16),
                   label: Text(
@@ -930,7 +930,7 @@ class _NavigationRow extends StatelessWidget {
               onPressed: controller.nextQuestion,
               style: FilledButton.styleFrom(
                 backgroundColor: PorhiTheme.indigo600,
-                foregroundColor: Colors.white,
+                foregroundColor: PorhiTheme.onBrand,
               ),
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
               label: Text(
@@ -952,7 +952,7 @@ class _NavigationRow extends StatelessWidget {
               },
               style: FilledButton.styleFrom(
                 backgroundColor: PorhiTheme.emerald600,
-                foregroundColor: Colors.white,
+                foregroundColor: PorhiTheme.onBrand,
               ),
               icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
               label: Text(
@@ -979,10 +979,10 @@ class _StatusBanner extends StatelessWidget {
       key: const Key('practice_status_banner'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: isError ? const Color(0xFFFFF1F2) : PorhiTheme.emerald50,
+        color: isError ? PorhiTheme.rose50 : PorhiTheme.emerald50,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isError ? const Color(0xFFFECDD3) : const Color(0xFFA7F3D0),
+          color: isError ? PorhiTheme.rose200 : PorhiTheme.emerald200,
         ),
       ),
       child: Row(
@@ -1030,7 +1030,7 @@ class _ErrorStateCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.quiz_outlined,
               size: 44,
               color: PorhiTheme.slate400,
@@ -1039,7 +1039,7 @@ class _ErrorStateCard extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: PorhiTheme.slate700),
+              style: TextStyle(color: PorhiTheme.slate700),
             ),
             const SizedBox(height: 14),
             ElevatedButton.icon(
@@ -1075,7 +1075,7 @@ class _EmptyQuestionsCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.menu_book_outlined,
               size: 44,
               color: PorhiTheme.slate400,
@@ -1094,7 +1094,7 @@ class _EmptyQuestionsCard extends StatelessWidget {
                       lang,
                     ),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14.5,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate700,

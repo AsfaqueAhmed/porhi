@@ -1,26 +1,19 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:porhi/core/theme/porhi_palette.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum PorhiColorTheme {
-  evergreen,
-  indigo,
-  blue,
-  teal,
-  orange,
-  red,
-  golden,
-  monochrome,
-}
+export 'package:porhi/core/theme/porhi_palette.dart' show PorhiColorTheme;
 
+/// Holds the student's colour and light/dark choice and remembers it.
 class AppThemeController extends GetxController {
-  static const String _storageKey = 'porhi_color_theme';
+  static const String _colorKey = 'porhi_color_theme';
+  static const String _modeKey = 'porhi_theme_mode';
 
   final Rx<PorhiColorTheme> selected = PorhiColorTheme.evergreen.obs;
-  final RxBool isThemePickerOpen = false.obs;
+  final Rx<ThemeMode> mode = ThemeMode.light.obs;
 
   @override
   void onInit() {
@@ -31,81 +24,43 @@ class AppThemeController extends GetxController {
   Future<void> _restore() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final stored = prefs.getString(_storageKey);
-      selected.value = PorhiColorTheme.values.firstWhere(
-        (theme) => theme.name == stored,
-        orElse: () => PorhiColorTheme.evergreen,
+      selected.value = _colorFromStorage(prefs.getString(_colorKey));
+      mode.value = ThemeMode.values.firstWhere(
+        (mode) => mode.name == prefs.getString(_modeKey),
+        orElse: () => ThemeMode.light,
       );
     } catch (_) {
       selected.value = PorhiColorTheme.evergreen;
+      mode.value = ThemeMode.light;
     }
   }
+
+  /// Older versions had eight colours; move each to the closest one we keep.
+  static PorhiColorTheme _colorFromStorage(String? stored) => switch (stored) {
+    'indigo' => PorhiColorTheme.purple,
+    'red' || 'golden' => PorhiColorTheme.orange,
+    _ => PorhiColorTheme.values.firstWhere(
+      (theme) => theme.name == stored,
+      orElse: () => PorhiColorTheme.evergreen,
+    ),
+  };
 
   Future<void> select(PorhiColorTheme theme) async {
     selected.value = theme;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_storageKey, theme.name);
+    await prefs.setString(_colorKey, theme.name);
   }
 
-  ColorFilter? get colorFilter => isThemePickerOpen.value
-      ? null
-      : switch (selected.value) {
-          PorhiColorTheme.evergreen => null,
-          PorhiColorTheme.indigo => ColorFilter.matrix(_hueRotation(118)),
-          PorhiColorTheme.blue => ColorFilter.matrix(_hueRotation(52)),
-          PorhiColorTheme.teal => ColorFilter.matrix(_hueRotation(18)),
-          PorhiColorTheme.orange => ColorFilter.matrix(_hueRotation(225)),
-          PorhiColorTheme.red => ColorFilter.matrix(_hueRotation(190)),
-          PorhiColorTheme.golden => ColorFilter.matrix(_hueRotation(240)),
-          PorhiColorTheme.monochrome => const ColorFilter.matrix(<double>[
-            0.2126,
-            0.7152,
-            0.0722,
-            0,
-            0,
-            0.2126,
-            0.7152,
-            0.0722,
-            0,
-            0,
-            0.2126,
-            0.7152,
-            0.0722,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1,
-            0,
-          ]),
-        };
-
-  static List<double> _hueRotation(double degrees) {
-    final radians = degrees * math.pi / 180;
-    final cosValue = math.cos(radians);
-    final sinValue = math.sin(radians);
-    return <double>[
-      0.213 + cosValue * 0.787 - sinValue * 0.213,
-      0.715 - cosValue * 0.715 - sinValue * 0.715,
-      0.072 - cosValue * 0.072 + sinValue * 0.928,
-      0,
-      0,
-      0.213 - cosValue * 0.213 + sinValue * 0.143,
-      0.715 + cosValue * 0.285 + sinValue * 0.140,
-      0.072 - cosValue * 0.072 - sinValue * 0.283,
-      0,
-      0,
-      0.213 - cosValue * 0.213 - sinValue * 0.787,
-      0.715 - cosValue * 0.715 + sinValue * 0.715,
-      0.072 + cosValue * 0.928 + sinValue * 0.072,
-      0,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-    ];
+  Future<void> selectMode(ThemeMode value) async {
+    mode.value = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_modeKey, value.name);
   }
+
+  PorhiPalette paletteFor(Brightness platformBrightness) =>
+      PorhiPalette.of(selected.value, switch (mode.value) {
+        ThemeMode.light => Brightness.light,
+        ThemeMode.dark => Brightness.dark,
+        ThemeMode.system => platformBrightness,
+      });
 }

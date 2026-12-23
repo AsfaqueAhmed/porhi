@@ -22,7 +22,7 @@ class OnboardingView extends GetView<OnboardingController> {
               'Profile Setup',
               controller.language.value,
             ),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
               color: PorhiTheme.slate900,
@@ -74,7 +74,7 @@ class OnboardingView extends GetView<OnboardingController> {
                               ),
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFFC7D2FE),
+                                color: PorhiTheme.onHeroMuted,
                                 height: 1.4,
                               ),
                             ),
@@ -100,7 +100,7 @@ class OnboardingView extends GetView<OnboardingController> {
                         ),
                         child: Row(
                           children: <Widget>[
-                            const Icon(
+                            Icon(
                               Icons.error_outline_rounded,
                               size: 18,
                               color: PorhiTheme.rose600,
@@ -109,7 +109,7 @@ class OnboardingView extends GetView<OnboardingController> {
                             Expanded(
                               child: Text(
                                 err,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: PorhiTheme.rose600,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -122,7 +122,7 @@ class OnboardingView extends GetView<OnboardingController> {
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: PorhiTheme.surface,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: PorhiTheme.slate200),
                         boxShadow: PorhiTheme.subtleShadow,
@@ -143,7 +143,7 @@ class OnboardingView extends GetView<OnboardingController> {
                                   'Full Name',
                                   lang,
                                 ),
-                                prefixIcon: const Icon(
+                                prefixIcon: Icon(
                                   Icons.person_outline_rounded,
                                   color: PorhiTheme.indigo600,
                                 ),
@@ -168,7 +168,7 @@ class OnboardingView extends GetView<OnboardingController> {
                                     'Select Track',
                                     lang,
                                   ),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
                                     color: PorhiTheme.slate900,
@@ -195,7 +195,7 @@ class OnboardingView extends GetView<OnboardingController> {
                                   'Education Board (Optional)',
                                   lang,
                                 ),
-                                prefixIcon: const Icon(
+                                prefixIcon: Icon(
                                   Icons.account_balance_outlined,
                                   color: PorhiTheme.indigo600,
                                 ),
@@ -219,7 +219,7 @@ class OnboardingView extends GetView<OnboardingController> {
                                     'Daily Study Goal',
                                     lang,
                                   ),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
                                     color: PorhiTheme.slate900,
@@ -243,7 +243,7 @@ class OnboardingView extends GetView<OnboardingController> {
                               children: <Widget>[
                                 Text(
                                   AppStrings.t('common.language', lang),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
                                     color: PorhiTheme.slate900,
@@ -287,12 +287,12 @@ class OnboardingView extends GetView<OnboardingController> {
                         ),
                         onPressed: loading ? null : controller.submit,
                         child: loading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 20,
                                 height: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Colors.white,
+                                  color: PorhiTheme.onBrand,
                                 ),
                               )
                             : Text(AppStrings.t('action.continue', lang)),

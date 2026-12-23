@@ -292,11 +292,11 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
       margin: const EdgeInsets.symmetric(vertical: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [PorhiTheme.indigo50, Colors.white, Color(0xFFF0F9FF)],
+        gradient: LinearGradient(
+          colors: [PorhiTheme.indigo50, PorhiTheme.surface, PorhiTheme.sky50],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFC7D2FE)),
+        border: Border.all(color: PorhiTheme.indigo200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -310,10 +310,10 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                   color: PorhiTheme.indigo600,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.headphones_rounded,
                   size: 18,
-                  color: Colors.white,
+                  color: PorhiTheme.onBrand,
                 ),
               ),
               const SizedBox(width: 10),
@@ -321,7 +321,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'অডিও লেসন ও ভয়েস পাঠ',
                       style: TextStyle(
                         fontSize: 13,
@@ -333,7 +333,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                       _hasAudioUrl
                           ? 'রেকর্ডেড অডিও ক্লিপ অথবা ভয়েস রিডার চালু করে শুনুন'
                           : 'ভয়েস রিডার দিয়ে পাঠের সারাংশ শুনুন',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         color: PorhiTheme.slate600,
                       ),
@@ -359,7 +359,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: selected ? PorhiTheme.indigo600 : Colors.white,
+                    color: selected ? PorhiTheme.indigo600 : PorhiTheme.surface,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color:
@@ -371,7 +371,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
-                      color: selected ? Colors.white : PorhiTheme.slate700,
+                      color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
                     ),
                   ),
                 ),
@@ -386,7 +386,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                   onPressed: _toggleAudioFile,
                   style: FilledButton.styleFrom(
                     backgroundColor: PorhiTheme.indigo600,
-                    foregroundColor: Colors.white,
+                    foregroundColor: PorhiTheme.onBrand,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
                       vertical: 8,
@@ -412,7 +412,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                 const SizedBox(width: 8),
                 Text(
                   formatMediaClock(_position),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.slate600,
@@ -430,7 +430,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                 ),
                 Text(
                   formatMediaClock(_duration),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.slate600,
@@ -444,9 +444,9 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
             onPressed: _toggleVoiceNarration,
             style: OutlinedButton.styleFrom(
               backgroundColor:
-                  _isSpeaking ? const Color(0xFFFFFBEB) : Colors.white,
+                  _isSpeaking ? PorhiTheme.amber50 : PorhiTheme.surface,
               foregroundColor:
-                  _isSpeaking ? const Color(0xFF92400E) : PorhiTheme.slate700,
+                  _isSpeaking ? PorhiTheme.amber800 : PorhiTheme.slate700,
               side: BorderSide(
                 color: _isSpeaking
                     ? const Color(0xFFFBBF24)

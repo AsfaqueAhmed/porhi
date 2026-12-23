@@ -221,11 +221,11 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
       margin: const EdgeInsets.symmetric(vertical: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [PorhiTheme.indigo50, Colors.white, Color(0xFFF0F9FF)],
+        gradient: LinearGradient(
+          colors: [PorhiTheme.indigo50, PorhiTheme.surface, PorhiTheme.sky50],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFC7D2FE)),
+        border: Border.all(color: PorhiTheme.indigo200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -239,10 +239,10 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                   color: PorhiTheme.indigo600,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.volume_up_rounded,
                   size: 16,
-                  color: Colors.white,
+                  color: PorhiTheme.onBrand,
                 ),
               ),
               const SizedBox(width: 8),
@@ -251,7 +251,7 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                   displayTitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.slate900,
@@ -267,7 +267,7 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                 ),
                 child: Text(
                   '${formatMediaDuration(_position)} / ${formatMediaDuration(_duration)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.indigo700,
@@ -284,7 +284,7 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                 tooltip: _isPlaying ? 'থামান' : 'শুনুন',
                 style: IconButton.styleFrom(
                   backgroundColor: PorhiTheme.indigo600,
-                  foregroundColor: Colors.white,
+                  foregroundColor: PorhiTheme.onBrand,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -313,7 +313,7 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
             ],
           ),
           if (_hasError)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 4),
               child: Text(
                 'অডিও লোড করা যায়নি',

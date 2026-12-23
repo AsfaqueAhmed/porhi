@@ -37,17 +37,17 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -92,7 +92,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.cloud_off_rounded,
                     size: 48,
                     color: PorhiTheme.slate400,
@@ -101,7 +101,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: PorhiTheme.slate700),
+                    style: TextStyle(color: PorhiTheme.slate700),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -132,13 +132,13 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                   ),
                   decoration: BoxDecoration(
                     color: isStatusErr
-                        ? const Color(0xFFFFF1F2)
+                        ? PorhiTheme.rose50
                         : PorhiTheme.emerald50,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isStatusErr
-                          ? const Color(0xFFFECDD3)
-                          : const Color(0xFFA7F3D0),
+                          ? PorhiTheme.rose200
+                          : PorhiTheme.emerald200,
                     ),
                   ),
                   child: Row(
@@ -198,7 +198,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
               const SizedBox(height: 14),
               Row(
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.layers_outlined,
                     size: 16,
                     color: PorhiTheme.indigo600,
@@ -211,7 +211,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                           : '$totalCount Chapters • ${controller.totalTopics} Topics',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: PorhiTheme.slate700,
@@ -227,7 +227,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                   child: Center(
                     child: Text(
                       AppStrings.t('common.noData', lang),
-                      style: const TextStyle(color: PorhiTheme.slate600),
+                      style: TextStyle(color: PorhiTheme.slate600),
                     ),
                   ),
                 )
@@ -386,7 +386,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.white,
+      backgroundColor: PorhiTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -399,17 +399,14 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
             children: <Widget>[
               Row(
                 children: <Widget>[
-                  const Icon(
-                    Icons.offline_pin_rounded,
-                    color: PorhiTheme.emerald600,
-                  ),
+                  Icon(Icons.offline_pin_rounded, color: PorhiTheme.emerald600),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       topic.titleBangla,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -427,7 +424,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                 lang == AppLanguage.bn
                     ? 'অফলাইন সংরক্ষিত: ${AppStrings.formatNumber(matchingLessons.length, lang)}টি লেসন • ${AppStrings.formatNumber(matchingQuestions.length, lang)}টি প্রশ্ন'
                     : 'Saved Offline: ${matchingLessons.length} lessons • ${matchingQuestions.length} questions',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: PorhiTheme.emerald600,
@@ -437,7 +434,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                 const SizedBox(height: 12),
                 Text(
                   matchingLessons.first.titleBangla,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.slate900,
@@ -446,7 +443,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                 const SizedBox(height: 6),
                 Text(
                   matchingLessons.first.learningGoal,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: PorhiTheme.slate600,
                     height: 1.4,
@@ -511,7 +508,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
                 'Chapter & Topic Syllabus',
                 language,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
                 color: PorhiTheme.slate900,
@@ -539,7 +536,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: PorhiTheme.indigo700,
@@ -549,7 +546,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
                       const SizedBox(width: 8),
                       Text(
                         '$completedStr/$totalStr ($pctStr%)',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.indigo700,
@@ -563,8 +560,8 @@ class _CurriculumHeaderCard extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: (progressPercent / 100).clamp(0.0, 1.0),
                       minHeight: 6,
-                      backgroundColor: Colors.white,
-                      valueColor: const AlwaysStoppedAnimation<Color>(
+                      backgroundColor: PorhiTheme.surface,
+                      valueColor: AlwaysStoppedAnimation<Color>(
                         PorhiTheme.indigo600,
                       ),
                     ),
@@ -581,7 +578,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
                   key: const Key('full_subject_exam_btn'),
                   onPressed: onOpenSubjectExam,
                   style: FilledButton.styleFrom(
-                    backgroundColor: PorhiTheme.slate900,
+                    backgroundColor: PorhiTheme.inkPanel,
                     foregroundColor: Colors.white,
                   ),
                   icon: const Icon(
@@ -602,9 +599,9 @@ class _CurriculumHeaderCard extends StatelessWidget {
                   key: const Key('board_archive_btn'),
                   onPressed: onOpenBoardArchive,
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: PorhiTheme.emerald50,
-                    foregroundColor: PorhiTheme.emerald600,
-                    side: const BorderSide(color: Color(0xFFA7F3D0)),
+                    backgroundColor: PorhiTheme.indigo50,
+                    foregroundColor: PorhiTheme.indigo600,
+                    side: BorderSide(color: PorhiTheme.indigo200),
                   ),
                   icon: const Icon(Icons.account_balance_outlined, size: 16),
                   label: Text(
@@ -700,11 +697,12 @@ class _TopicFilterChip extends StatelessWidget {
       label: Text(label),
       selected: selected,
       selectedColor: PorhiTheme.indigo600,
-      backgroundColor: Colors.white,
+      checkmarkColor: PorhiTheme.onBrand,
+      backgroundColor: PorhiTheme.surface,
       labelStyle: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w700,
-        color: selected ? Colors.white : PorhiTheme.slate700,
+        color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
       ),
       onSelected: (_) => onTap(),
     );

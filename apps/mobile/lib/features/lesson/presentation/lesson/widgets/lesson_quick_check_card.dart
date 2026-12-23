@@ -55,7 +55,7 @@ class LessonQuickCheckCard extends StatelessWidget {
       key: const Key('lesson_quick_check_card'),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: Color(0xFFC7D2FE)),
+        side: BorderSide(color: PorhiTheme.indigo200),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -71,7 +71,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                     color: PorhiTheme.indigo50,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.fact_check_outlined,
                     size: 18,
                     color: PorhiTheme.indigo600,
@@ -88,7 +88,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           'Lesson Quick Check • MCQ Practice',
                           language,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.slate900,
@@ -100,7 +100,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           'Select the right option to test your understanding',
                           language,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           color: PorhiTheme.slate600,
                         ),
@@ -121,7 +121,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                     ),
                     child: Text(
                       '${AppStrings.formatNumber(questionIndex + 1, language)}/${AppStrings.formatNumber(totalQuestions, language)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: PorhiTheme.indigo700,
@@ -135,7 +135,7 @@ class LessonQuickCheckCard extends StatelessWidget {
             RichContentView(
               content: question.stem,
               envConfig: envConfig,
-              baseStyle: const TextStyle(
+              baseStyle: TextStyle(
                 fontSize: 14.5,
                 fontWeight: FontWeight.w700,
                 height: 1.5,
@@ -163,12 +163,12 @@ class LessonQuickCheckCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: submitResult!.isCorrect
                       ? PorhiTheme.emerald50
-                      : const Color(0xFFFFF1F2),
+                      : PorhiTheme.rose50,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: submitResult!.isCorrect
-                        ? const Color(0xFFA7F3D0)
-                        : const Color(0xFFFECDD3),
+                        ? PorhiTheme.emerald200
+                        : PorhiTheme.rose200,
                   ),
                 ),
                 child: Column(
@@ -218,10 +218,10 @@ class LessonQuickCheckCard extends StatelessWidget {
                           'Saved offline — will sync when online.',
                           language,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF92400E),
+                          color: PorhiTheme.amber800,
                         ),
                       ),
                     ],
@@ -230,7 +230,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                       RichContentView(
                         content: directAnswer,
                         envConfig: envConfig,
-                        baseStyle: const TextStyle(
+                        baseStyle: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: PorhiTheme.slate900,
@@ -242,7 +242,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                       RichContentView(
                         content: coreConcept,
                         envConfig: envConfig,
-                        baseStyle: const TextStyle(
+                        baseStyle: TextStyle(
                           fontSize: 12.5,
                           color: PorhiTheme.slate700,
                         ),
@@ -295,7 +295,7 @@ class LessonQuickCheckCard extends StatelessWidget {
       key: const Key('lesson_quick_check_card'),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: Color(0xFFC7D2FE)),
+        side: BorderSide(color: PorhiTheme.indigo200),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -333,7 +333,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           'Lesson Quick Check • Results',
                           language,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.slate900,
@@ -345,7 +345,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           'All multiple-choice (MCQ) questions completed',
                           language,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           color: PorhiTheme.slate600,
                         ),
@@ -364,8 +364,8 @@ class LessonQuickCheckCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: isPerfect
-                      ? const Color(0xFFA7F3D0)
-                      : const Color(0xFFC7D2FE),
+                      ? PorhiTheme.emerald200
+                      : PorhiTheme.indigo200,
                 ),
               ),
               child: Column(
@@ -407,7 +407,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                       language,
                     ),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: PorhiTheme.slate700,
@@ -424,7 +424,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                 language,
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate800,
@@ -437,7 +437,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                 onPressed: onRestart,
                 style: FilledButton.styleFrom(
                   backgroundColor: PorhiTheme.indigo600,
-                  foregroundColor: Colors.white,
+                  foregroundColor: PorhiTheme.onBrand,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
                     vertical: 10,
@@ -477,7 +477,7 @@ class LessonQuickCheckCard extends StatelessWidget {
         (correctId != null && option.id == correctId) || option.isCorrect == true;
 
     Color borderColor = PorhiTheme.slate200;
-    Color bgColor = Colors.white;
+    Color bgColor = PorhiTheme.surface;
     IconData? trailingIcon;
     Color? trailingColor;
 
@@ -489,7 +489,7 @@ class LessonQuickCheckCard extends StatelessWidget {
         trailingColor = PorhiTheme.emerald600;
       } else if (isChosen) {
         borderColor = PorhiTheme.rose600;
-        bgColor = const Color(0xFFFFF1F2);
+        bgColor = PorhiTheme.rose50;
         trailingIcon = Icons.cancel_rounded;
         trailingColor = PorhiTheme.rose600;
       }
@@ -521,7 +521,7 @@ class LessonQuickCheckCard extends StatelessWidget {
               ),
               child: Text(
                 letter,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: PorhiTheme.slate700,
@@ -533,7 +533,7 @@ class LessonQuickCheckCard extends StatelessWidget {
               child: RichContentView(
                 content: option.text,
                 envConfig: envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13.5,
                   color: PorhiTheme.slate900,
                 ),

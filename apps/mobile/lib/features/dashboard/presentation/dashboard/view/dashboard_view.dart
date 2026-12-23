@@ -36,7 +36,7 @@ class DashboardView extends GetView<DashboardController> {
                 child: Text(
                   AppStrings.appName(lang),
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.indigo800,
@@ -51,17 +51,17 @@ class DashboardView extends GetView<DashboardController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -121,7 +121,7 @@ class DashboardView extends GetView<DashboardController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.cloud_off_rounded,
                     size: 48,
                     color: PorhiTheme.slate400,
@@ -130,7 +130,7 @@ class DashboardView extends GetView<DashboardController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: PorhiTheme.slate700),
+                    style: TextStyle(color: PorhiTheme.slate700),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -255,10 +255,8 @@ class _SyncStatusBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isError ? const Color(0xFFFFF1F2) : PorhiTheme.emerald50;
-    final borderColor = isError
-        ? const Color(0xFFFECDD3)
-        : const Color(0xFFA7F3D0);
+    final bgColor = isError ? PorhiTheme.rose50 : PorhiTheme.emerald50;
+    final borderColor = isError ? PorhiTheme.rose200 : PorhiTheme.emerald200;
     final iconColor = isError ? PorhiTheme.rose600 : PorhiTheme.emerald600;
     final textColor = isError ? PorhiTheme.rose600 : PorhiTheme.slate900;
     final icon = isError
@@ -311,7 +309,7 @@ class _ContinueLearningCard extends StatelessWidget {
     final topic = lastStudiedTopic;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: PorhiTheme.slate200),
         boxShadow: PorhiTheme.cardShadow,
@@ -332,7 +330,7 @@ class _ContinueLearningCard extends StatelessWidget {
                         color: PorhiTheme.indigo50,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.play_arrow_rounded,
                         size: 19,
                         color: PorhiTheme.indigo600,
@@ -354,7 +352,7 @@ class _ContinueLearningCard extends StatelessWidget {
                               ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: PorhiTheme.indigo600,
@@ -373,20 +371,20 @@ class _ContinueLearningCard extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: PorhiTheme.emerald50,
+                      color: PorhiTheme.indigo50,
                       borderRadius: BorderRadius.circular(999),
                       border: Border.all(
-                        color: PorhiTheme.emerald600.withValues(alpha: 0.2),
+                        color: PorhiTheme.indigo600.withValues(alpha: 0.2),
                       ),
                     ),
                     child: Text(
                       topic.chapterTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: PorhiTheme.emerald600,
+                        color: PorhiTheme.indigo600,
                       ),
                     ),
                   ),
@@ -402,7 +400,7 @@ class _ContinueLearningCard extends StatelessWidget {
                   'Pick a chapter from your curriculum',
                   lang,
                 ),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w900,
               letterSpacing: -0.45,
@@ -417,7 +415,7 @@ class _ContinueLearningCard extends StatelessWidget {
               'Master this topic with interactive lessons, examples, and 6-layer breakdowns.',
               lang,
             ),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               color: PorhiTheme.slate600,
               height: 1.4,
@@ -462,6 +460,7 @@ class _ContinueLearningCard extends StatelessWidget {
               style: TextButton.styleFrom(
                 foregroundColor: PorhiTheme.slate600,
                 textStyle: const TextStyle(
+                  fontFamily: PorhiTheme.fontFamily,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -486,9 +485,9 @@ class _RevisionDueCard extends StatelessWidget {
     final countText = AppStrings.formatNumber(dueMistakes.length, lang);
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: PorhiTheme.amber50,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFFDE68A), width: 1.2),
+        border: Border.all(color: PorhiTheme.amber200, width: 1.2),
         boxShadow: PorhiTheme.subtleShadow,
       ),
       padding: const EdgeInsets.all(18),
@@ -504,13 +503,13 @@ class _RevisionDueCard extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFDE68A),
+                        color: PorhiTheme.amber200,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.schedule_rounded,
                         size: 20,
-                        color: Color(0xFFD97706),
+                        color: PorhiTheme.amber600,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -523,10 +522,10 @@ class _RevisionDueCard extends StatelessWidget {
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF78350F),
+                          color: PorhiTheme.amber800,
                         ),
                       ),
                     ),
@@ -540,7 +539,7 @@ class _RevisionDueCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFDE68A),
+                  color: PorhiTheme.amber200,
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -549,10 +548,10 @@ class _RevisionDueCard extends StatelessWidget {
                       : '$countText due',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF92400E),
+                    color: PorhiTheme.amber800,
                   ),
                 ),
               ),
@@ -564,13 +563,13 @@ class _RevisionDueCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: PorhiTheme.surface,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFFDE68A)),
+                border: Border.all(color: PorhiTheme.amber200),
               ),
               child: Row(
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.check_circle_rounded,
                     color: PorhiTheme.emerald600,
                     size: 20,
@@ -583,7 +582,7 @@ class _RevisionDueCard extends StatelessWidget {
                         'All caught up! No pending mistakes.',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: PorhiTheme.emerald600,
@@ -601,9 +600,9 @@ class _RevisionDueCard extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: 8),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: PorhiTheme.surface,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFFDE68A)),
+                      border: Border.all(color: PorhiTheme.amber200),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -614,7 +613,7 @@ class _RevisionDueCard extends StatelessWidget {
                               : mistake.topicTitle,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                             color: PorhiTheme.slate900,
@@ -625,10 +624,10 @@ class _RevisionDueCard extends StatelessWidget {
                           '${mistake.topicTitle} • ${mistake.chapterTitle}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFFB45309),
+                            color: PorhiTheme.amber600,
                           ),
                         ),
                       ],
@@ -665,7 +664,7 @@ class _PlannerAndHubCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: PorhiTheme.slate200),
         boxShadow: PorhiTheme.cardShadow,
@@ -682,7 +681,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                   color: PorhiTheme.indigo50,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.menu_book_rounded,
                   size: 20,
                   color: PorhiTheme.indigo600,
@@ -694,7 +693,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                   AppStrings.tr('কুইক স্টাডি হাব', 'Quick Study Hub', lang),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.slate900,
@@ -708,9 +707,9 @@ class _PlannerAndHubCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEB),
+              color: PorhiTheme.amber50,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFFFDE68A)),
+              border: Border.all(color: PorhiTheme.amber200),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -723,10 +722,10 @@ class _PlannerAndHubCard extends StatelessWidget {
                         '${AppStrings.tr('আজকের স্টাডি রুটিন', "Today's Study Plan", lang)} (${AppStrings.formatNumber(dueCount, lang)})',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF78350F),
+                          color: PorhiTheme.amber800,
                         ),
                       ),
                     ),
@@ -737,7 +736,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                         AppStrings.tr('প্ল্যানার দেখো', 'Open Planner', lang),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: PorhiTheme.indigo600,
@@ -756,7 +755,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                       ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.slate900,
@@ -780,7 +779,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.bookmark_rounded,
                       size: 18,
                       color: PorhiTheme.indigo600,
@@ -791,7 +790,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                         bookmarks.first.titleBangla,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: PorhiTheme.indigo700,
@@ -799,7 +798,7 @@ class _PlannerAndHubCard extends StatelessWidget {
                       ),
                     ),
                     if (onOpenBookmark != null)
-                      const Icon(
+                      Icon(
                         Icons.chevron_right_rounded,
                         size: 18,
                         color: PorhiTheme.slate400,
@@ -828,7 +827,7 @@ class _PlannerAndHubCard extends StatelessWidget {
               Expanded(
                 child: _HubActionTile(
                   icon: Icons.search_rounded,
-                  iconColor: PorhiTheme.emerald600,
+                  iconColor: PorhiTheme.indigo600,
                   label: AppStrings.tr('দ্রুত অনুসন্ধান', 'Quick Search', lang),
                   onTap: onOpenSearch,
                 ),
@@ -841,7 +840,7 @@ class _PlannerAndHubCard extends StatelessWidget {
               Expanded(
                 child: _HubActionTile(
                   icon: Icons.bar_chart_rounded,
-                  iconColor: PorhiTheme.emerald600,
+                  iconColor: PorhiTheme.indigo600,
                   label: AppStrings.tr(
                     'দুর্বলতা ও প্রগ্রেস',
                     'Progress & Weaknesses',
@@ -854,7 +853,7 @@ class _PlannerAndHubCard extends StatelessWidget {
               Expanded(
                 child: _HubActionTile(
                   icon: Icons.calendar_today_rounded,
-                  iconColor: const Color(0xFFD97706),
+                  iconColor: PorhiTheme.amber600,
                   label: AppStrings.tr(
                     'স্টাডি প্ল্যানার',
                     'Study Planner',
@@ -912,7 +911,7 @@ class _HubActionTile extends StatelessWidget {
               label,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate900,

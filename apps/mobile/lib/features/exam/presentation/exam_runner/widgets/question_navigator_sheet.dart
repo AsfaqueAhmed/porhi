@@ -34,7 +34,7 @@ class QuestionNavigatorSheet extends StatelessWidget {
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: PorhiTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -70,7 +70,7 @@ class QuestionNavigatorSheet extends StatelessWidget {
                     'Question Navigator ($answeredCount/${questions.length})',
                     language,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.slate900,
@@ -93,7 +93,7 @@ class QuestionNavigatorSheet extends StatelessWidget {
                 label: AppStrings.tr('উত্তরিত', 'Answered', language),
               ),
               _LegendDot(
-                color: const Color(0xFFD97706),
+                color: PorhiTheme.amber600,
                 label: AppStrings.tr('ফ্ল্যাগড', 'Flagged', language),
               ),
               _LegendDot(
@@ -125,10 +125,10 @@ class QuestionNavigatorSheet extends StatelessWidget {
                   final border = isCurrent
                       ? PorhiTheme.indigo600
                       : (isFlagged
-                          ? const Color(0xFFF59E0B)
-                          : (isAnswered
-                              ? PorhiTheme.emerald600
-                              : PorhiTheme.slate200));
+                            ? PorhiTheme.amber500
+                            : (isAnswered
+                                  ? PorhiTheme.emerald600
+                                  : PorhiTheme.slate200));
 
                   return InkWell(
                     key: Key('exam_palette_q_$idx'),
@@ -160,13 +160,13 @@ class QuestionNavigatorSheet extends StatelessWidget {
                             ),
                           ),
                           if (isFlagged)
-                            const Positioned(
+                            Positioned(
                               top: 3,
                               right: 3,
                               child: Icon(
                                 Icons.flag_rounded,
                                 size: 11,
-                                color: Color(0xFFD97706),
+                                color: PorhiTheme.amber600,
                               ),
                             ),
                         ],
@@ -202,7 +202,7 @@ class _LegendDot extends StatelessWidget {
         const SizedBox(width: 5),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w600,
             color: PorhiTheme.slate600,

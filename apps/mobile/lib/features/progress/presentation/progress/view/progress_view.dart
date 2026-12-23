@@ -41,17 +41,17 @@ class ProgressView extends GetView<ProgressController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -80,7 +80,7 @@ class ProgressView extends GetView<ProgressController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.bar_chart_rounded,
                     size: 48,
                     color: PorhiTheme.slate400,
@@ -89,7 +89,7 @@ class ProgressView extends GetView<ProgressController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       color: PorhiTheme.slate700,
                     ),
@@ -221,7 +221,7 @@ class _KpiSummaryGrid extends StatelessWidget {
           lang,
         ),
         icon: Icons.local_fire_department_rounded,
-        color: const Color(0xFFD97706),
+        color: PorhiTheme.amber600,
       ),
       (
         label: AppStrings.tr('মোট পরীক্ষা / গড়', 'Tests / Avg', lang),
@@ -273,7 +273,7 @@ class _KpiSummaryGrid extends StatelessWidget {
                         item.value,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.slate900,
@@ -284,7 +284,7 @@ class _KpiSummaryGrid extends StatelessWidget {
                         item.label,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: PorhiTheme.slate600,
@@ -325,7 +325,7 @@ class _ScoreTrendCard extends StatelessWidget {
           children: <Widget>[
             Text(
               AppStrings.tr('পরীক্ষার স্কোর ট্রেন্ড', 'Exam Score Trend', lang),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate900,
@@ -370,7 +370,7 @@ class _ScoreTrendCard extends StatelessWidget {
                       lang,
                     ),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       color: PorhiTheme.slate600,
                     ),
@@ -400,7 +400,7 @@ class _ScoreTrendCard extends StatelessWidget {
                     ),
                     borderData: FlBorderData(
                       show: true,
-                      border: const Border(
+                      border: Border(
                         left: BorderSide(color: PorhiTheme.slate200),
                         bottom: BorderSide(color: PorhiTheme.slate200),
                       ),
@@ -420,7 +420,7 @@ class _ScoreTrendCard extends StatelessWidget {
                           getTitlesWidget: (value, meta) {
                             return Text(
                               '${AppStrings.formatNumber(value.toInt(), lang)}%',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 10,
                                 color: PorhiTheme.slate600,
                               ),
@@ -442,7 +442,7 @@ class _ScoreTrendCard extends StatelessWidget {
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(
                                 AppStrings.formatNumber(idx + 1, lang),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 10,
                                   color: PorhiTheme.slate600,
                                 ),
@@ -518,7 +518,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                 'Weak Topics & Due Mistakes',
                 lang,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate900,
@@ -532,7 +532,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                   'No weak topics or due mistakes — great progress!',
                   lang,
                 ),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: PorhiTheme.slate600,
                 ),
@@ -556,7 +556,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                             children: <Widget>[
                               Text(
                                 topic.topicTitle,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 13,
                                   color: PorhiTheme.slate900,
@@ -569,7 +569,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                                   'Accuracy: ${topic.accuracy}% • Mistakes: ${topic.mistakeCount}',
                                   lang,
                                 ),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   color: PorhiTheme.slate600,
                                 ),
@@ -597,9 +597,9 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF1F2),
+                          color: PorhiTheme.rose50,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFFECDD3)),
+                          border: Border.all(color: PorhiTheme.rose200),
                         ),
                         child: Row(
                           children: <Widget>[
@@ -611,7 +611,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                                     mistake.stem,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 13,
                                       color: PorhiTheme.slate900,
@@ -620,7 +620,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                                   const SizedBox(height: 2),
                                   Text(
                                     mistake.topicTitle,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
                                       color: PorhiTheme.slate600,
                                     ),
@@ -675,7 +675,7 @@ class _BookmarksAndNotesCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     AppStrings.tr('বুকমার্ক ও নোটস', 'Bookmarks & Notes', lang),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.slate900,
@@ -688,7 +688,7 @@ class _BookmarksAndNotesCard extends StatelessWidget {
                     'Notes: $notesCount',
                     lang,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.indigo700,
@@ -704,7 +704,7 @@ class _BookmarksAndNotesCard extends StatelessWidget {
                   'No bookmarks saved yet.',
                   lang,
                 ),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: PorhiTheme.slate600,
                 ),
@@ -716,7 +716,7 @@ class _BookmarksAndNotesCard extends StatelessWidget {
                     (bookmark) => ListTile(
                       contentPadding: EdgeInsets.zero,
                       dense: true,
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.bookmark_rounded,
                         color: PorhiTheme.indigo600,
                         size: 20,
@@ -772,7 +772,7 @@ class _ContentReportsCard extends StatelessWidget {
                 'My Content Reports',
                 lang,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate900,
@@ -786,7 +786,7 @@ class _ContentReportsCard extends StatelessWidget {
                   'You have not submitted any content reports yet.',
                   lang,
                 ),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   color: PorhiTheme.slate600,
                 ),
@@ -812,7 +812,7 @@ class _ContentReportsCard extends StatelessWidget {
                                 lang == AppLanguage.bn
                                     ? report.category.labelBn
                                     : report.category.labelEn,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: PorhiTheme.slate900,
@@ -825,7 +825,7 @@ class _ContentReportsCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           report.description,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             color: PorhiTheme.slate700,
                           ),
@@ -841,7 +841,7 @@ class _ContentReportsCard extends StatelessWidget {
                               'Resolution: ${report.resolutionNote}',
                               lang,
                             ),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: PorhiTheme.emerald600,
@@ -872,7 +872,7 @@ class _ReportStatusBadge extends StatelessWidget {
       'RESOLVED' => (PorhiTheme.emerald50, PorhiTheme.emerald600),
       'IN_REVIEW' => (PorhiTheme.indigo50, PorhiTheme.indigo700),
       'DISMISSED' => (PorhiTheme.slate100, PorhiTheme.slate600),
-      _ => (const Color(0xFFFEF3C7), const Color(0xFF92400E)),
+      _ => (PorhiTheme.amber100, PorhiTheme.amber800),
     };
 
     return Container(
@@ -909,7 +909,7 @@ class _GuardianShareLinksCard extends StatelessWidget {
                 'Guardian & Teacher Share Links',
                 lang,
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate900,
@@ -987,7 +987,7 @@ class _GuardianShareLinksCard extends StatelessWidget {
                     'No guardian share links created yet.',
                     lang,
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: PorhiTheme.slate600,
                   ),
@@ -1020,7 +1020,7 @@ class _GuardianShareLinksCard extends StatelessWidget {
                                 link.recipientLabel?.isNotEmpty == true
                                     ? '${link.audience} • ${link.recipientLabel}'
                                     : link.audience,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: PorhiTheme.slate900,
@@ -1034,7 +1034,7 @@ class _GuardianShareLinksCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           SelectableText(
                             fullUrl,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               color: PorhiTheme.indigo700,
                             ),
@@ -1066,14 +1066,14 @@ class _GuardianShareLinksCard extends StatelessWidget {
                                       ? null
                                       : () =>
                                             controller.revokeShareLink(link.id),
-                                  icon: const Icon(
+                                  icon: Icon(
                                     Icons.link_off_rounded,
                                     size: 15,
                                     color: PorhiTheme.rose600,
                                   ),
                                   label: Text(
                                     AppStrings.tr('বাতিল', 'Revoke', lang),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: PorhiTheme.rose600,
                                     ),
                                   ),
@@ -1102,10 +1102,10 @@ class _ProgressBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isError ? const Color(0xFFFFF1F2) : PorhiTheme.emerald50;
+    final bgColor = isError ? PorhiTheme.rose50 : PorhiTheme.emerald50;
     final borderColor = isError
-        ? const Color(0xFFFECDD3)
-        : const Color(0xFFA7F3D0);
+        ? PorhiTheme.rose200
+        : PorhiTheme.emerald200;
     final textColor = isError ? PorhiTheme.rose600 : PorhiTheme.slate900;
     final iconColor = isError ? PorhiTheme.rose600 : PorhiTheme.emerald600;
 

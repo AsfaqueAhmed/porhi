@@ -83,13 +83,13 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: PorhiTheme.slate200),
+        side: BorderSide(color: PorhiTheme.slate200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Material(
-            color: PorhiTheme.slate900,
+            color: PorhiTheme.inkPanel,
             child: InkWell(
               key: const Key('explanation_card_header_toggle'),
               onTap: () {
@@ -176,7 +176,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
               body: RichContentView(
                 content: exp.directAnswer,
                 envConfig: widget.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
                   height: 1.5,
@@ -195,7 +195,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
               body: RichContentView(
                 content: exp.coreConcept,
                 envConfig: widget.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13.5,
                   height: 1.55,
                   color: PorhiTheme.slate700,
@@ -213,7 +213,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
               body: RichContentView(
                 content: exp.stepDerivation,
                 envConfig: widget.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13.5,
                   height: 1.55,
                   color: PorhiTheme.slate900,
@@ -245,7 +245,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
                         children: <Widget>[
                           Text(
                             '${AppStrings.tr('অপশন ', 'Option ', lang)}${entry.key}:',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
                               color: PorhiTheme.rose600,
@@ -255,7 +255,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
                           RichContentView(
                             content: entry.value,
                             envConfig: widget.envConfig,
-                            baseStyle: const TextStyle(
+                            baseStyle: TextStyle(
                               fontSize: 12.5,
                               height: 1.45,
                               color: PorhiTheme.slate700,
@@ -284,7 +284,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
                 ),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.menu_book_rounded,
                       size: 16,
                       color: PorhiTheme.indigo600,
@@ -293,7 +293,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
                     Expanded(
                       child: Text(
                         _formatCitation(exp.textbookCitation!, lang),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
                           color: PorhiTheme.slate700,
@@ -317,11 +317,11 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
               body: RichContentView(
                 content: exp.proTipShortcut,
                 envConfig: widget.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   height: 1.5,
-                  color: Color(0xFF78350F),
+                  color: PorhiTheme.amber800,
                 ),
               ),
             ),
@@ -354,16 +354,16 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
   }) {
     final isOpen = _expanded[layerKey] ?? false;
     final headerBg = isHighlightedAmber
-        ? const Color(0xFFFFFBEB)
+        ? PorhiTheme.amber50
         : PorhiTheme.slate50;
     final bodyBg =
-        isHighlightedAmber ? const Color(0xFFFEF3C7).withAlpha(80) : Colors.white;
+        isHighlightedAmber ? PorhiTheme.amber100.withAlpha(80) : PorhiTheme.surface;
     final titleColor =
-        isHighlightedAmber ? const Color(0xFF78350F) : PorhiTheme.slate900;
+        isHighlightedAmber ? PorhiTheme.amber800 : PorhiTheme.slate900;
 
     return Container(
       decoration: showBottomBorder
-          ? const BoxDecoration(
+          ? BoxDecoration(
               border: Border(
                 bottom: BorderSide(color: PorhiTheme.slate100),
               ),
@@ -396,7 +396,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
                         : Icons.keyboard_arrow_down_rounded,
                     size: 20,
                     color: isHighlightedAmber
-                        ? const Color(0xFFD97706)
+                        ? PorhiTheme.amber600
                         : PorhiTheme.slate400,
                   ),
                 ],

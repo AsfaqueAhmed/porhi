@@ -178,10 +178,10 @@ class _BoardFilterPanel extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.verified_rounded,
                             size: 18,
-                            color: PorhiTheme.emerald600,
+                            color: PorhiTheme.indigo600,
                           ),
                           const SizedBox(width: 6),
                           Flexible(
@@ -191,7 +191,7 @@ class _BoardFilterPanel extends StatelessWidget {
                                 'Board & Year Filters',
                                 lang,
                               ),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800,
                                 color: PorhiTheme.slate900,
@@ -208,9 +208,9 @@ class _BoardFilterPanel extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: PorhiTheme.emerald50,
+                        color: PorhiTheme.indigo50,
                         borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: const Color(0xFFA7F3D0)),
+                        border: Border.all(color: PorhiTheme.indigo200),
                       ),
                       child: Text(
                         AppStrings.tr(
@@ -218,10 +218,10 @@ class _BoardFilterPanel extends StatelessWidget {
                           'Total: $totalBadgeCount',
                           lang,
                         ),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,
-                          color: PorhiTheme.emerald600,
+                          color: PorhiTheme.indigo600,
                         ),
                       ),
                     ),
@@ -253,7 +253,7 @@ class _BoardFilterPanel extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               AppStrings.tr('শিক্ষা বোর্ড', 'Education Board', lang),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate600,
@@ -268,7 +268,7 @@ class _BoardFilterPanel extends StatelessWidget {
                   key: const Key('board_chip_ALL'),
                   label: AppStrings.tr('সকল বোর্ড', 'All Boards', lang),
                   selected: selectedBoard == 'ALL',
-                  activeColor: PorhiTheme.emerald600,
+                  activeColor: PorhiTheme.indigo600,
                   onTap: () => controller.selectBoard('ALL'),
                 ),
                 for (final b in boards)
@@ -278,7 +278,7 @@ class _BoardFilterPanel extends StatelessWidget {
                         ? '${b.labelEnglish} (${b.count})'
                         : '${b.labelBangla} (${AppStrings.formatNumber(b.count, lang)})',
                     selected: selectedBoard == b.key.apiValue,
-                    activeColor: PorhiTheme.emerald600,
+                    activeColor: PorhiTheme.indigo600,
                     onTap: () => controller.selectBoard(b.key.apiValue),
                   ),
               ],
@@ -286,7 +286,7 @@ class _BoardFilterPanel extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               AppStrings.tr('পরীক্ষার বছর', 'Exam Year', lang),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate600,
@@ -324,7 +324,7 @@ class _BoardFilterPanel extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               AppStrings.tr('প্রোগ্রাম / বিভাগ', 'Program', lang),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate600,
@@ -433,8 +433,8 @@ class _BoardFilterPanel extends StatelessWidget {
                     ),
                   ),
                   selected: verifiedOnly,
-                  selectedColor: PorhiTheme.emerald50,
-                  checkmarkColor: PorhiTheme.emerald600,
+                  selectedColor: PorhiTheme.indigo50,
+                  checkmarkColor: PorhiTheme.indigo600,
                   onSelected: controller.toggleVerifiedOnly,
                 ),
               ],
@@ -481,7 +481,7 @@ class _FilterPill extends StatelessWidget {
           style: TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w700,
-            color: selected ? Colors.white : PorhiTheme.slate700,
+            color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
           ),
         ),
       ),
@@ -590,7 +590,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: <Widget>[
                                   if (q.isVerifiedBoard) ...<Widget>[
-                                    const Icon(
+                                    Icon(
                                       Icons.verified_rounded,
                                       size: 13,
                                       color: PorhiTheme.emerald600,
@@ -653,7 +653,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
                             visualDensity: VisualDensity.compact,
                             tooltip: AppStrings.tr('ভুল রিপোর্ট', 'Report', lang),
                             onPressed: _openReportSheet,
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.flag_outlined,
                               size: 19,
                               color: PorhiTheme.slate600,
@@ -672,7 +672,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
                 ].join(' › ')}',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
                   color: PorhiTheme.slate600,
@@ -682,7 +682,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
               RichContentView(
                 content: q.stem,
                 envConfig: controller.envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w600,
                   height: 1.5,
@@ -824,15 +824,15 @@ class _BoardMcqOptionTile extends StatelessWidget {
       if (isCorrect) {
         bg = PorhiTheme.emerald50;
         border = PorhiTheme.emerald600;
-        trailing = const Icon(
+        trailing = Icon(
           Icons.check_circle_rounded,
           size: 18,
           color: PorhiTheme.emerald600,
         );
       } else if (isChosen) {
-        bg = const Color(0xFFFFF1F2);
+        bg = PorhiTheme.rose50;
         border = PorhiTheme.rose600;
-        trailing = const Icon(
+        trailing = Icon(
           Icons.cancel_rounded,
           size: 18,
           color: PorhiTheme.rose600,
@@ -858,7 +858,7 @@ class _BoardMcqOptionTile extends StatelessWidget {
           children: <Widget>[
             Text(
               '$label.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: PorhiTheme.slate600,
@@ -869,7 +869,7 @@ class _BoardMcqOptionTile extends StatelessWidget {
               child: RichContentView(
                 content: option.text,
                 envConfig: envConfig,
-                baseStyle: const TextStyle(
+                baseStyle: TextStyle(
                   fontSize: 13.5,
                   height: 1.45,
                   color: PorhiTheme.slate900,
@@ -955,7 +955,7 @@ class _PaginationBar extends StatelessWidget {
             'Page $currentPage / $totalPages',
             lang,
           ),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,
             color: PorhiTheme.slate700,
@@ -985,7 +985,7 @@ class _BoardEmptyState extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.search_off_rounded,
               size: 40,
               color: PorhiTheme.slate400,
@@ -998,7 +998,7 @@ class _BoardEmptyState extends StatelessWidget {
                 lang,
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: PorhiTheme.slate900,
@@ -1029,7 +1029,7 @@ class _BoardErrorState extends StatelessWidget {
         padding: const EdgeInsets.all(18),
         child: Column(
           children: <Widget>[
-            const Icon(
+            Icon(
               Icons.cloud_off_rounded,
               size: 40,
               color: PorhiTheme.slate400,
@@ -1038,7 +1038,7 @@ class _BoardErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: PorhiTheme.slate700),
+              style: TextStyle(color: PorhiTheme.slate700),
             ),
             const SizedBox(height: 12),
             ElevatedButton.icon(
@@ -1064,18 +1064,18 @@ class _InlineErrorBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF1F2),
+        color: PorhiTheme.rose50,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFFECDD3)),
+        border: Border.all(color: PorhiTheme.rose200),
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.error_outline, size: 18, color: PorhiTheme.rose600),
+          Icon(Icons.error_outline, size: 18, color: PorhiTheme.rose600),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
                 color: PorhiTheme.rose600,

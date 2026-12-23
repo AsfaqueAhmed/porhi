@@ -27,7 +27,7 @@ class PhoneOtpSection extends StatelessWidget {
               'Sign in with Phone OTP',
               lang,
             ),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: PorhiTheme.slate900,
@@ -45,7 +45,7 @@ class PhoneOtpSection extends StatelessWidget {
                 'Mobile number (01XXXXXXXXX)',
                 lang,
               ),
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 Icons.phone_iphone_rounded,
                 color: PorhiTheme.indigo600,
               ),
@@ -71,7 +71,7 @@ class PhoneOtpSection extends StatelessWidget {
                   '6-digit OTP code',
                   lang,
                 ),
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.shield_outlined,
                   color: PorhiTheme.indigo600,
                 ),
@@ -143,12 +143,12 @@ class PhoneOtpSection extends StatelessWidget {
                 ? null
                 : (otpSent ? controller.verifyOtp : controller.requestPhoneOtp),
             child: isOtpLoading
-                ? const SizedBox(
+                ? SizedBox(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: PorhiTheme.onBrand,
                     ),
                   )
                 : Text(

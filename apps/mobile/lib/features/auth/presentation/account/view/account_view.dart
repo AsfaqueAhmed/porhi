@@ -258,18 +258,18 @@ class AccountView extends GetView<AccountController> {
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
             decoration: BoxDecoration(
               color: PorhiTheme.canvas,
-              border: const Border(top: BorderSide(color: PorhiTheme.slate200)),
+              border: Border(top: BorderSide(color: PorhiTheme.slate200)),
             ),
             child: FilledButton.icon(
               key: const Key('account_save_button'),
               onPressed: saving ? null : controller.saveProfile,
               icon: saving
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: Colors.white,
+                        color: PorhiTheme.onBrand,
                       ),
                     )
                   : const Icon(Icons.check_rounded),
@@ -340,59 +340,60 @@ class AccountView extends GetView<AccountController> {
     final themeController = Get.isRegistered<AppThemeController>()
         ? Get.find<AppThemeController>()
         : Get.put<AppThemeController>(AppThemeController(), permanent: true);
-    themeController.isThemePickerOpen.value = true;
-    try {
-      await showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        isScrollControlled: true,
-        backgroundColor: PorhiTheme.canvas,
-        builder: (sheetContext) => SafeArea(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.75,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 4, 18, 20),
-              child: Obx(
-                () => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Text(
-                      AppStrings.tr('রঙের থিম', 'Color theme', language),
-                      style: Theme.of(sheetContext).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    Flexible(
-                      child: ListView(
-                        shrinkWrap: true,
-                        children: <Widget>[
-                          for (final theme in PorhiColorTheme.values)
-                            _ColorThemeOption(
-                              theme: theme,
-                              language: language,
-                              selected: themeController.selected.value == theme,
-                              onTap: () async {
-                                await themeController.select(theme);
-                                if (sheetContext.mounted) {
-                                  Navigator.of(sheetContext).pop();
-                                }
-                              },
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(18, 4, 18, 20),
+          child: Obx(
+            () => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  AppStrings.tr('থিম', 'Theme', language),
+                  style: Theme.of(sheetContext).textTheme.titleLarge,
                 ),
-              ),
+                const SizedBox(height: 12),
+                SegmentedButton<ThemeMode>(
+                  key: const Key('theme_mode_picker'),
+                  showSelectedIcon: false,
+                  segments: <ButtonSegment<ThemeMode>>[
+                    for (final mode in const <ThemeMode>[
+                      ThemeMode.light,
+                      ThemeMode.dark,
+                      ThemeMode.system,
+                    ])
+                      ButtonSegment<ThemeMode>(
+                        value: mode,
+                        icon: Icon(switch (mode) {
+                          ThemeMode.light => Icons.light_mode_outlined,
+                          ThemeMode.dark => Icons.dark_mode_outlined,
+                          ThemeMode.system => Icons.phone_iphone_rounded,
+                        }, size: 18),
+                        label: Text(_themeModeLabel(mode, language)),
+                      ),
+                  ],
+                  selected: <ThemeMode>{themeController.mode.value},
+                  onSelectionChanged: (modes) =>
+                      themeController.selectMode(modes.first),
+                ),
+                const SizedBox(height: 14),
+                for (final theme in PorhiColorTheme.values)
+                  _ColorThemeOption(
+                    theme: theme,
+                    language: language,
+                    selected: themeController.selected.value == theme,
+                    onTap: () => themeController.select(theme),
+                  ),
+              ],
             ),
           ),
         ),
-      );
-    } finally {
-      themeController.isThemePickerOpen.value = false;
-    }
+      ),
+    );
   }
 }
 
@@ -423,7 +424,7 @@ class _TrackPickerTile extends StatelessWidget {
           ),
           child: Row(
             children: <Widget>[
-              const Icon(Icons.menu_book_rounded, color: PorhiTheme.indigo600),
+              Icon(Icons.menu_book_rounded, color: PorhiTheme.indigo600),
               const SizedBox(width: 11),
               Expanded(
                 child: Column(
@@ -431,7 +432,7 @@ class _TrackPickerTile extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       AppStrings.tr('কারিকুলাম', 'CURRICULUM', language),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: PorhiTheme.slate600,
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
@@ -443,7 +444,7 @@ class _TrackPickerTile extends StatelessWidget {
                       language == AppLanguage.bn
                           ? selectedTrack.labelBn
                           : selectedTrack.labelEn,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: PorhiTheme.slate900,
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
@@ -452,7 +453,7 @@ class _TrackPickerTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.expand_more_rounded, color: PorhiTheme.slate600),
+              Icon(Icons.expand_more_rounded, color: PorhiTheme.slate600),
             ],
           ),
         ),
@@ -480,7 +481,7 @@ class _TrackOptionTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: selected ? PorhiTheme.indigo50 : Colors.white,
+        color: selected ? PorhiTheme.indigo50 : PorhiTheme.surface,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: onTap,
@@ -508,7 +509,7 @@ class _TrackOptionTile extends StatelessWidget {
                   ),
                 ),
                 if (selected)
-                  const Icon(
+                  Icon(
                     Icons.check_circle_rounded,
                     color: PorhiTheme.indigo600,
                     size: 20,
@@ -537,12 +538,12 @@ class _ThemePickerTile extends StatelessWidget {
       final theme = themeController.selected.value;
       return ListTile(
         contentPadding: EdgeInsets.zero,
-        leading: const Icon(
-          Icons.palette_outlined,
-          color: PorhiTheme.indigo600,
+        leading: Icon(Icons.palette_outlined, color: PorhiTheme.indigo600),
+        title: Text(AppStrings.tr('থিম', 'Theme', language)),
+        subtitle: Text(
+          '${_themeLabel(theme, language)} • '
+          '${_themeModeLabel(themeController.mode.value, language)}',
         ),
-        title: Text(AppStrings.tr('রঙের থিম', 'Color theme', language)),
-        subtitle: Text(_themeLabel(theme, language)),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: onTap,
       );
@@ -565,19 +566,8 @@ class _ColorThemeOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = switch (theme) {
-      PorhiColorTheme.evergreen => const [Color(0xFF176B58), Color(0xFFD8EF83)],
-      PorhiColorTheme.indigo => const [Color(0xFF4338CA), Color(0xFFC7D2FE)],
-      PorhiColorTheme.blue => const [Color(0xFF1D4ED8), Color(0xFF93C5FD)],
-      PorhiColorTheme.teal => const [Color(0xFF0F766E), Color(0xFF99F6E4)],
-      PorhiColorTheme.orange => const [Color(0xFFC2410C), Color(0xFFFED7AA)],
-      PorhiColorTheme.red => const [Color(0xFFB91C1C), Color(0xFFFECACA)],
-      PorhiColorTheme.golden => const [Color(0xFFB45309), Color(0xFFFDE68A)],
-      PorhiColorTheme.monochrome => const [
-        Color(0xFF171717),
-        Color(0xFFE5E5E5),
-      ],
-    };
+    // Show the colours this choice really gives in the current mode.
+    final preview = PorhiPalette.of(theme, PorhiTheme.palette.brightness);
     return ListTile(
       key: Key('color_theme_${theme.name}'),
       onTap: onTap,
@@ -585,13 +575,16 @@ class _ColorThemeOption extends StatelessWidget {
         width: 42,
         height: 32,
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: colors),
+          gradient: LinearGradient(
+            colors: <Color>[preview.brand, preview.accent],
+            stops: const <double>[0.6, 0.6],
+          ),
           borderRadius: BorderRadius.circular(10),
         ),
       ),
       title: Text(_themeLabel(theme, language)),
       trailing: selected
-          ? const Icon(Icons.check_circle_rounded, color: PorhiTheme.indigo600)
+          ? Icon(Icons.check_circle_rounded, color: PorhiTheme.indigo600)
           : null,
     );
   }
@@ -599,23 +592,17 @@ class _ColorThemeOption extends StatelessWidget {
 
 String _themeLabel(PorhiColorTheme theme, AppLanguage language) =>
     switch (theme) {
-      PorhiColorTheme.evergreen => AppStrings.tr(
-        'চিরসবুজ',
-        'Evergreen',
-        language,
-      ),
-      PorhiColorTheme.indigo => AppStrings.tr('ইন্ডিগো', 'Indigo', language),
+      PorhiColorTheme.evergreen => AppStrings.tr('সবুজ', 'Green', language),
       PorhiColorTheme.blue => AppStrings.tr('নীল', 'Blue', language),
-      PorhiColorTheme.teal => AppStrings.tr('টিল', 'Teal', language),
+      PorhiColorTheme.purple => AppStrings.tr('বেগুনি', 'Purple', language),
       PorhiColorTheme.orange => AppStrings.tr('কমলা', 'Orange', language),
-      PorhiColorTheme.red => AppStrings.tr('লাল', 'Red', language),
-      PorhiColorTheme.golden => AppStrings.tr('সোনালী', 'Golden', language),
-      PorhiColorTheme.monochrome => AppStrings.tr(
-        'সাদা-কালো',
-        'Black & white',
-        language,
-      ),
     };
+
+String _themeModeLabel(ThemeMode mode, AppLanguage language) => switch (mode) {
+  ThemeMode.light => AppStrings.tr('আলো', 'Light', language),
+  ThemeMode.dark => AppStrings.tr('ডার্ক', 'Dark', language),
+  ThemeMode.system => AppStrings.tr('অটো', 'Auto', language),
+};
 
 class _ProfileIdentityCard extends StatelessWidget {
   final String name;
@@ -649,7 +636,7 @@ class _ProfileIdentityCard extends StatelessWidget {
               color: PorhiTheme.indigo100,
               borderRadius: BorderRadius.circular(19),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.person_rounded,
               color: PorhiTheme.indigo800,
               size: 30,
@@ -677,7 +664,7 @@ class _ProfileIdentityCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: Color(0xFFD2E6D9),
+                      color: PorhiTheme.onHeroMuted,
                       fontSize: 12,
                     ),
                   ),
@@ -758,7 +745,7 @@ class _SectionHeading extends StatelessWidget {
             children: <Widget>[
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   color: PorhiTheme.slate900,
                   fontSize: 13,
                   fontWeight: FontWeight.w900,
@@ -768,10 +755,7 @@ class _SectionHeading extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  color: PorhiTheme.slate600,
-                  fontSize: 12,
-                ),
+                style: TextStyle(color: PorhiTheme.slate600, fontSize: 12),
               ),
             ],
           ),
@@ -796,7 +780,7 @@ class _FieldLabel extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: PorhiTheme.slate800,
               fontSize: 12,
               fontWeight: FontWeight.w800,
@@ -817,10 +801,10 @@ class _SettingsSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: PorhiTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: PorhiTheme.slate200),
+        side: BorderSide(color: PorhiTheme.slate200),
       ),
       clipBehavior: Clip.antiAlias,
       child: Padding(

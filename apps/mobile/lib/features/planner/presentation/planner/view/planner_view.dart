@@ -36,17 +36,17 @@ class PlannerView extends GetView<PlannerController> {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: PorhiTheme.amber100,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     AppStrings.t('common.offline', lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PorhiTheme.amber800,
                     ),
                   ),
                 ),
@@ -74,7 +74,7 @@ class PlannerView extends GetView<PlannerController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Icon(
+                  Icon(
                     Icons.event_busy_rounded,
                     size: 48,
                     color: PorhiTheme.slate400,
@@ -83,10 +83,7 @@ class PlannerView extends GetView<PlannerController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: PorhiTheme.slate700,
-                    ),
+                    style: TextStyle(fontSize: 14, color: PorhiTheme.slate700),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -150,7 +147,7 @@ class PlannerView extends GetView<PlannerController> {
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       children: <Widget>[
-                        const Icon(
+                        Icon(
                           Icons.event_available_rounded,
                           size: 36,
                           color: PorhiTheme.indigo600,
@@ -163,7 +160,7 @@ class PlannerView extends GetView<PlannerController> {
                             lang,
                           ),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             color: PorhiTheme.slate600,
                           ),
@@ -239,11 +236,7 @@ class _PlannerSummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: <Color>[PorhiTheme.indigo600, PorhiTheme.indigo700],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: PorhiTheme.brandGradient,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Obx(() {
@@ -311,7 +304,7 @@ class _PlannerSummaryCard extends StatelessWidget {
                   key: const Key('planner_reminder_switch'),
                   value: remindersOn,
                   activeThumbColor: Colors.white,
-                  activeTrackColor: PorhiTheme.emerald600,
+                  activeTrackColor: PorhiTheme.indigo600,
                   onChanged: controller.toggleRemindersEnabled,
                 ),
               ],
@@ -322,7 +315,7 @@ class _PlannerSummaryCard extends StatelessWidget {
               child: ElevatedButton.icon(
                 key: const Key('planner_auto_generate_btn'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
+                  backgroundColor: PorhiTheme.surface,
                   foregroundColor: PorhiTheme.indigo700,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 14,
@@ -409,7 +402,7 @@ class _CreateTaskCard extends StatelessWidget {
                   color: PorhiTheme.selectedSurface,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.add_task_rounded,
                   color: PorhiTheme.selectedForeground,
                 ),
@@ -425,7 +418,7 @@ class _CreateTaskCard extends StatelessWidget {
                         'Add a study task',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
                         color: PorhiTheme.slate900,
@@ -438,7 +431,7 @@ class _CreateTaskCard extends StatelessWidget {
                         'Start with one clear next step',
                         lang,
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: PorhiTheme.slate600,
                       ),
@@ -447,7 +440,7 @@ class _CreateTaskCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(
+              Icon(
                 Icons.arrow_forward_rounded,
                 color: PorhiTheme.selectedBorder,
               ),
@@ -464,7 +457,7 @@ class _CreateTaskCard extends StatelessWidget {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: PorhiTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -528,7 +521,7 @@ class _TaskComposerSheet extends StatelessWidget {
                         color: PorhiTheme.selectedSurface,
                         borderRadius: BorderRadius.circular(15),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.add_task_rounded,
                         color: PorhiTheme.selectedForeground,
                       ),
@@ -786,7 +779,7 @@ class _SchedulePickTile extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       label,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: PorhiTheme.slate600,
                         fontSize: 9,
                         fontWeight: FontWeight.w800,
@@ -816,7 +809,7 @@ class _SchedulePickTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              const Icon(
+              Icon(
                 Icons.expand_more_rounded,
                 size: 19,
                 color: PorhiTheme.slate500,
@@ -886,7 +879,7 @@ class _TaskTypeTile extends StatelessWidget {
               ),
               if (selected) ...<Widget>[
                 const SizedBox(width: 5),
-                const Icon(
+                Icon(
                   Icons.check_circle_rounded,
                   size: 17,
                   color: PorhiTheme.selectedBorder,
@@ -922,7 +915,7 @@ class _ComposerSectionLabel extends StatelessWidget {
         const SizedBox(width: 7),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: PorhiTheme.slate700,
             fontSize: 11,
             fontWeight: FontWeight.w800,
@@ -1063,7 +1056,7 @@ class _PlannerTaskCard extends StatelessWidget {
                 IconButton(
                   key: Key('planner_task_delete_${task.id}'),
                   tooltip: AppStrings.tr('মুছে ফেলুন', 'Delete', lang),
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.delete_outline_rounded,
                     color: PorhiTheme.rose600,
                     size: 20,
@@ -1107,18 +1100,20 @@ class _PlannerTaskCard extends StatelessWidget {
 class _MetaPill extends StatelessWidget {
   final IconData icon;
   final String text;
-  final Color bgColor;
-  final Color textColor;
+  final Color? bgColor;
+  final Color? textColor;
 
   const _MetaPill({
     required this.icon,
     required this.text,
-    this.bgColor = PorhiTheme.slate100,
-    this.textColor = PorhiTheme.slate700,
+    this.bgColor,
+    this.textColor,
   });
 
   @override
   Widget build(BuildContext context) {
+    final bgColor = this.bgColor ?? PorhiTheme.slate100;
+    final textColor = this.textColor ?? PorhiTheme.slate700;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -1152,10 +1147,8 @@ class _StatusBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isError ? const Color(0xFFFFF1F2) : PorhiTheme.emerald50;
-    final borderColor = isError
-        ? const Color(0xFFFECDD3)
-        : const Color(0xFFA7F3D0);
+    final bgColor = isError ? PorhiTheme.rose50 : PorhiTheme.emerald50;
+    final borderColor = isError ? PorhiTheme.rose200 : PorhiTheme.emerald200;
     final textColor = isError ? PorhiTheme.rose600 : PorhiTheme.slate900;
     final iconColor = isError ? PorhiTheme.rose600 : PorhiTheme.emerald600;
 

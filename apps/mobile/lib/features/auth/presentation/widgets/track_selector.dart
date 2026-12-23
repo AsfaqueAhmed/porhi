@@ -86,7 +86,7 @@ class TrackSelectorChips extends StatelessWidget {
                       ),
                       if (isSelected) ...<Widget>[
                         const SizedBox(width: 4),
-                        const Icon(
+                        Icon(
                           Icons.check_circle_rounded,
                           size: 17,
                           color: PorhiTheme.indigo600,
@@ -183,7 +183,7 @@ class DailyGoalSelectorChips extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               AppStrings.tr('মিনিট', 'MIN / DAY', language),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: PorhiTheme.slate600,
                                 fontSize: 8,
                                 fontWeight: FontWeight.w800,
@@ -194,7 +194,7 @@ class DailyGoalSelectorChips extends StatelessWidget {
                         ),
                       ),
                       if (isSelected)
-                        const Positioned(
+                        Positioned(
                           right: 5,
                           top: 5,
                           child: Icon(

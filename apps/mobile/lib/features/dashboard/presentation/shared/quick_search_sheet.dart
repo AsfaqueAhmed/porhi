@@ -22,7 +22,7 @@ class QuickSearchSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.white,
+      backgroundColor: PorhiTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -244,7 +244,7 @@ class _QuickSearchBody extends StatelessWidget {
               return Center(
                 child: Text(
                   AppStrings.t('common.noData', lang),
-                  style: const TextStyle(color: PorhiTheme.slate600),
+                  style: TextStyle(color: PorhiTheme.slate600),
                 ),
               );
             }
@@ -266,14 +266,14 @@ class _QuickSearchBody extends StatelessWidget {
                   ),
                   title: Text(
                     item.topicTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.slate900,
                     ),
                   ),
                   subtitle: Text(
                     item.chapterTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       color: PorhiTheme.slate600,
                     ),
@@ -290,14 +290,14 @@ class _QuickSearchBody extends StatelessWidget {
                           ),
                           child: Text(
                             AppStrings.tr('ল্যাব', 'Lab', lang),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: PorhiTheme.indigo700,
                             ),
                           ),
                         )
-                      : const Icon(
+                      : Icon(
                           Icons.chevron_right_rounded,
                           color: PorhiTheme.slate400,
                         ),

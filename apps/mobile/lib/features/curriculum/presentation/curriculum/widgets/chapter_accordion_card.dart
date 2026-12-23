@@ -51,7 +51,7 @@ class ChapterAccordionCard extends StatelessWidget {
     return Container(
       key: Key('chapter_card_${chapter.id}'),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: PorhiTheme.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: PorhiTheme.slate200),
         boxShadow: PorhiTheme.subtleShadow,
@@ -63,7 +63,7 @@ class ChapterAccordionCard extends StatelessWidget {
             key: Key('chapter_header_${chapter.id}'),
             onTap: onToggleExpand,
             child: Container(
-              color: Colors.white,
+              color: PorhiTheme.surface,
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +100,7 @@ class ChapterAccordionCard extends StatelessWidget {
                               children: <Widget>[
                                 Text(
                                   '${AppStrings.tr('অধ্যায়', 'Chapter', language)} $orderText',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w700,
                                     color: PorhiTheme.indigo700,
@@ -130,8 +130,8 @@ class ChapterAccordionCard extends StatelessWidget {
                                       'Saved Offline',
                                       language,
                                     ),
-                                    bgColor: const Color(0xFFD1FAE5),
-                                    textColor: const Color(0xFF065F46),
+                                    bgColor: PorhiTheme.emerald100,
+                                    textColor: PorhiTheme.emerald800,
                                   ),
                               ],
                             ),
@@ -140,7 +140,7 @@ class ChapterAccordionCard extends StatelessWidget {
                               chapter.titleBangla,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 15.5,
                                 fontWeight: FontWeight.w800,
                                 color: PorhiTheme.slate900,
@@ -164,7 +164,7 @@ class ChapterAccordionCard extends StatelessWidget {
                       value: progressRatio,
                       minHeight: 5,
                       backgroundColor: PorhiTheme.slate200,
-                      valueColor: const AlwaysStoppedAnimation<Color>(
+                      valueColor: AlwaysStoppedAnimation<Color>(
                         PorhiTheme.selectedBorder,
                       ),
                     ),
@@ -387,7 +387,7 @@ class _TopicRowTile extends StatelessWidget {
               width: 34,
               child: Text(
                 prefix,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: PorhiTheme.slate400,
@@ -402,7 +402,7 @@ class _TopicRowTile extends StatelessWidget {
                     topic.titleBangla,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.slate900,
@@ -417,8 +417,8 @@ class _TopicRowTile extends StatelessWidget {
                         if (topic.isInteractiveLab)
                           _SmallPill(
                             label: AppStrings.tr('⚡ ল্যাব', '⚡ Lab', language),
-                            bgColor: const Color(0xFFFEF3C7),
-                            textColor: const Color(0xFF92400E),
+                            bgColor: PorhiTheme.amber100,
+                            textColor: PorhiTheme.amber800,
                           ),
                         if (isCompleted)
                           _SmallPill(
@@ -450,7 +450,7 @@ class _TopicRowTile extends StatelessWidget {
               ),
               onPressed: onToggleBookmark,
             ),
-            const Icon(
+            Icon(
               Icons.play_arrow_rounded,
               size: 20,
               color: PorhiTheme.indigo600,

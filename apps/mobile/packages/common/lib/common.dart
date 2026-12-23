@@ -45,6 +45,15 @@ class Common {
     _navigatorKey = navigatorKey;
   }
 
+  /// Replaces the shared styles, for example after a theme change.
+  static void updateStyles({
+    required AppButtonStyle primaryButtonStyle,
+    required ConfirmationDialogStyle appConfirmationDialogStyle,
+  }) {
+    _appButtonStyle = primaryButtonStyle;
+    _confirmationDialogStyle = appConfirmationDialogStyle;
+  }
+
   Common._({required bool enableLogger}) {
     loggerEnabled = enableLogger;
   }
