@@ -1,1135 +1,408 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>এসিড-ক্ষার প্রশমন ও টাইট্রেশন ল্যাব | poRi Interactive Simulator</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --border: #334155;
-      --border-accent: #0284c7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --cyan: #38bdf8;
-      --emerald: #10b981;
-      --rose: #f43f5e;
-      --amber: #f59e0b;
-      --indigo: #6366f1;
-      --pink-indicator: rgba(244, 114, 182, 0.7);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text-main);
-      padding: 16px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .lab-container {
-      max-width: 1100px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    header {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand-title h1 {
-      font-size: 1.25rem;
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-title p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .badge-tag {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    /* Main Grid Layout */
-    .lab-grid {
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 860px) {
-      .lab-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Glassware & Apparatus Panel */
-    .apparatus-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .apparatus-svg-wrap {
-      width: 100%;
-      max-width: 320px;
-      height: 480px;
-      position: relative;
-    }
-
-    svg.lab-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    /* Analytics & Graph Panel */
-    .dashboard-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .stats-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-card .label {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    .stat-card .value {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--cyan);
-      margin: 4px 0 2px;
-      font-feature-settings: "tnum";
-    }
-
-    .stat-card .sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    /* Interactive Graph Canvas */
-    .graph-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .graph-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .graph-header h3 {
-      font-size: 0.95rem;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    canvas#titrationCanvas {
-      width: 100%;
-      height: 220px;
-      background: #0b1120;
-      border-radius: 8px;
-      border: 1px solid #1e293b;
-      display: block;
-    }
-
-    /* Controls & Tooling */
-    .controls-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .control-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #334155;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-      user-select: none;
-    }
-
-    .btn:hover {
-      background: #475569;
-      border-color: #64748b;
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .btn.primary {
-      background: #0284c7;
-      border-color: #38bdf8;
-    }
-
-    .btn.primary:hover {
-      background: #0369a1;
-    }
-
-    .btn.accent {
-      background: #059669;
-      border-color: #34d399;
-    }
-
-    .btn.accent:hover {
-      background: #047857;
-    }
-
-    .btn.danger {
-      background: #dc2626;
-      border-color: #f87171;
-    }
-
-    .btn.active-drip {
-      background: #e11d48;
-      border-color: #fb7185;
-      animation: pulseGlow 1.2s infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 4px #fb7185; }
-      50% { box-shadow: 0 0 16px #fb7185; }
-    }
-
-    select.chem-select {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: #f8fafc;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      outline: none;
-      cursor: pointer;
-    }
-
-    /* Universal Indicator Scale */
-    .indicator-strip-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-    }
-
-    .strip-title {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .ph-spectrum {
-      display: flex;
-      height: 24px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid #475569;
-      position: relative;
-    }
-
-    .ph-color-block {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-      position: relative;
-    }
-
-    .ph-indicator-needle {
-      position: absolute;
-      top: -6px;
-      width: 4px;
-      height: 36px;
-      background: #ffffff;
-      border: 1px solid #000;
-      border-radius: 2px;
-      box-shadow: 0 0 8px #ffffff;
-      transform: translateX(-50%);
-      transition: left 0.15s ease-out;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    /* Explanatory Banner */
-    .reaction-banner {
-      background: #0c4a6e;
-      border-left: 4px solid var(--cyan);
-      border-radius: 0 10px 10px 0;
-      padding: 12px 16px;
-      font-size: 0.85rem;
-      line-height: 1.6;
-    }
-
-    .reaction-banner b {
-      color: #7dd3fc;
-    }
-
-    .reaction-banner code {
-      background: #082f49;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      color: #38bdf8;
-    }
-
-    /* Droplet animation */
-    @keyframes dropFall {
-      0% { transform: translateY(0) scale(1); opacity: 0.9; }
-      80% { transform: translateY(115px) scale(0.9); opacity: 1; }
-      100% { transform: translateY(125px) scale(1.4); opacity: 0; }
-    }
-
-    .falling-drop {
-      animation: dropFall 0.45s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite;
-    }
-
-    /* Swirl stirring animation */
-    @keyframes stirSwirl {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .stir-rotating {
-      animation: stirSwirl 0.8s linear infinite;
-      transform-origin: 160px 455px;
-    }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>এসিড-ক্ষার, pH ও টাইট্রেশন ল্যাব</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.seg{display:flex;gap:6px;padding:10px 10px 0}
+.seg .btn{flex:1 1 0;padding:6px 4px;font-size:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3 .btn,.g2 .btn{padding:6px 4px;font-size:13.5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0}
+.stat .lbl{display:block;line-height:1.35}.stat .val{font-size:18px;line-height:1.4}
+.act{margin:10px 0}
+.btn.good{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:default}
+.note{margin:10px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.25);flex:none}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pick label{font-size:13px;font-weight:700;text-align:center;min-width:0}.pick select{width:100%;padding:4px 2px;font-size:13px}
+.chart{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}.chart td,.chart th{border:1px solid var(--line);padding:6px 4px;text-align:center}.chart th{background:var(--teal-l)}
+.chart i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.35);vertical-align:-2px;margin-right:4px}
+.tube{cursor:pointer}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-  <!-- 1. Intro Section (Before Interactive) -->
-  <div class="intro-box">
-    <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ২০৪-২১০):</strong><br>
-    টাইট্রেশন হলো একটি পরীক্ষণমূলক পদ্ধতি যার সাহায্যে উপযুক্ত নির্দেশক ব্যবহার করে একটি প্রমাণ দ্রবণের (যেমন: জানা ঘনমাত্রার $NaOH$) নির্দিষ্ট আয়তনের সাথে বিক্রিয়া ঘটিয়ে অপর একটি অজানা দ্রবণের ($HCl$) ঘনমাত্রা নির্ণয় করা হয়। প্রশমন বিন্দুতে অ্যাসিড ও ক্ষারের হাইড্রোজেন ও হাইড্রোক্সাইড আয়ন সম্পূর্ণ বিক্রিয়া করে পানি উৎপন্ন করে ($H^+ + OH^- \rightarrow H_2O$) এবং pH দ্রুত পরিবর্তিত হয়।
-  </div>
-
-
-<div class="lab-container">
-  <!-- Top Navigation Header -->
-  <header>
-    <div class="brand-title">
-      <h1>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M10 2v7.31L4.35 18.25A2 2 0 006.05 21h11.9a2 2 0 001.7-2.75L14 9.31V2"/>
-          <path d="M8.5 2h7M14 9.3h-4"/>
-        </svg>
-        এসিড-ক্ষার প্রশমন ও টাইট্রেশন ল্যাব
-      </h1>
-      <p>নবম-দশম শ্রেণি রসায়ন · অধ্যায় ৯: এসিড-ক্ষার সমতা · মিথস্ক্রিয় সিমুলেটর</p>
-    </div>
-    <div class="badge-tag">NCTB SSC রসায়ন ২০২৬</div>
-  </header>
-
-  <!-- Main Grid -->
-  <div class="lab-grid">
-    <!-- LEFT: Glassware Apparatus with SVG -->
-    <div class="apparatus-panel">
-      <div class="apparatus-svg-wrap">
-        <svg class="lab-svg" viewBox="0 0 320 490">
-          <defs>
-            <!-- Glass reflection gradient -->
-            <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
-              <stop offset="30%" stop-color="#ffffff" stop-opacity="0.08"/>
-              <stop offset="85%" stop-color="#ffffff" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35"/>
-            </linearGradient>
-
-            <!-- Burette titrant fluid gradient -->
-            <linearGradient id="buretteLiquid" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.7"/>
-              <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.5"/>
-              <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.75"/>
-            </linearGradient>
-
-            <filter id="liquidGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-            </filter>
-          </defs>
-
-          <!-- Stand Base & Rod -->
-          <rect x="20" y="470" width="160" height="14" rx="3" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
-          <rect x="45" y="30" width="8" height="440" fill="#64748b" stroke="#475569" stroke-width="1"/>
-          
-          <!-- Clamp 1 holding Burette -->
-          <rect x="45" y="140" width="105" height="7" fill="#475569"/>
-          <circle cx="150" cy="143" r="6" fill="#94a3b8"/>
-          <!-- Clamp 2 holding Burette lower -->
-          <rect x="45" y="230" width="105" height="7" fill="#475569"/>
-          <circle cx="150" cy="233" r="6" fill="#94a3b8"/>
-
-          <!-- Magnetic Stirrer Plate Base -->
-          <rect x="95" y="458" width="130" height="12" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-          <circle id="stirrerIndicator" cx="110" cy="464" r="3" fill="#10b981"/>
-          <text x="120" y="467" font-size="7" fill="#94a3b8" font-weight="700">STIRRER</text>
-
-          <!-- ================= BURETTE ================= -->
-          <!-- Burette Tube Outline -->
-          <rect x="145" y="20" width="14" height="250" rx="3" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
-          <rect x="145" y="20" width="14" height="250" fill="url(#glassGrad)"/>
-
-          <!-- Burette Liquid Level (dynamically adjusted) -->
-          <!-- 0 mL added = y:25, height:240. 50 mL added = y:265, height:0 -->
-          <rect id="buretteLiquidEl" x="146.5" y="25" width="11" height="240" fill="url(#buretteLiquid)"/>
-          
-          <!-- Burette graduations (ticks) -->
-          <g id="buretteTicks" stroke="#64748b" stroke-width="0.8">
-            <!-- 0 mL -->
-            <line x1="152" y1="25" x2="159" y2="25"/><text x="140" y="28" font-size="7" fill="#cbd5e1" text-anchor="end">0</text>
-            <!-- 10 mL -->
-            <line x1="154" y1="73" x2="159" y2="73"/><text x="140" y="76" font-size="7" fill="#cbd5e1" text-anchor="end">10</text>
-            <!-- 20 mL -->
-            <line x1="154" y1="121" x2="159" y2="121"/><text x="140" y="124" font-size="7" fill="#cbd5e1" text-anchor="end">20</text>
-            <!-- 25 mL (Equivalence target) -->
-            <line x1="151" y1="145" x2="159" y2="145" stroke="#f43f5e" stroke-width="1.2"/>
-            <text x="140" y="148" font-size="7.5" fill="#f43f5e" font-weight="bold" text-anchor="end">25</text>
-            <!-- 30 mL -->
-            <line x1="154" y1="169" x2="159" y2="169"/><text x="140" y="172" font-size="7" fill="#cbd5e1" text-anchor="end">30</text>
-            <!-- 40 mL -->
-            <line x1="154" y1="217" x2="159" y2="217"/><text x="140" y="220" font-size="7" fill="#cbd5e1" text-anchor="end">40</text>
-            <!-- 50 mL -->
-            <line x1="152" y1="265" x2="159" y2="265"/><text x="140" y="268" font-size="7" fill="#cbd5e1" text-anchor="end">50</text>
-          </g>
-
-          <!-- Burette Stopcock valve -->
-          <path d="M149 270 L155 270 L154 285 L150 285 Z" fill="#94a3b8"/>
-          <!-- Valve handle -->
-          <g id="stopcockValve" transform="translate(152, 278) rotate(0)">
-            <rect x="-8" y="-3" width="16" height="6" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1"/>
-            <circle cx="0" cy="0" r="2.5" fill="#fff"/>
-          </g>
-          <!-- Tip nozzle -->
-          <polygon points="150,285 154,285 153,302 151,302" fill="#cbd5e1"/>
-
-          <!-- Falling Droplet Animation (triggered during titration) -->
-          <g id="dropGroup" style="display: none;">
-            <circle class="falling-drop" cx="152" cy="305" r="3.2" fill="#38bdf8"/>
-          </g>
-
-          <!-- ================= ERLENMEYER CONICAL FLASK ================= -->
-          <!-- Flask Body Glass Path (250 mL flask) -->
-          <!-- Neck: x:140 to 164, y:315 to 350. Base: x:105 to 215, y:455 -->
-          <path id="flaskLiquidPath" d="M110 455 L210 455 L190 380 L130 380 Z" fill="rgba(244, 114, 182, 0.05)" filter="url(#liquidGlow)"/>
-
-          <!-- Flask Glass Outline -->
-          <path d="M138 318 L166 318 L166 350 L216 452 A8 8 0 0 1 209 458 L111 458 A8 8 0 0 1 104 452 L154 350 L154 318" 
-                fill="url(#glassGrad)" stroke="#94a3b8" stroke-width="2"/>
-          <ellipse cx="152" cy="318" rx="14" ry="3.5" fill="none" stroke="#94a3b8" stroke-width="2"/>
-
-          <!-- Magnetic Stir Bar in Flask -->
-          <g id="stirBarGroup" class="stir-rotating">
-            <rect x="146" y="451" width="28" height="6" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
-          </g>
-
-          <!-- ================= pH ELECTRODE SENSOR ================= -->
-          <!-- Electrode arm dipping into flask -->
-          <path d="M255 240 L255 330 L180 370 L180 435" fill="none" stroke="#1e293b" stroke-width="3.5"/>
-          <rect x="176" y="415" width="8" height="28" rx="2" fill="#334155" stroke="#38bdf8" stroke-width="1.2"/>
-          <circle cx="180" cy="442" r="3.5" fill="#38bdf8" opacity="0.8"/>
-          <!-- Cable leading to pH meter -->
-          <path d="M255 240 Q270 200 240 160" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="4,2"/>
-
-          <!-- ================= DIGITAL pH METER ================= -->
-          <g transform="translate(190, 80)">
-            <rect x="0" y="0" width="105" height="70" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-            <rect x="8" y="10" width="89" height="32" rx="4" fill="#090d16" stroke="#334155" stroke-width="1"/>
-            <!-- LED display value -->
-            <text id="phMeterDisplay" x="88" y="34" font-size="20" fill="#38bdf8" font-weight="900" text-anchor="end" font-family="monospace">1.00</text>
-            <text x="14" y="24" font-size="8" fill="#64748b" font-weight="bold">pH</text>
-            <text x="14" y="56" font-size="8" fill="#94a3b8">TEMP: 25.0°C</text>
-            <circle cx="92" cy="54" r="3" fill="#10b981"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <!-- RIGHT: Data Dashboard & Graph -->
-    <div class="dashboard-panel">
-      <!-- 4 Stat Cards -->
-      <div class="stats-row">
-        <div class="stat-card">
-          <div class="label">যোগকৃত NaOH ($V_b$)</div>
-          <div class="value" id="dispVolume">0.00 <span style="font-size:0.8rem;color:#94a3b8">mL</span></div>
-          <div class="sub">ব্যুরেট ক্ষারক রিডিং</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">দ্রবণের বর্তমান pH</div>
-          <div class="value" id="dispPh" style="color:#38bdf8">1.00</div>
-          <div class="sub" id="dispState">তীব্র অম্লীয়</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">[$H^+$] মোলারিটি</div>
-          <div class="value" id="dispHConc" style="font-size:1.15rem">1.0×10⁻¹</div>
-          <div class="sub">mol/L</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">নির্দেশকের বর্ণ</div>
-          <div class="value" id="dispColorName" style="font-size:1.05rem;color:#cbd5e1">বর্ণহীন</div>
-          <div class="sub" id="dispIndRange">ফেনলফথ্যালিন (pH < 8.2)</div>
-        </div>
-      </div>
-
-      <!-- Graph Canvas -->
-      <div class="graph-card">
-        <div class="graph-header">
-          <h3>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
-              <path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/>
-            </svg>
-            লাইভ টাইট্রেশন বক্ররেখা (Titration Curve: pH vs $V_{NaOH}$)
-          </h3>
-          <span style="font-size:0.75rem;color:#94a3b8">সমতুল্য বিন্দু: <b>২৫.০ mL (pH ৭.০)</b></span>
-        </div>
-        <canvas id="titrationCanvas" width="600" height="220"></canvas>
-      </div>
-
-      <!-- Universal Indicator Visual Scale Strip -->
-      <div class="indicator-strip-card">
-        <div class="strip-title">
-          <span>সার্বজনীন নির্দেশক ও pH স্কেল মানদণ্ড (pH 1–14)</span>
-          <span id="stripPhBadge" style="color:var(--cyan);font-weight:700">বর্তমান pH: ১.০০</span>
-        </div>
-        <div class="ph-spectrum">
-          <div class="ph-color-block" style="background:#dc2626">1</div>
-          <div class="ph-color-block" style="background:#ea580c">2</div>
-          <div class="ph-color-block" style="background:#f97316">3</div>
-          <div class="ph-color-block" style="background:#f59e0b">4</div>
-          <div class="ph-color-block" style="background:#eab308">5</div>
-          <div class="ph-color-block" style="background:#84cc16">6</div>
-          <div class="ph-color-block" style="background:#22c55e">7</div>
-          <div class="ph-color-block" style="background:#10b981">8</div>
-          <div class="ph-color-block" style="background:#06b6d4">9</div>
-          <div class="ph-color-block" style="background:#0284c7">10</div>
-          <div class="ph-color-block" style="background:#3b82f6">11</div>
-          <div class="ph-color-block" style="background:#6366f1">12</div>
-          <div class="ph-color-block" style="background:#8b5cf6">13</div>
-          <div class="ph-color-block" style="background:#a855f7">14</div>
-          <div id="phNeedle" class="ph-indicator-needle" style="left: 7.14%;"></div>
-        </div>
-      </div>
-
-      <!-- Interactive Controls -->
-      <div class="controls-card">
-        <div class="control-row">
-          <span style="font-size:0.8rem;color:#94a3b8;font-weight:700">দ্রবণ নির্বাচন:</span>
-          <select id="systemSelect" class="chem-select">
-            <option value="HCl_NaOH">তীব্র এসিড ও তীব্র ক্ষারক (HCl + NaOH)</option>
-            <option value="CH3COOH_NaOH">দুর্বল এসিড ও তীব্র ক্ষারক (CH₃COOH + NaOH)</option>
-          </select>
-
-          <span style="font-size:0.8rem;color:#94a3b8;font-weight:700;margin-left:8px">নির্দেশক:</span>
-          <select id="indicatorSelect" class="chem-select">
-            <option value="phenolphthalein">ফেনলফথ্যালিন (বর্ণহীন → হালকা গোলাপি)</option>
-            <option value="methylOrange">মিথাইল অরেঞ্জ (লাল → কমলা → হলুদ)</option>
-            <option value="universal">সার্বজনীন নির্দেশক (Universal Indicator)</option>
-          </select>
-        </div>
-
-        <div class="control-row">
-          <button id="btnAddDrop" class="btn primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
-            + ১ ফোঁটা (+0.05 mL)
-          </button>
-          <button id="btnAddHalf" class="btn">+ ০.৫ mL</button>
-          <button id="btnAddOne" class="btn">+ ১.০ mL</button>
-          <button id="btnAddFive" class="btn">+ ৫.০ mL</button>
-          
-          <button id="btnContinuous" class="btn accent">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            একটানা ফোঁটা (Auto-Drip)
-          </button>
-          <button id="btnStirrer" class="btn">ঘূর্ণন (Stirrer): চালু</button>
-          <button id="btnReset" class="btn danger" style="margin-left:auto">ল্যাব রিসেট</button>
-        </div>
-      </div>
-
-      <!-- Scientific Principles Banner -->
-      <div class="reaction-banner" id="reactionBanner">
-        <b>প্রশমন বিক্রিয়া:</b> <code>HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</code><br>
-        কনিক্যাল ফ্লাস্কে আছে <b>২৫.০ mL ০.১০ M HCl</b>। সম্পূর্ণ প্রশমিত করতে প্রয়োজন ঠিক <b>২৫.০ mL ০.১০ M NaOH</b>। 
-        সমাপ্তি বিন্দুতে (pH 8.2) ফেনলফথ্যালিনের প্রথম স্থায়ী হালকা গোলাপি আভা দেখা যায়।
-      </div>
-    </div>
-  </div>
-  <!-- 3. Explainer Section (After Interactive) -->
-  <div class="insight-box" style="margin-top:16px;">
-    <strong>🔬 ফলাফল বিশ্লেষণ ও টাইট্রেশন গণনা সূত্র:</strong><br>
-    • <b>প্রশমন সমীকরণ:</b> $V_A \times S_A \times e_A = V_B \times S_B \times e_B$ (যেখানে $V$ আয়তন, $S$ মোলার ঘনমাত্রা এবং $e$ তুল্য সংখ্যা)।<br>
-    • <b>নির্দেশকের ভূমিকা:</b> ফেনলফথ্যালিন অ্যাসিড দ্রবণে বর্ণহীন থাকে, কিন্তু প্রশমন বিন্দুর সামান্য পরেই ক্ষারের আধিক্যে স্থায়ী হালকা গোলাপি বর্ণ ধারণ করে ($pH = 8.2 - 10.0$)।<br>
-    • <b>pH স্কেল:</b> $pH = -\log[H^+]$। নিরপেক্ষ দ্রবণের $pH = 7$, অ্যাসিড দ্রবণের $pH < 7$ এবং ক্ষারীয় দ্রবণের $pH > 7$।
-  </div>
+<body><div class="wrap">
+<h1>এসিড-ক্ষার, pH ও টাইট্রেশন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="indicator">নির্দেশক</button>
+  <button role="tab" data-lab-tab="ph">pH স্কেল</button>
+  <button role="tab" data-lab-tab="titration">টাইট্রেশন</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
-
+<section class="panel" id="p-indicator">
+  <div class="card stage"><div class="seg" id="i-seg"></div><svg id="i-svg" viewBox="0 0 360 318" role="img" aria-label="র‍্যাকে চারটি টেস্টটিউব"></svg></div>
+  <div class="card"><p id="i-ask" style="margin-top:0"></p><div class="g3" id="i-tools"></div>
+    <p class="note" id="i-note" role="status"></p>
+    <div id="i-guess" hidden><p class="lbl">কোন টিউবে কী আছে?</p><div class="pick" id="i-pick"></div><div class="row act"><button class="btn pri" id="i-check">মিলিয়ে দেখো</button></div></div>
+    <table class="chart" id="i-log"></table>
+  </div>
+</section>
+<section class="panel" id="p-ph">
+  <div class="card stage"><div class="seg" id="h-seg"></div><svg id="h-svg" viewBox="0 0 360 318" role="img" aria-label="pH মিটার, বিকার ও pH স্কেল"></svg><svg id="s-svg" viewBox="0 0 360 318" role="img" aria-label="ফসলের জমির মাটি ও গাছ"></svg></div>
+  <div class="card" id="h-ctl"><label class="lbl" for="h-r">pH বদলাও: <span class="val" id="h-v"></span></label><input type="range" id="h-r" min="0" max="14" step="0.1" value="7">
+    <div class="g2"><div class="stat"><span class="lbl">[H⁺]</span><span class="val" id="h-h"></span></div><div class="stat"><span class="lbl">[OH⁻]</span><span class="val" id="h-oh"></span></div></div>
+    <p class="note" id="h-note" role="status"></p>
+    <p style="margin-top:12px"><b>আগে অনুমান করো:</b> pH 5 থেকে 3 হলে H⁺ কত গুণ হয়?</p><div class="g3" id="h-pred"></div>
+    <p class="lbl" style="margin-top:12px">চেনা জিনিসের pH দেখো</p><div class="row" id="h-ex"></div>
+  </div>
+  <div class="card" id="s-ctl"><p id="s-ask" style="margin-top:0"></p><div class="g2" id="s-add"></div><div class="row act"><button class="btn" id="s-reset">আবার শুরু</button></div><p class="note" id="s-note" role="status"></p></div>
+</section>
+<section class="panel" id="p-titration">
+  <div class="card stage"><div class="seg" id="t-seg"></div><svg id="t-svg" viewBox="0 0 360 388" role="img" aria-label="ব্যুরেট, কনিক্যাল ফ্লাস্ক ও pH লেখচিত্র"></svg></div>
+  <div class="card"><div class="g3"><button class="btn pri" id="t-tap">কল খোলো</button><button class="btn" id="t-one">১ ফোঁটা</button><button class="btn" id="t-five">৫ mL</button></div>
+    <div class="g2" style="margin-top:10px"><div class="stat"><span class="lbl">NaOH যোগ হয়েছে</span><span class="val" id="t-v"></span></div><div class="stat"><span class="lbl">ফ্লাস্কের pH</span><span class="val" id="t-p"></span></div></div>
+    <p class="note" id="t-note" role="status"></p>
+    <div id="t-guess" hidden><p style="margin-top:12px"><b>হিসাব করো:</b> HCl দ্রবণের ঘনমাত্রা কত?</p><div class="g2" id="t-opts"></div><p class="note" id="t-why" role="status" hidden></p></div>
+    <div class="row act"><label class="lbl" for="t-ind">নির্দেশক</label><select id="t-ind"></select><button class="btn" id="t-reset">আবার শুরু</button></div>
+    <div class="key" id="t-key"></div>
+  </div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-(function() {
-  // Chemical parameters
-  const V_analyte = 25.0; // mL
-  const C_analyte = 0.10; // M (0.10 M HCl or CH3COOH)
-  const C_titrant = 0.10; // M (0.10 M NaOH)
-  const Ka_acetic = 1.8e-5; // for CH3COOH
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-  let currentVolume = 0.0; // Added titrant mL (0 to 50 mL)
-  let system = 'HCl_NaOH'; // or 'CH3COOH_NaOH'
-  let indicator = 'phenolphthalein';
-  let isDripping = false;
-  let dripInterval = null;
-  let stirrerActive = true;
-
-  // Recorded points for live curve graph
-  let curveHistory = [];
-
-  // DOM elements
-  const buretteLiquidEl = document.getElementById('buretteLiquidEl');
-  const stopcockValve = document.getElementById('stopcockValve');
-  const dropGroup = document.getElementById('dropGroup');
-  const flaskLiquidPath = document.getElementById('flaskLiquidPath');
-  const stirBarGroup = document.getElementById('stirBarGroup');
-  const stirrerIndicator = document.getElementById('stirrerIndicator');
-  const phMeterDisplay = document.getElementById('phMeterDisplay');
-  const dispVolume = document.getElementById('dispVolume');
-  const dispPh = document.getElementById('dispPh');
-  const dispState = document.getElementById('dispState');
-  const dispHConc = document.getElementById('dispHConc');
-  const dispColorName = document.getElementById('dispColorName');
-  const dispIndRange = document.getElementById('dispIndRange');
-  const phNeedle = document.getElementById('phNeedle');
-  const stripPhBadge = document.getElementById('stripPhBadge');
-  const systemSelect = document.getElementById('systemSelect');
-  const indicatorSelect = document.getElementById('indicatorSelect');
-  const reactionBanner = document.getElementById('reactionBanner');
-  const canvas = document.getElementById('titrationCanvas');
-  const ctx = canvas.getContext('2d');
-
-  // Bengali numerals converter
-  function toBn(num, decimals = 2) {
-    const fixed = Number(num).toFixed(decimals);
-    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-    return fixed.replace(/[0-9]/g, d => bnDigits[d]);
-  }
-
-  // Calculate real stoichiometric pH
-  function computePH(Vb, sys) {
-    if (Vb <= 0) {
-      if (sys === 'HCl_NaOH') {
-        return 1.00; // -log10(0.1) = 1.00
-      } else {
-        // [H+] = sqrt(Ka * C) = sqrt(1.8e-5 * 0.1) = 1.34e-3 -> pH = 2.87
-        const h = Math.sqrt(Ka_acetic * C_analyte);
-        return -Math.log10(h);
-      }
-    }
-
-    const n_acid_initial = (V_analyte * C_analyte) / 1000.0; // moles
-    const n_base_added = (Vb * C_titrant) / 1000.0;
-    const totalV_liters = (V_analyte + Vb) / 1000.0;
-
-    if (sys === 'HCl_NaOH') {
-      if (Math.abs(Vb - 25.0) < 0.001) {
-        return 7.00; // Perfect equivalence of strong acid & strong base
-      } else if (Vb < 25.0) {
-        // Excess strong acid
-        const remaining_acid = n_acid_initial - n_base_added;
-        const h_conc = remaining_acid / totalV_liters;
-        return -Math.log10(Math.max(h_conc, 1e-7));
-      } else {
-        // Excess strong base
-        const excess_base = n_base_added - n_acid_initial;
-        const oh_conc = excess_base / totalV_liters;
-        const pOH = -Math.log10(Math.max(oh_conc, 1e-7));
-        return 14.0 - pOH;
-      }
-    } else {
-      // Weak acid CH3COOH + strong base NaOH
-      if (Vb < 24.95) {
-        // Buffer region: Henderson-Hasselbalch
-        // pH = pKa + log([A-] / [HA])
-        const pKa = -Math.log10(Ka_acetic); // 4.74
-        const salt = n_base_added;
-        const acid = n_acid_initial - n_base_added;
-        if (salt <= 0) return 2.87;
-        const ratio = salt / acid;
-        return pKa + Math.log10(ratio);
-      } else if (Math.abs(Vb - 25.0) <= 0.1) {
-        // Salt hydrolysis at equivalence point: CH3COO- + H2O <-> CH3COOH + OH-
-        // [OH-] = sqrt( (Kw / Ka) * C_salt )
-        const c_salt = n_acid_initial / totalV_liters;
-        const Kb = 1e-14 / Ka_acetic;
-        const oh = Math.sqrt(Kb * c_salt);
-        const pOH = -Math.log10(oh);
-        return 14.0 - pOH; // around 8.72
-      } else {
-        // Excess base dominates
-        const excess_base = n_base_added - n_acid_initial;
-        const oh_conc = excess_base / totalV_liters;
-        const pOH = -Math.log10(oh_conc);
-        return 14.0 - pOH;
-      }
-    }
-  }
-
-  // Get indicator color & styling based on pH and chosen indicator
-  function getIndicatorState(ph, ind) {
-    if (ind === 'phenolphthalein') {
-      if (ph < 8.2) {
-        return {
-          color: 'rgba(244, 114, 182, 0.05)',
-          name: 'বর্ণহীন',
-          desc: 'ফেনলফথ্যালিন (pH < ৮.২ বর্ণহীন)',
-          stateText: ph < 7 ? 'অম্লীয়' : (ph === 7 ? 'প্রশম' : 'ঈষৎ ক্ষারীয়')
-        };
-      } else if (ph >= 8.2 && ph <= 9.0) {
-        // Delicate light pink transition
-        const t = (ph - 8.2) / 0.8;
-        return {
-          color: `rgba(244, 114, 182, ${0.35 + t * 0.35})`,
-          name: 'হালকা গোলাপি (সমাপ্তি বিন্দু!)',
-          desc: 'ফেনলফথ্যালিন রঙ পরিবর্তন (সমাপ্তি বিন্দু)',
-          stateText: 'সমাপ্তি বিন্দু অর্জিত'
-        };
-      } else {
-        return {
-          color: 'rgba(236, 72, 153, 0.85)',
-          name: 'গাঢ় গোলাপি / ম্যাজেন্টা',
-          desc: 'ফেনলফথ্যালিন ক্ষারীয় বর্ণ (pH > ৯.০)',
-          stateText: 'তীব্র ক্ষারীয়'
-        };
-      }
-    } else if (ind === 'methylOrange') {
-      if (ph < 3.1) {
-        return {
-          color: 'rgba(239, 68, 68, 0.75)',
-          name: 'লালচে গোলাপী',
-          desc: 'মিথাইল অরেঞ্জ অম্লীয় বর্ণ (pH < ৩.১)',
-          stateText: 'তীব্র অম্লীয়'
-        };
-      } else if (ph >= 3.1 && ph <= 4.4) {
-        return {
-          color: 'rgba(249, 115, 22, 0.8)',
-          name: 'কমলা বর্ণ (সমাপ্তি বিন্দু)',
-          desc: 'মিথাইল অরেঞ্জ রূপান্তর (pH ৩.১–৪.৪)',
-          stateText: 'রূপান্তর অঞ্চল'
-        };
-      } else {
-        return {
-          color: 'rgba(234, 179, 8, 0.75)',
-          name: 'হলুদ বর্ণ',
-          desc: 'মিথাইল অরেঞ্জ ক্ষারীয় বর্ণ (pH > ৪.৪)',
-          stateText: ph > 7 ? 'ক্ষারীয়' : 'প্রশম'
-        };
-      }
-    } else {
-      // Universal indicator
-      if (ph < 3) {
-        return { color: 'rgba(220, 38, 38, 0.8)', name: 'গাঢ় লাল', desc: 'pH ১–২ (তীব্র অম্লীয়)', stateText: 'তীব্র অম্লীয়' };
-      } else if (ph < 6) {
-        return { color: 'rgba(245, 158, 11, 0.8)', name: 'কমলা/হলুদ', desc: 'pH ৩–৫ (মৃদু অম্লীয়)', stateText: 'মৃদু অম্লীয়' };
-      } else if (ph < 8) {
-        return { color: 'rgba(34, 197, 94, 0.8)', name: 'সবুজ বর্ণ', desc: 'pH ৭ (প্রশমিত/নিরপেক্ষ)', stateText: 'প্রশম (Neutral)' };
-      } else if (ph < 11) {
-        return { color: 'rgba(2, 132, 199, 0.8)', name: 'নীল বর্ণ', desc: 'pH ৮–১০ (মৃদু ক্ষারীয়)', stateText: 'মৃদু ক্ষারীয়' };
-      } else {
-        return { color: 'rgba(139, 92, 246, 0.85)', name: 'বেগুনি বর্ণ', desc: 'pH ১১–১৪ (তীব্র ক্ষারীয়)', stateText: 'তীব্র ক্ষারীয়' };
-      }
-    }
-  }
-
-  // Update simulator visual elements
-  function updateVisuals() {
-    const ph = computePH(currentVolume, system);
-    const indState = getIndicatorState(ph, indicator);
-
-    // 1. Burette fluid height: 0 mL = y:25, h:240; 50 mL = y:265, h:0
-    const buretteFillH = Math.max(0, 240 - (currentVolume / 50.0) * 240);
-    const buretteFillY = 25 + (240 - buretteFillH);
-    buretteLiquidEl.setAttribute('y', buretteFillY);
-    buretteLiquidEl.setAttribute('height', buretteFillH);
-
-    // 2. Conical flask liquid color
-    flaskLiquidPath.setAttribute('fill', indState.color);
-
-    // 3. Digital pH meter
-    phMeterDisplay.textContent = ph.toFixed(2);
-
-    // 4. Stat cards
-    dispVolume.innerHTML = `${currentVolume.toFixed(2)} <span style="font-size:0.8rem;color:#94a3b8">mL</span>`;
-    dispPh.textContent = ph.toFixed(2);
-    dispState.textContent = indState.stateText;
-
-    // [H+] concentration scientific notation
-    const hConc = Math.pow(10, -ph);
-    if (hConc >= 0.01) {
-      dispHConc.textContent = hConc.toFixed(3);
-    } else {
-      const exp = Math.floor(Math.log10(hConc));
-      const mantissa = (hConc / Math.pow(10, exp)).toFixed(1);
-      dispHConc.textContent = `${mantissa}×10${toSuperscript(exp)}`;
-    }
-
-    dispColorName.textContent = indState.name;
-    dispIndRange.textContent = indState.desc;
-
-    // 5. Universal indicator needle
-    const clampedPh = Math.max(1, Math.min(14, ph));
-    const needlePct = ((clampedPh - 1) / 13) * 100;
-    phNeedle.style.left = `${needlePct}%`;
-    stripPhBadge.textContent = `বর্তমান pH: ${ph.toFixed(2)} (${toBn(ph.toFixed(2))})`;
-
-    // Record point in curve
-    if (!curveHistory.some(p => Math.abs(p.v - currentVolume) < 0.02)) {
-      curveHistory.push({ v: currentVolume, ph: ph });
-      curveHistory.sort((a, b) => a.v - b.v);
-    }
-
-    drawGraph(ph);
-  }
-
-  function toSuperscript(num) {
-    const map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
-    return String(num).split('').map(c => map[c] || c).join('');
-  }
-
-  // Draw Titration Curve Graph on Canvas
-  function drawGraph(activePh) {
-    const w = canvas.width;
-    const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    const padLeft = 45;
-    const padRight = 20;
-    const padTop = 15;
-    const padBottom = 30;
-    const plotW = w - padLeft - padRight;
-    const plotH = h - padTop - padBottom;
-
-    // Coordinate helpers
-    function vx(v) { return padLeft + (v / 50.0) * plotW; }
-    function py(p) { return padTop + plotH - (p / 14.0) * plotH; }
-
-    // Grid lines
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = '#1e293b';
-
-    // Horizontal pH lines (0, 2, 4, 6, 7, 8, 10, 12, 14)
-    [0, 2, 4, 6, 7, 8, 10, 12, 14].forEach(p => {
-      const y = py(p);
-      ctx.beginPath();
-      ctx.moveTo(padLeft, y);
-      ctx.lineTo(w - padRight, y);
-      ctx.stroke();
-
-      ctx.fillStyle = p === 7 ? '#38bdf8' : '#64748b';
-      ctx.font = '10px system-ui';
-      ctx.textAlign = 'right';
-      ctx.fillText(p, padLeft - 6, y + 3);
-    });
-
-    // Vertical Volume lines (0, 10, 20, 25, 30, 40, 50 mL)
-    [0, 10, 20, 25, 30, 40, 50].forEach(v => {
-      const x = vx(v);
-      ctx.beginPath();
-      ctx.moveTo(x, padTop);
-      ctx.lineTo(x, h - padBottom);
-      ctx.stroke();
-
-      ctx.fillStyle = v === 25 ? '#f43f5e' : '#64748b';
-      ctx.font = v === 25 ? 'bold 10px system-ui' : '10px system-ui';
-      ctx.textAlign = 'center';
-      ctx.fillText(v, x, h - padBottom + 14);
-    });
-
-    // Axis labels
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '10px system-ui';
-    ctx.textAlign = 'center';
-    ctx.fillText('যোগকৃত ক্ষারকের আয়তন (mL)', padLeft + plotW / 2, h - 4);
-
-    ctx.save();
-    ctx.translate(14, padTop + plotH / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('দ্রবণের pH মান', 0, 0);
-    ctx.restore();
-
-    // Shaded Indicator Transition Band for Phenolphthalein (pH 8.2 to 10.0)
-    if (indicator === 'phenolphthalein') {
-      const yTop = py(10.0);
-      const yBot = py(8.2);
-      ctx.fillStyle = 'rgba(244, 114, 182, 0.12)';
-      ctx.fillRect(padLeft, yTop, plotW, yBot - yTop);
-      ctx.fillStyle = 'rgba(244, 114, 182, 0.7)';
-      ctx.font = '9px system-ui';
-      ctx.textAlign = 'left';
-      ctx.fillText('ফেনলফথ্যালিন রূপান্তর অঞ্চল (pH 8.2–10.0)', padLeft + 6, yBot - 4);
-    } else if (indicator === 'methylOrange') {
-      const yTop = py(4.4);
-      const yBot = py(3.1);
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.12)';
-      ctx.fillRect(padLeft, yTop, plotW, yBot - yTop);
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.8)';
-      ctx.font = '9px system-ui';
-      ctx.textAlign = 'left';
-      ctx.fillText('মিথাইল অরেঞ্জ রূপান্তর অঞ্চল (pH 3.1–4.4)', padLeft + 6, yBot - 4);
-    }
-
-    // Equivalence line at V = 25.0 mL
-    const eqX = vx(25.0);
-    ctx.setLineDash([3, 3]);
-    ctx.strokeStyle = '#f43f5e';
-    ctx.beginPath();
-    ctx.moveTo(eqX, padTop);
-    ctx.lineTo(eqX, h - padBottom);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Draw reference ideal curve in background
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = '#334155';
-    ctx.beginPath();
-    for (let v = 0; v <= 50; v += 0.25) {
-      const p = computePH(v, system);
-      if (v === 0) ctx.moveTo(vx(v), py(p));
-      else ctx.lineTo(vx(v), py(p));
-    }
-    ctx.stroke();
-
-    // Draw active user progress curve (solid glowing cyan)
-    if (curveHistory.length > 0) {
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#38bdf8';
-      ctx.beginPath();
-      curveHistory.forEach((pt, idx) => {
-        if (idx === 0) ctx.moveTo(vx(pt.v), py(pt.ph));
-        else ctx.lineTo(vx(pt.v), py(pt.ph));
-      });
-      ctx.stroke();
-
-      // Active current cursor point
-      const curX = vx(currentVolume);
-      const curY = py(activePh);
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = '#38bdf8';
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      ctx.arc(curX, curY, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-  }
-
-  // Droplet visual trigger
-  function animateDrop() {
-    dropGroup.style.display = 'block';
-    // Turn stopcock valve slightly
-    stopcockValve.setAttribute('transform', 'translate(152, 278) rotate(45)');
-    setTimeout(() => {
-      if (!isDripping) {
-        dropGroup.style.display = 'none';
-        stopcockValve.setAttribute('transform', 'translate(152, 278) rotate(0)');
-      }
-    }, 450);
-  }
-
-  // Addition handlers
-  function addTitrant(amount) {
-    if (currentVolume >= 50.0) return;
-    currentVolume = Math.min(50.0, +(currentVolume + amount).toFixed(2));
-    animateDrop();
-    updateVisuals();
-  }
-
-  // Toggle Continuous Drip
-  function toggleContinuousDrip() {
-    isDripping = !isDripping;
-    const btn = document.getElementById('btnContinuous');
-    if (isDripping) {
-      btn.classList.add('active-drip');
-      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg> বন্ধ করুন (Stop)`;
-      stopcockValve.setAttribute('transform', 'translate(152, 278) rotate(90)');
-      dropGroup.style.display = 'block';
-      dripInterval = setInterval(() => {
-        if (currentVolume >= 50.0) {
-          toggleContinuousDrip();
-          return;
-        }
-        addTitrant(0.1);
-      }, 120);
-    } else {
-      btn.classList.remove('active-drip');
-      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> একটানা ফোঁটা (Auto-Drip)`;
-      stopcockValve.setAttribute('transform', 'translate(152, 278) rotate(0)');
-      dropGroup.style.display = 'none';
-      if (dripInterval) clearInterval(dripInterval);
-    }
-  }
-
-  // Reset simulation
-  function resetLab() {
-    if (isDripping) toggleContinuousDrip();
-    currentVolume = 0.0;
-    curveHistory = [];
-    updateVisuals();
-  }
-
-  // Event Listeners
-  document.getElementById('btnAddDrop').addEventListener('click', () => addTitrant(0.05));
-  document.getElementById('btnAddHalf').addEventListener('click', () => addTitrant(0.5));
-  document.getElementById('btnAddOne').addEventListener('click', () => addTitrant(1.0));
-  document.getElementById('btnAddFive').addEventListener('click', () => addTitrant(5.0));
-  document.getElementById('btnContinuous').addEventListener('click', toggleContinuousDrip);
-  document.getElementById('btnReset').addEventListener('click', resetLab);
-
-  document.getElementById('btnStirrer').addEventListener('click', function() {
-    stirrerActive = !stirrerActive;
-    if (stirrerActive) {
-      stirBarGroup.classList.add('stir-rotating');
-      stirrerIndicator.setAttribute('fill', '#10b981');
-      this.textContent = 'ঘূর্ণন (Stirrer): চালু';
-    } else {
-      stirBarGroup.classList.remove('stir-rotating');
-      stirrerIndicator.setAttribute('fill', '#64748b');
-      this.textContent = 'ঘূর্ণন (Stirrer): বন্ধ';
-    }
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'একটি দ্রবণে নীল লিটমাস নীলই রইল। দ্রবণটি সম্পর্কে কী বলা যায়?', opts: ['অবশ্যই ক্ষারীয়', 'ক্ষারীয় বা নিরপেক্ষ', 'অবশ্যই নিরপেক্ষ', 'অম্লীয়'], a: 1, why: 'নীল লিটমাস বদলায় শুধু এসিডে। ক্ষারীয় না নিরপেক্ষ জানতে লাল লিটমাসও লাগবে।' },
+  { q: 'কোন নির্দেশক দিয়ে পানি ও ভিনেগার আলাদা করা যাবে না?', opts: ['নীল লিটমাস', 'মিথাইল অরেঞ্জ', 'ফেনলফথ্যালিন', 'ইউনিভার্সাল নির্দেশক'], a: 2, why: 'ফেনলফথ্যালিন pH 8.2-এর নিচে বর্ণহীন। তাই পানি (7) ও ভিনেগার (প্রায় 3) দুটিতেই বর্ণহীন থাকে।' },
+  { q: '0.001 M HCl দ্রবণের pH কত?', opts: ['1', '2', '3', '11'], a: 2, why: '[H⁺] = 10⁻³ M, তাই pH = −log(10⁻³) = 3।' },
+  { q: 'pH 6 থেকে 4 হলে H⁺ আয়নের ঘনমাত্রা কত গুণ বাড়ে?', opts: ['২ গুণ', '২০ গুণ', '১০০ গুণ', '১০০০ গুণ'], a: 2, why: 'প্রতি 1 এককে ১০ গুণ। তাই 2 এককে ১০ × ১০ = ১০০ গুণ।' },
+  { q: '20 mL HCl দ্রবণ প্রশমিত করতে 10 mL 0.1 M NaOH লাগল। HCl-এর ঘনমাত্রা কত?', opts: ['0.05 M', '0.1 M', '0.2 M', '0.5 M'], a: 0, why: 'NaOH = 0.1 × 10 ÷ 1000 = 0.001 mol, HCl-ও তাই। ঘনমাত্রা = 0.001 ÷ 0.020 = 0.05 M।' },
+  { q: 'HCl ও NaOH ঠিক সমান মোলে মিশলে ফ্লাস্কে কোন আয়ন দুটি বেশি থাকে?', opts: ['H⁺ ও OH⁻', 'H⁺ ও Cl⁻', 'Na⁺ ও OH⁻', 'Na⁺ ও Cl⁻'], a: 3, why: 'H⁺ ও OH⁻ মিলে পানি হয়ে যায়। Na⁺ ও Cl⁻ দ্রবণে আয়ন হিসেবেই থাকে।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
   });
+  score();
+}
+/* ---------- shared drawing kit ---------- */
+const NS = 'http://www.w3.org/2000/svg', byId = id => document.getElementById(id);
+const lin = (id, st, v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}">${st.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
+const rad = (id, a, b, c) => `<radialGradient id="${id}" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const kit = document.createElementNS(NS, 'svg'); kit.setAttribute('width', 0); kit.setAttribute('height', 0); kit.style.position = 'absolute'; kit.setAttribute('aria-hidden', 'true');
+kit.innerHTML = '<defs>' + lin('sky', [[0, '#f4fafb'], [1, '#deebf0']], 1) + lin('wood', [[0, '#e0bf92'], [.5, '#c79b63'], [1, '#a67840']], 1) + lin('woodF', [[0, '#eccfa4'], [.18, '#d3a970'], [.8, '#b98a50'], [1, '#93683a']], 1)
+  + lin('glassW', [[0, '#a9c8d2', .85], [.08, '#fff', .7], [.2, '#fff', .08], [.8, '#cfe3e9', .1], [.93, '#fff', .55], [1, '#8fb4c0', .85]])
+  + lin('liqS', [[0, '#fff', .45], [.24, '#fff', .05], [.72, '#0b3a52', 0], [1, '#0b3a52', .22]])
+  + lin('steel', [[0, '#8d9aa1'], [.3, '#f5f8f9'], [.6, '#b4c0c6'], [1, '#6c7a82']]) + lin('steelH', [[0, '#f3f6f7'], [.4, '#b9c4ca'], [1, '#76838a']], 1)
+  + lin('iron', [[0, '#5d6c74'], [.35, '#9fadb4'], [1, '#3f4d55']], 1) + lin('rub', [[0, '#7d3527'], [.35, '#cf6a53'], [1, '#6d2a1e']])
+  + lin('meter', [[0, '#ffffff'], [.5, '#e9f0f2'], [1, '#c3d0d5']], 1) + lin('lcd', [[0, '#c4d6bf'], [1, '#dfeadb']], 1) + lin('tef', [[0, '#3f8f86'], [.4, '#7fd0c5'], [1, '#1f5f58']], 1)
+  + lin('soil1', [[0, '#8a6242'], [1, '#6d4a30']], 1) + lin('soil2', [[0, '#7b5638'], [1, '#543721']], 1) + lin('field', [[0, '#dff0f7'], [1, '#f3f8ee']], 1) + lin('hill', [[0, '#b9d6a4'], [1, '#9cc284']], 1)
+  + rad('dH', '#ffffff', '#e4ebee', '#8b9ca3') + rad('dOH', '#f6b0a4', '#d44a39', '#8f2418') + rad('dNa', '#cdb8ec', '#8b5cc7', '#5b3691') + rad('dCl', '#aee3b5', '#3a9a4d', '#1f6a30')
+  + '<clipPath id="lensC"><rect x="193" y="226" width="158" height="130" rx="16"/></clipPath><clipPath id="lensH"><circle cx="277" cy="150" r="62"/></clipPath></defs>';
+document.body.prepend(kit);
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 13}" text-anchor="${o.a || 'middle'}" font-weight="${o.w || 500}"${o.f ? ` style="fill:${o.f}"` : ''}${o.id ? ` id="${o.id}"` : ''}>${s}</text>`;
+const lead = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#54706b" stroke-width="1" fill="none"/><circle cx="${x2}" cy="${y2}" r="2" fill="#54706b"/>`;
+const bench = (h, by) => `<rect width="360" height="${by}" fill="url(#sky)"/><rect y="${by}" width="360" height="${h - by}" fill="url(#wood)"/><path d="M0 ${by}H360" stroke="#8f6632"/><path d="M14 ${by + 6}h84M130 ${by + 9}h96M262 ${by + 5}h70M60 ${by + 14}h60M190 ${by + 17}h110" stroke="#8f6632" stroke-opacity=".3"/>`;
+const btns = (box, list, on) => { box.innerHTML = ''; return list.map((t, i) => { const b = document.createElement('button'); b.className = 'btn'; b.innerHTML = t; b.onclick = () => on(i, b); box.append(b); return b; }); };
+const press = (bs, i) => bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+let tab = '';
+function tween(ms, step, end) { if (reduced) { step(1); end && end(); return { stop() {} }; } let t0 = 0, dead = 0; const f = t => { if (dead) return; t0 = t0 || t; const k = Math.min(1, (t - t0) / ms); step(k); if (k < 1) requestAnimationFrame(f); else end && end(); }; requestAnimationFrame(f); return { stop() { dead = 1; } }; }
+const ease = k => k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const mix = (a, b, k) => { a = hex(a); b = hex(b); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const SUP = n => String(n).replace(/-/, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 
-  systemSelect.addEventListener('change', function() {
-    system = this.value;
-    if (system === 'HCl_NaOH') {
-      reactionBanner.innerHTML = `<b>প্রশমন বিক্রিয়া:</b> <code>HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</code><br>কনিক্যাল ফ্লাস্কে আছে <b>২৫.০ mL ০.১০ M HCl</b>। সম্পূর্ণ প্রশমিত করতে প্রয়োজন ঠিক <b>২৫.০ mL ০.১০ M NaOH</b>। সমাপ্তি বিন্দুতে (pH 8.2) ফেনলফথ্যালিনের প্রথম স্থায়ী হালকা গোলাপি আভা দেখা যায়।`;
-    } else {
-      reactionBanner.innerHTML = `<b>প্রশমন বিক্রিয়া:</b> <code>CH₃COOH(aq) + NaOH(aq) → CH₃COONa(aq) + H₂O(l)</code><br>দুর্বল এসিড এসিটিক এসিডের শুরুতে বাফার অঞ্চলের সৃষ্টি হয়। সমতুল্য বিন্দুতে উৎপন্ন লবণ $CH_3COONa$ ক্ষারীয় আর্দ্রবিশ্লেষণ ঘটায় বলে সমাপ্তি বিন্দুর pH প্রায় <b>৮.৭২</b> হয়।`;
-    }
-    resetLab();
-  });
+/* ---------- indicator chemistry: colour and opacity at a pH ---------- */
+const CHART = ['#e0322b', '#ea6a34', '#f3b53c', '#f7e94a', '#c0d850', '#93c84c', '#66b554', '#41a24d', '#45af78', '#4bb8b4', '#5a92d2', '#3f55a8', '#5d4da2', '#6a3f9c', '#46287f'];
+const uni = p => { p = Math.max(0, Math.min(14, p)); const i = Math.min(13, Math.floor(p)); return mix(CHART[i], CHART[i + 1], p - i); };
+const frac = (p, pk) => 1 / (1 + 10 ** (pk - p));
+const IND = {
+  phph: { n: 'ফেনলফথ্যালিন', r: [8.2, 10], c: p => [ '#e0338f', .82 * frac(p, 9.1) ], w: p => p < 8.2 ? 'বর্ণহীন' : p < 9 ? 'হালকা গোলাপি' : 'গোলাপি', band: '#f3a9cd' },
+  mo: { n: 'মিথাইল অরেঞ্জ', r: [3.1, 4.4], c: p => { const f = frac(p, 3.7); return [f < .5 ? mix('#d8332a', '#ee8a2c', f * 2) : mix('#ee8a2c', '#f3cf3a', f * 2 - 1), .74]; }, w: p => p < 3.1 ? 'লাল' : p <= 4.4 ? 'কমলা' : 'হলুদ', band: '#f5bd84' },
+  btb: { n: 'ব্রোমোথাইমল ব্লু', r: [6, 7.6], c: p => { const f = frac(p, 6.9); return [f < .5 ? mix('#efd23c', '#4aa861', f * 2) : mix('#4aa861', '#2f6cc0', f * 2 - 1), .74]; }, w: p => p < 6 ? 'হলুদ' : p <= 7.6 ? 'সবুজ' : 'নীল', band: '#a7dcb2' },
+  uni: { n: 'ইউনিভার্সাল', c: p => [uni(p), .8], w: p => p < .5 ? 'লাল' : p < 1.6 ? 'কমলা' : p < 3.5 ? 'হলুদ' : p < 5.5 ? 'হালকা সবুজ' : p < 8.5 ? 'সবুজ' : p < 9.6 ? 'নীলাভ সবুজ' : p < 11.4 ? 'নীল' : 'বেগুনি' },
+};
 
-  indicatorSelect.addEventListener('change', function() {
-    indicator = this.value;
-    updateVisuals();
-  });
+/* ---------- 1. indicator tab ---------- */
+{
+  const X = [48, 136, 224, 312], NAMES = ['HCl', 'ভিনেগার', 'পানি', 'NaOH'], PH = [1, 3, 7, 13], KIND = ['অম্লীয়', 'অম্লীয়', 'নিরপেক্ষ', 'ক্ষারীয়'], LET = ['ক', 'খ', 'গ', 'ঘ'];
+  const TOOLS = [['blue', 'নীল লিটমাস'], ['red', 'লাল লিটমাস'], ['uni', 'ইউনিভার্সাল'], ['phph', 'ফেনলফথ্যালিন'], ['mo', 'মিথাইল অরেঞ্জ'], ['btb', 'ব্রোমোথাইমল ব্লু']];
+  const LV = 146, BOT = 252, W = 17;
+  let order = [0, 1, 2, 3], hidden = false, tool = 0, busy = false, seen = {}, last;
+  const svg = byId('i-svg');
+  const tubePath = (x, w, y0, b) => `M${x - w} ${y0}V${b - w}A${w} ${w} 0 0 0 ${x + w} ${b - w}V${y0}`;
+  svg.innerHTML = bench(318, 266)
+    + '<ellipse cx="180" cy="277" rx="172" ry="7" fill="#5b3a17" opacity=".3"/>'
+    + '<rect x="8" y="116" width="344" height="12" rx="3" fill="#a67840" stroke="#7a5328" stroke-width="1.5"/>' + X.map(x => `<ellipse cx="${x}" cy="118" rx="22" ry="4.5" fill="#5f3f1d"/>`).join('')
+    + '<rect x="8" y="252" width="344" height="12" rx="3" fill="#a67840" stroke="#7a5328" stroke-width="1.5"/>'
+    + X.map((x, i) => `<g class="tube" data-i="${i}" tabindex="0" role="button"><rect x="${x - 42}" y="50" width="84" height="264" fill="transparent"/>
+      <path d="${tubePath(x, W, 62, 256)}Z" fill="#eef7fa" fill-opacity=".72"/><ellipse cx="${x}" cy="62" rx="${W + 3}" ry="4.5" fill="#f8fdfe" stroke="#8fb0ba" stroke-width="1.4"/>
+      <path d="${tubePath(x, W - 3, LV, 253)}Z" fill="#d6ebf3" fill-opacity=".85"/><g clip-path="url(#ic${i})"><path id="ic-l${i}" d="${tubePath(x, W - 3, LV, 253)}Z" fill="#fff" fill-opacity="0"/><ellipse id="ic-t${i}" cx="${x}" cy="${LV}" rx="${W - 3}" ry="3.6" fill="#fff" fill-opacity="0"/></g><g id="i-sw${i}"></g>
+      <g id="i-st${i}"></g><path d="${tubePath(x, W - 3, LV, 253)}Z" fill="url(#liqS)"/><ellipse cx="${x}" cy="${LV}" rx="${W - 3}" ry="3.6" fill="#fff" fill-opacity=".28" stroke="#6d98a6" stroke-opacity=".75"/>
+      <path d="${tubePath(x, W, 62, 256)}" fill="url(#glassW)" stroke="#6f97a4" stroke-width="1.7"/><path d="M${x - W - 3} 62a${W + 3} 4.5 0 0 0 ${2 * W + 6} 0" fill="none" stroke="#6f97a4" stroke-width="1.9"/>
+      <path d="M${x - 11} 76V228" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M${x + 12} 90V214" stroke="#fff" stroke-width="1.3" opacity=".6"/>
+      <clipPath id="ic${i}"><rect id="i-cp${i}" x="${x - 20}" y="${LV - 6}" width="40" height="0"/></clipPath></g>`).join('')
+    + '<rect x="4" y="122" width="352" height="17" rx="4" fill="url(#woodF)" stroke="#7a5328" stroke-width="1.6"/><path d="M20 129h70M118 132h110M250 128h84" stroke="#8a5f30" stroke-opacity=".4"/>'
+    + '<rect x="4" y="256" width="352" height="16" rx="4" fill="url(#woodF)" stroke="#7a5328" stroke-width="1.6"/><path d="M34 263h90M160 266h130" stroke="#8a5f30" stroke-opacity=".4"/>'
+    + '<rect x="2" y="112" width="13" height="164" rx="3" fill="url(#woodF)" stroke="#7a5328" stroke-width="1.6"/><rect x="345" y="112" width="13" height="164" rx="3" fill="url(#woodF)" stroke="#7a5328" stroke-width="1.6"/>'
+    + X.map((x, i) => `<g pointer-events="none"><rect x="${x - 41}" y="282" width="82" height="32" rx="7" fill="#fffdf6" stroke="#b99a68"/>${T(x, 303, '', { id: 'i-nm' + i, w: 700, s: 14 })}</g>`).join('')
+    + X.map((x, i) => T(x, 46, '', { id: 'i-rs' + i, w: 700, s: 13 })).join('') + '<g id="i-tool" pointer-events="none"></g>';
+  const dropper = (x, y, c) => `<path d="M${x - 8} ${y - 46}q-4 -20 8 -22q12 2 8 22Z" fill="url(#rub)" stroke="#6d2a1e" stroke-width="1.4"/><rect x="${x - 7}" y="${y - 47}" width="14" height="6" rx="2" fill="#a84a37"/><path d="M${x - 5} ${y - 41}V${y - 14}L${x - 1.8} ${y}h3.6L${x + 5} ${y - 14}V${y - 41}Z" fill="#eef8fb" stroke="#6f97a4" stroke-width="1.4"/><path d="M${x - 3.6} ${y - 30}V${y - 14}L${x - 1} ${y - 1}h2L${x + 3.6} ${y - 14}V${y - 30}Z" fill="${c}"/>`;
+  const DYE = { uni: '#5d9a4c', phph: '#e8f1f3', mo: '#ee8a2c', btb: '#4aa861' };
+  const strip = (x, y, base, wet, k) => { const H = 128, wy = LV - y; const top = wy < H ? Math.max(0, wy) : H; return `<g transform="translate(${x - 6} ${y})"><rect width="12" height="${H}" rx="1" fill="${base}" stroke="${mix(base, '#1a2a44', .45)}" stroke-width="1.1"/>${top < H ? `<rect y="${top}" width="12" height="${H - top}" fill="${mix(base, wet, k)}" stroke="${mix(mix(base, wet, k), '#1a1a2a', .4)}" stroke-width="1.1"/>` : ''}<path d="M2.5 3V${H - 4}" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/></g>`; };
+  const tongs = (x, y) => `<path d="M${x + 34} ${y - 40}L${x + 5} ${y + 4}l-5 6M${x + 30} ${y - 43}L${x - 4} ${y - 1}l2 10" fill="none" stroke="#5f6d75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + 34} ${y - 40}L${x + 5} ${y + 4}l-5 6M${x + 30} ${y - 43}L${x - 4} ${y - 1}l2 10" fill="none" stroke="#dbe4e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const LIT = { blue: '#5b7fd0', red: '#e0736f' };
+  const litmus = (k, p) => p < 6.5 ? LIT.red : p > 7.5 ? LIT.blue : LIT[k];
+  const word = (k, p) => LIT[k] ? (p < 6.5 ? (k === 'red' ? 'লালই' : 'লাল') : p > 7.5 ? (k === 'blue' ? 'নীলই' : 'নীল') : k === 'blue' ? 'নীলই' : 'লালই') : IND[k].w(p);
+  const swatch = (k, p) => { if (LIT[k]) return litmus(k, p); const [c, o] = IND[k].c(p); return mix('#ffffff', c, Math.min(1, o * 1.15)); };
+  function clear() { last && last.stop(); busy = false; byId('i-tool').innerHTML = ''; X.forEach((x, i) => { byId('i-cp' + i).setAttribute('height', 0); byId('i-st' + i).innerHTML = ''; byId('i-sw' + i).innerHTML = ''; byId('i-rs' + i).textContent = ''; }); }
+  function labels() { X.forEach((x, i) => { byId('i-nm' + i).textContent = hidden ? LET[i] : NAMES[order[i]]; document.querySelector(`.tube[data-i="${i}"]`).setAttribute('aria-label', (hidden ? 'টিউব ' + LET[i] : NAMES[order[i]]) + ' পরীক্ষা করো'); }); }
+  function log() { const ks = TOOLS.filter(t => seen[t[0]]); byId('i-log').innerHTML = ks.length ? '<tr><th>নির্দেশক</th>' + X.map((_, i) => `<th>${hidden ? LET[i] : NAMES[order[i]]}</th>`).join('') + '</tr>' + ks.map(([k, n]) => `<tr><td>${n}</td>` + X.map((_, i) => `<td>${seen[k][i] ? `<i style="background:${swatch(k, PH[order[i]])}"></i>${word(k, PH[order[i]])}` : '–'}</td>`).join('') + '</tr>').join('') : ''; }
+  function why(k, i) {
+    const p = PH[order[i]], who = hidden ? 'টিউব ' + LET[i] : NAMES[order[i]];
+    if (k === 'blue') return p < 6.5 ? `<b>নীল লিটমাস লাল হলো।</b> ${who} দ্রবণে H⁺ বেশি, তাই এটি অম্লীয়।` : `<b>নীল লিটমাস নীলই রইল।</b> ${who} অম্লীয় নয়। ক্ষারীয় না নিরপেক্ষ, তা জানতে লাল লিটমাস দাও।`;
+    if (k === 'red') return p > 7.5 ? `<b>লাল লিটমাস নীল হলো।</b> ${who} দ্রবণে OH⁻ বেশি, তাই এটি ক্ষারীয়।` : `<b>লাল লিটমাস লালই রইল।</b> ${who} ক্ষারীয় নয়। অম্লীয় না নিরপেক্ষ, তা জানতে নীল লিটমাস দাও।`;
+    if (k === 'uni') return `<b>বর্ণ ${word(k, p)}।</b> কালার চার্টে মেলালে pH প্রায় ${p}, অর্থাৎ ${who} ${KIND[order[i]]}।`;
+    const r = IND[k].r, side = p < r[0] ? `${r[0].toFixed(1)}-এর নিচে` : p > r[1] ? `${r[1].toFixed(1)}-এর ওপরে` : `${r[0].toFixed(1)}-${r[1].toFixed(1)} সীমার মধ্যে`;
+    return `<b>বর্ণ ${word(k, p)}।</b> ${IND[k].n} বর্ণ বদলায় pH ${r[0].toFixed(1)}-${r[1].toFixed(1)} সীমায়। ${who} দ্রবণের pH ${side}।`;
+  }
+  function test(i) {
+    if (busy) return; const k = TOOLS[tool][0], x = X[i], p = PH[order[i]]; if (seen[k] && seen[k][i]) { byId('i-note').innerHTML = why(k, i); return; } busy = true; const g = byId('i-tool');
+    const done = () => { busy = false; g.innerHTML = ''; (seen[k] = seen[k] || {})[i] = 1; byId('i-rs' + i).textContent = word(k, p); byId('i-note').innerHTML = why(k, i); log(); };
+    byId('i-note').textContent = 'দেখো, কী হয়...';
+    if (LIT[k]) { const wet = litmus(k, p), st = byId('i-st' + i), Y0 = -84, Y1 = 92;
+      last = tween(2000, t => { const y = Y0 + (Y1 - Y0) * ease(Math.min(1, t / .5)), c = Math.max(0, Math.min(1, (t - .5) / .4)); const s = strip(x, y, LIT[k], wet, c); if (y > 60) { st.innerHTML = s; g.innerHTML = tongs(x, y) ; } else { st.innerHTML = ''; g.innerHTML = s + tongs(x, y); } if (t > .85) g.innerHTML = ''; }, done);
+      return; }
+    const [c, o] = IND[k].c(p), l = byId('ic-l' + i), tp = byId('ic-t' + i), cp = byId('i-cp' + i), sw = byId('i-sw' + i); [l, tp].forEach(e => { e.setAttribute('fill', c); });
+    last = tween(2400, t => { const d = Math.min(1, t / .16), y = 10 + 61 * ease(d), out = t > .72 ? (t - .72) / .1 : 0; let s = out < 1 ? `<g opacity="${1 - out}">${dropper(x, y, DYE[k])}</g>` : '';
+      for (let n = 0; n < 3; n++) { const a = (t - .18 - n * .13) / .13; if (a > 0 && a < 1) s += `<path d="M${x} ${66 + 78 * a * a - 6}q4 6 0 9q-4 -3 0 -9Z" fill="${DYE[k]}" stroke="#4f6d77" stroke-width=".7"/>`; } g.innerHTML = s;
+      const m = Math.max(0, (t - .3) / .7); cp.setAttribute('height', 120 * ease(m)); l.setAttribute('fill-opacity', o); tp.setAttribute('fill-opacity', o);
+      sw.innerHTML = m > 0 && m < 1 ? [0, 1, 2].map(n => `<ellipse cx="${x + Math.sin(t * 14 + n * 2) * 5}" cy="${LV + 6 + 100 * ease(m) - n * 9}" rx="${7 - n}" ry="${5 + n}" fill="${c}" fill-opacity="${o * .45 * (1 - m)}"/>`).join('') : ''; }, done);
+  }
+  svg.querySelectorAll('.tube').forEach(t => { const f = () => test(+t.dataset.i); t.onclick = f; t.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+  const tb = btns(byId('i-tools'), TOOLS.map(t => t[1]), i => { if (i === tool) return; tool = i; press(tb, i); clear(); const k = TOOLS[i][0]; if (seen[k]) X.forEach((x, n) => { if (!seen[k][n]) return; const p = PH[order[n]]; byId('i-rs' + n).textContent = word(k, p); if (LIT[k]) byId('i-st' + n).innerHTML = strip(x, 92, LIT[k], litmus(k, p), 1); else { const [c, o] = IND[k].c(p); ['ic-l', 'ic-t'].forEach(q => { byId(q + n).setAttribute('fill', c); byId(q + n).setAttribute('fill-opacity', o); }); byId('i-cp' + n).setAttribute('height', 120); } }); byId('i-note').innerHTML = `<b>${TOOLS[i][1]}।</b> কোন টিউবে কী বর্ণ হবে আগে ভাবো, তারপর টিউবে চাপ দাও।`; });
+  function mode(h) {
+    hidden = h; tool = 0; clear(); seen = {}; order = [0, 1, 2, 3]; if (h) { do order.sort(() => Math.random() - .5); while (order.every((v, i) => v === i)); }
+    press(sg, +h); press(tb, tool); labels(); log(); byId('i-guess').hidden = !h;
+    byId('i-ask').innerHTML = h ? '<b>লেবেল হারিয়ে গেছে।</b> নির্দেশক দিয়ে চারটি দ্রবণ চেনো। যত কম পরীক্ষায় পারো তত ভালো।' : 'একটি নির্দেশক বেছে নাও, তারপর <b>টেস্টটিউবে চাপ দাও</b>।';
+    byId('i-note').textContent = h ? 'কোন নির্দেশক দিয়ে শুরু করলে সবচেয়ে বেশি জানা যাবে?' : 'নীল লিটমাস কোন কোন টিউবে লাল হবে বলে মনে হয়?';
+    byId('i-pick').innerHTML = LET.map((l, i) => `<label>${l}<select data-i="${i}"><option value="">?</option>${NAMES.map((n, k) => `<option value="${k}">${n}</option>`).join('')}</select></label>`).join('');
+  }
+  byId('i-check').onclick = () => { const v = [...byId('i-pick').querySelectorAll('select')].map(s => s.value), n = v.filter((a, i) => a !== '' && +a === order[i]).length, used = Object.keys(seen).length;
+    byId('i-note').innerHTML = v.includes('') ? 'আগে চারটি টিউবের জন্যই নাম বেছে নাও।' : n === 4 ? `<b>চারটিই ঠিক।</b> ${bn(used)}টি নির্দেশক ব্যবহার করেছ। ইউনিভার্সাল নির্দেশক একাই চারটি চেনাতে পারে, কারণ চার pH-এ এর চার রকম বর্ণ।` : `<b>${bn(n)}টি ঠিক হয়েছে।</b> মনে রেখো: লিটমাস HCl ও ভিনেগার আলাদা করতে পারে না, দুটিই অম্লীয়। মিথাইল অরেঞ্জ বা ইউনিভার্সাল দিয়ে দেখো।`; byId('i-note').scrollIntoView({ block: 'nearest' }); };
+  const sg = btns(byId('i-seg'), ['চেনা দ্রবণ', 'অজানা দ্রবণ চেনো'], i => mode(!!i)); mode(false);
+}
 
-  // Initialize
-  updateVisuals();
-})();
+/* ---------- 2. pH tab ---------- */
+{
+  const svg = byId('h-svg'), SX = 15, SW = 22;
+  const bk = 'M36 96V228Q36 240 48 240H142Q154 240 154 228V96';
+  svg.innerHTML = bench(252, 236).replace('height="16"', 'height="18"') + '<rect y="252" width="360" height="66" fill="#fff"/>'
+    + '<ellipse cx="95" cy="243" rx="66" ry="5" fill="#5b3a17" opacity=".3"/>'
+    + `<path d="${bk}Z" fill="#eef7fa" fill-opacity=".75"/><ellipse cx="95" cy="95" rx="62" ry="7.5" fill="#f8fdfe" stroke="#8fb0ba" stroke-width="1.5"/>`
+    + '<path id="h-liq" d="M40 134V226Q40 236 50 236H140Q150 236 150 226V134Z" fill-opacity=".8"/><ellipse id="h-sur" cx="95" cy="134" rx="55" ry="6.5" fill-opacity=".9" stroke="#fff" stroke-opacity=".7"/>'
+    + '<path d="M118 14C120 2 160 0 172 14C180 24 186 30 198 34" fill="none" stroke="#37474f" stroke-width="4" stroke-linecap="round"/>'
+    + '<rect x="110" y="14" width="16" height="30" rx="4" fill="url(#iron)" stroke="#33424a" stroke-width="1.2"/><rect x="112" y="43" width="12" height="150" rx="5" fill="#eaf5f8" fill-opacity=".8" stroke="#6f97a4" stroke-width="1.5"/><path d="M118 50V182" stroke="#a9b8be" stroke-width="2"/><path d="M115 48V186" stroke="#fff" stroke-width="2" opacity=".9"/><circle cx="118" cy="194" r="7.5" fill="#d8eef5" stroke="#6f97a4" stroke-width="1.5"/><circle cx="115.5" cy="191.500" r="2" fill="#fff"/>'
+    + '<path d="M40 134V226Q40 236 50 236H140Q150 236 150 226V134Z" fill="url(#liqS)"/>'
+    + `<path d="${bk}" fill="url(#glassW)" stroke="#6f97a4" stroke-width="2"/><path d="M33 94q62 15 124 0" fill="none" stroke="#6f97a4" stroke-width="2.2"/><path d="M46 110V218" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>`
+    + [[212, 'M54 212h14'], [186, 'M54 186h20'], [160, 'M54 160h14']].map(a => `<path d="${a[1]}" stroke="#4f7986" stroke-width="1.3" opacity=".8"/>`).join('')
+    + '<rect x="196" y="8" width="152" height="66" rx="12" fill="url(#meter)" stroke="#7f949c" stroke-width="1.7"/><rect x="206" y="17" width="94" height="42" rx="6" fill="url(#lcd)" stroke="#7a8f7a" stroke-width="1.5"/>' + T(216, 43, 'pH', { a: 'start', w: 600, s: 14, f: '#35503a' }) + T(293, 48, '7.0', { a: 'end', w: 700, s: 27, id: 'h-lcd', f: '#17301c' })
+    + '<circle cx="324" cy="30" r="9" fill="url(#tef)" stroke="#1f5f58"/><circle cx="324" cy="54" r="7" fill="#dbe5e8" stroke="#8c9ea5"/>'
+    + '<circle cx="277" cy="150" r="64" fill="#f3fafc" stroke="#6f97a4" stroke-width="2.4"/><g clip-path="url(#lensH)" id="h-ions"></g><path d="M229 118q14 -24 42 -30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>' + '<path d="M213 150L150 178" stroke="#54706b" stroke-width="1"/><circle cx="148" cy="179" r="5" fill="none" stroke="#54706b" stroke-width="1.4"/>'
+    + '<circle cx="222" cy="225" r="6.500" fill="url(#dH)" stroke="#7c8f97" stroke-width="1.2"/>' + T(233, 230, 'H⁺', { a: 'start', w: 700 }) + '<circle cx="292" cy="225" r="6.500" fill="url(#dOH)" stroke="#8f2418" stroke-width="1.2"/>' + T(303, 230, 'OH⁻', { a: 'start', w: 700 })
+    + CHART.map((c, i) => `<rect x="${SX + i * SW}" y="272" width="${SW}" height="20" fill="${c}"/>` + T(SX + i * SW + 11, 287, i, { w: 700, s: 12.5, f: i > 1 && i < 10 ? '#12302c' : '#fff' })).join('') + `<rect x="${SX}" y="272" width="330" height="20" rx="3" fill="none" stroke="#54706b"/>`
+    + `<path d="M${SX + 1} 296v3h152v-3M${SX + 177} 296v3h152v-3" fill="none" stroke="#54706b"/>` + T(92, 313, 'এসিড', { w: 600 }) + T(180, 313, 'নিরপেক্ষ', { w: 600 }) + T(268, 313, 'ক্ষার', { w: 600 }) + '<path id="h-ptr" d="M0 271l-7 -12h14Z" fill="#12302c" stroke="#fff" stroke-width="1"/>';
+  const ions = []; for (let i = 0; i < 30; i++) { const a = i * 2.399963, r = 52 * Math.sqrt((i + .5) / 30); ions.push({ x: 277 + r * Math.cos(a), y: 150 + r * Math.sin(a), s: Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1 }); }
+  const ord = ions.map((_, i) => i).sort((a, b) => ions[a].s - ions[b].s);
+  const box = byId('h-ions'); box.innerHTML = ions.map((o, i) => `<circle r="6.500" cx="${o.x}" cy="${o.y}"/>`).join(''); const nodes = [...box.children];
+  let pH = 7, an, ex = null, seg = 0;
+  const sci = v => { let e = Math.floor(Math.log10(v) + 1e-9), m = v / 10 ** e; if (m > 9.95) { m = 1; e++; } const p = '10' + SUP(e); return (Math.abs(m - 1) < .04 ? (e ? p : '1') : m.toFixed(1) + (e ? ' × ' + p : '')) + ' M'; };
+  const times = v => v >= 1000 && Math.abs(Math.log10(v) % 1) > .001 && Math.abs(Math.log10(v) % 1) < .999 ? 'প্রায় ' + bn((+v.toPrecision(2)).toLocaleString('en-IN')) : (v < 10 && v % 1 ? 'প্রায় ' + bn(v.toFixed(1)) : bn((+v.toPrecision(2)).toLocaleString('en-IN')));
+  function draw() {
+    const p = pH, c = uni(p); byId('h-liq').setAttribute('fill', c); byId('h-sur').setAttribute('fill', mix(c, '#ffffff', .28)); byId('h-lcd').textContent = p.toFixed(1); byId('h-v').textContent = p.toFixed(1); byId('h-r').value = p;
+    byId('h-ptr').setAttribute('transform', `translate(${SX + SW / 2 + p * SW} 0)`); byId('h-h').textContent = sci(10 ** -p); byId('h-oh').textContent = sci(10 ** (p - 14));
+    const nH = Math.max(1, Math.round(5 * 1.25 ** (7 - p))), nO = Math.max(1, Math.round(5 * 1.25 ** (p - 7)));
+    ord.forEach((k, n) => { const e = nodes[k], h = n < nH, o = !h && n < nH + nO; e.setAttribute('visibility', h || o ? 'visible' : 'hidden'); e.setAttribute('fill', h ? 'url(#dH)' : 'url(#dOH)'); e.setAttribute('stroke', h ? '#7c8f97' : '#8f2418'); e.setAttribute('stroke-width', 1.2); });
+    const d = Math.abs(p - 7), r = 10 ** d; const t = d < .05 ? '<b>নিরপেক্ষ।</b> H⁺ ও OH⁻ সমান, বিশুদ্ধ পানির মতো।' : p < 7 ? `<b>অম্লীয়।</b> বিশুদ্ধ পানির তুলনায় H⁺ ${times(r)} গুণ বেশি।` : `<b>ক্ষারীয়।</b> বিশুদ্ধ পানির তুলনায় H⁺ ${times(r)} গুণ কম।`;
+    byId('h-note').innerHTML = (ex ? `<b>${ex[0]}:</b> ${ex[2]} ` : '') + t + ' <span class="lbl">ছবিতে আয়ন কম-বেশি বোঝানো হয়েছে, অনুপাত আরও অনেক বড়।</span>';
+  }
+  let wait = 0; const free = () => { clearTimeout(wait); pb.forEach(b => { b.disabled = false; }); };
+  function go(to, cb, ms = 900) { an && an.stop(); const a = pH; an = tween(ms, k => { pH = a + (to - a) * ease(k); if (k === 1) pH = to; draw(); }, cb); }
+  byId('h-r').oninput = e => { an && an.stop(); free(); ex = null; press(eb, -1); pH = +e.target.value; draw(); };
+  const EX = [['পাকস্থলী', 1, 'HCl নিঃসৃত হয়।'], ['এসিড বৃষ্টি', 4, 'pH 4 বা তারও কম।'], ['ত্বক', 5, 'pH 4.8-5.5।'], ['মূত্র', 6, 'pH 6।'], ['বিশুদ্ধ পানি', 7, ''], ['রক্ত', 7.4, 'pH প্রায় 7.4।'], ['অগ্ন্যাশয় রস', 8.1, 'pH 8.1।']];
+  const eb = btns(byId('h-ex'), EX.map(e => e[0]), i => { free(); ex = EX[i]; press(eb, i); go(EX[i][1]); });
+  const pb = btns(byId('h-pred'), ['২ গুণ', '২০ গুণ', '১০০ গুণ'], i => { ex = null; press(eb, -1); pb.forEach(b => { b.disabled = true; b.classList.remove('good', 'wrong'); }); go(5, () => wait = setTimeout(() => go(3, () => { pb.forEach((b, k) => { b.disabled = false; if (k === 2) b.classList.add('good'); else if (k === i) b.classList.add('wrong'); }); byId('h-note').innerHTML = `<b>${i === 2 ? 'ঠিক ধরেছ।' : 'উত্তর ১০০ গুণ।'}</b> pH 5 মানে [H⁺] = 10⁻⁵ M, pH 3 মানে 10⁻³ M। 10⁻³ ÷ 10⁻⁵ = 100। প্রতি এক ধাপে ১০ গুণ।`; }, 1500), reduced ? 0 : 500)); });
+
+  /* soil */
+  const sv = byId('s-svg'), START = [4.5, 9.5]; let field = 0, sp = 4.5, used = [0, 0], sb = 0;
+  const leaf = (len, w) => `M0 0C${len * .25} ${-w} ${len * .7} ${-w * .9} ${len} 0C${len * .7} ${w * .75} ${len * .25} ${w * .8} 0 0Z`;
+  const LV = [[172, 60, 13, 200, -1], [150, 64, 14, -24, 1], [128, 58, 13, 204, -1], [108, 56, 13, -30, 1], [88, 46, 11, 214, -1], [72, 42, 10, -44, 1]];
+  sv.innerHTML = '<rect width="360" height="206" fill="url(#field)"/><circle cx="44" cy="52" r="17" fill="#ffe7a0"/><circle cx="44" cy="52" r="24" fill="#ffe7a0" opacity=".35"/><path d="M0 176Q60 146 130 168T270 158T360 170V206H0Z" fill="url(#hill)"/><path d="M0 190Q90 176 180 188T360 184V210H0Z" fill="#8fb873"/>'
+    + '<path d="M0 206Q40 198 80 204T170 200T270 205T360 201V268H0Z" fill="url(#soil1)"/><path d="M0 206Q40 198 80 204T170 200T270 205T360 201" stroke="#4d3520" stroke-width="2.4" fill="none"/><path d="M0 258Q70 248 140 258T290 254T360 260V318H0Z" fill="url(#soil2)"/>'
+    + Array.from({ length: 46 }, (_, i) => { const x = (i * 71 + 13) % 356, y = 214 + (i * 47) % 98; return `<ellipse cx="${x}" cy="${y}" rx="${2 + i % 4}" ry="${1.5 + i % 3}" fill="${i % 3 ? '#4a301c' : '#b08a66'}" opacity=".5"/>`; }).join('')
+    + '<g fill="none" stroke="#e6d0a8" stroke-linecap="round"><path d="M180 204C178 226 184 246 179 276" stroke-width="5"/><path d="M180 216C160 222 146 236 134 250M181 226C200 230 212 244 226 256M179 240C166 248 160 262 152 274M181 250C194 258 200 270 206 284" stroke-width="2.6"/><path d="M150 232C140 230 132 232 124 236M210 240C222 238 230 240 238 244M160 262C150 264 146 270 142 278M196 264C206 266 212 270 220 276" stroke-width="1.4"/></g>'
+    + '<g id="s-bug"></g><g id="s-gr"></g><g id="s-plant"></g>'
+    + '<g><path d="M284 118V206" stroke="#6c7a82" stroke-width="7"/><path d="M284 118V206" stroke="#e6edf0" stroke-width="3"/><path d="M280 206L284 250L288 206Z" fill="url(#steel)" stroke="#5f6d75"/><rect x="238" y="70" width="104" height="54" rx="11" fill="url(#meter)" stroke="#7f949c" stroke-width="1.7"/><rect x="247" y="78" width="86" height="37" rx="5" fill="url(#lcd)" stroke="#7a8f7a" stroke-width="1.3"/>' + T(255, 101, 'pH', { a: 'start', w: 600, s: 14, f: '#35503a' }) + T(327, 105, '', { a: 'end', w: 700, s: 23, id: 's-lcd', f: '#17301c' }) + '</g>'
+    + '<rect x="14" y="278" width="332" height="36" rx="12" fill="#fff" fill-opacity=".95"/><g id="s-bar"></g>';
+  byId('s-bug').innerHTML = [[60, 232], [96, 286], [252, 282], [318, 236], [108, 226], [330, 278], [40, 272], [262, 232]].map(([x, y], i) => `<g transform="translate(${x} ${y}) rotate(${i * 47})"><rect x="-7" y="-3.500" width="14" height="7" rx="3.500" fill="#f3dd8c" stroke="#a07b1e" stroke-width="1.3"/><path d="M7 0q5 -4 9 0" stroke="#a07b1e" fill="none"/></g>`).join('');
+  const X0 = 30, XW = 300; const sx = p => X0 + (p - 2) / 10 * XW;
+  byId('s-bar').innerHTML = `<rect x="${X0}" y="299" width="${XW}" height="8" rx="4" fill="#d9e2df"/><rect x="${sx(6)}" y="299" width="${sx(8) - sx(6)}" height="8" fill="#4caf6a"/>` + [2, 6, 8, 12].map(p => T(sx(p), 293, p, { w: 700 })).join('') + T(66, 254, 'উপকারী অণুজীব', { s: 12.5, w: 600, f: '#fff' }) + '<circle id="s-dot" cy="303" r="7.5" fill="#12302c" stroke="#fff" stroke-width="2"/>';
+  function soil() {
+    const p = sp, off = p < 6 ? 6 - p : p > 8 ? p - 8 : 0, hth = Math.max(0, 1 - off / 2.1), g = mix('#b99a4a', '#4f9f45', hth), gd = mix('#6e5520', '#2c6a2c', hth), dr = (1 - hth) * 52;
+    byId('s-plant').innerHTML = `<path d="M180 206C178 170 183 130 ${180 + (1 - hth) * 10} ${52 + (1 - hth) * 16}" fill="none" stroke="${gd}" stroke-width="7.5" stroke-linecap="round"/><path d="M179 206C177 170 182 130 ${179 + (1 - hth) * 10} ${52 + (1 - hth) * 16}" fill="none" stroke="${mix(g, '#ffffff', .25)}" stroke-width="3"/>`
+      + LV.map(([y, len, w, a, s]) => `<g transform="translate(180 ${y + (1 - hth) * 8}) rotate(${a + s * dr}) scale(1 ${s})"><path d="${leaf(len * (.82 + .18 * hth), w)}" fill="${g}" stroke="${gd}" stroke-width="1.7"/><path d="M2 0Q${len * .5} -2 ${len * .78} 0" stroke="${mix(g, '#ffffff', .5)}" stroke-width="1.5" fill="none"/>${[.28, .46, .62].map(k => `<path d="M${len * k * .82} 0l${len * .1} ${-w * .5}M${len * k * .82} 0l${len * .1} ${w * .42}" stroke="${gd}" stroke-opacity=".5" stroke-width="1"/>`).join('')}</g>`).join('')
+      + (hth > .9 ? [[172, 96], [193, 118], [168, 138]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#d8402f" stroke="#8f2418" stroke-width="1.5"/><circle cx="${x - 3}" cy="${y - 3}" r="2.600" fill="#fff" opacity=".8"/><path d="M${x - 5} ${y - 8}q5 -4 10 0" stroke="#2c6a2c" stroke-width="2.500" fill="none"/>`).join('') : '');
+    byId('s-bug').setAttribute('opacity', p < 3 || p > 10 ? .12 : 1); byId('s-lcd').textContent = p.toFixed(1); byId('s-dot').setAttribute('cx', sx(p));
+    const ok = off === 0, u = used[0] + used[1];
+    byId('s-note').innerHTML = p < 3 || p > 10 ? `<b>pH ${p.toFixed(1)}: উপকারী অণুজীব মারা যাচ্ছে।</b> pH 3.0-এর কম বা 10-এর বেশি হলে এমন হয়। উল্টো দিকে ফেরাও।` : ok ? `<b>pH ${p.toFixed(1)}: মাটি এখন চাষের উপযোগী।</b> গাছ ঠিকমতো আয়ন ও পানি শোষণ করতে পারছে। ${u ? (field ? 'অ্যামোনিয়াম সালফেট মাটির pH কমিয়েছে।' : 'চুন এসিডকে প্রশমিত করেছে: CaO + 2H⁺ → Ca²⁺ + H₂O।') + ' এখন থামো, বেশি দিলে আবার সমস্যা হবে।' : ''}` : p < 6 ? `<b>pH ${p.toFixed(1)}: মাটি বেশি অম্লীয়।</b> গাছ পুষ্টি শোষণ করতে পারছে না। কোনটি দিলে pH বাড়বে?` : `<b>pH ${p.toFixed(1)}: মাটির pH বেশি।</b> গাছ পুষ্টি শোষণ করতে পারছে না। কোনটি দিলে pH কমবে?`;
+  }
+  const ab = btns(byId('s-add'), ['চুন (CaO) দাও', '(NH₄)₂SO₄ সার দাও'], i => { if (sb) return; const to = Math.max(2, Math.min(12, sp + (i ? -.5 : .5))), a = sp; sb = 1; used[i]++; const G = byId('s-gr');
+    tween(1000, k => { G.innerHTML = Array.from({ length: 26 }, (_, n) => { const x = 66 + n * 8.3 + Math.sin(n * 5) * 5, d = Math.abs(Math.sin(n * 12.9898) * 43758.5) % 1 * .34, t = Math.max(0, Math.min(1, (k - d) / .65)); return t > 0 && t < 1 ? `<circle cx="${x}" cy="${150 + 56 * t * t}" r="${2.2 + n % 2}" fill="${i ? '#fff' : '#f7f4ec'}" stroke="${i ? '#7fa3c9' : '#a59b85'}" stroke-width="1"/>` : ''; }).join(''); sp = +(a + (to - a) * Math.max(0, (k - .5) * 2)).toFixed(2); if (k === 1) { sp = Math.round(to * 2) / 2; G.innerHTML = ''; } soil(); }, () => { sb = 0; }); });
+  const reset = () => { sp = START[field]; used = [0, 0]; soil(); byId('s-ask').innerHTML = '<b>মাটির pH 6.0-8.0 সীমায় আনো</b> (সবুজ অংশ)। প্রতিবার দিলে এখানে pH 0.5 বদলায়; বাস্তবে তা মাটির ওপর নির্ভর করে।'; };
+  byId('s-reset').onclick = reset;
+  const hs = btns(byId('h-seg'), ['pH স্কেল', 'অম্লীয় জমি', 'ক্ষারীয় জমি'], i => { if (sb) return; seg = i; press(hs, i); const h = i === 0; byId('h-svg').style.display = byId('h-ctl').style.display = h ? 'block' : 'none'; byId('s-svg').style.display = byId('s-ctl').style.display = h ? 'none' : 'block'; if (!h) { field = i - 1; reset(); } });
+  hs[0].click(); draw();
+  let t0 = 0; const move = t => { if (tab !== 'ph' || seg || reduced) return; if (t - t0 > 40) { t0 = t; nodes.forEach((e, i) => { e.setAttribute('cx', ions[i].x + Math.sin(t / 700 + i * 1.7) * 3.2); e.setAttribute('cy', ions[i].y + Math.cos(t / 820 + i * 2.3) * 3.2); }); } requestAnimationFrame(move); };
+  document.addEventListener('labtab', e => { if (e.detail === 'ph' && tab !== 'ph') { tab = 'ph'; requestAnimationFrame(move); } });
+  hs.forEach(b => b.addEventListener('click', () => requestAnimationFrame(move)));
+}
+
+/* ---------- 3. titration tab ---------- */
+{
+  const VA = 20, CB = 0.1, MAX = 40, SAMP = [['0.10 M HCl', .10], ['অজানা ক', .08], ['অজানা খ', .12]];
+  let pour = null, s = 0, drops = 0, ind = 'phph', open = false, busy = false, puffs = [], fall = [], pts = [];
+  const vol = () => drops / 20; // one drop is 0.05 mL
+  const net = v => SAMP[s][1] * VA - CB * v; // mmol of H+ left (negative: OH- in excess)
+  const pHat = v => { const c = net(v) / (VA + v), k = 1e-14, a = Math.abs(c), big = (a + Math.sqrt(a * a + 4 * k)) / 2; return c >= 0 ? -Math.log10(big) : 14 + Math.log10(big); };
+  const svg = byId('t-svg'), BX = 98, B0 = 36, BH = 170, by = v => B0 + BH * v / MAX; // burette scale
+  const GX = 214, GY = 18, GW = 134, GH = 146, gx = v => GX + GW * v / MAX, gy = p => GY + GH * (1 - p / 14);
+  const flask = 'M83 258V286L46 350Q42 362 54 362H142Q154 362 150 350L113 286V258';
+  svg.innerHTML = bench(388, 364) + '<rect x="30" y="361" width="136" height="7" rx="2" fill="#fdfefe" stroke="#a9b8be"/><ellipse cx="98" cy="371" rx="72" ry="4" fill="#5b3a17" opacity=".25"/>'
+    + '<rect x="8" y="355" width="52" height="11" rx="3" fill="url(#iron)" stroke="#33424a" stroke-width="1.3"/><rect x="19" y="8" width="8" height="348" rx="3" fill="url(#steel)" stroke="#5f6d75" stroke-width="1.2"/>'
+    + '<rect x="16" y="90" width="14" height="17" rx="3" fill="url(#iron)" stroke="#33424a"/><rect x="28" y="95" width="60" height="7" rx="3" fill="url(#steelH)" stroke="#5f6d75" stroke-width="1.1"/>'
+    // burette
+    + `<rect x="${BX - 9}" y="14" width="18" height="206" rx="3" fill="#f0f8fb" fill-opacity=".85"/><rect id="t-bl" x="${BX - 6.5}" width="13" fill="#cfe6f1"/><path id="t-bm" fill="#e9f5fa" stroke="#4f8396" stroke-width="1.2"/><rect x="${BX - 9}" y="14" width="18" height="206" rx="3" fill="url(#glassW)" stroke="#6f97a4" stroke-width="1.7"/><ellipse cx="${BX}" cy="14" rx="11" ry="3.200" fill="#f8fdfe" stroke="#6f97a4" stroke-width="1.6"/>`
+    + Array.from({ length: 21 }, (_, i) => `<path d="M${BX + 9} ${by(i * 2)}h${i % 5 ? -5 : -10}" stroke="#2f5562" stroke-width="${i % 5 ? .9 : 1.4}"/>`).join('') + [0, 10, 20, 30, 40].map(v => T(BX + 14, by(v) + 4.5, v, { a: 'start', s: 12.5, w: 600 })).join('')
+    + `<rect x="86" y="88" width="24" height="21" rx="4" fill="none" stroke="#3f4d55" stroke-width="4"/><rect x="86" y="88" width="24" height="21" rx="4" fill="none" stroke="#93a3ab" stroke-width="1.5"/>`
+    + `<path d="M${BX - 8} 219L${BX - 4.5} 226H${BX + 4.5}L${BX + 8} 219Z" fill="#dcecf1" stroke="#6f97a4" stroke-width="1.4"/><rect x="${BX - 8}" y="225" width="16" height="13" rx="3" fill="#eaf4f7" stroke="#6f97a4" stroke-width="1.4"/><g id="t-cock"><rect x="${BX - 15}" y="228.500" width="30" height="6.500" rx="3" fill="url(#tef)" stroke="#1f5f58" stroke-width="1.2"/><circle cx="${BX}" cy="231.700" r="4" fill="#d9f2ee" stroke="#1f5f58" stroke-width="1.2"/></g><path d="M${BX - 3.5} 238L${BX - 1.6} 256h3.200L${BX + 3.5} 238Z" fill="#cfe6f1" stroke="#6f97a4" stroke-width="1.2"/>`
+    // flask
+    + `<path d="${flask}Z" fill="#eef7fa" fill-opacity=".7"/><ellipse cx="98" cy="258" rx="17.500" ry="4" fill="#f8fdfe" fill-opacity=".5" stroke="#8fb0ba" stroke-width="1.4"/><path id="t-fl"/><g id="t-pf"></g><ellipse id="t-fs" cx="98" ry="5"/><g id="t-dr"></g><path id="t-fg" fill="url(#liqS)"/><path d="${flask}" fill="url(#glassW)" stroke="#6f97a4" stroke-width="2"/><path d="M80.500 258a17.500 4 0 0 0 35 0" fill="none" stroke="#6f97a4" stroke-width="2.200"/><path d="M88 266V288L60 338" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".8"/>`
+    // graph
+    + `<rect x="${GX}" y="${GY}" width="${GW}" height="${GH}" fill="#fff"/><rect id="t-band" x="${GX}" width="${GW}" fill-opacity=".55"/><path d="M${GX} ${gy(7)}H${GX + GW}" stroke="#9fb3ae" stroke-dasharray="4 4"/><path d="M${GX} ${GY - 6}V${GY + GH}H${GX + GW + 4}" fill="none" stroke="#54706b" stroke-width="1.6"/>`
+    + [0, 7, 14].map(p => T(GX - 6, gy(p) + 4.5, p, { a: 'end', s: 12.5 })).join('') + [0, 20, 40].map(v => T(gx(v) - (v === 40 ? 4 : 0), GY + GH + 16, v, { s: 12.5 })).join('') + T(GX - 12, gy(10.5) + 4, 'pH', { s: 13, w: 700, a: 'end' }) + T(GX + GW / 2, GY + GH + 31, 'NaOH (mL)', { s: 12.5 })
+    + '<path id="t-cv" fill="none" stroke="#0f766e" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/><circle id="t-pt" r="5" fill="#0f766e" stroke="#fff" stroke-width="1.8"/>' + T(0, 0, '', { id: 't-bt', s: 12.5, w: 600 })
+    // lens
+    + '<rect x="192" y="225" width="160" height="132" rx="17" fill="#f3fafc" stroke="#6f97a4" stroke-width="2.200"/><g id="t-io" clip-path="url(#lensC)"></g>' + T(272, 219, 'ফ্লাস্কের ভেতরের আয়ন', { w: 600 }) + '<path d="M192 322L146 340" stroke="#54706b"/><circle cx="143" cy="341" r="5" fill="none" stroke="#54706b" stroke-width="1.4"/>' + T(98, 383, SAMP[0][0], { id: 't-nm', w: 700, f: '#3a2408' });
+  // particles: every dot stands for 0.2 mmol
+  const spots = Array.from({ length: 60 }, (_, i) => ({ x: 206 + (i % 10) * 14.7 + (Math.floor(i / 10) % 2) * 3, y: 240 + Math.floor(i / 10) * 20.6 + (i * 13) % 5, k: (i * 23) % 60 })).sort((a, b) => a.k - b.k);
+  const io = byId('t-io'); io.innerHTML = spots.map(p => `<g transform="translate(${p.x} ${p.y})"></g>`).join(''); const cell = [...io.children]; let cur = [];
+  const dot = { H: '<circle r="6.300" fill="url(#dH)" stroke="#6f838b" stroke-width="1.3"/>', O: '<circle r="6.300" fill="url(#dOH)" stroke="#8f2418" stroke-width="1.2"/>', N: '<circle r="6.300" fill="url(#dNa)" stroke="#5b3691" stroke-width="1.2"/>', C: '<circle r="6.300" fill="url(#dCl)" stroke="#1f6a30" stroke-width="1.2"/>', W: '<g opacity=".75"><circle cx="-4" cy="3.500" r="3" fill="#fff" stroke="#8aa4ad"/><circle cx="4" cy="3.500" r="3" fill="#fff" stroke="#8aa4ad"/><circle cy="-1" r="4.600" fill="#8cc4df" stroke="#4f8ba8"/></g>' };
+  function ions(v) {
+    const tot = Math.round(SAMP[s][1] * VA / .2), nNa = Math.round(CB * v / .2), w = Math.min(tot, nNa); const want = { C: tot, H: tot - w, W: w, N: nNa, O: Math.max(0, nNa - tot) };
+    const have = { C: 0, H: 0, W: 0, N: 0, O: 0 }; const next = cur.slice(); next.forEach((k, i) => { if (k && ++have[k] > want[k]) { have[k]--; next[i] = ''; } });
+    for (const k in want) while (have[k] < want[k]) { let i = next.findIndex(x => !x); if (i < 0) i = next.length; if (i >= 60) break; next[i] = k; have[k]++; }
+    next.forEach((k, i) => { if (k !== cur[i]) cell[i].innerHTML = k ? dot[k] : ''; }); for (let i = next.length; i < cur.length; i++) cell[i].innerHTML = ''; cur = next;
+  }
+  const sideX = y => y <= 286 ? 15 : 15 + (y - 286) / 64 * 37; // half width of the flask at height y
+  function level() { const v = VA + vol(); return 354 - (15 + v * .62); }
+  function draw() {
+    const v = vol(), p = pHat(v), [c, o] = IND[ind].c(p), ly = level(), w = sideX(ly) - 3;
+    const d = `M${98 - w} ${ly}L50 348Q47 358 56 358H140Q149 358 146 348L${98 + w} ${ly}Z`; const L = byId('t-fl'), S = byId('t-fs'); byId('t-fg').setAttribute('d', d);
+    const col = mix('#d3e9f2', c, Math.min(1, o * 1.1)); L.setAttribute('d', d); L.setAttribute('fill', col); L.setAttribute('fill-opacity', .88); S.setAttribute('cy', ly); S.setAttribute('rx', w); S.setAttribute('fill', mix(col, '#ffffff', .35)); S.setAttribute('stroke', mix(col, '#1f4a5a', .35));
+    const y = by(v); byId('t-bl').setAttribute('y', y); byId('t-bl').setAttribute('height', 219 - y); byId('t-bm').setAttribute('d', `M${BX - 6.5} ${y - 2}Q${BX} ${y + 4} ${BX + 6.5} ${y - 2}V${y + 3}H${BX - 6.5}Z`);
+    byId('t-v').textContent = v.toFixed(2) + ' mL'; byId('t-p').textContent = p.toFixed(2);
+    byId('t-cv').setAttribute('d', pts.length ? 'M' + pts.map(q => gx(q[0]).toFixed(1) + ' ' + gy(q[1]).toFixed(1)).join('L') : ''); byId('t-pt').setAttribute('cx', gx(v)); byId('t-pt').setAttribute('cy', gy(p));
+    ions(v); const n = net(v), ax = CB * v; byId('t-key').innerHTML = [['#e4ebee', 'H⁺', Math.max(0, n)], ['#d44a39', 'OH⁻', Math.max(0, -n)], ['#8b5cc7', 'Na⁺', ax], ['#3a9a4d', 'Cl⁻', SAMP[s][1] * VA], ['#8cc4df', 'নতুন H₂O', Math.min(ax, SAMP[s][1] * VA)]].map(a => `<span><i style="background:${a[0]}"></i>${a[1]}${s && !solved ? '' : ' ' + a[2].toFixed(2) + ' mmol'}</span>`).join('') + (s && !solved ? '' : '<span>ছবির প্রতিটি কণা 0.2 mmol</span>');
+    say(v, p);
+  }
+  let solved = false;
+  function say(v, p) {
+    const r = IND[ind].r, changed = ind === 'phph' ? p >= 8.2 : ind === 'mo' ? p > 4.4 : p >= 6.5, eq = SAMP[s][1] * VA / CB, n = byId('t-note');
+    byId('t-guess').hidden = !(s && changed);
+    if (v >= MAX) { n.innerHTML = '<b>ব্যুরেট শেষ সীমায়।</b> ক্ষার অনেক বেশি পড়েছে, আবার শুরু করো।'; return; }
+    if (!drops) n.innerHTML = s ? `ফ্লাস্কে 20 mL HCl, ঘনমাত্রা অজানা। <b>${IND[ind].n}</b>-এর বর্ণ যখন বদলাবে, ঠিক তখন থামো।` : `ফ্লাস্কে 20 mL 0.10 M HCl, ব্যুরেটে 0.10 M NaOH। <b>কত mL-এ সব এসিড শেষ হবে?</b> অনুমান করে কল খোলো।`;
+    else if (!changed) n.innerHTML = p < 3 ? `<b>এসিড এখনো বাকি।</b> OH⁻ এসে H⁺-এর সাথে পানি তৈরি করছে, তবু pH ধীরে বাড়ছে।` : `<b>শেষ বিন্দু খুব কাছে।</b> এখন ১ ফোঁটা করে দাও। এক ফোঁটাতেই pH লাফ দেবে।`;
+    else if (v - eq > .6) n.innerHTML = `<b>ক্ষার বেশি পড়ে গেছে।</b> এখন OH⁻ বাড়তি, তাই pH ${p.toFixed(1)}। বর্ণ বদলানোর মুহূর্তেই থামতে হয়।`;
+    else n.innerHTML = `<b>শেষ বিন্দু: বর্ণ ${IND[ind].w(p)}।</b> ${s ? `লেগেছে ${v.toFixed(2)} mL NaOH। নিচে হিসাব করো।` : 'HCl ছিল 0.10 × 20 = 2 mmol। 20.00 mL NaOH-এও 0.10 × 20 = 2 mmol, তাই সেখানেই সম্পূর্ণ প্রশমন। এর পরের এক-দুই ফোঁটায় বর্ণ বদলায়।'}`;
+  }
+  function add(n) { for (let i = 0; i < n && vol() < MAX; i++) { drops++; pts.push([vol(), pHat(vol())]); } draw(); if (vol() >= MAX) shut(); }
+  function shut() { open = false; byId('t-tap').textContent = 'কল খোলো'; byId('t-cock').setAttribute('transform', ''); }
+  // drop falls, makes a local colour puff that fades while acid is left
+  let raf = 0, tl = 0, acc = 0;
+  function loop(t) { raf = 0; if (tab !== 'titration') return; const dt = Math.min(60, t - (tl || t)); tl = t;
+    if (open) { const near = Math.abs(net(vol())) < .06; acc += dt / (near ? 260 : 22); while (acc >= 1 && open) { acc--; add(1); if (near || drops % 5 === 0) fall.push(0); } }
+    fall = fall.map(f => f + dt / 260).filter(f => { if (f < 1) return true; puffs.push({ x: 98 + (Math.random() - .5) * 12, a: 1 }); return false; }).slice(-3); puffs = puffs.map(f => ({ x: f.x, a: f.a - dt / 900 })).filter(f => f.a > 0).slice(-5); fx();
+    if (open || fall.length || puffs.length) raf = requestAnimationFrame(loop); else tl = 0; }
+  const kick = () => { if (!raf) { tl = 0; raf = requestAnimationFrame(loop); } };
+  function fx() { const ly = level(); byId('t-dr').innerHTML = fall.map(f => { const y = 254 + (ly - 256) * f * f; return `<path d="M98 ${y - 5}q4.500 6 0 9q-4.500 -3 0 -9Z" fill="#a9d3e6" stroke="#4f8396" stroke-width=".8"/>`; }).join('');
+    const loc = IND[ind].c(11); byId('t-pf').innerHTML = puffs.map(f => `<ellipse cx="${f.x}" cy="${ly + 6 + (1 - f.a) * 14}" rx="${7 + (1 - f.a) * 17}" ry="${4 + (1 - f.a) * 8}" fill="${loc[0]}" fill-opacity="${(f.a * .6).toFixed(2)}"/>`).join(''); }
+  const turn = () => byId('t-cock').setAttribute('transform', `rotate(90 ${BX} 231.700)`);
+  byId('t-tap').onclick = () => { if (busy) return; if (open) return shut(); if (vol() >= MAX) return; open = true; acc = 0; byId('t-tap').textContent = 'কল বন্ধ করো'; turn(); if (reduced) { add(20); shut(); return; } kick(); };
+  byId('t-one').onclick = () => { if (open) shut(); add(1); if (!reduced) { fall.push(0); kick(); } };
+  byId('t-five').onclick = () => { if (busy) return; shut(); busy = true; turn(); let done = 0; pour = tween(900, k => { const w = Math.round(100 * k); if (w - done) { add(w - done); if (!reduced && w % 3 === 0) { fall.push(0); kick(); } done = w; } }, () => { busy = false; shut(); }); };
+  function reset() { pour && pour.stop(); busy = false; shut(); drops = 0; pts = [[0, pHat(0)]]; puffs = []; fall = []; solved = false; cur.forEach((_, i) => { cell[i].innerHTML = ''; }); cur = []; byId('t-nm').textContent = '20 mL HCl, ' + (s ? SAMP[s][0] : '0.10 M'); const r = IND[ind].r, B = byId('t-band'); B.setAttribute('y', gy(r[1])); B.setAttribute('height', gy(r[0]) - gy(r[1])); B.setAttribute('fill', IND[ind].band); const bt = byId('t-bt'); const lo = ind !== 'phph'; bt.setAttribute('x', lo ? GX + GW - 2 : GX + 6); bt.setAttribute('text-anchor', lo ? 'end' : 'start'); bt.setAttribute('y', gy(r[1]) - 4); bt.textContent = 'বর্ণ বদল'; byId('t-why').hidden = true; opts(); fx(); draw(); }
+  const O = ['0.08 M', '0.10 M', '0.12 M', '0.16 M'];
+  function opts() { const bs = btns(byId('t-opts'), O, i => { const c = SAMP[s][1], ok = Math.abs(parseFloat(O[i]) - c) < 1e-6, V = c * VA / CB; bs.forEach((b, k) => b.classList.remove('good', 'wrong')); bs[i].classList.add(ok ? 'good' : 'wrong'); const w = byId('t-why'); w.hidden = false;
+      if (ok) { solved = true; draw(); } w.innerHTML = ok ? `<b>ঠিক।</b> NaOH লেগেছে প্রায় ${V.toFixed(1)} mL। NaOH = 0.10 × ${V.toFixed(1)} ÷ 1000 = ${(V / 1e4).toFixed(4)} mol, HCl-ও তাই। ঘনমাত্রা = ${(V / 1e4).toFixed(4)} ÷ 0.020 = ${c.toFixed(2)} M।` : 'ঠিক হয়নি। প্রথম যে আয়তনে বর্ণ স্থায়ীভাবে বদলেছে সেটি নাও। HCl ও NaOH-এর মোল সমান: S × 20 = 0.10 × NaOH-এর আয়তন।'; }); }
+  const sel = byId('t-ind'); sel.innerHTML = ['phph', 'mo', 'btb'].map(k => `<option value="${k}">${IND[k].n}</option>`).join(''); sel.onchange = () => { ind = sel.value; reset(); };
+  byId('t-reset').onclick = reset;
+  const ts = btns(byId('t-seg'), SAMP.map(a => a[0]), i => { s = i; press(ts, i); reset(); }); press(ts, 0); reset();
+  document.addEventListener('labtab', e => { if (e.detail !== 'titration') shut(); else setTimeout(() => { if (fall.length || puffs.length) kick(); }, 0); });
+}
+document.addEventListener('labtab', e => { tab = e.detail; });
+
+renderQuiz(); fromHash();
 </script>
-</body>
-</html>
+</body></html>

@@ -1,1519 +1,412 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ল্যাবরেটরি নিরাপত্তা ও রাসায়নিক ঝুঁকি সংকেত ল্যাব | poRi</title>
-  <style>
-    /* PORI UNIFIED SIMULATOR THEME */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-danger: #dc2626;
-      --pori-danger-soft: #fef2f2;
-      --pori-blue-soft: #f0f9ff;
-      --pori-blue-border: #bae6fd;
-      --pori-blue-ink: #0369a1;
-      --ghs-red: #cc0000;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-      padding: 16px;
-    }
-    .app {
-      max-width: 1080px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 14px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-      border: 1px solid var(--pori-accent-border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    h1 { font-size: 22px; color: var(--pori-heading); margin-top: 4px; }
-    .sub { font-size: 13px; color: var(--pori-muted); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পরীক্ষাগারে নিরাপত্তা ও ঝুঁকির চিহ্ন</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-    /* TABS */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      border: 1px solid var(--pori-border);
-      background: #fff;
-      color: var(--pori-heading);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease-in-out;
-    }
-    .tab-btn:hover { background: #f1f5f9; }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
-    }
-    .pane { display: none; }
-    .pane.active { display: block; }
-
-    /* GRID LAYOUTS */
-    .grid-workbench {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 840px) {
-      .grid-workbench { grid-template-columns: 1fr; }
-    }
-
-    /* SHELF & BENCH */
-    .workbench-card {
-      background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
-      border: 1px solid var(--pori-border);
-      border-radius: 16px;
-      padding: 18px;
-      position: relative;
-    }
-    .bench-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--pori-heading);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .shelf-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 580px) {
-      .shelf-row { grid-template-columns: repeat(2, 1fr); }
-    }
-    .bottle {
-      background: #ffffff;
-      border: 2px solid var(--pori-border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      user-select: none;
-    }
-    .bottle:hover {
-      transform: translateY(-3px);
-      border-color: var(--pori-accent);
-      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.15);
-    }
-    .bottle.active {
-      border-color: var(--pori-accent);
-      background: #f0fdfa;
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
-    }
-    .bottle svg.icon {
-      width: 50px;
-      height: 50px;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
-    }
-    .bottle-label {
-      font-size: 12px;
-      font-weight: 750;
-      color: var(--pori-heading);
-      line-height: 1.3;
-    }
-    .bottle-chem {
-      font-size: 10.5px;
-      color: var(--pori-muted);
-      margin-top: 2px;
-      font-family: monospace;
-    }
-
-    /* INSPECTION PANEL */
-    .inspect-card {
-      background: #ffffff;
-      border: 1px solid var(--pori-border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-    }
-    .inspect-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--pori-border-soft);
-    }
-    .inspect-symbol-big {
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-    }
-    .inspect-titles h2 {
-      font-size: 18px;
-      color: var(--pori-heading);
-      line-height: 1.25;
-    }
-    .inspect-titles .eng-name {
-      font-size: 13px;
-      color: var(--pori-muted);
-      font-weight: 600;
-    }
-    .detail-box {
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-    .detail-box.warn {
-      background: var(--pori-rose-soft);
-      border-left: 4px solid var(--pori-danger);
-      color: var(--pori-rose-ink);
-    }
-    .detail-box.safe {
-      background: var(--pori-accent-soft);
-      border-left: 4px solid var(--pori-accent);
-      color: var(--pori-accent-ink);
-    }
-    .detail-box.info {
-      background: var(--pori-blue-soft);
-      border-left: 4px solid var(--pori-blue-ink);
-      color: var(--pori-blue-ink);
-    }
-    .prop-row {
-      display: flex;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-    .prop-label {
-      width: 100px;
-      flex-shrink: 0;
-      color: var(--pori-muted);
-      font-weight: 700;
-    }
-    .prop-val {
-      color: var(--pori-heading);
-      flex-grow: 1;
-    }
-
-    /* REACTION JAR & SPILL STAGE */
-    .spill-stage {
-      background: radial-gradient(circle at 50% 30%, #1e293b 0%, #0f172a 100%);
-      border-radius: 16px;
-      padding: 12px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: inset 0 4px 16px rgba(0,0,0,0.5);
-      border: 1px solid #334155;
-    }
-    #spillCanvas {
-      width: 100%;
-      height: 340px;
-      display: block;
-      border-radius: 12px;
-    }
-    .stage-mode-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .mode-pills {
-      display: flex;
-      gap: 6px;
-      background: #e2e8f0;
-      padding: 3px;
-      border-radius: 10px;
-    }
-    .mode-pill {
-      border: none;
-      background: transparent;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 750;
-      color: #475569;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .mode-pill.active {
-      background: #ffffff;
-      color: var(--pori-accent-ink);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .spill-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      align-items: center;
-    }
-    .action-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 750;
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-acid { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-    .btn-acid:hover { background: #fecaca; }
-    .btn-neut { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .btn-neut:hover { background: #bbf7d0; }
-    .btn-water { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
-    .btn-water:hover { background: #bae6fd; }
-    .btn-wipe { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .btn-wipe:hover { background: #e2e8f0; }
-
-    .spill-hud {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .hud-card {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
-    }
-    .hud-label { font-size: 11px; font-weight: 700; color: var(--pori-muted); text-transform: uppercase; }
-    .hud-val { font-size: 16px; font-weight: 800; color: var(--pori-heading); margin-top: 2px; }
-    .hud-status { font-size: 12px; font-weight: 700; }
-
-    /* SPILL LOG & ALERTS */
-    .spill-log {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      transition: all 0.3s;
-    }
-    .spill-log.danger {
-      background: var(--pori-danger-soft);
-      border: 1px solid #fca5a5;
-      color: #991b1b;
-    }
-    .spill-log.success {
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      color: var(--pori-accent-ink);
-    }
-    .spill-log.neutral {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      color: var(--pori-muted);
-    }
-
-    /* PPE TAB */
-    .ppe-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .ppe-card {
-      background: #ffffff;
-      border: 2px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      position: relative;
-    }
-    .ppe-card:hover {
-      border-color: var(--pori-accent);
-      transform: translateY(-2px);
-    }
-    .ppe-card.equipped {
-      border-color: var(--pori-accent);
-      background: #f0fdfa;
-    }
-    .ppe-check {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--pori-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: transparent;
-      background: #fff;
-    }
-    .ppe-card.equipped .ppe-check {
-      background: var(--pori-accent);
-      border-color: var(--pori-accent);
-      color: #fff;
-    }
-    .ppe-icon { font-size: 30px; margin-bottom: 8px; }
-    .ppe-name { font-size: 15px; font-weight: 800; color: var(--pori-heading); }
-    .ppe-desc { font-size: 12px; color: var(--pori-muted); margin-top: 4px; }
-
-    .ppe-meter {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .bar-wrap {
-      flex: 1;
-      min-width: 200px;
-      background: #e2e8f0;
-      height: 16px;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
-      transition: width 0.3s ease;
-    }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+.stage{position:relative}
+.hit{cursor:pointer;outline:none}
+.hit .ring{opacity:0}.hit.on .ring{opacity:1}.hit:focus-visible .ring{opacity:1}
+.bt{transition:transform .25s}.hit.on .bt{transform:translateY(-5px)}
+.det{display:flex;gap:12px;align-items:flex-start}
+.det>svg{flex:0 0 104px;width:104px;height:104px}
+.det dl{margin:4px 0 0;font-size:14px}.det dt{font-weight:700;color:var(--teal-d);margin-top:4px}.det dd{margin:0}
+.det .en{font-size:13px;color:var(--mut)}
+.gear{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+.gear button{padding:5px 2px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 13px/1.25 inherit;font-family:inherit;cursor:pointer;min-height:76px}
+.gear svg{display:block;width:44px;height:44px;margin:0 auto 2px}
+.gear button[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;background:var(--teal-l);margin:0}
+.msg.bad{background:var(--warn-l)}.msg.ok{background:var(--ok-l)}
+.msg ul{margin:4px 0 0;padding-left:20px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.pick .btn{font-size:13px;padding:7px 6px}
+#gearLayers>g{transition:opacity .25s}
+.off{opacity:0;pointer-events:none}
+.bub{animation:rise 1.8s linear infinite}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}20%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.flow{stroke-dasharray:10 7;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-17}}
+.jump{animation:jump 1.1s ease-out infinite}
+@keyframes jump{0%{transform:translate(0,14px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:.15}}
+.flick{animation:flick .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scaleY(1.07) skewX(2deg)}}
+@media (prefers-reduced-motion:reduce){.jump{transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.6));opacity:.9}}
+</style>
 </head>
-<body>
-
-<div class="app">
-  <div class="head">
-    <div>
-      <span class="badge">রসায়ন ১ম অধ্যায় · এলিভেটেড ল্যাব সিমুলেটর</span>
-      <h1>ল্যাবরেটরি নিরাপত্তা বিধি, ৮টি GHS প্রতীক ও কেমিক্যাল রিঅ্যাকশন জার</h1>
-      <p class="sub">কাচের রিঅ্যাকশন জারে অ্যাসিড-প্রশমন বিক্রিয়া, বুদবুদ নির্গমন, বিপজ্জনক স্প্যাটারিং ও পিপিই গিয়ার টেস্ট।</p>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="setTab('workbench')">১. ল্যাব ওয়ার্কবেঞ্চ ও প্রতীক অন্বেষণ</button>
-    <button class="tab-btn" onclick="setTab('spill')">২. কেমিক্যাল রিঅ্যাকশন জার ও প্রশমন সিমুলেটর</button>
-    <button class="tab-btn" onclick="setTab('ppe')">৩. পিপিই (PPE) ও ল্যাব নিরাপত্তা নির্দেশিকা</button>
-  </div>
-
-  <!-- TAB 1: WORKBENCH -->
-  <div id="tab-workbench" class="pane active">
-        <!-- 1. Intro Section (Before Interactive) -->
-    <div class="intro-box">
-      <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ৮-১০):</strong><br>
-      ল্যাবরেটরিতে ব্যবহৃত রাসায়নিক পদার্থের বোতলের গায়ে আন্তর্জাতিকভাবে স্বীকৃত গ্লোবালি হারমোনাইজড সিস্টেম (GHS)-এর ৮টি বিপদজনক প্রতীক থাকে। নিচে ওয়ার্কবেঞ্চ থেকে বিভিন্ন রাসায়নিকের বোতল নির্বাচন করে তাদের ঝুঁকি, সতর্কতা ও নিরাপদ সংরক্ষণ পদ্ধতি অনুশীলন করো।
-    </div>
-<div class="grid-workbench">
-      <div class="workbench-card">
-        <div class="bench-title">
-          <span>🧪 রিএজেন্ট সেলফ (বোতল নির্বাচন করো)</span>
-          <span style="font-size:12px;color:var(--pori-muted);font-weight:normal">৮টি আন্তর্জাতিক GHS সংকেত</span>
-        </div>
-        <div class="shelf-row" id="shelfRow">
-          <!-- Generated via JS -->
-        </div>
-        <div style="background:#ffffff;border:1px solid var(--pori-border-soft);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--pori-muted);">
-          💡 <b>শিক্ষণ টিপ:</b> আন্তর্জাতিকভাবে স্বীকৃত এই সংকেতগুলো গ্লোবালি হারমোনাইজড সিস্টেম (GHS)-এর অন্তর্ভুক্ত। লাল রম্বস (ডায়মন্ড) ফ্রেমের ভেতরে সাদা পটভূমিতে কালো প্রতীকটি সংশ্লিষ্ট রাসায়নিকের তাৎক্ষণিক ঝুঁকির রূপ তুলে ধরে।
-        </div>
-      </div>
-
-      <div class="inspect-card" id="inspectCard">
-        <!-- Replaced via JS -->
-      </div>
-        <!-- 3. Explainer Section (After Interactive) -->
-    <div class="insight-box" style="margin-top:12px;">
-      <strong>🔬 ফলাফল বিশ্লেষণ ও বোর্ড পরীক্ষার ফাঁদ সতর্কতা (পৃষ্ঠা ১০-১২):</strong><br>
-      • <b>GHS প্রতীকের কাঠামো:</b> লাল রম্বস ফ্রেমের ভেতর সাদা পটভূমিতে কালো প্রতীকটি রাসায়নিকের তাৎক্ষণিক ঝুঁকির ধরন নির্দেশ করে।<br>
-      • <b>বিস্ফোরক বনাম দাহ্য:</b> টিএনটি বা জৈব পারক্সাইডে সামান্য আঘাত বা তাপে বিস্ফোরণ ঘটে, কিন্তু অ্যালকোহল বা ইথারের মতো দাহ্য পদার্থে সরাসরি অগ্নিশিখা না দিলে আগুন ধরে না।<br>
-      • <b>পরিবেশের ক্ষতিকর প্রভাব:</b> ভারী ধাতু ($Pb, Hg, Cd$) সমৃদ্ধ বর্জ্য কখনো সাধারণ ড্রেনে ফেলা যায় না; এগুলো নির্দিষ্ট বর্জ্য পাত্রে সংরক্ষণ করতে হয়।
-    </div>
-  </div>
-
-  <!-- TAB 2: REACTION JAR & SPILL MITIGATION -->
-  <div id="tab-spill" class="pane">
-        <!-- 1. Intro Section (Before Interactive) -->
-    <div class="intro-box">
-      <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ১৩-১৪):</strong><br>
-      ল্যাবরেটরিতে অ্যাসিড বা ক্ষার মেঝেতে বা টেবিলে পড়ে গেলে তা তাৎক্ষণিক নিরাপদ উপায়ে প্রশমিত করতে হয়। ঘনীভূত অ্যাসিডে সরাসরি পানি ঢাললে মারাত্মক স্প্যাটারিং ঘটে। নিচে কাচের রিঅ্যাকশন জারে অ্যাসিড নিয়ে খাবার সোডা ($NaHCO_3$) দ্বারা নিরাপদ প্রশমন প্রক্রিয়া ও pH পরিবর্তন পর্যবেক্ষণ করো।
-    </div>
-<div class="workbench-card" style="margin-bottom:16px;">
-      <div class="stage-mode-bar">
-        <div class="bench-title" style="margin-bottom:0;">
-          <span>⚗️ ল্যাবরেটরি রিঅ্যাকশন জার ও প্রশমন ওয়ার্কবেঞ্চ</span>
-        </div>
-        <div class="mode-pills">
-          <button class="mode-pill active" id="btnModeJar" onclick="setViewMode('jar')">⚗️ কাচের রিঅ্যাকশন জার (Beaker Jar)</button>
-          <button class="mode-pill" id="btnModeBench" onclick="setViewMode('bench')">🧪 ওয়ার্কবেঞ্চ টেবিল সারফেস</button>
-        </div>
-      </div>
-
-      <div class="spill-stage">
-        <canvas id="spillCanvas" width="920" height="340"></canvas>
-      </div>
-
-      <div class="spill-controls">
-        <button class="action-btn btn-acid" onclick="triggerAction('acid')">🧪 জারে ঘনীভূত অ্যাসিড নাও (HCl)</button>
-        <button class="action-btn btn-neut" onclick="triggerAction('neutralizer')">🧂 NaHCO₃ (খাবার সোডা) যোগ করো</button>
-        <button class="action-btn btn-water" onclick="triggerAction('water')">💧 সরাসরি পানি ঢালো (বিপজ্জনক ভুল!)</button>
-        <button class="action-btn btn-wipe" onclick="triggerAction('reset')">🔄 জার ধৌত ও পরিষ্কার করো</button>
-      </div>
-
-      <div class="spill-hud">
-        <div class="hud-card">
-          <div class="hud-label">পাত্রের পদার্থ</div>
-          <div class="hud-val" id="hudSubstance">পরিষ্কার জার (খালি)</div>
-        </div>
-        <div class="hud-card">
-          <div class="hud-label">ডিজিটাল pH ইলেকট্রোড</div>
-          <div class="hud-val" id="hudPH" style="color:var(--pori-accent);">৭.০ (নিরপেক্ষ)</div>
-        </div>
-        <div class="hud-card">
-          <div class="hud-label">থার্মোমিটার রিডিং</div>
-          <div class="hud-val" id="hudTemp">২৫°C (স্বাভাবিক)</div>
-        </div>
-        <div class="hud-card">
-          <div class="hud-label">নিরাপত্তা স্ট্যাটাস</div>
-          <div class="hud-val hud-status" id="hudStatus" style="color:var(--pori-accent);">নিরাপদ ✅</div>
-        </div>
-      </div>
-
-      <div class="spill-log neutral" id="spillLog">
-        ল্যাবরেটরির কাচের জারে অ্যাসিড-ক্ষারক প্রশমন বিক্রিয়া সরাসরি পরীক্ষা করা যায়। উপরের বোতাম চেপে জারে ঘনীভূত অ্যাসিড ঢালো।
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;font-size:13px;color:#166534;">
-        <b>✅ সঠিক পদ্ধতি (সোডিয়াম বাইকার্বোনেট প্রশমন):</b><br>
-        অ্যাসিডের ওপর সরাসরি পানি না ঢেলে মৃদু ক্ষার সোডিয়াম বাইকার্বোনেট ($NaHCO_3$) যোগ করতে হয়।<br>
-        বিক্রিয়া: <code>HCl + NaHCO₃ → NaCl + H₂O + CO₂↑</code><br>
-        শান্তভাবে কার্বন ডাই অক্সাইডের বুদবুদ সৃষ্টি হয় এবং অতিরিক্ত তাপ ছাড়াই নিরাপদে লবণ পানিতে রূপান্তরিত হয় (pH ৭.০)।
-      </div>
-      <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:14px;font-size:13px;color:#991b1b;">
-        <b>❌ মারাত্মক ভুল (ঘনীভূত অ্যাসিডে সরাসরি পানি ঢালা):</b><br>
-        ঘনীভূত অ্যাসিডে পানি ঢাললে পানির সংস্পর্শে তীব্র স্থানীয় তাপ ($Exothermic Heat$) উৎপন্ন হয়। পানি মুহূর্তের মধ্যে ফুটে বাষ্প হয়ে অ্যাসিডের ফোঁটাকে কাচের জার থেকে বাইরে বিস্ফোরক গতিতে ছিটিয়ে দেয় ($Acid Spattering$), যা মুখ ও চোখে মারাত্মক অ্যাসিড বার্ন তৈরি করে!
-      </div>
-        <!-- 3. Explainer Section (After Interactive) -->
-    <div class="insight-box" style="margin-top:12px;">
-      <strong>🔬 ফলাফল বিশ্লেষণ ও অ্যাসিড প্রশমনের সমীকরণ:</strong><br>
-      • <b>প্রশমন বিক্রিয়া:</b> $HCl(aq) + NaHCO_3(s) \rightarrow NaCl(aq) + H_2O(l) + CO_2(g)\uparrow$<br>
-      • <b>বুদবুদ নির্গমন:</b> খাবার সোডা যোগ করার সাথে সাথে কার্বন ডাই-অক্সাইড গ্যাসের তীব্র বুদবুদ সৃষ্টি হয় এবং pH দ্রুত ১.০ থেকে ৭.০ (নিরপেক্ষ)-এ পৌঁছায়।<br>
-      • <b>অ্যাসিডে পানি ঢালা কেন নিষিদ্ধ?</b> ঘনীভূত অ্যাসিডে পানি দিলে তীব্র তাপ উৎপন্ন হয় যা পানিকে মুহূর্তে বাষ্পীভূত করে অ্যাসিডের ফুটন্ত ফোঁটা বিস্ফোরক গতিতে ছিটকে দেয় ($Acid Spattering$)।
-    </div>
-  </div>
-
-  <!-- TAB 3: PPE & SAFETY GUIDELINES -->
-  <div id="tab-ppe" class="pane">
-        <!-- 1. Intro Section (Before Interactive) -->
-    <div class="intro-box">
-      <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ৭-৮):</strong><br>
-      ল্যাবরেটরিতে যেকোনো ব্যবহারিক পরীক্ষা শুরুর পূর্বে ব্যক্তিগত নিরাপত্তা নিশ্চিত করতে ৪টি অপরিহার্য PPE সরঞ্জাম (অ্যাপ্রন, সেফটি গগলস, হ্যান্ড গ্লাভস, ফিউম হুড) পরিধান আবশ্যক। প্রতিটি সুরক্ষা সরঞ্জামের ভূমিকা নিচে অনুশীলন করে শতভাগ নিরাপত্তা প্রস্তুতি নিশ্চিত করো।
-    </div>
-<div style="margin-bottom:16px;">
-      <h3 style="font-size:16px;color:var(--pori-heading);margin-bottom:6px;">ব্যক্তিগত নিরাপত্তা সরঞ্জাম (PPE - Personal Protective Equipment)</h3>
-      <p style="font-size:13px;color:var(--pori-muted);">ল্যাবরেটরিতে প্রবেশের পূর্বে শরীর ও অঙ্গপ্রত্যঙ্গের সুরক্ষায় নির্ধারিত চারটি মূল সরঞ্জাম পরিধান করো:</p>
-    </div>
-
-    <div class="ppe-grid" id="ppeGrid">
-      <div class="ppe-card" id="ppe-coat" onclick="togglePPE('coat')">
-        <div class="ppe-check">✓</div>
-        <div class="ppe-icon">🥼</div>
-        <div class="ppe-name">১. ল্যাবরেটরি অ্যাপ্রন</div>
-        <div class="ppe-desc">সুতি কাপড়ের সাদা অ্যাপ্রন শরীর ও স্বাভাবিক পোশাককে ক্ষতিকর অ্যাসিড বা ক্ষারের ছিটে থেকে রক্ষা করে। এটি সহজে খুলে ফেলা যায়।</div>
-      </div>
-      <div class="ppe-card" id="ppe-goggles" onclick="togglePPE('goggles')">
-        <div class="ppe-check">✓</div>
-        <div class="ppe-icon">🥽</div>
-        <div class="ppe-name">২. সেফটি গগলস (চশমা)</div>
-        <div class="ppe-desc">রাসায়নিকের ক্ষতিকর কণা, বিস্ফোরক কণা বা ফুটন্ত তরলের ছিটে থেকে অতি সংবেদনশীল চোখকে সম্পূর্ণ সুরক্ষিত রাখে।</div>
-      </div>
-      <div class="ppe-card" id="ppe-gloves" onclick="togglePPE('gloves')">
-        <div class="ppe-check">✓</div>
-        <div class="ppe-icon">🧤</div>
-        <div class="ppe-name">৩. হ্যান্ড গ্লাভস</div>
-        <div class="ppe-desc">নাইট্রাইল বা ল্যাটেক্সের গ্লাভস ত্বক দিয়ে ক্ষতিকর রাসায়নিক শোষণ এবং অ্যাসিড/ক্ষারের ক্ষয়কারী ক্ষত রোধ করে।</div>
-      </div>
-      <div class="ppe-card" id="ppe-fume" onclick="togglePPE('fume')">
-        <div class="ppe-check">✓</div>
-        <div class="ppe-icon">🌬️</div>
-        <div class="ppe-name">৪. ফিউম হুড (Fume Hood)</div>
-        <div class="ppe-desc">বিষাক্ত, দুর্গন্ধযুক্ত বা ক্ষতিকর গ্যাস (যেমন Cl₂, SO₂, NH₃, NO₂) উৎপন্ন হওয়ার বিক্রিয়াগুলো ফিউম হুডের ভেতরে করতে হয়।</div>
-      </div>
-    </div>
-
-    <div class="ppe-meter">
-      <div>
-        <div style="font-size:14px;font-weight:800;color:var(--pori-heading);" id="ppeStatusText">সুরক্ষা প্রস্তুতি: অরক্ষিত (০/৪)</div>
-        <div style="font-size:12px;color:var(--pori-muted);" id="ppeAdvise">ল্যাবরেটরিতে কাজ শুরুর আগে অবশ্যই সবগুলো সরঞ্জাম নিশ্চিত করো।</div>
-      </div>
-      <div class="bar-wrap">
-        <div class="bar-fill" id="ppeBar"></div>
-      </div>
-    </div>
-
-    <div style="margin-top:20px;background:#f8fafc;border:1px solid var(--pori-border-soft);border-radius:14px;padding:16px;">
-      <h4 style="font-size:14px;color:var(--pori-heading);margin-bottom:8px;">⚠️ ল্যাবরেটরির অতিরিক্ত সাধারণ নিরাপত্তা বিধি:</h4>
-      <ul style="font-size:13px;color:var(--pori-muted);line-height:1.7;padding-left:18px;">
-        <li>কখনো ল্যাবরেটরির ভেতর খাবার বা পানীয় গ্রহণ করা যাবে না।</li>
-        <li>রাসায়নিক পদার্থ কখনো সরাসরি শুঁকে দেখা বা খালি মুখে স্বাদ নেওয়া সম্পূর্ণ নিষিদ্ধ।</li>
-        <li>টেস্টটিউবে কোনো তরল গরম করার সময় টেস্টটিউবের মুখ কখনোই নিজের বা সহপাঠীর দিকে তাক করা যাবে না।</li>
-        <li>অ্যাসিড পাতলা করার সময় সবসময় পানির মধ্যে ফোঁটায় ফোঁটায় অ্যাসিড ঢালতে হয়, অ্যাসিডের মধ্যে কখনো পানি নয়।</li>
-        <li>ব্যবহৃত ক্ষতিকর বর্জ্য সরাসরি বেসিন বা ডাস্টবিনে না ফেলে নির্দিষ্ট রাসায়নিক বর্জ্য পাত্রে সংরক্ষণ করতে হয়।</li>
-      </ul>
-    </div>
-      <!-- 3. Explainer Section (After Interactive) -->
-    <div class="insight-box" style="margin-top:12px;">
-      <strong>🔬 ফলাফল বিশ্লেষণ ও ল্যাব নিরাপত্তা নির্দেশিকা:</strong><br>
-      • <b>অ্যাপ্রন:</b> শতভাগ সুতি কাপড়ের সাদা অ্যাপ্রন ব্যবহার করতে হয়, যাতে রাসায়নিক লাগলে দ্রুত খুলে ফেলা যায় (সিনথেটিক কাপড় অ্যাসিডে গলে ত্বকে আটকে যায়)।<br>
-      • <b>সেফটি গগলস:</b> কাচের সূক্ষ্ম টুকরা ও অ্যাসিডের ছিটে থেকে চোখকে সুরক্ষা দেয়।<br>
-      • <b>ফিউম হুড:</b> বিষাক্ত বা শ্বাসকষ্ট সৃষ্টিকারী গ্যাস যেমন $Cl_2, SO_2, NO_2, NH_3$ উৎপন্ন হওয়ার পরীক্ষাগুলো কেবল ফিউম হুডের ভেতর সম্পন্ন করতে হয়।
-    </div>
-  </div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gAmber" x1="0" x2="1"><stop offset="0" stop-color="#7a3f12"/><stop offset=".18" stop-color="#c4762c"/><stop offset=".5" stop-color="#a35a1c"/><stop offset="1" stop-color="#5f2f0d"/></linearGradient>
+<linearGradient id="gClear" x1="0" x2="1"><stop offset="0" stop-color="#b9d3da" stop-opacity=".75"/><stop offset=".2" stop-color="#f3fbfd" stop-opacity=".6"/><stop offset=".7" stop-color="#dcecf0" stop-opacity=".45"/><stop offset="1" stop-color="#9dbdc6" stop-opacity=".8"/></linearGradient>
+<linearGradient id="gCan" x1="0" x2="1"><stop offset="0" stop-color="#8795a0"/><stop offset=".22" stop-color="#eef3f6"/><stop offset=".55" stop-color="#b9c5cd"/><stop offset="1" stop-color="#73828d"/></linearGradient>
+<linearGradient id="gLead" x1="0" x2="1"><stop offset="0" stop-color="#565f68"/><stop offset=".22" stop-color="#aab3bb"/><stop offset=".55" stop-color="#7b858e"/><stop offset="1" stop-color="#454d55"/></linearGradient>
+<linearGradient id="gCap" x1="0" x2="1"><stop offset="0" stop-color="#23323a"/><stop offset=".25" stop-color="#64767f"/><stop offset="1" stop-color="#1b282e"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bd8c"/><stop offset=".25" stop-color="#cfa26a"/><stop offset="1" stop-color="#a97b45"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4faf8"/><stop offset="1" stop-color="#dfece8"/></linearGradient>
+<linearGradient id="gBench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcdf"/><stop offset="1" stop-color="#9fb3b8"/></linearGradient>
+<linearGradient id="gCoat" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1f6f8"/><stop offset="1" stop-color="#cfdde3"/></linearGradient>
+<linearGradient id="gShirt" x1="0" x2="1"><stop offset="0" stop-color="#b9dcef"/><stop offset="1" stop-color="#86b9d6"/></linearGradient>
+<linearGradient id="gTrouser" x1="0" x2="1"><stop offset="0" stop-color="#4a5f86"/><stop offset="1" stop-color="#31425f"/></linearGradient>
+<radialGradient id="gSkin" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#e3ae82"/><stop offset=".7" stop-color="#cf9464"/><stop offset="1" stop-color="#b77c4e"/></radialGradient>
+<radialGradient id="gHair" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#5a4236"/><stop offset="1" stop-color="#291b15"/></radialGradient>
+<linearGradient id="gGlove" x1="0" x2="1"><stop offset="0" stop-color="#7db6e6"/><stop offset="1" stop-color="#3f80bd"/></linearGradient>
+<linearGradient id="gMask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f5f8"/><stop offset="1" stop-color="#a4ced8"/></linearGradient>
+<linearGradient id="gLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".45" stop-color="#bfe6ee" stop-opacity=".25"/><stop offset="1" stop-color="#8ccbd8" stop-opacity=".45"/></linearGradient>
+<linearGradient id="gFlameO" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f8be0" stop-opacity=".75"/><stop offset=".45" stop-color="#f59a2c" stop-opacity=".9"/><stop offset="1" stop-color="#fbd04a" stop-opacity=".75"/></linearGradient>
+<linearGradient id="gFlameI" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#79b7f5"/><stop offset="1" stop-color="#fff3b8"/></linearGradient>
+<linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#7f8d97"/><stop offset=".3" stop-color="#f2f6f8"/><stop offset="1" stop-color="#6b7983"/></linearGradient>
+<linearGradient id="gSign" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdee9a"/><stop offset="1" stop-color="#f2d653"/></linearGradient>
+<filter id="fSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#24433d" flood-opacity=".28"/></filter>
+</defs></svg>
+<div class="wrap">
+<h1>পরীক্ষাগারে নিরাপত্তা ও ঝুঁকির চিহ্ন</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="symbols">চিহ্ন চেনো</button>
+  <button role="tab" data-lab-tab="ppe">সুরক্ষা সাজ</button>
+  <button role="tab" data-lab-tab="accident">দুর্ঘটনা হলে</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
-
+<section class="panel" id="p-symbols">
+  <p id="symAsk" class="msg" role="status" style="margin-bottom:10px"></p>
+  <div class="card stage"><svg id="shelf" viewBox="0 0 360 330" aria-label="আটটি বোতল সাজানো তাক"></svg></div>
+  <div class="card" id="symInfo" aria-live="polite"></div>
+  <button class="btn pri" id="symMode"></button>
+</section>
+<section class="panel" id="p-ppe">
+  <label class="lbl" for="task">কোন কাজটি করবে?</label>
+  <select id="task" style="width:100%;margin:2px 0 8px"></select>
+  <div class="card stage"><svg id="student" viewBox="0 0 360 318" aria-label="পরীক্ষাগারে একজন শিক্ষার্থী"></svg></div>
+  <div class="gear" id="gear"></div>
+  <button class="btn pri" id="ppeGo" style="width:100%;margin-bottom:10px">আমি তৈরি, যাচাই করো</button>
+  <div class="msg" id="ppeMsg" role="status"></div>
+</section>
+<section class="panel" id="p-accident">
+  <div class="pick" id="accPick"></div>
+  <div class="card stage"><svg id="scene" viewBox="0 0 360 230" role="img"></svg></div>
+  <div class="card"><h2 id="accQ"></h2><div id="accOpts"></div><p class="msg" id="accMsg" role="status" hidden></p></div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-/* 8 GHS HAZARD SYMBOLS DATA WITH INLINE SVG */
-const GHS_DATA = [
-  {
-    id: "explosive",
-    nameBangla: "বিস্ফোরক দ্রব্য",
-    nameEng: "Explosive (GHS01)",
-    formula: "TNT / জৈব পারক্সাইড",
-    examples: "টিএনটি (Trinitrotoluene), গানপাউডার, নাইট্রোগ্লিসারিন, জৈব পারক্সাইড।",
-    hazard: "সামান্য আঘাত, ঘর্ষণ, চাপ বা তাপে তীব্র বিস্ফোরণ ঘটতে পারে। এতে জীবন ও সম্পদের বিপুল ক্ষতি হতে পারে।",
-    precautions: "খুব সাবধানে নাড়াচাড়া করা, আঘাত ও তাপ থেকে দূরে রাখা এবং বিশেষ সুরক্ষিত ভাণ্ডারে সংরক্ষণ করা।",
-    disposal: "কখনোই সাধারণ ডাস্টবিনে ফেলা যাবে না; নির্দিষ্ট উচ্চ সতর্কতা বিধি মেনে ধ্বংস করতে হয়।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="52" r="13" fill="#111"/><line x1="50" y1="36" x2="50" y2="24" stroke="#111" stroke-width="4"/><line x1="62" y1="42" x2="72" y2="34" stroke="#111" stroke-width="4"/><line x1="38" y1="42" x2="28" y2="34" stroke="#111" stroke-width="4"/><line x1="65" y1="52" x2="77" y2="52" stroke="#111" stroke-width="4"/><line x1="35" y1="52" x2="23" y2="52" stroke="#111" stroke-width="4"/><polygon points="48,22 52,22 50,18" fill="#111"/><circle cx="44" cy="48" r="2.5" fill="#fff"/><circle cx="56" cy="48" r="2.5" fill="#fff"/></svg>`
-  },
-  {
-    id: "flammable",
-    nameBangla: "দাহ্য পদার্থ",
-    nameEng: "Flammable (GHS02)",
-    formula: "C₂H₅OH / অ্যাসিটোন",
-    examples: "অ্যালকোহল (ইথানল), ইথার, অ্যাসিটোন, পেট্রোলিয়াম, এলপিজি গ্যাস।",
-    hazard: "এসব পদার্থ অতি দ্রুত বাতাসে আগুন ধরে জ্বলে ওঠে এবং মারাত্মক অগ্নিকাণ্ড ঘটাতে পারে।",
-    precautions: "আগুন বা কোনো তাপের উৎস ও বৈদ্যুতিক স্ফুলিঙ্গ থেকে সর্বদা দূরে নিরাপদ স্থানে রাখতে হবে।",
-    disposal: "বায়ুরোধী পাত্রে বায়ুর চলাচলযুক্ত স্থানে সংরক্ষণ ও নির্দিষ্ট প্রক্রিয়ায় নিষ্কাশন।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><path d="M48,24 C48,24 58,35 52,47 C57,41 62,45 62,54 C62,64 54,72 44,72 C33,72 28,62 31,52 C33,45 38,44 38,44 C38,44 36,54 44,55 C44,48 40,36 48,24 Z" fill="#111"/><path d="M50,52 C50,52 54,58 51,64 C48,68 44,68 44,68 C44,68 42,62 46,60 C46,56 45,54 50,52 Z" fill="#fff"/></svg>`
-  },
-  {
-    id: "oxidizing",
-    nameBangla: "জারক পদার্থ",
-    nameEng: "Oxidizing (GHS03)",
-    formula: "KMnO₄ / H₂O₂",
-    examples: "পটাশিয়াম পারম্যাঙ্গানেট (KMnO₄), হাইড্রোজেন পারক্সাইড (H₂O₂), ঘনীভূত নাইট্রিক এসিড (HNO₃)।",
-    hazard: "নিজে হয়তো সরাসরি জ্বলে না, কিন্তু অক্সিজেন সরবরাহ করে অন্য দাহ্য বস্তুকে তীব্রভাবে জ্বলতে সহায়তা করে।",
-    precautions: "দাহ্য ও জৈব পদার্থ থেকে সম্পূর্ণ আলাদা রাখতে হবে। উপযুক্ত সুরক্ষামূলক সরঞ্জাম ছাড়া স্পর্শ নিষিদ্ধ।",
-    disposal: "বিজারক পদার্থের সংস্পর্শ এড়িয়ে বিশেষ বর্জ্য জারে ফেলতে হয়।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="58" r="16" fill="none" stroke="#111" stroke-width="6"/><path d="M48,25 C48,25 57,34 52,43 C56,38 60,42 60,48 C58,48 54,44 50,48 C50,43 45,34 48,25 Z" fill="#111"/></svg>`
-  },
-  {
-    id: "corrosive",
-    nameBangla: "ক্ষয়কারী পদার্থ",
-    nameEng: "Corrosive (GHS05)",
-    formula: "Conc. HCl / NaOH",
-    examples: "ঘনীভূত হাইড্রোক্লোরিক এসিড (HCl), সালফিউরিক এসিড (H₂SO₄), সোডিয়াম হাইড্রোক্সাইড (NaOH)।",
-    hazard: "ত্বকে লাগলে মারাত্মক ক্ষত ও পুড়ে যাওয়ার সৃষ্টি হয়; ধাতু ও ল্যাবরেটরি বেঞ্চ ক্ষয় করে নষ্ট করে।",
-    precautions: "হাতে গ্লাভস, চোখে সেফটি চশমা ও অ্যাপ্রন পরে কাজ করতে হয়। ড্রপার দিয়ে খুব ধীরে ঢালতে হয়।",
-    disposal: "প্রথমে ক্ষার বা এসিড দ্বারা প্রশমিত (Neutralized) করে প্রচুর পানি সহকারে নিষ্কাশন করতে হয়।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><rect x="25" y="66" width="50" height="8" rx="2" fill="#111"/><path d="M28,32 L40,38 L36,44 L24,38 Z" fill="#111"/><polygon points="36,43 38,48 34,48" fill="#111"/><rect x="36" y="62" width="6" height="4" fill="#fff"/><path d="M72,32 L60,38 L64,44 L76,38 Z" fill="#111"/><polygon points="64,43 62,48 66,48" fill="#111"/><path d="M54,58 C54,58 64,56 68,60 C72,64 68,68 62,68 L50,68" stroke="#111" stroke-width="4" fill="none"/></svg>`
-  },
-  {
-    id: "toxic",
-    nameBangla: "বিষাক্ত পদার্থ",
-    nameEng: "Toxic (GHS06)",
-    formula: "Methanol / KCN",
-    examples: "মিথানল (CH₃OH), মারকারি ক্লোরাইড (HgCl₂), পটাশিয়াম সায়ানাইড (KCN), আর্সেনিক যৌগ।",
-    hazard: "শ্বাসপ্রশ্বাসে, ত্বকের সংস্পর্শে বা মুখ দিয়ে দেহে প্রবেশ করলে মারাত্মক বিষক্রিয়া ও তাৎক্ষণিক মৃত্যু হতে পারে।",
-    precautions: "সবসময় ফিউম হুডের ভেতরে ব্যবহার করতে হবে; বিশেষ মাস্ক ও প্রতিরোধক গ্লাভস পরা বাধ্যতামূলক।",
-    disposal: "কখনোই পরিবেশ বা পানিতে ফেলা যাবে না। আলাদা বিষাক্ত বর্জ্য সংরক্ষণ জারে জমা রাখতে হয়।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="44" r="14" fill="#111"/><circle cx="45" cy="43" r="3.5" fill="#fff"/><circle cx="55" cy="43" r="3.5" fill="#fff"/><polygon points="50,48 48,52 52,52" fill="#fff"/><rect x="44" y="58" width="12" height="8" rx="2" fill="#111"/><line x1="46" y1="58" x2="46" y2="66" stroke="#fff" stroke-width="1.5"/><line x1="50" y1="58" x2="50" y2="66" stroke="#fff" stroke-width="1.5"/><line x1="54" y1="58" x2="54" y2="66" stroke="#fff" stroke-width="1.5"/><line x1="30" y1="36" x2="70" y2="68" stroke="#111" stroke-width="5" stroke-linecap="round"/><line x1="30" y1="68" x2="70" y2="36" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>`
-  },
-  {
-    id: "harmful",
-    nameBangla: "ক্ষতিকর / উত্তেজক",
-    nameEng: "Harmful / Irritant (GHS07)",
-    formula: "NH₃ / লঘু অ্যাসিড",
-    examples: "অ্যামোনিয়া দ্রবণ (NH₃), ব্লিচিং পাউডার, লঘু ক্ষার ও এসিড, ক্লোরিন গ্যাস।",
-    hazard: "ত্বকে চুলকানি বা প্রদাহ সৃষ্টি করে, শ্বাসতন্ত্রে অস্বস্তি ও চোখ জ্বালাপোড়ার কারণ হতে পারে।",
-    precautions: "মাস্ক ও হ্যান্ড গ্লাভস ব্যবহার করতে হবে। রাসায়নিক সরাসরি গন্ধ নেওয়া পরিহার করতে হবে।",
-    disposal: "পরিমিত মাত্রায় প্রশমিত করে ড্রেনে নিষ্কাশন করা যায়।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><rect x="46" y="28" width="8" height="26" rx="4" fill="#111"/><circle cx="50" cy="66" r="5" fill="#111"/></svg>`
-  },
-  {
-    id: "health",
-    nameBangla: "স্বাস্থ্য ঝুঁকি (দীর্ঘমেয়াদী)",
-    nameEng: "Health Hazard (GHS08)",
-    formula: "C₆H₆ / CCl₄",
-    examples: "বেনজিন (C₆H₆), কার্বন টেট্রাক্লোরাইড (CCl₄), ফেনল, অ্যাসবেসটস, লেড যৌগ।",
-    hazard: "কার্সিনোজেনিক (ক্যান্সার সৃষ্টিকারী), জেনেটিক মিউটেশনকারী এবং প্রজনন অঙ্গের দীর্ঘমেয়াদী ক্ষতি করে।",
-    precautions: "বাষ্প যেন শরীরে প্রবেশ না করে সেজন্য ফিউম হুডে ও সর্বোচ্চ সুরক্ষামূলক সরঞ্জামে কাজ করতে হয়।",
-    disposal: "বিশেষ বিপজ্জনক রাসায়নিক শোধনাগারে প্রক্রিয়াজাত করে ধ্বংস করতে হয়।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="32" r="7" fill="#111"/><path d="M40,46 C40,43 45,41 50,41 C55,41 60,43 60,46 L64,68 L36,68 Z" fill="#111"/><polygon points="50,46 52,53 58,54 53,58 55,64 50,60 45,64 47,58 42,54 48,53" fill="#fff"/></svg>`
-  },
-  {
-    id: "environmental",
-    nameBangla: "পরিবেশের জন্য ক্ষতিকর",
-    nameEng: "Environmental Hazard (GHS09)",
-    formula: "Pb, Cd লবণ / CFC",
-    examples: "সীসা (Pb) ও ক্যাডমিয়াম (Cd)-এর ভারী লবণ, মারকারি যৌগ, ক্লোরোফ্লুরোকার্বন (CFC)।",
-    hazard: "জলাশয়ে মিশলে মাছ ও জলজ উদ্ভিদ বিনষ্ট করে; খাদ্যশৃঙ্খলে প্রবেশ করে দীর্ঘমেয়াদে বাস্তুতন্ত্র ধ্বংস করে।",
-    precautions: "কখনোই ল্যাবরেটরির সাধারণ নর্দমা বা মাটিতে ফেলা যাবে না; নির্দিষ্ট নিরাপদ বর্জ্য পাত্রে জমা করতে হয়।",
-    disposal: "রাসায়নিক রূপান্তর প্রক্রিয়ায় বিষমুক্ত করে পুনঃব্যবহার বা নিরাপদ রিসাইক্লিং বাধ্যতামূলক।",
-    svg: `<svg viewBox="0 0 100 100" class="icon"><polygon points="50,4 96,50 50,96 4,50" fill="#fff" stroke="#cc0000" stroke-width="7" stroke-linejoin="round"/><path d="M38,66 L38,36 L34,32 M38,44 L44,38 M38,52 L32,46" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M68,54 C62,54 58,58 54,58 C52,58 48,56 46,58 C50,62 58,64 68,62 L74,68 L74,50 Z" fill="#111"/><line x1="20" y1="70" x2="80" y2="70" stroke="#111" stroke-width="4"/></svg>`
-  }
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'তিন পাখার ট্রেফয়েল চিহ্নটি কোন পদার্থের বোতলে থাকবে?', opts: ['ইথার', 'রেডিয়াম', 'মিথানল', 'লেড'], a: 1, why: 'চিহ্নটি তেজস্ক্রিয় পদার্থের। ইউরেনিয়াম ও রেডিয়াম থেকে ক্ষতিকর রশ্মি বের হয়।' },
+  { q: 'লেড ও মার্কারি ব্যবহারের পর কী করা উচিত?', opts: ['বেসিনে ঢেলে দেওয়া', 'মাটিতে পুঁতে রাখা', 'নির্দিষ্ট স্থানে রেখে পুনরুদ্ধার করা', 'সাধারণ ময়লার ঝুড়িতে ফেলা'], a: 2, why: 'এগুলো পরিবেশের জন্য ক্ষতিকর। যেখানে-সেখানে না ফেলে নির্দিষ্ট স্থানে রাখতে হয় এবং যথাসম্ভব পুনরুদ্ধার করে আবার ব্যবহার করতে হয়।' },
+  { q: 'অ্যাপ্রোনের সঠিক মাপ কোনটি?', opts: ['হাতা কবজি পর্যন্ত, লম্বায় হাঁটুর নিচ পর্যন্ত', 'হাতা কনুই পর্যন্ত, লম্বায় কোমর পর্যন্ত', 'হাতা ছাড়া, লম্বায় হাঁটু পর্যন্ত', 'হাতা কবজি পর্যন্ত, লম্বায় কোমর পর্যন্ত'], a: 0, why: 'হাত ও পায়ের বেশির ভাগ ঢাকা থাকলে রাসায়নিক দ্রব্য গায়ে পড়ার ঝুঁকি কমে।' },
+  { q: 'ঘন সালফিউরিক এসিড লঘু করার নিরাপদ উপায় কোনটি?', opts: ['এসিডে একবারে সব পানি ঢালা', 'এসিডে ফোঁটা ফোঁটা পানি দেওয়া', 'পানিতে অল্প অল্প এসিড দিয়ে নাড়া', 'এসিড গরম করে তাতে পানি দেওয়া'], a: 2, why: 'বেশি পরিমাণ পানি তাপ ছড়িয়ে নেয়। এসিডে পানি দিলে সেই অল্প পানি তাপে ফুটে এসিডসহ ছিটকে আসে।' },
+  { q: 'ত্বকে এসিড লাগলে প্রথম কাজ কী?', opts: ['প্রচুর পানির ধারায় ধোয়া', 'ক্ষার মাখানো', 'কাপড় দিয়ে জোরে ঘষা', 'কাজ শেষ করে তারপর ধোয়া'], a: 0, why: 'প্রচুর পানি এসিডকে দ্রুত ধুয়ে সরিয়ে দেয় এবং তাপও নিয়ে যায়। সঙ্গে সঙ্গে শিক্ষককে জানাতে হবে।' },
+  { q: 'লঘু এসিডের বোতলে পাঠ্যবই অনুযায়ী কোন চিহ্ন থাকবে?', opts: ['ক্রস', 'মাথার খুলি', 'আগুনের শিখা', 'মরা গাছ ও মাছ'], a: 0, why: 'লঘু এসিড উত্তেজক পদার্থ, এর চিহ্ন ক্রস। ঘন এসিড ক্ষত সৃষ্টিকারী, তার চিহ্নে হাতের ওপর তরল পড়ে।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+const byId = id => document.getElementById(id);
+
+const $ = id => document.getElementById(id);
+const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+
+/* ---------- pictograms: 100 x 100, black drawing on the book's yellow diamond ---------- */
+const K = '#171717';
+const sector = a => `<path d="M${pol(50, 50, 6.5, a - 30)} L${pol(50, 50, 24, a - 30)} A24 24 0 0 1 ${pol(50, 50, 24, a + 30)} L${pol(50, 50, 6.5, a + 30)} A6.5 6.5 0 0 0 ${pol(50, 50, 6.5, a - 30)}Z"/>`;
+const PIC = {
+  explosive: `<g fill="${K}">
+    <path d="M33 69 a15 15 0 0 0 28 2 l-5-3 1-7-7 1-3-7-5 6-7-3 1 7z"/>
+    <path d="M44 53 38 31 41 30 48 52z M50 52 52 24 56 24 54 53z M57 54 66 34 69 35 61 56z M62 59 78 47 80 50 64 62z M38 56 26 43 28 41 41 54z"/>
+    <path d="M32 26l7-3 2 6-6 2z M48 14l8 0 0 7-7 1z M66 25l7 2-2 7-7-3z M78 38l7 3-4 6-5-4z M20 35l6 0 1 6-7 1z M59 39l5 2-2 4-4-2z M42 40l4-1 1 5-4 0z"/>
+    <path d="M66 67l12-1 0 4-12 0z M81 62l5 1-1 6-5-2z"/></g>`,
+  flammable: `<path fill="${K}" d="M51 17c4 10 17 18 18 32 1 13-8 20-19 20s-20-8-19-20c1-8 6-12 8-19 3 4 4 7 4 10 6-6 9-13 8-23z"/><path fill="#f8e36f" d="M51 42c1 6 8 10 8 17 0 6-4 9-9 9s-9-3-9-9c0-4 2-7 4-9 1 3 2 4 3 5 3-4 4-8 3-13z"/><rect x="29" y="73" width="42" height="5" fill="${K}"/>`,
+  toxic: `<g stroke="${K}" stroke-width="6" stroke-linecap="round"><path d="M29 62 71 80M71 62 29 80"/></g><g fill="${K}"><circle cx="27" cy="59" r="4"/><circle cx="25" cy="64" r="4"/><circle cx="73" cy="59" r="4"/><circle cx="75" cy="64" r="4"/><circle cx="27" cy="83" r="4"/><circle cx="25" cy="78" r="4"/><circle cx="73" cy="83" r="4"/><circle cx="75" cy="78" r="4"/></g>
+    <path fill="${K}" stroke="#f5dd63" stroke-width="2" d="M50 17c-14 0-22 9-22 21 0 7 3 11 7 14l1 12c0 3 2 4 4 4h20c2 0 4-1 4-4l1-12c4-3 7-7 7-14 0-12-8-21-22-21z"/>
+    <g fill="#f8e36f"><ellipse cx="41" cy="41" rx="6" ry="6.5"/><ellipse cx="59" cy="41" rx="6" ry="6.5"/><path d="M50 47l4 8h-8z"/><path d="M41 59h2.4v7H41zM46 59h2.4v8H46zM51.4 59h2.4v8h-2.4zM56.4 59h2.4v7h-2.4z"/></g>`,
+  irritant: `<path d="M31 31 69 69M69 31 31 69" stroke="${K}" stroke-width="13"/>`,
+  health: `<path fill="${K}" d="M50 16c-8 0-12 6-12 13 0 6 2 11 6 14v4c-10 2-18 6-18 15v7l24 24 24-24v-7c0-9-8-13-18-15v-4c4-3 6-8 6-14 0-7-4-13-12-13z" transform="translate(0 -2)"/><path fill="#fff" d="M50 49l2.6 8.4 7.6-4.6-4.6 7.6 8.4 2.6-8.4 2.6 4.6 7.6-7.6-4.6L50 77l-2.6-8.4-7.6 4.6 4.6-7.6L36 63l8.4-2.6-4.6-7.6 7.6 4.6z"/>`,
+  radioactive: `<g fill="${K}"><circle cx="50" cy="50" r="4.6"/>${sector(-150)}${sector(-30)}${sector(90)}</g>`,
+  environment: `<g fill="${K}"><path d="M17 66q12-4 22-3t20 1q12-2 24 2l-3 3H20z"/><path d="M36 64l1-16-7-8 2-2 6 6-1-13 3 0 1 11 5-10 3 1-6 13 9-7 2 3-11 9 2 14z"/><path d="M33 34l-5-6 2-1 5 6zM52 27l3-7 2 1-3 8zM40 27l-1-9h2l1 9zM56 36l7-3 1 2-8 4z"/>
+    <path d="M52 74c5-7 15-8 22-2l7-5-1 6 2 6-8-3c-7 5-17 4-22-2z"/></g><path d="M57 71.5l3 3M60 71.5l-3 3" stroke="#f8e36f" stroke-width="1.4"/><path d="M22 76h20M30 80h16" stroke="${K}" stroke-width="2"/>`,
+  corrosive: `<g fill="none" stroke="${K}" stroke-width="2.6"><path d="M23 24l18 7-2.4 6.4L20.4 30.6A3.5 3.5 0 0 1 23 24z"/><path d="M77 24l-18 7 2.4 6.4 18.2-6.8A3.5 3.5 0 0 0 77 24z"/></g>
+    <g fill="${K}"><path d="M30 29.8l10 3.8-1 3-9-3.4zM70 29.8l-10 3.8 1 3 9-3.4z"/><path d="M39.5 41c1.6 3 1.6 5.6 0 5.6s-1.6-2.6 0-5.6zM39.5 48.5c1.6 3 1.6 5 0 5s-1.6-2 0-5zM61 41c1.6 3 1.6 5.6 0 5.6s-1.6-2.6 0-5.6zM61 48.5c1.6 3 1.6 5 0 5s-1.6-2 0-5z"/>
+    <path d="M18 58h13l3 4h3l2-4h9v9H18z"/><rect x="18" y="69" width="30" height="4"/>
+    <path d="M52 66c3-3 6-5 9-5l2-3c2 1 2 2 1 4l8 0c4 0 7 2 10 4v9H64c-5 0-9-3-12-9z"/></g><path d="M58 60l3-4 3 4" fill="none" stroke="#f8e36f" stroke-width="2.4"/><path d="M29 58l3 4M39 58l-3 4" stroke="#f8e36f" stroke-width="1.6"/>`,
+};
+const sign = (id, cx, cy, half) => `<g transform="translate(${cx - half} ${cy - half}) scale(${half / 50})"><path d="M50 1.5 98.5 50 50 98.5 1.5 50z" fill="url(#gSign)" stroke="#3b3413" stroke-width="2.2" stroke-linejoin="round"/><path d="M50 6 94 50 50 94 6 50z" fill="none" stroke="#3b3413" stroke-width="1.6" stroke-dasharray="4 2.6"/><g transform="translate(9 9) scale(.82)">${PIC[id]}</g></g>`;
+
+const SYM = [
+  { id: 'explosive', kind: 'amber', nm: 'বিস্ফোরক', full: 'বিস্ফোরক পদার্থ', en: 'Explosive', ex: 'টিএনটি, জৈব পার-অক্সাইড, নাইট্রোগ্লিসারিন', risk: 'আগুন লাগলে প্রচণ্ড বিস্ফোরণ হতে পারে।', care: 'খুব সাবধানে নাড়াচাড়া করো, আগুন থেকে দূরে রাখো।', ask: 'টিএনটির মতো পদার্থ কোন বোতলে?' },
+  { id: 'flammable', kind: 'can', nm: 'দাহ্য', full: 'দাহ্য পদার্থ', en: 'Flammable', ex: 'অ্যালকোহল, ইথার', risk: 'দ্রুত আগুন ধরে যেতে পারে।', care: 'আগুন ও তাপ থেকে সব সময় দূরে রাখো।', ask: 'কোনটি জ্বলন্ত বার্নারের কাছে রাখলে দ্রুত আগুন ধরবে?' },
+  { id: 'toxic', kind: 'amber', nm: 'বিষাক্ত', full: 'বিষাক্ত পদার্থ', en: 'Toxic', ex: 'বেনজিন, ক্লোরোবেনজিন, মিথানল', risk: 'ত্বক, শ্বাস বা ক্ষত দিয়ে ঢুকে শরীরের নানা ক্ষতি করে।', care: 'অ্যাপ্রোন, গ্লাভস, গগলস ও মাস্ক পরো।', ask: 'মিথানলের মতো বিষাক্ত পদার্থ কোন বোতলে?' },
+  { id: 'irritant', kind: 'clear', liq: '#9fd3ec', nm: 'উত্তেজক', full: 'উত্তেজক পদার্থ', en: 'Irritant', ex: 'ডাস্ট, লঘু এসিড, ক্ষার', risk: 'ত্বক, চোখ ও শ্বাসতন্ত্রের ক্ষতি করে।', care: 'অ্যাপ্রোন, গ্লাভস ও গগলস পরো।', ask: 'লঘু এসিড রাখা আছে কোন বোতলে?' },
+  { id: 'health', kind: 'clear', liq: '#f0cc7a', nm: 'স্বাস্থ্যঝুঁকি', full: 'স্বাস্থ্য ঝুঁকিপূর্ণ পদার্থ', en: 'Health risk', ex: 'বেনজিন, টলুইন, জাইলিন', risk: 'স্বল্প বা দীর্ঘ মেয়াদে ক্ষতি করে; ক্যানসার বা শ্বাসতন্ত্রের রোগ হতে পারে।', care: 'সতর্কভাবে রাখো; অ্যাপ্রোন, গ্লাভস, গগলস ও মাস্ক পরো।', ask: 'টলুইনের মতো পদার্থ, যা দীর্ঘ মেয়াদে রোগ ঘটাতে পারে, কোন বোতলে?' },
+  { id: 'radioactive', kind: 'lead', nm: 'তেজস্ক্রিয়', full: 'তেজস্ক্রিয় পদার্থ', en: 'Radioactive', ex: 'ইউরেনিয়াম, রেডিয়াম', risk: 'ক্ষতিকর রশ্মি বের হয়, যা ক্যানসারের মতো রোগ ঘটাতে পারে।', care: 'বিশেষ সতর্কতা দরকার। তাই এখানে পুরু ধাতব পাত্রে রাখা।', ask: 'কোন পাত্র থেকে ক্ষতিকর রশ্মি বের হতে পারে?' },
+  { id: 'environment', kind: 'amber', nm: 'পরিবেশ', full: 'পরিবেশের জন্য ক্ষতিকর', en: 'Dangerous for environment', ex: 'লেড, মার্কারি', risk: 'মাটি ও পানিতে ছড়িয়ে জীবের ক্ষতি করে।', care: 'যেখানে-সেখানে না ফেলে নির্দিষ্ট স্থানে রাখো, পুনরুদ্ধার করে আবার ব্যবহার করো।', ask: 'কোনটি ব্যবহারের পর বেসিনে ঢালা একদম উচিত নয়, কারণ মাছ মরতে পারে?' },
+  { id: 'corrosive', kind: 'clear', liq: '#d9e37c', nm: 'ক্ষতকারী', full: 'ক্ষত সৃষ্টিকারী', en: 'Corrosive', ex: 'HCl, H₂SO₄ ও NaOH-এর ঘন দ্রবণ', risk: 'শরীরে লাগলে ক্ষত হয়; বাষ্প ভেতরের অঙ্গেরও ক্ষতি করে।', care: 'গ্লাভস, গগলস ও অ্যাপ্রোন পরো; বাষ্প শ্বাসে নিয়ো না।', ask: 'ঘন সালফিউরিক এসিড কোন বোতলে?' },
 ];
 
-let currentSymbol = GHS_DATA[0];
-
-function renderShelf() {
-  const shelf = document.getElementById("shelfRow");
-  shelf.innerHTML = GHS_DATA.map(item => `
-    <div class="bottle ${item.id === currentSymbol.id ? 'active' : ''}" onclick="selectSymbol('${item.id}')">
-      ${item.svg}
-      <div class="bottle-label">${item.nameBangla}</div>
-      <div class="bottle-chem">${item.formula}</div>
-    </div>
-  `).join('');
+/* bottle standing on y = B */
+function bottle(kind, cx, B, liq, open) {
+  const x = cx - 33, r = cx + 33;
+  const sh = `<ellipse cx="${cx + 3}" cy="${B}" rx="36" ry="4.5" fill="#6b4a22" opacity=".28"/>`;
+  if (kind === 'can') return sh + `<path d="M${x} ${B - 84}V${B - 4}q33 9 66 0V${B - 84}z" fill="url(#gCan)" stroke="#5d6b75" stroke-width="1.8"/><path d="M${x} ${B - 84}Q${cx - 28} ${B - 96} ${cx} ${B - 97}T${r} ${B - 84}q-33 9-66 0z" fill="#d7e0e5" stroke="#5d6b75" stroke-width="1.8"/><path d="M${x} ${B - 78}q33 9 66 0M${x} ${B - 9}q33 9 66 0" fill="none" stroke="#6f7d87" stroke-width="1.3"/><rect x="${cx + 5}" y="${B - 112}" width="19" height="17" rx="3" fill="#b8402f" stroke="#7d2619" stroke-width="1.6"/><path d="M${cx - 20} ${B - 95}v-9q0-4 4-4h8q4 0 4 4v9" fill="none" stroke="#5d6b75" stroke-width="3"/>`;
+  if (kind === 'lead') return sh + `<path d="M${x} ${B - 82}V${B - 4}q33 9 66 0V${B - 82}z" fill="url(#gLead)" stroke="#343c43" stroke-width="1.8"/><path d="M${x - 3} ${B - 98}v14q36 10 72 0v-14z" fill="url(#gLead)" stroke="#343c43" stroke-width="1.8"/><ellipse cx="${cx}" cy="${B - 98}" rx="36" ry="6" fill="#98a2aa" stroke="#343c43" stroke-width="1.8"/><rect x="${cx - 9}" y="${B - 111}" width="18" height="12" rx="4" fill="url(#gLead)" stroke="#343c43" stroke-width="1.6"/>`;
+  const body = `M${cx - 13} ${B - 102}V${B - 95}C${cx - 13} ${B - 87} ${x} ${B - 88} ${x} ${B - 76}V${B - 7}Q${x} ${B} ${x + 8} ${B}H${r - 8}Q${r} ${B} ${r} ${B - 7}V${B - 76}C${r} ${B - 88} ${cx + 13} ${B - 87} ${cx + 13} ${B - 95}V${B - 102}z`;
+  const hl = `<path d="M${x + 6} ${B - 74}V${B - 10}" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="${kind === 'amber' ? .45 : .85}"/><path d="M${r - 5} ${B - 70}V${B - 14}" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".4"/>`;
+  if (kind === 'amber') return sh + `<path d="${body}" fill="url(#gAmber)" stroke="#4d2509" stroke-width="1.8"/>${hl}<rect x="${cx - 17}" y="${B - 116}" width="34" height="17" rx="3" fill="url(#gCap)" stroke="#141d22" stroke-width="1.4"/><path d="M${cx - 11} ${B - 113}v11M${cx - 4} ${B - 113}v11M${cx + 3} ${B - 113}v11M${cx + 10} ${B - 113}v11" stroke="#0f171b" stroke-width="1" opacity=".55"/>`;
+  return sh + `<path d="M${x + 3} ${B - 76}V${B - 8}q0 5 6 5H${r - 9}q6 0 6-5V${B - 76}z" fill="${liq}"/><ellipse cx="${cx}" cy="${B - 76}" rx="30" ry="4" fill="#fff" opacity=".55"/><ellipse cx="${cx}" cy="${B - 76}" rx="30" ry="4" fill="none" stroke="#6f98a1" stroke-width="1"/><path d="${body}" fill="url(#gClear)" fill-opacity=".6" stroke="#5e8791" stroke-width="1.8"/>${hl}<ellipse cx="${cx}" cy="${B - 102}" rx="17" ry="3.6" fill="#e9f5f7" stroke="#5e8791" stroke-width="1.6"/>` + (open ? '' : `<path d="M${cx - 9} ${B - 103}l3-6h12l3 6z" fill="#cfe4e9" stroke="#5e8791" stroke-width="1.4"/><ellipse cx="${cx}" cy="${B - 112}" rx="12" ry="5" fill="#e4f1f4" stroke="#5e8791" stroke-width="1.6"/>`);
 }
-
-function selectSymbol(id) {
-  currentSymbol = GHS_DATA.find(x => x.id === id);
-  renderShelf();
-  renderInspectCard();
-}
-
-function renderInspectCard() {
-  const card = document.getElementById("inspectCard");
-  const s = currentSymbol;
-  card.innerHTML = `
-    <div class="inspect-head">
-      <div class="inspect-symbol-big">${s.svg}</div>
-      <div class="inspect-titles">
-        <h2>${s.nameBangla}</h2>
-        <div class="eng-name">${s.nameEng}</div>
-      </div>
-    </div>
-
-    <div class="detail-box warn">
-      <b>⚠️ তাৎক্ষণিক ঝুঁকি ও বিপদ:</b> ${s.hazard}
-    </div>
-
-    <div class="prop-row">
-      <div class="prop-label">🧪 উদাহরণ:</div>
-      <div class="prop-val">${s.examples}</div>
-    </div>
-
-    <div class="prop-row">
-      <div class="prop-label">🛡️ সতর্কতা:</div>
-      <div class="prop-val">${s.precautions}</div>
-    </div>
-
-    <div class="prop-row">
-      <div class="prop-label">♻️ বর্জ্য ব্যবস্থাপনা:</div>
-      <div class="prop-val">${s.disposal}</div>
-    </div>
-
-    <div class="detail-box safe" style="margin-top:14px;">
-      <b>📋 ল্যাবরেটরি বিধিমালার সারসংক্ষেপ:</b> রাসায়নিকের পাত্রের গায়ে এই চিহ্ন দেখলে অবিলম্বে প্রয়োজনীয় ব্যক্তিগত সুরক্ষা সরঞ্জাম পরিধান করে নির্দেশিত পদ্ধতিতে সাবধানে ব্যবহার করো।
-    </div>
-  `;
-}
-
-/* TAB NAVIGATION */
-function setTab(name) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  
-  if (name === 'workbench') {
-    document.querySelectorAll('.tab-btn')[0].classList.add('active');
-    document.getElementById('tab-workbench').classList.add('active');
-  } else if (name === 'spill') {
-    document.querySelectorAll('.tab-btn')[1].classList.add('active');
-    document.getElementById('tab-spill').classList.add('active');
-    startSimLoop();
-  } else if (name === 'ppe') {
-    document.querySelectorAll('.tab-btn')[2].classList.add('active');
-    document.getElementById('tab-ppe').classList.add('active');
-  }
-}
-
-/* =========================================================================
-   ELEVATED GLASS REACTION JAR & SPILL WORKBENCH SIMULATION
-========================================================================= */
-const canvas = document.getElementById('spillCanvas');
-const ctx = canvas.getContext('2d');
-
-let viewMode = 'jar'; // 'jar' or 'bench'
-let reactionState = 'empty'; // 'empty', 'acid', 'neutralizing', 'neutralized', 'spattering'
-let currentLiquidVolume = 0; // 0 to 300 ml
-let targetLiquidVolume = 0;
-let liquidColor = { r: 239, g: 68, b: 68, a: 0.75 }; // Default acid red
-let targetColor = { r: 239, g: 68, b: 68, a: 0.75 };
-let thermometerTemp = 25.0; // °C
-let targetTemp = 25.0;
-let currentPH = 7.0;
-let targetPH = 7.0;
-
-let bubbles = [];
-let spatters = [];
-let powders = [];
-let vapors = [];
-let animId = null;
-
-function setViewMode(mode) {
-  viewMode = mode;
-  document.getElementById('btnModeJar').classList.toggle('active', mode === 'jar');
-  document.getElementById('btnModeBench').classList.toggle('active', mode === 'bench');
-}
-
-class Bubble {
-  constructor(x, y, maxR) {
-    this.x = x;
-    this.y = y;
-    this.r = Math.random() * (maxR || 4) + 1.5;
-    this.vy = -(Math.random() * 2.5 + 1.2);
-    this.vx = (Math.random() - 0.5) * 1.0;
-    this.alpha = 0.9;
-  }
-  update(topY) {
-    this.x += this.vx;
-    this.y += this.vy;
-    if (this.y <= topY + 4) {
-      this.alpha -= 0.08;
-    }
-  }
-  draw(ctx) {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, this.alpha);
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.2;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  }
-}
-
-class PowderParticle {
-  constructor(x, y) {
-    this.x = x + (Math.random() - 0.5) * 30;
-    this.y = y;
-    this.vy = Math.random() * 3 + 2;
-    this.vx = (Math.random() - 0.5) * 1;
-    this.r = Math.random() * 2 + 1.2;
-    this.alpha = 1;
-  }
-  update(liquidBottomY) {
-    this.x += this.vx;
-    this.y += this.vy;
-    if (this.y > liquidBottomY - 6) {
-      this.alpha -= 0.05;
-    }
-  }
-  draw(ctx) {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, this.alpha);
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
-class SpatterDrop {
-  constructor(x, y) {
-    this.x = x + (Math.random() - 0.5) * 40;
-    this.y = y;
-    this.vx = (Math.random() - 0.5) * 9;
-    this.vy = -(Math.random() * 8 + 5);
-    this.r = Math.random() * 3.5 + 2;
-    this.alpha = 1;
-  }
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-    this.vy += 0.28; // gravity
-    this.alpha -= 0.012;
-  }
-  draw(ctx) {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, this.alpha);
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
-class VaporPuff {
-  constructor(x, y, color) {
-    this.x = x + (Math.random() - 0.5) * 30;
-    this.y = y;
-    this.vx = (Math.random() - 0.5) * 1.5;
-    this.vy = -(Math.random() * 2 + 1);
-    this.r = Math.random() * 8 + 6;
-    this.alpha = 0.55;
-    this.color = color || 'rgba(255, 255, 255, ';
-  }
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-    this.r += 0.35;
-    this.alpha -= 0.01;
-  }
-  draw(ctx) {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, this.alpha);
-    ctx.fillStyle = this.color + this.alpha + ')';
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
-function startSimLoop() {
-  if (animId) cancelAnimationFrame(animId);
-  function render() {
-    updatePhysics();
-    drawScene();
-    animId = requestAnimationFrame(render);
-  }
-  render();
-}
-
-function updatePhysics() {
-  // Volume lerp
-  currentLiquidVolume += (targetLiquidVolume - currentLiquidVolume) * 0.08;
-  // Temp lerp
-  thermometerTemp += (targetTemp - thermometerTemp) * 0.06;
-  // PH lerp
-  currentPH += (targetPH - currentPH) * 0.06;
-  // Color lerp
-  liquidColor.r += (targetColor.r - liquidColor.r) * 0.05;
-  liquidColor.g += (targetColor.g - liquidColor.g) * 0.05;
-  liquidColor.b += (targetColor.b - liquidColor.b) * 0.05;
-
-  // Particle spawn
-  if (viewMode === 'jar') {
-    const jarX = canvas.width / 2;
-    const jarY = 70;
-    const jarW = 200;
-    const jarH = 220;
-    const liquidH = (currentLiquidVolume / 500) * (jarH - 30);
-    const liquidTopY = (jarY + jarH - 15) - liquidH;
-    const liquidBottomY = jarY + jarH - 15;
-
-    if (reactionState === 'neutralizing' && currentLiquidVolume > 50) {
-      if (Math.random() < 0.8) {
-        powders.push(new PowderParticle(jarX, jarY + 10));
-      }
-      for (let i = 0; i < 3; i++) {
-        bubbles.push(new Bubble(jarX - jarW/2 + 25 + Math.random() * (jarW - 50), liquidBottomY - Math.random() * 20, 5));
-      }
-      if (Math.random() < 0.35) {
-        vapors.push(new VaporPuff(jarX, jarY, 'rgba(255, 255, 255, '));
-      }
-    }
-
-    if (reactionState === 'spattering' && currentLiquidVolume > 50) {
-      if (Math.random() < 0.7) {
-        spatters.push(new SpatterDrop(jarX, liquidTopY));
-      }
-      if (Math.random() < 0.6) {
-        vapors.push(new VaporPuff(jarX, jarY - 10, 'rgba(254, 202, 202, '));
-      }
-      for (let i = 0; i < 4; i++) {
-        bubbles.push(new Bubble(jarX - jarW/2 + 20 + Math.random() * (jarW - 40), liquidBottomY - Math.random() * 30, 7));
-      }
-    }
-
-    // Update bubbles
-    for (let i = bubbles.length - 1; i >= 0; i--) {
-      bubbles[i].update(liquidTopY);
-      if (bubbles[i].alpha <= 0 || bubbles[i].y < liquidTopY) {
-        bubbles.splice(i, 1);
-      }
-    }
-    // Update powders
-    for (let i = powders.length - 1; i >= 0; i--) {
-      powders[i].update(liquidBottomY);
-      if (powders[i].alpha <= 0 || powders[i].y > liquidBottomY) {
-        powders.splice(i, 1);
-      }
-    }
-  } else {
-    // Benchtop spill mode particles
-    const cx = canvas.width / 2;
-    const cy = canvas.height * 0.65;
-    if (reactionState === 'neutralizing' && Math.random() < 0.7) {
-      bubbles.push(new Bubble(cx + (Math.random() - 0.5) * 260, cy + (Math.random() - 0.5) * 50, 4));
-    }
-    if (reactionState === 'spattering' && Math.random() < 0.8) {
-      spatters.push(new SpatterDrop(cx, cy));
-    }
-    for (let i = bubbles.length - 1; i >= 0; i--) {
-      bubbles[i].update(cy - 20);
-      if (bubbles[i].alpha <= 0) bubbles.splice(i, 1);
-    }
-  }
-
-  // Update spatters & vapors for both modes
-  for (let i = spatters.length - 1; i >= 0; i--) {
-    spatters[i].update();
-    if (spatters[i].alpha <= 0 || spatters[i].y > canvas.height) {
-      spatters.splice(i, 1);
-    }
-  }
-  for (let i = vapors.length - 1; i >= 0; i--) {
-    vapors[i].update();
-    if (vapors[i].alpha <= 0) {
-      vapors.splice(i, 1);
-    }
-  }
-
-  // Update HUD values
-  document.getElementById('hudPH').textContent = currentPH.toFixed(1) + (currentPH < 3 ? ' (তীব্র অম্লীয়)' : (currentPH > 6.5 ? ' (নিরপেক্ষ)' : ' (প্রশমিত)'));
-  document.getElementById('hudPH').style.color = currentPH < 3 ? '#ef4444' : (currentPH > 6.5 ? 'var(--pori-accent)' : '#f59e0b');
-  document.getElementById('hudTemp').textContent = Math.round(thermometerTemp) + '°C' + (thermometerTemp > 60 ? ' (উত্তপ্ত!)' : '');
-  document.getElementById('hudTemp').style.color = thermometerTemp > 60 ? '#dc2626' : 'var(--pori-heading)';
-}
-
-function drawScene() {
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  // Background room atmosphere
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-  bgGrad.addColorStop(0, '#0f172a');
-  bgGrad.addColorStop(0.7, '#1e293b');
-  bgGrad.addColorStop(1, '#0b1120');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  // Bench wooden table top
-  const tableY = h - 65;
-  const benchGrad = ctx.createLinearGradient(0, tableY, 0, h);
-  benchGrad.addColorStop(0, '#334155');
-  benchGrad.addColorStop(0.15, '#1e293b');
-  benchGrad.addColorStop(1, '#0f172a');
-  ctx.fillStyle = benchGrad;
-  ctx.fillRect(0, tableY, w, h - tableY);
-
-  // Wooden surface line
-  ctx.strokeStyle = '#475569';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(0, tableY);
-  ctx.lineTo(w, tableY);
-  ctx.stroke();
-
-  if (viewMode === 'jar') {
-    drawJarScene(w, h, tableY);
-  } else {
-    drawBenchSpillScene(w, h, tableY);
-  }
-
-  // Draw any active spatters and vapors on top
-  vapors.forEach(v => v.draw(ctx));
-  spatters.forEach(s => s.draw(ctx));
-}
-
-function drawJarScene(w, h, tableY) {
-  const jarX = w / 2;
-  const jarY = 70;
-  const jarW = 200;
-  const jarH = 220;
-
-  // 1. Magnetic Stirrer / Stand base
-  const standW = 260;
-  const standH = 26;
-  const standX = jarX - standW / 2;
-  const standY = tableY - standH + 8;
-
-  // Stand shadow
-  ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
-  ctx.beginPath();
-  ctx.ellipse(jarX, tableY + 5, standW / 2 + 10, 10, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Stand body
-  const standGrad = ctx.createLinearGradient(0, standY, 0, standY + standH);
-  standGrad.addColorStop(0, '#cbd5e1');
-  standGrad.addColorStop(0.5, '#94a3b8');
-  standGrad.addColorStop(1, '#64748b');
-  ctx.fillStyle = standGrad;
-  ctx.beginPath();
-  ctx.roundRect(standX, standY, standW, standH, 8);
-  ctx.fill();
-  ctx.strokeStyle = '#475569';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Stand ceramic white plate
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.roundRect(jarX - jarW/2 - 12, standY - 3, jarW + 24, 6, 3);
-  ctx.fill();
-
-  // 2. Jar Liquid Rendering (if volume > 0)
-  const bLeft = jarX - jarW / 2;
-  const bRight = jarX + jarW / 2;
-  const bBottom = jarY + jarH - 12;
-  const liquidH = (currentLiquidVolume / 500) * (jarH - 30);
-  const liquidTopY = bBottom - liquidH;
-
-  if (currentLiquidVolume > 2) {
-    ctx.save();
-    // Clip liquid inside jar shape
-    ctx.beginPath();
-    ctx.roundRect(bLeft + 6, jarY + 8, jarW - 12, jarH - 20, [0, 0, 14, 14]);
-    ctx.clip();
-
-    // Liquid body
-    const colStr = `rgba(${Math.round(liquidColor.r)}, ${Math.round(liquidColor.g)}, ${Math.round(liquidColor.b)}, ${liquidColor.a})`;
-    const liqGrad = ctx.createLinearGradient(bLeft, 0, bRight, 0);
-    liqGrad.addColorStop(0, `rgba(${Math.round(liquidColor.r*0.7)}, ${Math.round(liquidColor.g*0.7)}, ${Math.round(liquidColor.b*0.7)}, 0.9)`);
-    liqGrad.addColorStop(0.2, colStr);
-    liqGrad.addColorStop(0.8, colStr);
-    liqGrad.addColorStop(1, `rgba(${Math.round(liquidColor.r*0.6)}, ${Math.round(liquidColor.g*0.6)}, ${Math.round(liquidColor.b*0.6)}, 0.9)`);
-
-    ctx.fillStyle = liqGrad;
-    ctx.fillRect(bLeft + 6, liquidTopY, jarW - 12, liquidH + 20);
-
-    // Liquid surface meniscus
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-    ctx.beginPath();
-    ctx.ellipse(jarX, liquidTopY, jarW / 2 - 10, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Draw active bubbles & powder inside liquid
-    bubbles.forEach(b => b.draw(ctx));
-    powders.forEach(p => p.draw(ctx));
-
-    // Internal heat glow in spattering state
-    if (reactionState === 'spattering') {
-      const heatGrad = ctx.createRadialGradient(jarX, bBottom - liquidH/2, 10, jarX, bBottom - liquidH/2, 90);
-      heatGrad.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
-      heatGrad.addColorStop(0.4, 'rgba(239, 68, 68, 0.6)');
-      heatGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = heatGrad;
-      ctx.fillRect(bLeft, liquidTopY, jarW, liquidH + 20);
-    }
-    ctx.restore();
-  }
-
-  // 3. Realistic Glass Jar Body (Borosilicate Beaker)
-  ctx.save();
-  // Glass outer border & reflections
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  // Spout on top left
-  ctx.moveTo(bLeft - 8, jarY);
-  ctx.lineTo(bLeft, jarY + 8);
-  ctx.lineTo(bLeft, bBottom - 14);
-  // Bottom rounded corner
-  ctx.arcTo(bLeft, bBottom, bLeft + 14, bBottom, 14);
-  ctx.lineTo(bRight - 14, bBottom);
-  ctx.arcTo(bRight, bBottom, bRight, bBottom - 14, 14);
-  ctx.lineTo(bRight, jarY + 8);
-  ctx.lineTo(bRight + 4, jarY);
-  ctx.stroke();
-
-  // Glass top rim opening ellipse
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.ellipse(jarX, jarY + 4, jarW / 2 + 2, 7, 0, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Glass vertical specular highlights
-  const specGrad = ctx.createLinearGradient(bLeft, 0, bLeft + 30, 0);
-  specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
-  specGrad.addColorStop(1, 'transparent');
-  ctx.fillStyle = specGrad;
-  ctx.fillRect(bLeft + 3, jarY + 8, 25, jarH - 22);
-
-  const rightSpec = ctx.createLinearGradient(bRight - 18, 0, bRight, 0);
-  rightSpec.addColorStop(0, 'transparent');
-  rightSpec.addColorStop(1, 'rgba(255, 255, 255, 0.25)');
-  ctx.fillStyle = rightSpec;
-  ctx.fillRect(bRight - 18, jarY + 8, 15, jarH - 22);
-
-  // 4. Volume Graduation Tick Marks (100ml, 200ml, 300ml, 400ml, 500ml)
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-  ctx.lineWidth = 1.5;
-  ctx.font = '10px monospace';
-  ctx.textAlign = 'left';
-
-  const marks = [100, 200, 300, 400, 500];
-  marks.forEach(ml => {
-    const markY = bBottom - (ml / 500) * (jarH - 30);
-    ctx.beginPath();
-    ctx.moveTo(bLeft + 6, markY);
-    ctx.lineTo(bLeft + 24, markY);
-    ctx.stroke();
-    ctx.fillText(`${ml} mL`, bLeft + 28, markY + 3.5);
+let sel = 1, drill = null;
+const DRILL = [7, 1, 5, 6, 3, 0, 2, 4];
+function drawShelf() {
+  let h = '<rect width="360" height="330" fill="url(#gWall)"/>';
+  for (const y of [138, 300]) h += `<rect x="0" y="${y + 24}" width="360" height="6" fill="#6b4a22" opacity=".16"/><rect x="0" y="${y - 4}" width="360" height="29" fill="url(#gWood)"/><path d="M0 ${y - 3.5}H360" stroke="#f3dbb6" stroke-width="1.5"/><path d="M0 ${y + 24.5}H360" stroke="#845b2d" stroke-width="1.5"/>`;
+  SYM.forEach((s, i) => {
+    const cx = 45 + (i % 4) * 90, B = i < 4 ? 136 : 298, on = !drill && sel === i || drill && drill.pick === i;
+    const col = drill && drill.pick !== null && i === DRILL[drill.n] ? '#15803d' : drill && drill.pick === i ? '#b42318' : '#0f766e';
+    const lit = on || drill && drill.pick !== null && i === DRILL[drill.n];
+    h += `<g class="hit${lit ? ' on' : ''}" role="button" tabindex="0" data-i="${i}" aria-label="${drill ? 'বোতল ' + bn(i + 1) : s.full}"><rect x="${cx - 44}" y="${B - 124}" width="88" height="152" fill="transparent"/><rect class="ring" x="${cx - 42}" y="${B - 124}" width="84" height="127" rx="12" fill="#fff" fill-opacity=".6" stroke="${col}" stroke-width="3"/><g class="bt">${bottle(s.kind, cx, B, s.liq)}<rect x="${cx - 31}" y="${B - 69}" width="62" height="61" rx="2.5" fill="#fffef8" stroke="#b9ad8c" stroke-width="1"/>${sign(s.id, cx, B - 38.5, 29)}</g><rect x="${cx - 42}" y="${B + 3}" width="84" height="18" rx="3" fill="#fffdf4" stroke="#b08a55"/><text x="${cx}" y="${B + 16.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3413">${drill && drill.pick === null ? bn(i + 1) : s.nm}</text></g>`;
   });
-  ctx.restore();
-
-  // 5. Dipped Instruments: Glass Thermometer & Digital pH Probe
-  // Glass Thermometer on left
-  const thX = jarX - 45;
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(thX, jarY - 30);
-  ctx.lineTo(thX, bBottom - 18);
-  ctx.stroke();
-
-  // Thermometer bulb & mercury column
-  const tPct = Math.min(1, Math.max(0, (thermometerTemp - 15) / 85));
-  const thBulbY = bBottom - 18;
-  const thColTop = thBulbY - tPct * 90;
-
-  ctx.strokeStyle = '#ef4444';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(thX, thBulbY);
-  ctx.lineTo(thX, thColTop);
-  ctx.stroke();
-
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.arc(thX, thBulbY, 6, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Thermometer top label
-  ctx.fillStyle = '#e2e8f0';
-  ctx.font = '11px system-ui';
-  ctx.textAlign = 'center';
-  ctx.fillText(`${Math.round(thermometerTemp)}°C`, thX, jarY - 36);
-  ctx.restore();
-
-  // Digital pH Probe on right
-  const phX = jarX + 50;
-  ctx.save();
-  // Cable & Stem
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.moveTo(phX, jarY - 35);
-  ctx.lineTo(phX, bBottom - 25);
-  ctx.stroke();
-
-  // Glass Bulb of probe
-  ctx.fillStyle = '#93c5fd';
-  ctx.beginPath();
-  ctx.arc(phX, bBottom - 25, 5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Probe head badge
-  ctx.fillStyle = '#0f172a';
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.roundRect(phX - 25, jarY - 55, 50, 18, 5);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = currentPH < 3 ? '#ef4444' : (currentPH > 6.5 ? '#10b981' : '#f59e0b');
-  ctx.font = 'bold 11px system-ui';
-  ctx.textAlign = 'center';
-  ctx.fillText(`pH ${currentPH.toFixed(1)}`, phX, jarY - 42);
-  ctx.restore();
-
-  // Scene Title Text
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '12px system-ui';
-  ctx.textAlign = 'left';
-  ctx.fillText('⚗️ ল্যাবরেটরি রিঅ্যাকশন বিকার জার (৫০০ mL Borosilicate Beaker)', 18, 26);
+  byId('shelf').innerHTML = h;
+  byId('shelf').querySelectorAll('.hit').forEach(g => { g.onclick = () => tapBottle(+g.dataset.i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapBottle(+g.dataset.i); byId('shelf').querySelector(`[data-i="${g.dataset.i}"]`).focus(); } }; });
 }
-
-function drawBenchSpillScene(w, h, tableY) {
-  const cx = w / 2;
-  const cy = tableY + 8;
-
-  // Table grid perspective
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = 60; x < w; x += 90) {
-    ctx.moveTo(x, tableY);
-    ctx.lineTo(x, h);
-  }
-  ctx.stroke();
-
-  // Surface Spill Puddle
-  if (reactionState !== 'empty') {
-    ctx.save();
-    const colStr = `rgba(${Math.round(liquidColor.r)}, ${Math.round(liquidColor.g)}, ${Math.round(liquidColor.b)}, 0.8)`;
-    ctx.fillStyle = colStr;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, 210, 50, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Specular highlight on spill
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-    ctx.beginPath();
-    ctx.ellipse(cx - 55, cy - 12, 65, 14, -0.15, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Draw bubbles on bench
-    bubbles.forEach(b => b.draw(ctx));
-    ctx.restore();
-  }
-
-  // Scene Title Text
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '12px system-ui';
-  ctx.textAlign = 'left';
-  ctx.fillText('🧪 ল্যাবরেটরি বেঞ্চ সারফেস ভিউ (Tabletop Spill Surface View)', 18, 26);
+function info(i) {
+  const s = SYM[i];
+  return `<div class="det"><svg viewBox="0 0 100 100" role="img" aria-label="${s.full} চিহ্ন">${sign(s.id, 50, 50, 49)}</svg><div><h2>${s.full}</h2><div class="en">${s.en}</div><dl><dt>উদাহরণ</dt><dd>${s.ex}</dd></dl></div></div><dl class="det" style="display:block"><dt>ঝুঁকি</dt><dd>${s.risk}</dd><dt>সাবধানতা</dt><dd>${s.care}</dd></dl>`;
 }
-
-/* ACTIONS */
-function triggerAction(action) {
-  const log = document.getElementById('spillLog');
-  const status = document.getElementById('hudStatus');
-
-  if (action === 'acid') {
-    reactionState = 'acid';
-    targetLiquidVolume = 250;
-    targetColor = { r: 239, g: 68, b: 68, a: 0.8 };
-    targetPH = 1.2;
-    targetTemp = 25.0;
-
-    document.getElementById('hudSubstance').textContent = 'ঘনীভূত হাইড্রোক্লোরিক অ্যাসিড (HCl)';
-    status.textContent = 'বিপদ! তীব্র ক্ষয়কারী ⚠️';
-    status.style.color = '#ef4444';
-
-    log.className = 'spill-log danger';
-    log.innerHTML = '<b>🚨 অ্যাসিড গ্রহণ সম্পন্ন:</b> রিঅ্যাকশন জারে ২৫০ মিলি ঘনীভূত HCl অ্যাসিড নেওয়া হয়েছে। ডিজিটাল ইলেকট্রোড তীব্র অম্লতা (pH ১.২) প্রদর্শন করছে। এটি অত্যন্ত ক্ষয়কারী (Corrosive); কোনো অবস্থাতেই পানি যোগ করা যাবে না।';
+function tapBottle(i) {
+  if (drill) { if (drill.pick !== null || drill.n >= DRILL.length) return; drill.pick = i; if (i === DRILL[drill.n]) drill.ok++; }
+  else sel = i;
+  symRender();
+}
+function symRender() {
+  drawShelf();
+  const ask = byId('symAsk'), btn = byId('symMode'); ask.className = 'msg';
+  if (!drill) {
+    ask.textContent = 'যেকোনো বোতলে চাপ দাও, চিহ্নটির মানে দেখো।';
+    byId('symInfo').hidden = false; byId('symInfo').innerHTML = info(sel); btn.textContent = 'এবার নাম ছাড়া চিনে দেখাও';
+    btn.onclick = () => { drill = { n: 0, pick: null, ok: 0 }; symRender(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); };
+    return;
   }
-  else if (action === 'neutralizer') {
-    if (reactionState === 'empty' || currentLiquidVolume < 30) {
-      alert('প্রথমে জারে অ্যাসিড ঢালো!');
-      return;
-    }
-    reactionState = 'neutralizing';
-    targetLiquidVolume = 280;
-    targetColor = { r: 245, g: 158, b: 11, a: 0.85 }; // amber during effervescence
-    targetPH = 4.8;
-    targetTemp = 28.5;
-
-    document.getElementById('hudSubstance').textContent = 'NaHCO₃ যোগ হচ্ছে (বুদবুদ নির্গমন...)';
-    status.textContent = 'প্রশমন বিক্রিয়া চলমান ✨';
-    status.style.color = '#f59e0b';
-
-    log.className = 'spill-log success';
-    log.innerHTML = '<b>✨ তীব্র বুদবুদ সৃষ্টি হচ্ছে (Effervescence):</b> খাবার সোডা ($NaHCO_3$) অ্যাসিডের সাথে বিক্রিয়া করে প্রচুর কার্বন ডাই অক্সাইড ($CO_2\\uparrow$) বুদবুদ তৈরি করছে।<br><code>HCl + NaHCO₃ → NaCl + H₂O + CO₂↑</code>';
-
-    setTimeout(() => {
-      reactionState = 'neutralized';
-      targetColor = { r: 16, g: 185, b: 129, a: 0.75 }; // Emerald green (neutral)
-      targetPH = 7.0;
-      targetTemp = 25.0;
-
-      document.getElementById('hudSubstance').textContent = 'লবণ পানি (NaCl + H₂O দ্রবণ)';
-      status.textContent = 'নিরাপদ ও নিরপেক্ষ ✅';
-      status.style.color = 'var(--pori-accent)';
-
-      log.innerHTML = '<b>✅ সফল প্রশমন:</b> অ্যাসিড সম্পূর্ণ নিরপেক্ষ লবণ পানিতে রূপান্তরিত হয়েছে (pH ৭.০)। কোনো তাপীয় বিপদ ছাড়াই বিক্রিয়া সম্পন্ন হয়েছে। এটি এখন সহজেই নিষ্কাশনযোগ্য।';
-    }, 2800);
-  }
-  else if (action === 'water') {
-    if (reactionState === 'empty' || currentLiquidVolume < 30) {
-      alert('প্রথমে জারে অ্যাসিড ঢালো!');
-      return;
-    }
-    reactionState = 'spattering';
-    targetLiquidVolume = 320;
-    targetColor = { r: 220, g: 38, b: 38, a: 0.95 };
-    targetPH = 1.8;
-    targetTemp = 96.0;
-
-    document.getElementById('hudSubstance').textContent = 'অ্যাসিড + পানি (বিস্ফোরক স্ফুটন!)';
-    status.textContent = 'বিস্ফোরক ছিটকে পড়া 💥';
-    status.style.color = '#dc2626';
-
-    log.className = 'spill-log danger';
-    log.innerHTML = '<b>💥 মারাত্মক ভুল ও চরম বিপদ!</b> ঘনীভূত অ্যাসিডের ওপর সরাসরি পানি ঢালায় স্থানীয়ভাবে প্রচণ্ড তাপ ($Exothermic\\ Heat$) তৈরি হয়েছে! পানি তাৎক্ষণিক ফুটে উঠে ফুটন্ত অ্যাসিডকে জার থেকে চতুর্দিকে ছিটিয়ে দিচ্ছে ($Spattering$)! থার্মোমিটার ৯৬°C স্পর্শ করেছে। এটি চোখ বা ত্বকে লাগলে অন্ধত্ব বা স্থায়ী ক্ষত সৃষ্টি করত!';
-  }
-  else if (action === 'reset') {
-    reactionState = 'empty';
-    targetLiquidVolume = 0;
-    currentLiquidVolume = 0;
-    targetColor = { r: 239, g: 68, b: 68, a: 0.75 };
-    targetPH = 7.0;
-    targetTemp = 25.0;
-    bubbles = [];
-    spatters = [];
-    powders = [];
-    vapors = [];
-
-    document.getElementById('hudSubstance').textContent = 'পরিষ্কার জার (খালি)';
-    status.textContent = 'নিরাপদ ✅';
-    status.style.color = 'var(--pori-accent)';
-
-    log.className = 'spill-log neutral';
-    log.innerHTML = 'জার ধৌত করে পরিষ্কার করা হয়েছে। ডিজিটাল ইলেকট্রোড ও থার্মোমিটার স্বাভাবিক অবস্থায় ফিরে এসেছে। নতুন পরীক্ষার জন্য প্রস্তুত।';
+  const t = DRILL[drill.n], last = drill.n === DRILL.length - 1;
+  if (drill.pick === null) {
+    ask.innerHTML = `<b>${bn(drill.n + 1)}/${bn(DRILL.length)}</b> ${SYM[t].ask}`; byId('symInfo').hidden = true;
+    btn.textContent = 'তালিকায় ফিরে যাও'; btn.onclick = () => { drill = null; symRender(); };
+  } else {
+    const good = drill.pick === t; ask.classList.add(good ? 'ok' : 'bad');
+    ask.innerHTML = (good ? '<b>ঠিক ধরেছ।</b> ' : `<b>এটি ${SYM[drill.pick].nm} চিহ্ন।</b> সবুজ ঘেরা বোতলটি দেখো। `) + (last ? `মোট ঠিক: ${bn(drill.ok)}/${bn(DRILL.length)}।` : '');
+    byId('symInfo').hidden = false; byId('symInfo').innerHTML = info(t);
+    btn.textContent = last ? 'শেষ, তালিকায় ফেরো' : 'পরের প্রশ্ন';
+    btn.onclick = () => { if (last) drill = null; else { drill.n++; drill.pick = null; } symRender(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); };
   }
 }
 
-/* =========================================================================
-   PPE GEAR MANAGEMENT
-========================================================================= */
-const ppeItems = {
-  coat: false,
-  goggles: false,
-  gloves: false,
-  fume: false
+/* ---------- glassware ---------- */
+function beaker(x, y, w, h, lvl, col, extra = '') { // rim top-left at x,y; lvl = liquid height
+  const cx = x + w / 2, ry = Math.max(3.5, w * .075), b = y + h, t = b - lvl;
+  return `<ellipse cx="${cx + 3}" cy="${b + ry * .6}" rx="${w / 2 + 3}" ry="${ry}" fill="#35565a" opacity=".2"/>
+  ${lvl ? `<path d="M${x + 2.5} ${t}V${b - 5}Q${x + 2.5} ${b + ry * .45} ${cx} ${b + ry * .55}T${x + w - 2.5} ${b - 5}V${t}z" fill="${col}"/>${extra}<ellipse cx="${cx}" cy="${t}" rx="${w / 2 - 2.5}" ry="${ry * .85}" fill="#fff" fill-opacity=".45" stroke="#6f98a1" stroke-width="1"/>` : extra}
+  <path d="M${x} ${y}V${b - 6}Q${x} ${b + ry * .6} ${cx} ${b + ry * .75}T${x + w} ${b - 6}V${y}" fill="url(#gClear)" fill-opacity=".45" stroke="#5e8791" stroke-width="2"/>
+  <ellipse cx="${cx}" cy="${y}" rx="${w / 2 + 1}" ry="${ry}" fill="#fff" fill-opacity=".3" stroke="#5e8791" stroke-width="2"/>
+  <path d="M${x + 6} ${y + ry + 5}V${b - 9}" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".8"/>
+  <path d="${[.3, .48, .66, .84].map(k => `M${x + w - 5} ${(y + h * k).toFixed(1)}h-${k === .48 || k === .84 ? 11 : 7}`).join('')}" stroke="#5e8791" stroke-width="1.3"/>`;
+}
+const limb = (d, w, fill, line) => `<path d="${d}" fill="none" stroke="${line}" stroke-width="${w + 3.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+/* ---------- PPE tab ---------- */
+const GEAR = {
+  coat: { nm: 'অ্যাপ্রোন', part: 'শরীর ও পোশাক', why: 'ছিটা পড়লে পোশাক নষ্ট ও ত্বকে ক্ষত হতে পারে।' },
+  goggles: { nm: 'সেফটি গগলস', part: 'চোখ', why: 'ছিটা বা বাষ্প চোখে লাগতে পারে।' },
+  gloves: { nm: 'হ্যান্ড গ্লাভস', part: 'হাত', why: 'ত্বকে লেগে ক্ষতি করতে পারে।' },
+  mask: { nm: 'মাস্ক', part: 'শ্বাসতন্ত্র', why: 'বাষ্প শ্বাসের সঙ্গে শরীরে ঢুকতে পারে।' },
 };
-
-function togglePPE(item) {
-  ppeItems[item] = !ppeItems[item];
-  const card = document.getElementById('ppe-' + item);
-  if (ppeItems[item]) {
-    card.classList.add('equipped');
-  } else {
-    card.classList.remove('equipped');
-  }
-  updatePPEMeter();
+const ICON = {
+  coat: '<path d="M17 3l5 2 5-2 7 4 5 20-5 1.500-3-11 2 25H11l2-25-3 11L5 27l5-20z" fill="url(#gCoat)" stroke="#5f7f8b" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 13v29M17 3l5 10 5-10M14 28h5M25 28h5" fill="none" stroke="#5f7f8b" stroke-width="1.5"/>',
+  goggles: '<path d="M3 17q19-8 38 0" fill="none" stroke="#24424a" stroke-width="4"/><path d="M7 16h30q4 0 4 5v5q0 8-9 8h-4q-4 0-6-5-2 5-6 5h-4q-9 0-9-8v-5q0-5 4-5z" fill="#cdeef4" stroke="#1d6b70" stroke-width="2.6"/><path d="M11 21l5 0-6 8z" fill="#fff"/>',
+  gloves: '<path d="M14 40V29l-7-9q-1-3 2-3l5 5V8q0-3 2.500-3t2.500 3v9V6q0-3 2.500-3t2.500 3v11V7q0-3 2.500-3t2.500 3v12l0-8q0-2.500 2.300-2.500t2.300 2.500v17l-3 6v7z" fill="url(#gGlove)" stroke="#2c5f8f" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 35h17" stroke="#2c5f8f" stroke-width="1.5"/>',
+  mask: '<path d="M9 17Q1 15 3 24t9 7M35 17q8-2 6 7t-9 7" fill="none" stroke="#7ba5b1" stroke-width="2"/><path d="M8 16q14-8 28 0 1 14-14 20Q7 30 8 16z" fill="url(#gMask)" stroke="#4d8492" stroke-width="1.8"/><path d="M11 20q11-4 22 0M12 26q10-3 20 0" fill="none" stroke="#7fb0bc" stroke-width="1.4"/>',
+};
+const TASK = [
+  { nm: 'লঘু এসিড ও ক্ষার মেশানো (উত্তেজক)', sym: 'irritant', kind: 'clear', liq: '#9fd3ec', need: ['coat', 'goggles', 'gloves'], extra: 'বই অনুযায়ী উত্তেজক পদার্থে অ্যাপ্রোন, গ্লাভস ও গগলস লাগে।', opt: 'মাস্ক বাড়তি সুরক্ষা; গুঁড়া বা ডাস্ট উড়লে সেটিও পরতে হবে।' },
+  { nm: 'মিথানল ঢালা (বিষাক্ত)', sym: 'toxic', kind: 'amber', liq: '#dbeef3', need: ['coat', 'goggles', 'gloves', 'mask'], extra: 'বিষাক্ত পদার্থ ত্বক, শ্বাস ও ক্ষত, সব পথেই ঢুকতে পারে, তাই চারটিই লাগে।' },
+  { nm: 'টলুইন মাপা (স্বাস্থ্য ঝুঁকিপূর্ণ)', sym: 'health', kind: 'clear', liq: '#f0cc7a', need: ['coat', 'goggles', 'gloves', 'mask'], extra: 'এর বাষ্প দীর্ঘ মেয়াদে শ্বাসতন্ত্রের ক্ষতি করে, তাই মাস্কও লাগে।' },
+  { nm: 'ঘন এসিড ঢালা (ক্ষত সৃষ্টিকারী)', sym: 'corrosive', kind: 'clear', liq: '#d9e37c', need: ['coat', 'goggles', 'gloves', 'mask'], extra: 'তরল ত্বকে ক্ষত করে, আর বাষ্প শরীরের ভেতরের অঙ্গের ক্ষতি করে। কাজটি শিক্ষক করবেন, সম্ভব হলে ফিউম হুডে।' },
+];
+let task = 0, worn = new Set(), checked = false;
+const SL = '#8d5c37';
+const ARM_L = 'M93 116Q79 148 78 186', ARM_R = 'M163 116Q176 140 184 154Q200 162 216 163';
+function hand(x, y, rot, fill, line) { return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-8 -4Q-9 6 -6 13q1 5 4 5 2 0 2-3 1 4 4 3 2-1 1.500-4 3 2 4-1 1-6 0-13l3 3q3 1 3-2l-4-8z" fill="${fill}" stroke="${line}" stroke-width="1.7" stroke-linejoin="round"/><path d="M-2 15l-.500-6M3 14l-.500-5" stroke="${line}" stroke-width="1.1" fill="none"/></g>`; }
+function drawStudent() {
+  const T = TASK[task], has = k => worn.has(k), o = k => has(k) ? '' : ' class="off"';
+  const miss = k => checked && T.need.includes(k) && !has(k);
+  let h = `<rect width="360" height="318" fill="url(#gWall)"/><rect y="282" width="360" height="36" fill="#d3e0dc"/><path d="M0 282H360" stroke="#b7cbc5" stroke-width="1.5"/>
+  <g opacity=".75"><rect x="236" y="18" width="106" height="66" rx="3" fill="#eaf5f8" stroke="#aac5c9" stroke-width="3"/><path d="M289 18v66M236 50h106" stroke="#aac5c9" stroke-width="2.4"/><path d="M243 44l14-19M298 44l14-19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+  h += `<ellipse cx="128" cy="304" rx="58" ry="7" fill="#4a665f" opacity=".22"/>`;
+  // ponytail, neck
+  h += `<path d="M150 42q22 4 20 32-1 18-11 26-1-14-6-26z" fill="url(#gHair)" stroke="#1d120d" stroke-width="1.6"/>`;
+  // legs and shoes
+  h += `<path d="M98 176H158L155 292H133L128 208 123 292H101z" fill="url(#gTrouser)" stroke="#222f46" stroke-width="2" stroke-linejoin="round"/><path d="M99 302q-3-11 5-13h17q3 5 2 13zM132 302q-1-8 2-13h17q9 2 7 13z" fill="#2e2a2b" stroke="#171415" stroke-width="1.6"/><path d="M99 302h24M132 302h26" stroke="#8f8a8b" stroke-width="2.2"/>`;
+  h += `<path d="M118 84v22q10 9 20 0V84z" fill="#c08655" stroke="${SL}" stroke-width="1.6"/>`;
+  // arms (skin) and shirt
+  h += limb(ARM_L, 15, '#cf9464', SL) + limb(ARM_R, 15, '#cf9464', SL);
+  h += `<path d="M110 99q18 14 36 0 24 3 25 18l-10 12 0 60H95l0-60-10-12q1-15 25-18z" fill="url(#gShirt)" stroke="#4f7f9a" stroke-width="2" stroke-linejoin="round"/>`;
+  if (!has('coat')) h += limb('M94 115Q86 128 84 141', 21, '#a9d1e7', '#4f7f9a') + limb('M162 115Q170 129 175 138', 21, '#93c2dc', '#4f7f9a');
+  h += `<path d="M110 99l10 16 8-9 8 9 10-16q-18 12-36 0z" fill="#dff0f8" stroke="#4f7f9a" stroke-width="1.6" stroke-linejoin="round"/><path d="M128 108v80" stroke="#4f7f9a" stroke-width="1.2"/><g fill="#fff" stroke="#4f7f9a"><circle cx="128" cy="126" r="1.8"/><circle cx="128" cy="146" r="1.8"/><circle cx="128" cy="166" r="1.8"/></g>`;
+  h += hand(77, 192, 6, 'url(#gSkin)', SL) + hand(222, 163, -88, 'url(#gSkin)', SL);
+  h += '<g id="gearLayers">';
+  // coat
+  h += `<g${o('coat')}><path d="M108 98Q88 100 84 118L93 132 89 190 84 256Q128 266 172 256L167 190 163 132 172 118Q168 100 148 98L128 140z" fill="url(#gCoat)" stroke="#6b8a96" stroke-width="2" stroke-linejoin="round"/><path d="M128 140V261" stroke="#6b8a96" stroke-width="1.6"/><path d="M108 98l-6 16 9 4-3 5 20 17 20-17-3-5 9-4-6-16-20 42z" fill="#fff" stroke="#6b8a96" stroke-width="1.6" stroke-linejoin="round"/><path d="M96 186h22v23q-11 4-22 0zM138 186h22v23q-11 4-22 0z" fill="#f7fafb" stroke="#8ba5af" stroke-width="1.4"/><path d="M96 191h22M138 191h22" stroke="#8ba5af" stroke-width="1.1"/><path d="M101 218l-3 38M156 218l3 38" stroke="#bccdd4" stroke-width="1.8"/><g fill="#dfe9ed" stroke="#6b8a96"><circle cx="133" cy="154" r="2.3"/><circle cx="133" cy="178" r="2.3"/><circle cx="133" cy="202" r="2.3"/></g>` + limb('M95 116Q81 148 79 184', 22, '#f5f9fa', '#6b8a96') + limb('M162 116Q176 140 184 153Q200 161 211 162', 22, '#e6eef1', '#6b8a96') + `<path d="M68 183q11 4 22 0M209 151q4 11 1 22" fill="none" stroke="#6b8a96" stroke-width="1.5"/></g>`;
+  h += `<g${o('gloves')}><path d="M66 176q12 5 24 1l-3 19q-9 3-18 0zM203 151l19 4v17l-18 3q3-12-1-24z" fill="#4e8fcb" stroke="#2c5f8f" stroke-width="1.700" stroke-linejoin="round"/>${hand(77, 193, 6, 'url(#gGlove)', '#2c5f8f')}${hand(223, 163, -88, 'url(#gGlove)', '#2c5f8f')}</g></g>`;
+  // head
+  h += `<ellipse cx="97" cy="58" rx="5" ry="8" fill="#c98d5d" stroke="${SL}" stroke-width="1.6"/><ellipse cx="159" cy="58" rx="5" ry="8" fill="#b87d4f" stroke="${SL}" stroke-width="1.6"/>
+  <path d="M98 50Q97 20 128 20t30 30q1 24-9 36-9 11-21 11t-21-11Q97 74 98 50z" fill="url(#gSkin)" stroke="${SL}" stroke-width="2"/>
+  <path d="M96 56Q88 12 128 10q40 1 32 46-3-16-13-24-20 10-36 4-13 8-15 20z" fill="url(#gHair)" stroke="#1d120d" stroke-width="1.6" stroke-linejoin="round"/><path d="M106 26q9-10 24-10" fill="none" stroke="#8b6b58" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+  <path d="M108 47q6-4 12-1M137 46q6-3 12 1" fill="none" stroke="#352219" stroke-width="2.200" stroke-linecap="round"/>
+  <g><ellipse cx="115" cy="57" rx="5" ry="4.600" fill="#fff"/><ellipse cx="142" cy="57" rx="5" ry="4.600" fill="#fff"/><circle cx="116" cy="57" r="3.300" fill="#2b1a12"/><circle cx="143" cy="57" r="3.300" fill="#2b1a12"/><circle cx="114.800" cy="55.800" r="1.100" fill="#fff"/><circle cx="141.800" cy="55.800" r="1.100" fill="#fff"/><path d="M109 55q6-5 12 0M136 55q6-5 12 0" fill="none" stroke="#2b1a12" stroke-width="1.700" stroke-linecap="round"/></g>
+  <path d="M129 60l3 9q-2 3-6 1.500" fill="none" stroke="${SL}" stroke-width="1.600" stroke-linecap="round"/><path d="M119 79q9 7 18 0" fill="none" stroke="#8b3f36" stroke-width="2.200" stroke-linecap="round"/>`;
+  h += `<g${o('mask')}><path d="M106 71L97 60M105 82L98 66M151 71L159 60M151 82L158 66" stroke="#8fb7c2" stroke-width="1.700"/><path d="M104 70q10-3 24-9 14 6 24 9 2 14-6 21-8 8-18 8t-18-8q-8-7-6-21z" fill="url(#gMask)" stroke="#4d8492" stroke-width="1.800" stroke-linejoin="round"/><path d="M107 76q21-5 42 0M108 84q20-4 40 0" fill="none" stroke="#7fb0bc" stroke-width="1.400"/><path d="M121 65q7-4 14 0" fill="none" stroke="#5e98a6" stroke-width="2.200"/></g>`;
+  h += `<g${o('goggles')}><path d="M97 53l7 1M152 54l7-1" stroke="#24424a" stroke-width="7"/><path d="M106 45h44q6 0 6 7v7q0 10-11 10h-6q-7 0-11-7-4 7-11 7h-6q-11 0-11-10v-7q0-7 6-7z" fill="url(#gLens)" stroke="#1d6b70" stroke-width="3.200" stroke-linejoin="round"/><path d="M107 50l7 0-8 10zM138 50l6 0-8 11z" fill="#fff" opacity=".75"/></g>`;
+  // bench and its glassware (in front)
+  h += `<rect x="204" y="206" width="160" height="12" rx="2" fill="url(#gBench)" stroke="#78929a" stroke-width="1.600"/><path d="M212 218H362V290H212z" fill="#c2a57d"/><path d="M212 218H362V226H212z" fill="#7d613a" opacity=".3"/><path d="M222 232h60v48h-60zM292 232h66v48h-66z" fill="#d2b78f" stroke="#a48558" stroke-width="1.600"/><path d="M246 240h12M318 240h12" stroke="#7d613a" stroke-width="3" stroke-linecap="round"/>`;
+  h += beaker(218, 173, 44, 32, 15, T.liq);
+  h += `<path d="M235 189L227 150" stroke="#5e8791" stroke-width="5" stroke-linecap="round"/><path d="M235 189L227 150" stroke="#e8f6f9" stroke-width="2.600" stroke-linecap="round"/>`;
+  h += `<g transform="translate(310 205)">${bottle(T.kind, 0, 0, T.liq)}<rect x="-31" y="-69" width="62" height="61" rx="2.500" fill="#fffef8" stroke="#b9ad8c"/>${sign(T.sym, 0, -38.5, 29)}</g>`;
+  // warnings
+  const W = { goggles: ['M100 57H60', 128, 57, 34, 15, 8, 61, 'চোখ'], mask: ['M112 80L62 86', 128, 81, 17, 12, 8, 90, 'নাক-মুখ'], coat: ['M96 158H62', 128, 156, 36, 44, 8, 154, 'শরীর'], gloves: ['M66 200H56', 77, 200, 15, 16, 8, 204, 'হাত'] };
+  for (const k in W) if (miss(k)) { const w = W[k]; h += `<ellipse cx="${w[1]}" cy="${w[2]}" rx="${w[3]}" ry="${w[4]}" fill="#f59e0b" fill-opacity=".2" stroke="#b45309" stroke-width="2.400" stroke-dasharray="5 4"/>${k === 'gloves' ? '<ellipse cx="226" cy="163" rx="16" ry="14" fill="#f59e0b" fill-opacity=".2" stroke="#b45309" stroke-width="2.400" stroke-dasharray="5 4"/>' : ''}<path d="${w[0]}" stroke="#b45309" stroke-width="1.600"/><text x="${w[5]}" y="${w[6]}" font-size="13.500" font-weight="700" fill="#8a3d05">${w[7]}</text>`; }
+  byId('student').innerHTML = h;
 }
-
-function updatePPEMeter() {
-  const count = Object.values(ppeItems).filter(Boolean).length;
-  const pct = (count / 4) * 100;
-  const bar = document.getElementById('ppeBar');
-  bar.style.width = pct + '%';
-
-  const statusText = document.getElementById('ppeStatusText');
-  const advise = document.getElementById('ppeAdvise');
-
-  const bnNums = ['০', '১', '২', '৩', '৪'];
-
-  if (count === 0) {
-    statusText.textContent = `সুরক্ষা প্রস্তুতি: অরক্ষিত (${bnNums[count]}/৪)`;
-    advise.textContent = 'ল্যাবরেটরিতে কাজ শুরুর আগে অবশ্যই সবগুলো সরঞ্জাম নিশ্চিত করো।';
-  } else if (count < 4) {
-    statusText.textContent = `সুরক্ষা প্রস্তুতি: আংশিক সংরক্ষিত (${bnNums[count]}/৪)`;
-    advise.textContent = 'এখনো কিছু গুরুত্বপূর্ণ নিরাপত্তা গিয়ার বাকি রয়েছে। সম্পূর্ণ সুরক্ষার জন্য সবগুলো পরিধান করো।';
-  } else {
-    statusText.textContent = `সুরক্ষা প্রস্তুতি: পূর্ণাঙ্গ সুরক্ষিত (${bnNums[count]}/৪) 🛡️`;
-    advise.textContent = 'চমৎকার! আপনি এখন যেকোনো সাধারণ বা বিপজ্জনক রাসায়নিক নিয়ে নিরাপদভাবে কাজ করার জন্য প্রস্তুত।';
-  }
+function drawGear() {
+  byId('gear').innerHTML = Object.keys(GEAR).map(k => `<button data-k="${k}" aria-pressed="${worn.has(k)}"><svg viewBox="0 0 44 44" aria-hidden="true">${ICON[k]}</svg>${GEAR[k].nm}</button>`).join('');
+  byId('gear').querySelectorAll('button').forEach(b => b.onclick = () => { const k = b.dataset.k; worn.has(k) ? worn.delete(k) : worn.add(k); checked = false; b.setAttribute('aria-pressed', worn.has(k)); drawStudent(); ppeSay(); });
 }
+function ppeSay() {
+  const T = TASK[task], m = byId('ppeMsg'); m.className = 'msg';
+  if (!checked) { m.innerHTML = 'বোতলের চিহ্ন দেখো। শিক্ষার্থীকে যা যা পরানো দরকার বেছে নাও, তারপর যাচাই করো।'; return; }
+  const miss = T.need.filter(k => !worn.has(k));
+  if (miss.length) { m.classList.add('bad'); m.innerHTML = '<b>এখনো শুরু করা যাবে না।</b> খোলা আছে:<ul>' + miss.map(k => `<li><b>${GEAR[k].part}:</b> ${GEAR[k].why} লাগবে ${GEAR[k].nm}।</li>`).join('') + '</ul>'; }
+  else { m.classList.add('ok'); m.innerHTML = '<b>প্রস্তুতি ঠিক আছে।</b> ' + T.extra + (T.opt ? ' ' + T.opt : ''); }
+}
+byId('task').innerHTML = TASK.map((t, i) => `<option value="${i}">${t.nm}</option>`).join('');
+byId('task').onchange = e => { task = +e.target.value; checked = false; drawStudent(); ppeSay(); };
+byId('ppeGo').onclick = () => { checked = true; drawStudent(); ppeSay(); };
 
-// Initialization on load
-document.addEventListener('DOMContentLoaded', () => {
-  renderShelf();
-  renderInspectCard();
-  updatePPEMeter();
-  startSimLoop();
-});
+/* ---------- accident tab ---------- */
+const bench = '<rect width="360" height="230" fill="url(#gWall)"/><path d="M0 30H360M0 70H360M0 110H360M40 0V30M120 0V30M200 0V30M280 0V30M0 30V70M80 30V70M160 30V70M240 30V70M320 30V70M40 70V110M120 70V110M200 70V110M280 70V110M80 110V150M160 110V150M240 110V150M320 110V150" stroke="#cfe0dc" stroke-width="1.300"/><path d="M0 150H360V230H0z" fill="url(#gBench)"/><path d="M0 150H360" stroke="#eef5f6" stroke-width="2.500"/>';
+const rack = (x, y) => [['#e58a7b', 26], ['#8cc7e8', 34], ['#a9d39a', 20]].map(([c, l], i) => { const a = x - 34 + i * 26; return `<path d="M${a} ${y - 8 - l}h14v${l}q0 6-7 6t-7-6z" fill="${c}"/><path d="M${a} ${y - 66}V${y - 8}q0 7 7 7t7-7V${y - 66}" fill="url(#gClear)" fill-opacity=".5" stroke="#5e8791" stroke-width="1.600"/><ellipse cx="${a + 7}" cy="${y - 66}" rx="8.500" ry="2.300" fill="#eef8fa" stroke="#5e8791" stroke-width="1.500"/><path d="M${a + 3.5} ${y - 58}v44" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`; }).join('') + `<path d="M${x - 46} ${y - 46}h92v8h-92zM${x - 46} ${y - 2}h92v9h-92z" fill="#cfa26a" fill-opacity=".92" stroke="#845b2d" stroke-width="1.500"/><path d="M${x - 46} ${y - 46}h6V${y + 7}h-6zM${x + 40} ${y - 46}h6V${y + 7}h-6z" fill="#b98a52" stroke="#845b2d" stroke-width="1.500"/>`;
+const lab = (x, y, t, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="13.500" font-weight="600" fill="#12302c">${t}</text>`;
+const line = d => `<path d="${d}" fill="none" stroke="#4b635f" stroke-width="1.200"/>`;
+const bubbles = (cx, cy, w, n) => Array.from({ length: n }, (_, i) => { const x = cx - w / 2 + ((i * 37) % 100) / 100 * w, r = 2.4 + (i * 7 % 5) * .7; return `<circle class="bub" style="animation-delay:${-(i * .23).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy - (i * 5 % 11)}" r="${r.toFixed(1)}" fill="#fff" fill-opacity=".75" stroke="#6f98a1" stroke-width="1.100"/>`; }).join('');
+const spatter = (cx, cy, col) => [[-62, -46], [-44, -72], [-20, -86], [8, -92], [32, -80], [54, -58], [70, -34], [-74, -22]].map((d, i) => `<path class="jump" style="--dx:${d[0]}px;--dy:${d[1]}px;animation-delay:${-(i * .17).toFixed(2)}s" d="M${cx} ${cy - 6}q5 7 0 10-5-3 0-10z" fill="${col}" stroke="#8b8f2a" stroke-width="1"/>`).join('');
+const steam = (cx, cy) => [-16, 0, 16].map((d, i) => `<path d="M${cx + d} ${cy}q-7-10 0-20t0-20" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" opacity=".85"/><path d="M${cx + d} ${cy}q-7-10 0-20t0-20" fill="none" stroke="#9db7bd" stroke-width="1.200" stroke-linecap="round" opacity=".7"/>`).join('');
+const smallBottle = (x, y, rot, sym, liq, fallen, open) => `<g transform="translate(${x} ${y}) rotate(${rot})">${bottle('clear', 0, 0, fallen ? '#ffffff00' : liq, fallen || open).replace(/^<ellipse[^>]*>/, fallen ? '' : '$&')}<rect x="-31" y="-69" width="62" height="61" rx="2.500" fill="#fffef8" stroke="#b9ad8c"/>${sign(sym, 0, -38.5, 29)}</g>`;
+const puddle = (col, line) => `<path d="M112 196q-14-12 12-18 30-8 66-6 44-4 72 4 34 6 20 18-10 12-58 12-30 8-66 1-36 1-46-11z" fill="${col}" stroke="${line}" stroke-width="1.800"/><path d="M132 186q24-8 60-7" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".8"/>`;
+const flame = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="flick" d="M0 0C-13-2-12-20-6-31-3-38-2-46 1-56 5-44 10-36 12-24 14-8 9-1 0 0z" fill="url(#gFlameO)"/><path d="M0-2C-7-4-6-14-2-22 0-26 0-30 1-34 4-26 7-18 6-10 5-4 3-2 0-2z" fill="url(#gFlameI)"/></g>`;
+const burner = (x, on) => `<g transform="translate(${x} 0)"><ellipse cx="2" cy="196" rx="32" ry="6" fill="#35565a" opacity=".22"/><path d="M-28 193q0-9 16-11h24q16 2 16 11 0 4-28 4t-28-4z" fill="url(#gMetal)" stroke="#53616b" stroke-width="1.600"/><rect x="-7" y="124" width="14" height="60" fill="url(#gMetal)" stroke="#53616b" stroke-width="1.600"/><rect x="-10" y="158" width="20" height="13" rx="2" fill="#c08a3e" stroke="#7c5520" stroke-width="1.400"/><circle cx="0" cy="164.500" r="2.800" fill="#3c2a10"/><ellipse cx="0" cy="124" rx="7" ry="2.400" fill="#3f4a52"/><path d="M-10 178q-34 2-52 16" fill="none" stroke="#b46a4a" stroke-width="6" stroke-linecap="round"/>${on ? flame(0, 124, 1.05) : ''}</g>`;
+/* forearm and hand, palm down, reaching from the left */
+const arm = `<path d="M-6 92Q70 84 128 92l34 2q28-6 58 2 9 3 7 8-2 4-10 3l-22-1q30 4 44 9 7 4 5 8-3 5-11 3l-38-8q26 8 34 13 5 4 3 8-4 4-11 1l-34-13q16 9 20 13 4 5 0 8-4 2-10-1-18-10-32-13-12 8-32 4-20-6-34-4-50 4-111 2z" fill="url(#gSkin)" stroke="${SL}" stroke-width="2.200" stroke-linejoin="round"/><path d="M163 94q-10 6-20 6" fill="none" stroke="${SL}" stroke-width="1.500" stroke-linecap="round"/><path d="M-6 82Q30 76 52 80v62q-26 4-58 2z" fill="#a9d1e7" stroke="#4f7f9a" stroke-width="2"/><path d="M52 80q7 30 0 62" fill="none" stroke="#4f7f9a" stroke-width="3"/>`;
+const tap = on => `<path d="M118 0V16q0 12 12 12h34" fill="none" stroke="#53616b" stroke-width="16"/><path d="M118 0V16q0 12 12 12h34" fill="none" stroke="#c6d2d8" stroke-width="12.500"/><path d="M116 0V18q1 8 10 9" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><rect x="156" y="20" width="18" height="24" rx="3" fill="url(#gMetal)" stroke="#53616b" stroke-width="1.600"/>${on ? '<path d="M158 45h14l2 50q-9 5-18 0z" fill="#a9dcf0" fill-opacity=".85" stroke="#5aa7c5" stroke-width="1.200"/><path class="flow" d="M162 46v48M168 46v48" stroke="#fff" stroke-width="2.400"/>' : ''}`;
+
+const ACC = [
+  { nm: 'টেবিলে ঘন এসিড', q: 'বোতল কাত হয়ে টেবিলে ঘন এসিড পড়েছে। কী করবে?',
+    scene: c => bench + (c === 1
+      ? puddle('#eef3cf', '#9aa06a') + '<path d="M128 184q22-15 58-15 46 0 78 13 14 12-14 16-60 9-112 1-22-6-10-15z" fill="#fbfdfb" stroke="#b9c9c6" stroke-width="1.500"/>' + Array.from({ length: 26 }, (_, i) => `<circle cx="${134 + i * 49 % 136}" cy="${180 + i * 31 % 17}" r="${2 + i % 3}" fill="#fff" stroke="#a9bcb9" stroke-width=".900"/>`).join('') + bubbles(200, 176, 120, 13) + lab(200, 122, 'CO₂ বুদবুদ', 'middle') + line('M200 127V146') + '<g transform="translate(300 74) rotate(-38)"><rect x="-32" y="-30" width="64" height="56" rx="4" fill="#fff" stroke="#0f766e" stroke-width="2"/><rect x="-32" y="-15" width="64" height="25" fill="#0f766e"/><text y="2.500" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">NaHCO₃</text></g>' + Array.from({ length: 12 }, (_, i) => `<circle cx="${282 - i * 3.6 + i * 7 % 9}" cy="${100 + i * 5.6}" r="1.700" fill="#fff" stroke="#9fb3b0" stroke-width=".700"/>`).join('')
+      : c === 0
+        ? puddle('#dfe98f', '#93992f') + spatter(196, 180, '#e3ec8e') + steam(196, 160) + '<g transform="translate(312 48) rotate(-62)"><path d="M17 -11q15 0 14 12t-15 10" fill="none" stroke="#3f7f96" stroke-width="4.500"/><path d="M-17 -20H17L15 20Q0 24-15 20z" fill="#cfe3ea" stroke="#3f7f96" stroke-width="2"/><ellipse cy="-20" rx="17" ry="4" fill="#eaf6fa" stroke="#3f7f96" stroke-width="1.800"/></g><path d="M286 55q-46 18-72 115" fill="none" stroke="#8fcfe6" stroke-width="10" stroke-linecap="round" opacity=".85"/>' + lab(262, 40, 'পানি', 'end')
+        : puddle('#d9e37c', '#a5ab4e') + (c === 2 ? '<path d="M200 196q-20-4-24-14 4-12 24-14l40 2q14 6 12 16-4 12-20 12z" fill="#fff" stroke="#8fa3a6" stroke-width="1.700"/><path d="M190 178l40 4M188 186l44 4" stroke="#c6d2d4" stroke-width="1.500"/><g transform="translate(424 148) scale(-1 1)">' + arm.replace(/<path d="M-6 82[\s\S]*/, '') + '</g>' : ''))
+      + (c === null ? rack(292, 146) : '') + `<g transform="translate(228 -6)"><ellipse cx="98" cy="218" rx="12" ry="5" fill="#e4f1f4" stroke="#5e8791" stroke-width="1.600"/><path d="M89 210h18l-3 7H92z" fill="#cfe4e9" stroke="#5e8791" stroke-width="1.400"/></g><g transform="translate(${c === 2 ? 28 : 44} 190)">${smallBottle(0, 0, 80, 'corrosive', '', true)}</g>` + (c === null ? lab(212, 224, 'ঘন এসিড', 'middle') : ''),
+    opts: ['এক মগ পানি ঢেলে দেব', 'সরে এসে শিক্ষককে জানাব; সোডিয়াম বাইকার্বনেট ছিটানো হবে', 'কাপড় দিয়ে খালি হাতে মুছে ফেলব'], a: 1,
+    why: ['ঘন এসিডে পানি মিশলে তাপ হয়। পানি ফুটে এসিডের ফোঁটা চারদিকে ছিটকে আসতে পারে, এসিডও ছড়িয়ে পড়ে।', 'এসিড প্রশমিত হচ্ছে: <span class="eq">HCl + NaHCO₃ → NaCl + H₂O + CO₂</span>। বুদবুদ থামলে এসিড শেষ; তখন গ্লাভস পরে মুছে জায়গাটি পানি দিয়ে ধোয়া হয়।', 'কাপড় ভেদ করে এসিড হাতে লাগবে ও ক্ষত হবে। আগে প্রশমিত করতে হয়।'] },
+  { nm: 'হাতে এসিড', q: 'কাজ করতে গিয়ে হাতে এসিডের ছিটা লেগেছে। প্রথমে কী করবে?',
+    scene: c => '<rect width="360" height="230" fill="url(#gWall)"/><g opacity=".5" stroke="#c4d8d5" stroke-width="1.500"><path d="M0 50H360M0 100H360M60 0V50M150 0V50M240 0V50M330 0V50M20 50v50M290 50v50"/></g><path d="M70 176H350L326 230H94z" fill="#e9f1f3" stroke="#8aa4ab" stroke-width="2.200"/><path d="M70 176H350" stroke="#fff" stroke-width="4"/><ellipse cx="210" cy="216" rx="17" ry="4.500" fill="#93a9b0" stroke="#6f868e"/>' + tap(c === 0)
+      + arm + (c === 0 ? '<path d="M132 97q30-10 68 0 8 10 4 24l-6 74q-14 6-30 2l-8-60q-24-14-28-40z" fill="#a9dcf0" fill-opacity=".55" stroke="#5aa7c5" stroke-width="1.200"/><path class="flow" d="M176 104l4 88M190 110l-1 80M152 104l14 50" fill="none" stroke="#fff" stroke-width="2.600" opacity=".9"/>' : `<ellipse cx="150" cy="108" rx="20" ry="9" fill="#d8604a" opacity="${c === null ? .5 : .75}"/><g fill="#e3ec8e" stroke="#8b8f2a" stroke-width="1.200"><ellipse cx="145" cy="106" rx="6.500" ry="3.800"/><ellipse cx="160" cy="111" rx="4" ry="2.600"/></g>` + (c === 1 ? '<path d="M130 104q20-14 42 0 4 10-20 13-24 0-22-13z" fill="#fff" fill-opacity=".88" stroke="#8fa3a6" stroke-width="1.400"/>' : '') + (c === null ? line('M150 116L128 160') + lab(126, 172, 'এসিড লেগেছে', 'middle') : '')) + (c === 0 ? lab(196, 58, 'প্রচুর পানির ধারা') : ''),
+    opts: ['প্রচুর পানির ধারায় ধোব ও শিক্ষককে জানাব', 'ক্ষার মাখিয়ে এসিড প্রশমিত করব', 'কাজ শেষ করে পরে ধোব'], a: 0,
+    why: ['পানির ধারা এসিডকে দ্রুত সরিয়ে দেয়, তাপও নিয়ে যায়। অন্তত ১৫–২০ মিনিট ধোয়া ভালো; জ্বালা থাকলে চিকিৎসকের কাছে যেতে হবে।', 'ক্ষারও ত্বকের ক্ষতি করে, আর প্রশমনে তাপ তৈরি হয়। তাই ত্বকে ক্ষার নয়, পানির ধারা।', 'যত বেশি সময় এসিড লেগে থাকবে, ক্ষত তত গভীর হবে। সঙ্গে সঙ্গে ধুতে হবে।'] },
+  { nm: 'এসিড লঘু করা', q: 'শিক্ষক ঘন সালফিউরিক এসিড লঘু করবেন। কোনটি নিরাপদ?',
+    scene: c => { const Y = 196, tilt = (liq, x) => `<g transform="translate(${x} 62) rotate(62)">${beaker(-20, -26, 40, 50, 0, liq).replace(/^<ellipse[^>]*>/, '')}<path d="M18.500 -25L-6 22Q8 25 18.500 20z" fill="${liq}" opacity=".9"/></g>`;
+      const main = (col, ex) => beaker(130, 98, 104, 96, 66, col, ex);
+      if (c === 0) return bench + main('#cfe6d9', '<path d="M176 128q-10 24 6 34t-8 28" fill="none" stroke="#dbe58c" stroke-width="7" stroke-linecap="round" opacity=".75"/>') + '<path d="M196 192L222 66" stroke="#5e8791" stroke-width="6" stroke-linecap="round"/><path d="M196 192L222 66" stroke="#eef9fb" stroke-width="3" stroke-linecap="round"/>' + tilt('#e3ec8e', 128) + '<path d="M160 67Q173 74 174 128" fill="none" stroke="#d5df72" stroke-width="3.500" stroke-linecap="round"/>' + lab(16, 40, 'অল্প অল্প এসিড') + line('M66 46L104 58') + lab(252, 176, 'বেশি পানি') + line('M250 172H230') + lab(236, 64, 'কাচের রড');
+      if (c === 1) return bench + main('#e3ec8e', '<path d="M133 128v9q48 9 98 0v-9z" fill="#bfe6f3"/>' + bubbles(182, 134, 70, 12)) + steam(182, 100) + spatter(182, 124, '#e3ec8e') + tilt('#bfe6f3', 128) + '<path d="M160 67Q173 74 174 126" fill="none" stroke="#8fcfe6" stroke-width="4.500" stroke-linecap="round"/>' + lab(16, 40, 'পানি') + line('M46 42L104 58') + lab(252, 138, 'ফুটন্ত পানি') + line('M250 134H226') + lab(252, 176, 'ঘন এসিড') + line('M250 172H230');
+      if (c === 2) return bench + main('#d6e7ae', bubbles(182, 150, 80, 14)) + steam(182, 100) + spatter(182, 124, '#e3ec8e') + tilt('#e3ec8e', 128) + '<path d="M160 67Q173 74 174 126" fill="none" stroke="#d5df72" stroke-width="5" stroke-linecap="round"/><g transform="translate(364 0) scale(-1 1)">' + tilt('#bfe6f3', 128) + '<path d="M160 67Q173 74 174 126" fill="none" stroke="#8fcfe6" stroke-width="5" stroke-linecap="round"/></g>' + lab(44, 48, 'এসিড') + line('M78 46L100 56') + lab(300, 48, 'পানি') + line('M296 46L266 56') + lab(252, 162, 'ফুটে ওঠা মিশ্রণ') + line('M250 158H230');
+      return bench + beaker(54, 116, 84, 80, 56, '#bfe6f3') + beaker(222, 116, 84, 80, 30, '#e3ec8e') + lab(96, 104, 'পানি', 'middle') + lab(264, 104, 'ঘন H₂SO₄', 'middle') + '<path d="M160 148h38m-7-6 8 6-8 6M198 172h-38m7-6-8 6 8 6" fill="none" stroke="#0f766e" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>'; },
+    opts: ['পানিতে ধীরে ধীরে এসিড ঢেলে নাড়া', 'এসিডের ওপর পানি ঢেলে দেওয়া', 'দুটি একবারে একসঙ্গে ঢেলে দেওয়া'], a: 0,
+    why: ['মেশার সময় প্রচুর তাপ হয়। বেশি পানি ও নাড়ার ফলে তাপ ছড়িয়ে যায়, তাই পানি ফুটে ওঠে না।', 'পানি এসিডের চেয়ে হালকা, তাই ওপরে থাকে। দুইয়ের মাঝে তাপ জমে পানি ফুটে এসিডসহ ছিটকে আসে।', 'একবারে সব তাপ তৈরি হয়ে মিশ্রণ ফুটে উঠতে পারে। অল্প অল্প করে মেশাতে হবে।'] },
+  { nm: 'আগুনের পাশে দাহ্য', q: 'জ্বলন্ত বার্নারের পাশেই অ্যালকোহলের বোতল রাখা। কী করবে?',
+    scene: c => bench + burner(110, c !== 0) + smallBottle(c === 0 ? 312 : 196, 200, 0, 'flammable', '#d8eef3', false, c === 1)
+      + (c === 0 ? '<path d="M160 188h104m-9-7 10 7-10 7" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + lab(150, 116, 'আগুন নেভানো') + line('M148 114L122 122') : '<path d="M150 82q12-6 22 0t22 0" fill="none" stroke="#e08a2c" stroke-width="2.600" stroke-linecap="round" opacity=".8"/><path d="M146 98q12-6 22 0" fill="none" stroke="#e08a2c" stroke-width="2.600" stroke-linecap="round" opacity=".8"/>' + lab(246, 98, 'অ্যালকোহল') + line('M264 104L234 140') + (c === null ? '' : lab(150, 66, c === 1 ? 'দাহ্য বাষ্প' : 'তাপ পৌঁছাচ্ছে'))),
+    opts: ['বার্নার নিভিয়ে বোতলটি দূরে সরাব', 'বোতলের মুখ খুলে রাখব, যাতে বাষ্প বেরিয়ে যায়', 'কিছুই করব না, বোতলে তো আগুন লাগেনি'], a: 0,
+    why: ['দাহ্য পদার্থে দ্রুত আগুন ধরে। তাই তাপ ও আগুন থেকে সব সময় দূরে রাখতে হয়।', 'অ্যালকোহলের বাষ্পও দাহ্য। মুখ খুললে বাষ্প শিখা পর্যন্ত পৌঁছে আগুন ধরে যেতে পারে।', 'তাপে বোতলের ভেতর বাষ্প বাড়ে এবং আগুন লাগার ঝুঁকি তৈরি হয়। আগেই সরানো দরকার।'] },
+];
+let acc = 0, accC = null;
+function accRender() {
+  const A = ACC[acc];
+  byId('accPick').innerHTML = ACC.map((a, i) => `<button class="btn" aria-pressed="${i === acc}">${a.nm}</button>`).join('');
+  [...byId('accPick').children].forEach((b, i) => b.onclick = () => { acc = i; accC = null; accRender(); });
+  byId('scene').innerHTML = A.scene(accC); byId('scene').setAttribute('aria-label', A.q);
+  byId('accQ').textContent = A.q;
+  byId('accOpts').innerHTML = A.opts.map((o, i) => `<button class="opt${accC === i ? (i === A.a ? ' ok' : ' bad') : ''}">${o}</button>`).join('');
+  [...byId('accOpts').children].forEach((b, i) => b.onclick = () => { accC = i; accRender(); });
+  const m = byId('accMsg'); m.hidden = accC === null;
+  if (accC !== null) { m.className = 'msg ' + (accC === A.a ? 'ok' : 'bad'); m.innerHTML = `<b>${accC === A.a ? 'ঠিক সিদ্ধান্ত।' : 'এতে বিপদ বাড়ে।'}</b> ${A.why[accC]}${accC === A.a ? '' : ' অন্য উপায় বেছে দেখো।'}`; }
+}
+symRender(); drawGear(); drawStudent(); ppeSay(); accRender();
+renderQuiz(); fromHash();
 </script>
-</body>
-</html>
+</body></html>

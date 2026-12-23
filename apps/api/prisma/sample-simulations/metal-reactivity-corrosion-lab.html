@@ -1,1618 +1,677 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ধাতুর সক্রিয়তা ও মরিচা পরীক্ষণ ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #64748b;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #f0f9ff;
-      --pori-blue-border: #bae6fd;
-      --pori-blue-ink: #0369a1;
-      --pori-radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hind Siliguri", sans-serif;
-      line-height: 1.6;
-      padding: 16px;
-    }
-
-    .lab-app {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: var(--pori-radius);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      overflow: hidden;
-    }
-
-    .lab-header {
-      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
-      color: #fff;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .lab-header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lab-header h1 .badge {
-      font-size: 11px;
-      background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .lab-header p {
-      font-size: 13px;
-      opacity: 0.9;
-      margin-top: 4px;
-    }
-
-    .nav-tabs {
-      display: flex;
-      background: #f1f5f9;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding: 6px 12px 0;
-      gap: 8px;
-      overflow-x: auto;
-    }
-
-    .nav-tab-btn {
-      padding: 10px 18px;
-      border: 1px solid transparent;
-      border-bottom: none;
-      background: transparent;
-      border-radius: 10px 10px 0 0;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--pori-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .nav-tab-btn:hover {
-      color: var(--pori-accent);
-      background: rgba(255,255,255,0.6);
-    }
-
-    .nav-tab-btn.active {
-      background: var(--pori-surface);
-      color: var(--pori-accent);
-      border-color: var(--pori-border-soft);
-      box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
-    }
-
-    .tab-content {
-      display: none;
-      padding: 24px;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    /* GRID LAYOUT FOR SIMULATOR */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 24px;
-    }
-
-    @media (max-width: 860px) {
-      .sim-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* CONTROLS PANEL */
-    .panel {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .panel-title {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--pori-muted);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .control-group {
-      margin-bottom: 16px;
-    }
-
-    .control-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-
-    .metal-selector {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .metal-btn {
-      padding: 8px 4px;
-      border: 1px solid var(--pori-border);
-      background: #fff;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--pori-heading);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-
-    .metal-btn sub { font-size: 10px; color: var(--pori-muted); }
-
-    .metal-btn:hover {
-      border-color: var(--pori-accent);
-      background: var(--pori-accent-soft);
-    }
-
-    .metal-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.3);
-    }
-    .metal-btn.active sub { color: rgba(255,255,255,0.8); }
-
-    .liquid-selector {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .liquid-btn {
-      padding: 8px 12px;
-      border: 1px solid var(--pori-border);
-      background: #fff;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .liquid-btn:hover {
-      border-color: var(--pori-accent);
-      background: var(--pori-accent-soft);
-    }
-
-    .liquid-btn.active {
-      background: var(--pori-accent-soft);
-      border-color: var(--pori-accent);
-      color: var(--pori-accent-ink);
-      font-weight: 700;
-    }
-
-    .action-btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s;
-    }
-
-    .btn-primary {
-      background: var(--pori-accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: #115e59; }
-
-    .btn-warning {
-      background: #f59e0b;
-      color: #fff;
-    }
-    .btn-warning:hover { background: #d97706; }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--pori-heading);
-    }
-    .btn-secondary:hover { background: #cbd5e1; }
-
-    /* STAGE DISPLAY */
-    .stage-container {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .canvas-card {
-      background: #111827;
-      border-radius: 16px;
-      position: relative;
-      overflow: hidden;
-      min-height: 380px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
-    }
-
-    #reactivityCanvas {
-      width: 100%;
-      height: 380px;
-      display: block;
-    }
-
-    .stage-overlay {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      color: #fff;
-      font-size: 12px;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(4px);
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.1);
-      display: flex;
-      gap: 16px;
-    }
-
-    .stage-overlay span {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .info-card {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .equation-box {
-      background: #0f172a;
-      color: #38bdf8;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 15px;
-      text-align: center;
-      margin-bottom: 12px;
-      overflow-x: auto;
-      border: 1px solid #1e293b;
-    }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .metric-pill {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 10px;
-      padding: 8px 12px;
-      text-align: center;
-    }
-
-    .metric-pill small {
-      font-size: 11px;
-      color: var(--pori-muted);
-      display: block;
-    }
-
-    .metric-pill strong {
-      font-size: 16px;
-      color: var(--pori-heading);
-    }
-
-    /* RUST CHAMBER TAB STYLES */
-    .rust-chamber {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .timeline-slider-card {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 16px 20px;
-    }
-
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .timeline-header h3 {
-      font-size: 15px;
-      color: var(--pori-heading);
-    }
-
-    .slider-range {
-      width: 100%;
-      height: 8px;
-      accent-color: #d97706;
-      cursor: pointer;
-    }
-
-    .tubes-canvas-wrap {
-      background: #0f172a;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
-    }
-
-    #rustCanvas {
-      width: 100%;
-      height: 380px;
-      display: block;
-    }
-
-    .tube-legend-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .legend-card {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-    }
-
-    .legend-card.rusting {
-      border-left: 4px solid #ef4444;
-      background: #fef2f2;
-    }
-
-    .legend-card.safe {
-      border-left: 4px solid #10b981;
-      background: #f0fdf4;
-    }
-
-    .legend-card strong {
-      display: block;
-      color: var(--pori-heading);
-      margin-bottom: 2px;
-    }
-
-    .legend-card p {
-      color: var(--pori-muted);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    /* ALLOY TAB STYLES */
-    .alloy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .alloy-card {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 16px;
-      transition: all 0.2s;
-    }
-
-    .alloy-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-      border-color: var(--pori-accent);
-    }
-
-    .alloy-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--pori-border-soft);
-    }
-
-    .alloy-header h3 {
-      font-size: 16px;
-      color: var(--pori-heading);
-    }
-
-    .alloy-formula-badge {
-      font-size: 11px;
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .alloy-composition {
-      display: flex;
-      height: 14px;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-
-    .alloy-prop-list {
-      font-size: 13px;
-      color: var(--pori-muted);
-      list-style: none;
-    }
-
-    .alloy-prop-list li {
-      margin-bottom: 4px;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-
-    .alloy-prop-list li::before {
-      content: "•";
-      color: var(--pori-accent);
-      font-weight: bold;
-    }
-
-    /* QUIZ TAB */
-    .quiz-container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .quiz-item {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .quiz-stem {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 12px;
-    }
-
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .quiz-opt {
-      padding: 10px 14px;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      background: #fff;
-      font-size: 13px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-    }
-
-    .quiz-opt:hover {
-      background: #f8fafc;
-      border-color: var(--pori-accent);
-    }
-
-    .quiz-opt.correct {
-      background: #ecfdf5 !important;
-      border-color: #10b981 !important;
-      color: #065f46 !important;
-      font-weight: 700;
-    }
-
-    .quiz-opt.wrong {
-      background: #fef2f2 !important;
-      border-color: #ef4444 !important;
-      color: #991b1b !important;
-    }
-
-    .quiz-feedback {
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      display: none;
-      line-height: 1.5;
-    }
-
-    .quiz-feedback.show { display: block; }
-    .quiz-feedback.correct-fb { background: #d1fae5; color: #065f46; }
-    .quiz-feedback.wrong-fb { background: #fee2e2; color: #991b1b; }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ধাতুর সক্রিয়তা ও ক্ষয় ল্যাব</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stage{position:relative;background:linear-gradient(#f3f9fb,#e4eff2)}
+.stage svg{touch-action:manipulation}
+.stage text{font-family:inherit;font-size:13.5px;fill:#23423d}
+.stage .t2{fill:#4b635f}.stage .tb{font-weight:700}
+.stage .ion{font-size:12.6px;font-weight:700}
+.stage .w{fill:#fff}
+.ld{stroke:#6d8783;stroke-width:1;fill:none}
+.pane{padding:10px 12px}
+.pane .row+.row,.pane .seg+.seg{margin-top:8px}
+.seg{display:flex;gap:6px}.seg .btn{flex:1 1 0;padding:8px 4px;min-width:0}
+.ask{margin:8px 0 6px;font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.strip .btn{padding:4px 2px;min-width:0;font-size:15px}
+.strip .hh{display:flex;align-items:center;justify-content:center;border:1px dashed #9bb5b0;border-radius:10px;color:var(--mut);font-weight:700;font-size:15px}
+.arr{display:flex;justify-content:space-between;margin-top:6px}
+.meter{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;font-size:13.5px;margin-top:8px}
+.meter i{display:block;height:12px;border-radius:6px;background:#dbe7e4;overflow:hidden}
+.meter i b{display:block;height:100%;border-radius:6px;width:0;background:#0f766e;transition:width .4s}
+.sub{display:none}.sub.on{display:block}
+.hit{cursor:pointer}
+.note.ok{background:var(--ok-l)}.note.bad{background:var(--bad-l)}
+.note .eq{display:block;margin-top:4px}
+@keyframes flick{0%,100%{transform:scale(1,1)}30%{transform:scale(.95,1.06)}60%{transform:scale(1.04,.95)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite}
+.ev{display:block;height:5px;border-radius:3px;margin:3px 6px 0;background:transparent;overflow:hidden}.ev.on{background:#c7d8d4}.ev b{display:block;height:100%;background:#d9822b}
+.btn:disabled{cursor:default}
+</style>
 </head>
-<body>
-
-<div class="lab-app">
-  <!-- HEADER -->
-  <header class="lab-header">
-    <div>
-      <h1>ধাতুর সক্রিয়তা ও মরিচা পরীক্ষণ ল্যাব <span class="badge">SSC রসায়ন · অধ্যায় ১০</span></h1>
-      <p>ধাতুর সক্রিয়তা ক্রম, হাইড্রোজেন গ্যাস উৎপাদন, মরিচার তড়িৎ-রাসায়নিক প্রক্রিয়া ও সংকর ধাতু সিমুলেশন</p>
-    </div>
-  </header>
-
-  <!-- NAVIGATION TABS -->
-  <nav class="nav-tabs">
-    <button class="nav-tab-btn active" onclick="switchTab('reactivity')">
-      🧪 সক্রিয়তা ও $H_2$ গ্যাস ল্যাব
-    </button>
-    <button class="nav-tab-btn" onclick="switchTab('rusting')">
-      🔩 মরিচা ও ক্ষয়রোধ চেম্বার
-    </button>
-    <button class="nav-tab-btn" onclick="switchTab('alloys')">
-      🏆 সংকর ধাতু গ্যালারি
-    </button>
-    <button class="nav-tab-btn" onclick="switchTab('quiz')">
-      📝 ইন্টারেক্টিভ কুইজ
-    </button>
-  </nav>
-
-  <!-- TAB 1: REACTIVITY SERIES LAB -->
-  <div id="tab-reactivity" class="tab-content active">
-    <div class="sim-grid">
-      <!-- CONTROLS PANEL -->
-      <aside class="panel">
-        <div class="panel-title">🔬 ধাতু নির্বাচন (সক্রিয়তা ক্রম)</div>
-        <div class="control-group">
-          <label>ধাতুর টুকরা নির্বাচন করো:</label>
-          <div class="metal-selector" id="metalSelector">
-            <button class="metal-btn active" data-metal="K">K<sub>পটাসিয়াম</sub></button>
-            <button class="metal-btn" data-metal="Na">Na<sub>সোডিয়াম</sub></button>
-            <button class="metal-btn" data-metal="Ca">Ca<sub>ক্যালসিয়াম</sub></button>
-            <button class="metal-btn" data-metal="Mg">Mg<sub>ম্যাগনেসিয়াম</sub></button>
-            <button class="metal-btn" data-metal="Al">Al<sub>অ্যালুমিনিয়াম</sub></button>
-            <button class="metal-btn" data-metal="Zn">Zn<sub>জিংক</sub></button>
-            <button class="metal-btn" data-metal="Fe">Fe<sub>লোহা</sub></button>
-            <button class="metal-btn" data-metal="Cu">Cu<sub>কপার</sub></button>
-          </div>
-        </div>
-
-        <div class="panel-title" style="margin-top: 18px;">💧 বিকারক দ্রবণ</div>
-        <div class="control-group">
-          <label>তরল মাধ্যম পছন্দ করো:</label>
-          <div class="liquid-selector" id="liquidSelector">
-            <button class="liquid-btn active" data-liquid="cold_water">
-              <span>শীতল পানি ($H_2O$, 25°C)</span>
-              <small>Cold Water</small>
-            </button>
-            <button class="liquid-btn" data-liquid="steam">
-              <span>ফুটন্ত পানি / বাষ্প (100°C)</span>
-              <small>Steam</small>
-            </button>
-            <button class="liquid-btn" data-liquid="dil_hcl">
-              <span>লঘু হাইড্রোক্লোরিক অ্যাসিড ($2M\ HCl$)</span>
-              <small>Dil. HCl</small>
-            </button>
-            <button class="liquid-btn" data-liquid="dil_h2so4">
-              <span>লঘু সালফিউরিক অ্যাসিড ($1M\ H_2SO_4$)</span>
-              <small>Dil. H₂SO₄</small>
-            </button>
-          </div>
-        </div>
-
-        <div class="action-btn-row">
-          <button class="btn btn-primary" id="btnDropMetal" onclick="dropMetal()">
-            🔽 ধাতু যোগ করো
-          </button>
-          <button class="btn btn-secondary" onclick="resetReactivity()">
-            🔄 রিসেট
-          </button>
-        </div>
-
-        <div style="margin-top: 14px;">
-          <button class="btn btn-warning" id="btnPopTest" onclick="doPopTest()" style="width: 100%;" disabled>
-            🔥 পপ-শব্দ টেস্ট (Pop Sound Test)
-          </button>
-          <small style="display:block; text-align:center; color:var(--pori-muted); font-size:11px; margin-top:4px;">
-            গ্যাস সিরিঞ্জে পর্যাপ্ত $H_2$ জমা হলে সক্রিয় হবে
-          </small>
-        </div>
-
-        <div style="margin-top: 16px; background:#fff; border:1px solid var(--pori-border-soft); border-radius:10px; padding:10px; font-size:12px; color:var(--pori-muted);">
-          <strong style="color:var(--pori-heading);">💡 সক্রিয়তার ছন্দ:</strong><br>
-          "কে না ক্যা মেগাইভার এল যেন ফিরে পাবে হায় কুলাঙ্গার হাজি আজ পেটাবে আমায়"<br>
-          (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Pt > Au)
-        </div>
-      </aside>
-
-      <!-- SIMULATION STAGE -->
-      <section class="stage-container">
-        <div class="canvas-card">
-          <canvas id="reactivityCanvas" width="700" height="380"></canvas>
-          <div class="stage-overlay">
-            <span>🌡️ তাপমাত্রা: <strong id="dispTemp">25.0 °C</strong></span>
-            <span>💨 $H_2$ গ্যাস: <strong id="dispGasVol">0.0 mL</strong></span>
-            <span>⚡ বিক্রিয়ার তীব্রতা: <strong id="dispRate">শান্ত</strong></span>
-          </div>
-        </div>
-
-        <div class="info-card">
-          <div class="panel-title" style="margin-bottom:8px;">📝 রাসায়নিক সমীকরণ ও পরিলক্ষিত পরিবর্তন</div>
-          <div class="equation-box" id="dispEquation">
-            2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)↑
-          </div>
-          <div class="metrics-row">
-            <div class="metric-pill">
-              <small>ধাতব পরমাণুর ইলেকট্রন ত্যাগ</small>
-              <strong id="dispOxidation">M → Mⁿ⁺ + ne⁻</strong>
-            </div>
-            <div class="metric-pill">
-              <small>হাইড্রোজেন আয়ন বিজারণ</small>
-              <strong>2H⁺ + 2e⁻ → H₂(g)</strong>
-            </div>
-            <div class="metric-pill">
-              <small>দ্রবণের প্রকৃতি</small>
-              <strong id="dispSolutionNature">ক্ষারীয় (pH > 7)</strong>
-            </div>
-          </div>
-          <p id="dispObservation" style="font-size:13px; color:var(--pori-muted); margin-top:12px; line-height:1.5;">
-            পর্যবেক্ষণ: সোডিয়াম শীতল পানির উপর রূপালি গোলকের মতো তীব্র বেগে ঘুরে বেড়ায়, হিসহিস শব্দ করে হলুদ শিখাসহ জ্বলে এবং দ্রুত হাইড্রোজেন গ্যাস উৎপন্ন করে।
-          </p>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- TAB 2: RUSTING CHAMBER TAB -->
-  <div id="tab-rusting" class="tab-content">
-    <div class="rust-chamber">
-      <div class="timeline-slider-card">
-        <div class="timeline-header">
-          <div>
-            <h3>🔩 মরিচা পর্যবেক্ষণ চেম্বার (দিন ভিত্তিক তুলনামূলক পরীক্ষা)</h3>
-            <p style="font-size:13px; color:var(--pori-muted);">টাইম-ল্যাপস স্লাইডার ঘুরিয়ে ১ থেকে ৩০ দিনের মরিচা পড়ার হার পর্যবেক্ষণ করো</p>
-          </div>
-          <div style="font-size:18px; font-weight:800; color:#d97706; background:#fffbeb; padding:6px 14px; border-radius:10px; border:1px solid #fcd34d;">
-            দিন: <span id="dispRustDay">0</span> / 30
-          </div>
-        </div>
-        <input type="range" min="0" max="30" value="0" class="slider-range" id="rustSlider" oninput="updateRustDay(this.value)">
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--pori-muted); margin-top:4px;">
-          <span>দিন ০ (শুরু)</span>
-          <span>দিন ৭ (১ সপ্তাহ)</span>
-          <span>দিন ১৫ (অর্ধেক)</span>
-          <span>দিন ৩০ (১ মাস)</span>
-        </div>
-      </div>
-
-      <div class="tubes-canvas-wrap">
-        <canvas id="rustCanvas" width="1050" height="380"></canvas>
-      </div>
-
-      <div class="tube-legend-grid">
-        <div class="legend-card rusting">
-          <strong>টিউব ১: মুক্ত বাতাস + সাধারণ পানি</strong>
-          <p>অক্সিজেন ও পানি উভয়ের উপস্থিতিতে প্রচুর লালচে বাদামি মরিচা ($Fe_2O_3 \cdot xH_2O$) জমে।</p>
-        </div>
-        <div class="legend-card safe">
-          <strong>টিউব ২: শুষ্ক বাতাস (Anhydrous CaCl₂)</strong>
-          <p>পানি বা আর্দ্রতা না থাকায় কোনো মরিচা পড়ে না। লোহা সম্পূর্ণ অক্ষত থাকে।</p>
-        </div>
-        <div class="legend-card safe">
-          <strong>টিউব ৩: ফুটানো পানি + তেলের স্তর</strong>
-          <p>ফুটানোর ফলে দ্রবীভূত অক্সিজেন দূর হয় ও তেলের স্তর বাতাস রোধ করে। মরিচা পড়ে না।</p>
-        </div>
-        <div class="legend-card safe">
-          <strong>টিউব ৪: রং করা পেরেক</strong>
-          <p>রং (Paint) লোহার উপরিভাগে অভেদ্য বাধা সৃষ্টি করায় পানি বা বাতাস লোহায় পৌঁছায় না।</p>
-        </div>
-        <div class="legend-card safe">
-          <strong>টিউব ৫: গ্যালভানাইজড লোহা (Zn প্রলেপ)</strong>
-          <p>দস্তা (Zn) লোহার চেয়ে অধিক সক্রিয় হওয়ায় নিজে ক্ষয়ে গিয়ে লোহাকে সুরক্ষিত রাখে (Sacrificial protection)।</p>
-        </div>
-        <div class="legend-card rusting">
-          <strong>টিউব ৬: লবণাক্ত পানি (3.5% NaCl)</strong>
-          <p>লবণের আয়ন তড়িৎ-পরিবাহিতা বাড়িয়ে মরিচা গঠন প্রক্রিয়াকে বহুগুণ দ্রুত ত্বরান্বিত করে!</p>
-        </div>
-      </div>
-
-      <div class="info-card" style="margin-top:14px;">
-        <div class="panel-title">⚡ মরিচার তড়িৎ-রাসায়নিক প্রক্রিয়া (Electrochemical Rusting Mechanism)</div>
-        <div class="equation-box" style="margin-bottom:8px;">
-          4Fe(s) + 3O₂(g) + 2xH₂O(l) → 2(Fe₂O₃ · xH₂O)(s) [হাইড্রেটেড ফেরিক অক্সাইড / মরিচা]
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:12px; font-size:13px; color:var(--pori-muted);">
-          <div><strong>অ্যানোড বিক্রিয়া (জারণ):</strong> $Fe(s) \to Fe^{2+}(aq) + 2e^-$</div>
-          <div><strong>ক্যাথোড বিক্রিয়া (বিজারণ):</strong> $O_2(g) + 2H_2O(l) + 4e^- \to 4OH^-(aq)$</div>
-          <div><strong>অবক্ষেপণ:</strong> $Fe^{2+} + 2OH^- \to Fe(OH)_2 \xrightarrow{O_2, H_2O} Fe_2O_3 \cdot xH_2O$</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: ALLOYS GALLERY -->
-  <div id="tab-alloys" class="tab-content">
-    <div style="margin-bottom:16px;">
-      <h2 style="font-size:18px; color:var(--pori-heading);">🏆 বহুল ব্যবহৃত সংকর ধাতু (Alloys) ও উপাদান সংযুক্তি</h2>
-      <p style="font-size:13px; color:var(--pori-muted);">দুই বা ততোধিক ধাতুর সমসত্ত্ব কঠিন দ্রবণকে সংকর ধাতু বলে। বিশুদ্ধ ধাতুর চেয়ে সংকর ধাতু অধিক মজবুত, ক্ষয়-প্রতিরোধী ও টেকসই।</p>
-    </div>
-
-    <div class="alloy-grid">
-      <!-- STEEL -->
-      <div class="alloy-card">
-        <div class="alloy-header">
-          <h3>ইস্পাত / স্টিল (Steel)</h3>
-          <span class="alloy-formula-badge">Fe + C</span>
-        </div>
-        <div class="alloy-composition">
-          <div style="width: 99%; background: #475569;" title="Fe 99%"></div>
-          <div style="width: 1%; background: #0f172a;" title="C 1%"></div>
-        </div>
-        <div style="font-size:12px; color:var(--pori-muted); display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>লোহা (Fe): ৯৯%</span>
-          <span>কার্বন (C): ১%</span>
-        </div>
-        <ul class="alloy-prop-list">
-          <li>বিশুদ্ধ লোহার চেয়ে বহুগুণ শক্ত ও টান সহনশীল</li>
-          <li>ভবন নির্মাণ, রেললাইন, জাহাজের কাঠামো ও যন্ত্রাংশ তৈরিতে প্রধান উপকরণ</li>
-        </ul>
-      </div>
-
-      <!-- STAINLESS STEEL -->
-      <div class="alloy-card">
-        <div class="alloy-header">
-          <h3>স্টেইনলেস স্টিল (Stainless Steel)</h3>
-          <span class="alloy-formula-badge">Fe + Cr + Ni + C</span>
-        </div>
-        <div class="alloy-composition">
-          <div style="width: 74%; background: #64748b;" title="Fe 74%"></div>
-          <div style="width: 18%; background: #0284c7;" title="Cr 18%"></div>
-          <div style="width: 8%; background: #10b981;" title="Ni 8%"></div>
-        </div>
-        <div style="font-size:12px; color:var(--pori-muted); display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>Fe: ৭৪%</span>
-          <span>Cr: ১৮%</span>
-          <span>Ni: ৮%</span>
-        </div>
-        <ul class="alloy-prop-list">
-          <li>ক্রোমিয়াম ($Cr_2O_3$) একটি অদৃশ্য স্ব-নিরাময়কারী জারণরোধী স্তর গঠন করে</li>
-          <li>কখনও মরিচা ধরে না; চকচকে ও মসৃণ থাকে</li>
-          <li>রান্নার বাসনপত্র, ছুরি-কাঁচি ও সার্জিক্যাল অপারেশনের যন্ত্রপাতি তৈরিতে ব্যবহৃত হয়</li>
-        </ul>
-      </div>
-
-      <!-- BRASS / পিতল -->
-      <div class="alloy-card">
-        <div class="alloy-header">
-          <h3>পিতল (Brass)</h3>
-          <span class="alloy-formula-badge">Cu + Zn</span>
-        </div>
-        <div class="alloy-composition">
-          <div style="width: 65%; background: #ea580c;" title="Cu 65%"></div>
-          <div style="width: 35%; background: #94a3b8;" title="Zn 35%"></div>
-        </div>
-        <div style="font-size:12px; color:var(--pori-muted); display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>কপার (Cu): ৬৫%</span>
-          <span>জিংক (Zn): ৩৫%</span>
-        </div>
-        <ul class="alloy-prop-list">
-          <li>স্বর্ণালী উজ্জ্বল আভা ও চমৎকার শব্দ-অনুরণন ধর্ম</li>
-          <li>বাদ্যযন্ত্র (ট্রাম্পেট, স্যাক্সোফোন), দরজার হাতল, শৌখিন সামগ্রী তৈরিতে ব্যবহৃত</li>
-        </ul>
-      </div>
-
-      <!-- BRONZE / কাঁসা -->
-      <div class="alloy-card">
-        <div class="alloy-header">
-          <h3>কাঁসা বা ব্রোঞ্জ (Bronze)</h3>
-          <span class="alloy-formula-badge">Cu + Sn</span>
-        </div>
-        <div class="alloy-composition">
-          <div style="width: 90%; background: #c2410c;" title="Cu 90%"></div>
-          <div style="width: 10%; background: #cbd5e1;" title="Sn 10%"></div>
-        </div>
-        <div style="font-size:12px; color:var(--pori-muted); display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>কপার (Cu): ৯০%</span>
-          <span>টিন (Sn): ১০%</span>
-        </div>
-        <ul class="alloy-prop-list">
-          <li>ক্ষয়-প্রতিরোধী ও ঢালাই উপযোগী শক্ত ধাতু</li>
-          <li>ভাস্কর্য, প্রাচীন ও আধুনিক মুদ্রা, মেডেল, ঘণ্টা ও থালাবাসন তৈরিতে ব্যবহৃত</li>
-        </ul>
-      </div>
-
-      <!-- DURALUMIN -->
-      <div class="alloy-card">
-        <div class="alloy-header">
-          <h3>ডুরালুমিন (Duralumin)</h3>
-          <span class="alloy-formula-badge">Al + Cu + Mg + Mn</span>
-        </div>
-        <div class="alloy-composition">
-          <div style="width: 95%; background: #38bdf8;" title="Al 95%"></div>
-          <div style="width: 4%; background: #f97316;" title="Cu 4%"></div>
-          <div style="width: 1%; background: #8b5cf6;" title="Mg+Mn 1%"></div>
-        </div>
-        <div style="font-size:12px; color:var(--pori-muted); display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>অ্যালুমিনিয়াম: ৯৫%</span>
-          <span>কপার: ৪%</span>
-          <span>Mg ও Mn: ১%</span>
-        </div>
-        <ul class="alloy-prop-list">
-          <li>অ্যালুমিনিয়ামের মতো অত্যন্ত হালকা কিন্তু স্টিলের মতোই প্রায় শক্ত ও দৃঢ়</li>
-          <li>উড়োজাহাজ (Aeroplane) ও কৃত্রিম উপগ্রহের বডি তৈরিতে অপরিহার্য</li>
-        </ul>
-      </div>
-
-      <!-- AMALGAM -->
-      <div class="alloy-card">
-        <div class="alloy-header">
-          <h3>অ্যামালগাম (Amalgam)</h3>
-          <span class="alloy-formula-badge">Metal + Hg</span>
-        </div>
-        <div class="alloy-composition">
-          <div style="width: 50%; background: #a855f7;" title="Hg 50%"></div>
-          <div style="width: 50%; background: #cbd5e1;" title="Ag/Sn 50%"></div>
-        </div>
-        <div style="font-size:12px; color:var(--pori-muted); display:flex; justify-content:space-between; margin-bottom:8px;">
-          <span>পারদ (Hg): ৫০%</span>
-          <span>রূপা ও টিন (Ag, Sn): ৫০%</span>
-        </div>
-        <ul class="alloy-prop-list">
-          <li>পারদের সাথে গঠিত যে কোনো ধাতুর সংকরকে অ্যামালগাম বলে</li>
-          <li>ডেন্টাল অ্যামালগাম (Dental Amalgam) ক্ষয়প্রাপ্ত দাঁতের ক্যাভিটি ফিলিং করতে ব্যবহৃত হয়</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 4: QUIZ TAB -->
-  <div id="tab-quiz" class="tab-content">
-    <div class="quiz-container">
-      <div style="margin-bottom:20px; text-align:center;">
-        <h2 style="font-size:18px; color:var(--pori-heading);">📝 জ্ঞান যাচাই ও স্ব-মূল্যায়ন কুইজ</h2>
-        <p style="font-size:13px; color:var(--pori-muted);">নিচের প্রশ্নগুলোর সঠিক উত্তরে ক্লিক করে নিজের ধারণা পরীক্ষা করো</p>
-      </div>
-
-      <!-- Q1 -->
-      <div class="quiz-item" id="q1">
-        <div class="quiz-stem">১. কোন ধাতুটি সাধারণ তাপমাত্রায় শীতল পানির সাথে বিক্রিয়া করে আগুন ধরে যায়?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="checkQuiz('q1', 0, false)">ক. কপার (Cu)</button>
-          <button class="quiz-opt" onclick="checkQuiz('q1', 1, false)">খ. জিংক (Zn)</button>
-          <button class="quiz-opt" onclick="checkQuiz('q1', 2, true)">গ. পটাসিয়াম (K)</button>
-          <button class="quiz-opt" onclick="checkQuiz('q1', 3, false)">ঘ. ম্যাগনেসিয়াম (Mg)</button>
-        </div>
-        <div class="quiz-feedback" id="q1-fb"></div>
-      </div>
-
-      <!-- Q2 -->
-      <div class="quiz-item" id="q2">
-        <div class="quiz-stem">২. মরিচার সঠিক রাসায়নিক সংকেত কোনটি?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="checkQuiz('q2', 0, false)">ক. FeO · xH₂O</button>
-          <button class="quiz-opt" onclick="checkQuiz('q2', 1, true)">খ. Fe₂O₃ · xH₂O</button>
-          <button class="quiz-opt" onclick="checkQuiz('q2', 2, false)">গ. Fe₃O₄</button>
-          <button class="quiz-opt" onclick="checkQuiz('q2', 3, false)">ঘ. Fe(OH)₂</button>
-        </div>
-        <div class="quiz-feedback" id="q2-fb"></div>
-      </div>
-
-      <!-- Q3 -->
-      <div class="quiz-item" id="q3">
-        <div class="quiz-stem">৩. উড়োজাহাজের বডি তৈরিতে কোন সংকর ধাতু ব্যবহৃত হয়?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="checkQuiz('q3', 0, false)">ক. কাঁসা (Bronze)</button>
-          <button class="quiz-opt" onclick="checkQuiz('q3', 1, false)">খ. স্টেইনলেস স্টিল</button>
-          <button class="quiz-opt" onclick="checkQuiz('q3', 2, false)">গ. পিতল (Brass)</button>
-          <button class="quiz-opt" onclick="checkQuiz('q3', 3, true)">ঘ. ডুরালুমিন (Duralumin)</button>
-        </div>
-        <div class="quiz-feedback" id="q3-fb"></div>
-      </div>
-
-      <!-- Q4 -->
-      <div class="quiz-item" id="q4">
-        <div class="quiz-stem">৪. লোহার উপর জিংকের প্রলেপ দেওয়াকে কী বলা হয়?</div>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="checkQuiz('q4', 0, true)">ক. গ্যালভানাইজিং (Galvanizing)</button>
-          <button class="quiz-opt" onclick="checkQuiz('q4', 1, false)">খ. টিন প্লেটিং</button>
-          <button class="quiz-opt" onclick="checkQuiz('q4', 2, false)">গ. অ্যানোডাইজিং</button>
-          <button class="quiz-opt" onclick="checkQuiz('q4', 3, false)">ঘ. ভস্মীকরণ</button>
-        </div>
-        <div class="quiz-feedback" id="q4-fb"></div>
-      </div>
-    </div>
-  </div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#a9ccd6" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#d8ebf0" stop-opacity=".12"/><stop offset=".8" stop-color="#cfe5ec" stop-opacity=".12"/><stop offset="1" stop-color="#8fb7c3" stop-opacity=".55"/></linearGradient>
+<linearGradient id="was" x1="0" x2="1"><stop offset="0" stop-color="#d3edf8"/><stop offset="1" stop-color="#8ec6e0"/></linearGradient>
+<linearGradient id="me" x1="0" x2="1"><stop offset="0" stop-color="#7d8a90"/><stop offset=".3" stop-color="#eef3f4"/><stop offset=".6" stop-color="#a9b5b9"/><stop offset="1" stop-color="#5d696e"/></linearGradient>
+<linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".3" stop-color="#f3d58a"/><stop offset=".65" stop-color="#c2933c"/><stop offset="1" stop-color="#76541a"/></linearGradient>
+<linearGradient id="be" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9b98c"/><stop offset="1" stop-color="#b98f5c"/></linearGradient>
+<linearGradient id="fo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fc0fa" stop-opacity=".25"/><stop offset=".45" stop-color="#5b9bf2" stop-opacity=".8"/><stop offset="1" stop-color="#3a74dc" stop-opacity=".85"/></linearGradient>
+<linearGradient id="fi" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#7fd4f5"/></linearGradient>
+<linearGradient id="mt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#c9c0b4"/></linearGradient>
+<radialGradient id="smk"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="vap"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#dcebf2" stop-opacity="0"/></radialGradient>
+<radialGradient id="eH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d2d6"/></radialGradient>
+<radialGradient id="eC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a8f94"/><stop offset="1" stop-color="#2f3336"/></radialGradient>
+<radialGradient id="eN" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#2748b0"/></radialGradient>
+<radialGradient id="eO" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a8f"/><stop offset="1" stop-color="#b8231b"/></radialGradient>
+<radialGradient id="eCl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a5e6a4"/><stop offset="1" stop-color="#23823a"/></radialGradient>
+<radialGradient id="eS" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#c79a0c"/></radialGradient>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0H5M0 0V5" stroke="#6d7a7e" stroke-width="1"/></pattern>
+<linearGradient id="wa" x1="0" x2="1"><stop offset="0" stop-color="#5da9cf" stop-opacity=".85"/><stop offset=".35" stop-color="#9bd0ea" stop-opacity=".7"/><stop offset="1" stop-color="#4b97bf" stop-opacity=".88"/></linearGradient>
+<linearGradient id="ru" x1="0" x2="1"><stop offset="0" stop-color="#8b4a35"/><stop offset=".35" stop-color="#c98367"/><stop offset="1" stop-color="#713925"/></linearGradient>
+<radialGradient id="rK" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fbfcff"/><stop offset=".5" stop-color="#b9bfd0"/><stop offset="1" stop-color="#6e7488"/></radialGradient>
+<linearGradient id="lK" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6e7488"/><stop offset=".3" stop-color="#fbfcff"/><stop offset=".65" stop-color="#b9bfd0"/><stop offset="1" stop-color="#6e7488"/></linearGradient>
+<radialGradient id="rNa" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ced6"/><stop offset="1" stop-color="#7b838f"/></radialGradient>
+<linearGradient id="lNa" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7b838f"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".65" stop-color="#c9ced6"/><stop offset="1" stop-color="#7b838f"/></linearGradient>
+<radialGradient id="rCa" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f4f2ec"/><stop offset=".5" stop-color="#b8b5ab"/><stop offset="1" stop-color="#716e64"/></radialGradient>
+<linearGradient id="lCa" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#716e64"/><stop offset=".3" stop-color="#f4f2ec"/><stop offset=".65" stop-color="#b8b5ab"/><stop offset="1" stop-color="#716e64"/></linearGradient>
+<radialGradient id="rMg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd5d8"/><stop offset="1" stop-color="#828b90"/></radialGradient>
+<linearGradient id="lMg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#828b90"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".65" stop-color="#cfd5d8"/><stop offset="1" stop-color="#828b90"/></linearGradient>
+<radialGradient id="rAl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d4dbe0"/><stop offset="1" stop-color="#8d979e"/></radialGradient>
+<linearGradient id="lAl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8d979e"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".65" stop-color="#d4dbe0"/><stop offset="1" stop-color="#8d979e"/></linearGradient>
+<radialGradient id="rZn" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#eef5f8"/><stop offset=".5" stop-color="#a9bbc6"/><stop offset="1" stop-color="#5e717d"/></radialGradient>
+<linearGradient id="lZn" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5e717d"/><stop offset=".3" stop-color="#eef5f8"/><stop offset=".65" stop-color="#a9bbc6"/><stop offset="1" stop-color="#5e717d"/></linearGradient>
+<radialGradient id="rFe" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#e6e9ea"/><stop offset=".5" stop-color="#949c9f"/><stop offset="1" stop-color="#4c5457"/></radialGradient>
+<linearGradient id="lFe" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4c5457"/><stop offset=".3" stop-color="#e6e9ea"/><stop offset=".65" stop-color="#949c9f"/><stop offset="1" stop-color="#4c5457"/></linearGradient>
+<radialGradient id="rPb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#c9cdd6"/><stop offset=".5" stop-color="#7e8492"/><stop offset="1" stop-color="#40444f"/></radialGradient>
+<linearGradient id="lPb" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#40444f"/><stop offset=".3" stop-color="#c9cdd6"/><stop offset=".65" stop-color="#7e8492"/><stop offset="1" stop-color="#40444f"/></linearGradient>
+<radialGradient id="rCu" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffd9bd"/><stop offset=".5" stop-color="#d5804c"/><stop offset="1" stop-color="#8a4219"/></radialGradient>
+<linearGradient id="lCu" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8a4219"/><stop offset=".3" stop-color="#ffd9bd"/><stop offset=".65" stop-color="#d5804c"/><stop offset="1" stop-color="#8a4219"/></linearGradient>
+<radialGradient id="rAg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e1e5e8"/><stop offset="1" stop-color="#99a2a8"/></radialGradient>
+<linearGradient id="lAg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#99a2a8"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".65" stop-color="#e1e5e8"/><stop offset="1" stop-color="#99a2a8"/></linearGradient>
+<radialGradient id="rAu" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#e8bb3c"/><stop offset="1" stop-color="#9b6f0f"/></radialGradient>
+<linearGradient id="lAu" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9b6f0f"/><stop offset=".3" stop-color="#fff3b0"/><stop offset=".65" stop-color="#e8bb3c"/><stop offset="1" stop-color="#9b6f0f"/></linearGradient>
+<radialGradient id="rHg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c8d0d5"/><stop offset="1" stop-color="#6a757c"/></radialGradient>
+<linearGradient id="lHg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6a757c"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".65" stop-color="#c8d0d5"/><stop offset="1" stop-color="#6a757c"/></linearGradient>
+<radialGradient id="rSt" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9d3d6"/><stop offset="1" stop-color="#7f8c90"/></radialGradient><radialGradient id="gel" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff7b0"/><stop offset=".5" stop-color="#ffd93b"/><stop offset="1" stop-color="#c48a00"/></radialGradient><linearGradient id="melt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".3" stop-color="#ffb347"/><stop offset=".65" stop-color="#f08a24"/><stop offset="1" stop-color="#d96a12"/></linearGradient><linearGradient id="graph" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3a3f42"/><stop offset=".3" stop-color="#7b8286"/><stop offset=".65" stop-color="#54595c"/><stop offset="1" stop-color="#2a2e30"/></linearGradient><linearGradient id="stl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6f7d84"/><stop offset=".3" stop-color="#b9c4c9"/><stop offset=".65" stop-color="#8d999f"/><stop offset="1" stop-color="#56636a"/></linearGradient><linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a8763f"/><stop offset=".3" stop-color="#d9ab6d"/><stop offset=".65" stop-color="#c18c4c"/><stop offset="1" stop-color="#8d5f2d"/></linearGradient><linearGradient id="cork" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8a5a2e"/><stop offset=".3" stop-color="#d6a269"/><stop offset=".65" stop-color="#b9824a"/><stop offset="1" stop-color="#7a4d25"/></linearGradient><linearGradient id="fesl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c3c9cb"/><stop offset=".3" stop-color="#a5adb0"/><stop offset=".65" stop-color="#7e878b"/><stop offset="1" stop-color="#5d666a"/></linearGradient><linearGradient id="oil" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d9a53c"/><stop offset=".3" stop-color="#f7d983"/><stop offset=".65" stop-color="#e5b84e"/><stop offset="1" stop-color="#b9852a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient><radialGradient id="lil"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d9a7f2" stop-opacity=".9"/><stop offset="1" stop-color="#a45fd0" stop-opacity="0"/></radialGradient><radialGradient id="rst" cx=".4" cy=".35"><stop offset="0" stop-color="#d9803f"/><stop offset="1" stop-color="#8b3d17"/></radialGradient>
+<linearGradient id="lZnv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5e717d"/><stop offset=".3" stop-color="#eef5f8"/><stop offset=".65" stop-color="#a9bbc6"/><stop offset="1" stop-color="#5e717d"/></linearGradient>
+<linearGradient id="lCuv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a4219"/><stop offset=".3" stop-color="#ffd9bd"/><stop offset=".65" stop-color="#d5804c"/><stop offset="1" stop-color="#8a4219"/></linearGradient>
+</defs></svg><div class="wrap">
+<h1>ধাতুর সক্রিয়তা ও ক্ষয় ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="series">এসিড ও পানি</button>
+  <button role="tab" data-lab-tab="displace">প্রতিস্থাপন</button>
+  <button role="tab" data-lab-tab="extract">নিষ্কাশন</button>
+  <button role="tab" data-lab-tab="rust">মরিচা</button>
+  <button role="tab" data-lab-tab="protect">ক্ষয়রোধ</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
-
+<section class="panel" id="p-series">
+  <div class="card stage"><svg id="sv-series" viewBox="0 0 360 268" role="img" aria-label="বিকারে ধাতু ফেলে বুদবুদ দেখা এবং ধাতুর গায়ে ইলেকট্রনের আদান-প্রদান"></svg></div>
+  <div class="card pane">
+    <div class="seg" id="se-liq"><button class="btn" data-v="a">লঘু HCl</button><button class="btn" data-v="w">ঠান্ডা পানি</button></div>
+    <div class="arr lbl"><span>বেশি সক্রিয়</span><span>ক্রম: বাম থেকে ডান, তারপর নিচে</span></div>
+    <div class="strip" id="se-m"></div>
+    <p class="ask" id="se-ask"></p>
+    <div class="seg" id="se-g"><button class="btn" data-v="1">বুদবুদ উঠবে</button><button class="btn" data-v="0">উঠবে না</button></div>
+    <p class="note" id="se-why" role="status"></p>
+  </div>
+</section>
+<section class="panel" id="p-displace">
+  <div class="card stage"><svg id="sv-displace" viewBox="0 0 360 268" role="img" aria-label="লবণের দ্রবণে ধাতুর পাত ডোবানো"></svg></div>
+  <div class="card pane">
+    <p class="lbl" style="margin:0 0 4px">ধাতুর পাত</p><div class="seg" id="di-m"></div>
+    <p class="lbl" style="margin:8px 0 4px">দ্রবণ</p><div class="seg" id="di-s"></div>
+    <p class="ask" id="di-ask"></p>
+    <div class="seg" id="di-g"><button class="btn" data-v="1">বিক্রিয়া হবে</button><button class="btn" data-v="0">হবে না</button></div>
+    <p class="note" id="di-why" role="status"></p>
+  </div>
+</section>
+<section class="panel" id="p-extract">
+  <div class="card stage"><svg id="sv-extract" viewBox="0 0 360 290" role="img" aria-label="আকরিক থেকে ধাতু পাওয়ার যন্ত্র"></svg></div>
+  <div class="card pane">
+    <div class="seg" id="ex-o"></div>
+    <p class="ask" id="ex-ask"></p>
+    <div class="seg" id="ex-g" style="flex-wrap:wrap"></div>
+    <p class="note" id="ex-why" role="status"></p>
+  </div>
+</section>
+<section class="panel" id="p-rust">
+  <div class="seg" id="ru-sub" style="margin-bottom:10px"><button class="btn" data-v="tubes">চার টেস্টটিউব</button><button class="btn" data-v="drop">পানির ফোঁটার নিচে</button></div>
+  <div class="sub" id="ru-tubes">
+    <div class="card stage"><svg id="sv-tubes" viewBox="0 0 360 290" role="img" aria-label="চারটি টেস্টটিউবে লোহার পেরেক"></svg></div>
+    <div class="card pane">
+      <p class="ask" id="ru-ask" style="margin-top:0">আগে অনুমান করো: কোন পেরেকে মরিচা পড়বে?</p>
+      <div class="seg" id="ru-g"><button class="btn" data-v="0">১</button><button class="btn" data-v="1">২</button><button class="btn" data-v="2">৩</button><button class="btn" data-v="3">৪</button></div>
+      <label class="lbl" for="ru-d" style="display:block;margin-top:8px">সময়: <span class="val" id="ru-dv"></span></label>
+      <input type="range" id="ru-d" min="0" max="7" step="0.1" value="0">
+      <p class="note" id="ru-why" role="status"></p>
+    </div>
+  </div>
+  <div class="sub" id="ru-drop">
+    <div class="card stage"><svg id="sv-drop" viewBox="0 0 360 270" role="img" aria-label="লোহার উপর পানির ফোঁটার নিচে মরিচা তৈরির ধাপ"></svg></div>
+    <div class="card pane">
+      <div class="seg"><button class="btn" id="dr-p">আগের ধাপ</button><button class="btn pri" id="dr-n">পরের ধাপ</button></div>
+      <p class="note" id="dr-why" role="status"></p>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p-protect">
+  <div class="seg" id="pr-sub" style="margin-bottom:10px"><button class="btn" data-v="plate">ইলেকট্রোপ্লেটিং</button><button class="btn" data-v="coat">প্রলেপ ও আঁচড়</button></div>
+  <div class="sub" id="pr-plate">
+    <div class="card stage"><svg id="sv-plate" viewBox="0 0 360 300" role="img" aria-label="কপার সালফেট দ্রবণে চাবির উপর কপারের প্রলেপ"></svg></div>
+    <div class="card pane">
+      <p class="ask" style="margin-top:0">লোহার চাবিতে কপারের প্রলেপ দিতে হবে। চাবি কোন প্রান্তে লাগাবে?</p>
+      <div class="seg" id="pl-g"><button class="btn" data-v="-">ঋণাত্মক (−) প্রান্তে</button><button class="btn" data-v="+">ধনাত্মক (+) প্রান্তে</button></div>
+      <p class="note" id="pl-why" role="status"></p>
+    </div>
+  </div>
+  <div class="sub" id="pr-coat">
+    <div class="card stage"><svg id="sv-coat" viewBox="0 0 360 262" role="img" aria-label="প্রলেপ দেওয়া লোহার পাতের প্রস্থচ্ছেদ"></svg></div>
+    <div class="card pane">
+      <div class="seg" id="co-c"><button class="btn" data-v="n">খালি</button><button class="btn" data-v="p">রং</button><button class="btn" data-v="z">জিংক</button><button class="btn" data-v="c">কপার</button></div>
+      <div class="seg"><button class="btn" id="co-s" aria-pressed="false">প্রলেপে আঁচড় দাও</button></div>
+      <label class="lbl" for="co-t" style="display:block;margin-top:8px">ভেজা বাতাসে: <span class="val" id="co-tv"></span></label>
+      <input type="range" id="co-t" min="0" max="12" step="0.1" value="0">
+      <p class="note" id="co-why" role="status"></p>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-  // AUDIO SYNTHESIZER (NO EXTERNAL FILES)
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let audioCtx = null;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-  function initAudio() {
-    if (!audioCtx) audioCtx = new AudioCtx();
-  }
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'লঘু HCl-এ চারটি ধাতুর টুকরা দেওয়া হলো। কোনটিতে কোনো বুদবুদ উঠবে না?', opts: ['Mg', 'Zn', 'Fe', 'Cu'], a: 3, why: 'Cu সক্রিয়তা সিরিজে হাইড্রোজেনের নিচে, তাই লঘু এসিড থেকে H₂ সরাতে পারে না।' },
+  { q: 'জিংক সালফেট (ZnSO₄) দ্রবণে লোহার পেরেক রাখলে কী হবে?', opts: ['পেরেকে জিংক জমবে', 'কোনো বিক্রিয়া হবে না', 'দ্রবণ নীল হবে', 'হাইড্রোজেন গ্যাস উঠবে'], a: 1, why: 'Fe জিংকের নিচে। কম সক্রিয় ধাতু বেশি সক্রিয় ধাতুকে তার লবণ থেকে সরাতে পারে না।' },
+  { q: 'অ্যালুমিনিয়াম অক্সাইড থেকে অ্যালুমিনিয়াম পেতে কোন পদ্ধতি লাগে?', opts: ['কার্বন বিজারণ', 'স্ববিজারণ', 'তড়িৎ বিশ্লেষণ', 'শুধু উত্তপ্ত করা'], a: 2, why: 'Al বেশি সক্রিয় ধাতু। অক্সিজেনকে এত শক্ত করে ধরে রাখে যে কার্বন তাকে সরাতে পারে না।' },
+  { q: 'ফুটানো পানির উপর তেলের স্তর দিলে পেরেকে মরিচা পড়ে না। এতে কী প্রমাণ হয়?', opts: ['মরিচার জন্য অক্সিজেন দরকার', 'মরিচার জন্য পানি দরকার নেই', 'তেল লোহাকে গলিয়ে দেয়', 'গরম পানিতে মরিচা দ্রুত পড়ে'], a: 0, why: 'ঐ টেস্টটিউবে পানি আছে, শুধু অক্সিজেন নেই। তাই মরিচা না পড়ার কারণ অক্সিজেনের অভাব।' },
+  { q: 'লোহার চামচে সিলভারের প্রলেপ দিতে চামচটি কোথায় যুক্ত করবে?', opts: ['ধনাত্মক প্রান্তে, অ্যানোড হিসেবে', 'ঋণাত্মক প্রান্তে, ক্যাথোড হিসেবে', 'ধনাত্মক প্রান্তে, ক্যাথোড হিসেবে', 'কোনো প্রান্তে নয়'], a: 1, why: 'ধাতব আয়ন ইলেকট্রন নিয়ে জমে ক্যাথোডে: Ag⁺ + e⁻ → Ag। তাই যার উপর প্রলেপ, সেটি ঋণাত্মক প্রান্তে থাকে।' },
+  { q: 'গ্যালভানাইজ করা লোহায় ছোট আঁচড় লাগলেও মরিচা পড়ে না কেন?', opts: ['জিংক লোহার চেয়ে কম সক্রিয়', 'জিংক আগে ইলেকট্রন ত্যাগ করে', 'লোহা জিংকে পরিণত হয়', 'আঁচড়ে অক্সিজেন ঢুকতে পারে না'], a: 1, why: 'Zn সিরিজে Fe-এর উপরে। তাই Zn জারিত হয় এবং লোহা ইলেকট্রন ত্যাগ করার সুযোগ পায় না।' },
+];
 
-  function playBubbleSound() {
-    try {
-      initAudio();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      const startFreq = 400 + Math.random() * 400;
-      osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(startFreq + 300, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.08);
-    } catch(e) {}
-  }
-
-  function playPopSound() {
-    try {
-      initAudio();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.18);
-      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.18);
-    } catch(e) {}
-  }
-
-  // TAB SWITCHING
-  function switchTab(tabId) {
-    document.querySelectorAll('.nav-tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    
-    event.currentTarget.classList.add('active');
-    document.getElementById('tab-' + tabId).classList.add('active');
-
-    if (tabId === 'rusting') {
-      drawRustTubes();
-    }
-  }
-
-  // REACTIVITY SIMULATOR STATE
-  const METAL_DATA = {
-    K: {
-      name: 'পটাসিয়াম',
-      rank: 1,
-      color: '#e2e8f0',
-      density: 0.86,
-      rates: { cold_water: 10, steam: 10, dil_hcl: 10, dil_h2so4: 10 },
-      flame: 'purple',
-      heat: 55,
-      eqWater: '2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)↑',
-      eqAcid: '2K(s) + 2HCl(aq) → 2KCl(aq) + H₂(g)↑',
-      obs: 'পটাসিয়াম অত্যন্ত সক্রিয়! শীতল পানির স্পর্শে তীব্র বিস্ফোরণ ও বেগুনী শিখাসহ জ্বলে ওঠে।'
-    },
-    Na: {
-      name: 'সোডিয়াম',
-      rank: 2,
-      color: '#cbd5e1',
-      density: 0.97,
-      rates: { cold_water: 8, steam: 9, dil_hcl: 10, dil_h2so4: 10 },
-      flame: 'yellow',
-      heat: 42,
-      eqWater: '2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)↑',
-      eqAcid: '2Na(s) + 2HCl(aq) → 2NaCl(aq) + H₂(g)↑',
-      obs: 'সোডিয়াম পানির উপর রূপালি গোলকের মতো দ্রুত ছুটে চলে, হলুদ শিখা তৈরি করে ও প্রচুর হাইড্রোজেন গ্যাস ছড়ায়।'
-    },
-    Ca: {
-      name: 'ক্যালসিয়াম',
-      rank: 3,
-      color: '#94a3b8',
-      density: 1.55,
-      rates: { cold_water: 5, steam: 7, dil_hcl: 9, dil_h2so4: 7 },
-      flame: null,
-      heat: 28,
-      eqWater: 'Ca(s) + 2H₂O(l) → Ca(OH)₂(aq) + H₂(g)↑',
-      eqAcid: 'Ca(s) + 2HCl(aq) → CaCl₂(aq) + H₂(g)↑',
-      obs: 'ক্যালসিয়াম পানিতে ডুবে গিয়ে দ্রুত গতিতে বুদবুদ তৈরি করে। দ্রবণটি ঘোলাটে ক্ষারীয় চুনপানিতে পরিণত হয়।'
-    },
-    Mg: {
-      name: 'ম্যাগনেসিয়াম',
-      rank: 4,
-      color: '#cbd5e1',
-      density: 1.74,
-      rates: { cold_water: 0.5, steam: 7, dil_hcl: 8, dil_h2so4: 8 },
-      flame: null,
-      heat: 22,
-      eqWater: 'Mg(s) + 2H₂O(l) → Mg(OH)₂(aq) + H₂(g)↑ (খুব ধীর)',
-      eqAcid: 'Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)↑',
-      obs: 'ঠান্ডা পানিতে প্রায় বিক্রিয়া হয় না বললেই চলে; কিন্তু লঘু অ্যাসিডে তীব্র বেগে হাইড্রোজেন গ্যাসের স্রোত ছোটে!'
-    },
-    Al: {
-      name: 'অ্যালুমিনিয়াম',
-      rank: 5,
-      color: '#94a3b8',
-      density: 2.70,
-      rates: { cold_water: 0, steam: 4, dil_hcl: 6, dil_h2so4: 5 },
-      flame: null,
-      heat: 15,
-      eqWater: '2Al(s) + 3H₂O(g) → Al₂O₃(s) + 3H₂(g) (উচ্চ তাপে)',
-      eqAcid: '2Al(s) + 6HCl(aq) → 2AlCl₃(aq) + 3H₂(g)↑',
-      obs: 'পৃষ্ঠে অ্যালুমিনিয়াম অক্সাইডের নিষ্ক্রিয় আবরণ থাকায় প্রথমে প্রতিক্রিয়া ধীর, পরে আবরণ ক্ষয় হলে নিয়মিত গ্যাস বের হয়।'
-    },
-    Zn: {
-      name: 'জিংক',
-      rank: 6,
-      color: '#64748b',
-      density: 7.14,
-      rates: { cold_water: 0, steam: 3, dil_hcl: 5, dil_h2so4: 5 },
-      flame: null,
-      heat: 10,
-      eqWater: 'Zn(s) + H₂O(g) → ZnO(s) + H₂(g) (লোহিত তপ্ত)',
-      eqAcid: 'Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)↑',
-      obs: 'লঘু অ্যাসিডের সাথে মধ্যম গতিতে চমৎকার বুদবুদ সৃষ্টি করে জিংক সালফেট ও বিশুদ্ধ হাইড্রোজেন গ্যাস নির্গত হয়।'
-    },
-    Fe: {
-      name: 'লোহা',
-      rank: 7,
-      color: '#475569',
-      density: 7.87,
-      rates: { cold_water: 0, steam: 2, dil_hcl: 2.5, dil_h2so4: 2.5 },
-      flame: null,
-      heat: 5,
-      eqWater: '3Fe(s) + 4H₂O(g) ⇌ Fe₃O₄(s) + 4H₂(g) (বাষ্পে)',
-      eqAcid: 'Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g)↑',
-      obs: 'লঘু অ্যাসিডে লোহার বিক্রিয়া বেশ ধীর। ধীরে ধীরে ফেরাস লবণের হালকা সবুজ দ্রবণ ও মৃদু গ্যাসীয় বুদবুদ বের হয়।'
-    },
-    Cu: {
-      name: 'কপার',
-      rank: 8,
-      color: '#b45309',
-      density: 8.96,
-      rates: { cold_water: 0, steam: 0, dil_hcl: 0, dil_h2so4: 0 },
-      flame: null,
-      heat: 0,
-      eqWater: 'Cu + H₂O → কোনো বিক্রিয়া নেই',
-      eqAcid: 'Cu + HCl → কোনো বিক্রিয়া নেই (কপার হাইড্রোজেনের নিচে)',
-      obs: 'কপার সক্রিয়তা সিরিজে হাইড্রোজেনের নিচে অবস্থিত! তাই এটি পানি বা লঘু অ্যাসিড থেকে হাইড্রোজেন প্রতিস্থাপন করতে পারে না।'
-    }
-  };
-
-  let currentMetal = 'Na';
-  let currentLiquid = 'cold_water';
-  let isSimulating = false;
-  let metalY = 50;
-  let metalX = 350;
-  let bubbles = [];
-  let gasVolume = 0;
-  let temperature = 25.0;
-  let reactionRate = 0;
-  let animFrameId = null;
-
-  const canvas = document.getElementById('reactivityCanvas');
-  const ctx = canvas.getContext('2d');
-
-  // Metal Selector Event Listeners
-  document.querySelectorAll('.metal-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.metal-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      currentMetal = this.getAttribute('data-metal');
-      updateInfoDisplay();
-    });
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
   });
+  score();
+}
+const byId = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let seed = 7; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const T = (x, y, s, a = 'start', c = '') => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+const L = d => `<path class="ld" d="${d}"/>`;
+const dotL = (x1, y1, x2, y2) => L(`M${x1} ${y1}L${x2} ${y2}`) + `<circle cx="${x2}" cy="${y2}" r="2" fill="#6d8783"/>`;
+const bench = (y, h) => `<rect x="0" y="${y}" width="360" height="${h}" fill="url(#be)"/><path d="M0 ${y}H360" stroke="#ecd4ae" stroke-width="2"/>`;
+const shadow = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .13}" fill="#5a3f1c" opacity=".25"/>`;
+const vesselBack = (cx, top, r, bot, e = r * .16) => `<path d="M${cx - r} ${top}V${bot}A${r} ${e} 0 0 0 ${cx + r} ${bot}V${top}Z" fill="#e9f5f8" opacity=".55"/><ellipse cx="${cx}" cy="${bot}" rx="${r}" ry="${e}" fill="#cfe3e9" opacity=".7"/><path d="M${cx - r - 3} ${top}A${r + 3} ${e + 1} 0 0 1 ${cx + r + 3} ${top}" fill="none" stroke="#86a9b3" stroke-width="2"/>`;
+const flame = (x, y, k = 1) => `<g class="flame"><path d="M${x - 9 * k} ${y}C${x - 14 * k} ${y - 16 * k} ${x - 4 * k} ${y - 26 * k} ${x} ${y - 42 * k}C${x + 4 * k} ${y - 26 * k} ${x + 14 * k} ${y - 16 * k} ${x + 9 * k} ${y}Z" fill="url(#fo)"/><path d="M${x - 5.5 * k} ${y}C${x - 6 * k} ${y - 9 * k} ${x - 2 * k} ${y - 14 * k} ${x} ${y - 21 * k}C${x + 2 * k} ${y - 14 * k} ${x + 6 * k} ${y - 9 * k} ${x + 5.5 * k} ${y}Z" fill="url(#fi)" stroke="#3b8fe0" stroke-width="1"/></g>`;
+const burner = (x, base, h = 34) => `<path d="M${x + 6} ${base - 12}C${x + 24} ${base - 14} ${x + 26} ${base + 2} ${x + 46} ${base + 1}" fill="none" stroke="#a8552f" stroke-width="6" stroke-linecap="round"/><path d="M${x + 7} ${base - 13}C${x + 24} ${base - 15} ${x + 27} ${base + 1} ${x + 45} ${base}" fill="none" stroke="#d98c66" stroke-width="1.6" stroke-linecap="round"/><path d="M${x - 20} ${base}Q${x - 19} ${base - 8} ${x - 7} ${base - 10}H${x + 7}Q${x + 19} ${base - 8} ${x + 20} ${base}A20 4 0 0 1 ${x - 20} ${base}Z" fill="url(#me)" stroke="#4d595e" stroke-width="1.3"/><rect x="${x - 6}" y="${base - h}" width="12" height="${h - 9}" fill="url(#br)" stroke="#6b4c17" stroke-width="1.2"/><rect x="${x - 8}" y="${base - 20}" width="16" height="7" rx="1.5" fill="url(#br)" stroke="#6b4c17" stroke-width="1.2"/><circle cx="${x}" cy="${base - 16.5}" r="1.8" fill="#4c360e"/><ellipse cx="${x}" cy="${base - h}" rx="6" ry="1.8" fill="#5b4210"/>`;
+const tripodBack = (cx, y, r) => `<path d="M${cx} ${y - 4}V${r}" stroke="#7d898d" stroke-width="4"/>`;
+const tripod = (cx, y, r, floor) => `<path d="M${cx - r + 8} ${y + 2}L${cx - r - 6} ${floor}M${cx + r - 8} ${y + 2}L${cx + r + 6} ${floor}" stroke="#525e63" stroke-width="6" stroke-linecap="round"/><path d="M${cx - r + 7} ${y + 3}L${cx - r - 7} ${floor - 1}M${cx + r - 9} ${y + 3}L${cx + r + 5} ${floor - 1}" stroke="#a9b6ba" stroke-width="1.6" stroke-linecap="round"/>`;
+const gauze = (cx, y, r) => `<ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${r * .17}" fill="#dfe5e6" stroke="#5c696d" stroke-width="2"/><ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${r * .17}" fill="url(#mesh)"/><ellipse cx="${cx}" cy="${y}" rx="${r * .55}" ry="${r * .09}" fill="#f2efe9" opacity=".9"/>`;
+const vesselFront = (cx, top, r, bot, e = r * .16, marks = 0) => {
+  let m = ''; for (let i = 1; i <= marks; i++) { const y = bot - (bot - top) * i / (marks + 1.4); m += `M${cx + r * .45} ${y + e * .85}h${i % 2 ? r * .3 : r * .42}`; }
+  return `<path d="M${cx - r} ${top}V${bot}A${r} ${e} 0 0 0 ${cx + r} ${bot}V${top}" fill="url(#gl)" stroke="#6f97a3" stroke-width="2"/><path d="M${cx - r + 3} ${bot}A${r - 3} ${e * .8} 0 0 0 ${cx + r - 3} ${bot}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>${m ? `<path d="${m}" stroke="#5e8490" stroke-width="1.2" opacity=".8"/>` : ''}<path d="M${cx - r * .74} ${top + 12}V${bot - 6}" stroke="#fff" stroke-width="${Math.max(3, r * .09)}" stroke-linecap="round" opacity=".7"/><path d="M${cx - r - 3} ${top}A${r + 3} ${e + 1} 0 0 0 ${cx + r + 3} ${top}" fill="none" stroke="#5f8995" stroke-width="2.6"/><path d="M${cx - r * .8} ${top + e * .7}A${r} ${e} 0 0 0 ${cx + r * .3} ${top + e * 1.02}" fill="none" stroke="#fff" stroke-width="1.2"/>`;
+};
+const rr = (a, b) => a + (b - a) * rnd();
+const lerp = (a, b, u) => a + (b - a) * u;
+const phase = (u, a, b) => clamp((u - a) / (b - a), 0, 1);
+const ease = u => u * u * (3 - 2 * u);
+const mix = (a, b, u) => 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], u))).join(',') + ')';
+const SUP = { 1: '⁺', 2: '²⁺', 3: '³⁺' };
+const NAME = { K: 'পটাশিয়াম', Na: 'সোডিয়াম', Ca: 'ক্যালসিয়াম', Mg: 'ম্যাগনেসিয়াম', Al: 'অ্যালুমিনিয়াম', Zn: 'জিংক', Fe: 'আয়রন', Pb: 'লেড', Cu: 'কপার', Ag: 'সিলভার', Au: 'গোল্ড', Hg: 'মার্কারি' };
+const EDGE = { K: '#5d6377', Na: '#69717d', Ca: '#625f55', Mg: '#707a80', Al: '#77828a', Zn: '#4f626e', Fe: '#40484b', Pb: '#363a45', Cu: '#7a3813', Ag: '#838d94', Au: '#875f08', Hg: '#59656b' };
+const CH = { K: 1, Na: 1, Ca: 2, Mg: 2, Al: 3, Zn: 2, Fe: 2, Pb: 2, Ag: 1, Cu: 2 };
+const ball = (x, y, r, f, s = '#7d8a90', o = 1) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#${f})" stroke="${s}" stroke-width="1" opacity="${o}"/>`;
+const atom = (x, y, r, m) => ball(x, y, r, 'r' + m, EDGE[m]);
+const ION = { Cu: ['#3f8fd8', '#1d5c9c'], Fe: ['#7fb77a', '#3f7a3c'], Zn: ['#9fb4c4', '#56707f'], Mg: ['#b9c4cc', '#6c7a84'], Ag: ['#cdd4d9', '#7c8890'] };
+const ion = (x, y, r, m, z, o = 1) => { const c = ION[m] || ['#c2ccd6', '#6d7a86']; return `<g opacity="${o.toFixed(2)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.4"/><ellipse cx="${(x - r * .3).toFixed(1)}" cy="${(y - r * .45).toFixed(1)}" rx="${r * .4}" ry="${r * .22}" fill="#fff" opacity=".6"/>${T(x.toFixed(1), (y + 4.5).toFixed(1), m + SUP[z], 'middle', m === 'Cu' ? 'ion w' : 'ion')}</g>`; };
+const el = (x, y, o = 1) => o <= 0 ? '' : `<g opacity="${o.toFixed(2)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="url(#gel)" stroke="#9a6b00" stroke-width="1"/><path d="M${(x - 2).toFixed(1)} ${y.toFixed(1)}h4" stroke="#6b4a00" stroke-width="1.2"/></g>`;
+const lens = (id, x, y, r, inner, bg = '#eaf6fb') => `<clipPath id="${id}"><circle cx="0" cy="0" r="${r}"/></clipPath><g transform="translate(${x} ${y})"><circle r="${r + 3}" cx="2" cy="4" fill="#274b52" opacity=".16"/><circle r="${r}" fill="${bg}"/><g clip-path="url(#${id})">${inner}</g><circle r="${r}" fill="none" stroke="url(#me)" stroke-width="5"/><circle r="${r + 2.6}" fill="none" stroke="#5a686d" stroke-width="1"/><path d="M${-r * .75} ${-r * .5}A${r * .9} ${r * .9} 0 0 1 ${-r * .2} ${-r * .86}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`;
+const press = (box, v) => byId(box).querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v)));
+const seg = (box, fn) => byId(box).addEventListener('click', e => { const b = e.target.closest('.btn'); if (b && !b.disabled) fn(b.dataset.v); });
+const say = (id, html, c = '') => { const n = byId(id); n.hidden = !html; n.innerHTML = html; n.className = 'note ' + c; };
+const wire = (d, c) => `<path d="${d}" fill="none" stroke="#33403f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+// Point at fraction u along a polyline.
+const along = (P, u) => { let n = 0; const s = P.slice(1).map((p, i) => { const d = Math.hypot(p[0] - P[i][0], p[1] - P[i][1]); n += d; return d; }); let g = u * n; for (let i = 0; i < s.length; i++) { if (g <= s[i]) return [lerp(P[i][0], P[i + 1][0], g / s[i]), lerp(P[i][1], P[i + 1][1], g / s[i])]; g -= s[i]; } return P[P.length - 1]; };
 
-  // Liquid Selector Event Listeners
-  document.querySelectorAll('.liquid-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.liquid-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      currentLiquid = this.getAttribute('data-liquid');
-      updateInfoDisplay();
+// ---- animation loop: only the open tab is drawn, nothing runs while the page is hidden
+let cur = '', last = 0, clock = 0; const DRAW = {};
+const scene = () => cur === 'rust' ? RU.sub : cur === 'protect' ? PR.sub : cur;
+function paint(dt) { const f = DRAW[scene()]; if (f) f(dt); }
+function poke() { if (reduced) { clock = 1.5; paint(99); } else paint(0); }
+function tick(now) { requestAnimationFrame(tick); const dt = (now - last) / 1000; if (dt < .03) return; last = now; if (document.hidden) return; clock += Math.min(dt, .06); paint(Math.min(dt, .06)); }
+document.addEventListener('labtab', e => { cur = e.detail; poke(); });
+
+// ---- tab 1: metal in dilute acid or cold water
+const LADDER = ['K', 'Na', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Pb', 'H', 'Cu', 'Ag', 'Au'];
+const RATE = { a: { Mg: 1, Al: .62, Zn: .45, Fe: .2, Pb: .06 }, w: { K: 1, Na: .8, Ca: .5, Mg: .05 } };
+const EQ = {
+  a: { Mg: 'Mg + 2HCl → MgCl₂ + H₂', Al: '2Al + 6HCl → 2AlCl₃ + 3H₂', Zn: 'Zn + 2HCl → ZnCl₂ + H₂', Fe: 'Fe + 2HCl → FeCl₂ + H₂', Pb: 'Pb + 2HCl → PbCl₂ + H₂' },
+  w: { K: '2K + 2H₂O → 2KOH + H₂', Na: '2Na + 2H₂O → 2NaOH + H₂', Ca: 'Ca + 2H₂O → Ca(OH)₂ + H₂', Mg: 'Mg + 2H₂O → Mg(OH)₂ + H₂' },
+};
+const SEE = {
+  a: { Mg: 'খুব দ্রুত বুদবুদ ওঠে।', Al: 'শুরুতে ধীরে, কারণ গায়ে Al₂O₃-এর স্তর থাকে। স্তরটি এসিডে দ্রবীভূত হলে দ্রুত বুদবুদ ওঠে।', Zn: 'মাঝারি হারে বুদবুদ ওঠে।', Fe: 'ধীরে বুদবুদ ওঠে, দ্রবণ হালকা সবুজ হয়।', Pb: 'অতি ধীরে দু-একটি বুদবুদ ওঠে। গায়ে PbCl₂-এর স্তর পড়ে বিক্রিয়া প্রায় থেমে যায়।' },
+  w: { K: 'পানির উপর ছোটে, H₂ গ্যাসে আগুন ধরে, শিখা হালকা বেগুনি।', Na: 'গলে গোল হয়ে পানির উপর ছোটে।', Ca: 'ডুবে গিয়ে স্থির হারে বুদবুদ দেয়, পানি ঘোলা হয়।', Mg: 'খুবই ধীর, অনেকক্ষণ পর দু-একটি বুদবুদ দেখা যায়।' },
+};
+const SE = { liq: 'a', m: 'Zn', guess: null, t: 0, seen: {} };
+const seRate = () => RATE[SE.liq][SE.m] || 0;
+const seBan = () => SE.liq === 'a' && ['K', 'Na', 'Ca'].includes(SE.m);
+const BUB = Array.from({ length: 40 }, () => [rnd(), rnd(), rr(1.4, 3.8), rnd()]);
+const lump = (x, y, k, m) => `<path d="M${x - 11 * k} ${y}l${-2 * k} ${-8 * k}l${7 * k} ${-7 * k}l${10 * k} ${-1 * k}l${8 * k} ${7 * k}l${-2 * k} ${9 * k}Z" fill="url(#l${m})" stroke="${EDGE[m]}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x - 7 * k} ${y - 9 * k}l${5 * k} ${-4 * k}l${7 * k} ${-1 * k}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".75" stroke-linecap="round"/>`;
+const nail = (x, y, len, ang = 0) => `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M-3.5 6V${len - 12}L0 ${len}L3.5 ${len - 12}V6Z" fill="url(#lFe)" stroke="#40484b" stroke-width="1.2" stroke-linejoin="round"/><rect x="-9" y="0" width="18" height="6" rx="2" fill="url(#lFe)" stroke="#40484b" stroke-width="1.2"/></g>`;
+function piece(m, x, y, k = 1) {
+  if (m === 'Fe') return `<g transform="translate(${x + 32 * k} ${y - 7}) scale(${k}) rotate(84)">${nail(0, 0, 62)}</g>`;
+  if (m === 'Mg') return `<path d="M${x - 34} ${y - 4}q8 -16 17 -4t17 -4t17 -4t15 -2" fill="none" stroke="#707a80" stroke-width="10" stroke-linecap="round"/><path d="M${x - 34} ${y - 4}q8 -16 17 -4t17 -4t17 -4t15 -2" fill="none" stroke="#dfe5e8" stroke-width="7.4" stroke-linecap="round"/><path d="M${x - 33} ${y - 6}q8 -14 16 -3t17 -5t17 -3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+  if (m === 'Cu') return [0, 1, 2, 3, 4].map(i => `<ellipse cx="${x - 24 + i * 12}" cy="${y - 10}" rx="7" ry="10" fill="none" stroke="#7a3813" stroke-width="5"/><ellipse cx="${x - 24 + i * 12}" cy="${y - 10}" rx="7" ry="10" fill="none" stroke="#dd8d5b" stroke-width="3"/><path d="M${x - 30 + i * 12} ${y - 14}q2 -5 6 -5" fill="none" stroke="#ffe3cd" stroke-width="1.4"/>`).join('');
+  return lump(x - 21, y, .95, m) + lump(x + 20, y, 1, m) + lump(x - 1, y + 3, 1.1, m);
+}
+const pieceHeld = m => SE.liq === 'w' && (m === 'K' || m === 'Na') ? atom(0, -9, 10, m) : piece(m, 0, 0);
+const BK = { cx: 100, top: 62, r: 68, bot: 218, liq: 104 };
+function seInset(u, react) {
+  const m = SE.m, w = SE.liq === 'w', z = CH[m] || 1, nM = z === 2 ? 1 : 2, nH = nM * z; let h = '';
+  const mx = nM === 1 ? [0] : [-22, 22];
+  const go = react ? phase(u, .3, .5) : 0, up = ease(phase(u, .62, .95)), left = ease(phase(u, .68, .98));
+  for (let r = 1; r >= 0; r--) for (let i = -3; i <= 3; i++) { const x = i * 22 + (r ? 11 : 0), y = 34 + r * 19; if (!r && react && mx.includes(x) && left > 0) h += `<circle cx="${x}" cy="${y}" r="10" fill="#cfe2e8" opacity="${left}"/>`; if (!(!r && react && mx.includes(x))) h += atom(x, y, 11, m); }
+  if (react) mx.forEach(x => { const y = 34 - left * 26, X = x + left * (x < 0 ? -26 : 26); h += go < 1 ? atom(x, 34, 11, m) + T(x, 38.5, m, 'middle', 'ion') : ion(X, y, 13, m, z); });
+  const s = nH === 6 ? 18 : nH === 3 ? 24 : 26, H = Array.from({ length: nH }, (_, i) => [(i - (nH - 1) / 2) * s, nH === 6 && i % 2 ? 19 : 0]);
+  const near = react ? ease(phase(u, 0, .28)) : Math.sin(Math.PI * u) ** 2 * .8;
+  for (let p = 0; p < nH; p += 2) {
+    const pr = [H[p], H[p + 1]], cx = (pr[0][0] + pr[1][0]) / 2, j = react ? ease(phase(u, .5, .62)) : 0;
+    pr.forEach(([x, dy], k) => {
+      const y0 = lerp(-46, 13, near) - dy * (w ? 0 : 1), X = lerp(x, cx + (k ? 6 : -6), j), Y = lerp(y0, 5 - dy / 2, j) - up * 90;
+      if (w) { const ox = x + (k ? 14 : -14), oy = y0 - 8 - ease(phase(u, .6, .95)) * (react ? 16 : 0), oX = ox + (react ? ease(phase(u, .6, .95)) * (k ? 9 : -9) : 0); h += ball(oX + (k ? 9 : -9), oy - 12, 5.5, 'eH') + ball(oX, oy, 13, 'eO', '#8e1b14') + (go >= 1 ? T(oX, oy + 4.5, 'OH⁻', 'middle', 'ion w') : ''); }
+      h += ball(X, Y, w ? 7 : 9, 'eH') + (w ? '' : go < .5 ? T(X.toFixed(1), (Y + 4.5).toFixed(1), 'H⁺', 'middle', 'ion') : '');
     });
+    if (up > .15) h += T(cx, (5 - up * 90 - 12).toFixed(1), 'H₂', 'middle', 'ion');
+  }
+  if (react && go > 0 && go < 1) for (let i = 0; i < nH; i++) { const g = clamp(go * 1.5 - (i % z) * .2, 0, 1); h += el(lerp(mx[Math.floor(i / z)] + (i % z - (z - 1) / 2) * 7, H[i][0], ease(g)), lerp(30, 13 - H[i][1], ease(g))); }
+  return h;
+}
+function drawSeries(dt) {
+  const { cx, top, r, bot, liq } = BK, ban = seBan(), on = SE.guess !== null; if (on) SE.t += dt;
+  const drop = on ? ease(phase(SE.t, 0, .7)) : 0, run = on ? phase(SE.t, .7, 2.2) : 0, k = seRate(), m = SE.m, w = SE.liq === 'w', float = w && (m === 'K' || m === 'Na');
+  const tR = SE.t - .7, slow = m === 'Al' && !w ? lerp(.15, 1, phase(tR, 1, 6)) : 1;
+  let milk = w && m === 'Ca' ? phase(tR, 0, 7) : 0, green = m === 'Fe' && !w ? phase(tR, 0, 8) : 0;
+  const body = w ? mix([176, 216, 236], [236, 240, 240], milk) : mix([205, 228, 236], [201, 226, 190], green);
+  let h = bench(214, 54) + shadow(cx + 8, 226, 78) + vesselBack(cx, top, r, bot) + `<path d="M${cx - r} ${liq}V${bot}A${r} 11 0 0 0 ${cx + r} ${bot}V${liq}Z" fill="${body}" opacity="${.78 + milk * .15}"/><ellipse cx="${cx}" cy="${liq}" rx="${r}" ry="11" fill="${mix([220, 239, 246], [246, 248, 247], milk)}" stroke="#7fb0c4" stroke-width=".8"/>`;
+  const fx = cx + (run > 0 ? Math.sin(clock * 1.9) * 40 * run : 0), fy = liq + 2 + (run > 0 ? Math.cos(clock * 2.7) * 4 : 0);
+  if (!ban) h += float ? `<g transform="translate(${fx.toFixed(1)} ${lerp(56, fy + 6, drop).toFixed(1)}) scale(${Math.max(.45, 1 - phase(tR, 0, 26) * .55).toFixed(2)})">${pieceHeld(m)}</g>` : `<g transform="translate(${cx} ${lerp(54, bot + 1, drop).toFixed(1)})">${pieceHeld(m)}</g>`;
+  if (run > 0 && k) {
+    const n = Math.max(k < .1 ? 2 : 4, Math.round(k * 40 * run * slow));
+    for (let i = 0; i < n; i++) { const [a, b, s, c] = BUB[i], sp = k < .1 ? .16 : .5 + c * .35, p = (clock * sp + a) % 1; const y0 = float ? liq + 16 : bot - 14, x0 = float ? fx + (b - .5) * 26 : cx - 36 + b * 72; h += `<circle cx="${(x0 + Math.sin(p * 9 + i) * 3).toFixed(1)}" cy="${lerp(y0, liq + (b - .5) * 8, p).toFixed(1)}" r="${(s * (.6 + p * .5)).toFixed(1)}" fill="#fff" fill-opacity=".6" stroke="#5e9ab4" stroke-width=".9"/>`; }
+    if (float && m === 'K') h += `<g transform="translate(${fx.toFixed(1)} ${(fy - 4).toFixed(1)}) scale(1 ${(1 + Math.sin(clock * 17) * .08).toFixed(3)})"><path d="M-12 0C-18 -18 -6 -26 0 -46C6 -26 18 -18 12 0Z" fill="url(#lil)" stroke="#b98ad8" stroke-width="1"/><path d="M-5 0C-7 -9 -2 -13 0 -21C2 -13 7 -9 5 0Z" fill="#fff" opacity=".85"/></g>`;
+    if (float && m === 'Na') h += `<circle cx="${fx - 6}" cy="${fy - 14}" r="9" fill="url(#vap)"/><circle cx="${fx + 7}" cy="${fy - 20}" r="11" fill="url(#vap)"/>`;
+  }
+  h += vesselFront(cx, top, r, bot, r * .16, 3);
+  if (ban) h += `<path d="M100 122L134 180H66Z" fill="#ffd94a" stroke="#8a5a00" stroke-width="3" stroke-linejoin="round"/><path d="M100 141V160" stroke="#3a2a00" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="170" r="3" fill="#3a2a00"/>`;
+  h += T(cx, 20, `${NAME[m]} (${m})`, 'middle', 'tb') + T(cx, 250, w ? 'ঠান্ডা পানি' : 'লঘু হাইড্রোক্লোরিক এসিড', 'middle');
+  const fy2 = float ? fy : bot - 10;
+  if (!ban) h += `<path d="M${(float ? fx : cx) + 20} ${fy2 - 8}L232 62M${(float ? fx : cx) + 20} ${fy2 + 4}L238 158" stroke="#6d8783" stroke-width="1" stroke-dasharray="4 3" fill="none" opacity=".8"/>`;
+  const react = on && k > 0; h += T(274, 20, 'ধাতুর গায়ে, বড় করে', 'middle', 'tb');
+  h += lens('cl1', 274, 104, 70, ban ? '' : seInset(on && tR > 0 ? (tR / 4.2) % 1 : 0, react), '#eaf6fb');
+  if (ban) h += T(274, 100, 'এ পরীক্ষা', 'middle', 'tb') + T(274, 120, 'করা হয় না', 'middle', 'tb');
+  h += ball(212, 197, 7, w ? 'eO' : 'eH', w ? '#8e1b14' : '#7d8a90') + T(223, 202, w ? 'পানির O' : 'H⁺ আয়ন') + el(288, 197) + T(297, 202, 'ইলেকট্রন');
+  h += T(274, 250, on && !ban ? (k ? 'H₂ গ্যাস উঠছে' : 'কোনো গ্যাস নেই') : '', 'middle', 'tb');
+  byId('sv-series').innerHTML = h;
+}
+DRAW.series = drawSeries;
+function seUI() {
+  press('se-liq', SE.liq);
+  byId('se-m').innerHTML = LADDER.map(m => m === 'H' ? '<span class="hh">[H]</span>' : `<button class="btn" data-v="${m}" aria-pressed="${m === SE.m}" aria-label="${NAME[m]}">${m}${(k => k === undefined ? '<i class="ev"></i>' : `<i class="ev on"><b style="width:${Math.round(k * 100)}%"></b></i>`)(SE.seen[SE.liq + m])}</button>`).join('');
+  const ban = seBan(), k = seRate(), m = SE.m, w = SE.liq === 'w', on = SE.guess !== null;
+  byId('se-g').querySelectorAll('.btn').forEach(b => { b.disabled = ban || on; b.setAttribute('aria-pressed', b.dataset.v === SE.guess); });
+  byId('se-ask').textContent = ban ? 'আরেকটি ধাতু বেছে নাও।' : on ? 'বোতামের নিচের দাগ = বুদবুদের হার। আরেকটি ধাতু পরীক্ষা করো।' : `অনুমান করো: ${NAME[m]} থেকে কি H₂ গ্যাসের বুদবুদ উঠবে?`;
+  if (ban) return say('se-why', `${m} লঘু এসিডের সাথে এত তীব্র বিক্রিয়া করে যে তা বিপজ্জনক। এটি কখনো করা যাবে না। ঠান্ডা পানিতে এর আচরণ দেখো।`, 'bad');
+  if (!on) return say('se-why', '');
+  const ok = (SE.guess === '1') === (k > 0); let t = ok ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ';
+  if (k) t += SEE[SE.liq][m] + ` ${m} ইলেকট্রন ছাড়ে, আর ${w ? 'পানির' : 'এসিডের'} হাইড্রোজেন তা নিয়ে H₂ হয়।<b class="eq">${EQ[SE.liq][m]}</b>`;
+  else if (w && m === 'Al') t += 'গায়ে Al₂O₃-এর পাতলা শক্ত স্তর পানিকে ভেতরের ধাতুতে পৌঁছাতে দেয় না।';
+  else if (w && ['Zn', 'Fe', 'Pb'].includes(m)) t += `ঠান্ডা পানিতে ${m} থেকে বুদবুদ ওঠে না।${m === 'Pb' ? '' : ' উত্তপ্ত ধাতু জলীয় বাষ্পের সাথে বিক্রিয়া করে।'}`;
+  else t += `${m} সিরিজে হাইড্রোজেনের নিচে। এটি ${w ? 'পানি' : 'এসিড'} থেকে হাইড্রোজেনকে সরাতে পারে না, তাই ধাতু ও দ্রবণ আগের মতোই থাকে।`;
+  say('se-why', t, ok ? 'ok' : 'bad');
+}
+const seSet = o => { Object.assign(SE, { guess: null, t: 0 }, o); seUI(); poke(); };
+seg('se-liq', v => seSet({ liq: v })); seg('se-m', v => seSet({ m: v }));
+seg('se-g', v => { SE.guess = v; SE.t = 0; SE.seen[SE.liq + SE.m] = seRate(); seUI(); poke(); });
+seUI();
+
+// ---- tab 2: displacement in a salt solution
+const DM = ['Mg', 'Zn', 'Fe', 'Cu', 'Ag'], DS = { Cu: 'CuSO₄', Fe: 'FeSO₄', Zn: 'ZnSO₄', Ag: 'AgNO₃' };
+const SOL = { Cu: [72, 156, 226], Fe: [190, 222, 172], Zn: [214, 232, 240], Mg: [214, 232, 240], Ag: [222, 232, 236] };
+const HUE = { Cu: 'নীল', Fe: 'হালকা সবুজ', Zn: 'বর্ণহীন', Mg: 'বর্ণহীন', Ag: 'বর্ণহীন' };
+const DEP = { Cu: 'লালচে বাদামি কপার', Fe: 'কালচে ধূসর আয়রন', Zn: 'ধূসর জিংক', Ag: 'চকচকে সিলভারের দানা' };
+const DI = { m: 'Fe', s: 'Cu', guess: null, t: 0 };
+const diGo = () => DM.indexOf(DI.m) < DM.indexOf(DI.s);
+const CRUST = Array.from({ length: 90 }, () => [rnd(), rnd(), rr(2.2, 4.8), rnd() * 6.3]);
+function diInset(u, react) {
+  const { m, s } = DI, two = s === 'Ag', go = react ? phase(u, .32, .55) : 0, left = ease(phase(u, .62, .95)); let h = '';
+  const A = two ? [-40, -14] : [-27], near = react ? ease(phase(u, 0, .3)) : Math.sin(Math.PI * u) ** 2 * .75;
+  for (let c = 0; c < 3; c++) for (let i = -4; i <= 4; i++) { const x = -20 - c * 19, y = 24 + i * 22 + (c % 2 ? 11 : 0); if (c || i || !react) h += atom(x, y, 11, m); }
+  if (react) { if (left > 0) h += `<circle cx="-20" cy="24" r="10" fill="#d5e6ea" opacity="${left}"/>`; h += go < 1 ? atom(-20, 24, 11, m) + T(-20, 28.5, m, 'middle', 'ion') : ion(-20 + left * 62, 24 + left * 8, 14, m, 2); }
+  A.forEach(y => { const x = lerp(54, 6, near); h += go < 1 ? ion(x, y, 14, s, CH[s]) : atom(6, y, 12, s) + T(6, y + 4.5, s, 'middle', s === 'Cu' ? 'ion' : 'ion'); });
+  if (go > 0 && go < 1) for (let i = 0; i < 2; i++) { const g = ease(clamp(go * 1.35 - i * .3, 0, 1)), y1 = two ? A[1 - i] : A[0] + (i ? 5 : -5); h += el(...along([[-20, 24], [-28, 10], [-24, y1], [-6, y1]], g)); }
+  return h;
+}
+function drawDisplace(dt) {
+  const { m, s } = DI, on = DI.guess !== null, react = on && diGo(); if (on) DI.t += dt;
+  const u = react ? ease(phase(DI.t, .3, 7)) : 0, { cx, top, r, bot } = BK, liq = 96, dipped = on ? 1 : 0, yb = on ? lerp(150, 202, ease(phase(DI.t, 0, .5))) : 84;
+  const c = mix(SOL[s], SOL[m], u); let h = bench(214, 54) + shadow(cx + 8, 226, 78) + vesselBack(cx, top, r, bot);
+  h += `<path d="M${cx - r} ${liq}V${bot}A${r} 11 0 0 0 ${cx + r} ${bot}V${liq}Z" fill="${c}" opacity=".86"/><ellipse cx="${cx}" cy="${liq}" rx="${r}" ry="11" fill="${c}" stroke="#5a9fbf" stroke-width=".8"/><ellipse cx="${cx - 12}" cy="${liq - 2}" rx="${r * .6}" ry="5" fill="#fff" opacity=".28"/>`;
+  const yt = yb - 158, thin = u * 2.5;
+  h += `<path d="M${cx - 15 + thin / 4} ${yt}h30V${yb - 3}q0 3 -3 3h-24q-3 0 -3 -3Z" fill="url(#l${m})" stroke="${EDGE[m]}" stroke-width="1.6"/><path d="M${cx - 9} ${yt + 6}V${yb - 8}" stroke="#fff" stroke-width="2.4" opacity=".55" stroke-linecap="round"/>`;
+  if (u > .01) { let d = ''; CRUST.slice(0, Math.round(90 * u)).forEach(([a, b, q, g], i) => { const x = i % 3 === 0 ? cx - 16 + a * 3 : i % 3 === 1 ? cx + 13 + a * 3 : cx - 14 + a * 28, y = liq + 8 + b * (yb - liq - 7); d += s === 'Ag' ? `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(g) * q * 2.1).toFixed(1)} ${(Math.sin(g) * q * 2.1).toFixed(1)}m-1 -2l${(Math.cos(g + 1) * q).toFixed(1)} ${(Math.sin(g + 1) * q).toFixed(1)}" stroke="${i % 2 ? '#f7f9fa' : '#98a3a9'}" stroke-width="1.8" stroke-linecap="round"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(q * (.5 + u * .5)).toFixed(1)}" fill="url(#r${s})" stroke="${EDGE[s]}" stroke-width=".6"/>`; }); h += d; }
+  h += `<path d="M${cx - r} ${liq}A${r} 11 0 0 0 ${cx + r} ${liq}V${liq + 14}H${cx - r}Z" fill="${c}" opacity="${dipped ? .45 : 0}"/>` + vesselFront(cx, top, r, bot, r * .16, 3);
+  h += `<path d="M${cx + 30} 178L228 58M${cx + 30} 190L234 156" stroke="#6d8783" stroke-width="1" stroke-dasharray="4 3" opacity="${on ? .8 : 0}"/>`;
+  h += T(174, 20, `${m} পাত`, 'end', 'tb') + dotL(136, 24, cx + 12, 38) + T(cx, 250, `${DS[s]} দ্রবণ`, 'middle', 'tb');
+  h += T(278, 20, 'পাতের গায়ে', 'middle', 'tb') + lens('cl2', 278, 104, 70, diInset(on && DI.t > .5 ? ((DI.t - .5) / 4.6) % 1 : 0, react), '#eaf6fb');
+  h += el(232, 197) + T(242, 202, 'ইলেকট্রন') + T(278, 250, on ? (react ? (u > .9 ? 'দ্রবণ এখন ' + HUE[m] : 'বিক্রিয়া চলছে') : 'কোনো পরিবর্তন নেই') : '', 'middle', 'tb');
+  byId('sv-displace').innerHTML = h;
+}
+DRAW.displace = drawDisplace;
+function diUI() {
+  byId('di-m').innerHTML = DM.map(m => `<button class="btn" data-v="${m}" aria-label="${NAME[m]}" aria-pressed="${m === DI.m}">${m}</button>`).join('');
+  byId('di-s').innerHTML = Object.keys(DS).map(s => `<button class="btn" data-v="${s}" aria-pressed="${s === DI.s}">${DS[s]}</button>`).join('');
+  const { m, s, guess } = DI, on = guess !== null, two = s === 'Ag', go = diGo();
+  byId('di-g').querySelectorAll('.btn').forEach(b => { b.disabled = on; b.setAttribute('aria-pressed', b.dataset.v === guess); });
+  byId('di-ask').textContent = on ? 'আরেক জোড়া ধাতু ও দ্রবণ নিয়ে দেখো।' : `অনুমান করো: ${DS[s]} দ্রবণে ${NAME[m]} ডোবালে কী হবে?`;
+  if (!on) return say('di-why', '');
+  const ok = (guess === '1') === go, p = ok ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ';
+  if (go) say('di-why', p + `${m}, ${s}-এর চেয়ে বেশি সক্রিয়। ${m} ইলেকট্রন ছেড়ে দ্রবণে যায়, পাতের গায়ে জমে ${DEP[s]}। ${HUE[s] === HUE[m] ? 'দ্রবণ বর্ণহীনই থাকে।' : `দ্রবণ ${HUE[s]} থেকে ${HUE[m]} হয়।`}<b class="eq">${two ? `${m} + 2AgNO₃ → ${m}(NO₃)₂ + 2Ag` : `${m} + ${DS[s]} → ${m}SO₄ + ${s}`}</b><span class="eq">জারণ: ${m} → ${m}²⁺ + 2e⁻<br>বিজারণ: ${two ? '2Ag⁺ + 2e⁻ → 2Ag' : `${s}²⁺ + 2e⁻ → ${s}`}</span>`, ok ? 'ok' : 'bad');
+  else say('di-why', p + (m === s ? `পাত ও দ্রবণের আয়ন একই ধাতুর, তাই কেউ কাউকে সরায় না।` : `${m}, ${s}-এর চেয়ে কম সক্রিয়। তাই ${s}-কে তার লবণ থেকে সরাতে পারে না।`), ok ? 'ok' : 'bad');
+}
+const diSet = o => { Object.assign(DI, { guess: null, t: 0 }, o); diUI(); poke(); };
+seg('di-m', m => diSet({ m })); seg('di-s', s => diSet({ s })); seg('di-g', v => { DI.guess = v; DI.t = 0; diUI(); poke(); });
+diUI();
+
+// ---- tab 3: from ore to metal
+const ORE = {
+  al: { btn: 'Al₂O₃', name: 'অ্যালুমিনিয়াম অক্সাইড', m: 'Al', src: 'বক্সাইট থেকে পাওয়া', a: 'e', c: [['#ffffff', '#c9d1d4'], ['#f1f4f5', '#b3bdc1']] },
+  zn: { btn: 'ZnO', name: 'জিংক অক্সাইড', m: 'Zn', src: 'জিংক আকরিক থেকে পাওয়া', a: 'c', c: [['#fdfcf3', '#cfcab4'], ['#f4f1df', '#b9b397']] },
+  hg: { btn: 'HgS', name: 'মার্কারি সালফাইড', m: 'Hg', src: 'সিন্নাবার আকরিক', a: 'h', c: [['#e2503f', '#7d1c14'], ['#c43a2c', '#64140e']] },
+  au: { btn: 'Au', name: 'গোল্ড', m: 'Au', src: 'বালির সাথে মিশে থাকা', a: 'n', c: [['#f7d873', '#8a620b'], ['#cdb084', '#80663b']] },
+};
+const WAY = { e: 'তড়িৎ বিশ্লেষণ', c: 'কার্বন বিজারণ', h: 'বাতাসে উত্তপ্ত করা', n: 'বিশুদ্ধই পাওয়া যায়' };
+const EX = { o: 'al', g: null, t: 0 };
+const SERIES = ['K', 'Na', 'Ca', 'Mg', 'Al', 'Zn', 'Fe', 'Pb', 'Cu', 'Hg', 'Ag', 'Pt', 'Au'];
+const HEAP = Array.from({ length: 46 }, () => [rnd(), rnd(), rr(3.5, 7), rnd()]);
+const HEAP2 = Array.from({ length: 120 }, () => [rnd(), rnd(), rr(3.5, 6.5), rnd()]);
+const scaleY = (x, y, body) => `<g transform="translate(${x} ${y}) scale(1 ${(1 + Math.sin(clock * 13) * .05).toFixed(3)})">${body}</g>`;
+function oreView() {
+  const o = ORE[EX.o]; let h = bench(222, 68) + shadow(130, 238, 92);
+  h += '<path d="M34 214Q130 262 226 214Q222 246 130 248Q38 246 34 214Z" fill="#dcebf0" stroke="#6f97a3" stroke-width="2"/>';
+  const g = HEAP2.map(([a, b, r, c]) => { const y = 226 - b * 82, w = 80 * (1 - b * .86); return [130 + (a - .5) * 2 * w, y + Math.abs(a - .5) * 8, r * 1.7, c]; }).sort((p, q) => p[1] - q[1]);
+  h += '<path d="M52 220Q92 176 118 148Q130 136 142 148Q170 178 214 220Q130 252 46 220Z" fill="' + (EX.o === 'al' || EX.o === 'zn' ? '#d9ddda' : o.c[1][1]) + '"/>';
+  g.forEach(([x, y, r, c], i) => { const k = EX.o === 'au' ? (i % 4 === 0 ? 0 : 1) : c > .5 ? 1 : 0, col = o.c[k]; h += `<path d="M${(x - r).toFixed(1)} ${y.toFixed(1)}l${(r * .4).toFixed(1)} ${(-r * .8).toFixed(1)}l${(r * .9).toFixed(1)} ${(-r * .1).toFixed(1)}l${(r * .6).toFixed(1)} ${(r * .8).toFixed(1)}l${(-r * .6).toFixed(1)} ${(r * .7).toFixed(1)}h${(-r * .9).toFixed(1)}Z" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.1" stroke-linejoin="round"/><path d="M${(x - r * .5).toFixed(1)} ${(y - r * .6).toFixed(1)}l${(r * .7).toFixed(1)} ${(-r * .1).toFixed(1)}" stroke="#fff" stroke-width="1.3" opacity=".7"/>`; });
+  h += '<path d="M34 214Q130 262 226 214" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>';
+  h += T(130, 26, o.btn, 'middle', 'tb') + T(130, 46, o.name, 'middle') + T(130, 66, o.src, 'middle', 't2') + T(130, 276, 'কোন পদ্ধতিতে ধাতু মিলবে?', 'middle', 'tb');
+  h += T(300, 20, 'সক্রিয়তা', 'middle', 'tb');
+  SERIES.forEach((m, i) => { const y = 28 + i * 14.6, on = m === o.m; h += `<rect x="${on ? 268 : 276}" y="${y}" width="${on ? 64 : 48}" height="${on ? 16 : 13.6}" rx="3" fill="${on ? '#0f766e' : mix([244, 196, 140], [214, 226, 224], i / 12)}" stroke="${on ? '#0b4f49' : '#a9bab6'}" stroke-width="1"/>${T(300, y + 11.8, m, 'middle', 'ion' + (on ? ' w' : ''))}`; });
+  return h;
+}
+function cellView(u) {
+  let h = bench(248, 42) + shadow(130, 258, 116), x = 24, y = 108, w = 196, b = 244;
+  h += `<path d="M${x} ${y}h${w}V${b - 8}q0 8 -8 8H${x + 8}q-8 0 -8 -8Z" fill="url(#stl)" stroke="#44535a" stroke-width="2"/><path d="M${x + 8} ${y}h${w - 16}V${b - 10}H${x + 8}Z" fill="url(#graph)" stroke="#23282a" stroke-width="1.4"/>`;
+  const L0 = x + 22, R0 = x + w - 22, B0 = b - 24, al = 5 + u * 21;
+  h += `<rect x="${L0}" y="${y}" width="${R0 - L0}" height="${B0 - y}" fill="#4a4f51"/><rect x="${L0}" y="136" width="${R0 - L0}" height="${B0 - 136}" fill="url(#melt)"/><ellipse cx="${(L0 + R0) / 2}" cy="136" rx="${(R0 - L0) / 2}" ry="5" fill="#ffe2a0" stroke="#d98322" stroke-width="1"/>`;
+  h += `<rect x="${L0}" y="${B0 - al}" width="${R0 - L0}" height="${al}" fill="url(#lAl)"/><ellipse cx="${(L0 + R0) / 2}" cy="${B0 - al}" rx="${(R0 - L0) / 2}" ry="4" fill="#f4f8fa" stroke="#8d979e" stroke-width="1"/>`;
+  const rods = [66, 122, 178]; h += '<rect x="46" y="62" width="152" height="11" rx="3" fill="url(#lCu)" stroke="#7a3813" stroke-width="1.4"/>';
+  rods.forEach(r => { h += `<rect x="${r - 4}" y="70" width="8" height="22" fill="url(#me)" stroke="#4d595e" stroke-width="1"/><path d="M${r - 13} 90h26V172q0 5 -5 5h-16q-5 0 -5 -5Z" fill="url(#graph)" stroke="#1f2426" stroke-width="1.5"/><path d="M${r - 13} 138h26V172q0 5 -5 5h-16q-5 0 -5 -5Z" fill="#f08a24" opacity=".22"/>`; });
+  for (let i = 0; i < 15; i++) { const [a, c, s] = BUB[i], p = (clock * .4 + a) % 1, r = rods[i % 3]; h += `<circle cx="${(r + (c > .5 ? 15 : -15) + Math.sin(p * 8 + i) * 2).toFixed(1)}" cy="${lerp(172, 137, p).toFixed(1)}" r="${(s * .9).toFixed(1)}" fill="#fff" fill-opacity=".7" stroke="#c0701c" stroke-width=".8"/>`; }
+  for (let i = 0; i < 4; i++) { const p = (clock * .22 + i / 4) % 1, X = [94, 150, 94, 150][i]; const o = Math.min(1, p * 5, (1 - p) * 5); h += ion(X, lerp(146, B0 - al - 6, p), 12.5, 'Al', 3, o); }
+  for (let i = 0; i < 3; i++) { const p = (clock * .22 + i / 3 + .15) % 1, o = Math.min(1, p * 5, (1 - p) * 5), Y = lerp(196, 180, p), X = rods[i] + (1 - p) * 8; h += `<g opacity="${o.toFixed(2)}">${ball(X, Y, 11, 'eO', '#8e1b14')}${T(X.toFixed(1), (Y + 4.5).toFixed(1), 'O²⁻', 'middle', 'ion w')}</g>`; }
+  const pA = [[190, 67], [262, 67], [262, 92]], pC = [[314, 92], [314, 84], [340, 84], [340, 236], [222, 236]];
+  h += wire('M190 67H262V92', '#d8483c') + wire('M314 92V84H340V236H221', '#3b6fb5');
+  h += '<rect x="244" y="92" width="88" height="40" rx="6" fill="url(#stl)" stroke="#3f4b50" stroke-width="2"/><rect x="244" y="92" width="44" height="40" rx="6" fill="#d8483c" opacity=".85"/>' + T(262, 118, '+', 'middle', 'tb w') + T(314, 118, '−', 'middle', 'tb');
+  for (let i = 0; i < 3; i++) { const p = (clock * .35 + i / 3) % 1; h += el(...along(pA, p)); } for (let i = 0; i < 5; i++) { const p = (clock * .16 + i / 5) % 1; h += el(...along(pC, p)); }
+  h += T(8, 20, 'কার্বন দণ্ড: অ্যানোড (+)', 'start', 'tb') + dotL(40, 25, 60, 98) + T(196, 48, 'O₂ গ্যাস তৈরি হয়', 'start') + dotL(210, 52, 194, 146);
+  h += T(230, 156, 'গলিত Al₂O₃ +') + T(230, 173, 'ক্রায়োলাইট') + T(230, 190, '৮০০-১০০০°C', 'start', 'tb') + dotL(227, 152, 192, 160) + T(230, 220, 'গলিত Al জমছে') + dotL(227, 216, 192, 214);
+  return h + T(8, 278, 'গ্রাফাইটের আস্তরণ: ক্যাথোড (−)', 'start', 'tb') + dotL(60, 264, 60, 231);
+}
+function retortView(u, zn) {
+  const cx = 104, cy = 138, r = 46; let h = bench(238, 52) + shadow(104, 250, 60) + shadow(290, 254, 56);
+  h += tripodBack(cx, 192, 236) + `<circle cx="${cx}" cy="178" r="46" fill="url(#glow)"/>` + scaleY(cx, 203, flame(0, 0, 1.15)) + burner(cx, 246, 40);
+  const neck = `M${cx + 6} ${cy - 30}C${cx + 60} ${cy - 46} ${cx + 110} ${cy - 20} 272 176`, wall = zn ? ['#8a5836', '#d29a6c'] : ['#6f97a3', '#e4f2f6'];
+  h += `<path d="${neck}" fill="none" stroke="${wall[0]}" stroke-width="27"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${wall[1]}" stroke="${wall[0]}" stroke-width="${zn ? 5 : 2.4}"/><path d="${neck}" fill="none" stroke="${wall[1]}" stroke-width="${zn ? 20 : 23}"/>`;
+  if (zn) h += `<circle cx="${cx}" cy="${cy}" r="${r - 8}" fill="#6b3f22"/><path d="${neck}" fill="none" stroke="#7a4a2a" stroke-width="12"/><circle cx="${cx}" cy="${cy + 14}" r="34" fill="url(#glow)"/>`;
+  h += `<clipPath id="cr"><circle cx="${cx}" cy="${cy}" r="${r - (zn ? 8 : 2)}"/></clipPath><g clip-path="url(#cr)">`;
+  const lv = lerp(16, 34, u); h += `<path d="M50 ${cy + lv}Q${cx} ${cy + lv - 12} 158 ${cy + lv}V200H50Z" fill="${zn ? '#b9b39a' : '#8f241a'}"/>`;
+  HEAP.forEach(([a, b, s, c], i) => { const x = cx - 44 + a * 88, y = cy + lv - 8 + b * 34 + Math.abs(a - .5) * 10; const f = zn ? (i % 3 ? '#fffdf2' : '#33383a') : c > .5 ? '#d8432f' : '#a92a1d'; h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s * .8).toFixed(1)}" fill="${f}" stroke="${zn ? '#8d8870' : '#6d170f'}" stroke-width=".8"/>`; });
+  h += '</g>';
+  const P = [[cx + 4, cy - 6], [cx + 20, cy - 34], [cx + 56, cy - 38], [cx + 98, cy - 24], [234, 142], [272, 176]];
+  for (let i = 0; i < 9; i++) { const p = (clock * .2 + i / 9) % 1, [X, Y] = along(P, p), hot = p < .6; h += i % 3 === 2 ? `<g>${zn ? ball(X - 4, Y, 5, 'eC', '#1c1f21') : ball(X - 5, Y + 2, 4.5, 'eO', '#8e1b14') + ball(X, Y, 5.5, 'eS', '#8d6b05')}${ball(X + 5, Y + 2, 4.5, 'eO', '#8e1b14')}</g>` : atom(X, Y, hot ? 4.5 : 5.5, zn ? 'Zn' : 'Hg'); }
+  if (!zn) h += `<path d="M${cx - 5} ${cy - 24}C${cx + 40} ${cy - 44} ${cx + 100} ${cy - 30} 262 160" fill="none" stroke="#fff" stroke-width="3" opacity=".75" stroke-linecap="round"/><path d="M${cx - 34} ${cy - 14}A36 36 0 0 1 ${cx - 12} ${cy - 34}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  else h += `<path d="M${cx - 40} ${cy - 12}A42 42 0 0 1 ${cx - 12} ${cy - 40}" fill="none" stroke="#f0c8a4" stroke-width="3" stroke-linecap="round"/>`;
+  h += tripod(cx, 188, 44, 244) + gauze(cx, 188, 44);
+  h += vesselBack(292, 184, 36, 244); if (!zn) h += `<path d="M256 200V244A36 5.8 0 0 0 328 244V200Z" fill="url(#wa)"/><ellipse cx="292" cy="200" rx="36" ry="5.8" fill="url(#was)"/>`;
+  const q = u * 15; h += q > 1 ? `<path d="M258 ${246 - q}Q292 ${242 - q} 326 ${246 - q}V245A34 5 0 0 1 258 245Z" fill="url(#l${zn ? 'Zn' : 'Hg'})" stroke="${EDGE[zn ? 'Zn' : 'Hg']}" stroke-width="1"/>` : '';
+  const dp = (clock * .8) % 1; h += u < 1 || !reduced ? atom(276, lerp(184, 240 - q, dp * dp), 4, zn ? 'Zn' : 'Hg') : ''; h += vesselFront(292, 184, 36, 244);
+  for (let i = 0; i < 5; i++) { const p = (clock * .3 + i / 5) % 1; h += `<circle cx="${(306 + Math.sin(p * 6 + i) * 5).toFixed(1)}" cy="${lerp(182, 120, p).toFixed(1)}" r="${(3 + p * 5).toFixed(1)}" fill="url(#vap)" stroke="#9db4bb" stroke-width=".7" opacity="${(1 - p).toFixed(2)}"/>`; }
+  h += T(96, 22, zn ? 'ZnO + কার্বন (C)' : 'HgS গুঁড়া', 'middle', 'tb') + dotL(98, 28, 98, cy + 24) + T(300, 92, zn ? 'CO গ্যাস' : 'SO₂ গ্যাস', 'middle') + dotL(304, 97, 306, 132);
+  h += T(200, 60, zn ? 'জিংকের বাষ্প' : 'মার্কারির বাষ্প', 'middle') + dotL(200, 65, 188, 112) + T(292, 276, zn ? 'জিংক জমছে' : 'মার্কারি জমছে', 'middle', 'tb');
+  if (!zn) h += `<path d="M14 96C34 92 46 100 56 114" fill="none" stroke="#6f97a3" stroke-width="13"/><path d="M12 96C34 92 46 100 58 116" fill="none" stroke="#e4f2f6" stroke-width="9"/><path d="M14 96l16 0M25 91l7 5l-7 5" fill="none" stroke="#3b6fb5" stroke-width="2"/>` + T(6, 82, 'বাতাস (O₂)');
+  return h;
+}
+function panView() {
+  let h = bench(236, 54) + shadow(180, 246, 150); const w = Math.sin(clock * 1.7) * 5;
+  h += '<path d="M36 150Q50 236 180 240Q310 236 324 150Z" fill="url(#stl)" stroke="#3f4b50" stroke-width="2.4"/><ellipse cx="180" cy="150" rx="144" ry="40" fill="#6f7d84" stroke="#3f4b50" stroke-width="2"/><ellipse cx="180" cy="153" rx="134" ry="34" fill="#a9d6ea"/><ellipse cx="180" cy="153" rx="134" ry="34" fill="url(#wa)" opacity=".6"/>';
+  h += `<path d="M${84 + w} 160Q130 134 196 146Q260 150 ${282 + w} 164Q240 184 176 184Q112 182 ${84 + w} 160Z" fill="#c9a878" opacity=".95"/>`;
+  HEAP.forEach(([a, b, s, c], i) => { const x = 180 + (a - .5) * 170 * (1 - Math.abs(b - .5)) + w, y = 164 + (b - .5) * 34; h += i % 4 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s * .55).toFixed(1)}" fill="${c > .5 ? '#a98455' : '#e3cda4'}" stroke="#7d6136" stroke-width=".6"/>` : `<path d="M${(x - s).toFixed(1)} ${y.toFixed(1)}q${(s * .3).toFixed(1)} ${-s} ${s.toFixed(1)} ${(-s * .8).toFixed(1)}t${s.toFixed(1)} ${(s * .7).toFixed(1)}q${(-s * .6).toFixed(1)} ${s} ${(-s * 2).toFixed(1)} ${(s * .1).toFixed(1)}Z" fill="url(#rAu)" stroke="#875f08" stroke-width="1"/>`; });
+  h += `<path d="M62 150Q90 128 150 124" fill="none" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/><path d="M92 172Q180 200 270 170" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/>`;
+  return h + T(180, 26, 'গোল্ড ভারী, তলায় থেকে যায়', 'middle', 'tb') + T(180, 48, 'হালকা বালি পানির সাথে সরে যায়', 'middle') + T(300, 100, 'গোল্ডের দানা', 'middle') + dotL(290, 106, 226, 160) + T(180, 278, 'রাসায়নিক বিজারণ লাগে না', 'middle', 'tb');
+}
+DRAW.extract = dt => { const o = EX.o, ok = EX.g === ORE[o].a; if (ok) EX.t += dt; const u = phase(EX.t, 0, 14); byId('sv-extract').innerHTML = !ok ? oreView() : o === 'al' ? cellView(u) : o === 'au' ? panView() : retortView(u, o === 'zn'); };
+const EXW = {
+  al: '<b>ঠিক।</b> Al বেশি সক্রিয়, অক্সিজেনকে শক্ত করে ধরে রাখে। তাই তড়িৎ বিশ্লেষণ লাগে। Al₂O₃ গলে ২০৫০°C-এ; ক্রায়োলাইট মেশালে ৮০০-১০০০°C-এই গলে।<span class="eq">ক্যাথোডে (বিজারণ): 4Al³⁺ + 12e⁻ → 4Al<br>অ্যানোডে (জারণ): 6O²⁻ → 3O₂ + 12e⁻</span>',
+  zn: '<b>ঠিক।</b> Zn মধ্যম সক্রিয়। কার্বন ZnO থেকে অক্সিজেন সরিয়ে নেয়: ZnO বিজারিত হয়, কার্বন জারিত হয়।<b class="eq">ZnO + C → Zn + CO</b>',
+  hg: '<b>ঠিক।</b> Hg কম সক্রিয়, তাই আলাদা বিজারক লাগে না। একে স্ববিজারণ বলে। মার্কারির বাষ্প ও SO₂ বিষাক্ত, এ কাজ শুধু কারখানায় হয়।<span class="eq">2HgS + 3O₂ → 2HgO + 2SO₂<br>2HgO + HgS → 3Hg + SO₂</span>',
+  au: '<b>ঠিক।</b> Au প্রায় অসক্রিয়। প্রকৃতিতে যৌগ না হয়ে মৌল অবস্থায় থাকে, তাই শুধু বালি থেকে আলাদা করলেই চলে।',
+};
+const EXB = {
+  al: { c: 'কার্বনের চেয়ে Al অক্সিজেনকে বেশি শক্ত করে ধরে রাখে, তাই কার্বন তাকে সহজে সরাতে পারে না।', h: 'শুধু তাপে Al₂O₃ ভাঙে না, কারণ Al বেশি সক্রিয়।', n: 'Al সক্রিয় ধাতু, প্রকৃতিতে মুক্ত অবস্থায় থাকে না।' },
+  zn: { e: 'এভাবেও সম্ভব, কিন্তু বিদ্যুতের খরচ বেশি। Zn-এর জন্য বইয়ের সহজ পথটি খোঁজো।', h: 'Zn মধ্যম সক্রিয়। বাতাসে গরম করলে ZnO যেমন ছিল তেমনই থাকে, একটি বিজারক লাগবে।', n: 'Zn প্রকৃতিতে যৌগ হিসেবে থাকে, মুক্ত অবস্থায় নয়।' },
+  hg: { e: 'Hg এত কম সক্রিয় যে বিদ্যুৎ খরচ করার দরকার নেই।', c: 'আলাদা বিজারক ছাড়াই হয়। Hg সিরিজে Zn, Fe ও Pb-এর অনেক নিচে।', n: 'আকরিকে Hg সালফারের সাথে যুক্ত। আগে সালফার সরাতে হবে।' },
+  au: { e: 'যৌগই নেই, তাই ভাঙার কিছু নেই।', c: 'গোল্ড অক্সিজেনের সাথে যুক্ত নেই, তাই বিজারক লাগে না।', h: 'গোল্ড আগে থেকেই মৌল অবস্থায় আছে, গরম করে মুক্ত করার কিছু নেই।' },
+};
+function exUI() {
+  byId('ex-o').innerHTML = Object.keys(ORE).map(k => `<button class="btn" data-v="${k}" aria-pressed="${k === EX.o}">${ORE[k].btn}</button>`).join('');
+  byId('ex-g').innerHTML = Object.keys(WAY).map(k => `<button class="btn" style="flex:1 1 45%" data-v="${k}" aria-pressed="${k === EX.g}">${WAY[k]}</button>`).join('');
+  const ok = EX.g === ORE[EX.o].a; byId('ex-ask').textContent = ok ? (EX.o === 'au' ? 'গোল্ড আলাদা হচ্ছে।' : 'ধাতু তৈরি হচ্ছে।') + ' এবার আরেকটি নাও।' : 'সিরিজে অবস্থান দেখে পদ্ধতি বেছে নাও।';
+  if (!EX.g) return say('ex-why', ''); say('ex-why', ok ? EXW[EX.o] : '<b>আবার ভাবো।</b> ' + EXB[EX.o][EX.g], ok ? 'ok' : 'bad');
+}
+seg('ex-o', o => { Object.assign(EX, { o, g: null, t: 0 }); exUI(); poke(); }); seg('ex-g', g => { EX.g = g; EX.t = 0; exUI(); poke(); });
+exUI();
+
+// ---- tab 4a: four test tubes; 4b: under a water drop
+const RU = { sub: 'tubes', g: null, d: 0, step: 0 };
+const TX = [48, 136, 224, 312];
+const SPOT = Array.from({ length: 60 }, () => [rnd(), rnd(), rr(1.4, 3.4), rnd()]);
+const tube = (x, c) => `<path d="M${x - 24} 46V196A24 24 0 0 0 ${x + 24} 196V46" fill="${c}"/>`;
+function nailRust(x, y, u) {
+  let h = nail(x, y, 104, 5); if (u <= 0) return h; h += `<g transform="translate(${x} ${y}) rotate(5)"><path d="M-3.5 6V92L0 104L3.5 92V6Z" fill="#9c4a1e" opacity="${(u * .75).toFixed(2)}"/><rect x="-9" y="0" width="18" height="6" rx="2" fill="#9c4a1e" opacity="${(u * .75).toFixed(2)}"/>`;
+  SPOT.slice(0, Math.round(60 * u)).forEach(([a, b, r]) => { h += `<circle cx="${((a - .5) * 11).toFixed(1)}" cy="${(3 + b * 94).toFixed(1)}" r="${(r * (.6 + u * .7)).toFixed(1)}" fill="url(#rst)" stroke="#7c3411" stroke-width=".5"/>`; }); return h + '</g>';
+}
+DRAW.tubes = () => {
+  const u = phase(RU.d, .6, 7); let h = bench(236, 54);
+  h += '<rect x="6" y="208" width="348" height="30" rx="4" fill="url(#wood)" stroke="#7a5226" stroke-width="1.6"/><path d="M12 214H346" stroke="#edcb97" stroke-width="1.6" opacity=".7"/>';
+  TX.forEach((x, i) => {
+    h += `<ellipse cx="${x}" cy="209" rx="27" ry="6" fill="#5f3f1a"/>` + tube(x, '#eaf5f8');
+    const wt = [0, 62, 88, 118][i], wc = i === 3 ? mix([170, 214, 236], [206, 160, 112], u * .75) : 'rgb(170,214,236)';
+    if (i) h += `<path d="M${x - 23} ${wt}V196A23 23 0 0 0 ${x + 23} 196V${wt}Z" fill="${wc}" opacity=".85"/><ellipse cx="${x}" cy="${wt}" rx="23" ry="4" fill="#d8eef7" stroke="#6faac4" stroke-width=".8"/>`;
+    if (i === 2) h += `<path d="M${x - 23} 72V88A23 4 0 0 0 ${x + 23} 88V72Z" fill="url(#oil)" opacity=".92"/><ellipse cx="${x}" cy="72" rx="23" ry="4" fill="#fbe39a" stroke="#b9852a" stroke-width=".8"/>`;
+    if (i === 0) { HEAP.slice(0, 34).forEach(([a, b, s]) => { const yy = 197 + b * 15, ww = 17 * Math.sqrt(Math.max(.1, 1 - ((yy - 196) / 24) ** 2)); h += `<rect x="${(x + (a - .5) * 2 * ww - s * .6).toFixed(1)}" y="${(yy - 5).toFixed(1)}" width="${(s * 1.3).toFixed(1)}" height="${(s * 1.2).toFixed(1)}" rx="1.5" fill="#fdfefe" stroke="#a7b5ba" stroke-width=".8" transform="rotate(${Math.round(b * 60)} ${x} ${yy.toFixed(1)})"/>`; }); }
+    h += nailRust(x - 1 + (i ? 4 : 3), i ? 108 : 92, i === 3 ? u : 0);
+    if (i === 3 && u > .1) SPOT.slice(0, Math.round(u * 26)).forEach(([a, b, r]) => { h += `<circle cx="${(x + (a - .5) * 32).toFixed(1)}" cy="${(208 + b * 9 - Math.abs(a - .5) * 14).toFixed(1)}" r="${r.toFixed(1)}" fill="#a4501f" opacity=".85"/>`; });
+    const o2 = (X, Y) => ball(X - 3.6, Y, 4.2, 'eO', '#8e1b14') + ball(X + 3.6, Y, 4.2, 'eO', '#8e1b14');
+    if (i === 0) [[-12, 70], [13, 98], [-13, 124], [12, 156]].forEach(([a, b], j) => { h += o2(x + a, b + Math.sin(clock * 1.3 + j) * 4); });
+    if (i === 3) [[-11, 66, 0], [10, 92, 0], [-13, 134, 1], [15, 158, 1], [-13, 182, 1], [14, 128, 1]].forEach(([a, b], j) => { h += o2(x + a + Math.cos(clock + j) * 2, b + Math.sin(clock * 1.3 + j) * 4); });
+    if (i === 1 || i === 0) h += `<path d="M${x - 21} 50L${x - 25} 28Q${x} 22 ${x + 25} 28L${x + 21} 50Q${x} 55 ${x - 21} 50Z" fill="url(#cork)" stroke="#6b431a" stroke-width="1.5"/><ellipse cx="${x}" cy="28" rx="25" ry="4.5" fill="#d9a970" stroke="#6b431a" stroke-width="1.2"/>`;
+    h += `<path d="M${x - 24} 46V196A24 24 0 0 0 ${x + 24} 196V46" fill="url(#gl)" stroke="#6f97a3" stroke-width="2"/><path d="M${x - 17} 58V188" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/><path d="M${x - 27} 46A27 5 0 0 0 ${x + 27} 46" fill="none" stroke="#5f8995" stroke-width="2.6"/>`;
+    h += `<path d="M${x - 29} 222H${x + 29}V236H${x - 29}Z" fill="url(#wood)"/><circle cx="${x}" cy="228" r="10.5" fill="${RU.g === String(i) ? '#0f766e' : '#fffaf0'}" stroke="#6b431a" stroke-width="1.4"/>` + T(x, 233, bn(i + 1), 'middle', 'tb' + (RU.g === String(i) ? ' w' : ''));
+    const lb = [['শুষ্ক বাতাস,', 'CaCl₂'], ['ফুটানো পানি,', 'পুরো ভরা'], ['ফুটানো পানি,', 'উপরে তেল'], ['ঠান্ডা পানি,', 'বাতাস আছে']][i]; h += T(x, 258, lb[0], 'middle') + T(x, 277, lb[1], 'middle');
+    h += `<rect class="hit" data-t="${i}" x="${x - 42}" y="20" width="84" height="264" fill="transparent"/>`;
   });
+  h += ball(150, 11, 4.2, 'eO', '#8e1b14') + ball(157.2, 11, 4.2, 'eO', '#8e1b14') + T(168, 16, 'অক্সিজেন (O₂)');
+  byId('sv-tubes').innerHTML = h;
+};
+const DAYS = d => d < .05 ? 'শুরুতে' : bn(d.toFixed(0)) + ' দিন পর';
+function ruUI() {
+  press('ru-g', RU.g); byId('ru-d').disabled = RU.g === null; byId('ru-d').value = RU.d; byId('ru-dv').textContent = DAYS(RU.d);
+  byId('ru-ask').textContent = RU.g === null ? 'আগে অনুমান করো: কোন পেরেকে মরিচা পড়বে?' : RU.d < 6.95 ? 'এবার স্লাইডার টেনে এক সপ্তাহ পার করো।' : 'এক সপ্তাহ পর যা দেখা গেল';
+  if (RU.g === null) return say('ru-why', '');
+  if (RU.d < .6) return say('ru-why', 'এখনো চারটি পেরেকই চকচকে।');
+  if (RU.d < 6.95) return say('ru-why', '৪ নম্বর টেস্টটিউবে বাদামি দাগ বাড়ছে। বাকি তিনটি আগের মতো।');
+  say('ru-why', (RU.g === '3' ? '<b>ঠিক অনুমান।</b> ' : '<b>অনুমান মেলেনি।</b> ') + 'শুধু ৪ নম্বরে পানি ও অক্সিজেন দুটিই আছে, তাই সেখানেই মরিচা (Fe₂O₃·nH₂O) পড়েছে।<br>১: CaCl₂ জলীয় বাষ্প শুষে নেয়, পানি নেই।<br>২: ফোটানোয় দ্রবীভূত অক্সিজেন বের হয়ে গেছে।<br>৩: তেলের স্তর নতুন অক্সিজেন ঢুকতে দেয় না।', RU.g === '3' ? 'ok' : 'bad');
+}
+const ruGuess = v => { RU.g = v; RU.d = 0; ruUI(); poke(); };
+seg('ru-g', ruGuess); byId('sv-tubes').addEventListener('click', e => { const t = e.target.closest('[data-t]'); if (t) ruGuess(t.dataset.t); });
+byId('ru-d').addEventListener('input', e => { RU.d = +e.target.value; ruUI(); poke(); });
 
-  function updateInfoDisplay() {
-    const metal = METAL_DATA[currentMetal];
-    const isAcid = currentLiquid.includes('hcl') || currentLiquid.includes('h2so4');
-    
-    document.getElementById('dispEquation').innerText = isAcid ? metal.eqAcid : metal.eqWater;
-    document.getElementById('dispObservation').innerText = 'পর্যবেক্ষণ: ' + metal.obs;
-    
-    const oxDisp = currentMetal === 'Al' ? 'Al → Al³⁺ + 3e⁻' : (['Na','K'].includes(currentMetal) ? `${currentMetal} → ${currentMetal}⁺ + e⁻` : `${currentMetal} → ${currentMetal}²⁺ + 2e⁻`);
-    document.getElementById('dispOxidation').innerText = oxDisp;
-    
-    document.getElementById('dispSolutionNature').innerText = isAcid ? 'অ্যাসিডিক দ্রবণ' : (metal.rates[currentLiquid] > 0 ? 'ক্ষারীয় দ্রবণ (pH > 7)' : 'নিরপেক্ষ');
+const STEP = [
+  ['পানির সামান্য অংশ ভেঙে আয়ন হয়।', 'H₂O → H⁺ + OH⁻'],
+  ['লোহা ইলেকট্রন ছেড়ে Fe²⁺ হয়ে পানিতে যায়: জারণ। ইলেকট্রন লোহার ভেতর দিয়ে চলে।', '2Fe → 2Fe²⁺ + 4e⁻'],
+  ['ফোঁটার কিনারায় বাতাসের অক্সিজেন বেশি। সেখানে অক্সিজেন ইলেকট্রন নেয়: বিজারণ।', 'O₂ + 4H⁺ + 4e⁻ → 2H₂O'],
+  ['অক্সিজেন Fe²⁺ থেকে আরও একটি করে ইলেকট্রন নেয়, Fe³⁺ হয়।', '4Fe²⁺ + 4H⁺ + O₂ → 4Fe³⁺ + 2H₂O'],
+  ['Fe³⁺ ও OH⁻ মিলে আয়রন(III) হাইড্রোক্সাইড হয়।', 'Fe³⁺ + 3OH⁻ → Fe(OH)₃'],
+  ['Fe(OH)₃ থেকে পানি সরে মরিচা তৈরি হয়। মরিচা ঝাঁঝরা, তাই ভেতরের লোহাও ক্ষয় হতে থাকে।', '2Fe(OH)₃ → Fe₂O₃·3H₂O'],
+];
+const small = (x, y, r, f, s, t, o = 1, c = 'ion w') => `<g opacity="${o.toFixed(2)}">${ball(x, y, r, f, s)}${t ? T(x.toFixed(1), (y + 4.5).toFixed(1), t, 'middle', c) : ''}</g>`;
+const o2m = (x, y, o = 1) => `<g opacity="${o.toFixed(2)}">${ball(x - 6, y, 8, 'eO', '#8e1b14')}${ball(x + 6, y, 8, 'eO', '#8e1b14')}</g>`;
+const h2o = (x, y, o = 1) => `<g opacity="${o.toFixed(2)}">${ball(x - 8, y + 6, 5, 'eH')}${ball(x + 8, y + 6, 5, 'eH')}${ball(x, y, 9, 'eO', '#8e1b14')}</g>`;
+DRAW.drop = () => {
+  const s = RU.step, p = (clock / 4) % 1, e = ease(phase(p, .1, .75)), f = Math.min(1, p * 6, (1 - p) * 6); let h = '';
+  h += '<rect x="0" y="180" width="360" height="90" fill="url(#fesl)"/>'; for (let r = 0; r < 4; r++) for (let i = -1; i < 17; i++) h += `<circle cx="${i * 23 + (r % 2 ? 11 : 0)}" cy="${193 + r * 21}" r="11" fill="url(#rFe)" opacity=".55"/>`;
+  const pit = s >= 1 ? 1 : 0; h += '<path d="M50 180C62 84 298 84 310 180Z" fill="url(#wa)" stroke="#4b97bf" stroke-width="2"/><path d="M50 180C62 84 298 84 310 180Z" fill="#dff2fb" opacity=".45"/>';
+  if (pit) h += '<path d="M148 180Q180 208 212 180Z" fill="#bfe0ef" stroke="#4b7f96" stroke-width="1.4"/>';
+  h += '<path d="M84 142C104 116 142 108 168 108" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>';
+  if (s === 0) [[120, 146], [214, 140]].forEach(([x, y], i) => { const d = e * 26; h += small(x - d * .5, y, 12, 'eO', '#8e1b14', e > .15 ? 'OH⁻' : '', f) + (e > .15 ? '' : ball(x - 9 - d * .5, y + 8, 5, 'eH', '#7d8a90', f)) + small(x + 10 + d, y + 6, e > .15 ? 10 : 5, 'eH', '#7d8a90', e > .15 ? 'H⁺' : '', f, 'ion'); });
+  if (s === 1 || s === 2) for (let i = 0; i < 4; i++) { const g = clamp(e * 1.4 - (i % 2) * .25, 0, 1), sd = i < 2 ? -1 : 1, X = 180 + sd * (14 + g * 82); h += el(X, 206 - Math.sin(g * 3.14) * -6 - (s === 2 ? phase(g, .75, 1) * 34 : 0), f); }
+  if (s === 1) [-1, 1].forEach(d => { h += e < .12 ? atom(180 + d * 13, 188, 12, 'Fe') : ion(180 + d * (13 + e * 24), 188 - e * 48, 14, 'Fe', 2, f); });
+  if (s >= 2 && s < 5) [[136, 142], [224, 138]].forEach(([x, y], i) => { const k = s === 4 ? e : 0; if (s === 4 && k > .55) return; h += ion(x + (s === 4 ? (i ? 1 : -1) * -0 : 0), y + Math.sin(clock + i) * 2, 14, 'Fe', s === 2 || (s === 3 && e < .6) ? 2 : 3); });
+  if (s === 2) [[-1, 78], [1, 282]].forEach(([d, x]) => { const g = phase(e, 0, .5), j = phase(e, .7, 1); h += j < .5 ? o2m(lerp(x + d * 30, x + (d > 0 ? -6 : 6), g), lerp(96, 160, g), f) + small(x - d * 22, 150, 9, 'eH', '#7d8a90', 'H⁺', f, 'ion') + small(x - d * 26, 170, 9, 'eH', '#7d8a90', 'H⁺', f, 'ion') : h2o(x - d * 2, 166, f) + h2o(x - d * 28, 160, f); });
+  if (s === 3) { h += e < .7 ? o2m(182, lerp(82, 126, phase(e, 0, .5)), f) : h2o(166, 124, f) + h2o(196, 122, f); if (e > .45 && e < .7) { const g = phase(e, .45, .72); h += el(lerp(148, 168, g), lerp(136, 124, g)) + el(lerp(212, 192, g), lerp(132, 122, g)); } }
+  if (s === 4) [[136, 142], [224, 138]].forEach(([x, y], i) => { for (let k = 0; k < 3; k++) { const a = k * 2.09 + 1.57 + i, R = lerp(38, 22, ease(phase(e, 0, .55))); h += small(x + Math.cos(a) * R * (i ? 1 : 1), y + Math.sin(a) * R * .72, 12, 'eO', '#8e1b14', e < .5 ? 'OH⁻' : '', 1); } if (e > .55) h += `<circle cx="${x}" cy="${y}" r="16" fill="#c4672f" stroke="#7c3411" stroke-width="1.4"/>` + T(x, y + 4.5, 'Fe', 'middle', 'ion w'); });
+  if (s === 5) { const g = reduced ? 1 : phase(clock - RU.t0, 0, 4); SPOT.slice(0, Math.round(12 + 48 * g)).forEach(([a, b, r], i) => { const x = i % 2 ? 60 + a * 78 : 222 + a * 78; h += `<circle cx="${x.toFixed(1)}" cy="${(178 - b * 12 * g).toFixed(1)}" r="${(r * (1.6 + g * 1.6)).toFixed(1)}" fill="url(#rst)" stroke="#7c3411" stroke-width=".7"/>`; }); h += T(108, 150, 'মরিচা', 'middle', 'tb') + T(252, 150, 'মরিচা', 'middle', 'tb'); }
+  h += T(14, 24, 'বাতাস (O₂)', 'start', 'tb') + o2m(30, 48) + o2m(330, 48 + Math.sin(clock) * 3) + T(346, 24, `ধাপ ${bn(s + 1)}/${bn(6)}`, 'end', 'tb') + T(180, 24, 'পানির ফোঁটা', 'middle') + dotL(180, 30, 180, 104);
+  h += `<rect x="146" y="240" width="68" height="22" rx="6" fill="#fff" opacity=".88"/>` + T(180, 256, 'লোহা', 'middle', 'tb'); byId('sv-drop').innerHTML = h;
+};
+function drUI() { const s = RU.step; byId('dr-p').disabled = !s; byId('dr-n').textContent = s === 5 ? 'শুরু থেকে' : 'পরের ধাপ'; say('dr-why', `<b>ধাপ ${bn(s + 1)}:</b> ${STEP[s][0]}<b class="eq">${STEP[s][1]}</b>`); }
+const drGo = s => { RU.step = s; RU.t0 = clock; if (!reduced) RU.t0 = clock = Math.ceil(clock / 4) * 4; drUI(); poke(); };
+byId('dr-n').onclick = () => drGo((RU.step + 1) % 6); byId('dr-p').onclick = () => drGo(Math.max(0, RU.step - 1));
+const subTab = (box, st, pre, vals) => { const set = v => { st.sub = v; press(box, v); vals.forEach(k => byId(pre + k).classList.toggle('on', k === v)); poke(); }; seg(box, set); set(st.sub); };
+subTab('ru-sub', RU, 'ru-', ['tubes', 'drop']); ruUI(); drUI();
+
+// ---- tab 5a: copper plating; 5b: coatings and scratches
+const PR = { sub: 'plate', pol: null, t: 0, c: 'n', sc: false, m: 0 };
+const keyShape = 'M0 0a21 21 0 1 1 -.1 0ZM0 12a9 9 0 1 0 .1 0Z';
+const keyPath = (f, s) => `<path d="${keyShape}" fill="${f}" stroke="${s}" stroke-width="1.8" fill-rule="evenodd"/><path d="M-5 41V108q0 4 5 4t5 -4V104H17V97H11V91H17V83H5V41Z" fill="${f}" stroke="${s}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-13 12Q-9 6 -2 5M-2 46V104" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`;
+DRAW.plate = dt => {
+  const on = PR.pol !== null, good = PR.pol === '-'; if (on) PR.t += dt; const u = on ? phase(PR.t, .5, 12) : 0, cx = 180, r = 100, top = 112, bot = 252, liq = 136;
+  let h = bench(246, 54) + shadow(190, 262, 116) + vesselBack(cx, top, r, bot, 11) + `<path d="M80 ${liq}V${bot}A100 11 0 0 0 280 ${bot}V${liq}Z" fill="rgb(72,156,226)" opacity=".72"/><ellipse cx="180" cy="${liq}" rx="100" ry="11" fill="#8cc6f0" stroke="#4b8fc4" stroke-width=".8"/>`;
+  const W = good ? 24 - u * 7 : 24 + (on ? u * 5 : 0);
+  h += `<path d="M${130 - W / 2} 104h${W}V236h${-W}Z" fill="url(#lCu)" stroke="#7a3813" stroke-width="1.8"/><path d="M${130 - W / 2 + 4} 110V230" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+  const thin = on && !good ? 1 - u * .22 : 1; h += `<path d="M244 100V140" stroke="#5d6b70" stroke-width="3"/><g transform="translate(244 130) scale(${thin.toFixed(3)} 1)">${keyPath('url(#lFe)', '#40484b')}${good && u > 0 ? `<g opacity="${Math.min(1, u * 1.5).toFixed(2)}">${keyPath('url(#lCu)', '#7a3813')}</g>` : ''}</g>`;
+  if (on && !good) SPOT.slice(0, Math.round(u * 26)).forEach(([a, b, q]) => { h += `<circle cx="${(244 + (a - .5) * 12).toFixed(1)}" cy="${(174 + b * 62).toFixed(1)}" r="${q.toFixed(1)}" fill="#2e3537" opacity=".6"/>`; });
+  if (on) for (let i = 0; i < 4; i++) { const p = (clock * .2 + i / 4) % 1, o = Math.min(1, p * 5, (1 - p) * 5), y = 162 + i * 22, X = good ? lerp(150, 226, p) : lerp(204, 152, p); h += !good && i % 2 ? ion(lerp(230, 206, p), y, 13.5, 'Fe', 2, o) : ion(X, y, 13.5, 'Cu', 2, o); }
+  h += `<path d="M80 ${liq}A100 11 0 0 0 280 ${liq}V${liq + 10}H80Z" fill="#5aa6e2" opacity=".35"/>` + vesselFront(cx, top, r, bot, 11);
+  h += wire('M130 104V42H146', !on ? '#8b979b' : good ? '#d8483c' : '#3b6fb5') + (on ? wire('M244 104V42H216', good ? '#3b6fb5' : '#d8483c') : wire('M216 42H226', '#8b979b') + '<path d="M244 104V58" stroke="#33403f" stroke-width="4" stroke-dasharray="5 6"/>');
+  const lp = on && !good ? '−' : on ? '+' : '', rp = on && good ? '−' : on ? '+' : '';
+  h += '<rect x="146" y="24" width="70" height="36" rx="6" fill="url(#stl)" stroke="#3f4b50" stroke-width="2"/>' + T(181, 14, 'ব্যাটারি', 'middle') + T(160, 48, lp || '?', 'middle', 'tb') + T(202, 48, rp || '?', 'middle', 'tb');
+  if (on) for (let i = 0; i < 3; i++) { const p = (clock * .3 + i / 3) % 1, a = along([[130, 104], [130, 42], [146, 42]], good ? p : 1 - p), b = along([[216, 42], [244, 42], [244, 104]], good ? p : 1 - p); h += el(...a) + el(...b); }
+  h += T(8, 92, 'কপার পাত') + dotL(62, 97, 120, 122) + T(352, 92, 'লোহার চাবি', 'end') + dotL(300, 97, 262, 142);
+  if (on) h += T(8, 74, good ? 'অ্যানোড (+)' : 'ক্যাথোড (−)', 'start', 'tb') + T(352, 74, good ? 'ক্যাথোড (−)' : 'অ্যানোড (+)', 'end', 'tb');
+  byId('sv-plate').innerHTML = h + T(180, 286, 'CuSO₄ দ্রবণ', 'middle', 'tb');
+};
+function plUI() {
+  press('pl-g', PR.pol); if (PR.pol === null) return say('pl-why', '');
+  if (PR.pol === '-') say('pl-why', '<b>ঠিক।</b> চাবি ক্যাথোড। Cu²⁺ চাবির গায়ে ইলেকট্রন নিয়ে কপার হয়ে জমে। কপার পাত সরু হয় আর দ্রবণে Cu²⁺ জোগায়, তাই নীল রং একই থাকে।<span class="eq">অ্যানোডে (জারণ): Cu → Cu²⁺ + 2e⁻<br>ক্যাথোডে (বিজারণ): Cu²⁺ + 2e⁻ → Cu</span>', 'ok');
+  else say('pl-why', '<b>উল্টো হয়ে গেল।</b> ধনাত্মক প্রান্তে চাবি অ্যানোড হয়। লোহা ইলেকট্রন ছেড়ে দ্রবণে চলে যায়, চাবি ক্ষয় হয়; কপার জমে কপার পাতেই।<span class="eq">অ্যানোডে: Fe → Fe²⁺ + 2e⁻</span>', 'bad');
+}
+seg('pl-g', v => { PR.pol = v; PR.t = 0; plUI(); poke(); });
+
+const COAT = { n: null, p: ['#3f9a8b', '#1f5f55', 'রঙের প্রলেপ'], z: ['url(#lZnv)', '#4f626e', 'জিংকের প্রলেপ'], c: ['url(#lCuv)', '#7a3813', 'কপারের প্রলেপ'] };
+DRAW.coat = () => {
+  const c = PR.c, sc = PR.sc && c !== 'n', u = PR.m / 12, C = COAT[c]; let h = '<rect width="360" height="262" fill="#e3edf1"/>';
+  [[60, 26, 1], [150, 20, 1.2], [250, 26, 1.1], [322, 18, .8]].forEach(([x, y, k]) => { h += `<g transform="translate(${x} ${y}) scale(${k})"><circle r="17" cx="-20" cy="4" fill="#b9c9d1"/><circle r="23" fill="#c6d4db"/><circle r="16" cx="22" cy="5" fill="#b3c4cd"/><ellipse rx="12" ry="5" cx="-7" cy="-11" fill="#fff" opacity=".5"/></g>`; });
+  for (let i = 0; i < 16; i++) { const [a, b] = SPOT[i], p = (clock * 1.1 + b) % 1, x = 10 + a * 340, y = lerp(44, 122, p); h += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q-3.4 7 0 9q3.4 -2 0 -9Z" fill="#5fa9cf" stroke="#3a7fa6" stroke-width=".6"/>`; }
+  h += '<path d="M0 150H360V262H0Z" fill="url(#fesl)"/><path d="M0 151H360" stroke="#e9eeef" stroke-width="2"/>'; SPOT.slice(0, 40).forEach(([a, b, r, q]) => { h += `<path d="M${(a * 350).toFixed(1)} ${(162 + b * 90).toFixed(1)}h${(6 + q * 14).toFixed(1)}" stroke="${q > .5 ? '#dfe5e7' : '#59646a'}" stroke-width="1" opacity=".5"/>`; });
+  const top = 128, zn = c === 'z' && sc ? u * 16 : 0;
+  if (C) { const l = 156 - zn, rr2 = 204 + zn; h += sc ? `<path d="M0 ${top}H${l}L${l + 8} 150H0ZM${rr2} ${top}H360V150H${rr2 - 8}Z" fill="${C[0]}" stroke="${C[1]}" stroke-width="1.6"/><path d="M4 ${top + 4}H${l - 4}M${rr2 + 4} ${top + 4}H356" stroke="#fff" stroke-width="2.4" opacity=".6"/>` : `<rect x="-2" y="${top}" width="364" height="22" fill="${C[0]}" stroke="${C[1]}" stroke-width="1.6"/><path d="M4 ${top + 4}H356" stroke="#fff" stroke-width="2.4" opacity=".6"/>`; }
+  const wy = C ? (sc ? 118 : 116) : 138; h += sc ? `<path d="M126 128C132 106 228 106 234 128H${204 + zn}L${196 + zn} 150H${164 - zn}L${156 - zn} 128Z" fill="url(#wa)" stroke="#4b97bf" stroke-width="1.4"/><path d="M146 120Q160 113 182 113" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>` : [70, 180, 292].map(x => `<path d="M${x - 34} ${wy + 12}C${x - 28} ${wy - 6} ${x + 28} ${wy - 6} ${x + 34} ${wy + 12}Z" fill="url(#wa)" stroke="#4b97bf" stroke-width="1.4"/><path d="M${x - 20} ${wy + 5}q8 -7 20 -7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>`).join('');
+  const blobs = (x0, x1, y0, dep, k) => { let q = `<path d="M${x0} ${y0}`; const n = 14; for (let i = 0; i <= n; i++) { const t = i / n; q += `L${lerp(x0, x1, t).toFixed(1)} ${(y0 + Math.sin(t * 3.14) ** .6 * dep * (.8 + SPOT[i][0] * .4)).toFixed(1)}`; } h += q + 'Z" fill="#8f4019"/>'; SPOT.slice(0, Math.round(60 * k)).forEach(([a, b, r], i) => { const X = lerp(x0 + 3, x1 - 3, a), d = Math.sin(a * 3.14) ** .6 * dep; h += `<circle cx="${X.toFixed(1)}" cy="${(y0 - 3 + b * d).toFixed(1)}" r="${(r * 1.5).toFixed(1)}" fill="url(#rst)" stroke="#7c3411" stroke-width=".5"/>`; }); };
+  if (c === 'n' && u > .02) { blobs(-6, 366, 150, 6 + 22 * u, u); SPOT.forEach(([a, b, r], i) => { if (i < 60 * u) h += `<circle cx="${(b * 360).toFixed(1)}" cy="${(151 + a * 8 * u).toFixed(1)}" r="${(r * 1.7).toFixed(1)}" fill="url(#rst)" stroke="#7c3411" stroke-width=".5"/>`; }); }
+  if (c === 'p' && sc && u > .02) blobs(162 - 18 * u, 198 + 18 * u, 150, 26 * u, u);
+  if (c === 'c' && sc && u > .02) blobs(162 - 8 * u, 198 + 8 * u, 150, 62 * u, u);
+  if (sc && (c === 'z' || c === 'c')) {
+    const z = c === 'z'; for (let i = 0; i < 4; i++) { const p = (clock * .4 + i / 4) % 1, o = Math.min(1, p * 5, (1 - p) * 5), sd = i % 2 ? 1 : -1; h += z ? el(...along([[180 + sd * 74, 139], [180 + sd * 52, 164], [180 + sd * 10, 156]], p), o) : el(...along([[180 + sd * 26, 176], [180 + sd * 56, 160], [180 + sd * 86, 139]], p), o); }
+    const p = (clock * .3) % 1, o = Math.min(1, p * 5, (1 - p) * 5); h += z ? ion(lerp(152, 170, p), lerp(138, 104, p), 13.5, 'Zn', 2, o) : ion(180, lerp(146, 100, p), 13.5, 'Fe', 2, o);
   }
+  h += `<rect x="8" y="228" width="58" height="24" rx="6" fill="#fff" opacity=".9"/>` + T(37, 245, 'লোহা', 'middle', 'tb');
+  if (C) h += `<rect x="${244}" y="172" width="110" height="24" rx="6" fill="#fff" opacity=".9"/>` + T(299, 189, C[2], 'middle', 'tb') + dotL(299, 172, 299, 140);
+  h += `<rect x="6" y="66" width="118" height="24" rx="6" fill="#fff" opacity=".85"/>` + T(65, 83, 'পানি ও অক্সিজেন', 'middle') + dotL(90, 90, sc ? 140 : 80, sc ? 118 : wy + 2);
+  if (sc) h += `<rect x="238" y="66" width="116" height="24" rx="6" fill="#fff" opacity=".85"/>` + T(296, 83, c === 'z' ? 'জিংক ক্ষয় হচ্ছে' : c === 'c' ? 'লোহা ক্ষয় হচ্ছে' : 'লোহা খোলা', 'middle', 'tb') + dotL(262, 90, c === 'z' ? 214 + zn : 192, c === 'z' ? 134 : 146);
+  if (sc && c !== 'p') h += el(262, 240) + T(272, 245, 'ইলেকট্রন', 'start', 'w tb');
+  byId('sv-coat').innerHTML = h;
+};
+const COW = {
+  n: 'প্রলেপ নেই। পানি ও অক্সিজেন সরাসরি লোহায় লাগে, তাই পুরো তলে মরিচা পড়ে।',
+  p: 'রং পানি ও অক্সিজেনকে লোহার কাছে যেতে দেয় না। সহজ উপায়, তাই দরজা, জানালা ও গ্রিলে ব্যবহার হয়।', ps: 'আঁচড়ের জায়গায় লোহা খোলা। সেখানে মরিচা শুরু হয়ে রঙের নিচেও ছড়ায়। তাই আঁচড় লাগলে দ্রুত আবার রং করতে হয়।',
+  z: 'জিংকের প্রলেপ লোহাকে ঢেকে রাখে। এর নাম গ্যালভানাইজিং।', zs: 'জিংক লোহার চেয়ে বেশি সক্রিয়। জিংক আগে ইলেকট্রন ছাড়ে, লোহা বেঁচে যায়। যত দিন কাছে জিংক আছে, তত দিন মরিচা পড়ে না।<b class="eq">Zn → Zn²⁺ + 2e⁻</b>',
+  c: 'কপার কম সক্রিয়, সহজে ক্ষয় হয় না। প্রলেপ অক্ষত থাকলে লোহাও নিরাপদ।', cs: 'লোহা কপারের চেয়ে বেশি সক্রিয়। তাই লোহাই ইলেকট্রন ছাড়ে, কপার নয়। আঁচড়ের নিচে লোহা আরও দ্রুত ক্ষয় হয়।<b class="eq">Fe → Fe²⁺ + 2e⁻</b>',
+};
+function coUI() {
+  press('co-c', PR.c); const b = byId('co-s'); b.disabled = PR.c === 'n'; const sc = PR.sc && PR.c !== 'n'; b.setAttribute('aria-pressed', sc); b.textContent = PR.c === 'n' ? 'আঁচড় দিতে আগে প্রলেপ বেছে নাও' : sc ? 'আঁচড় সারাও' : 'প্রলেপে আঁচড় দাও';
+  byId('co-t').value = PR.m; byId('co-tv').textContent = bn(Math.round(PR.m)) + ' মাস (আনুমানিক)'; const bad = PR.c === 'n' || (sc && PR.c !== 'z');
+  say('co-why', PR.m < .5 ? 'স্লাইডার টেনে সময় বাড়াও, লোহার কী হয় দেখো।' : COW[PR.c + (sc ? 's' : '')], PR.m < .5 ? '' : bad ? 'bad' : 'ok');
+}
+seg('co-c', c => { PR.c = c; coUI(); poke(); }); byId('co-s').onclick = () => { PR.sc = !PR.sc; coUI(); poke(); };
+byId('co-t').addEventListener('input', e => { PR.m = +e.target.value; coUI(); poke(); });
+subTab('pr-sub', PR, 'pr-', ['plate', 'coat']); plUI(); coUI();
+if (!reduced) requestAnimationFrame(tick);
 
-  function dropMetal() {
-    if (isSimulating) return;
-    initAudio();
-    isSimulating = true;
-    document.getElementById('btnDropMetal').disabled = true;
-
-    const metal = METAL_DATA[currentMetal];
-    const rate = metal.rates[currentLiquid];
-    reactionRate = rate;
-
-    // Reset piece
-    metalY = 70;
-    metalX = 350;
-    bubbles = [];
-    gasVolume = 0;
-    temperature = 25.0;
-
-    let targetY = 260;
-    if (metal.density < 1.0 && currentLiquid === 'cold_water') {
-      targetY = 175; // floats
-    }
-
-    const maxGas = rate * 8; // target volume
-
-    function animate() {
-      // Step metal
-      if (metalY < targetY) {
-        metalY += 4;
-      } else if (metal.density < 1.0 && currentLiquid === 'cold_water' && rate > 0) {
-        // Skitter around on water surface!
-        metalX += (Math.random() - 0.5) * 6;
-        metalX = Math.max(300, Math.min(400, metalX));
-      }
-
-      // Heat generation
-      if (rate > 0 && temperature < 25 + metal.heat) {
-        temperature += 0.3 * rate;
-      }
-
-      // Gas volume
-      if (rate > 0 && gasVolume < maxGas) {
-        gasVolume += 0.08 * rate;
-        if (Math.random() < 0.25) playBubbleSound();
-      }
-
-      // Generate bubbles
-      if (metalY >= 170 && rate > 0) {
-        const count = Math.ceil(rate * 0.7);
-        for (let i = 0; i < count; i++) {
-          bubbles.push({
-            x: metalX + (Math.random() - 0.5) * 20,
-            y: metalY + (Math.random() - 0.5) * 10,
-            r: 2 + Math.random() * 4,
-            speedY: 2 + Math.random() * 3,
-            wobble: Math.random() * 6
-          });
-        }
-      }
-
-      // Update bubbles
-      for (let i = bubbles.length - 1; i >= 0; i--) {
-        bubbles[i].y -= bubbles[i].speedY;
-        bubbles[i].x += Math.sin(bubbles[i].y * 0.1) * 0.5;
-        if (bubbles[i].y < 165) {
-          bubbles.splice(i, 1);
-        }
-      }
-
-      drawReactivityStage();
-
-      // UI Text updates
-      document.getElementById('dispTemp').innerText = temperature.toFixed(1) + ' °C';
-      document.getElementById('dispGasVol').innerText = gasVolume.toFixed(1) + ' mL';
-      
-      const rateText = rate === 0 ? 'বিক্রিয়া নেই' : (rate > 7 ? 'তীব্র বিস্ফোরক' : (rate > 4 ? 'দ্রুত বুদবুদ' : 'ধীর ও মৃদু'));
-      document.getElementById('dispRate').innerText = rateText;
-
-      if (gasVolume >= 8) {
-        document.getElementById('btnPopTest').disabled = false;
-      }
-
-      animFrameId = requestAnimationFrame(animate);
-    }
-
-    animate();
-  }
-
-  function resetReactivity() {
-    if (animFrameId) cancelAnimationFrame(animFrameId);
-    isSimulating = false;
-    document.getElementById('btnDropMetal').disabled = false;
-    document.getElementById('btnPopTest').disabled = true;
-    metalY = 50;
-    metalX = 350;
-    bubbles = [];
-    gasVolume = 0;
-    temperature = 25.0;
-    reactionRate = 0;
-    document.getElementById('dispTemp').innerText = '25.0 °C';
-    document.getElementById('dispGasVol').innerText = '0.0 mL';
-    document.getElementById('dispRate').innerText = 'শান্ত';
-    drawReactivityStage();
-  }
-
-  function doPopTest() {
-    playPopSound();
-    alert('💥 পপ! (POP!)\n\nজ্বলন্ত শলাকা গ্যাস মুখের কাছে ধরায় বৈশিষ্ট্যপূর্ণ "পপ" শব্দসহ নীল শিখায় জ্বলে উঠল। এটি নিশ্চিত করে যে উৎপন্ন গ্যাসটি হাইড্রোজেন (H₂)!');
-  }
-
-  function drawReactivityStage() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Bench / Table
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(0, 340, canvas.width, 40);
-    ctx.fillStyle = '#334155';
-    ctx.fillRect(0, 338, canvas.width, 2);
-
-    // Test Tube Stand
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(330, 200, 40, 140);
-    ctx.fillRect(260, 330, 180, 10);
-
-    // Gas Syringe (Right side)
-    const syringeX = 490;
-    const syringeY = 90;
-    ctx.strokeStyle = '#64748b';
-    ctx.lineWidth = 2;
-    ctx.fillStyle = 'rgba(255,255,255,0.06)';
-    ctx.strokeRect(syringeX, syringeY, 150, 30);
-    ctx.fillRect(syringeX, syringeY, 150, 30);
-
-    // Plunger
-    const plungerOffset = Math.min(100, gasVolume * 2);
-    ctx.fillStyle = '#0f766e';
-    ctx.fillRect(syringeX + 20 + plungerOffset, syringeY + 4, 12, 22);
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(syringeX + 32 + plungerOffset, syringeY + 12, 80, 6);
-
-    // Syringe Label
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = '11px monospace';
-    ctx.fillText('H₂ সিরিঞ্জ: ' + gasVolume.toFixed(1) + ' mL', syringeX + 20, syringeY - 6);
-
-    // Delivery Tube from Flask to Syringe
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(350, 100);
-    ctx.lineTo(350, 60);
-    ctx.lineTo(490, 60);
-    ctx.lineTo(490, 105);
-    ctx.stroke();
-
-    // Boiling Tube / Flask Outline
-    const tubeX = 310;
-    const tubeY = 100;
-    const tubeW = 80;
-    const tubeH = 220;
-
-    // Liquid in tube
-    ctx.fillStyle = currentLiquid.includes('hcl') || currentLiquid.includes('h2so4') 
-      ? 'rgba(56, 189, 248, 0.25)' 
-      : (currentLiquid === 'steam' ? 'rgba(251, 146, 60, 0.25)' : 'rgba(14, 165, 233, 0.35)');
-    ctx.fillRect(tubeX + 2, 165, tubeW - 4, 153);
-    // Rounded bottom of tube
-    ctx.beginPath();
-    ctx.arc(tubeX + tubeW/2, 318, tubeW/2 - 2, 0, Math.PI);
-    ctx.fill();
-
-    // Glass wall
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(tubeX, tubeY);
-    ctx.lineTo(tubeX, tubeY + tubeH - 20);
-    ctx.arc(tubeX + tubeW/2, tubeY + tubeH - 20, tubeW/2, Math.PI, 0, true);
-    ctx.lineTo(tubeX + tubeW, tubeY);
-    ctx.stroke();
-
-    // Rubber stopper
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(tubeX - 2, tubeY - 6, tubeW + 4, 14);
-
-    // Draw Bubbles
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-    bubbles.forEach(b => {
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Draw Metal Piece
-    const metal = METAL_DATA[currentMetal];
-    ctx.fillStyle = metal.color;
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.roundRect(metalX - 10, metalY - 8, 20, 16, 4);
-    ctx.fill();
-    ctx.stroke();
-
-    // Text on metal piece
-    ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(currentMetal, metalX, metalY + 4);
-
-    // Flame for K or Na
-    if (metal.flame && reactionRate > 0 && metalY <= 185) {
-      ctx.fillStyle = metal.flame === 'purple' ? 'rgba(192, 132, 252, 0.8)' : 'rgba(250, 204, 21, 0.8)';
-      ctx.beginPath();
-      ctx.arc(metalX, metalY - 14, 10 + Math.random()*5, 0, Math.PI*2);
-      ctx.fill();
-    }
-  }
-
-  // RUST CHAMBER LOGIC & CANVAS
-  let rustDay = 0;
-  const rustCanvas = document.getElementById('rustCanvas');
-  const rCtx = rustCanvas.getContext('2d');
-
-  function updateRustDay(val) {
-    rustDay = parseInt(val, 10);
-    document.getElementById('dispRustDay').innerText = rustDay;
-    drawRustTubes();
-  }
-
-  function drawRustTubes() {
-    rCtx.clearRect(0, 0, rustCanvas.width, rustCanvas.height);
-
-    const numTubes = 6;
-    const spacing = rustCanvas.width / numTubes;
-
-    const tubeTitles = [
-      '১: বাতাস + পানি',
-      '২: শুষ্ক বাতাস',
-      '৩: অক্সিজেনহীন পানি',
-      '৪: পেইন্ট করা লোহা',
-      '৫: গ্যালভানাইজড',
-      '৬: লবণাক্ত পানি'
-    ];
-
-    for (let i = 0; i < numTubes; i++) {
-      const centerX = spacing * i + spacing / 2;
-      const topY = 60;
-      const w = 55;
-      const h = 240;
-
-      // Tube glass
-      rCtx.fillStyle = 'rgba(255,255,255,0.04)';
-      rCtx.fillRect(centerX - w/2, topY, w, h - 20);
-
-      // Contents per tube
-      if (i === 0) { // Water + Air
-        const rustIntensity = rustDay / 30;
-        rCtx.fillStyle = `rgba(180, 83, 9, ${0.15 + rustIntensity * 0.4})`;
-        rCtx.fillRect(centerX - w/2 + 2, topY + 80, w - 4, h - 100);
-      } else if (i === 1) { // Dry Air (CaCl2 at bottom)
-        rCtx.fillStyle = '#f1f5f9';
-        rCtx.fillRect(centerX - w/2 + 4, topY + h - 45, w - 8, 20);
-        rCtx.fillStyle = '#64748b';
-        rCtx.font = '10px sans-serif';
-        rCtx.fillText('CaCl₂', centerX, topY + h - 30);
-      } else if (i === 2) { // Boiled water + Oil
-        rCtx.fillStyle = 'rgba(56, 189, 248, 0.2)';
-        rCtx.fillRect(centerX - w/2 + 2, topY + 70, w - 4, h - 90);
-        rCtx.fillStyle = 'rgba(234, 179, 8, 0.6)'; // oil layer
-        rCtx.fillRect(centerX - w/2 + 2, topY + 70, w - 4, 16);
-      } else if (i === 3) { // Painted nail in water
-        rCtx.fillStyle = 'rgba(56, 189, 248, 0.2)';
-        rCtx.fillRect(centerX - w/2 + 2, topY + 80, w - 4, h - 100);
-      } else if (i === 4) { // Galvanized nail in water
-        rCtx.fillStyle = 'rgba(56, 189, 248, 0.2)';
-        rCtx.fillRect(centerX - w/2 + 2, topY + 80, w - 4, h - 100);
-      } else if (i === 5) { // Salt water
-        const rustIntensity = Math.min(1.0, (rustDay / 20));
-        rCtx.fillStyle = `rgba(154, 52, 18, ${0.2 + rustIntensity * 0.6})`;
-        rCtx.fillRect(centerX - w/2 + 2, topY + 80, w - 4, h - 100);
-      }
-
-      // Tube glass outline
-      rCtx.strokeStyle = '#94a3b8';
-      rCtx.lineWidth = 2.5;
-      rCtx.beginPath();
-      rCtx.moveTo(centerX - w/2, topY);
-      rCtx.lineTo(centerX - w/2, topY + h - 20);
-      rCtx.arc(centerX, topY + h - 20, w/2, Math.PI, 0, true);
-      rCtx.lineTo(centerX + w/2, topY);
-      rCtx.stroke();
-
-      // Rubber stopper
-      rCtx.fillStyle = '#334155';
-      rCtx.fillRect(centerX - w/2 - 2, topY - 4, w + 4, 12);
-
-      // Draw the Nail inside
-      const nailX = centerX;
-      const nailY = topY + 110;
-      const nailH = 90;
-
-      // Determine nail appearance based on rusting
-      let nailColor = '#cbd5e1';
-      let rustThickness = 0;
-
-      if (i === 0) { // Air + Water -> Rusts
-        const factor = rustDay / 30;
-        rustThickness = factor * 4;
-        nailColor = factor > 0.3 ? '#b45309' : '#cbd5e1';
-      } else if (i === 3) { // Painted Nail
-        nailColor = '#3b82f6'; // blue paint
-      } else if (i === 4) { // Galvanized
-        nailColor = '#e2e8f0'; // bright zinc coating
-      } else if (i === 5) { // Salt Water -> Heavy rapid rust!
-        const factor = Math.min(1.0, (rustDay / 18));
-        rustThickness = factor * 6;
-        nailColor = factor > 0.2 ? '#78350f' : '#cbd5e1';
-      }
-
-      // Nail head
-      rCtx.fillStyle = nailColor;
-      rCtx.fillRect(nailX - 10, nailY, 20, 5);
-      // Nail body
-      rCtx.fillRect(nailX - 3 - rustThickness/2, nailY + 5, 6 + rustThickness, nailH);
-      // Nail point
-      rCtx.beginPath();
-      rCtx.moveTo(nailX - 3 - rustThickness/2, nailY + 5 + nailH);
-      rCtx.lineTo(nailX + 3 + rustThickness/2, nailY + 5 + nailH);
-      rCtx.lineTo(nailX, nailY + 5 + nailH + 10);
-      rCtx.fill();
-
-      // Flakes of rust on bottom for tube 0 and 5
-      if ((i === 0 || i === 5) && rustDay > 3) {
-        rCtx.fillStyle = '#78350f';
-        const flakeCount = (i === 5 ? rustDay * 1.5 : rustDay * 0.8);
-        for (let f = 0; f < flakeCount; f++) {
-          rCtx.fillRect(centerX - 14 + (f*5)%28, topY + h - 26 - (f%4)*2, 3, 2);
-        }
-      }
-
-      // Tube label
-      rCtx.fillStyle = '#f8fafc';
-      rCtx.font = 'bold 12px sans-serif';
-      rCtx.textAlign = 'center';
-      rCtx.fillText(tubeTitles[i], centerX, topY + h + 24);
-    }
-  }
-
-  // QUIZ FUNCTIONALITY
-  const quizFeedback = {
-    q1: {
-      correct: 'চমৎকার! পটাসিয়াম (K) সবচেয়ে সক্রিয় ক্ষার ধাতু হওয়ায় সাধারণ তাপমাত্রায় শীতল পানির সাথে দ্রুত ও তীব্র বিস্ফোরক বিক্রিয়া ঘটায় এবং বেগুনী শিখাসহ জ্বলে ওঠে।',
-      wrong: 'ভুল উত্তর। সক্রিয়তা সিরিজের শীর্ষে থাকা ক্ষার ধাতু পটাসিয়াম (K) পানির সাথে তীব্র বিস্ফোরণসহ বিক্রিয়া করে।'
-    },
-    q2: {
-      correct: 'সঠিক উত্তর! মরিচার রাসায়নিক নাম হাইড্রেটেড ফেরিক অক্সাইড, যার সংকেত Fe₂O₃ · xH₂O।',
-      wrong: 'ভুল উত্তর। মরিচা হলো হাইড্রেটেড ফেরিক অক্সাইড Fe₂O₃ · xH₂O।'
-    },
-    q3: {
-      correct: 'একদম ঠিক! ডুরালুমিন (৯৫% অ্যালুমিনিয়াম + ৪% কপার + ০.৫% ম্যাগনেসিয়াম + ০.৫% ম্যাঙ্গানিজ) অত্যন্ত হালকা ও দারুণ মজবুত হওয়ায় উড়োজাহাজের বডি তৈরিতে ব্যবহৃত হয়।',
-      wrong: 'ভুল উত্তর। উড়োজাহাজের কাঠামোতে অ্যালুমিনিয়ামের হালকা ও শক্তিশালী সংকর ডুরালুমিন (Duralumin) ব্যবহৃত হয়।'
-    },
-    q4: {
-      correct: 'সঠিক উত্তর! লোহার উপর দস্তা বা জিংকের (Zn) পাতলা প্রতিরক্ষামূলক প্রলেপ দেওয়াকে গ্যালভানাইজিং (Galvanizing) বলে।',
-      wrong: 'ভুল উত্তর। জিংকের প্রলেপকে গ্যালভানাইজিং বলা হয়।'
-    }
-  };
-
-  function checkQuiz(qId, selectedIdx, isCorrect) {
-    const parent = document.getElementById(qId);
-    const buttons = parent.querySelectorAll('.quiz-opt');
-    const fb = document.getElementById(qId + '-fb');
-
-    buttons.forEach((b, idx) => {
-      b.disabled = true;
-      if (idx === selectedIdx) {
-        b.classList.add(isCorrect ? 'correct' : 'wrong');
-      }
-    });
-
-    fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
-    fb.innerText = isCorrect ? quizFeedback[qId].correct : quizFeedback[qId].wrong;
-  }
-
-  // Initialize
-  window.addEventListener('DOMContentLoaded', () => {
-    updateInfoDisplay();
-    drawReactivityStage();
-  });
+renderQuiz(); fromHash();
 </script>
-
-</body>
-</html>
+</body></html>

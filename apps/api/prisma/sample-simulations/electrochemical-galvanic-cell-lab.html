@@ -1,782 +1,445 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>তড়িৎ রাসায়নিক কোষ ও ড্যানিয়েল সেল ল্যাব (Galvanic & Daniell Cell Simulator)</title>
-  <style>
-    /* === PORI UNIFIED SIMULATOR THEME === */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-card: #ffffff;
-      --pori-panel: #f8fafc;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-indigo: #0284c7;
-      --pori-indigo-hover: #0369a1;
-      --pori-indigo-soft: #f0f9ff;
-      --pori-indigo-border: #bae6fd;
-      --pori-indigo-ink: #0369a1;
-      --pori-green: #059669;
-      --pori-green-soft: #ecfdf5;
-      --pori-copper: #c2410c;
-      --pori-copper-soft: #ffedd5;
-      --pori-zinc: #475569;
-      --pori-zinc-soft: #f1f5f9;
-      --pori-danger: #dc2626;
-      --pori-danger-soft: #fef2f2;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body { background: var(--pori-bg); color: var(--pori-ink); padding: 14px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-    .container { max-width: 860px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
-    
-    header { text-align: center; }
-    h1 { font-size: 1.25rem; color: var(--pori-heading); margin-bottom: 4px; font-weight: 800; }
-    p.desc { font-size: 0.85rem; color: var(--pori-muted); }
-
-    /* Mode selector tabs */
-    .tab-bar { display: flex; gap: 8px; justify-content: center; background: #e2e8f0; padding: 4px; border-radius: 12px; }
-    .tab-btn { flex: 1; max-width: 260px; padding: 8px 14px; border-radius: 9px; border: none; font-size: 0.88rem; font-weight: 750; color: var(--pori-muted); background: transparent; cursor: pointer; transition: all 0.2s ease; }
-    .tab-btn.active { background: #fff; color: var(--pori-indigo); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-
-    /* Canvas / SVG Visualizer Area */
-    .canvas-wrap {
-      background: #0f172a;
-      border-radius: 16px;
-      border: 1px solid #334155;
-      overflow: hidden;
-      width: 100%;
-      position: relative;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-    }
-    svg.sim-svg { display: block; width: 100%; height: 380px; }
-
-    /* Control Panel */
-    .controls {
-      background: var(--pori-card);
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .ctrl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: center; }
-    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
-    .ctrl-group label { font-size: 0.8rem; font-weight: 700; color: var(--pori-heading); display: flex; justify-content: space-between; }
-    .ctrl-group label span.val { color: var(--pori-indigo); font-family: monospace; font-size: 0.88rem; }
-
-    /* Range slider with stepper style */
-    .range-wrap { display: flex; align-items: center; gap: 8px; }
-    .custom-range {
-      flex: 1; -webkit-appearance: none; appearance: none; height: 8px; border-radius: 999px;
-      background: #e2e8f0; outline: none; cursor: pointer;
-    }
-    .custom-range::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
-      background: var(--pori-indigo); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer;
-    }
-
-    /* Buttons */
-    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      padding: 8px 16px; border-radius: 10px; border: 1px solid #cbd5e1;
-      background: #fff; color: var(--pori-heading); font-size: 0.85rem; font-weight: 750;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: all 0.15s ease;
-    }
-    .btn:hover { background: #f1f5f9; border-color: #94a3b8; }
-    .btn.primary { background: var(--pori-indigo); color: #fff; border-color: var(--pori-indigo); }
-    .btn.primary:hover { background: var(--pori-indigo-hover); }
-    .btn.active-switch { background: #10b981; color: #fff; border-color: #059669; }
-    .btn.off-switch { background: #ef4444; color: #fff; border-color: #dc2626; }
-
-    /* Metrics Grid */
-    .grid-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    @media (max-width: 680px) {
-      .grid-metrics { grid-template-columns: repeat(2, 1fr); }
-      svg.sim-svg { height: 320px; }
-    }
-    .metric-card {
-      background: var(--pori-card);
-      border: 1px solid var(--pori-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-      transition: transform 0.15s ease;
-    }
-    .metric-card .title { font-size: 0.72rem; color: var(--pori-muted); font-weight: 750; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.02em; }
-    .metric-card .val { font-size: 1.15rem; font-weight: 850; color: var(--pori-indigo); font-family: system-ui, -apple-system, monospace; }
-    .metric-card .unit { font-size: 0.75rem; color: var(--pori-muted); margin-left: 2px; }
-
-    /* Educational Info Box */
-    .info-box {
-      background: var(--pori-indigo-soft);
-      border: 1px solid var(--pori-indigo-border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.84rem;
-      line-height: 1.6;
-      color: #0c4a6e;
-    }
-    .info-box h3 { font-size: 0.95rem; margin-bottom: 6px; color: #0369a1; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .reaction-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    @media (max-width: 600px) { .reaction-grid { grid-template-columns: 1fr; } }
-    .reaction-card { background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #bae6fd; font-size: 0.82rem; }
-    .reaction-card b { color: #0284c7; }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>তড়িৎ রাসায়নিক কোষ ল্যাব</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.seg{display:flex;gap:6px;padding:10px 10px 0}
+.seg .btn{flex:1 1 0;padding:6px 4px;font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.side.an{border-top:4px solid #c2410c}.side.ca{border-top:4px solid #1d4ed8}
+.side .btn{padding:6px 10px;min-width:52px}
+.btn.good{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.btn.wrong{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.side .eq{font-size:14px;margin:6px 0 0;min-height:24px}
+.act{margin:10px 0}
+.bar{height:8px;border-radius:4px;background:#e4eeec;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.25);flex:none}
+svg text{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body>
-
-<div class="container">
-  <header>
-    <h1>⚡ তড়িৎ রাসায়নিক কোষ ও ড্যানিয়েল সেল ল্যাব</h1>
-    <p class="desc">ইলেকট্রন প্রবাহ, আয়ন বিনিময়, ইলেক্ট্রোড ক্ষয়/জমা এবং তড়িৎ লেপন প্রত্যক্ষ করো</p>
-  </header>
-
-  <!-- Mode Switcher -->
-  <div class="tab-bar">
-    <button type="button" class="tab-btn active" id="tab-daniell" onclick="setMode('daniell')">ড্যানিয়েল সেল (Daniell Cell)</button>
-    <button type="button" class="tab-btn" id="tab-plating" onclick="setMode('plating')">তড়িৎ লেপন (Electroplating)</button>
-  </div>
-  <!-- 1. Intro Section (Before Interactive) -->
-  <div class="intro-box" id="cellIntroBox">
-    <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ১৭০-১৮২):</strong><br>
-    ড্যানিয়েল কোষে জিংক ($Zn$) অ্যানোড ও কপার ($Cu$) ক্যাথোড হিসেবে কাজ করে। অধিক সক্রিয় জিংক ইলেকট্রন ত্যাগ করে জারিত হয় এবং বহিঃস্থ তার দিয়ে ইলেকট্রন কপার ক্যাথোডে প্রবাহিত হয়ে বিদ্যুৎ উৎপন্ন করে। সল্ট ব্রিজ ($KCl$) আয়ন বিনিময়ের মাধ্যমে উভয় দ্রবণের তড়িৎ নিরপেক্ষতা বজায় রাখে।
-  </div>
-
-
-  <!-- Interactive SVG Visualizer -->
-  <div class="canvas-wrap">
-    <svg class="sim-svg" id="simSvg" viewBox="0 0 860 380">
-      <!-- Background & Grid -->
-      <defs>
-        <!-- Gradients -->
-        <linearGradient id="znGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#94a3b8"/>
-          <stop offset="50%" stop-color="#cbd5e1"/>
-          <stop offset="100%" stop-color="#64748b"/>
-        </linearGradient>
-        <linearGradient id="cuGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#ea580c"/>
-          <stop offset="50%" stop-color="#fb923c"/>
-          <stop offset="100%" stop-color="#9a3412"/>
-        </linearGradient>
-        <linearGradient id="niGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#64748b"/>
-          <stop offset="50%" stop-color="#e2e8f0"/>
-          <stop offset="100%" stop-color="#475569"/>
-        </linearGradient>
-        <linearGradient id="agGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#cbd5e1"/>
-          <stop offset="50%" stop-color="#ffffff"/>
-          <stop offset="100%" stop-color="#94a3b8"/>
-        </linearGradient>
-        <linearGradient id="znSolGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(148, 163, 184, 0.25)"/>
-          <stop offset="100%" stop-color="rgba(148, 163, 184, 0.45)"/>
-        </linearGradient>
-        <linearGradient id="cuSolGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(14, 165, 233, 0.4)"/>
-          <stop offset="100%" stop-color="rgba(2, 132, 199, 0.8)"/>
-        </linearGradient>
-        <linearGradient id="niSolGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="rgba(34, 197, 94, 0.3)"/>
-          <stop offset="100%" stop-color="rgba(21, 128, 61, 0.6)"/>
-        </linearGradient>
-        <linearGradient id="bridgeGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="rgba(254, 240, 138, 0.6)"/>
-          <stop offset="50%" stop-color="rgba(253, 224, 71, 0.85)"/>
-          <stop offset="100%" stop-color="rgba(254, 240, 138, 0.6)"/>
-        </linearGradient>
-        <!-- Glow filter for electrons -->
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-
-      <!-- LAB BENCH SURFACE -->
-      <rect x="20" y="340" width="820" height="30" rx="6" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-
-      <!-- DANIELL CELL LAYER -->
-      <g id="daniellGroup">
-        <!-- LEFT BEAKER (ZnSO4) -->
-        <g id="leftBeaker">
-          <!-- Glass Body -->
-          <rect x="140" y="160" width="200" height="180" rx="12" fill="none" stroke="#64748b" stroke-width="3"/>
-          <path d="M 136 160 L 344 160" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-          <!-- Solution -->
-          <rect id="znSolution" x="144" y="195" width="192" height="142" rx="8" fill="url(#znSolGrad)"/>
-          <!-- Meniscus -->
-          <ellipse cx="240" cy="195" rx="96" ry="6" fill="#94a3b8" opacity="0.3"/>
-          <!-- Solution Label -->
-          <text x="240" y="325" fill="#cbd5e1" font-size="12" font-weight="700" text-anchor="middle">1.0 M ZnSO₄ দ্রবণ</text>
-          
-          <!-- Zinc Electrode (Anode) -->
-          <rect id="znBar" x="215" y="120" width="30" height="180" rx="4" fill="url(#znGrad)" stroke="#475569" stroke-width="2"/>
-          <text x="230" y="110" fill="#cbd5e1" font-size="12" font-weight="800" text-anchor="middle">Zn অ্যানোড (−)</text>
-          <text x="230" y="145" fill="#1e293b" font-size="10" font-weight="800" text-anchor="middle">Zn → Zn²⁺</text>
-        </g>
-
-        <!-- RIGHT BEAKER (CuSO4) -->
-        <g id="rightBeaker">
-          <!-- Glass Body -->
-          <rect x="520" y="160" width="200" height="180" rx="12" fill="none" stroke="#64748b" stroke-width="3"/>
-          <path d="M 516 160 L 724 160" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-          <!-- Solution -->
-          <rect id="cuSolution" x="524" y="195" width="192" height="142" rx="8" fill="url(#cuSolGrad)"/>
-          <!-- Meniscus -->
-          <ellipse cx="620" cy="195" rx="96" ry="6" fill="#38bdf8" opacity="0.4"/>
-          <!-- Solution Label -->
-          <text x="620" y="325" fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle">1.0 M CuSO₄ দ্রবণ</text>
-
-          <!-- Copper Electrode (Cathode) -->
-          <rect id="cuBar" x="605" y="120" width="30" height="180" rx="4" fill="url(#cuGrad)" stroke="#7c2d12" stroke-width="2"/>
-          <!-- Deposited layer overlay -->
-          <rect id="cuDeposit" x="603" y="195" width="34" height="105" rx="4" fill="#fb923c" opacity="0.3"/>
-          <text x="620" y="110" fill="#fdba74" font-size="12" font-weight="800" text-anchor="middle">Cu ক্যাথোড (+)</text>
-          <text x="620" y="145" fill="#431407" font-size="10" font-weight="800" text-anchor="middle">Cu²⁺ → Cu</text>
-        </g>
-
-        <!-- SALT BRIDGE (U-TUBE) -->
-        <g id="saltBridge">
-          <!-- Outer Glass U-tube -->
-          <path d="M 290 270 L 290 140 C 290 120 570 120 570 140 L 570 270" fill="none" stroke="#64748b" stroke-width="26" stroke-linecap="round"/>
-          <!-- Gel core (KCl) -->
-          <path d="M 290 268 L 290 140 C 290 124 570 124 570 140 L 570 268" fill="none" stroke="url(#bridgeGrad)" stroke-width="18" stroke-linecap="round"/>
-          <!-- Porous Cotton Plugs -->
-          <ellipse cx="290" cy="265" rx="10" ry="5" fill="#f8fafc" opacity="0.8"/>
-          <ellipse cx="570" cy="265" rx="10" ry="5" fill="#f8fafc" opacity="0.8"/>
-          <!-- Bridge Label -->
-          <rect x="380" y="112" width="100" height="24" rx="6" fill="#1e293b" stroke="#fef08a" stroke-width="1.5"/>
-          <text x="430" y="128" fill="#fef08a" font-size="11" font-weight="800" text-anchor="middle">লবণ সেতু (KCl)</text>
-        </g>
-
-        <!-- Ions in bridge and solutions (dynamic) -->
-        <g id="bridgeIons"></g>
-        <g id="solutionIons"></g>
-      </g>
-
-      <!-- ELECTROPLATING LAYER (Initially hidden) -->
-      <g id="platingGroup" style="display: none;">
-        <!-- Single Beaker -->
-        <rect x="260" y="150" width="340" height="190" rx="14" fill="none" stroke="#64748b" stroke-width="3"/>
-        <path d="M 256 150 L 604 150" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-        <!-- Plating Solution (NiSO4 / AgNO3 / CuSO4) -->
-        <rect id="platingSolution" x="264" y="185" width="332" height="152" rx="10" fill="url(#niSolGrad)"/>
-        <ellipse cx="430" cy="185" rx="166" ry="7" fill="#86efac" opacity="0.4"/>
-        <text id="platingSolLabel" x="430" y="325" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">তড়িৎবিশ্লেষ্য দ্রবণ: NiSO₄</text>
-
-        <!-- Left Anode Bar (e.g. Nickel/Silver/Copper) -->
-        <rect id="plateAnodeBar" x="320" y="110" width="32" height="180" rx="4" fill="url(#niGrad)" stroke="#475569" stroke-width="2"/>
-        <text id="plateAnodeText" x="336" y="100" fill="#e2e8f0" font-size="12" font-weight="800" text-anchor="middle">Ni অ্যানোড (+)</text>
-
-        <!-- Right Cathode Object (Iron Spoon / Key) -->
-        <g id="spoonGraphic" transform="translate(485, 120)">
-          <!-- Handle -->
-          <rect x="18" y="0" width="10" height="90" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
-          <!-- Bowl of spoon -->
-          <ellipse cx="23" cy="120" rx="26" ry="40" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
-          <!-- Plating shiny deposit layer -->
-          <ellipse id="spoonPlatingLayer" cx="23" cy="120" rx="26" ry="40" fill="#f8fafc" opacity="0"/>
-        </g>
-        <text id="plateCathodeText" x="510" y="100" fill="#e2e8f0" font-size="12" font-weight="800" text-anchor="middle">লোহার চামচ (− ক্যাথোড)</text>
-
-        <!-- Battery DC icon -->
-        <g transform="translate(405, 30)">
-          <rect x="0" y="0" width="50" height="30" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="25" y="16" fill="#fbbf24" font-size="10" font-weight="800" text-anchor="middle">DC BATTERY</text>
-          <text id="batteryVoltageText" x="25" y="26" fill="#fff" font-size="9" text-anchor="middle">4.5 V</text>
-        </g>
-      </g>
-
-      <!-- EXTERNAL CIRCUIT (Wires, Switch, Meter) -->
-      <!-- Voltmeter Box at center top -->
-      <g id="voltmeterWrap" transform="translate(365, 15)">
-        <!-- Outer Box -->
-        <rect x="0" y="0" width="130" height="85" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-        <text x="65" y="18" fill="#38bdf8" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="1">VOLTMETER</text>
-        <!-- Arched Scale -->
-        <path d="M 25 58 A 45 45 0 0 1 105 58" fill="none" stroke="#64748b" stroke-width="2"/>
-        <!-- Scale Ticks -->
-        <line x1="25" y1="58" x2="29" y2="54" stroke="#e2e8f0" stroke-width="1.5"/>
-        <line x1="65" y1="45" x2="65" y2="40" stroke="#e2e8f0" stroke-width="1.5"/>
-        <line x1="105" y1="58" x2="101" y2="54" stroke="#e2e8f0" stroke-width="1.5"/>
-        <!-- Needle -->
-        <line id="meterNeedle" x1="65" y1="62" x2="65" y2="40" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="65" cy="62" r="4" fill="#ef4444"/>
-        <!-- Digital Display inside meter -->
-        <rect x="25" y="65" width="80" height="16" rx="4" fill="#020617"/>
-        <text id="digitalVolts" x="65" y="77" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="900" text-anchor="middle">+1.10 V</text>
-      </g>
-
-      <!-- Switch at (280, 50) -->
-      <g id="switchGraphic" transform="translate(275, 45)">
-        <circle cx="0" cy="15" r="5" fill="#f8fafc"/>
-        <circle cx="40" cy="15" r="5" fill="#f8fafc"/>
-        <!-- Switch arm -->
-        <line id="switchArm" x1="0" y1="15" x2="38" y2="15" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
-        <text x="20" y="4" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="middle">SWITCH</text>
-      </g>
-
-      <!-- External Wires -->
-      <!-- Left Wire: from Zn bar (230, 120) up to (230, 60), across to Switch (275, 60) -->
-      <path id="wireLeft" d="M 230 120 L 230 60 L 275 60" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-      <!-- Mid Wire: from Switch (315, 60) to Voltmeter left terminal (365, 60) -->
-      <path id="wireMid" d="M 315 60 L 365 60" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-      <!-- Right Wire: from Voltmeter right terminal (495, 60) across to (620, 60), down to Cu bar (620, 120) -->
-      <path id="wireRight" d="M 495 60 L 620 60 L 620 120" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
-
-      <!-- Conventional Current / Electron Flow Arrows -->
-      <g id="flowIndicators">
-        <!-- Electron Flow: Zn -> Cu (yellow glowing particle markers) -->
-        <g id="electronParticles"></g>
-        <!-- Direction Labels -->
-        <text x="270" y="24" fill="#fef08a" font-size="10" font-weight="700">ইলেকট্রন প্রবাহ (e⁻) →</text>
-        <text x="500" y="24" fill="#fdba74" font-size="10" font-weight="700">← বিদ্যুৎ প্রবাহ (I)</text>
-      </g>
-    </svg>
-  </div>
-
-  <!-- Realtime Metrics Grid -->
-  <div class="grid-metrics">
-    <div class="metric-card">
-      <div class="title">কোষ ভোল্টেজ (E_cell)</div>
-      <div class="val" id="metricVolt">1.10 <span class="unit">V</span></div>
-    </div>
-    <div class="metric-card">
-      <div class="title" id="anodeMetricTitle">Zn অ্যানোড ভর</div>
-      <div class="val" id="metricZnMass">50.000 <span class="unit">g</span></div>
-    </div>
-    <div class="metric-card">
-      <div class="title" id="cathodeMetricTitle">Cu ক্যাথোড ভর</div>
-      <div class="val" id="metricCuMass">50.000 <span class="unit">g</span></div>
-    </div>
-    <div class="metric-card">
-      <div class="title">তড়িৎপ্রবাহ (I)</div>
-      <div class="val" id="metricCurrent">0.45 <span class="unit">A</span></div>
-    </div>
-  </div>
-
-  <!-- Interactive Controls Section -->
-  <div class="controls">
-    <div class="btn-row" style="justify-content: space-between; align-items: center;">
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn active-switch" id="btnToggleCircuit" onclick="toggleCircuit()">সার্কিট: চালু (ON)</button>
-        <button type="button" class="btn" id="btnReset" onclick="resetSim()">পুনরায় শুরু (Reset)</button>
-      </div>
-      <div style="display: flex; gap: 8px; align-items: center;">
-        <span style="font-size: 0.8rem; font-weight: 700; color: var(--pori-muted);">সিমুলেশন গতি:</span>
-        <button type="button" class="btn" id="spd1" onclick="setSpeed(1)">1x</button>
-        <button type="button" class="btn" id="spd2" onclick="setSpeed(2)">2x</button>
-        <button type="button" class="btn" id="spd5" onclick="setSpeed(5)">5x</button>
-      </div>
-    </div>
-
-    <!-- Daniell Cell Controls -->
-    <div id="daniellControls" class="ctrl-row">
-      <div class="ctrl-group">
-        <label>[Zn²⁺] আয়ন ঘনমাত্রা: <span class="val" id="znConcVal">1.00 M</span></label>
-        <div class="range-wrap">
-          <input type="range" class="custom-range" id="znConcSlider" min="0.01" max="2.00" step="0.05" value="1.00" oninput="updateConcentrations()">
-        </div>
-      </div>
-      <div class="ctrl-group">
-        <label>[Cu²⁺] আয়ন ঘনমাত্রা: <span class="val" id="cuConcVal">1.00 M</span></label>
-        <div class="range-wrap">
-          <input type="range" class="custom-range" id="cuConcSlider" min="0.01" max="2.00" step="0.05" value="1.00" oninput="updateConcentrations()">
-        </div>
-      </div>
-    </div>
-
-    <!-- Electroplating Controls -->
-    <div id="platingControls" class="ctrl-row" style="display: none;">
-      <div class="ctrl-group">
-        <label>প্রলেপ ধাতু (Anode Metal):</label>
-        <div class="btn-row">
-          <button type="button" class="btn primary" id="plateMetalNi" onclick="setPlatingMetal('Ni')">নিকেল (Ni)</button>
-          <button type="button" class="btn" id="plateMetalAg" onclick="setPlatingMetal('Ag')">রূপা (Ag)</button>
-          <button type="button" class="btn" id="plateMetalCu" onclick="setPlatingMetal('Cu')">তামা (Cu)</button>
-        </div>
-      </div>
-      <div class="ctrl-group">
-        <label>বাহ্যিক ভোল্টেজ: <span class="val" id="extVoltVal">4.5 V</span></label>
-        <div class="range-wrap">
-          <input type="range" class="custom-range" id="extVoltSlider" min="1.5" max="12.0" step="0.5" value="4.5" oninput="updatePlatingVoltage()">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Chemical Education Explanations -->
-  <div class="info-box" id="eduInfoBox">
-    <h3 id="eduHeading">💡 ড্যানিয়েল সেলের মূল বিক্রিয়া ও নীতি</h3>
-    <p id="eduOverview">
-      ড্যানিয়েল কোষে জিংক ($Zn$) অ্যানোড হিসেবে ইলেকট্রন ত্যাগ করে জারিত হয় এবং দ্রবণে $Zn^{2+}$ হিসেবে চলে আসে। নির্গত ইলেকট্রন বহির্বর্তনী দিয়ে প্রবাহিত হয়ে কপার ক্যাথোডের পৃষ্ঠে পৌঁছায়। সেখানে দ্রবণের $Cu^{2+}$ আয়ন ইলেকট্রন গ্রহণ করে ধাতব কপার ($Cu$) হিসেবে ক্যাথোডের গায়ে জমা হয়।
-    </p>
-    <div class="reaction-grid" id="eduReactions">
-      <div class="reaction-card">
-        <b>অ্যানোড জারণ অর্ধ-বিক্রিয়া (−):</b><br>
-        <code>Zn(s) → Zn²⁺(aq) + 2e⁻</code> <small>(ইলেকট্রন ত্যাগ, ভর হ্রাস)</small>
-      </div>
-      <div class="reaction-card">
-        <b>ক্যাথোড বিজারণ অর্ধ-বিক্রিয়া (+):</b><br>
-        <code>Cu²⁺(aq) + 2e⁻ → Cu(s)</code> <small>(ইলেকট্রন গ্রহণ, ভর বৃদ্ধি)</small>
-      </div>
-    </div>
-  </div>
+<body><div class="wrap">
+<h1>তড়িৎ রাসায়নিক কোষ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="electrolysis">তড়িৎ বিশ্লেষণ</button>
+  <button role="tab" data-lab-tab="plating">ধাতুর প্রলেপ</button>
+  <button role="tab" data-lab-tab="galvanic">ডেনিয়েল কোষ</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
-
+<section class="panel" id="p-electrolysis">
+  <div class="card stage"><div class="seg" id="e-seg"></div><svg id="e-svg" viewBox="0 0 360 326" role="img" aria-label="ব্যাটারিযুক্ত তড়িৎ বিশ্লেষ্য কোষ"></svg></div>
+  <div class="card"><p id="e-ask" style="margin-top:0"></p>
+    <div class="two"><div class="side an"><b>অ্যানোড (+)</b><div class="row" id="e-an"></div><p class="eq" id="e-aeq"></p></div>
+    <div class="side ca"><b>ক্যাথোড (−)</b><div class="row" id="e-ca"></div><p class="eq" id="e-ceq"></p></div></div>
+    <div class="row act"><button class="btn pri" id="e-go">বিদ্যুৎ চালাও</button><button class="btn" id="e-reset">আবার শুরু</button></div>
+    <p class="note" id="e-note" role="status"></p>
+  </div>
+</section>
+<section class="panel" id="p-plating">
+  <div class="card stage"><div class="seg" id="p-seg"></div><svg id="p-svg" viewBox="0 0 360 326" role="img" aria-label="ইলেকট্রোপ্লেটিং কোষ"></svg></div>
+  <div class="card"><p id="p-ask" style="margin-top:0"></p>
+    <div class="row" id="p-place"></div>
+    <div class="row act"><button class="btn pri" id="p-go">বিদ্যুৎ চালাও</button><button class="btn" id="p-reset">আবার শুরু</button></div>
+    <div class="two"><div class="side an"><b>অ্যানোড (+)</b><p class="eq" id="p-aeq"></p><div class="lbl" id="p-am"></div></div>
+    <div class="side ca"><b>ক্যাথোড (−)</b><p class="eq" id="p-ceq"></p><div class="lbl" id="p-cm"></div></div></div>
+    <p class="note" id="p-note" role="status"></p>
+  </div>
+</section>
+<section class="panel" id="p-galvanic">
+  <div class="card stage"><svg id="g-svg" viewBox="0 0 360 366" role="img" aria-label="সল্ট ব্রিজযুক্ত ডেনিয়েল কোষ"></svg></div>
+  <div class="card"><p id="g-ask" style="margin-top:0"></p>
+    <div class="row" id="g-pred"></div>
+    <div class="row act"><button class="btn pri" id="g-sw">সুইচ চালু করো</button><button class="btn" id="g-br">ব্রিজ তোলো</button><button class="btn" id="g-reset">আবার শুরু</button></div>
+    <p class="note" id="g-note" role="status"></p>
+    <div class="two"><div class="side" style="border-top:4px solid #64808c"><b>জিংক: অ্যানোড (−)</b><p class="eq">Zn → Zn²⁺ + 2e⁻</p><div class="lbl">জারণ, প্লেট ক্ষয় হয়</div></div>
+    <div class="side" style="border-top:4px solid #b4632f"><b>কপার: ক্যাথোড (+)</b><p class="eq">Cu²⁺ + 2e⁻ → Cu</p><div class="lbl">বিজারণ, কপার জমে</div></div></div>
+    <div class="key"><span><i style="background:#2f6fd0"></i>ইলেকট্রন</span><span><i style="background:#8b5cc7"></i>K⁺ যায় কপারের দিকে</span><span><i style="background:#3fa653"></i>Cl⁻ যায় জিংকের দিকে</span></div>
+  </div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-(function() {
-  // State variables
-  var mode = 'daniell'; // 'daniell' or 'plating'
-  var isCircuitOn = true;
-  var speed = 1;
-  var znMass = 50.000;
-  var cuMass = 50.000;
-  var znConc = 1.00;
-  var cuConc = 1.00;
-  var platingMetal = 'Ni';
-  var extVoltage = 4.5;
-  var platingThickness = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-  // DOM Elements
-  var meterNeedle = document.getElementById('meterNeedle');
-  var digitalVolts = document.getElementById('digitalVolts');
-  var switchArm = document.getElementById('switchArm');
-  var metricVolt = document.getElementById('metricVolt');
-  var metricZnMass = document.getElementById('metricZnMass');
-  var metricCuMass = document.getElementById('metricCuMass');
-  var metricCurrent = document.getElementById('metricCurrent');
-  var electronParticles = document.getElementById('electronParticles');
-  var bridgeIons = document.getElementById('bridgeIons');
-  var solutionIons = document.getElementById('solutionIons');
-  var btnToggleCircuit = document.getElementById('btnToggleCircuit');
-  var cuDeposit = document.getElementById('cuDeposit');
-  var spoonPlatingLayer = document.getElementById('spoonPlatingLayer');
-
-  // Electron Animation Wire Paths
-  // Path: [230, 120] -> [230, 60] -> [365, 60] -> [495, 60] -> [620, 60] -> [620, 120]
-  var electrons = [];
-  var ionList = [];
-  var totalDistance = (120 - 60) + (620 - 230) + (120 - 60); // 60 + 390 + 60 = 510 px
-  for (var i = 0; i < 18; i++) {
-    electrons.push({ dist: (i / 18) * totalDistance });
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'গলিত NaCl এর তড়িৎ বিশ্লেষণে ক্যাথোডে কী তৈরি হয়?', opts: ['সোডিয়াম', 'ক্লোরিন', 'হাইড্রোজেন', 'অক্সিজেন'], a: 0, why: 'ক্যাথোড ঋণাত্মক, তাই Na⁺ সেখানে যায় ও ইলেকট্রন নিয়ে Na হয়। গলিত লবণে পানি নেই, তাই H₂ হয় না।' },
+  { q: 'অম্লীয় পানির তড়িৎ বিশ্লেষণে ক্যাথোডে ২০ mL গ্যাস জমলে অ্যানোডে কতটুকু জমবে?', opts: ['৫ mL', '১০ mL', '২০ mL', '৪০ mL'], a: 1, why: 'ক্যাথোডে H₂, অ্যানোডে O₂; আয়তনের অনুপাত ২ : ১। তাই O₂ জমবে ১০ mL।' },
+  { q: 'লোহার চামচে রুপার প্রলেপ দিতে চামচটি কোথায় যুক্ত করবে?', opts: ['ব্যাটারির ধনাত্মক প্রান্তে', 'ব্যাটারির ঋণাত্মক প্রান্তে', 'যেকোনো প্রান্তে', 'কোনো প্রান্তে নয়'], a: 1, why: 'চামচকে ক্যাথোড হতে হবে, তবেই Ag⁺ ইলেকট্রন নিয়ে তার গায়ে জমবে। রুপার প্লেট থাকবে অ্যানোডে।' },
+  { q: 'ডেনিয়েল কোষে ইলেকট্রন তারের ভেতর কোন দিকে যায়?', opts: ['কপার থেকে জিংকে', 'জিংক থেকে কপারে', 'সল্ট ব্রিজ থেকে জিংকে', 'দুই দিকেই সমান'], a: 1, why: 'জিংক বেশি সক্রিয়; সে ইলেকট্রন ছাড়ে। ইলেকট্রন তার দিয়ে কপার প্লেটে যায়।' },
+  { q: 'কোন কথাটি ঠিক?', opts: ['সব কোষেই অ্যানোড ধনাত্মক', 'সব কোষেই অ্যানোড ঋণাত্মক', 'গ্যালভানিক কোষে অ্যানোড ঋণাত্মক, তড়িৎ বিশ্লেষ্য কোষে ধনাত্মক', 'অ্যানোডে বিজারণ ঘটে'], a: 2, why: 'অ্যানোডে সব সময় জারণ ঘটে, কিন্তু চিহ্ন কোষভেদে আলাদা। তড়িৎ বিশ্লেষ্য কোষে + , গ্যালভানিক কোষে − ।' },
+  { q: 'চলন্ত ডেনিয়েল কোষ থেকে সল্ট ব্রিজ তুলে নিলে কী হবে?', opts: ['ভোল্টেজ বাড়বে', 'কপার দ্রুত জমবে', 'ইলেকট্রন উল্টো দিকে যাবে', 'বিদ্যুৎ প্রবাহ থেমে যাবে'], a: 3, why: 'সল্ট ব্রিজ ছাড়া দুই পাত্রের আধান সমান থাকে না, বর্তনীও অসম্পূর্ণ হয়। তাই প্রবাহ থেমে যায়।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+/* ---------- shared drawing kit ---------- */
+const NS = 'http://www.w3.org/2000/svg', byId = id => document.getElementById(id);
+const SP = { // species: label, light, base, contour, text colour
+  'Na⁺': ['#c9b2ea', '#8b5cc7', '#5b3691', '#fff'], 'K⁺': ['#c9b2ea', '#8b5cc7', '#5b3691', '#fff'], 'Cl⁻': ['#a9dfb0', '#3a9a4d', '#1f6a30', '#fff'],
+  'H⁺': ['#ffffff', '#dfe7ea', '#7c8f97', '#12302c'], 'OH⁻': ['#f3a79b', '#cf4333', '#8f2418', '#fff'], 'SO₄²⁻': ['#fff0b0', '#e9c23c', '#94710d', '#3a2c00'],
+  'Ag⁺': ['#ffffff', '#c3ccd4', '#66747f', '#12302c'], 'NO₃⁻': ['#a9c6f2', '#3e72c4', '#234a8a', '#fff'], 'Ni²⁺': ['#c6e8cf', '#66a97c', '#34704a', '#0c2a17'],
+  'Fe²⁺': ['#e2cdb6', '#a77f5b', '#6b4a2c', '#fff'], 'Zn²⁺': ['#dbe6ec', '#8ba3b0', '#4d6572', '#0f2630'], 'Cu²⁺': ['#a9d8f5', '#3d97d3', '#1d5f90', '#fff'],
+};
+const gid = s => 's' + [...s].map(c => c.charCodeAt(0).toString(36)).join('');
+const lin = (id, stops, v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}">${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
+const defs = document.createElementNS(NS, 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute'; defs.setAttribute('aria-hidden', 'true');
+defs.innerHTML = '<defs>' + Object.entries(SP).map(([k, v]) => `<radialGradient id="${gid(k)}" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="${v[0]}"/><stop offset=".62" stop-color="${v[1]}"/><stop offset="1" stop-color="${v[2]}"/></radialGradient>`).join('')
+  + lin('sky', [[0, '#f3f9fb'], [1, '#dfecf1']], 1) + lin('wood', [[0, '#dcb98a'], [.5, '#c79b63'], [1, '#a97c45']], 1)
+  + lin('glassW', [[0, '#bcd6de', .75], [.07, '#fff', .55], [.16, '#fff', .05], [.82, '#cfe3e9', .08], [.95, '#fff', .5], [1, '#9dbfca', .8]])
+  + lin('liqS', [[0, '#fff', .35], [.2, '#fff', 0], [.8, '#0b3a52', 0], [1, '#0b3a52', .16]])
+  + lin('graph', [[0, '#5a6268'], [.3, '#949da3'], [.55, '#565e64'], [1, '#2f363b']]) + lin('plat', [[0, '#9aa7b0'], [.3, '#f4f8fa'], [.6, '#b9c5cc'], [1, '#76848d']])
+  + lin('silv', [[0, '#aab4bc'], [.28, '#ffffff'], [.55, '#cfd7dd'], [1, '#848f98']]) + lin('nick', [[0, '#a39f8c'], [.28, '#f6f3e6'], [.55, '#cbc7b3'], [1, '#827e6c']])
+  + lin('iron', [[0, '#6e6259'], [.3, '#a3978c'], [.6, '#7b6f66'], [1, '#4b423b']]) + lin('zinc', [[0, '#7d929e'], [.3, '#d6e2e8'], [.6, '#9db0bb'], [1, '#61757f']])
+  + lin('copp', [[0, '#a5562a'], [.3, '#f0b08a'], [.6, '#c9713d'], [1, '#83401c']]) + lin('brass', [[0, '#9c7320'], [.35, '#f7dd8c'], [1, '#8a6218']])
+  + lin('bat', [[0, '#5fb3a8'], [.25, '#1f8579'], [.7, '#0f5f57'], [1, '#0a423d']], 1) + lin('batc', [[0, '#f6c79a'], [.3, '#d9803b'], [1, '#8d4615']], 1) + lin('steel', [[0, '#c3ccd1'], [.3, '#f3f6f7'], [1, '#76838a']], 1)
+  + lin('wireR', [[0, '#d9604c'], [1, '#a93626']], 1) + lin('rub', [[0, '#5a4b44'], [.4, '#8a766b'], [1, '#3f342f']]) + lin('jelly', [[0, '#e9dfc5'], [.4, '#fffaf0'], [1, '#d3c5a2']])
+  + lin('flame', [[0, '#f7a23b', .15], [.45, '#f59b2d', .85], [1, '#3c86e0', .9]], 1)
+  + '<radialGradient id="bub" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#eaf5f9" stop-opacity=".55"/><stop offset="1" stop-color="#7fa9b8" stop-opacity=".75"/></radialGradient>'
+  + '<radialGradient id="bubG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fdffe9"/><stop offset=".6" stop-color="#dcec9a" stop-opacity=".75"/><stop offset="1" stop-color="#8aa63a"/></radialGradient>'
+  + '<radialGradient id="naB" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfd3da"/><stop offset="1" stop-color="#7d828d"/></radialGradient>'
+  + '<radialGradient id="hz"><stop offset="0" stop-color="#c3d65a" stop-opacity=".85"/><stop offset="1" stop-color="#c3d65a" stop-opacity="0"/></radialGradient>'
+  + '<radialGradient id="glow"><stop offset="0" stop-color="#ffe98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>'
+  + '<radialGradient id="case" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#8fa3ab"/><stop offset=".55" stop-color="#4f646d"/><stop offset="1" stop-color="#2c3d45"/></radialGradient></defs>';
+document.body.prepend(defs);
+const el = (parent, markup) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = markup; parent.append(g); return g; };
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 13}" text-anchor="${o.a || 'middle'}" font-weight="${o.w || 500}"${o.f ? ` style="fill:${o.f}"` : ''}${o.id ? ` id="${o.id}"` : ''}>${s}</text>`;
+const lead = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#54706b" stroke-width="1" fill="none"/><circle cx="${x2}" cy="${y2}" r="2" fill="#54706b"/>`;
+const room = (h, by) => `<rect width="360" height="${by}" fill="url(#sky)"/><rect y="${by}" width="360" height="9" fill="url(#wood)"/><path d="M0 ${by}H360" stroke="#8f6632" stroke-width="1"/><path d="M20 ${by + 4}h70M130 ${by + 6}h90M255 ${by + 3}h60" stroke="#8f6632" stroke-opacity=".35"/><rect y="${by + 9}" width="360" height="${h - by - 9}" fill="#fff"/>`;
+// glass vessel: back and front layers, liquid between
+function beaker(x, y, w, h, lv, col, id) {
+  const r = x + w, b = y + h, m = x + w / 2, e = 7;
+  const body = `M${x} ${y + 6}V${b - 14}Q${x} ${b} ${x + 14} ${b}H${r - 14}Q${r} ${b} ${r} ${b - 14}V${y + 6}`;
+  return {
+    back: `<ellipse cx="${m}" cy="${b + 2}" rx="${w / 2 + 6}" ry="5" fill="#5b4320" opacity=".28"/><path d="${body}Z" fill="#eef7fa" fill-opacity=".7"/><ellipse cx="${m}" cy="${y + 4}" rx="${w / 2 + 3}" ry="${e}" fill="#f7fcfd" stroke="#8fb0ba" stroke-width="1.5"/>
+      <g id="${id}"><path d="M${x + 4} ${lv}V${b - 16}Q${x + 4} ${b - 4} ${x + 16} ${b - 4}H${r - 16}Q${r - 4} ${b - 4} ${r - 4} ${b - 16}V${lv}Z" fill="${col[0]}"/><ellipse cx="${m}" cy="${lv}" rx="${w / 2 - 4}" ry="${e - 1}" fill="${col[1]}" stroke="${col[2]}" stroke-width="1"/></g>
+      <path d="M${x + 4} ${lv + 5}V${b - 16}Q${x + 4} ${b - 4} ${x + 16} ${b - 4}H${r - 16}Q${r - 4} ${b - 4} ${r - 4} ${b - 16}V${lv + 5}Z" fill="url(#liqS)"/>`,
+    front: `<path d="M${x + 4} ${lv}A${w / 2 - 4} ${e - 1} 0 0 0 ${r - 4} ${lv}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4"/>
+      <path d="${body}Z" fill="url(#glassW)"/><path d="${body}" fill="none" stroke="#7396a2" stroke-width="2" stroke-linejoin="round"/><path d="M${x + 5} ${b - 9}Q${x + 7} ${b - 4} ${x + 16} ${b - 4}H${r - 16}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.3"/>
+      <path d="M${x - 3} ${y + 4}A${w / 2 + 3} ${e} 0 0 0 ${r + 3} ${y + 4}" fill="none" stroke="#7396a2" stroke-width="2.2"/><path d="M${x + 6} ${y + 9}A${w / 2} ${e} 0 0 0 ${m} ${y + 13}" fill="none" stroke="#fff" stroke-width="1.4"/>
+      <path d="M${x + 10} ${y + 24}V${b - 34}" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round"/><path d="M${r - 8} ${y + 30}V${b - 60}" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>`
+  };
+}
+const wire = (d, c = ['#7a2d20', '#d5604c', '#f0a596']) => `<path d="${d}" fill="none" stroke="${c[0]}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c[1]}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c[2]}" stroke-width="1.1" stroke-linecap="round" transform="translate(-.8 -1)"/>`;
+const NEG = ['#26343b', '#56707b', '#a9bcc4'];
+const battery = (x, y) => `<ellipse cx="${x}" cy="${y + 20}" rx="48" ry="3" fill="#12302c" opacity=".12"/><rect x="${x - 53}" y="${y - 6}" width="9" height="12" rx="2.5" fill="url(#steel)" stroke="#5d6a70"/><rect x="${x - 46}" y="${y - 16}" width="92" height="32" rx="6" fill="url(#bat)" stroke="#083a35" stroke-width="1.5"/>
+  <path d="M${x - 40} ${y - 16}h18v32h-18a6 6 0 0 1-6-6v-20a6 6 0 0 1 6-6z" fill="url(#batc)" stroke="#7a3c12" stroke-width="1.2"/><rect x="${x + 44}" y="${y - 11}" width="5" height="22" rx="2" fill="url(#steel)" stroke="#5d6a70"/><path d="M${x - 40} ${y - 10}h80" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M${x - 39} ${y + 1}h10M${x - 34} ${y - 4}v10M${x + 32} ${y + 1}h9" stroke="#fff" stroke-width="2.6"/>` + T(x + 4, y + 6, 'ব্যাটারি', { s: 12.6, w: 600, f: '#fff' });
+const clip = (x, y) => `<rect x="${x - 6}" y="${y - 8}" width="12" height="18" rx="2.5" fill="url(#brass)" stroke="#6b4b10" stroke-width="1.2"/><circle cx="${x}" cy="${y - 1}" r="2.6" fill="#7a5816"/><path d="M${x - 2} ${y - 2.5}l4 3" stroke="#f7dd8c" stroke-width="1"/>`;
+const slab = (x, y, w, h, fill, ct) => `<path d="M${x} ${y}l5 -5h${w}l-5 5z" fill="#fff" fill-opacity=".75" stroke="${ct}" stroke-width="1.2"/><path d="M${x + w} ${y}l5 -5v${h}l-5 5z" fill="${ct}" stroke="${ct}" stroke-width="1.2"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${fill})" stroke="${ct}" stroke-width="1.6"/><path d="M${x + w * .3} ${y + 5}v${h - 12}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
+// ion ball with its label
+function ball(parent, s) {
+  const c = SP[s], wide = s.length > 3 && s !== 'Zn²⁺' && s !== 'Cu²⁺' && s !== 'Ni²⁺' && s !== 'Fe²⁺', big = [...s].length > 3;
+  const g = el(parent, `<ellipse rx="${wide ? 20 : big ? 15.5 : 13}" ry="13" fill="url(#${gid(s)})" stroke="${c[2]}" stroke-width="1.5"/><text y="4.5" font-size="12.5" font-weight="700" text-anchor="middle" style="fill:${c[3]}">${s}</text>`);
+  g.at = (x, y, o = 1) => { g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); g.setAttribute('opacity', o.toFixed(2)); };
+  g.at(-50, -50, 0); return g;
+}
+const eMark = '<circle r="5.6" fill="#2f6fd0" stroke="#173f82" stroke-width="1.3"/><path d="M-2.8 0h5.6" stroke="#fff" stroke-width="1.8"/><path d="M-3 -2.6a4 4 0 0 1 3 -1.4" stroke="#cfe0fb" stroke-width="1" fill="none"/>';
+// electrons following a path
+function stream(parent, d, gap) {
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); const L = p.getTotalLength(), n = Math.max(2, Math.round(L / gap)), pts = [];
+  for (let i = 0; i <= 80; i++) pts.push(p.getPointAtLength(L * i / 80));
+  const g = el(parent, ''), dots = Array.from({ length: n }, () => el(g, eMark));
+  return (ph, on) => { g.setAttribute('opacity', on ? 1 : 0); if (on) dots.forEach((q, i) => { const a = pts[Math.round((((i / n + ph / L) % 1 + 1) % 1) * 80)]; q.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`); }); };
+}
+function bubbles(parent) {
+  const list = [];
+  return { add(x, y, top, f, r) { const n = document.createElementNS(NS, 'circle'); n.setAttribute('fill', `url(#${f})`); n.setAttribute('stroke', f === 'bubG' ? '#7d9730' : '#7fa9b8'); n.setAttribute('stroke-width', .8); parent.append(n); list.push({ n, x, y, top, r, a: Math.random() * 6 }); },
+    step(dt) { for (let i = list.length; i--;) { const b = list[i]; b.y -= dt * 46; b.a += dt * 5; b.r += dt * .5; if (b.y < b.top()) { b.n.remove(); list.splice(i, 1); } } },
+    draw() { list.forEach(b => { b.n.setAttribute('cx', (b.x + Math.sin(b.a) * 1.6).toFixed(1)); b.n.setAttribute('cy', b.y.toFixed(1)); b.n.setAttribute('r', b.r.toFixed(1)); }); },
+    clear() { list.splice(0).forEach(b => b.n.remove()); } };
+}
+// an ion that rests at a slot, travels to an electrode, swaps electrons, then a fresh one appears
+class Ion {
+  constructor(layer, elayer, s, slot, target, o) { Object.assign(this, { s, slot, target, o, st: 'rest', t: 0, w: Math.random() * 6, n: ball(layer, s), e: el(elayer, o.ne === 2 ? `<g transform="translate(0 -6)">${eMark}</g><g transform="translate(0 6)">${eMark}</g>` : eMark) }); this.e.setAttribute('opacity', 0); }
+  go() { if (this.st === 'rest') { this.st = 'go'; this.t = 0; this.to = this.target(); } }
+  step(dt) {
+    this.w += dt * 2; this.t += dt;
+    if (this.st === 'go' && this.t > 1.7) { this.st = 'swap'; this.t = 0; }
+    else if (this.st === 'swap' && this.t > .75) { this.st = 'back'; this.t = 0; this.o.hit(this.to); }
+    else if (this.st === 'back' && this.t > .8) { this.st = 'rest'; this.t = 0; }
   }
-
-  // Salt Bridge Ion Particles (K+ to Cu, Cl- to Zn)
-  var bridgeParticles = [];
-  for (var k = 0; k < 12; k++) {
-    bridgeParticles.push({
-      type: k % 2 === 0 ? 'K+' : 'Cl-',
-      progress: Math.random(),
-      speed: (0.002 + Math.random() * 0.002)
-    });
+  draw() {
+    const [sx, sy] = this.slot, wx = Math.cos(this.w) * 1.8, wy = Math.sin(this.w * 1.3) * 1.8; let x = sx + wx, y = sy + wy, o = 1, eo = 0;
+    if (this.st === 'go') { const u = this.t / 1.7, k = u * u * (3 - 2 * u); x += (this.to[0] - x) * k; y += (this.to[1] - y) * k; }
+    if (this.st === 'swap') { [x, y] = this.to; const u = this.t / .75, dx = this.to[2]; o = 1 - Math.max(0, u - .6) * 2.2; eo = u < .85 ? 1 : 0; const k = this.o.gives ? u : 1 - u; this.e.setAttribute('transform', `translate(${(x + dx * k).toFixed(1)} ${(y - 15 * Math.sin(k * 3.14)).toFixed(1)})`); }
+    if (this.st === 'back') o = Math.min(1, this.t / .8);
+    if (this.st === 'rest' && this.hide) o = 0;
+    this.n.at(x, y, o); this.e.setAttribute('opacity', eo);
   }
+}
+/* ---------- loops: only the open tab runs ---------- */
+const LAB = {}; let cur = '', raf = 0, last = 0;
+function tick(t) { const L = LAB[cur]; raf = 0; if (!L || document.hidden) return; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; L.step(dt); L.draw(); if (!reduced) raf = requestAnimationFrame(tick); }
+const wake = () => { last = performance.now(); if (!raf) raf = requestAnimationFrame(tick); };
+document.addEventListener('labtab', e => { cur = e.detail; cancelAnimationFrame(raf); raf = 0; wake(); });
+document.addEventListener('visibilitychange', wake);
+const jump = (L, sec) => { for (let i = 0; i < sec * 25; i++) L.step(.04); L.draw(); }; // reduced motion: go straight to a later moment
+const choices = (box, list, sel, pick, cls) => { const b = byId(box); b.innerHTML = ''; list.forEach(([k, t]) => { const n = document.createElement('button'); n.className = 'btn' + (cls ? ' ' + cls(k) : ''); n.innerHTML = t; n.setAttribute('aria-pressed', k === sel); n.onclick = () => pick(k); b.append(n); }); };
 
-  // Solution floating ions
-  var solIons = [];
-  for (var s = 0; s < 14; s++) {
-    solIons.push({
-      side: s % 2 === 0 ? 'left' : 'right',
-      x: s % 2 === 0 ? (160 + Math.random() * 160) : (540 + Math.random() * 160),
-      y: 210 + Math.random() * 100,
-      vy: (Math.random() - 0.5) * 0.4,
-      vx: (Math.random() - 0.5) * 0.4
-    });
-  }
-
-  function getWirePoint(d) {
-    if (d < 60) {
-      // Going up from Zn rod (230, 120) to (230, 60)
-      return { x: 230, y: 120 - d };
-    } else if (d < 450) {
-      // Going horizontally across: 230 -> 620
-      return { x: 230 + (d - 60), y: 60 };
+/* ---------- 1. electrolysis ---------- */
+{
+  const K = {
+    melt: { name: 'গলিত NaCl', cat: 'Na⁺', an: 'Cl⁻', a: 'Cl₂', c: 'Na', aeq: '2Cl⁻ → Cl₂ + 2e⁻', ceq: '2Na⁺ + 2e⁻ → 2Na', col: ['#f6c98a', '#fbdcae', '#d99a4d'],
+      why: 'গলিত লবণে পানি নেই, আছে শুধু Na⁺ আর Cl⁻। তাই ক্যাথোডে সোডিয়াম ধাতু আর অ্যানোডে ক্লোরিন গ্যাস। Cl₂ বিষাক্ত, তাই শিল্পকারখানায় এটি আবদ্ধ পাত্রে সংগ্রহ করা হয়।' },
+    brine: { name: 'গাঢ় NaCl দ্রবণ', cat: 'H⁺', an: 'Cl⁻', a: 'Cl₂', c: 'H₂', aeq: '2Cl⁻ → Cl₂ + 2e⁻', ceq: '2H⁺ + 2e⁻ → H₂', ra: 1, rc: 1, col: ['#d9eef6', '#eef9fc', '#93bccb'],
+      why: 'Na⁺ এর চেয়ে H⁺ সহজে চার্জমুক্ত হয়, তাই ক্যাথোডে H₂। গাঢ় দ্রবণে Cl⁻ অনেক বেশি, তাই অ্যানোডে Cl₂। দ্রবণে পড়ে থাকে Na⁺ ও OH⁻, অর্থাৎ NaOH। H₂ ও Cl₂ তৈরি হয় সমান আয়তনে; Cl₂ কিছুটা পানিতে গলে বলে বাস্তবে একটু কম জমে।' },
+    acid: { name: 'অম্লীয় পানি', cat: 'H⁺', an: 'OH⁻', a: 'O₂', c: 'H₂', aeq: '4OH⁻ → O₂ + 2H₂O + 4e⁻', ceq: '4H⁺ + 4e⁻ → 2H₂', ra: 1, rc: 2, col: ['#d9eef6', '#eef9fc', '#93bccb'],
+      why: 'SO₄²⁻ এর চেয়ে OH⁻ সহজে চার্জমুক্ত হয়, তাই অ্যানোডে O₂। চারটি ইলেকট্রনে দুই অণু H₂ কিন্তু এক অণু O₂ হয়; তাই আয়তনের অনুপাত H₂ : O₂ = ২ : ১।' },
+  };
+  const S = { k: 'acid', pa: '', pc: '', on: false, cyc: 0, ph: 0, clock: 0, turn: 0, na: 0, nc: 0 }, svg = byId('e-svg'); let ions, spect, bub, ea, ec, top;
+  const MAX = 6, TB = 215, TT = 84; // cycles to fill, tube mouth and top
+  const tube = (x, id) => `<g><path d="M${x - 20} ${TB}V${TT + 18}a20 18 0 0 1 40 0V${TB}z" fill="#e2f2f8" fill-opacity=".85"/><clipPath id="cp${id}"><path d="M${x - 18.5} ${TB}V${TT + 18}a18.5 16.5 0 0 1 37 0V${TB}z"/></clipPath><g clip-path="url(#cp${id})"><rect id="gas${id}" x="${x - 20}" y="${TT}" width="40" height="0"/><ellipse id="men${id}" cx="${x}" cy="${TT}" rx="19" ry="4" fill="#f4fbfd" stroke="#8fb6c4" opacity="0"/></g></g>`;
+  const tubeF = x => `<path d="M${x - 22} ${TB}h4M${x + 18} ${TB}h4" stroke="#7396a2" stroke-width="2.4" stroke-linecap="round"/><path d="M${x - 20} ${TB}V${TT + 18}a20 18 0 0 1 40 0V${TB}" fill="none" stroke="#7396a2" stroke-width="2"/>${[1, 2, 3, 4, 5, 6].map(i => `<path d="M${x + 19} ${TT + 4 + i * 16}h-${i % 2 ? 7 : 11}" stroke="#46666f" stroke-width="1.1"/>`).join('')}<path d="M${x - 14} ${TT + 20}V${TB - 14}" stroke="#fff" stroke-opacity=".9" stroke-width="3.4" stroke-linecap="round"/>`;
+  function build() {
+    const c = K[S.k], m = S.k === 'melt'; let h = room(326, 292), ax, cx, tgtA, tgtC, slots, wa, wc;
+    if (m) {
+      const b = beaker(52, 100, 256, 124, 126, c.col, 'eliq'); ax = 104; cx = 256; top = 126;
+      wa = 'M127 32H112Q104 32 104 40V60'; wc = 'M229 32H248Q256 32 256 40V60';
+      h += `<path d="M76 230L58 291M284 230L302 291M112 230L106 290M248 230L254 290" stroke="#47555c" stroke-width="5" stroke-linecap="round"/><path d="M75 231L57.500 290M283 231L301 290" stroke="#a5b3ba" stroke-width="1.500"/><path d="M62 229H298" stroke="#5b6a71" stroke-width="6" stroke-linecap="round"/><path d="M64 227.500H296" stroke="#b4c1c7" stroke-width="1.500"/>
+        <path d="M150 292q2-9 14-10h32q12 1 14 10z" fill="url(#case)" stroke="#2c3d45"/><rect x="169" y="254" width="22" height="30" fill="url(#brass)" stroke="#6b4b10" stroke-width="1.300"/><rect x="165" y="264" width="30" height="9" rx="3" fill="url(#brass)" stroke="#6b4b10" stroke-width="1.300"/><circle cx="180" cy="268.500" r="2.600" fill="#5a3f0c"/>
+        <g id="e-fl"><path d="M168 254C158 244 172 240 180 229C188 240 202 244 192 254Z" fill="url(#flame)"/><path d="M174 254C170 248 177 246 180 239C183 246 190 248 186 254Z" fill="#8fc0f7" opacity=".9"/></g>` + b.back
+        + `<rect x="${ax - 9}" y="58" width="18" height="148" rx="3" fill="url(#graph)" stroke="#23292d" stroke-width="1.500"/><rect x="${cx - 9}" y="58" width="18" height="148" rx="3" fill="url(#graph)" stroke="#23292d" stroke-width="1.500"/><path d="M95 126h18v80h-18zM247 126h18v80h-18z" fill="#f6b45e" opacity=".22"/>
+        <g id="e-na"></g><g id="e-haze" opacity="0"><ellipse cx="104" cy="110" rx="46" ry="17" fill="url(#hz)"/><ellipse cx="84" cy="98" rx="28" ry="15" fill="url(#hz)"/><ellipse cx="124" cy="95" rx="26" ry="14" fill="url(#hz)"/></g><g id="e-ions"></g><g id="e-bub"></g><g id="e-el"></g>` + b.front
+        + wire(wa) + wire(wc, NEG) + `<g id="e-top"></g>` + clip(ax, 62) + clip(cx, 62) + battery(180, 32) + T(88, 80, 'অ্যানোড (+)', { a: 'end', w: 600, f: '#9a3412' }) + T(272, 80, 'ক্যাথোড (−)', { a: 'start', w: 600, f: '#1e40af' })
+        + `<g id="e-pl" opacity="0">${lead(38, 122, 78, 112)}${T(4, 140, 'Cl₂', { a: 'start', w: 600 })}${T(4, 156, 'গ্যাস', { a: 'start' })}${lead(316, 140, 284, 130)}${T(316, 152, 'তরল', { a: 'start' })}${T(316, 168, 'Na', { a: 'start', w: 600 })}</g>` + T(180, 318, 'গলিত NaCl, গ্রাফাইট দণ্ড, নিচে তাপ', { s: 13 });
+      tgtA = i => [ax + 23, 148 + (i >> 1) % 2 * 34, -16]; tgtC = i => [cx - 23, 148 + (i >> 1) % 2 * 34, 16];
+      slots = [[150, 152], [181, 146], [211, 152], [150, 181], [181, 176], [211, 181], [165, 207], [196, 207]];
     } else {
-      // Going down into Cu rod: 620, 60 -> 620, 120
-      return { x: 620, y: 60 + (d - 450) };
+      const b = beaker(38, 112, 284, 178, 134, c.col, 'eliq'); ax = 98; cx = 262;
+      wa = 'M127 32H28Q18 32 18 42V94Q18 104 28 104H46Q54 104 54 114V252Q54 268 76 268H90Q98 268 98 256'; wc = 'M229 32H332Q342 32 342 42V94Q342 104 332 104H314Q306 104 306 114V252Q306 268 284 268H270Q262 268 262 256';
+      h += b.back + tube(ax, 'A') + tube(cx, 'C') + wire(wa) + wire(wc, NEG) + slab(ax - 8, 176, 14, 80, 'plat', '#66747d') + slab(cx - 8, 176, 14, 80, 'plat', '#66747d')
+        + `<g id="e-bub"></g>` + tubeF(ax) + tubeF(cx) + `<g id="e-ions"></g><g id="e-el"></g>` + b.front + `<g id="e-top"></g>` + battery(180, 32)
+        + T(98, 74, '', { w: 700, id: 'e-va' }) + T(262, 74, '', { w: 700, id: 'e-vc' }) + lead(98, 305, 98, 262) + lead(262, 305, 262, 262) + T(98, 319, 'অ্যানোড (+)', { w: 600, f: '#9a3412' }) + T(262, 319, 'ক্যাথোড (−)', { w: 600, f: '#1e40af' });
+      tgtA = i => [ax + 25, 224 + (i >> 1) % 2 * 27, -18]; tgtC = i => [cx - 27, 224 + (i >> 1) % 2 * 27, 18];
+      slots = [[148, 158], [181, 154], [213, 158], [148, 189], [181, 185], [213, 189], [165, 217], [197, 217]];
     }
+    svg.innerHTML = h; const L = byId('e-ions'), E = byId('e-el'); bub = bubbles(byId('e-bub'));
+    const hitA = p => { S.na++; const g = c.a === 'O₂' ? 4 : 2; if (S.na % g === 0) for (let i = 0; i < 4; i++) bub.add(ax - 8 + Math.random() * (m ? 26 : 14), p[1] - i * 7, () => m ? 120 : lvl('a'), c.a === 'Cl₂' ? 'bubG' : 'bub', 2.4 + Math.random() * 1.6); };
+    const hitC = p => { S.nc++; if (m) { return; } if (S.nc % 2 === 0) for (let i = 0; i < 4; i++) bub.add(cx - 8 + Math.random() * 14, p[1] - i * 7, () => lvl('c'), 'bub', 2.4 + Math.random() * 1.6); };
+    ions = slots.map((s, i) => new Ion(L, E, i % 2 ? c.an : c.cat, s, () => (i % 2 ? tgtA : tgtC)(i), i % 2 ? { hit: hitA, gives: true } : { hit: hitC }));
+    spect = m ? [] : S.k === 'brine' ? [['Na⁺', 203, 247, 0], ['OH⁻', 160, 247, 1], ['Na⁺', 176, 273, 0], ['OH⁻', 214, 274, 3]] : [['SO₄²⁻', 160, 250, 0], ['H⁺', 205, 249, 0], ['H⁺', 186, 274, 0]];
+    spect = spect.map(q => ({ n: ball(L, q[0]), x: q[1], y: q[2], from: q[3], w: Math.random() * 6 }));
+    ea = stream(byId('e-top'), m ? wa : wa.split('Q18 104')[0], m ? 20 : 26); ec = stream(byId('e-top'), m ? wc : wc.split('Q342 104')[0], m ? 20 : 26);
   }
-
-  // Compute cell voltage (Nernst equation for Daniell cell: E = 1.10 - 0.0296 * log10([Zn2+]/[Cu2+]))
-  function calculateVoltage() {
-    if (!isCircuitOn) return 0.0;
-    if (mode === 'daniell') {
-      var ratio = znConc / cuConc;
-      var v = 1.10 - 0.0296 * Math.log10(ratio);
-      return Math.max(0.70, Math.min(1.40, v));
-    } else {
-      return extVoltage;
-    }
-  }
-
-  window.setMode = function(newMode) {
-    mode = newMode;
-    document.getElementById('tab-daniell').classList.toggle('active', mode === 'daniell');
-    document.getElementById('tab-plating').classList.toggle('active', mode === 'plating');
-    document.getElementById('daniellGroup').style.display = mode === 'daniell' ? 'inline' : 'none';
-    document.getElementById('platingGroup').style.display = mode === 'plating' ? 'inline' : 'none';
-    document.getElementById('daniellControls').style.display = mode === 'daniell' ? 'grid' : 'none';
-    document.getElementById('platingControls').style.display = mode === 'plating' ? 'grid' : 'none';
-
-    if (mode === 'daniell') {
-      document.getElementById('anodeMetricTitle').textContent = 'Zn অ্যানোড ভর';
-      document.getElementById('cathodeMetricTitle').textContent = 'Cu ক্যাথোড ভর';
-      document.getElementById('eduHeading').textContent = '💡 ড্যানিয়েল সেলের মূল বিক্রিয়া ও নীতি';
-      document.getElementById('eduOverview').innerHTML = 'ড্যানিয়েল কোষে জিংক ($Zn$) অ্যানোড হিসেবে ইলেকট্রন ত্যাগ করে জারিত হয় এবং দ্রবণে $Zn^{2+}$ হিসেবে চলে আসে। নির্গত ইলেকট্রন বহির্বর্তনী দিয়ে প্রবাহিত হয়ে কপার ক্যাথোডের পৃষ্ঠে পৌঁছায়। সেখানে দ্রবণের $Cu^{2+}$ আয়ন ইলেকট্রন গ্রহণ করে ধাতব কপার ($Cu$) হিসেবে ক্যাথোডের গায়ে জমা হয়।';
-      document.getElementById('eduReactions').innerHTML = 
-        '<div class="reaction-card"><b>অ্যানোড জারণ অর্ধ-বিক্রিয়া (−):</b><br><code>Zn(s) → Zn²⁺(aq) + 2e⁻</code> <small>(ইলেকট্রন ত্যাগ, ভর হ্রাস)</small></div>' +
-        '<div class="reaction-card"><b>ক্যাথোড বিজারণ অর্ধ-বিক্রিয়া (+):</b><br><code>Cu²⁺(aq) + 2e⁻ → Cu(s)</code> <small>(ইলেকট্রন গ্রহণ, ভর বৃদ্ধি)</small></div>';
-    } else {
-      document.getElementById('anodeMetricTitle').textContent = platingMetal + ' অ্যানোড ভর';
-      document.getElementById('cathodeMetricTitle').textContent = 'চামচ ক্যাথোড ভর';
-      document.getElementById('eduHeading').textContent = '💡 তড়িৎ লেপন (ইলেক্ট্রোপ্লেটিং) এর মূলনীতি';
-      document.getElementById('eduOverview').innerHTML = 'তড়িৎ বিশ্লেষণের মাধ্যমে অধিক সক্রিয় বা ক্ষয়প্রবণ ধাতুর (যেমন: লোহা) উপর কম সক্রিয় অপর কোনো ধাতুর (যেমন: নিকেল, কপার, রূপা, সোনা বা ক্রোমিয়াম) সুরক্ষামূলক প্রলেপ দেওয়াকে <b>তড়িৎ লেপন</b> বা <b>Electroplating</b> বলে। যে বস্তুর ওপর প্রলেপ দিতে হয় তাকে ক্যাথোডে এবং প্রলেপকারী ধাতুকে অ্যানোডে রাখা হয়।';
-      updatePlatingEdu();
-    }
-    updateDisplay();
-  };
-
-  window.toggleCircuit = function() {
-    isCircuitOn = !isCircuitOn;
-    if (isCircuitOn) {
-      btnToggleCircuit.className = 'btn active-switch';
-      btnToggleCircuit.textContent = 'সার্কিট: চালু (ON)';
-      switchArm.setAttribute('x2', '38');
-      switchArm.setAttribute('y2', '15');
-      switchArm.setAttribute('stroke', '#22c55e');
-    } else {
-      btnToggleCircuit.className = 'btn off-switch';
-      btnToggleCircuit.textContent = 'সার্কিট: বন্ধ (OFF)';
-      switchArm.setAttribute('x2', '30');
-      switchArm.setAttribute('y2', '-8');
-      switchArm.setAttribute('stroke', '#ef4444');
-    }
-    updateDisplay();
-  };
-
-  window.resetSim = function() {
-    znMass = 50.000;
-    cuMass = 50.000;
-    platingThickness = 0;
-    if (cuDeposit) cuDeposit.setAttribute('opacity', '0.3');
-    if (spoonPlatingLayer) spoonPlatingLayer.setAttribute('opacity', '0');
-    updateDisplay();
-  };
-
-  window.setSpeed = function(s) {
-    speed = s;
-    document.getElementById('spd1').classList.toggle('primary', s === 1);
-    document.getElementById('spd2').classList.toggle('primary', s === 2);
-    document.getElementById('spd5').classList.toggle('primary', s === 5);
-  };
-
-  window.updateConcentrations = function() {
-    znConc = parseFloat(document.getElementById('znConcSlider').value);
-    cuConc = parseFloat(document.getElementById('cuConcSlider').value);
-    document.getElementById('znConcVal').textContent = znConc.toFixed(2) + ' M';
-    document.getElementById('cuConcVal').textContent = cuConc.toFixed(2) + ' M';
-    updateDisplay();
-  };
-
-  window.setPlatingMetal = function(m) {
-    platingMetal = m;
-    ['Ni', 'Ag', 'Cu'].forEach(function(item) {
-      document.getElementById('plateMetal' + item).classList.toggle('primary', item === m);
-    });
-    var solEl = document.getElementById('platingSolution');
-    var labelEl = document.getElementById('platingSolLabel');
-    var barEl = document.getElementById('plateAnodeBar');
-    var textEl = document.getElementById('plateAnodeText');
-    if (m === 'Ni') {
-      solEl.setAttribute('fill', 'url(#niSolGrad)');
-      labelEl.textContent = 'তড়িৎবিশ্লেষ্য দ্রবণ: 1.0 M NiSO₄';
-      barEl.setAttribute('fill', 'url(#niGrad)');
-      textEl.textContent = 'Ni অ্যানোড (+)';
-    } else if (m === 'Ag') {
-      solEl.setAttribute('fill', 'rgba(226, 232, 240, 0.4)');
-      labelEl.textContent = 'তড়িৎবিশ্লেষ্য দ্রবণ: 1.0 M AgNO₃';
-      barEl.setAttribute('fill', 'url(#agGrad)');
-      textEl.textContent = 'Ag অ্যানোড (+)';
-    } else {
-      solEl.setAttribute('fill', 'url(#cuSolGrad)');
-      labelEl.textContent = 'তড়িৎবিশ্লেষ্য দ্রবণ: 1.0 M CuSO₄';
-      barEl.setAttribute('fill', 'url(#cuGrad)');
-      textEl.textContent = 'Cu অ্যানোড (+)';
-    }
-    updatePlatingEdu();
-    updateDisplay();
-  };
-
-  function updatePlatingEdu() {
-    var rxAnode = platingMetal + '(s) → ' + platingMetal + '²⁺(aq) + 2e⁻';
-    var rxCathode = platingMetal + '²⁺(aq) + 2e⁻ → ' + platingMetal + '(s)';
-    if (platingMetal === 'Ag') {
-      rxAnode = 'Ag(s) → Ag⁺(aq) + e⁻';
-      rxCathode = 'Ag⁺(aq) + e⁻ → Ag(s)';
-    }
-    document.getElementById('eduReactions').innerHTML = 
-      '<div class="reaction-card"><b>অ্যানোড দ্রবীভূতকরণ (+):</b><br><code>' + rxAnode + '</code> <small>(ধাতু ক্ষয় হয়ে দ্রবণে আয়ন দেয়)</small></div>' +
-      '<div class="reaction-card"><b>ক্যাথোডে বস্তুর উপর প্রলেপ (−):</b><br><code>' + rxCathode + '</code> <small>(আয়ন জমা হয়ে মসৃণ আস্তরণ তৈরি করে)</small></div>';
-  }
-
-  window.updatePlatingVoltage = function() {
-    extVoltage = parseFloat(document.getElementById('extVoltSlider').value);
-    document.getElementById('extVoltVal').textContent = extVoltage.toFixed(1) + ' V';
-    document.getElementById('batteryVoltageText').textContent = extVoltage.toFixed(1) + ' V';
-    updateDisplay();
-  };
-
-  function updateDisplay() {
-    var v = calculateVoltage();
-    metricVolt.innerHTML = v.toFixed(2) + ' <span class="unit">V</span>';
-    digitalVolts.textContent = (isCircuitOn ? '+' : '') + v.toFixed(2) + ' V';
-
-    // Voltmeter needle rotation angle
-    // -0.2V = -45 deg, 0V = -30 deg, 1.10V = +30 deg, 2.0V = +60 deg
-    var angle = -30 + (v * 55);
-    if (!isCircuitOn) angle = -35;
-    meterNeedle.setAttribute('transform', 'rotate(' + angle + ' 65 62)');
-
-    // Current calculation
-    var current = isCircuitOn ? (mode === 'daniell' ? (v / 2.4) : (v / 3.0)) : 0.00;
-    metricCurrent.innerHTML = current.toFixed(2) + ' <span class="unit">A</span>';
-    metricZnMass.innerHTML = znMass.toFixed(3) + ' <span class="unit">g</span>';
-    metricCuMass.innerHTML = cuMass.toFixed(3) + ' <span class="unit">g</span>';
-  }
-
-  // Animation Loop (requestAnimationFrame)
-  var lastTimestamp = 0;
-  function animate(timestamp) {
-    if (!lastTimestamp) lastTimestamp = timestamp;
-    var dt = (timestamp - lastTimestamp) / 1000;
-    lastTimestamp = timestamp;
-
-    if (isCircuitOn) {
-      var v = calculateVoltage();
-      var rateFactor = (v / 1.10) * speed * dt;
-
-      if (mode === 'daniell') {
-        // Zn dissolves: Zn -> Zn2+ + 2e- (65.38 g/mol)
-        // Cu deposits: Cu2+ + 2e- -> Cu (63.55 g/mol)
-        var dm = 0.005 * rateFactor;
-        znMass = Math.max(10.0, znMass - dm);
-        cuMass = Math.min(90.0, cuMass + dm * (63.55 / 65.38));
-
-        // Adjust cuDeposit visual thickness
-        var depOpacity = Math.min(0.85, 0.3 + (50.0 - znMass) * 0.04);
-        if (cuDeposit) cuDeposit.setAttribute('opacity', depOpacity);
-
-        // Move Salt bridge ions
-        bridgeParticles.forEach(function(bp) {
-          bp.progress += bp.speed * speed;
-          if (bp.progress > 1) bp.progress = 0;
-        });
-      } else {
-        // Electroplating
-        var dmPlate = 0.008 * (extVoltage / 4.5) * speed * dt;
-        znMass = Math.max(10.0, znMass - dmPlate); // Anode loss
-        cuMass = Math.min(90.0, cuMass + dmPlate);  // Spoon gain
-        platingThickness = Math.min(1.0, platingThickness + dmPlate * 0.02);
-        if (spoonPlatingLayer) spoonPlatingLayer.setAttribute('opacity', platingThickness * 0.75);
+  const done = () => Math.min(S.na, S.nc) / 4, vol = w => S.k === 'melt' ? 0 : Math.min(1, (w === 'a' ? S.na : S.nc) / 4 / MAX) * K[S.k]['r' + w] / Math.max(K[S.k].ra, K[S.k].rc);
+  const shown = { a: 0, c: 0 }, lvl = w => TT + shown[w] * 100;
+  const L = LAB.electrolysis = {
+    step(dt) {
+      shown.a += (vol('a') - shown.a) * Math.min(1, dt * 2); shown.c += (vol('c') - shown.c) * Math.min(1, dt * 2);
+      ions.forEach(i => i.step(dt)); spect.forEach(s => s.w += dt * 2); bub.step(dt); if (!S.on) return;
+      S.ph += dt * 34; S.clock += dt;
+      if (S.clock > .4) { S.clock = 0; const i = ions[S.turn % 8]; if (S.turn < MAX * 8 && i.st === 'rest') { i.go(); S.turn++; } }
+      if (S.na >= MAX * 4 && S.nc >= MAX * 4) { S.on = false; S.end = true; ui(); }
+      if (!S.told && done() >= 1) { S.told = true; ui(); }
+    },
+    draw() {
+      const c = K[S.k]; ions.forEach(i => i.draw()); bub.draw(); ea(-S.ph, S.on); ec(S.ph, S.on);
+      spect.forEach(s => s.n.at(s.x + Math.cos(s.w) * 1.8, s.y + Math.sin(s.w * 1.2) * 1.8, Math.max(0, Math.min(1, s.from ? done() - s.from + 1 : 1))));
+      if (S.k === 'melt') {
+        const p = Math.min(1, S.nc / (MAX * 4)); byId('e-haze').setAttribute('opacity', (Math.min(1, S.na / 8) * .95).toFixed(2)); byId('e-pl').setAttribute('opacity', S.nc >= 4 ? 1 : 0);
+        const n = Math.round(p * 7); if (byId('e-na').childElementCount !== n) byId('e-na').innerHTML = Array.from({ length: n }, (_, i) => `<ellipse cx="${[274, 240, 288, 226, 268, 281, 236][i]}" cy="${[131, 131, 130, 130, 134, 135, 135][i]}" rx="${[9, 8, 8, 7, 9, 8, 9][i]}" ry="5" fill="url(#naB)" stroke="#666c78" stroke-width="1"/>`).join('');
+        if (!reduced) byId('e-fl').setAttribute('transform', `translate(180 254) scale(1 ${(1 + Math.sin(performance.now() / 90) * .05).toFixed(3)}) translate(-180 -254)`);
+      } else for (const [w, I, g] of [['a', 'A', c.a], ['c', 'C', c.c]]) {
+        const h = shown[w] * 100, r = byId('gas' + I); r.setAttribute('height', h.toFixed(1)); r.setAttribute('fill', g === 'Cl₂' ? '#e3edac' : '#fbfeff'); const me = byId('men' + I); me.setAttribute('cy', (TT + h).toFixed(1)); me.setAttribute('opacity', h > 3 ? 1 : 0);
+        byId('e-v' + w).textContent = S.told || S.end ? `${g}: ${bn(Math.floor(done()) * (w === 'a' ? c.ra : c.rc) * (c.rc === c.ra ? 2 : 1))} mL` : '';
       }
-
-      // Move electrons along wire
-      var eSpeed = 120 * speed * dt * (v / 1.10);
-      electrons.forEach(function(e) {
-        e.dist = (e.dist + eSpeed) % totalDistance;
-      });
-
-      // Update metrics in UI
-      metricZnMass.innerHTML = znMass.toFixed(3) + ' <span class="unit">g</span>';
-      metricCuMass.innerHTML = cuMass.toFixed(3) + ' <span class="unit">g</span>';
     }
-
-    // Render animated electrons SVG circles
-    var eSvg = '';
-    if (isCircuitOn) {
-      electrons.forEach(function(e) {
-        var pt = getWirePoint(e.dist);
-        eSvg += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="3" fill="#fef08a" filter="url(#glow)"/>';
-      });
-    }
-    electronParticles.innerHTML = eSvg;
-
-    // Render Salt Bridge Ions
-    if (mode === 'daniell' && isCircuitOn) {
-      var bSvg = '';
-      bridgeParticles.forEach(function(bp) {
-        // U-tube path: (290, 260) -> (290, 140) -> (430, 126) -> (570, 140) -> (570, 260)
-        var p = bp.type === 'K+' ? bp.progress : (1 - bp.progress);
-        var bx, by;
-        if (p < 0.25) {
-          bx = 290;
-          by = 260 - (p / 0.25) * 120;
-        } else if (p < 0.75) {
-          var hp = (p - 0.25) / 0.50;
-          bx = 290 + hp * 280;
-          by = 140 - Math.sin(hp * Math.PI) * 14;
-        } else {
-          bx = 570;
-          by = 140 + ((p - 0.75) / 0.25) * 120;
-        }
-        var color = bp.type === 'K+' ? '#fb923c' : '#38bdf8';
-        bSvg += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.5" fill="' + color + '"/>' +
-                '<text x="' + bx.toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" fill="' + color + '" font-size="8" font-weight="800" text-anchor="middle">' + bp.type + '</text>';
-      });
-      bridgeIons.innerHTML = bSvg;
-    } else {
-      bridgeIons.innerHTML = '';
-    }
-
-    requestAnimationFrame(animate);
+  };
+  function ui() {
+    const c = K[S.k], show = S.told || S.end; choices('e-seg', Object.entries(K).map(([k, v]) => [k, v.name]), S.k, k => { S.k = k; reset(); });
+    const cls = right => k => show ? (k === right ? 'good' : '') : ''; const w = (sel, right) => k => show ? (k === right ? 'good' : k === sel ? 'wrong' : '') : '';
+    choices('e-an', [['Cl₂', 'Cl₂'], ['O₂', 'O₂']], S.pa, k => { if (!S.turn) { S.pa = k; ui(); } }, w(S.pa, c.a)); choices('e-ca', [['Na', 'Na'], ['H₂', 'H₂']], S.pc, k => { if (!S.turn) { S.pc = k; ui(); } }, w(S.pc, c.c));
+    byId('e-aeq').textContent = show ? c.aeq : ''; byId('e-ceq').textContent = show ? c.ceq : '';
+    byId('e-ask').innerHTML = `<b>আগে অনুমান করো:</b> ${c.name} থেকে কোন তড়িৎদ্বারে কী তৈরি হবে?`;
+    const go = byId('e-go'); go.textContent = S.end ? 'শেষ হয়েছে' : S.on ? 'থামাও' : S.turn ? 'আবার চালাও' : 'বিদ্যুৎ চালাও'; go.disabled = S.end;
+    const ok = S.pa === c.a && S.pc === c.c;
+    byId('e-note').innerHTML = show ? `<b>${S.pa && S.pc ? (ok ? 'তোমার অনুমান ঠিক।' : 'অনুমান পুরো মেলেনি।') : 'ফল দেখো।'}</b> ${c.why}` : S.on ? 'ধনাত্মক আয়ন যাচ্ছে ক্যাথোডে, ঋণাত্মক আয়ন অ্যানোডে। কে ইলেকট্রন নিচ্ছে, কে দিচ্ছে খেয়াল করো।' : S.pa && S.pc ? 'এবার বিদ্যুৎ চালিয়ে মিলিয়ে দেখো।' : 'দুই পাশে একটি করে উত্তর বাছাই করো।';
   }
+  function reset() { Object.assign(S, { pa: '', pc: '', on: false, told: false, end: false, ph: 0, clock: 0, turn: 0, na: 0, nc: 0 }); shown.a = shown.c = 0; build(); ui(); L.draw(); }
+  byId('e-go').onclick = () => { if (!S.pa || !S.pc) { byId('e-note').innerHTML = '<b>আগে অনুমান করো।</b> অ্যানোড আর ক্যাথোড, দুই পাশেই একটি উত্তর বাছাই করো।'; return; } S.on = !S.on || reduced; ui(); if (reduced) jump(L, 9); };
+  byId('e-reset').onclick = reset; L.S = S; reset();
+}
 
-  // Initialize
-  setSpeed(1);
-  updateDisplay();
-  requestAnimationFrame(animate);
-})();
+/* ---------- 2. electroplating ---------- */
+{
+  const M = { ag: { n: 'রুপা', nr: 'রুপার', s: 'Ag', ion: 'Ag⁺', an: 'NO₃⁻', salt: 'AgNO₃', f: 'silv', ct: '#6d7a84', col: ['#dcecf3', '#f1f9fc', '#97bccb'], ox: 'Ag → Ag⁺ + e⁻', re: 'Ag⁺ + e⁻ → Ag', g: 2.16, ne: 1 },
+    ni: { n: 'নিকেল', nr: 'নিকেলের', s: 'Ni', ion: 'Ni²⁺', an: 'SO₄²⁻', salt: 'NiSO₄', f: 'nick', ct: '#6f6b58', col: ['#bfe3c8', '#d9f1de', '#7ab58b'], ox: 'Ni → Ni²⁺ + 2e⁻', re: 'Ni²⁺ + 2e⁻ → Ni', g: .59, ne: 2 } };
+  const O = { spoon: { n: 'চামচ', ns: 'চামচটি', d: 'M-4 78Q-5 74 0 74Q5 74 4 78L3.500 160Q4 172 9 180Q17 193 17 212Q16 238 0 241Q-16 238 -17 212Q-17 193 -9 180Q-4 172 -3.500 160Z', hi: 'M-1 80V164', ex: '<path d="M-10 205Q-10 190 0 187Q11 190 11 210Q10 230 0 233Q-10 228 -10 205Z" fill="#12302c" fill-opacity=".16"/><path d="M-9 214Q-9 195 0 190" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.200" stroke-linecap="round"/>' },
+    key: { n: 'চাবি', ns: 'চাবিটি', d: 'M-3 74H3V112Q20 114 20 131Q20 147 5 150V214H18V222H12V229H18V237H5V243H-5V150Q-20 147 -20 131Q-20 114 -3 112ZM0 121Q-10 121 -10 131Q-10 141 0 141Q10 141 10 131Q10 121 0 121Z', hi: 'M-2 152V238', ex: '<path d="M-15 132Q-15 120 -4 117" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.200" stroke-linecap="round"/>' } };
+  const S = { m: 'ag', o: 'spoon', pos: '', on: false, ph: 0, clock: 0, turn: 0, a: 0, c: 0 }, svg = byId('p-svg'), N = 24, XL = 104, XR = 252, LV = 128; let ions, ea, ec;
+  const wa = 'M127 32H114Q104 32 104 42V60', wc = 'M229 32H242Q252 32 252 42V60';
+  function build() {
+    const m = M[S.m], o = O[S.o], b = beaker(44, 104, 272, 186, LV, m.col, 'pliq'), good = S.pos === '-', ox = S.pos === '+' ? XL : XR, px = S.pos === '+' ? XR : XL;
+    const plate = x => `<g id="p-plate"></g>`, ghost = x => `<rect x="${x - 19}" y="86" width="38" height="152" rx="8" fill="#fff" fill-opacity=".45" stroke="#0f766e" stroke-width="1.600" stroke-dasharray="5 5"/>${T(x, 176, '?', { s: 24, w: 700, f: '#0f766e' })}`;
+    const obj = `<g id="p-obj" transform="translate(${ox} 0)"><g id="p-objS"><clipPath id="pclip"><path d="${o.d}" clip-rule="evenodd"/></clipPath><clipPath id="psub"><rect x="-30" y="${LV}" width="60" height="140"/></clipPath><path d="${o.d}" fill="url(#iron)" fill-rule="evenodd" stroke="#3d352f" stroke-width="1.700"/><g clip-path="url(#pclip)" fill="#8a4a24" opacity=".5"><circle cx="-6" cy="222" r="3"/><circle cx="7" cy="200" r="2.200"/><circle cx="3" cy="229" r="1.800"/><circle cx="-13" cy="135" r="2"/></g>
+      <g clip-path="url(#psub)"><path id="p-coat" d="${o.d}" fill="url(#${m.f})" fill-rule="evenodd" stroke="${m.ct}" stroke-width="1.700" stroke-linejoin="round" opacity="0"/></g>${o.ex}<path d="${o.hi}" stroke="#fff" stroke-opacity=".6" stroke-width="1.300"/><g id="p-pit" clip-path="url(#pclip)"></g></g></g>`;
+    const lab = x => x === (S.pos ? ox : -1) ? `${o.n} (Fe)` : `${m.nr} প্লেট`;
+    svg.innerHTML = room(326, 292) + b.back + (S.pos ? `<g id="p-plate" transform="translate(${px} 0)"></g>` + obj : ghost(XL) + ghost(XR)) + `<g id="p-ions"></g><g id="p-el"></g>` + b.front + wire(wa) + wire(wc, NEG) + `<g id="p-top"></g>` + clip(XL, 62) + clip(XR, 62) + (S.pos ? `<path d="M${ox} 70v8M${px} 70v14" stroke="#8a6218" stroke-width="2.500"/>` : '') + battery(180, 32)
+      + T(88, 73, 'অ্যানোড (+)', { a: 'end', w: 600, f: '#9a3412' }) + T(268, 73, 'ক্যাথোড (−)', { a: 'start', w: 600, f: '#1e40af' }) + (S.pos ? lead(XL, 306, XL, 246) + lead(XR, 306, XR, 246) + T(XL, 319, lab(XL)) + T(XR, 319, lab(XR)) : '') + T(180, 319, m.salt, { w: 600 });
+    const L = byId('p-ions'), E = byId('p-el'); const cat = S.pos === '+' ? 'Fe²⁺' : m.ion;
+    const slots = [[158, 150], [198, 158], [158, 214], [198, 222]];
+    ions = slots.map((s, i) => new Ion(L, E, m.ion, s, () => [XR - (S.pos === '+' ? 36 : 34), [180, 180, 226, 226][i], 18], { ne: m.ne, hit() { S.c++; } }));
+    ions.sp = [[178, 186], [178, 254]].map((s, i) => ({ n: ball(L, m.an), x: s[0], y: s[1], w: i * 2 }));
+    ions.out = [0, 1].map(() => ({ n: ball(L, cat), t: 9, e: el(E, S.pos === '+' || m.ne === 2 ? `<g transform="translate(0 -6)">${eMark}</g><g transform="translate(0 6)">${eMark}</g>` : eMark) }));
+    ions.out.forEach(q => q.e.setAttribute('opacity', 0));
+    ea = stream(byId('p-top'), wa, 20); ec = stream(byId('p-top'), wc, 20); L0 = -1;
+  }
+  let L0 = -1;
+  const L = LAB.plating = {
+    step(dt) {
+      ions.forEach(i => i.step(dt)); ions.sp.forEach(s => s.w += dt * 2); ions.out.forEach(q => q.t += dt); if (!S.on) return; S.ph += dt * 34; S.clock += dt;
+      if (S.clock > .8 && S.turn < N) { const i = ions[S.turn % 4]; if (i.st === 'rest') { S.clock = 0; i.go(); const q = ions.out[S.turn % 2]; q.t = 0; q.y = S.turn % 2 ? 182 : 244; q.n.parentNode.append(q.n); S.turn++; S.a++; } }
+      if (S.c >= N) { S.on = false; S.end = true; ui(); } else if (!S.told && S.c >= 4) { S.told = true; ui(); }
+    },
+    draw() {
+      ions.forEach(i => i.draw()); ions.sp.forEach(s => s.n.at(s.x + Math.cos(s.w) * 1.5, s.y + Math.sin(s.w) * 1.5)); ea(-S.ph, S.on); ec(S.ph, S.on);
+      ions.out.forEach(q => { const u = q.t / 1.6; if (u > 1 || !S.pos) { q.n.at(-50, -50, 0); q.e.setAttribute('opacity', 0); return; } const x0 = XL + 14; q.n.at(x0 + 8 + u * 16, q.y, u < .15 ? u / .15 : u > .7 ? (1 - u) / .3 : 1); q.e.setAttribute('opacity', u < .4 ? 1 : 0); q.e.setAttribute('transform', `translate(${(x0 - u * 40).toFixed(1)} ${(q.y - 4 - u * 30).toFixed(1)})`); });
+      if (!S.pos || S.c === L0) return; L0 = S.c; const p = S.c / N, m = M[S.m], w = S.pos === '-' ? 34 - p * 14 : 34 + p * 8;
+      byId('p-plate').innerHTML = slab(-w / 2 - 2, 86, w, 40, m.f, m.ct) + slab(-w / 2 - 2, 90, w, 150, m.f, m.ct) + (S.pos === '-' && p > .1 ? Array.from({ length: 9 }, (_, i) => `<ellipse cx="${(i % 2 ? 1 : -1) * (w / 2 - 1) - 2}" cy="${138 + i * 11}" rx="${(p * 4.5).toFixed(1)}" ry="4" fill="${m.col[0]}" stroke="${m.ct}" stroke-width=".8"/>`).join('') : '');
+      byId('p-coat').setAttribute('opacity', S.pos === '-' ? Math.min(1, p * 1.5) : 0); byId('p-coat').setAttribute('stroke-width', 1.7 + (S.pos === '-' ? p * 3 : 0));
+      if (S.pos === '+') byId('p-pit').innerHTML = Array.from({ length: Math.round(p * 16) }, (_, i) => `<circle cx="${[-14, 14, -4, 15, -16, 6, 0, -9, 10, -15, 16, 3, -2, -11, 12, 5][i]}" cy="${[200, 224, 236, 196, 226, 214, 190, 212, 236, 184, 210, 176, 224, 238, 186, 203][i]}" r="${3 + p * 3.5}" fill="${m.col[0]}" stroke="#4b3a2c" stroke-width="1"/>`).join('');
+      const g = v => bn(v.toFixed(2)); byId('p-am').textContent = S.pos === '-' ? `${m.nr} প্লেট: −${g(m.g * p)} g` : `${O[S.o].n} ক্ষয়: −${g(m.g * p * 55.85 / (m.ne === 1 ? 107.9 * 2 : 58.7))} g`; byId('p-cm').textContent = (S.pos === '-' ? O[S.o].n : m.nr + ' প্লেট') + `: +${g(m.g * p)} g`;
+    }
+  };
+  function ui() {
+    const m = M[S.m], o = O[S.o], show = S.told || S.end;
+    choices('p-seg', [['ag', 'রুপার প্রলেপ'], ['ni', 'নিকেলের প্রলেপ']], S.m, k => { S.m = k; reset(); });
+    byId('p-ask').innerHTML = `<b>লোহার ${o.ns} কোথায় ঝোলালে ${m.nr} প্রলেপ পড়বে?</b>`;
+    choices('p-place', [['+', '+ প্রান্তে'], ['-', '− প্রান্তে'], ['o', S.o === 'spoon' ? 'চাবি নাও' : 'চামচ নাও']], S.pos, k => { if (k === 'o') { S.o = S.o === 'spoon' ? 'key' : 'spoon'; reset(); } else { reset(); S.pos = k; build(); ui(); L.draw(); } });
+    byId('p-aeq').textContent = !show ? '' : S.pos === '-' ? m.ox : 'Fe → Fe²⁺ + 2e⁻'; byId('p-ceq').textContent = show ? m.re : ''; if (!S.pos) byId('p-am').textContent = byId('p-cm').textContent = '';
+    const go = byId('p-go'); go.disabled = S.end; go.textContent = S.end ? 'শেষ হয়েছে' : S.on ? 'থামাও' : S.turn ? 'আবার চালাও' : 'বিদ্যুৎ চালাও';
+    byId('p-note').innerHTML = !S.pos ? 'একটি প্রান্ত বাছাই করো। অন্য প্রান্তে বসবে ' + m.nr + ' প্লেট।' : !show ? (S.on ? `${m.ion} আয়ন কোন দিকে যাচ্ছে আর কোথায় জমছে, লক্ষ করো।` : 'এবার বিদ্যুৎ চালাও।')
+      : S.pos === '-' ? `<b>ঠিক সংযোগ।</b> ক্যাথোডে ${m.ion} ইলেকট্রন নিয়ে ${o.n}ের গায়ে জমে। অ্যানোডের ${m.n} ততটাই ক্ষয় হয়, তাই দ্রবণে ${m.ion} কমে না।`.replace('চাবিের', 'চাবির')
+      : `<b>উল্টো সংযোগ।</b> ${o.n} অ্যানোড হওয়ায় তার লোহাই ক্ষয় হয়ে দ্রবণে যাচ্ছে, আর ${m.n} জমছে ${m.nr} প্লেটে। যার গায়ে প্রলেপ দেবে তাকে ক্যাথোডে বসাও।`;
+  }
+  function reset() { Object.assign(S, { pos: '', on: false, told: false, end: false, ph: 0, clock: 0, turn: 0, a: 0, c: 0 }); build(); ui(); L.draw(); }
+  byId('p-go').onclick = () => { if (!S.pos) { byId('p-note').innerHTML = `<b>আগে ${O[S.o].ns} ঝোলাও।</b> + না − প্রান্তে, বাছাই করো।`; return; } S.on = !S.on || reduced; ui(); if (reduced) jump(L, 9); };
+  byId('p-reset').onclick = reset; L.S = S; reset();
+}
+
+/* ---------- 3. Daniell cell ---------- */
+{
+  const S = { sw: false, br: true, pred: '', p: 0, ph: 0, clock: 0, v: 0, turn: 0, lift: 0 }, svg = byId('g-svg'), LV = 200; let cu, zn, sp, st, kc, L0;
+  const bridge = 'M146 262V170Q146 152 164 152H196Q214 152 214 170V262', w1 = 'M58 140V132Q58 122 68 122H170', w2 = 'M190 122H222', w3 = 'M258 122H290Q302 122 302 132V140', flow = 'M58 140V132Q58 122 68 122H290Q302 122 302 132V140';
+  function build() {
+    const a = beaker(14, 176, 150, 134, LV, ['#dfeef4', '#f2fafc', '#9bbecb'], 'gl1'), b = beaker(196, 176, 150, 134, LV, ['#6fb8e6', '#a5d6f2', '#3f8fc0'], 'gl2');
+    const dial = Array.from({ length: 7 }, (_, i) => { const t = (-60 + i * 20) * Math.PI / 180, s = Math.sin(t), c = -Math.cos(t); return `<path d="M${180 + s * 24} ${50 + c * 24}L${180 + s * (i % 2 ? 20 : 18)} ${50 + c * (i % 2 ? 20 : 18)}" stroke="#12302c" stroke-width="1.300"/>`; }).join('');
+    svg.innerHTML = room(366, 312) + a.back + b.back + `<g id="g-zn"></g><g id="g-cu"></g>` + `<g id="g-ions"></g><g id="g-el"></g>`
+      + `<g id="g-ghost" opacity="0"><path d="M136 262V170Q136 142 164 142H196Q224 142 224 170V262M156 262V170Q156 162 164 162H196Q204 162 204 170V262" fill="none" stroke="#0f766e" stroke-width="1.500" stroke-dasharray="5 4"/></g><g id="g-bridge"><path d="${bridge}" fill="none" stroke="#6d929e" stroke-width="20" stroke-linecap="butt"/><path d="${bridge}" fill="none" stroke="#f8efd6" stroke-width="16"/><path d="${bridge}" fill="none" stroke="#e6d7ae" stroke-width="4" transform="translate(4 3)" opacity=".7"/><g id="g-kc"></g><path d="${bridge}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.200" transform="translate(-6 -5)"/>
+        ${[146, 214].map(x => `<path d="M${x - 9} 257q-2 6 1 11q4 5 9 3q6 2 9-3q2-5-1-11z" fill="#fff" stroke="#a9b4b0" stroke-width="1.200"/><path d="M${x - 5} 262q3 3 1 6M${x + 2} 261q3 3 0 7" stroke="#c3ccc9" fill="none"/>`).join('')}</g>` + a.front + b.front
+      + wire(w1, NEG) + wire(w2) + wire(w3)
+      + `<path d="M160 68L146 88V120M200 68L212 88V120" fill="none" stroke="#3f5058" stroke-width="2.200" stroke-linejoin="round"/><circle cx="146" cy="121" r="3" fill="#3f5058"/><circle cx="212" cy="121" r="3" fill="#3f5058"/>
+        <circle cx="180" cy="42" r="37" fill="url(#case)" stroke="#22323a" stroke-width="1.600"/><circle cx="180" cy="42" r="30" fill="#fdfefe" stroke="#8da2ab" stroke-width="1.500"/>${dial}<path d="M158 30A26 26 0 0 1 178 16" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><g id="g-nd"><path d="M180 52V28" stroke="#c2321f" stroke-width="2" stroke-linecap="round"/></g><circle cx="180" cy="50" r="3.200" fill="#33454d"/>` + T(180, 67, '', { s: 12.6, w: 700, id: 'g-v' })
+      + `<circle id="g-glow" cx="180" cy="101" r="26" fill="url(#glow)" opacity="0"/><path d="M174 114Q174 109 171 106A12 12 0 1 1 189 106Q186 109 186 114Z" fill="#fdfdf4" fill-opacity=".85" stroke="#8b9ca3" stroke-width="1.500"/><path id="g-fil" d="M177 113L175 101L178 97L180 102L182 97L185 101L183 113" fill="none" stroke="#7b6a4a" stroke-width="1.400"/><path d="M173 98A9 9 0 0 1 177 92" stroke="#fff" stroke-width="2" fill="none"/><rect x="172" y="113" width="16" height="13" rx="2" fill="url(#brass)" stroke="#6b4b10" stroke-width="1.200"/><path d="M172 117h16M172 121h16" stroke="#6b4b10" stroke-opacity=".6"/><rect x="164" y="125" width="32" height="7" rx="2" fill="url(#rub)" stroke="#2f2622"/>`
+      + `<g id="g-swg" style="cursor:pointer"><rect x="214" y="106" width="52" height="34" fill="#fff" fill-opacity="0"/><rect x="220" y="124" width="40" height="8" rx="2" fill="url(#rub)" stroke="#2f2622"/><g id="g-lev"><rect x="224" y="116.500" width="36" height="5" rx="2" fill="url(#brass)" stroke="#6b4b10"/><circle cx="260" cy="119" r="4.500" fill="#a93626" stroke="#6b1f14"/></g><circle cx="226" cy="121" r="4" fill="url(#brass)" stroke="#6b4b10"/><path d="M252 124v-7h5v7" fill="none" stroke="#8a6218" stroke-width="2"/></g>`
+      + clip(58, 144) + clip(302, 144) + `<g id="g-top"></g>` + `<g id="g-dir" opacity="0">${T(60, 100, 'ইলেকট্রন', { a: 'start', w: 600, f: '#1d4f9e' })}<path d="M62 108H112M106 104l7 4l-7 4" fill="none" stroke="#1d4f9e" stroke-width="1.800"/></g>`
+      + T(240, 38, 'ভোল্টমিটার', { a: 'start' }) + lead(238, 34, 215, 36) + T(290, 104, 'সুইচ', { a: 'start' }) + lead(287, 100, 262, 113)
+      + `<path d="M180 326V171" stroke="#54706b"/><circle cx="180" cy="162" r="2" fill="#54706b"/><path d="M180 171V162" stroke="#54706b"/>` + T(180, 339, 'সল্ট ব্রিজ', { w: 600 }) + T(76, 339, 'জিংক, অ্যানোড (−)', { w: 600 }) + T(284, 339, 'কপার, ক্যাথোড (+)', { w: 600 }) + T(76, 357, 'ZnSO₄ দ্রবণ') + T(284, 357, 'CuSO₄ দ্রবণ');
+    const L = byId('g-ions'), E = byId('g-el');
+    cu = [[241, 221], [241, 285]].map(s => new Ion(L, E, 'Cu²⁺', s, () => [edge() - 17, s[1], 18], { ne: 2, hit() {} }));
+    sp = [['SO₄²⁻', 107, 283], ['SO₄²⁻', 246, 253]].map(q => ({ n: ball(L, q[0]), x: q[1], y: q[2], w: Math.random() * 6 }));
+    zn = [0, 1].map(() => ({ n: ball(L, 'Zn²⁺'), e: el(E, `<g transform="translate(0 -6)">${eMark}</g><g transform="translate(0 6)">${eMark}</g>`), t: 99, y: 230 }));
+    st = stream(byId('g-top'), flow, 27); const G = byId('g-kc'); kc = [0, 1, 2, 3, 4, 5].map(i => el(G, `<circle r="5.500" fill="url(#${gid(i % 2 ? 'Cl⁻' : 'K⁺')})" stroke="${i % 2 ? '#1f6a30' : '#5b3691'}" stroke-width="1.200"/>`)); L0 = -1;
+    byId('g-swg').onclick = toggle;
+  }
+  const bp = document.createElementNS(NS, 'path'); bp.setAttribute('d', bridge); const BL = bp.getTotalLength(), on = () => S.sw && S.br && S.lift < .05 && !S.end, edge = () => 288 - S.p * 9;
+  const L = LAB.galvanic = {
+    step(dt) {
+      S.lift += ((S.br ? 0 : 1) - S.lift) * Math.min(1, dt * 5); S.v += ((on() ? 1.1 : 0) - S.v) * Math.min(1, dt * 6);
+      cu.forEach(i => i.step(dt)); sp.forEach(s => s.w += dt * 2); zn.forEach(z => z.t += dt); if (!on()) return;
+      S.ph += dt * 40; S.p = Math.min(1, S.p + dt / 36); S.clock += dt;
+      if (S.clock > 1.5) { S.clock = 0; cu[S.turn % 2].go(); const z = zn[S.turn % 2]; z.t = 0; z.y = S.turn % 2 ? 221 : 252; S.turn++; if (S.turn === 2) ui(); }
+      if (S.p >= 1) { S.end = true; ui(); }
+    },
+    draw() {
+      cu.forEach(i => i.draw()); sp.forEach(s => s.n.at(s.x + Math.cos(s.w) * 1.5, s.y + Math.sin(s.w) * 1.5));
+      const zx = 72 - S.p * 8; zn.forEach(z => { const u = z.t / 2.4; if (u > 1) { z.n.at(-50, -50, 0); z.e.setAttribute('opacity', 0); return; } z.n.at(zx + 14 + u * 27, z.y, u < .12 ? u / .12 : u > .75 ? (1 - u) / .25 : 1); z.e.setAttribute('opacity', u < .35 ? 1 : 0); z.e.setAttribute('transform', `translate(${(zx - 2 - u * 24).toFixed(1)} ${(z.y - u * 90).toFixed(1)})`); });
+      st(S.ph, on()); byId("g-bridge").setAttribute('transform', `translate(0 ${(-S.lift * 34).toFixed(1)})`); byId("g-bridge").setAttribute('opacity', Math.max(0, 1 - S.lift * 1.25).toFixed(2)); byId('g-ghost').setAttribute('opacity', S.lift.toFixed(2));
+      kc.forEach((k, i) => { const f = i % 2 ? .5 - ((i / 6 + S.ph / 900) % .5) : .5 + ((i / 6 + S.ph / 900) % .5), a = bp.getPointAtLength(BL * Math.min(.94, Math.max(.06, f))); k.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`); });
+      byId('g-nd').setAttribute('transform', `rotate(${(-60 + S.v * 80).toFixed(1)} 180 50)`); byId('g-v').textContent = bn(S.v.toFixed(1)) + ' V'; byId('g-glow').setAttribute('opacity', (S.v / 1.1).toFixed(2)); byId('g-fil').setAttribute('stroke', S.v > .5 ? '#f0a21a' : '#7b6a4a'); byId('g-dir').setAttribute('opacity', on() ? 1 : 0);
+      byId('g-lev').setAttribute('transform', S.sw ? '' : 'rotate(-32 226 119)');
+      const q = Math.round(S.p * 60); if (q === L0) return; L0 = q; const p = S.p, w = 28 - p * 16;
+      byId('g-zn').innerHTML = slab(44, 148, 28, 52, 'zinc', '#50646e') + `<path d="M${58 - w / 2} 198H${58 + w / 2}${Array.from({ length: 8 }, (_, i) => `L${(58 + w / 2 + [0, -3, 1, -1, -4, 0, -2, 2][i] * p).toFixed(1)} ${208 + i * 12}`).join('')}H${58 - w / 2}${Array.from({ length: 8 }, (_, i) => `L${(58 - w / 2 + [-1, 2, 0, 3, -1, 1, 3, 0][i] * p).toFixed(1)} ${292 - i * 12}`).join('')}Z" fill="url(#zinc)" stroke="#50646e" stroke-width="1.600" stroke-linejoin="round"/>` + (p > .08 ? Array.from({ length: 6 }, (_, i) => `<ellipse cx="${58 + [-5, 5, 0, -6, 6, 1][i] * (w / 28)}" cy="${212 + i * 14}" rx="${(p * 3).toFixed(1)}" ry="${(p * 3.6).toFixed(1)}" fill="#566a75" opacity=".55"/>`).join('') : '');
+      byId('g-cu').innerHTML = slab(288, 148, 28, 144, 'copp', '#7a3b18') + (p > .02 ? `<rect x="${288 - p * 6}" y="203" width="${28 + p * 14}" height="${91 + p * 3}" rx="3" fill="url(#copp)" stroke="#7a3b18" stroke-width="1.400"/><g fill="#d98352" stroke="#8a4520" stroke-width=".8">${Array.from({ length: 50 }, (_, i) => `<circle cx="${(i % 2 ? 288 - p * 6 - (i * 7 % 5) * .5 * p : 316 + p * 8 + (i * 3 % 5) * .5 * p).toFixed(1)}" cy="${(204 + (i >> 1) * 3.7).toFixed(1)}" r="${(.8 + p * (1.4 + (i * 11 % 7) * .28)).toFixed(1)}"/>`).join('')}${Array.from({ length: 16 }, (_, i) => `<circle cx="${290 + i * 37 % 24}" cy="${208 + i * 29 % 82}" r="${(p * (1.1 + i % 3 * .5)).toFixed(1)}" stroke-opacity=".5"/>`).join('')}</g>` : '');
+      byId('gl2').setAttribute('opacity', (1 - p * .72).toFixed(2));
+    }
+  };
+  function toggle() { if (!S.pred && !S.sw) { byId('g-note').innerHTML = '<b>আগে অনুমান করো।</b> ইলেকট্রন কোন দিকে যাবে, বাছাই করো।'; return; } S.sw = !S.sw; ui(); if (reduced) jump(L, on() ? 8 : 2); }
+  function ui() {
+    byId('g-ask').innerHTML = '<b>আগে অনুমান করো:</b> সুইচ চালু করলে (বর্তনী জুড়লে) তারে ইলেকট্রন কোন দিকে যাবে?'; const show = S.turn > 1;
+    choices('g-pred', [['zc', 'জিংক থেকে কপারে'], ['cz', 'কপার থেকে জিংকে']], S.pred, k => { if (!S.turn) { S.pred = k; ui(); } }, k => show ? (k === 'zc' ? 'good' : S.pred === k ? 'wrong' : '') : '');
+    byId('g-sw').textContent = S.sw ? 'সুইচ বন্ধ করো' : 'সুইচ চালু করো'; byId('g-br').textContent = S.br ? 'ব্রিজ তোলো' : 'ব্রিজ বসাও';
+    byId('g-note').innerHTML = S.end ? '<b>দ্রবণের Cu²⁺ প্রায় শেষ।</b> জিংক প্লেট সরু, কপার প্লেট মোটা, নীল রং ফিকে। বিক্রিয়া থামলে বিদ্যুৎও থামে।'
+      : !S.br && S.sw ? '<b>বাল্ব নিভে গেল।</b> জিংকের পাত্রে Zn²⁺ এর ধনাত্মক আধান আর কপারের পাত্রে SO₄²⁻ এর ঋণাত্মক আধান জমে যায়, তাই ইলেকট্রন আর চলে না। সল্ট ব্রিজের আয়ন এই আধান সমান রাখে।'
+      : !S.br ? 'সল্ট ব্রিজ তোলা আছে। সুইচ চালু করলেও কি বাল্ব জ্বলবে?' : !S.sw ? (show ? 'সুইচ বন্ধ, বর্তনী কাটা; তাই ইলেকট্রন চলছে না।' : S.pred ? 'এবার সুইচ চালু করে দেখো।' : 'জিংক কপারের চেয়ে সক্রিয়। কে সহজে ইলেকট্রন ছাড়বে, ভেবে উত্তর দাও।')
+      : (show ? (S.pred === 'zc' ? '<b>তোমার অনুমান ঠিক।</b> ' : '<b>উল্টো হয়েছে।</b> ') : '') + 'জিংক ইলেকট্রন ছেড়ে দ্রবণে যায়; সেই ইলেকট্রন তার দিয়ে কপারে গিয়ে Cu²⁺ কে ধাতু বানায়। এবার সল্ট ব্রিজ তুলে দেখো।';
+  }
+  function reset() { Object.assign(S, { sw: false, br: true, pred: '', p: 0, ph: 0, clock: 0, v: 0, turn: 0, lift: 0, end: false }); build(); ui(); L.draw(); }
+  byId('g-sw').onclick = toggle; byId('g-br').onclick = () => { S.br = !S.br; ui(); if (reduced) jump(L, on() || S.br ? 4 : 2); }; byId('g-reset').onclick = reset; L.S = S; reset();
+}
+
+renderQuiz(); fromHash();
 </script>
-</body>
-</html>
+</body></html>

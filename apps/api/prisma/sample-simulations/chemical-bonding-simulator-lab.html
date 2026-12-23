@@ -1,1959 +1,545 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>রাসায়নিক বন্ধন এক্সপ্লোরার ও ব্যবহারিক ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #090d16;
-      --pori-surface: #111827;
-      --pori-card: #1f2937;
-      --pori-border: #374151;
-      --pori-border-accent: #0d9488;
-      --pori-accent: #14b8a6;
-      --pori-accent-glow: rgba(20, 184, 166, 0.35);
-      --pori-accent-light: #2dd4bf;
-      --pori-text: #f3f4f6;
-      --pori-muted: #9ca3af;
-      --pori-na: #38bdf8;
-      --pori-cl: #a3e635;
-      --pori-h: #f43f5e;
-      --pori-o: #fb923c;
-      --pori-c: #a855f7;
-      --pori-metal: #fbbf24;
-      --pori-electron: #67e8f9;
-      --pori-bulb-on: #fef08a;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রাসায়নিক বন্ধন ল্যাব</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--pori-bg);
-      color: var(--pori-text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hind Siliguri", "Noto Sans Bengali", sans-serif;
-      line-height: 1.5;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
-    }
-
-    header {
-      padding: 20px 24px;
-      background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
-      border-bottom: 1px solid var(--pori-border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-title h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-title h1 span.badge {
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(20, 184, 166, 0.15);
-      border: 1px solid var(--pori-accent);
-      color: var(--pori-accent-light);
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .header-title p {
-      font-size: 13px;
-      color: var(--pori-muted);
-      margin-top: 4px;
-    }
-
-    .mode-nav {
-      display: flex;
-      gap: 6px;
-      background: #0f172a;
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--pori-border);
-      overflow-x: auto;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--pori-muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .nav-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .nav-btn.active {
-      color: #fff;
-      background: var(--pori-accent);
-      box-shadow: 0 2px 10px var(--pori-accent-glow);
-    }
-
-    .main-body {
-      padding: 20px 24px;
-      min-height: 560px;
-    }
-
-    .sim-panel {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .sim-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 20px;
-    }
-
-    @media (max-width: 860px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .canvas-card {
-      background: #0b0f19;
-      border: 1px solid var(--pori-border);
-      border-radius: 16px;
-      padding: 16px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-height: 420px;
-    }
-
-    .canvas-hud {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .hud-chip {
-      background: rgba(17, 24, 39, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--pori-border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--pori-accent-light);
-    }
-
-    .controls-card {
-      background: var(--pori-card);
-      border: 1px solid var(--pori-border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .ctrl-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ctrl-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #e5e7eb;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .ctrl-label span.value-pill {
-      color: var(--pori-accent-light);
-      background: rgba(20, 184, 166, 0.15);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .btn-action:hover {
-      background: #1d4ed8;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-    }
-
-    .btn-secondary {
-      background: #374151;
-      color: #d1d5db;
-    }
-
-    .btn-secondary:hover {
-      background: #4b5563;
-      color: #fff;
-    }
-
-    .btn-teal {
-      background: #0f766e;
-    }
-
-    .btn-teal:hover {
-      background: #115e59;
-    }
-
-    .select-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .select-item {
-      padding: 10px;
-      background: #111827;
-      border: 1px solid var(--pori-border);
-      border-radius: 10px;
-      color: #d1d5db;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .select-item:hover {
-      border-color: var(--pori-accent);
-      color: #fff;
-    }
-
-    .select-item.active {
-      background: rgba(20, 184, 166, 0.15);
-      border-color: var(--pori-accent);
-      color: var(--pori-accent-light);
-      box-shadow: 0 0 10px var(--pori-accent-glow);
-    }
-
-    .info-pane {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      line-height: 1.6;
-    }
-
-    .info-pane h4 {
-      font-size: 13px;
-      color: var(--pori-accent-light);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .info-pane p {
-      color: #cbd5e1;
-      margin-bottom: 6px;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-      margin-top: 6px;
-    }
-
-    .data-table th, .data-table td {
-      padding: 5px 8px;
-      border: 1px solid #334155;
-      text-align: left;
-    }
-
-    .data-table th {
-      background: #1e293b;
-      color: #94a3b8;
-    }
-
-    .data-table td {
-      background: #0f172a;
-      color: #f1f5f9;
-    }
-
-    /* Slider styling */
-    input[type=range] {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 6px;
-      background: #374151;
-      border-radius: 5px;
-      outline: none;
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--pori-accent);
-      cursor: pointer;
-      box-shadow: 0 0 8px var(--pori-accent-glow);
-    }
-
-    /* Concept Quiz section */
-    .mini-quiz {
-      margin-top: 14px;
-      border-top: 1px dashed var(--pori-border);
-      padding-top: 14px;
-    }
-    .quiz-stem {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #f3f4f6;
-      margin-bottom: 8px;
-    }
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .quiz-opt {
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid #374151;
-      background: #111827;
-      font-size: 12px;
-      color: #d1d5db;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-    }
-    .quiz-opt:hover {
-      background: #1f2937;
-      border-color: #4b5563;
-    }
-    .quiz-opt.correct {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: #22c55e;
-      color: #86efac;
-    }
-    .quiz-opt.wrong {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: #ef4444;
-      color: #fca5a5;
-    }
-    .quiz-fb {
-      font-size: 11.5px;
-      margin-top: 6px;
-      display: none;
-      padding: 6px 8px;
-      border-radius: 6px;
-    }
-
-    svg text {
-      user-select: none;
-    }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+/* lab-specific */
+.tabs{gap:6px}.tabs button{padding:8px 11px}
+canvas{touch-action:pan-y;cursor:default}
+.seg{display:flex;gap:6px;margin:0 0 10px}
+.seg .btn{flex:1;min-width:0;padding:8px 4px;font-size:13.5px}
+.grid{display:grid;gap:6px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.grid .btn{padding:6px 2px;min-width:0}
+.el{font-size:16px;position:relative}
+.el.done::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.btn:disabled{opacity:.45;cursor:default}
+.gap{margin-top:8px}
+.eq{font-size:16px;color:var(--teal-d);line-height:1.6}
+.good{background:var(--ok-l)}.warn{background:var(--warn-l)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:6px 0 0}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{width:13px;height:13px;border-radius:50%;flex:0 0 auto}
+.own{background:radial-gradient(circle at 34% 30%,#e3efff,#3f86d9 55%,#1c4f95)}
+.oth{background:radial-gradient(circle at 34% 30%,#ffe9cf,#ea8a2c 55%,#a24f0c)}
+.bar{height:12px;border-radius:6px;background:#dbe6e3;overflow:hidden}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#14958a);border-radius:6px}
+.trow{display:grid;grid-template-columns:78px 1fr 62px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+[hidden]{display:none!important}
+</style>
 </head>
-<body>
-
-<div class="container">
-  <header>
-    <div class="header-title">
-      <h1>
-        🧪 রাসায়নিক বন্ধন সিমুলেটর ও এক্সপ্লোরার
-        <span class="badge">SSC Chemistry Ch 5</span>
-      </h1>
-      <p>আয়নিক, সমযোজী ও ধাতব বন্ধন গঠন, মুক্তজোড়-বন্ধনজোড়, স্ফটিক জালিকা ও জলীয় দ্রবণে বিদ্যুৎ পরিবাহিতা পরীক্ষণ</p>
-    </div>
-    <nav class="mode-nav">
-      <button class="nav-btn active" onclick="switchLab('ionic')">⚡ আয়নিক বন্ধন (Na + Cl)</button>
-      <button class="nav-btn" onclick="switchLab('covalent')">🔗 সমযোজী বন্ধন (Sharing)</button>
-      <button class="nav-btn" onclick="switchLab('conduct')">💡 দ্রবণ পরিবাহিতা ল্যাব</button>
-      <button class="nav-btn" onclick="switchLab('metallic')">🌊 ধাতব বন্ধন ও ইলেকট্রন সাগর</button>
-    </nav>
-  </header>
-
-  <div class="main-body">
-
-    <!-- ========================================== -->
-    <!-- MODULE 1: IONIC BONDING                    -->
-    <!-- ========================================== -->
-    <div id="panel-ionic" class="sim-panel active">
-            <!-- 1. Intro Section (Before Interactive) -->
-      <div class="intro-box">
-        <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ৮৬-৯০):</strong><br>
-        ধাতু ও অধাতুর পরমাণুর মধ্যে ইলেকট্রন আদান-প্রদানের মাধ্যমে ধনাত্মক ক্যাটায়ন ও ঋণাত্মক অ্যানায়ন সৃষ্টির পর তাদের মধ্যকার তীব্র স্থির বৈদ্যুতিক আকর্ষণ বল দ্বারা আয়নিক বন্ধন গঠিত হয়। নিচে সোডিয়াম ($Na$) থেকে ক্লোরিনে ($Cl$) ইলেকট্রন স্থানান্তর স্লাইডার টেনে আয়ন সৃষ্টি ও বন্ধন গঠন প্রত্যক্ষ করো।
-      </div>
-<div class="two-col">
-        <div class="canvas-card" id="ionic-canvas-box">
-          <div class="canvas-hud">
-            <span class="hud-chip" id="ionic-state-hud">অবস্থা: নিরপেক্ষ সোডিয়াম ও ক্লোরিন পরমাণু</span>
-            <span class="hud-chip" id="ionic-force-hud">স্থির বৈদ্যুতিক বল: ০%</span>
-          </div>
-
-          <svg id="ionic-svg" width="600" height="380" viewBox="0 0 600 380">
-            <defs>
-              <!-- Glow filters -->
-              <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-              <filter id="glow-lime" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="6" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-              <linearGradient id="attract-line" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
-                <stop offset="50%" stop-color="#f43f5e" stop-opacity="1"/>
-                <stop offset="100%" stop-color="#a3e635" stop-opacity="0.8"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Force vector lines -->
-            <g id="ionic-force-layer" style="opacity: 0; transition: opacity 0.5s;">
-              <line x1="200" y1="180" x2="400" y2="180" stroke="url(#attract-line)" stroke-width="3" stroke-dasharray="6,4" />
-              <polygon points="295,174 305,180 295,186" fill="#f43f5e" />
-              <polygon points="305,174 295,180 305,186" fill="#f43f5e" />
-              <text x="300" y="165" fill="#f43f5e" font-size="12" font-weight="700" text-anchor="middle">স্থির বৈদ্যুতিক আকর্ষণ বল (Electrostatic Force)</text>
-            </g>
-
-            <!-- SODIUM ATOM / ION (Left) -->
-            <g id="na-group" transform="translate(180, 180)">
-              <!-- Shells -->
-              <circle class="shell shell-1" r="35" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="2,2"/>
-              <circle class="shell shell-2" r="65" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="2,2"/>
-              <circle id="na-shell-3" class="shell shell-3" r="95" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3,3"/>
-
-              <!-- Nucleus -->
-              <circle id="na-nucleus" r="22" fill="#0284c7" filter="url(#glow-cyan)"/>
-              <text y="5" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Na</text>
-              <text y="17" fill="#bae6fd" font-size="9" text-anchor="middle">11p, 12n</text>
-
-              <!-- Charge Badge -->
-              <g id="na-charge-badge" style="opacity:0; transition: opacity 0.4s;">
-                <circle cx="28" cy="-28" r="14" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>
-                <text x="28" y="-23" fill="#fff" font-size="13" font-weight="900" text-anchor="middle">+</text>
-              </g>
-
-              <!-- Na Electrons (11: 2, 8, 1) -->
-              <!-- K shell (2) -->
-              <circle cx="0" cy="-35" r="4.5" fill="#38bdf8"/>
-              <circle cx="0" cy="35" r="4.5" fill="#38bdf8"/>
-              <!-- L shell (8) -->
-              <circle cx="0" cy="-65" r="4.5" fill="#38bdf8"/>
-              <circle cx="0" cy="65" r="4.5" fill="#38bdf8"/>
-              <circle cx="-65" cy="0" r="4.5" fill="#38bdf8"/>
-              <circle cx="65" cy="0" r="4.5" fill="#38bdf8"/>
-              <circle cx="-46" cy="-46" r="4.5" fill="#38bdf8"/>
-              <circle cx="46" cy="-46" r="4.5" fill="#38bdf8"/>
-              <circle cx="-46" cy="46" r="4.5" fill="#38bdf8"/>
-              <circle cx="46" cy="46" r="4.5" fill="#38bdf8"/>
-
-              <!-- M shell (1 Valence Electron - Animated) -->
-              <circle id="transfer-electron" cx="95" cy="0" r="6" fill="#f43f5e" stroke="#fff" stroke-width="1.5" filter="url(#glow-cyan)"/>
-
-              <text id="na-label" y="125" fill="#bae6fd" font-size="13" font-weight="700" text-anchor="middle">সোডিয়াম পরমাণু (Na: 2, 8, 1)</text>
-              <text id="na-sub" y="142" fill="#94a3b8" font-size="11" text-anchor="middle">ব্যাসার্ধ: ১৮৬ pm (আকার বড়)</text>
-            </g>
-
-            <!-- CHLORINE ATOM / ION (Right) -->
-            <g id="cl-group" transform="translate(420, 180)">
-              <!-- Shells -->
-              <circle class="shell shell-1" r="35" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="2,2"/>
-              <circle class="shell shell-2" r="65" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="2,2"/>
-              <circle id="cl-shell-3" class="shell shell-3" r="95" fill="none" stroke="#a3e635" stroke-width="1.8" stroke-dasharray="3,3"/>
-
-              <!-- Nucleus -->
-              <circle id="cl-nucleus" r="22" fill="#65a30d" filter="url(#glow-lime)"/>
-              <text y="5" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">Cl</text>
-              <text y="17" fill="#d9f99d" font-size="9" text-anchor="middle">17p, 18n</text>
-
-              <!-- Charge Badge -->
-              <g id="cl-charge-badge" style="opacity:0; transition: opacity 0.4s;">
-                <circle cx="28" cy="-28" r="14" fill="#65a30d" stroke="#fff" stroke-width="1.5"/>
-                <text x="28" y="-23" fill="#fff" font-size="15" font-weight="900" text-anchor="middle">-</text>
-              </g>
-
-              <!-- Cl Electrons (17: 2, 8, 7) -->
-              <!-- K shell (2) -->
-              <circle cx="0" cy="-35" r="4.5" fill="#a3e635"/>
-              <circle cx="0" cy="35" r="4.5" fill="#a3e635"/>
-              <!-- L shell (8) -->
-              <circle cx="0" cy="-65" r="4.5" fill="#a3e635"/>
-              <circle cx="0" cy="65" r="4.5" fill="#a3e635"/>
-              <circle cx="-65" cy="0" r="4.5" fill="#a3e635"/>
-              <circle cx="65" cy="0" r="4.5" fill="#a3e635"/>
-              <circle cx="-46" cy="-46" r="4.5" fill="#a3e635"/>
-              <circle cx="46" cy="-46" r="4.5" fill="#a3e635"/>
-              <circle cx="-46" cy="46" r="4.5" fill="#a3e635"/>
-              <circle cx="46" cy="46" r="4.5" fill="#a3e635"/>
-
-              <!-- M shell (7 Valence Electrons) -->
-              <circle cx="0" cy="-95" r="4.5" fill="#a3e635"/>
-              <circle cx="0" cy="95" r="4.5" fill="#a3e635"/>
-              <circle cx="95" cy="0" r="4.5" fill="#a3e635"/>
-              <circle cx="67" cy="-67" r="4.5" fill="#a3e635"/>
-              <circle cx="67" cy="67" r="4.5" fill="#a3e635"/>
-              <circle cx="-67" cy="-67" r="4.5" fill="#a3e635"/>
-              <circle cx="-67" cy="67" r="4.5" fill="#a3e635"/>
-              <!-- Vacancy spot for 8th electron at (-95, 0) -->
-              <circle id="cl-vacancy" cx="-95" cy="0" r="6" fill="none" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="2,2"/>
-
-              <text id="cl-label" y="125" fill="#d9f99d" font-size="13" font-weight="700" text-anchor="middle">ক্লোরিন পরমাণু (Cl: 2, 8, 7)</text>
-              <text id="cl-sub" y="142" fill="#94a3b8" font-size="11" text-anchor="middle">ব্যাসার্ধ: ৯৯ pm (আকার ছোট)</text>
-            </g>
-
-            <!-- Crystal Lattice Overlay (Hidden by default) -->
-            <g id="lattice-view" style="display:none;">
-              <rect x="50" y="40" width="500" height="300" rx="14" fill="#090d16" fill-opacity="0.94" stroke="#1e293b" stroke-width="2"/>
-              <text x="300" y="70" fill="#f8fafc" font-size="15" font-weight="700" text-anchor="middle">সোডিয়াম ক্লোরাইড (NaCl) ত্রিমাত্রিক স্ফটিক জালিকা (Crystal Lattice)</text>
-              <g id="lattice-grid" transform="translate(160, 95)"></g>
-              <text x="300" y="325" fill="#94a3b8" font-size="12" text-anchor="middle">প্রতিটি Na+ আয়নকে ৬টি Cl- এবং প্রতিটি Cl- আয়নকে ৬টি Na+ ঘিরে অষ্টতলকীয় জালিকা গঠন করে।</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Controls -->
-        <div class="controls-card">
-          <div class="ctrl-group">
-            <div class="ctrl-label">
-              <span>ইলেকট্রন স্থানান্তর অগ্রগতি</span>
-              <span class="value-pill" id="ionic-progress-label">০%</span>
-            </div>
-            <input type="range" id="ionic-slider" min="0" max="100" value="0" oninput="updateIonicTransfer(this.value)">
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-action" onclick="animateIonicTransfer()">▶ অ্যানিমেশন চালাও</button>
-            <button class="btn-action btn-secondary" onclick="resetIonic()">↺ রিসেট</button>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-action btn-teal" id="toggle-lattice-btn" onclick="toggleLatticeView()">🧊 ক্রিস্টাল ল্যাটিস ভিউ</button>
-          </div>
-
-          <div class="info-pane">
-            <h4>💡 অষ্টক পূরণ ও বন্ধন নীতি</h4>
-            <p id="ionic-info-text">
-              Na পরমাণু তার ৩য় শক্তিস্তরের ১টি যোজ্যতা ইলেকট্রন Cl-কে প্রদান করে নিয়ন ([Ne]: 2, 8) এর মতো স্থিতিশীল অষ্টক পায় এবং Na+ ক্যাটায়নে পরিণত হয়। Cl পরমাণু ইলেকট্রনটি গ্রহণ করে আর্গন ([Ar]: 2, 8, 8) এর মতো অষ্টক পূরণ করে Cl- অ্যানায়নে পরিণত হয়। বিপরীতধর্মী আধানদ্বয় স্থির বৈদ্যুতিক বল দ্বারা আবদ্ধ হয়।
-            </p>
-            <table class="data-table">
-              <tr><th>বৈশিষ্ট্য</th><th>Na → Na+</th><th>Cl → Cl-</th></tr>
-              <tr><td>ইলেকট্রন বিন্যাস</td><td>2, 8, 1 → 2, 8</td><td>2, 8, 7 → 2, 8, 8</td></tr>
-              <tr><td>পারমাণবিক/আয়ন ব্যাসার্ধ</td><td>১৮৬ pm → ১০২ pm (হ্রাস)</td><td>৯৯ pm → ১৮১ pm (বৃদ্ধি)</td></tr>
-              <tr><td>অষ্টক স্থিতিশীলতা</td><td>নিষ্ক্রিয় Ne এর মতো</td><td>নিষ্ক্রিয় Ar এর মতো</td></tr>
-            </table>
-          </div>
-
-          <!-- Mini Quiz -->
-          <div class="mini-quiz">
-            <div class="quiz-stem">❓ কুইজ: Na+ ও Cl- এর মধ্যে কোন বল কাজ করে?</div>
-            <div class="quiz-options">
-              <button class="quiz-opt" onclick="checkQuiz(this, true, 'iq-fb', 'সঠিক! বিপরীত আধানের মধ্যে কুলম্বীয় বা স্থির বৈদ্যুতিক আকর্ষণ বল (Electrostatic force) কাজ করে।')">ক. স্থির বৈদ্যুতিক আকর্ষণ বল</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'iq-fb', 'ভুল! ভ্যান ডার ওয়ালস বল সমযোজী অণুর মাঝে দুর্বল আকর্ষণ হিসেবে থাকে।')">খ. দুর্বল ভ্যান ডার ওয়ালস বল</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'iq-fb', 'ভুল! মহাকর্ষ বল আণবিক স্তরে খুবই নগণ্য।')">গ. মহাকর্ষ বল</button>
-            </div>
-            <div id="iq-fb" class="quiz-fb"></div>
-          </div>
-
-        </div>
-      </div>
-          <!-- 3. Explainer Section (After Interactive) -->
-      <div class="insight-box">
-        <strong>🔬 ফলাফল বিশ্লেষণ ও আয়নিক বন্ধনের বৈশিষ্ট্য:</strong><br>
-        • <b>ইলেকট্রন স্থানান্তর:</b> $Na(2, 8, 1) \rightarrow Na^+(2, 8) + e^-$ এবং $Cl(2, 8, 7) + e^- \rightarrow Cl^-(2, 8, 8)$। উভয়েই নিকটস্থ নিষ্ক্রিয় গ্যাসের স্থিতিশীল অষ্টক বিন্যাস লাভ করে।<br>
-        • <b>স্ফটিক জালিকা:</b> প্রতিটি $Na^+$ ছয়টি $Cl^-$ দ্বারা এবং প্রতিটি $Cl^-$ ছয়টি $Na^+$ দ্বারা পরিবেষ্টিত হয়ে একটি শক্তিশালী ত্রিমাত্রিক কেলাস জালিকা তৈরি করে, যার কারণে আয়নিক যৌগের গলনাঙ্ক অত্যন্ত উচ্চ ($NaCl$-এর গলনাঙ্ক ৮০১°C)।
-      </div>
-    </div>
-
-    <!-- ==========================================
-    <!-- MODULE 2: COVALENT BONDING                 -->
-    <!-- ========================================== -->
-    <div id="panel-covalent" class="sim-panel">
-      <div class="two-col">
-        <div class="canvas-card">
-          <div class="canvas-hud">
-            <span class="hud-chip" id="covalent-molecule-title">অণু: পানি (H₂O) — সমযোজী একক বন্ধন</span>
-            <span class="hud-chip" id="covalent-bp-lp">bp: ২ জোড়া · lp: ২ জোড়া</span>
-          </div>
-
-          <svg id="covalent-svg" width="600" height="380" viewBox="0 0 600 380">
-            <!-- Dynamic SVG content rendered via JS -->
-          </svg>
-        </div>
-
-        <div class="controls-card">
-          <div class="ctrl-group">
-            <div class="ctrl-label"><span>সমযোজী অণু নির্বাচন করো</span></div>
-            <div class="select-grid">
-              <div class="select-item active" onclick="selectCovalentMol('H2O')">💧 পানি (H₂O)</div>
-              <div class="select-item" onclick="selectCovalentMol('CH4')">🔥 মিথেন (CH₄)</div>
-              <div class="select-item" onclick="selectCovalentMol('O2')">🫧 অক্সিজেন (O₂)</div>
-              <div class="select-item" onclick="selectCovalentMol('HCl')">🧪 হাইড্রোজেন ক্লোরাইড (HCl)</div>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-label">
-              <span>অরবিটাল উপরিপাতন / শেয়ারিং</span>
-              <span class="value-pill" id="covalent-share-pct">১০০%</span>
-            </div>
-            <input type="range" id="covalent-slider" min="0" max="100" value="100" oninput="updateCovalentSharing(this.value)">
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-action" onclick="toggleCovalentElectrons()">⚡ ইলেকট্রন ঘূর্ণন অন/অফ</button>
-            <button class="btn-action btn-secondary" onclick="resetCovalent()">↺ পূর্ণ শেয়ারিং</button>
-          </div>
-
-          <div class="info-pane">
-            <h4 id="cov-info-title">💧 পানির সমযোজী বন্ধন</h4>
-            <p id="cov-info-desc">
-              অক্সিজেনের সর্ববহিঃস্থ স্তরে ৬টি ইলেকট্রন থাকে। ২টি হাইড্রোজেন পরমাণুর সাথে ২টি ইলেকট্রন শেয়ারের মাধ্যমে ২টি একক সমযোজী বন্ধন গঠন করে। এখানে বন্ধনজোড় (Bond Pair) ইলেকট্রন ২ জোড়া এবং অবিভাজিত মুক্তজোড় (Lone Pair) ইলেকট্রন ২ জোড়া।
-            </p>
-            <table class="data-table" id="cov-data-table">
-              <tr><th>প্যারামিটার</th><th>মান</th></tr>
-              <tr><td>বন্ধনজোড় (bp)</td><td>২ জোড়া (৪টি e-)</td></tr>
-              <tr><td>মুক্তজোড় (lp)</td><td>২ জোড়া (৪টি e-)</td></tr>
-              <tr><td>বন্ধনের ধরন</td><td>পোলার সমযোজী একক বন্ধন</td></tr>
-              <tr><td>জ্যামিতিক কোণ</td><td>১০৪.৫° (V-আকৃতি / কৌণিক)</td></tr>
-            </table>
-          </div>
-
-          <div class="mini-quiz">
-            <div class="quiz-stem" id="cq-stem">❓ কুইজ: O₂ অণুতে কয়টি সমযোজী বন্ধন ও কয় জোড়া মুক্তজোড় থাকে?</div>
-            <div class="quiz-options" id="cq-options">
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'cq-fb', 'ভুল! O₂ তে দ্বিবন্ধন থাকে।')">ক. ১টি বন্ধন, ২ জোড়া lp</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, true, 'cq-fb', 'সঠিক! O₂ তে O=O দ্বিবন্ধন (২টি বন্ধনজোড়) এবং প্রতিটি অক্সিজেনে ২টি করে মোট ৪ জোড়া মুক্তজোড় থাকে।')">খ. ২টি বন্ধন (দ্বিবন্ধন), ৪ জোড়া lp</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'cq-fb', 'ভুল! ত্রিবন্ধন থাকে নাইট্রোজেনে (N₂)।')">গ. ৩টি বন্ধন, ১ জোড়া lp</button>
-            </div>
-            <div id="cq-fb" class="quiz-fb"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ========================================== -->
-    <!-- MODULE 3: CONDUCTIVITY LAB                 -->
-    <!-- ========================================== -->
-    <div id="panel-conduct" class="sim-panel">
-      <div class="two-col">
-        <div class="canvas-card">
-          <div class="canvas-hud">
-            <span class="hud-chip" id="conduct-status-hud">সুইচ: বন্ধ (সার্কিট খোলা)</span>
-            <span class="hud-chip" id="conduct-current-hud">তড়িৎ প্রবাহ: ০.০ mA</span>
-          </div>
-
-          <svg id="conduct-svg" width="600" height="400" viewBox="0 0 600 400">
-            <defs>
-              <linearGradient id="bulb-glow-grad" x1="50%" y1="0%" x2="50%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
-                <stop offset="100%" stop-color="#eab308" stop-opacity="0.2"/>
-              </linearGradient>
-              <radialGradient id="bulb-halo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
-                <stop offset="40%" stop-color="#facc15" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="beaker-liquid" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2"/>
-                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.5"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Circuit wires -->
-            <!-- Battery (Top Left) -->
-            <g transform="translate(110, 60)">
-              <!-- Battery body -->
-              <rect x="0" y="0" width="55" height="30" rx="4" fill="#334155" stroke="#64748b" stroke-width="2"/>
-              <rect x="55" y="7" width="6" height="16" rx="2" fill="#94a3b8"/>
-              <text x="12" y="20" fill="#f8fafc" font-size="12" font-weight="900">9V</text>
-              <text x="40" y="20" fill="#38bdf8" font-size="14" font-weight="900">+</text>
-              <text x="-12" y="20" fill="#f43f5e" font-size="14" font-weight="900">-</text>
-            </g>
-
-            <!-- Wire from Battery + to Switch -->
-            <path d="M 171 75 L 260 75" stroke="#f43f5e" stroke-width="3" fill="none"/>
-
-            <!-- Knife Switch (Top Middle) -->
-            <g transform="translate(260, 75)">
-              <circle cx="0" cy="0" r="5" fill="#f43f5e"/>
-              <line id="switch-lever" x1="0" y1="0" x2="35" y2="-22" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="40" cy="0" r="5" fill="#f43f5e"/>
-              <text x="20" y="-30" fill="#94a3b8" font-size="11" text-anchor="middle">সুইচ (Switch)</text>
-            </g>
-
-            <!-- Wire from Switch to Light Bulb -->
-            <path d="M 300 75 L 420 75" stroke="#f43f5e" stroke-width="3" fill="none"/>
-
-            <!-- Light Bulb (Top Right) -->
-            <g transform="translate(450, 75)">
-              <!-- Glow halo -->
-              <circle id="bulb-halo-circle" cx="0" cy="-25" r="50" fill="url(#bulb-halo)" style="opacity: 0; transition: opacity 0.3s;"/>
-              <!-- Bulb Glass -->
-              <path d="M -16 -8 C -22 -20 -15 -42 0 -42 C 15 -42 22 -20 16 -8 Z" fill="#334155" stroke="#94a3b8" stroke-width="2" id="bulb-glass"/>
-              <!-- Filament -->
-              <path d="M -6 -8 L -4 -25 L 0 -22 L 4 -25 L 6 -8" stroke="#facc15" stroke-width="1.8" fill="none" id="bulb-filament"/>
-              <!-- Base -->
-              <rect x="-10" y="-8" width="20" height="14" rx="2" fill="#64748b"/>
-              <text x="0" y="22" fill="#94a3b8" font-size="11" text-anchor="middle">বাল্ব</text>
-            </g>
-
-            <!-- Wire from Bulb down to Anode Electrode -->
-            <path d="M 450 67 L 450 140 L 370 140 L 370 200" stroke="#f43f5e" stroke-width="3" fill="none"/>
-
-            <!-- Wire from Battery - down to Cathode Electrode -->
-            <path d="M 110 75 L 60 75 L 60 140 L 230 140 L 230 200" stroke="#38bdf8" stroke-width="3" fill="none"/>
-
-            <!-- Current flow arrows (animated) -->
-            <g id="current-arrows" style="opacity: 0;">
-              <polygon points="210,72 220,75 210,78" fill="#fef08a"/>
-              <polygon points="360,72 370,75 360,78" fill="#fef08a"/>
-              <polygon points="370,165 373,175 367,175" fill="#fef08a"/>
-            </g>
-
-            <!-- Beaker (Center Bottom) -->
-            <g transform="translate(180, 180)">
-              <!-- Beaker rim & body -->
-              <rect x="0" y="0" width="240" height="190" rx="10" fill="none" stroke="#94a3b8" stroke-width="3"/>
-              <!-- Liquid Solution -->
-              <rect id="beaker-liquid-rect" x="3" y="45" width="234" height="142" rx="6" fill="url(#beaker-liquid)"/>
-              <line x1="3" y1="45" x2="237" y2="45" stroke="#38bdf8" stroke-width="2"/>
-
-              <!-- Cathode Electrode (-) (Left) -->
-              <rect x="40" y="15" width="18" height="140" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
-              <text x="49" y="8" fill="#38bdf8" font-size="12" font-weight="900" text-anchor="middle">ক্যাথোড (-)</text>
-
-              <!-- Anode Electrode (+) (Right) -->
-              <rect x="180" y="15" width="18" height="140" rx="3" fill="#475569" stroke="#64748b" stroke-width="1.5"/>
-              <text x="189" y="8" fill="#f43f5e" font-size="12" font-weight="900" text-anchor="middle">অ্যানোড (+)</text>
-
-              <!-- Animated Ions / Particles in solution -->
-              <g id="solution-ions-layer"></g>
-
-              <text id="beaker-liquid-name" x="120" y="180" fill="#f1f5f9" font-size="12" font-weight="bold" text-anchor="middle">সোডিয়াম ক্লোরাইড জলীয় দ্রবণ (NaCl aq)</text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="controls-card">
-          <div class="ctrl-group">
-            <div class="ctrl-label"><span>পরীক্ষণীয় দ্রবণ নির্বাচন করো</span></div>
-            <div class="select-grid">
-              <div class="select-item active" onclick="selectElectrolyte('nacl-aq')">🧂 NaCl জলীয় দ্রবণ</div>
-              <div class="select-item" onclick="selectElectrolyte('nacl-solid')">🧊 শুষ্ক NaCl স্ফটিক</div>
-              <div class="select-item" onclick="selectElectrolyte('sugar-aq')">🍬 চিনির দ্রবণ (Sugar)</div>
-              <div class="select-item" onclick="selectElectrolyte('pure-water')">💧 বিশুদ্ধ পানি (H₂O)</div>
-              <div class="select-item" onclick="selectElectrolyte('hcl-aq')">⚗️ লঘু HCl দ্রবণ</div>
-              <div class="select-item" onclick="selectElectrolyte('cuso4-aq')">🔷 CuSO₄ দ্রবণ</div>
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-action" id="toggle-switch-btn" onclick="toggleCircuitSwitch()">⚡ সুইচ অন করো (Switch ON)</button>
-          </div>
-
-          <div class="info-pane">
-            <h4 id="cond-info-title">🧂 NaCl দ্রবণে বিদ্যুৎ পরিবাহিতা</h4>
-            <p id="cond-info-desc">
-              সোডিয়াম ক্লোরাইড পানিতে দ্রবীভূত হলে Na+ এবং Cl- আয়ন সম্পূর্ণ মুক্ত হয়ে বিচরণ করে। সুইচ অন করলে ধনাত্মক Na+ ক্যাটায়ন ঋণাত্মক ক্যাথোডের দিকে এবং ঋণাত্মক Cl- অ্যানায়ন ধনাত্মক অ্যানোডের দিকে ধাবিত হয়ে বিদ্যুৎ বর্তনী পূর্ণ করে। ফলে বাল্ব উজ্জ্বলভাবে জ্বলে।
-            </p>
-            <table class="data-table" id="cond-data-table">
-              <tr><th>প্যারামিটার</th><th>পর্যবেক্ষণ</th></tr>
-              <tr><td>বাল্বের অবস্থা</td><td><span style="color:#facc15;font-weight:bold;">উজ্জ্বলভাবে জ্বলছে 💡</span></td></tr>
-              <tr><td>তড়িৎ প্রবাহ</td><td>৮৫ mA (উচ্চ পরিবাহী)</td></tr>
-              <tr><td>বিদ্যুৎ পরিবাহক সত্তা</td><td>মুক্ত Na⁺ ও Cl⁻ আয়ন</td></tr>
-              <tr><td>যৌগের প্রকৃতি</td><td>আয়নিক তড়িৎ বিশ্লেষ্য</td></tr>
-            </table>
-          </div>
-
-          <div class="mini-quiz">
-            <div class="quiz-stem">❓ কুইজ: শুষ্ক কঠিন সোডিয়াম ক্লোরাইড বিদ্যুৎ পরিবহন করে না কেন?</div>
-            <div class="quiz-options">
-              <button class="quiz-opt" onclick="checkQuiz(this, true, 'cq2-fb', 'সঠিক! কঠিন অবস্থায় Na+ ও Cl- আয়নগুলো ত্রিমাত্রিক স্ফটিক জালিকায় দৃঢ়ভাবে আবদ্ধ থাকে, ফলে মুক্ত আয়নের অভাবে বিদ্যুৎ চলে না।')">ক. আয়নগুলো জালিকায় আবদ্ধ থাকে, মুক্ত আয়ন নেই</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'cq2-fb', 'ভুল! NaCl একটি সম্পূর্ণ আয়নিক যৌগ, কোনো সমযোজী রূপান্তর ঘটে না।')">খ. শুষ্ক অবস্থায় এটি সমযোজী হয়ে যায়</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'cq2-fb', 'ভুল! কঠিন অবস্থায় ইলেকট্রনের চেয়েও মূল কারণ হলো আয়নের সচলতাহীনতা।')">গ. ধাতুটিতে মুক্ত ইলেকট্রন থাকে না</button>
-            </div>
-            <div id="cq2-fb" class="quiz-fb"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- ========================================== -->
-    <!-- MODULE 4: METALLIC BONDING                 -->
-    <!-- ========================================== -->
-    <div id="panel-metallic" class="sim-panel">
-      <div class="two-col">
-        <div class="canvas-card" style="padding: 10px;">
-          <div class="canvas-hud">
-            <span class="hud-chip" id="metal-voltage-hud">তড়িৎ বিভব: ০ V · নিরপেক্ষ সঞ্চরণ</span>
-            <span class="hud-chip" id="metal-temp-hud">তাপমাত্রা: ২৫°C</span>
-          </div>
-
-          <canvas id="metal-canvas" width="580" height="380" style="border-radius: 12px; background: #070b12;"></canvas>
-        </div>
-
-        <div class="controls-card">
-          <div class="ctrl-group">
-            <div class="ctrl-label">
-              <span>তড়িৎ বিভব প্রয়োগ (Voltage Drift)</span>
-              <span class="value-pill" id="metal-volt-label">০ V</span>
-            </div>
-            <input type="range" id="metal-volt-slider" min="-10" max="10" value="0" oninput="setMetalVoltage(this.value)">
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-label">
-              <span>তাপমাত্রা বৃদ্ধি (Thermal Heat Conduction)</span>
-              <span class="value-pill" id="metal-temp-label">২৫°C</span>
-            </div>
-            <input type="range" id="metal-temp-slider" min="25" max="300" value="25" oninput="setMetalTemp(this.value)">
-          </div>
-
-          <div class="btn-row">
-            <button class="btn-action btn-teal" onclick="strikeHammer()">🔨 হাতুড়ির আঘাত (ঘাতসহনীয়তা টেস্ট)</button>
-            <button class="btn-action btn-secondary" onclick="resetMetal()">↺ স্বাভাবিক অবস্থা</button>
-          </div>
-
-          <div class="info-pane">
-            <h4>🌊 ইলেকট্রন সমুদ্র মডেল (Electron Sea Model)</h4>
-            <p>
-              ধাতব পরমাণুগুলো তাদের যোজ্যতা ইলেকট্রন ত্যাগ করে পারমাণবিক শাঁস (Positive Atomic Core) এর নিয়মিত ত্রিমাত্রিক স্ফটিক গঠন করে। ত্যাজ্য ইলেকট্রনগুলো নির্দিষ্ট কোনো পরমাণুর সাথে আবদ্ধ না থেকে সম্পূর্ণ স্ফটিকে সঞ্চরণশীল ইলেকট্রনের সাগর তৈরি করে।
-            </p>
-            <table class="data-table">
-              <tr><th>ধাতব বৈশিষ্ট্য</th><th>বৈজ্ঞানিক কারণ</th></tr>
-              <tr><td>বিদ্যুৎ পরিবাহিতা</td><td>বিভব দিলে সঞ্চরণশীল ইলেকট্রন পজিটিভ প্রান্তের দিকে ধাবিত হয়</td></tr>
-              <tr><td>তাপ পরিবাহিতা</td><td>উত্তপ্ত প্রান্তের ইলেকট্রন শক্তি নিয়ে দ্রুত ঠান্ডা প্রান্তে ছোটে</td></tr>
-              <tr><td>ঘাতসহনীয়তা (Malleable)</td><td>আঘাতে আয়ন স্তর পিছলে যায় কিন্তু ইলেকট্রন আঠা নষ্ট হয় না</td></tr>
-              <tr><td>ধাতব দ্যুতি (Lustre)</td><td>মুক্ত ইলেকট্রনে আপতিত আলো প্রতিফলিত হয়ে দ্যুতি ছড়ায়</td></tr>
-            </table>
-          </div>
-
-          <div class="mini-quiz">
-            <div class="quiz-stem">❓ কুইজ: ধাতুকে পিটিয়ে পাতলা পাতে রূপান্তর করা যায় কেন?</div>
-            <div class="quiz-options">
-              <button class="quiz-opt" onclick="checkQuiz(this, true, 'mq-fb', 'সঠিক! ধাতুর স্তর স্থানান্তরিত হলেও সঞ্চরণশীল ইলেকট্রন সমুদ্র অবিলম্বে নতুন স্থানে বন্ধন বজায় রাখে, ফলে ধাতুটি ভেঙে না গিয়ে প্রসারিত হয়।')">ক. ইলেকট্রন সাগর স্তরের বিচ্যুতির পরও বন্ধন অটুট রাখে</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'mq-fb', 'ভুল! আয়নিক যৌগ ভঙ্গুর হয় কারণ সমধর্মী আয়ন মুখোমুখি হয়ে বিকর্ষণ করে, ধাতুতে তা হয় না।')">খ. ধাতব আয়নগুলো একে অপরকে বিকর্ষণ করে ভেঙে যায়</button>
-              <button class="quiz-opt" onclick="checkQuiz(this, false, 'mq-fb', 'ভুল! ধাতব বন্ধন অত্যন্ত শক্তিশালী বল।')">গ. ধাতব বন্ধন খুব দুর্বল তাই সহজেই নমনীয়</button>
-            </div>
-            <div id="mq-fb" class="quiz-fb"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
+<body><div class="wrap">
+<h1>রাসায়নিক বন্ধন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="octet">অষ্টক</button>
+  <button role="tab" data-lab-tab="ionic">আয়নিক</button>
+  <button role="tab" data-lab-tab="covalent">সমযোজী</button>
+  <button role="tab" data-lab-tab="metallic">ধাতব</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
 
+<section class="panel" id="p-octet">
+  <div class="card stage"><canvas id="cvO" role="img" aria-label="বাছাই করা পরমাণুর ইলেকট্রন বিন্যাস"></canvas></div>
+  <div class="card">
+    <div class="grid g6" id="oEl"></div>
+    <div class="lbl gap" id="oAsk"></div>
+    <div class="grid g3" id="oAct" style="margin-top:4px"><button class="btn" data-v="give">ছেড়ে দেবে</button><button class="btn" data-v="take">নেবে</button><button class="btn" data-v="share">শেয়ার করবে</button></div>
+    <div class="grid g4 gap" id="oNum"><button class="btn" data-v="1">1টি</button><button class="btn" data-v="2">2টি</button><button class="btn" data-v="3">3টি</button><button class="btn" data-v="4">4টি</button></div>
+    <p class="note" id="oMsg" role="status"></p>
+    <div class="key"><span><i class="own"></i>নিজের ইলেকট্রন</span><span><i class="oth"></i>অন্য পরমাণু থেকে আসা</span></div>
+  </div>
+</section>
+
+<section class="panel" id="p-ionic">
+  <div class="seg" id="iSeg"><button class="btn" data-v="move">ইলেকট্রন দাও</button><button class="btn" data-v="cryst">কেলাস</button><button class="btn" data-v="cond">বিদ্যুৎ পরীক্ষা</button></div>
+  <div class="card stage"><canvas id="cvI" role="img" aria-label="আয়নিক বন্ধনের মডেল"></canvas></div>
+  <div class="card" id="i-move">
+    <div class="grid g4" id="iCmp"><button class="btn el" data-v="NaCl">NaCl</button><button class="btn el" data-v="MgO">MgO</button><button class="btn el" data-v="CaO">CaO</button><button class="btn el" data-v="NaH">NaH</button></div>
+    <div class="row gap"><button class="btn pri" id="iSend"></button><button class="btn" id="iRe">আবার</button></div>
+    <div class="eq gap" id="iEq"></div>
+    <p class="note" id="iMsg" role="status"></p>
+  </div>
+  <div class="card" id="i-cryst">
+    <label class="lbl" for="iN">কেলাস বড় করো: <span class="val" id="iNv"></span></label>
+    <input type="range" id="iN" min="0" max="4" step="1" value="3">
+    <button class="btn" id="iNb" aria-pressed="false">মাঝের Na⁺-এর প্রতিবেশী দেখাও</button>
+    <p class="note" id="cMsg" role="status"></p>
+  </div>
+  <div class="card" id="i-cond">
+    <div class="grid" style="grid-template-columns:1fr 1fr" id="kSub"><button class="btn" data-v="solid">কঠিন NaCl</button><button class="btn" data-v="melt">গলিত NaCl</button><button class="btn" data-v="sol">NaCl দ্রবণ</button><button class="btn" data-v="sugar">চিনির দ্রবণ</button></div>
+    <div class="lbl gap">চাবি বন্ধ করলে বাল্ব জ্বলবে কি?</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:4px" id="kG"><button class="btn" data-v="1">জ্বলবে</button><button class="btn" data-v="0">জ্বলবে না</button></div>
+    <p class="note" id="kMsg" role="status"></p>
+  </div>
+</section>
+
+<section class="panel" id="p-covalent">
+  <div class="card stage"><canvas id="cvC" role="img" aria-label="ইলেকট্রন শেয়ার করে অণু গঠন"></canvas></div>
+  <div class="card">
+    <div class="grid g4" id="vMol"></div>
+    <div class="lbl gap" id="vAsk"></div>
+    <div class="grid g3" id="vN" style="margin-top:4px"><button class="btn" data-v="1">1 জোড়া</button><button class="btn" data-v="2">2 জোড়া</button><button class="btn" data-v="3">3 জোড়া</button></div>
+    <p class="note" id="vMsg" role="status"></p>
+    <button class="btn" id="vView" aria-pressed="false">অণুর আসল আকৃতি দেখাও</button>
+    <div class="key" id="vKey"></div>
+  </div>
+</section>
+
+<section class="panel" id="p-metallic">
+  <div class="seg" id="mSeg"><button class="btn" data-v="batt">ব্যাটারি</button><button class="btn" data-v="heat">তাপ</button><button class="btn" data-v="ham">হাতুড়ি</button><button class="btn" data-v="cmp">গলনাঙ্ক</button></div>
+  <div class="card stage"><canvas id="cvM" role="img" aria-label="ধাতব বন্ধনের মডেল"></canvas></div>
+  <div class="card" id="m-batt">
+    <div class="row"><button class="btn pri" id="mOn">চাবি বন্ধ করো</button><button class="btn" id="mFlip">ব্যাটারি উল্টে দাও</button></div>
+    <p class="note" id="mbMsg" role="status"></p>
+  </div>
+  <div class="card" id="m-heat">
+    <button class="btn pri" id="mFire">বাম প্রান্তে তাপ দাও</button>
+    <div class="trow"><span>বাম প্রান্ত</span><div class="bar"><b id="mT0"></b></div><b id="mS0"></b></div>
+    <div class="trow"><span>ডান প্রান্ত</span><div class="bar"><b id="mT1"></b></div><b id="mS1"></b></div>
+    <p class="note" id="mhMsg" role="status"></p>
+  </div>
+  <div class="card" id="m-ham">
+    <div class="grid" style="grid-template-columns:1fr 1fr" id="mSub"><button class="btn" data-v="cu">তামা (ধাতব)</button><button class="btn" data-v="salt">লবণ (আয়নিক)</button></div>
+    <div class="row gap"><button class="btn pri" id="mHit">আঘাত করো</button><button class="btn" id="mRe">নতুন টুকরা</button></div>
+    <p class="note" id="mkMsg" role="status"></p>
+  </div>
+  <div class="card" id="m-cmp">
+    <div class="lbl">তাপ বাড়ালে কোনটি সবার আগে গলবে?</div>
+    <div class="grid g3" id="mGs" style="margin-top:4px"><button class="btn" data-v="0">আয়োডিন</button><button class="btn" data-v="1">লবণ</button><button class="btn" data-v="2">তামা</button></div>
+    <label class="lbl gap" for="mTp" style="display:block">তাপমাত্রা: <span class="val" id="mTv"></span></label>
+    <input type="range" id="mTp" min="20" max="1200" step="10" value="20">
+    <p class="note" id="mcMsg" role="status"></p>
+  </div>
+</section>
+
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-  /* =========================================================================
-     PORI CHEMICAL BONDING SIMULATOR - VANILLA JS ENGINE (NO EXTERNAL DEPS)
-     ========================================================================= */
-
-  function bn(n) {
-    return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  }
-
-  // --- TAB NAVIGATION ---
-  function switchLab(mode) {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.sim-panel').forEach(p => p.classList.remove('active'));
-
-    const btnIdx = { ionic: 0, covalent: 1, conduct: 2, metallic: 3 }[mode];
-    document.querySelectorAll('.nav-btn')[btnIdx].classList.add('active');
-    document.getElementById('panel-' + mode).classList.add('active');
-
-    if (mode === 'covalent') {
-      renderCovalentMolecule();
-    } else if (mode === 'conduct') {
-      updateConductivityScene();
-    } else if (mode === 'metallic') {
-      startMetalCanvas();
-    }
-  }
-
-  // --- QUIZ HELPER ---
-  function checkQuiz(btn, isCorrect, fbId, explanation) {
-    const parent = btn.parentElement;
-    parent.querySelectorAll('.quiz-opt').forEach(b => {
-      b.classList.remove('correct', 'wrong');
-      b.disabled = true;
-    });
-
-    const fb = document.getElementById(fbId);
-    fb.style.display = 'block';
-
-    if (isCorrect) {
-      btn.classList.add('correct');
-      fb.style.background = 'rgba(34, 197, 94, 0.15)';
-      fb.style.color = '#86efac';
-      fb.innerHTML = '✅ ' + explanation;
-    } else {
-      btn.classList.add('wrong');
-      fb.style.background = 'rgba(239, 68, 68, 0.15)';
-      fb.style.color = '#fca5a5';
-      fb.innerHTML = '❌ ' + explanation;
-    }
-  }
-
-
-  /* =========================================================================
-     MODULE 1: IONIC BONDING ENGINE
-     ========================================================================= */
-  let ionicAnimId = null;
-  let isLatticeOpen = false;
-
-  function updateIonicTransfer(val) {
-    const p = val / 100;
-    document.getElementById('ionic-progress-label').textContent = bn(Math.round(val)) + '%';
-
-    // Move transferring electron from Na (x=95, y=0 relative to Na at 180 -> world x=275)
-    // to Cl vacancy at (x=-95, y=0 relative to Cl at 420 -> world x=325)
-    const startX = 95;
-    const endX = 240 - 95; // relative to Na: 240 is distance between Na(180) and Cl(420)
-    const currentX = startX + (endX - startX) * p;
-    // Arc trajectory
-    const currentY = -Math.sin(p * Math.PI) * 45;
-
-    const el = document.getElementById('transfer-electron');
-    el.setAttribute('cx', currentX);
-    el.setAttribute('cy', currentY);
-
-    // Shell 3 of Na fades as electron leaves
-    const naShell3 = document.getElementById('na-shell-3');
-    naShell3.style.opacity = Math.max(0.15, 1 - p * 0.85);
-
-    // Na radius shrinks from 186pm to 102pm
-    const naNuc = document.getElementById('na-nucleus');
-    const naR = 22 - (5 * p);
-    naNuc.setAttribute('r', naR);
-
-    // Cl radius expands from 99pm to 181pm
-    const clNuc = document.getElementById('cl-nucleus');
-    const clR = 22 + (4 * p);
-    clNuc.setAttribute('r', clR);
-
-    // Charge Badges
-    document.getElementById('na-charge-badge').style.opacity = p > 0.8 ? (p - 0.8) * 5 : 0;
-    document.getElementById('cl-charge-badge').style.opacity = p > 0.8 ? (p - 0.8) * 5 : 0;
-
-    // Force vector line
-    document.getElementById('ionic-force-layer').style.opacity = p;
-    document.getElementById('ionic-force-hud').textContent = 'স্থির বৈদ্যুতিক বল: ' + bn(Math.round(p * 100)) + '%';
-
-    // HUD & text labels
-    if (p >= 0.95) {
-      document.getElementById('ionic-state-hud').textContent = 'অবস্থা: Na⁺ ক্যাটায়ন ও Cl⁻ অ্যানায়ন (আয়নিক বন্ধন সম্পন্ন)';
-      document.getElementById('na-label').textContent = 'সোডিয়াম আয়ন (Na⁺: 2, 8)';
-      document.getElementById('na-sub').textContent = 'আয়ন ব্যাসার্ধ: ১০২ pm (সংকুচিত)';
-      document.getElementById('cl-label').textContent = 'ক্লোরাইড আয়ন (Cl⁻: 2, 8, 8)';
-      document.getElementById('cl-sub').textContent = 'আয়ন ব্যাসার্ধ: ১৮১ pm (প্রসারিত)';
-      document.getElementById('cl-vacancy').setAttribute('stroke', '#a3e635');
-    } else {
-      document.getElementById('ionic-state-hud').textContent = 'অবস্থা: নিরপেক্ষ সোডিয়াম ও ক্লোরিন পরমাণু';
-      document.getElementById('na-label').textContent = 'সোডিয়াম পরমাণু (Na: 2, 8, 1)';
-      document.getElementById('na-sub').textContent = 'পারমাণবিক ব্যাসার্ধ: ১৮৬ pm';
-      document.getElementById('cl-label').textContent = 'ক্লোরিন পরমাণু (Cl: 2, 8, 7)';
-      document.getElementById('cl-sub').textContent = 'পারমাণবিক ব্যাসার্ধ: ৯৯ pm';
-      document.getElementById('cl-vacancy').setAttribute('stroke', '#f43f5e');
-    }
-  }
-
-  function animateIonicTransfer() {
-    let p = 0;
-    cancelAnimationFrame(ionicAnimId);
-    function step() {
-      p += 1.5;
-      if (p > 100) p = 100;
-      document.getElementById('ionic-slider').value = p;
-      updateIonicTransfer(p);
-      if (p < 100) {
-        ionicAnimId = requestAnimationFrame(step);
-      }
-    }
-    step();
-  }
-
-  function resetIonic() {
-    cancelAnimationFrame(ionicAnimId);
-    document.getElementById('ionic-slider').value = 0;
-    updateIonicTransfer(0);
-    if (isLatticeOpen) toggleLatticeView();
-  }
-
-  function toggleLatticeView() {
-    isLatticeOpen = !isLatticeOpen;
-    const view = document.getElementById('lattice-view');
-    const btn = document.getElementById('toggle-lattice-btn');
-    if (isLatticeOpen) {
-      view.style.display = 'block';
-      btn.textContent = '❌ ল্যাটিস ভিউ বন্ধ করো';
-      buildLatticeGrid();
-    } else {
-      view.style.display = 'none';
-      btn.textContent = '🧊 ক্রিস্টাল ল্যাটিস ভিউ';
-    }
-  }
-
-  function buildLatticeGrid() {
-    const g = document.getElementById('lattice-grid');
-    g.innerHTML = '';
-    const rows = 4, cols = 6;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const isNa = (r + c) % 2 === 0;
-        const x = c * 50;
-        const y = r * 50;
-
-        // Connector lines
-        if (c < cols - 1) {
-          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          l.setAttribute('x1', x); l.setAttribute('y1', y);
-          l.setAttribute('x2', x + 50); l.setAttribute('y2', y);
-          l.setAttribute('stroke', '#334155'); l.setAttribute('stroke-width', '2');
-          g.appendChild(l);
-        }
-        if (r < rows - 1) {
-          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          l.setAttribute('x1', x); l.setAttribute('y1', y);
-          l.setAttribute('x2', x); l.setAttribute('y2', y + 50);
-          l.setAttribute('stroke', '#334155'); l.setAttribute('stroke-width', '2');
-          g.appendChild(l);
-        }
-
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', x);
-        circle.setAttribute('cy', y);
-        circle.setAttribute('r', isNa ? '12' : '17');
-        circle.setAttribute('fill', isNa ? '#0284c7' : '#65a30d');
-        circle.setAttribute('stroke', '#fff');
-        circle.setAttribute('stroke-width', '1.5');
-        g.appendChild(circle);
-
-        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        txt.setAttribute('x', x);
-        txt.setAttribute('y', y + 4);
-        txt.setAttribute('fill', '#fff');
-        txt.setAttribute('font-size', '10');
-        txt.setAttribute('font-weight', 'bold');
-        txt.setAttribute('text-anchor', 'middle');
-        txt.textContent = isNa ? 'Na⁺' : 'Cl⁻';
-        g.appendChild(txt);
-      }
-    }
-  }
-
-
-  /* =========================================================================
-     MODULE 2: COVALENT BONDING ENGINE
-     ========================================================================= */
-  let currentMol = 'H2O';
-  let covalentSharingPct = 100;
-  let covalentRotate = true;
-  let covalentAngle = 0;
-  let covalentAnimTimer = null;
-
-  const molData = {
-    H2O: {
-      name: 'পানি (H₂O)',
-      title: 'অণু: পানি (H₂O) — সমযোজী একক বন্ধন',
-      bplp: 'bp: ২ জোড়া · lp: ২ জোড়া',
-      infoTitle: '💧 পানির সমযোজী বন্ধন',
-      infoDesc: 'অক্সিজেনের সর্ববহিঃস্থ স্তরে ৬টি ইলেকট্রন থাকে। ২টি হাইড্রোজেন পরমাণুর সাথে ২টি ইলেকট্রন শেয়ারের মাধ্যমে ২টি একক সমযোজী বন্ধন গঠন করে। এখানে বন্ধনজোড় (Bond Pair) ইলেকট্রন ২ জোড়া এবং অবিভাজিত মুক্তজোড় (Lone Pair) ইলেকট্রন ২ জোড়া।',
-      table: [
-        ['বন্ধনজোড় (bp)', '২ জোড়া (৪টি e-)'],
-        ['মুক্তজোড় (lp)', '২ জোড়া (৪টি e-)'],
-        ['বন্ধনের ধরন', 'পোলার সমযোজী একক বন্ধন (O-H)'],
-        ['বন্ধন কোণ', '১০৪.৫° (কৌণিক বিকৃতি)']
-      ]
-    },
-    CH4: {
-      name: 'মিথেন (CH₄)',
-      title: 'অণু: মিথেন (CH₄) — ৪টি সমযোজী একক বন্ধন',
-      bplp: 'bp: ৪ জোড়া · lp: ০ জোড়া',
-      infoTitle: '🔥 মিথেনের সমযোজী বন্ধন',
-      infoDesc: 'কার্বনের যোজ্যতা স্তরে ৪টি ইলেকট্রন থাকে। ৪টি হাইড্রোজেন পরমাণুর সাথে ৪টি ইলেকট্রন শেয়ার করে ৪টি সমযোজী একক বন্ধন (C-H) তৈরি করে। কোনো মুক্তজোড় থাকে না, সুষম চতুস্তলকীয় গঠন লাভ করে।',
-      table: [
-        ['বন্ধনজোড় (bp)', '৪ জোড়া (৮টি e-)'],
-        ['মুক্তজোড় (lp)', '০ জোড়া (সব বন্ধনে আবদ্ধ)'],
-        ['বন্ধনের ধরন', 'সমযোজী একক বন্ধন (C-H)'],
-        ['বন্ধন কোণ', '১০৯.৫° (চতুস্তলকীয়)']
-      ]
-    },
-    O2: {
-      name: 'অক্সিজেন গ্যাস (O₂)',
-      title: 'অণু: অক্সিজেন (O₂) — সমযোজী দ্বিবন্ধন (O=O)',
-      bplp: 'bp: ২ জোড়া (দ্বিবন্ধন) · lp: ৪ জোড়া',
-      infoTitle: '🫧 অক্সিজেনের সমযোজী দ্বিবন্ধন',
-      infoDesc: 'প্রতিটি অক্সিজেন পরমাণুর যোজ্যতা স্তরে ৬টি করে ইলেকট্রন থাকে। অষ্টক পূরণের জন্য প্রতিটি পরমাণু ২টি করে ইলেকট্রন শেয়ার করে মোট ২ জোড়া শেয়ারকৃত ইলেকট্রন দিয়ে একটি দ্বিবন্ধন (O=O) গঠন করে। প্রতিটি অক্সিজেনে ২টি করে মোট ৪ জোড়া মুক্তজোড় থাকে।',
-      table: [
-        ['বন্ধনজোড় (bp)', '২ জোড়া (৪টি e-, দ্বিবন্ধন)'],
-        ['মুক্তজোড় (lp)', '৪ জোড়া (৮টি e-)'],
-        ['বন্ধনের ধরন', 'সমযোজী দ্বিবন্ধন (O=O)'],
-        ['অষ্টক স্থিতি', 'উভয় পরমাণুতেই ৮টি e-']
-      ]
-    },
-    HCl: {
-      name: 'হাইড্রোজেন ক্লোরাইড (HCl)',
-      title: 'অণু: হাইড্রোজেন ক্লোরাইড (HCl) — পোলার সমযোজী',
-      bplp: 'bp: ১ জোড়া · lp: ৩ জোড়া',
-      infoTitle: '🧪 হাইড্রোজেন ক্লোরাইডের পোলার বন্ধন',
-      infoDesc: 'হাইড্রোজেনের ১টি ও ক্লোরিনের ১টি ইলেকট্রন শেয়ার করে ১টি সমযোজী একক বন্ধন গঠন করে। ক্লোরিনের তড়িৎ ঋণাত্মকতা (৩.০) হাইড্রোজেনের (২.১) চেয়ে বেশি হওয়ায় শেয়ারকৃত ইলেকট্রনজোড় Cl-এর দিকে বেশি ঝুঁকে থাকে। ফলে H আংশিক ধনাত্মক (δ+) এবং Cl আংশিক ঋণাত্মক (δ-) হয়।',
-      table: [
-        ['বন্ধনজোড় (bp)', '১ জোড়া (H-Cl)'],
-        ['মুক্তজোড় (lp)', '৩ জোড়া (Cl এর উপর)'],
-        ['তড়িৎ ঋণাত্মকতা পার্থক্য', '৩.০ - ২.১ = ০.৯ (পোলার)'],
-        ['পোলারিটি', 'H(δ⁺) — Cl(δ⁻) ডাইপোল']
-      ]
-    }
-  };
-
-  function selectCovalentMol(mol) {
-    currentMol = mol;
-    document.querySelectorAll('.select-grid .select-item').forEach((item, idx) => {
-      const keys = ['H2O', 'CH4', 'O2', 'HCl'];
-      item.classList.toggle('active', keys[idx] === mol);
-    });
-
-    const d = molData[mol];
-    document.getElementById('covalent-molecule-title').textContent = d.title;
-    document.getElementById('covalent-bp-lp').textContent = d.bplp;
-    document.getElementById('cov-info-title').textContent = d.infoTitle;
-    document.getElementById('cov-info-desc').textContent = d.infoDesc;
-
-    const tbl = document.getElementById('cov-data-table');
-    tbl.innerHTML = '<tr><th>প্যারামিটার</th><th>মান</th></tr>' +
-      d.table.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-
-    renderCovalentMolecule();
-  }
-
-  function updateCovalentSharing(val) {
-    covalentSharingPct = val;
-    document.getElementById('covalent-share-pct').textContent = bn(val) + '%';
-    renderCovalentMolecule();
-  }
-
-  function toggleCovalentElectrons() {
-    covalentRotate = !covalentRotate;
-  }
-
-  function resetCovalent() {
-    covalentSharingPct = 100;
-    document.getElementById('covalent-slider').value = 100;
-    document.getElementById('covalent-share-pct').textContent = '১০০%';
-    renderCovalentMolecule();
-  }
-
-  function renderCovalentMolecule() {
-    const svg = document.getElementById('covalent-svg');
-    svg.innerHTML = '';
-    const p = covalentSharingPct / 100;
-
-    if (currentMol === 'H2O') {
-      renderWaterSVG(svg, p);
-    } else if (currentMol === 'CH4') {
-      renderMethaneSVG(svg, p);
-    } else if (currentMol === 'O2') {
-      renderOxygenSVG(svg, p);
-    } else if (currentMol === 'HCl') {
-      renderHClSVG(svg, p);
-    }
-  }
-
-  function renderWaterSVG(svg, p) {
-    // Central Oxygen at (300, 190)
-    const cx = 300, cy = 190;
-    const baseDist = 140;
-    const actualDist = baseDist - (45 * p);
-
-    // H1 at 145 deg, H2 at 35 deg (approx 104.5 deg separation)
-    const ang1 = 145 * Math.PI / 180;
-    const ang2 = 35 * Math.PI / 180;
-
-    const h1x = cx - Math.cos(ang1) * actualDist;
-    const h1y = cy + Math.sin(ang1) * actualDist;
-    const h2x = cx + Math.cos(ang2) * actualDist;
-    const h2y = cy + Math.sin(ang2) * actualDist;
-
-    // Shared overlap regions (ellipses)
-    if (p > 0.4) {
-      const o1 = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-      o1.setAttribute('cx', (cx + h1x) / 2);
-      o1.setAttribute('cy', (cy + h1y) / 2);
-      o1.setAttribute('rx', 28 * p);
-      o1.setAttribute('ry', 18 * p);
-      o1.setAttribute('fill', 'rgba(20, 184, 166, 0.25)');
-      o1.setAttribute('stroke', '#14b8a6');
-      o1.setAttribute('stroke-dasharray', '2,2');
-      svg.appendChild(o1);
-
-      const o2 = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-      o2.setAttribute('cx', (cx + h2x) / 2);
-      o2.setAttribute('cy', (cy + h2y) / 2);
-      o2.setAttribute('rx', 28 * p);
-      o2.setAttribute('ry', 18 * p);
-      o2.setAttribute('fill', 'rgba(20, 184, 166, 0.25)');
-      o2.setAttribute('stroke', '#14b8a6');
-      o2.setAttribute('stroke-dasharray', '2,2');
-      svg.appendChild(o2);
-    }
-
-    // Oxygen Valence Shell
-    const oShell = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    oShell.setAttribute('cx', cx); oShell.setAttribute('cy', cy);
-    oShell.setAttribute('r', '75');
-    oShell.setAttribute('fill', 'none'); oShell.setAttribute('stroke', '#fb923c');
-    oShell.setAttribute('stroke-width', '2');
-    svg.appendChild(oShell);
-
-    // Oxygen Nucleus
-    const oNuc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    oNuc.setAttribute('cx', cx); oNuc.setAttribute('cy', cy);
-    oNuc.setAttribute('r', '24');
-    oNuc.setAttribute('fill', '#ea580c');
-    svg.appendChild(oNuc);
-
-    const oText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    oText.setAttribute('x', cx); oText.setAttribute('y', cy + 5);
-    oText.setAttribute('fill', '#fff'); oText.setAttribute('font-weight', 'bold');
-    oText.setAttribute('text-anchor', 'middle');
-    oText.textContent = 'O (δ⁻)';
-    svg.appendChild(oText);
-
-    // 2 Lone Pairs on Oxygen (Top-left & Top-right)
-    drawLonePair(svg, cx - 25, cy - 68);
-    drawLonePair(svg, cx + 25, cy - 68);
-
-    // Hydrogen 1
-    renderHydrogen(svg, h1x, h1y, 'H₁ (δ⁺)');
-    // Hydrogen 2
-    renderHydrogen(svg, h2x, h2y, 'H₂ (δ⁺)');
-
-    // Shared electron pairs in bond
-    drawSharedPair(svg, (cx + h1x) / 2, (cy + h1y) / 2, 8);
-    drawSharedPair(svg, (cx + h2x) / 2, (cy + h2y) / 2, -8);
-
-    // Bond angle arc
-    const arc = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    arc.setAttribute('d', `M ${cx - 30} ${cy + 30} Q ${cx} ${cy + 45} ${cx + 30} ${cy + 30}`);
-    arc.setAttribute('stroke', '#94a3b8'); arc.setAttribute('stroke-width', '1.5'); arc.setAttribute('fill', 'none');
-    svg.appendChild(arc);
-
-    const angleTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    angleTxt.setAttribute('x', cx); angleTxt.setAttribute('y', cy + 62);
-    angleTxt.setAttribute('fill', '#facc15'); angleTxt.setAttribute('font-size', '12'); angleTxt.setAttribute('font-weight', 'bold');
-    angleTxt.setAttribute('text-anchor', 'middle');
-    angleTxt.textContent = '১০৪.৫°';
-    svg.appendChild(angleTxt);
-  }
-
-  function renderMethaneSVG(svg, p) {
-    const cx = 300, cy = 190;
-    const d = 135 - (40 * p);
-
-    // Carbon Shell
-    const cShell = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    cShell.setAttribute('cx', cx); cShell.setAttribute('cy', cy);
-    cShell.setAttribute('r', '70');
-    cShell.setAttribute('fill', 'none'); cShell.setAttribute('stroke', '#a855f7');
-    cShell.setAttribute('stroke-width', '2');
-    svg.appendChild(cShell);
-
-    // Carbon Nucleus
-    const cNuc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    cNuc.setAttribute('cx', cx); cNuc.setAttribute('cy', cy);
-    cNuc.setAttribute('r', '24');
-    cNuc.setAttribute('fill', '#7e22ce');
-    svg.appendChild(cNuc);
-
-    const cText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    cText.setAttribute('x', cx); cText.setAttribute('y', cy + 5);
-    cText.setAttribute('fill', '#fff'); cText.setAttribute('font-weight', 'bold');
-    cText.setAttribute('text-anchor', 'middle');
-    cText.textContent = 'C (6p)';
-    svg.appendChild(cText);
-
-    // 4 Hydrogens (Top, Bottom, Left, Right)
-    const coords = [
-      { x: cx, y: cy - d, label: 'H' },
-      { x: cx, y: cy + d, label: 'H' },
-      { x: cx - d, y: cy, label: 'H' },
-      { x: cx + d, y: cy, label: 'H' }
-    ];
-
-    coords.forEach(h => {
-      renderHydrogen(svg, h.x, h.y, h.label);
-      drawSharedPair(svg, (cx + h.x) / 2, (cy + h.y) / 2, 0);
-    });
-
-    const angleTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    angleTxt.setAttribute('x', cx + 60); angleTxt.setAttribute('y', cy - 50);
-    angleTxt.setAttribute('fill', '#facc15'); angleTxt.setAttribute('font-size', '12'); angleTxt.setAttribute('font-weight', 'bold');
-    angleTxt.textContent = '১০৯.৫° (চতুস্তলকীয়)';
-    svg.appendChild(angleTxt);
-  }
-
-  function renderOxygenSVG(svg, p) {
-    const o1x = 210 + (25 * (1 - p));
-    const o2x = 390 - (25 * (1 - p));
-    const cy = 190;
-
-    // O1
-    const s1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    s1.setAttribute('cx', o1x); s1.setAttribute('cy', cy); s1.setAttribute('r', '75');
-    s1.setAttribute('fill', 'none'); s1.setAttribute('stroke', '#fb923c'); s1.setAttribute('stroke-width', '2');
-    svg.appendChild(s1);
-
-    const n1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    n1.setAttribute('cx', o1x); n1.setAttribute('cy', cy); n1.setAttribute('r', '24');
-    n1.setAttribute('fill', '#ea580c');
-    svg.appendChild(n1);
-
-    const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t1.setAttribute('x', o1x); t1.setAttribute('y', cy + 5);
-    t1.setAttribute('fill', '#fff'); t1.setAttribute('font-weight', 'bold'); t1.setAttribute('text-anchor', 'middle');
-    t1.textContent = 'O₁';
-    svg.appendChild(t1);
-
-    // O2
-    const s2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    s2.setAttribute('cx', o2x); s2.setAttribute('cy', cy); s2.setAttribute('r', '75');
-    s2.setAttribute('fill', 'none'); s2.setAttribute('stroke', '#fb923c'); s2.setAttribute('stroke-width', '2');
-    svg.appendChild(s2);
-
-    const n2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    n2.setAttribute('cx', o2x); n2.setAttribute('cy', cy); n2.setAttribute('r', '24');
-    n2.setAttribute('fill', '#ea580c');
-    svg.appendChild(n2);
-
-    const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    t2.setAttribute('x', o2x); t2.setAttribute('y', cy + 5);
-    t2.setAttribute('fill', '#fff'); t2.setAttribute('font-weight', 'bold'); t2.setAttribute('text-anchor', 'middle');
-    t2.textContent = 'O₂';
-    svg.appendChild(t2);
-
-    // Lone pairs on O1 (2 pairs: left top, left bottom)
-    drawLonePair(svg, o1x - 70, cy - 25);
-    drawLonePair(svg, o1x - 70, cy + 25);
-
-    // Lone pairs on O2 (2 pairs: right top, right bottom)
-    drawLonePair(svg, o2x + 70, cy - 25);
-    drawLonePair(svg, o2x + 70, cy + 25);
-
-    // DOUBLE BOND: 2 pairs of shared electrons in the middle
-    const midX = (o1x + o2x) / 2;
-    drawSharedPair(svg, midX - 6, cy - 14, 0);
-    drawSharedPair(svg, midX + 6, cy + 14, 0);
-
-    const dubTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    dubTxt.setAttribute('x', midX); dubTxt.setAttribute('y', cy + 65);
-    dubTxt.setAttribute('fill', '#38bdf8'); dubTxt.setAttribute('font-size', '13'); dubTxt.setAttribute('font-weight', 'bold');
-    dubTxt.setAttribute('text-anchor', 'middle');
-    dubTxt.textContent = 'O = O (দ্বিবন্ধন, ৪টি e⁻ শেয়ার)';
-    svg.appendChild(dubTxt);
-  }
-
-  function renderHClSVG(svg, p) {
-    const hx = 210 + (20 * (1 - p));
-    const clx = 380 - (20 * (1 - p));
-    const cy = 190;
-
-    // Chlorine Shells (K, L, M)
-    const clM = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    clM.setAttribute('cx', clx); clM.setAttribute('cy', cy); clM.setAttribute('r', '85');
-    clM.setAttribute('fill', 'none'); clM.setAttribute('stroke', '#a3e635'); clM.setAttribute('stroke-width', '2');
-    svg.appendChild(clM);
-
-    const clNuc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    clNuc.setAttribute('cx', clx); clNuc.setAttribute('cy', cy); clNuc.setAttribute('r', '24');
-    clNuc.setAttribute('fill', '#65a30d');
-    svg.appendChild(clNuc);
-
-    const clTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    clTxt.setAttribute('x', clx); clTxt.setAttribute('y', cy + 5);
-    clTxt.setAttribute('fill', '#fff'); clTxt.setAttribute('font-weight', 'bold'); clTxt.setAttribute('text-anchor', 'middle');
-    clTxt.textContent = 'Cl (δ⁻)';
-    svg.appendChild(clTxt);
-
-    // 3 Lone pairs on Cl
-    drawLonePair(svg, clx, cy - 80);
-    drawLonePair(svg, clx + 80, cy);
-    drawLonePair(svg, clx, cy + 80);
-
-    // Hydrogen
-    renderHydrogen(svg, hx, cy, 'H (δ⁺)');
-
-    // Shared pair shifted towards Cl due to electronegativity (3.0 vs 2.1)
-    const bondX = (hx + clx) / 2 + 15;
-    drawSharedPair(svg, bondX, cy, 0);
-
-    const dipTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    dipTxt.setAttribute('x', (hx + clx) / 2); dipTxt.setAttribute('y', cy + 65);
-    dipTxt.setAttribute('fill', '#f43f5e'); dipTxt.setAttribute('font-size', '13'); dipTxt.setAttribute('font-weight', 'bold');
-    dipTxt.setAttribute('text-anchor', 'middle');
-    dipTxt.textContent = 'পোলার ডাইপোল: H(δ⁺) — Cl(δ⁻)';
-    svg.appendChild(dipTxt);
-  }
-
-  function renderHydrogen(svg, x, y, label) {
-    const hShell = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    hShell.setAttribute('cx', x); hShell.setAttribute('cy', y);
-    hShell.setAttribute('r', '38');
-    hShell.setAttribute('fill', 'none'); hShell.setAttribute('stroke', '#f43f5e');
-    hShell.setAttribute('stroke-width', '1.5');
-    svg.appendChild(hShell);
-
-    const hNuc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    hNuc.setAttribute('cx', x); hNuc.setAttribute('cy', y);
-    hNuc.setAttribute('r', '15');
-    hNuc.setAttribute('fill', '#e11d48');
-    svg.appendChild(hNuc);
-
-    const hTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    hTxt.setAttribute('x', x); hTxt.setAttribute('y', y + 4);
-    hTxt.setAttribute('fill', '#fff'); hTxt.setAttribute('font-size', '11'); hTxt.setAttribute('font-weight', 'bold');
-    hTxt.setAttribute('text-anchor', 'middle');
-    hTxt.textContent = label;
-    svg.appendChild(hTxt);
-  }
-
-  function drawLonePair(svg, x, y) {
-    const e1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    e1.setAttribute('cx', x - 5); e1.setAttribute('cy', y); e1.setAttribute('r', '4');
-    e1.setAttribute('fill', '#67e8f9'); svg.appendChild(e1);
-
-    const e2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    e2.setAttribute('cx', x + 5); e2.setAttribute('cy', y); e2.setAttribute('r', '4');
-    e2.setAttribute('fill', '#67e8f9'); svg.appendChild(e2);
-  }
-
-  function drawSharedPair(svg, x, y, offset) {
-    const e1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    e1.setAttribute('cx', x + offset); e1.setAttribute('cy', y - 7); e1.setAttribute('r', '4.5');
-    e1.setAttribute('fill', '#f43f5e'); svg.appendChild(e1);
-
-    const e2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    e2.setAttribute('cx', x - offset); e2.setAttribute('cy', y + 7); e2.setAttribute('r', '4.5');
-    e2.setAttribute('fill', '#38bdf8'); svg.appendChild(e2);
-  }
-
-
-  /* =========================================================================
-     MODULE 3: ELECTRICAL CONDUCTIVITY LAB ENGINE
-     ========================================================================= */
-  let isSwitchOn = false;
-  let currentElectrolyte = 'nacl-aq';
-  let ionAnimTimer = null;
-
-  const electrolytes = {
-    'nacl-aq': {
-      name: 'সোডিয়াম ক্লোরাইড জলীয় দ্রবণ (NaCl aq)',
-      bulb: 'ON_BRIGHT',
-      current: '৮৫.০ mA',
-      color: '#38bdf8',
-      desc: 'NaCl পানিতে সম্পূর্ণ বিয়োজিত হয়ে প্রচুর মুক্ত Na⁺ এবং Cl⁻ আয়ন তৈরি করে। এরা তীব্র গতিতে ক্যাথোডে ও অ্যানোডে গমন করে সর্বোচ্চ তড়িৎ প্রবাহ সৃষ্টি করে।',
-      table: [
-        ['বাল্বের অবস্থা', 'উজ্জ্বলভাবে জ্বলছে 💡'],
-        ['তড়িৎ প্রবাহ', '৮৫ mA (উচ্চ পরিবাহী)'],
-        ['সচল আয়ন', 'Na⁺ (ক্যাথোডে) ও Cl⁻ (অ্যানোডে)'],
-        ['তড়িৎ বিশ্লেষ্য শ্রেণি', 'তীব্র তড়িৎ বিশ্লেষ্য (Strong Electrolyte)']
-      ],
-      ions: [
-        { type: '+', label: 'Na⁺', color: '#38bdf8', speed: 1.5 },
-        { type: '-', label: 'Cl⁻', color: '#a3e635', speed: -1.5 }
-      ]
-    },
-    'nacl-solid': {
-      name: 'শুষ্ক সোডিয়াম ক্লোরাইড স্ফটিক (Solid NaCl)',
-      bulb: 'OFF',
-      current: '০.০ mA',
-      color: '#94a3b8',
-      desc: 'শুষ্ক কঠিন অবস্থায় Na⁺ ও Cl⁻ আয়নগুলো ত্রিমাত্রিক স্ফটিক জালিকায় দৃঢ়ভাবে আবদ্ধ থাকে। মুক্ত আয়ন না থাকায় কোনো তড়িৎ পরিবহন সম্ভব নয়।',
-      table: [
-        ['বাল্বের অবস্থা', 'সম্পূর্ণ নিভে আছে ❌'],
-        ['তড়িৎ প্রবাহ', '০.০ mA (অপরিবাহী)'],
-        ['মুক্ত আয়ন', 'অনুপস্থিত (জালিকায় আবদ্ধ)'],
-        ['সিদ্ধান্ত', 'কঠিন আয়নিক যৌগ বিদ্যুৎ পরিবহন করে না']
-      ],
-      ions: []
-    },
-    'sugar-aq': {
-      name: 'চিনির জলীয় দ্রবণ (Sugar aq: C₁₂H₂₂O₁₁)',
-      bulb: 'OFF',
-      current: '০.০ mA',
-      color: '#cbd5e1',
-      desc: 'চিনি একটি অপোলার/অ-আয়নিত সমযোজী যৌগ। পানিতে দ্রবীভূত হলেও এটি কোনো আয়নে বিশ্লিষ্ট হয় না, কেবল নিরপেক্ষ অণু হিসেবে ভেসে থাকে। তাই তড়িৎ অপরিবাহী।',
-      table: [
-        ['বাল্বের অবস্থা', 'সম্পূর্ণ নিভে আছে ❌'],
-        ['তড়িৎ প্রবাহ', '০.০ mA (অপরিবাহী)'],
-        ['দ্রবীভূত কণা', 'নিরপেক্ষ সুক্রোজ অণু'],
-        ['তড়িৎ বিশ্লেষ্য শ্রেণি', 'তড়িৎ অবিশ্লেষ্য (Non-electrolyte)']
-      ],
-      ions: [
-        { type: '0', label: 'C₁₂H₂₂O₁₁', color: '#94a3b8', speed: 0.2 }
-      ]
-    },
-    'pure-water': {
-      name: 'বিশুদ্ধ পাতিত পানি (Pure Distilled Water)',
-      bulb: 'OFF',
-      current: '০.০২ mA',
-      color: '#38bdf8',
-      desc: 'বিশুদ্ধ পানির স্বতঃআয়নন মাত্রা অত্যন্ত নগণ্য (10⁻⁷ M H⁺ ও OH⁻)। ফলে তড়িৎ প্রবাহ এতই কম যে সাধারণ বাল্ব জ্বালাতে পারে না।',
-      table: [
-        ['বাল্বের অবস্থা', 'নিভে আছে ❌'],
-        ['তড়িৎ প্রবাহ', '০.০২ mA (অতি সামান্য)'],
-        ['মুক্ত আয়ন', 'অতিক্ষুদ্র পরিমাণ H⁺ ও OH⁻'],
-        ['সিদ্ধান্ত', 'বিশুদ্ধ পানি কার্যত কুপরিবাহী']
-      ],
-      ions: []
-    },
-    'hcl-aq': {
-      name: 'লঘু হাইড্রোক্লোরিক অ্যাসিড (Dilute HCl aq)',
-      bulb: 'ON_BRIGHT',
-      current: '৯০.০ mA',
-      color: '#f43f5e',
-      desc: 'HCl একটি পোলার সমযোজী গ্যাস। কিন্তু পানিতে যুক্ত করলেই এটি সম্পূর্ণ আয়নিত হয়ে H₃O⁺ ও Cl⁻ আয়ন দেয়, যা প্রচণ্ড দ্রুততায় বিদ্যুৎ পরিবহন করে।',
-      table: [
-        ['বাল্বের অবস্থা', 'অত্যন্ত উজ্জ্বলভাবে জ্বলছে 💡'],
-        ['তড়িৎ প্রবাহ', '৯০ mA (সর্বোচ্চ)'],
-        ['সচল আয়ন', 'H⁺ (হাইড্রোনিয়াম) ও Cl⁻'],
-        ['তড়িৎ বিশ্লেষ্য শ্রেণি', 'তীব্র অ্যাসিড / তীব্র তড়িৎ বিশ্লেষ্য']
-      ],
-      ions: [
-        { type: '+', label: 'H⁺', color: '#f43f5e', speed: 2.0 },
-        { type: '-', label: 'Cl⁻', color: '#a3e635', speed: -1.6 }
-      ]
-    },
-    'cuso4-aq': {
-      name: 'কপার সালফেট জলীয় দ্রবণ (CuSO₄ aq)',
-      bulb: 'ON_BRIGHT',
-      current: '৭৫.০ mA',
-      color: '#0284c7',
-      desc: 'CuSO₄ পানিতে দ্রবীভূত হয়ে Cu²⁺ এবং SO₄²⁻ আয়নে বিভক্ত হয়। Cu²⁺ ক্যাথোডে গিয়ে ইলেকট্রন গ্রহণ করে তামা হিসেবে জমা হতে থাকে। বাল্ব উজ্জ্বলভাবে জ্বলে।',
-      table: [
-        ['বাল্বের অবস্থা', 'উজ্জ্বলভাবে জ্বলছে 💡'],
-        ['তড়িৎ প্রবাহ', '৭৫ mA (উচ্চ পরিবাহী)'],
-        ['সচল আয়ন', 'Cu²⁺ ও SO₄²⁻'],
-        ['তড়িৎ বিশ্লেষ্য শ্রেণি', 'তীব্র লবণ তড়িৎ বিশ্লেষ্য']
-      ],
-      ions: [
-        { type: '+', label: 'Cu²⁺', color: '#38bdf8', speed: 1.3 },
-        { type: '-', label: 'SO₄²⁻', color: '#f59e0b', speed: -1.3 }
-      ]
-    }
-  };
-
-  function selectElectrolyte(key) {
-    currentElectrolyte = key;
-    document.querySelectorAll('#panel-conduct .select-grid .select-item').forEach((item, idx) => {
-      const keys = ['nacl-aq', 'nacl-solid', 'sugar-aq', 'pure-water', 'hcl-aq', 'cuso4-aq'];
-      item.classList.toggle('active', keys[idx] === key);
-    });
-
-    const el = electrolytes[key];
-    document.getElementById('cond-info-title').textContent = el.name;
-    document.getElementById('cond-info-desc').textContent = el.desc;
-    document.getElementById('beaker-liquid-name').textContent = el.name;
-
-    const tbl = document.getElementById('cond-data-table');
-    tbl.innerHTML = '<tr><th>প্যারামিটার</th><th>পর্যবেক্ষণ</th></tr>' +
-      el.table.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-
-    updateConductivityScene();
-  }
-
-  function toggleCircuitSwitch() {
-    isSwitchOn = !isSwitchOn;
-    const btn = document.getElementById('toggle-switch-btn');
-    const lever = document.getElementById('switch-lever');
-
-    if (isSwitchOn) {
-      btn.textContent = '❌ সুইচ অফ করো (Switch OFF)';
-      btn.classList.add('btn-secondary');
-      lever.setAttribute('x2', '40');
-      lever.setAttribute('y2', '0'); // closed contact
-    } else {
-      btn.textContent = '⚡ সুইচ অন করো (Switch ON)';
-      btn.classList.remove('btn-secondary');
-      lever.setAttribute('x2', '35');
-      lever.setAttribute('y2', '-22'); // open contact
-    }
-
-    updateConductivityScene();
-  }
-
-  function updateConductivityScene() {
-    const el = electrolytes[currentElectrolyte];
-    const bulbGlass = document.getElementById('bulb-glass');
-    const bulbFilament = document.getElementById('bulb-filament');
-    const bulbHalo = document.getElementById('bulb-halo-circle');
-    const currentArrows = document.getElementById('current-arrows');
-
-    const statusHud = document.getElementById('conduct-status-hud');
-    const curHud = document.getElementById('conduct-current-hud');
-
-    if (isSwitchOn && el.bulb === 'ON_BRIGHT') {
-      bulbGlass.setAttribute('fill', '#fef08a');
-      bulbFilament.setAttribute('stroke', '#ea580c');
-      bulbHalo.style.opacity = '1';
-      currentArrows.style.opacity = '1';
-      statusHud.textContent = 'সার্কিট: পূর্ণ (তড়িৎ সঞ্চালন চলছে)';
-      curHud.textContent = 'তড়িৎ প্রবাহ: ' + el.current;
-      startIonDrift(true);
-    } else {
-      bulbGlass.setAttribute('fill', '#334155');
-      bulbFilament.setAttribute('stroke', '#facc15');
-      bulbHalo.style.opacity = '0';
-      currentArrows.style.opacity = '0';
-      statusHud.textContent = isSwitchOn ? 'সার্কিট: অসম্পূর্ণ (আয়নহীন / অপরিবাহী দ্রবণ)' : 'সার্কিট: খোলা (সুইচ বন্ধ)';
-      curHud.textContent = 'তড়িৎ প্রবাহ: ০.০ mA';
-      startIonDrift(false);
-    }
-  }
-
-  let ionParticles = [];
-  function initIonParticles() {
-    const el = electrolytes[currentElectrolyte];
-    ionParticles = [];
-    const g = document.getElementById('solution-ions-layer');
-    g.innerHTML = '';
-
-    if (currentElectrolyte === 'nacl-solid') {
-      // Draw fixed crystal lattice in beaker
-      for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 5; c++) {
-          const isNa = (r + c) % 2 === 0;
-          const x = 70 + c * 25;
-          const y = 80 + r * 22;
-          const circ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          circ.setAttribute('cx', x); circ.setAttribute('cy', y);
-          circ.setAttribute('r', isNa ? '6' : '9');
-          circ.setAttribute('fill', isNa ? '#38bdf8' : '#a3e635');
-          g.appendChild(circ);
-        }
-      }
-      return;
-    }
-
-    if (!el.ions || el.ions.length === 0) return;
-
-    for (let i = 0; i < 18; i++) {
-      const typeObj = el.ions[i % el.ions.length];
-      ionParticles.push({
-        x: 60 + Math.random() * 120,
-        y: 65 + Math.random() * 95,
-        type: typeObj.type,
-        label: typeObj.label,
-        color: typeObj.color,
-        speed: typeObj.speed
-      });
-    }
-  }
-
-  function startIonDrift(active) {
-    initIonParticles();
-    cancelAnimationFrame(ionAnimTimer);
-    if (!active || ionParticles.length === 0) return;
-
-    const g = document.getElementById('solution-ions-layer');
-
-    function animateIons() {
-      g.innerHTML = '';
-      ionParticles.forEach(p => {
-        // Cations (+) move towards Cathode at x=40
-        // Anions (-) move towards Anode at x=180
-        if (p.type === '+') {
-          p.x -= 0.6;
-          if (p.x < 55) p.x = 165;
-        } else if (p.type === '-') {
-          p.x += 0.6;
-          if (p.x > 175) p.x = 65;
-        } else {
-          p.x += (Math.random() - 0.5) * 0.8;
-          p.y += (Math.random() - 0.5) * 0.8;
-        }
-
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', p.x); circle.setAttribute('cy', p.y);
-        circle.setAttribute('r', '7');
-        circle.setAttribute('fill', p.color);
-        g.appendChild(circle);
-
-        const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        txt.setAttribute('x', p.x); txt.setAttribute('y', p.y + 3);
-        txt.setAttribute('fill', '#090d16');
-        txt.setAttribute('font-size', '8');
-        txt.setAttribute('font-weight', '900');
-        txt.setAttribute('text-anchor', 'middle');
-        txt.textContent = p.label;
-        g.appendChild(txt);
-      });
-
-      ionAnimTimer = requestAnimationFrame(animateIons);
-    }
-    animateIons();
-  }
-
-
-  /* =========================================================================
-     MODULE 4: METALLIC BONDING & ELECTRON SEA (CANVAS ENGINE)
-     ========================================================================= */
-  let metalCanvas, metalCtx;
-  let metalVoltage = 0;
-  let metalTemp = 25;
-  let metalCores = [];
-  let seaElectrons = [];
-  let metalAnimRunning = false;
-  let hammerDisplacement = 0;
-
-  function initMetalData() {
-    metalCanvas = document.getElementById('metal-canvas');
-    metalCtx = metalCanvas.getContext('2d');
-
-    // Create 4x8 lattice of metallic cations (Fe2+ / Cu2+ cores)
-    metalCores = [];
-    const rows = 4, cols = 8;
-    const startX = 65, startY = 70;
-    const gapX = 65, gapY = 65;
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        metalCores.push({
-          origX: startX + c * gapX,
-          origY: startY + r * gapY,
-          x: startX + c * gapX,
-          y: startY + r * gapY,
-          r: 18,
-          row: r
-        });
-      }
-    }
-
-    // Create 160 delocalized electrons in the sea
-    seaElectrons = [];
-    for (let i = 0; i < 160; i++) {
-      seaElectrons.push({
-        x: Math.random() * 580,
-        y: Math.random() * 380,
-        vx: (Math.random() - 0.5) * 2,
-        vy: (Math.random() - 0.5) * 2
-      });
-    }
-  }
-
-  function startMetalCanvas() {
-    if (!metalCanvas) initMetalData();
-    if (!metalAnimRunning) {
-      metalAnimRunning = true;
-      requestAnimationFrame(loopMetal);
-    }
-  }
-
-  function setMetalVoltage(val) {
-    metalVoltage = parseFloat(val);
-    document.getElementById('metal-volt-label').textContent = bn(val) + ' V';
-    const hud = document.getElementById('metal-voltage-hud');
-    if (val > 0) {
-      hud.textContent = `তড়িৎ বিভব: +${bn(val)} V · ইলেকট্রন সমুদ্র বামে/ডানে ধাবিত`;
-    } else if (val < 0) {
-      hud.textContent = `তড়িৎ বিভব: ${bn(val)} V · বিপরীত দিকে প্রবাহ`;
-    } else {
-      hud.textContent = 'তড়িৎ বিভব: ০ V · নিরপেক্ষ এলোমেলো সঞ্চরণ';
-    }
-  }
-
-  function setMetalTemp(val) {
-    metalTemp = parseInt(val);
-    document.getElementById('metal-temp-label').textContent = bn(val) + '°C';
-    document.getElementById('metal-temp-hud').textContent = 'তাপমাত্রা: ' + bn(val) + '°C';
-  }
-
-  function strikeHammer() {
-    // Shift the top 2 rows to demonstrate malleability without bond breakage
-    hammerDisplacement = 35;
-    setTimeout(() => {
-      hammerDisplacement = 0;
-    }, 2500);
-  }
-
-  function resetMetal() {
-    metalVoltage = 0;
-    metalTemp = 25;
-    hammerDisplacement = 0;
-    document.getElementById('metal-volt-slider').value = 0;
-    document.getElementById('metal-temp-slider').value = 25;
-    setMetalVoltage(0);
-    setMetalTemp(25);
-  }
-
-  function loopMetal() {
-    if (!metalAnimRunning) return;
-    metalCtx.clearRect(0, 0, metalCanvas.width, metalCanvas.height);
-
-    // Thermal agitation factor
-    const thermalSpeed = 0.8 + (metalTemp - 25) / 100 * 1.8;
-    // Voltage drift factor
-    const driftX = (metalVoltage / 10) * 2.5;
-
-    // Draw Electron Sea Glow
-    const grad = metalCtx.createRadialGradient(290, 190, 40, 290, 190, 260);
-    grad.addColorStop(0, 'rgba(14, 165, 233, 0.12)');
-    grad.addColorStop(1, 'rgba(14, 165, 233, 0.02)');
-    metalCtx.fillStyle = grad;
-    metalCtx.fillRect(0, 0, metalCanvas.width, metalCanvas.height);
-
-    // Update and draw delocalized electrons
-    metalCtx.fillStyle = '#67e8f9';
-    seaElectrons.forEach(e => {
-      e.x += e.vx * thermalSpeed + driftX;
-      e.y += e.vy * thermalSpeed;
-
-      // Wrap-around edges
-      if (e.x < 0) e.x = metalCanvas.width;
-      if (e.x > metalCanvas.width) e.x = 0;
-      if (e.y < 0) e.y = metalCanvas.height;
-      if (e.y > metalCanvas.height) e.y = 0;
-
-      metalCtx.beginPath();
-      metalCtx.arc(e.x, e.y, 2.5, 0, Math.PI * 2);
-      metalCtx.fill();
-    });
-
-    // Draw Metallic Cations (Positive cores: Cu²⁺ / Fe²⁺)
-    metalCores.forEach(core => {
-      // Displace upper rows if hammer struck
-      const targetX = (core.row < 2 && hammerDisplacement > 0) ? core.origX + hammerDisplacement : core.origX;
-      core.x += (targetX - core.x) * 0.1;
-
-      // Core Outer Glow
-      metalCtx.beginPath();
-      metalCtx.arc(core.x, core.y, core.r, 0, Math.PI * 2);
-      metalCtx.fillStyle = '#b45309';
-      metalCtx.fill();
-      metalCtx.lineWidth = 2;
-      metalCtx.strokeStyle = '#fef08a';
-      metalCtx.stroke();
-
-      // Plus symbol
-      metalCtx.fillStyle = '#fff';
-      metalCtx.font = 'bold 11px system-ui';
-      metalCtx.textAlign = 'center';
-      metalCtx.textBaseline = 'middle';
-      metalCtx.fillText('M⁺', core.x, core.y);
-    });
-
-    // Overlay Voltage Arrows if active
-    if (Math.abs(metalVoltage) > 0.5) {
-      metalCtx.fillStyle = 'rgba(254, 240, 138, 0.85)';
-      metalCtx.font = 'bold 13px system-ui';
-      metalCtx.textAlign = 'center';
-      const dir = metalVoltage > 0 ? '▶ ইলেকট্রন প্রবাহ (ডানমুখী) ▶' : '◀ ইলেকট্রন প্রবাহ (বামমুখী) ◀';
-      metalCtx.fillText(dir, 290, 25);
-    }
-
-    requestAnimationFrame(loopMetal);
-  }
-
-  // Initial load
-  updateIonicTransfer(0);
-  renderCovalentMolecule();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'একটি পরমাণুর বিন্যাস 2, 8, 2। স্থিতিশীল হতে এটি সাধারণত কী করে?', opts: ['2টি ইলেকট্রন ছাড়ে', '2টি ইলেকট্রন নেয়', '6টি ইলেকট্রন নেয়', '2 জোড়া ইলেকট্রন শেয়ার করে'], a: 0, why: 'এটি ম্যাগনেসিয়াম। 6টি নেওয়ার চেয়ে 2টি ছাড়া সহজ; তাতে নিয়নের বিন্যাস (2, 8) পাওয়া যায় এবং Mg²⁺ তৈরি হয়।' },
+  { q: 'CaO গঠনে Ca²⁺ ও O²⁻ কোন কোন গ্যাসের বিন্যাস পায়?', opts: ['Ca²⁺ আর্গন, O²⁻ নিয়ন', 'দুটিই নিয়ন', 'দুটিই আর্গন', 'Ca²⁺ নিয়ন, O²⁻ আর্গন'], a: 0, why: 'Ca²⁺ = 2, 8, 8 অর্থাৎ আর্গন; O²⁻ = 2, 8 অর্থাৎ নিয়ন।' },
+  { q: 'কোনটি বিদ্যুৎ পরিবহন করে না?', opts: ['কঠিন NaCl', 'গলিত NaCl', 'NaCl-এর জলীয় দ্রবণ', 'তামার তার'], a: 0, why: 'কঠিন NaCl-এ আয়ন কেলাসে আটকে থাকে, মুক্ত ইলেকট্রনও নেই। বাকি তিনটিতে আধান চলতে পারে।' },
+  { q: 'N₂ অণুতে দুটি পরমাণু মোট কয়টি ইলেকট্রন শেয়ার করে?', opts: ['3টি', '6টি', '2টি', '10টি'], a: 1, why: 'প্রতিটি N-এর 3টি ইলেকট্রন কম, তাই 3 জোড়া অর্থাৎ 6টি ইলেকট্রন শেয়ার হয়। এটি ত্রিবন্ধন।' },
+  { q: 'আয়োডিন গরম করলে সহজে গ্যাস হয়ে যায়। তখন আসলে কী কাটিয়ে ওঠা হয়?', opts: ['অণুর ভেতরের I–I বন্ধন', 'অণুগুলোর মধ্যকার দুর্বল আকর্ষণ', 'আয়নিক আকর্ষণ', 'ধাতব বন্ধন'], a: 1, why: 'গ্যাসেও I₂ অণু আস্ত থাকে। শুধু অণুগুলোর মধ্যকার ভ্যান্ডারওয়ালস আকর্ষণ কাটে।' },
+  { q: 'হাতুড়ির আঘাতে তামা ভাঙে না কেন?', opts: ['তামায় কোনো আধান নেই', 'তামার শাঁস নড়তে পারে না', 'সঞ্চরণশীল ইলেকট্রন সরে যাওয়া স্তরকেও ধরে রাখে', 'তামার পরমাণু ইলেকট্রন শেয়ার করে অণু গঠন করে'], a: 2, why: 'স্তর সরলেও চারপাশে ইলেকট্রন সাগর থাকে, তাই শাঁসগুলোর মধ্যে আকর্ষণ অটুট থাকে।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+const byId = id => document.getElementById(id), TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), rr = (a, b) => a + Math.random() * (b - a);
+const seg = (id, fn) => { const bs = [...byId(id).children]; const set = v => bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v))); bs.forEach(b => b.onclick = () => { set(b.dataset.v); fn(b.dataset.v); kick(); }); return set; };
+const say = (id, html, cls) => { const e = byId(id); e.innerHTML = html; e.className = 'note' + (cls ? ' ' + cls : ''); };
+
+/* ---------- drawing kit: every canvas is 360 units wide ---------- */
+const FONT = "'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif";
+function stage(id, H) {
+  const cv = byId(id), c = cv.getContext('2d'), s = { cv, c, H, k: 1 };
+  s.begin = () => { const w = cv.clientWidth || 343, k = w / 360 * Math.min(3, devicePixelRatio || 1), pw = Math.round(360 * k), ph = Math.round(s.H * k);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; } s.k = k; c.setTransform(k, 0, 0, k, 0, 0); c.globalAlpha = 1;
+    const g = c.createLinearGradient(0, 0, 0, s.H); g.addColorStop(0, '#f3f9fb'); g.addColorStop(1, '#e2eef0'); c.fillStyle = g; c.fillRect(0, 0, 360, s.H); };
+  s.pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * 360 / r.width, (e.clientY - r.top) * 360 / r.width]; };
+  return s;
+}
+// [highlight, body, shade, contour]
+const PAL = {
+  own: ['#e9f3ff', '#4a90e0', '#1f56a0', '#1b4a8a'], oth: ['#fff0dc', '#f09a3e', '#b05a10', '#94490b'], nuc: ['#ffe1d8', '#e8604a', '#a62c1e', '#8c2417'],
+  Na: ['#efe4ff', '#a581dc', '#61409d', '#50348a'], Mg: ['#dff5ee', '#5fb59d', '#257562', '#1f6353'], Ca: ['#eef0e2', '#a9b07a', '#646b3a', '#575e31'], Cl: ['#e6f9da', '#72c24f', '#33812a', '#2c6e24'],
+  O: ['#ffdcd6', '#e2483a', '#9c1f16', '#871a12'], N: ['#dfe6ff', '#5672e0', '#27409f', '#213686'], C: ['#c9cfd2', '#5b666b', '#262d30', '#20272a'], H: ['#ffffff', '#eef3f4', '#a9b8bd', '#7f9298'],
+  I: ['#eddcf2', '#8d57a3', '#4c2360', '#401c52'], Cu: ['#ffe9d2', '#df9156', '#97501f', '#7f421a'], hot: ['#fff0c2', '#f4763a', '#b8280f', '#93200c'], ghost: ['#ffffff', '#dfe9ea', '#b9cbce', '#9db3b7'],
+};
+const cache = {};
+function ball(s, x, y, r, k, a = 1) {
+  const c = s.c, key = k + '|' + r.toFixed(1) + '|' + s.k.toFixed(2); let im = cache[key];
+  if (!im) { const [h, b, d, e] = PAL[k], q = s.k, R = r * q, m = 3; im = cache[key] = document.createElement('canvas'); im.width = im.height = Math.ceil(2 * R + 2 * m); const g = im.getContext('2d'), o = im.width / 2;
+    const gr = g.createRadialGradient(o - R * .36, o - R * .4, R * .04, o - R * .1, o - R * .12, R * 1.12); gr.addColorStop(0, h); gr.addColorStop(.42, b); gr.addColorStop(1, d);
+    g.beginPath(); g.arc(o, o, R - q * .5, 0, TAU); g.fillStyle = gr; g.fill(); g.lineWidth = Math.min(1.5, .35 + r * .06) * q; g.strokeStyle = e; g.stroke();
+    if (r > 9) { g.beginPath(); g.ellipse(o - R * .36, o - R * .44, R * .26, R * .15, -.7, 0, TAU); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); } }
+  const o = im.width / 2 / s.k; c.globalAlpha = a; c.drawImage(im, x - o, y - o, 2 * o, 2 * o); c.globalAlpha = 1;
+}
+function txt(s, t, x, y, o = {}) { const c = s.c; c.font = `${o.b ? 700 : 500} ${o.z || 13}px ${FONT}`; c.textAlign = o.a || 'center'; c.textBaseline = 'middle'; if (!o.bare) { c.lineJoin = 'round'; c.lineWidth = 3.5; c.strokeStyle = 'rgba(243,249,250,.92)'; c.strokeText(t, x, y); } c.fillStyle = o.f || '#12302c'; c.fillText(t, x, y); }
+function ring(s, x, y, r, a = 1, dash) { const c = s.c; c.globalAlpha = a; c.beginPath(); c.arc(x, y, r, 0, TAU); c.setLineDash(dash || []); c.lineWidth = 3.4; c.strokeStyle = '#c3d9da'; c.stroke(); c.lineWidth = 1.3; c.strokeStyle = '#7fa5a8'; c.stroke(); c.setLineDash([]); c.globalAlpha = 1; }
+function halo(s, x, y, r, col, a = 1) { const c = s.c, g = c.createRadialGradient(x, y, r * .1, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.globalAlpha = 1; }
+function arrow(s, x0, y0, x1, y1, col, w = 2.4) { const c = s.c, a = Math.atan2(y1 - y0, x1 - x0); c.strokeStyle = c.fillStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - Math.cos(a) * 5, y1 - Math.sin(a) * 5); c.stroke(); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - 10 * Math.cos(a - .45), y1 - 10 * Math.sin(a - .45)); c.lineTo(x1 - 10 * Math.cos(a + .45), y1 - 10 * Math.sin(a + .45)); c.closePath(); c.fill(); }
+function path(s, pts, col, w) { const c = s.c; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.stroke(); }
+const wire = (s, pts) => { path(s, pts, '#7a3f1c', 4.2); path(s, pts, '#d98d55', 2.2); };
+function rrect(s, x, y, w, h, r) { const c = s.c; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+function minus(s, x, y, r) { path(s, [[x - r * .5, y], [x + r * .5, y]], '#fff', 1.4); }
+const elec = (s, x, y, k = 'own', r = 5.6, a = 1) => { ball(s, x, y, r, k, a); if (a > .5) minus(s, x, y, r); };
+function bulb(s, x, y, on) {
+  const c = s.c; if (on > .02) halo(s, x, y - 8, 46, 'rgba(255,214,79,.85)', on);
+  c.beginPath(); c.moveTo(x - 7, y + 10); c.bezierCurveTo(x - 7, y + 3, x - 15, y + 1, x - 15, y - 9); c.arc(x, y - 9, 15, Math.PI, 0); c.bezierCurveTo(x + 15, y + 1, x + 7, y + 3, x + 7, y + 10); c.closePath();
+  const g = c.createRadialGradient(x - 5, y - 15, 2, x, y - 8, 18); g.addColorStop(0, '#fff'); g.addColorStop(1, on > .5 ? '#ffd64f' : '#d3e2e6'); c.fillStyle = g; c.fill(); c.strokeStyle = on > .5 ? '#b8860b' : '#6f8d95'; c.lineWidth = 1.6; c.stroke();
+  path(s, [[x - 4, y + 9], [x - 5, y - 6], [x - 2, y - 10], [x, y - 6], [x + 2, y - 10], [x + 5, y - 6], [x + 4, y + 9]], on > .5 ? '#d9480f' : '#8a6a52', 1.3);
+  const m = c.createLinearGradient(x - 8, 0, x + 8, 0); m.addColorStop(0, '#e6eaec'); m.addColorStop(.5, '#a8b3b8'); m.addColorStop(1, '#5f6c72'); c.fillStyle = m; rrect(s, x - 8, y + 10, 16, 11, 2); c.fill(); c.strokeStyle = '#4d595e'; c.lineWidth = 1; c.stroke(); path(s, [[x - 8, y + 14], [x + 8, y + 13]], '#5f6c72', 1); path(s, [[x - 8, y + 18], [x + 8, y + 17]], '#5f6c72', 1);
+}
+function battery(s, x, y, flip) { // 58 wide, minus on the left unless flipped
+  const c = s.c, d = flip ? -1 : 1; c.save(); c.translate(x, y); c.scale(d, 1); const g = c.createLinearGradient(0, -12, 0, 12); g.addColorStop(0, '#6aa79f'); g.addColorStop(.3, '#2f7c73'); g.addColorStop(1, '#0d4a44'); c.fillStyle = g; rrect(s, -29, -12, 38, 24, 4); c.fill();
+  const h = c.createLinearGradient(0, -12, 0, 12); h.addColorStop(0, '#ffe0b0'); h.addColorStop(.3, '#e39a3b'); h.addColorStop(1, '#8f530f'); c.fillStyle = h; rrect(s, 7, -12, 20, 24, 4); c.fill(); c.fillStyle = '#c5ced1'; rrect(s, 27, -5, 4, 10, 1); c.fill(); c.strokeStyle = '#38494b'; c.lineWidth = 1.2; rrect(s, -29, -12, 56, 24, 4); c.stroke(); c.restore();
+  txt(s, '−', x - 17 * d, y + .5, { bare: 1, b: 1, z: 17, f: '#fff' }); txt(s, '+', x + 17 * d, y + .5, { bare: 1, b: 1, z: 16, f: '#fff' });
+}
+const SUP = { 1: '', 2: '²', 3: '³' };
+
+/* ---------- 1. octet ---------- */
+const EL = { // shells, name, noble gas reached by [giving, gaining]
+  H: [[1], 'হাইড্রোজেন', 0, 'He'], Li: [[2, 1], 'লিথিয়াম', 'He', 'Ne'], C: [[2, 4], 'কার্বন', 'He', 'Ne'], N: [[2, 5], 'নাইট্রোজেন', 'He', 'Ne'], O: [[2, 6], 'অক্সিজেন', 'He', 'Ne'], F: [[2, 7], 'ফ্লোরিন', 'He', 'Ne'],
+  Na: [[2, 8, 1], 'সোডিয়াম', 'Ne', 'Ar'], Mg: [[2, 8, 2], 'ম্যাগনেসিয়াম', 'Ne', 'Ar'], Al: [[2, 8, 3], 'অ্যালুমিনিয়াম', 'Ne', 'Ar'], S: [[2, 8, 6], 'সালফার', 'Ne', 'Ar'], Cl: [[2, 8, 7], 'ক্লোরিন', 'Ne', 'Ar'], Ca: [[2, 8, 8, 2], 'ক্যালসিয়াম', 'Ar', 'Kr'] };
+const NG = { He: 'হিলিয়াম', Ne: 'নিয়ন', Ar: 'আর্গন' }, NGS = { He: [2], Ne: [2, 8], Ar: [2, 8, 8] };
+const METAL = { Li: 1, Na: 1, Mg: 1, Al: 1, Ca: 1 }, HMOL = { H: 'H₂', C: 'CH₄', N: 'NH₃', O: 'H₂O', F: 'HF', S: 'H₂S', Cl: 'HCl' };
+const RAD = [[46], [30, 62], [25, 48, 74], [23, 42, 64, 88]], SITE = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
+// each outer electron gets a site (0..3) and a slot in the pair; metals keep theirs together
+function sites(v, metal, duet) { const o = []; if (duet) { for (let i = 0; i < v; i++) o.push([0, i]); return o; } if (metal && v === 2) return [[0, 0], [0, 1]]; for (let i = 0; i < v; i++) o.push(i < 4 ? [i, 0] : [7 - i, 1]); return o; }
+const O = { s: stage('cvO', 274), el: 'Na', act: '', n: 0, p: 0, c: 0, done: {} };
+const outer = () => { const z = EL[O.el][0]; return z[z.length - 1]; };
+const onRing = (x, y, r, site, slot, solo, wob = 0) => { const a = SITE[site] + (solo ? 0 : (slot ? 1 : -1) * 6.6 / r) + wob; return [x + r * Math.cos(a), y + r * Math.sin(a)]; };
+function innerShells(s, x, y, sh, R, wob) { sh.forEach((n, i) => { ring(s, x, y, R[i]); if (i === 0 && n === 2) [1, 3].forEach(k => { const p = onRing(x, y, R[0], k, 0, 1, wob); elec(s, p[0], p[1]); }); else sites(n).forEach(([a, b]) => { const p = onRing(x, y, R[i], a, b, 0, wob * .6); elec(s, p[0], p[1]); }); }); }
+function drawO(dt) {
+  const s = O.s, c = s.c; O.c += dt; if (O.n && O.p < 1) O.p = Math.min(1, O.p + (reduced ? 1 : dt / 1.3)); s.begin();
+  const [sh, name] = EL[O.el], v = outer(), R = RAD[sh.length - 1], Ro = R[sh.length - 1], x = 138, y = 138, p = ease(O.p), wob = reduced ? 0 : Math.sin(O.c * 1.1) * .05, duet = O.el === 'H', me = !!METAL[O.el];
+  halo(s, x, y, Ro + 26, 'rgba(120,190,200,.35)');
+  const st = sites(v, me, duet), solo = k => st.filter(q => q[0] === k).length === 1, gone = O.act === 'give' ? O.n : 0;
+  const lost = gone >= v && O.act === 'give';
+  innerShells(s, x, y, sh.slice(0, -1), R, wob); ring(s, x, y, Ro, lost ? 1 - p * .65 : 1, lost && p > .5 ? [5, 6] : null);
+  const sharing = O.act === 'share', used = [];
+  if (sharing) { const order = [0, 1, 2, 3].sort((a, b) => (solo(b) ? 1 : 0) - (solo(a) ? 1 : 0)); for (let i = 0; i < O.n; i++) used.push(order[i]); }
+  const RH = 27; used.forEach(k => { const a = SITE[k], d = mix(Ro + 80, Ro + RH - 7, p), hx = x + d * Math.cos(a), hy = y + d * Math.sin(a); c.globalAlpha = p; halo(s, hx, hy, RH + 12, 'rgba(240,170,90,.3)', p); ring(s, hx, hy, RH, p); ball(s, hx, hy, 11.5, 'nuc', p); if (p > .4) txt(s, 'H', hx, hy, { bare: 1, b: 1, z: 13, f: '#fff' });
+    const q = 6.4, m = Ro - 3.5, bx = x + m * Math.cos(a) - q * Math.sin(a), by = y + m * Math.sin(a) + q * Math.cos(a); elec(s, bx, by, 'oth', 5.6, p); });
+  st.forEach(([k, b], i) => { let [ex, ey] = onRing(x, y, Ro, k, b, solo(k), used.includes(k) || O.act === 'take' ? 0 : wob); let al = 1;
+    if (used.includes(k) && solo(k)) { const a = SITE[k], m = Ro - 3.5; ex = mix(ex, x + m * Math.cos(a) + 6.4 * Math.sin(a), p); ey = mix(ey, y + m * Math.sin(a) - 6.4 * Math.cos(a), p); }
+    if (O.act === 'take' && solo(k) && (k < O.n)) { const q = onRing(x, y, Ro, k, 0, 0); ex = mix(ex, q[0], p); ey = mix(ey, q[1], p); }
+    if (i >= v - gone) { const t = clamp(p * 1.35 - (v - 1 - i) * .12, 0, 1); ex = mix(ex, 300 + (v - 1 - i) * 17 - 14, t); ey = mix(ey, 206, t) - Math.sin(t * Math.PI) * 26; }
+    elec(s, ex, ey, 'own', 5.6, al); });
+  if (O.act === 'take') for (let i = 0; i < O.n; i++) { const open = duet ? [0] : [0, 1, 2, 3].filter(k => solo(k)); const k = i < open.length ? open[i] : (i + v) % 4, q = i < open.length ? onRing(x, y, Ro, k, 1, 0) : [x + (Ro + 14) * Math.cos(SITE[k] + .3 + i * .3), y + (Ro + 14) * Math.sin(SITE[k] + .3 + i * .3)], t = clamp(p * 1.3 - i * .1, 0, 1); elec(s, mix(330, q[0], t), mix(206 + i * 14, q[1], t) - Math.sin(t * Math.PI) * 30, 'oth', 5.6, Math.min(1, t * 4)); }
+  ball(s, x, y, 15, 'nuc'); txt(s, O.el, x, y + .5, { bare: 1, b: 1, z: 14, f: '#fff' });
+  txt(s, name, 12, 18, { a: 'left', b: 1, z: 16 });
+  const now = O.act === 'give' ? v - O.n : v + O.n, fin = O.p > .75 && O.n;
+  // right column: electron arrangement and target
+  txt(s, 'সর্বশেষ স্তরে', 306, 20, { z: 13, f: '#4b635f' }); txt(s, (fin ? (now > 0 ? now : sh.length > 1 ? sh[sh.length - 2] : 0) : v) + 'টি', 306, 42, { b: 1, z: 20, f: '#115e59' });
+  const ok = fin && verdict().ok, ng = ok && verdict().ng;
+  if (ok) { const S = NGS[ng], rr2 = [[20], [12, 26], [10, 20, 32]][S.length - 1]; S.forEach((n, i) => { ring(s, 306, 104, rr2[i]); for (let j = 0; j < n; j++) { const a = j / n * TAU - Math.PI / 2; ball(s, 306 + rr2[i] * Math.cos(a), 104 + rr2[i] * Math.sin(a), 2.8, 'own'); } }); ball(s, 306, 104, 6, 'nuc'); txt(s, `${NG[ng]} (${ng})`, 306, 150, { b: 1 }); txt(s, 'এর মতো বিন্যাস', 306, 167); }
+  if (O.act === 'give' && fin) txt(s, 'ছেড়ে দেওয়া e⁻', 304, 226, { f: '#4b635f' });
+  if (ok && O.act !== 'share') { const q = O.act === 'give' ? O.n : -O.n; txt(s, `${O.el}${SUP[Math.abs(q)]}${q > 0 ? '⁺' : '⁻'} আয়ন`, 348, 256, { a: 'right', b: 1, z: 17, f: '#115e59' }); }
+  if (ok && O.act === 'share') txt(s, HMOL[O.el] + ' অণু', 348, 256, { a: 'right', b: 1, z: 17, f: '#115e59' });
+}
+function verdict() {
+  const v = outer(), n = O.n, A = O.act, e = O.el, me = METAL[e], full = e === 'H' ? 2 : 8;
+  if (A === 'give') { if (e === 'H') return { m: 'H-এর একমাত্র ইলেকট্রনটি চলে গেলে স্তরে কিছুই থাকে না, তাই হিলিয়ামের দ্বিত্ব হয় না। H শেয়ার করে, অথবা Na-এর মতো ধাতু থেকে 1টি নেয়।' };
+    if (n === v && me) return { ok: 1, ng: EL[e][2], m: `${e} বাইরের ${n}টি ইলেকট্রন ছেড়ে দিল। ভেতরের পূর্ণ স্তরটিই এখন সর্বশেষ। প্রোটনের চেয়ে ইলেকট্রন ${n}টি কম, তাই আধান +${n}।` };
+    if (n < v && me) return { m: `এখনও বাইরের স্তরে ${v - n}টি ইলেকট্রন রয়ে গেছে। পুরো স্তর খালি করতে হবে।` };
+    if (n > v) return { m: `বাইরের স্তরে আছে মাত্র ${v}টি। এর বেশি ছাড়তে হলে ভেতরের পূর্ণ স্তর ভাঙতে হবে, যা প্রায় অসম্ভব।` };
+    return { m: `${e} অধাতু: আকার ছোট, নিউক্লিয়াসের টান বেশি। ইলেকট্রন ছাড়তে অনেক শক্তি লাগে, আর ছাড়ার পরও অষ্টক হয়নি।` }; }
+  if (A === 'take') { if (me) return { m: `অষ্টক পেতে ${e}-এর আরও ${8 - v}টি ইলেকট্রন নিতে হবে। তার চেয়ে ${v}টি ছেড়ে দেওয়া অনেক সহজ।` };
+    if (e === 'C') return { m: v + n === 8 ? 'হিসাবে 8টি হয়, কিন্তু 4টি বাড়তি ঋণাত্মক ইলেকট্রন ধরে রাখা ছোট কার্বনের জন্য খুব কঠিন। তাই C শেয়ার করে।' : `হলো ${v + n}টি, অষ্টক পূর্ণ হয়নি।` };
+    if (v + n === full) return { ok: 1, ng: EL[e][3], m: `${e} ধাতুর কাছ থেকে ${n}টি ইলেকট্রন নিয়ে ${full === 2 ? 'দ্বিত্ব' : 'অষ্টক'} পূর্ণ করল। প্রোটনের চেয়ে ইলেকট্রন ${n}টি বেশি, তাই আধান −${n}।` }; }
+  if (A === 'share') { if (me) return { m: `${e} ধাতু। শেয়ার করে তার অষ্টক পূর্ণ হয় না: ${v} + ${n} = ${v + n}। বাইরের ইলেকট্রন ছেড়ে দেওয়াই সহজ।` };
+    if (v + n === full) return { ok: 1, ng: EL[e][3], m: `${n}টি H-এর সাথে ${n} জোড়া ইলেকট্রন শেয়ার হলো। জোড়াগুলো দুই পরমাণুরই, তাই ${e}-এর বাইরের স্তরে ${v} + ${n} = ${full}টি।` }; }
+  return v + n < full ? { m: `হলো ${v} + ${n} = ${v + n}টি। আরও ${full - v - n}টি দরকার।` } : { m: `হলো ${v} + ${n} = ${v + n}টি, কিন্তু সর্বশেষ স্তরে লক্ষ্য ${full}টি। বেশি হয়ে গেছে।` };
+}
+const oActSet = seg('oAct', v => { O.act = v; if (O.n) runO(); else sayO(); }), oNumSet = seg('oNum', v => { O.n = +v; if (O.act) runO(); else sayO(); });
+function sayO() { say('oMsg', !O.act ? 'বাইরের স্তরের ইলেকট্রন গোনো, তারপর ওপরে একটি পথ বাছাই করো।' : 'এবার সংখ্যা বাছাই করো। কয়টি ইলেকট্রনে কাজ হবে?'); }
+function runO() { O.p = 0; const r = verdict(); if (r.ok) { O.done[O.el] = 1; markO(); } say('oMsg', (r.ok ? '<b>স্থিতিশীল।</b> ' : '<b>এখনও স্থিতিশীল নয়।</b> ') + r.m + (r.ok && Object.keys(O.done).length === 12 ? ' <b>সব কটি মৌল শেষ!</b>' : ''), r.ok ? 'good' : 'warn'); kick(); }
+function pickO(e) { O.el = e; O.act = ''; O.n = 0; O.p = 0; oActSet(''); oNumSet(''); byId('oAsk').innerHTML = `<b>${EL[e][1]}</b> স্থিতিশীল হতে কী করবে?`; sayO(); markO(); kick(); }
+function markO() { [...byId('oEl').children].forEach(b => { b.classList.toggle('done', !!O.done[b.dataset.v]); b.setAttribute('aria-pressed', b.dataset.v === O.el); }); }
+byId('oEl').innerHTML = Object.keys(EL).map(e => `<button class="btn el" data-v="${e}" aria-label="${EL[e][1]}">${e}</button>`).join(''); [...byId('oEl').children].forEach(b => b.onclick = () => pickO(b.dataset.v)); 
+
+/* ---------- 2. ionic ---------- */
+const I = { s: stage('cvI', 262), mode: 'move', cmp: 'NaCl', sent: 0, fly: [], join: 0, c: 0, drag: null, n: 3, nb: false, yaw: .62, pit: .42, ks: 'solid', kg: null, lit: 0 };
+const CMP = { NaCl: ['Na', 'Cl', 1, [2, 8, 1], [2, 8, 7], 11, 17, 'সোডিয়াম', 'ক্লোরিন', 'Ne', 'Ar'], MgO: ['Mg', 'O', 2, [2, 8, 2], [2, 6], 12, 8, 'ম্যাগনেসিয়াম', 'অক্সিজেন', 'Ne', 'Ne'], CaO: ['Ca', 'O', 2, [2, 8, 8, 2], [2, 6], 20, 8, 'ক্যালসিয়াম', 'অক্সিজেন', 'Ar', 'Ne'], NaH: ['Na', 'H', 1, [2, 8, 1], [1], 11, 1, 'সোডিয়াম', 'হাইড্রোজেন', 'Ne', 'He'] };
+const RI = [[34], [23, 46], [20, 38, 58], [19, 35, 52, 70]];
+const metalPos = i => { const m = CMP[I.cmp], R = RI[m[3].length - 1], r = R[R.length - 1]; return onRing(92, 122, r, 0, i, m[2] === 1); };
+const slotPos = (i, cx) => { const m = CMP[I.cmp], v = m[4][m[4].length - 1], R = RI[m[4].length - 1], r = R[R.length - 1]; const a = v === 1 ? Math.PI : i ? Math.PI / 2 : Math.PI; return [cx + r * Math.cos(a + 6.6 / r), 122 + r * Math.sin(a + 6.6 / r)]; };
+function drawMove(dt) {
+  const s = I.s, m = CMP[I.cmp], n = m[2], c = s.c; const all = I.sent === n && I.fly.every(f => f.t >= 1); I.join = clamp(I.join + (all ? 1 : -1) * (reduced ? 1 : dt / 1.1), 0, 1); s.begin();
+  const j = ease(I.join), Rm = RI[m[3].length - 1], Rx = RI[m[4].length - 1], inner = Rm[Rm.length - 2], rx = Rx[Rx.length - 1], gap = (270 - 92) - (inner + rx + 20), mx = 92 + j * gap / 2, xx = 270 - j * gap / 2, y = 122, wob = reduced ? 0 : Math.sin(I.c * 1.1) * .04;
+  halo(s, mx, y, mix(Rm[Rm.length - 1], inner, j) + 24, 'rgba(165,129,220,.32)'); halo(s, xx, y, rx + 24, m[1] === 'O' ? 'rgba(226,90,70,.25)' : 'rgba(114,194,79,.32)');
+  innerShells(s, mx, y, m[3].slice(0, -1), Rm, wob); ring(s, mx, y, Rm[Rm.length - 1], (I.sent === n ? .35 : 1) * (1 - j), I.sent === n ? [5, 6] : null);
+  innerShells(s, xx, y, m[4].slice(0, -1), Rx, wob); ring(s, xx, y, rx);
+  const v = m[4][m[4].length - 1], open = v === 1 ? [2] : v === 7 ? [2] : [2, 1];
+  // non-metal outer electrons: singles sit where the arriving ones will pair up
+  const place = []; if (v === 1) place.push([2, 0]); else [[2, 0], [1, 0], [0, 0], [3, 0], [3, 1], [0, 1], [1, 1]].slice(0, v).forEach(q => place.push(q));
+  place.forEach(([k, b]) => { const pair = !open.includes(k) || k === 2 && (I.sent > 0) || k === 1 && I.sent > 1, q = onRing(xx, y, rx, k, b, 0, pair && !open.includes(k) ? wob : 0); elec(s, q[0], q[1], 'own'); });
+  for (let i = I.sent; i < n; i++) { const q = I.drag && i === n - 1 ? I.drag : metalPos(i); if (!I.drag) halo(s, q[0], q[1], 17, 'rgba(255,196,60,.9)', reduced ? .8 : .55 + .35 * Math.sin(I.c * 4)); elec(s, q[0], q[1], 'oth', 6.4); }
+  I.fly.forEach((f, i) => { f.t = Math.min(1, f.t + (reduced ? 1 : dt / .9)); const t = ease(f.t), q = slotPos(i, xx); elec(s, mix(f.x, q[0], t), mix(f.y, q[1], t) - Math.sin(t * Math.PI) * 34, 'oth'); });
+  if (!I.sent && !I.drag) { const q = metalPos(0); c.setLineDash([4, 5]); c.beginPath(); c.moveTo(q[0] + 8, q[1] - 12); c.quadraticCurveTo(190, 40, xx - rx - 4, y - 20); c.strokeStyle = '#b45309'; c.lineWidth = 1.8; c.stroke(); c.setLineDash([]); arrow(s, xx - rx - 8, y - 27, xx - rx - 2, y - 15, '#b45309', 1.8); txt(s, 'কমলা ইলেকট্রনটি টেনে ওপাশে নাও', 180, 20, { f: '#8a3f05' }); }
+  const chg = I.sent, q = SUP[Math.max(1, chg)];
+  ball(s, mx, y, 14, 'nuc'); ball(s, xx, y, 14, 'nuc'); txt(s, m[0], mx, y, { bare: 1, b: 1, f: '#fff' }); txt(s, m[1], xx, y, { bare: 1, b: 1, f: '#fff' });
+  if (j > .5) { const e = mx + inner + 2, h = xx - rx - 2; arrow(s, mx + 14, y - Math.max(inner, rx) - 14, (e + h) / 2 - 4, y - Math.max(inner, rx) - 14, '#0f766e'); arrow(s, xx - 14, y - Math.max(inner, rx) - 14, (e + h) / 2 + 4, y - Math.max(inner, rx) - 14, '#0f766e'); txt(s, 'স্থির বৈদ্যুতিক আকর্ষণ', (mx + xx) / 2, y - Math.max(inner, rx) - 31, { b: 1, f: '#115e59' }); }
+  txt(s, m[0] + (chg ? q + '⁺' : ''), mx - 6 * j, 211, { b: 1, z: 18 }); txt(s, m[1] + (chg ? q + '⁻' : ''), xx + 6 * j, 211, { b: 1, z: 18 });
+  txt(s, `প্রোটন ${m[5]}, ইলেকট্রন ${m[5] - chg}`, 92, 236, { z: 13 }); txt(s, `প্রোটন ${m[6]}, ইলেকট্রন ${m[6] + chg}`, 268, 236, { z: 13 });
+}
+function sendE(x, y) { const n = CMP[I.cmp][2]; if (I.sent >= n) return; const q = x === undefined ? metalPos(n - 1 - I.sent) : [x, y]; I.fly.push({ x: q[0], y: q[1], t: 0 }); I.sent++; infoI(); kick(); }
+function infoI() {
+  const m = CMP[I.cmp], n = m[2], q = SUP[n], e = n > 1 ? n + 'e⁻' : 'e⁻', done = I.sent === n; byId('iSend').disabled = done; byId('iSend').textContent = done ? 'সব ইলেকট্রন গেছে' : n > 1 ? `1টি ইলেকট্রন পাঠাও (${I.sent}/${n})` : '1টি ইলেকট্রন পাঠাও';
+  byId('iEq').innerHTML = done ? `${m[0]} → ${m[0]}${q}⁺ + ${e}<br>${m[1]} + ${e} → ${m[1]}${q}⁻` : `${m[7]} (${m[3].join(', ')}) ও ${m[8]} (${m[4].join(', ')})`;
+  say('iMsg', done ? `${m[0]}${q}⁺ হয়েছে ${NG[m[9]]}ের মতো, ${m[1]}${q}⁻ হয়েছে ${NG[m[10]]}ের মতো। বিপরীত আধানের আয়ন দুটি একে অপরকে টানছে: এটিই আয়নিক বন্ধন।` : I.sent ? 'একটি গেছে, কিন্তু দুজনের কারও সর্বশেষ স্তর এখনও স্থিতিশীল হয়নি। আরেকটি পাঠাও।' : `${m[0]}-এর বাইরের স্তরে ${n}টি ইলেকট্রন। ${m[1]}-এর ${m[1] === 'H' ? 'দ্বিত্ব' : 'অষ্টক'} পূরণে ${n}টি কম। দুজনেরই সমাধান একটিই।`, done ? 'good' : '');
+}
+const resetI = () => { I.sent = 0; I.fly = []; I.join = 0; I.drag = null; infoI(); kick(); };
+const iCmpSet = seg('iCmp', v => { I.cmp = v; resetI(); }); iCmpSet('NaCl'); infoI(); byId('iSend').onclick = () => sendE(); byId('iRe').onclick = resetI;
+
+const DIM = [[2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4]];
+function drawCryst(dt) {
+  const s = I.s, c = s.c, D = DIM[I.nb ? 3 : I.n]; if (!I.drag && !reduced) I.yaw += dt * .22; s.begin();
+  const big = Math.max(...D), a = [78, 78, 72, 52, 42][I.nb ? 3 : I.n] * (I.nb ? 1.25 : 1), cy = Math.cos(I.yaw), sy = Math.sin(I.yaw), cp = Math.cos(I.pit), sp = Math.sin(I.pit), L = [], X = 180, Y = 126;
+  const pr = (x, y, z) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, f = 1 / (1 - z2 * a / 1100); return [X + x1 * a * f, Y + y1 * a * f, z2, f]; };
+  c.fillStyle = 'rgba(40,80,85,.13)'; c.beginPath(); c.ellipse(X, 232, 40 + big * 22, 13, 0, 0, TAU); c.fill();
+  for (let i = 0; i < D[0]; i++) for (let j = 0; j < D[1]; j++) for (let k = 0; k < D[2]; k++) { const x = i - (D[0] - 1) / 2, y = j - (D[1] - 1) / 2, z = k - (D[2] - 1) / 2, na = (i + j + k + (D[0] === 3 ? 1 : 0)) % 2 === 0; L.push({ x, y, z, na, p: pr(x, y, z), d: Math.abs(x) + Math.abs(y) + Math.abs(z) }); }
+  if (I.nb) L.sort((p, q) => p.p[2] - q.p[2]); else L.sort((p, q) => p.p[2] - q.p[2]);
+  const o = pr(0, 0, 0); L.forEach((t, i) => { const dim = I.nb && t.d > 1.01, r = a * (t.na ? .29 : .47) * (I.nb ? .72 : 1) * t.p[3]; t.r = r; if (I.nb && t.d > .9 && t.d < 1.01 && t.p[2] >= 0) path(s, [o, t.p], '#0f766e', 3.5); ball(s, t.p[0], t.p[1], r, t.na ? 'Na' : 'Cl', dim ? .13 : I.nb && t.d > .5 ? .88 : 1); if (I.nb && t.d > .9 && t.d < 1.01 && t.p[2] < 0) path(s, [t.p, o], '#0f766e', 3.5);
+    if (!dim && (r > 11.5 || I.nb) && !L.some((u, m) => m > i && !(I.nb && u.d > 1.01) && Math.hypot(u.p[0] - t.p[0], u.p[1] - t.p[1]) < a * (u.na ? .29 : .47) * (I.nb ? .72 : 1) + 9)) txt(s, t.na ? 'Na⁺' : 'Cl⁻', t.p[0], t.p[1], { bare: 1, b: 1, f: '#fff', z: 13 }); });
+  ball(s, 22, 20, 8, 'Na'); txt(s, 'Na⁺', 36, 20, { a: 'left', b: 1 }); ball(s, 82, 20, 11, 'Cl'); txt(s, 'Cl⁻', 98, 20, { a: 'left', b: 1 }); txt(s, 'আঙুল দিয়ে ঘোরাও', 350, 20, { a: 'right', f: '#4b635f' });
+}
+function infoC() { const D = DIM[I.nb ? 3 : I.n], t = D[0] * D[1] * D[2]; byId('iNv').textContent = `${t}টি আয়ন`; byId('iNb').setAttribute('aria-pressed', I.nb);
+  say('cMsg', I.nb ? 'মাঝের Na⁺-কে ছয় দিক থেকে ছয়টি Cl⁻ টেনে ধরে আছে। এমন টান সবখানে, তাই আয়ন সরাতে অনেক তাপ লাগে: গলনাঙ্ক বেশি।' : I.n === 0 ? 'একটি জোড়া। বিপরীত আধানের টান চারপাশেই কাজ করে, তাই জোড়া এখানেই থামে না।' : 'Na⁺-এর পাশে সব সময় Cl⁻, আর Cl⁻-এর পাশে Na⁺। তিন দিকে একই নিয়মে সাজানো এই গঠনই কেলাস। আলাদা কোনো NaCl অণু এখানে নেই।'); }
+byId('iN').oninput = e => { I.n = +e.target.value; I.nb = false; infoC(); kick(); }; byId('iNb').onclick = () => { I.nb = !I.nb; infoC(); kick(); }; infoC();
+
+/* conductivity cell: minus electrode on the left */
+const CELL = { x0: 74, x1: 286, y0: 122, y1: 240 };
+const K = { solid: [0, 'কঠিন NaCl'], melt: [1, 'গলিত NaCl'], sol: [1, 'NaCl-এর জলীয় দ্রবণ'], sugar: [0, 'চিনির জলীয় দ্রবণ'] };
+function seedK() { const k = I.ks; I.pt = []; if (k === 'solid') { for (let r = 0; r < 4; r++) for (let q = 0; q < 6; q++) I.pt.push({ x: 122.5 + q * 23, y: 230 - r * 23, hx: 122.5 + q * 23, hy: 230 - r * 23, na: (r + q) % 2 === 0, w: rr(0, 6) }); }
+  else for (let i = 0; i < (k === 'melt' ? 16 : k === 'sugar' ? 6 : 8); i++) I.pt.push({ x: (k === 'melt' ? 118 + (i % 4) * 38 : k === 'sugar' ? 132 + (i % 3) * 44 : 124 + (i % 4) * 37) + rr(-6, 6), y: 148 + Math.floor(i / (k === 'sugar' ? 3 : 4)) * (k === 'melt' ? 25 : 48) + rr(-5, 5), na: i % 2 === 0, w: rr(0, 6), a: 1, vx: 0, vy: 0 }); }
+const water = (s, x, y, a) => { [-.92, .92].forEach(d => ball(s, x + 6 * Math.cos(a + d), y + 6 * Math.sin(a + d), 3.4, 'H')); ball(s, x, y, 4.8, 'O'); };
+function sugar(s, x, y, a) { [0, 2.1].forEach((o, g) => { const cx = x + (g ? 9 : -9) * Math.cos(a), cy = y + (g ? 9 : -9) * Math.sin(a); for (let i = 0; i < 6; i++) { const t = a + o + i * TAU / 6; ball(s, cx + 8 * Math.cos(t), cy + 8 * Math.sin(t), i === 5 ? 4.6 : 4.6, i === 5 ? 'O' : 'C'); if (i % 2) ball(s, cx + 13.5 * Math.cos(t), cy + 13.5 * Math.sin(t), 3, i % 4 === 1 ? 'O' : 'H'); } }); }
+function drawCond(dt) {
+  const s = I.s, c = s.c, on = I.kg !== null, cond = K[I.ks][0], { x0, x1, y0, y1 } = CELL; I.lit = clamp(I.lit + (on && cond ? 1 : -1) * dt * (reduced ? 99 : 1.6), 0, 1); s.begin();
+  wire(s, [[98, 116], [98, 46], [135, 46]]); wire(s, [[193, 46], [214, 46]]); wire(s, [[246, 46], [262, 46], [262, 116]]);
+  const sw = on ? 0 : -14; path(s, [[214, 46], [242, 46 + sw]], '#5f6c72', 4); path(s, [[214, 46], [242, 46 + sw]], '#dfe6e8', 1.6); [214, 246].forEach(x => { ball(s, x, 46, 4, 'Cu'); }); txt(s, 'চাবি', 230, 66);
+  c.save(); battery(s, 110 + 0, 46, false); c.restore(); bulb(s, 172, 38, I.lit); wire(s, [[139, 46], [150, 46], [150, 62], [164, 62]]); wire(s, [[180, 62], [196, 62], [196, 46]]);
+  // back wall and liquid
+  const col = I.ks === 'melt' ? ['rgba(255,190,110,.55)', 'rgba(240,130,60,.5)'] : I.ks === 'solid' ? null : ['rgba(170,215,240,.6)', 'rgba(110,175,215,.55)'];
+  c.fillStyle = 'rgba(60,95,105,.16)'; c.beginPath(); c.ellipse(180, 249, 118, 8, 0, 0, TAU); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.moveTo(x0, 100); c.lineTo(x0, y1 - 10); c.quadraticCurveTo(x0, y1 + 4, x0 + 14, y1 + 4); c.lineTo(x1 - 14, y1 + 4); c.quadraticCurveTo(x1, y1 + 4, x1, y1 - 10); c.lineTo(x1, 100); c.closePath(); c.fill();
+  if (col) { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]); c.fillStyle = g; c.beginPath(); c.moveTo(x0 + 2, y0); c.lineTo(x0 + 2, y1 - 10); c.quadraticCurveTo(x0 + 2, y1 + 2, x0 + 14, y1 + 2); c.lineTo(x1 - 14, y1 + 2); c.quadraticCurveTo(x1 - 2, y1 + 2, x1 - 2, y1 - 10); c.lineTo(x1 - 2, y0); c.closePath(); c.fill(); c.beginPath(); c.ellipse(180, y0, (x1 - x0) / 2 - 2, 6, 0, 0, TAU); c.fillStyle = I.ks === 'melt' ? '#ffd7a3' : '#cfe8f6'; c.fill(); c.strokeStyle = I.ks === 'melt' ? '#d98a3c' : '#7fb3cf'; c.lineWidth = 1; c.stroke(); }
+  // graphite rods
+  [[98, '−'], [262, '+']].forEach(([x, t]) => { const g = c.createLinearGradient(x - 8, 0, x + 8, 0); g.addColorStop(0, '#8b9398'); g.addColorStop(.35, '#565e63'); g.addColorStop(1, '#262c30'); c.fillStyle = g; rrect(s, x - 7, 84, 14, 146, 3); c.fill(); c.strokeStyle = '#1f2528'; c.lineWidth = 1; c.stroke(); txt(s, t, x, 96, { bare: 1, b: 1, z: 18, f: '#fff' }); });
+  const move = on ? 1 : 0, B = [116, 244, y0 + 18, y1 - 14];
+  I.pt.forEach((p, i) => { if (I.ks === 'solid') { p.x = p.hx + (reduced ? 0 : Math.sin(I.c * 9 + p.w) * .9); p.y = p.hy + (reduced ? 0 : Math.cos(I.c * 10 + p.w * 2) * .9); ball(s, p.x, p.y, p.na ? 8.5 : 13, p.na ? 'Na' : 'Cl'); return; }
+    p.vx += rr(-1, 1) * 260 * dt; p.vy += rr(-1, 1) * 260 * dt; p.vx *= 1 - 1.6 * dt; p.vy *= 1 - 1.6 * dt; const dr = I.ks === 'sugar' ? 0 : move * (p.na ? -24 : 24); if (!reduced) { p.x += (p.vx + dr * (.6 + (p.w % 1) * .9)) * dt; p.y += p.vy * dt; }
+    I.pt.forEach((q, j) => { if (j <= i) return; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, m = I.ks === 'sugar' ? 48 : I.ks === 'sol' ? 41 : 28; if (d < m && !reduced) { const f = (m - d) / 2 * Math.min(1, dt * 22); p.x -= dx / d * f; p.y -= dy / d * f; q.x += dx / d * f; q.y += dy / d * f; } });
+    p.y = clamp(p.y, B[2], B[3]); if (I.ks === 'sugar') p.x = clamp(p.x, B[0] + 12, B[1] - 12); else if (!move) p.x = clamp(p.x, B[0], B[1]); else if (p.x < B[0] || p.x > B[1]) { p.a -= dt * 1.4; p.x = clamp(p.x, B[0], B[1]); if (p.a <= 0) { p.x = rr(124, 236); p.y = rr(B[2], B[3]); p.a = .01; p.nw = 1; } } if (p.nw) { p.a = Math.min(1, p.a + dt * 1.6); if (p.a >= 1) p.nw = 0; }
+  });
+  if (I.ks !== 'solid') I.pt.forEach(p => { if (I.ks === 'sugar') { sugar(s, p.x, p.y, p.w + I.c * .3); return; } if (I.ks === 'sol') for (let k = 0; k < 4; k++) { const a = p.w + k * TAU / 4 + I.c * .25, r = p.na ? 15 : 19; c.globalAlpha = p.a; water(s, p.x + r * Math.cos(a), p.y + r * Math.sin(a), p.na ? a : a + Math.PI); }
+    ball(s, p.x, p.y, p.na ? 9 : 13, p.na ? 'Na' : 'Cl', p.a); txt(s, p.na ? '+' : '−', p.x, p.y, { bare: 1, b: 1, z: 15, f: p.a > .5 ? '#fff' : 'rgba(255,255,255,0)' }); if (on && p.a > .8) { const d = p.na ? -1 : 1, r = p.na ? 10 : 14; arrow(s, p.x + d * r, p.y, p.x + d * (r + 11), p.y, p.na ? '#50348a' : '#2c6e24', 1.8); } });
+  // glass front
+  path(s, [[x0 - 9, 95], [x0, 101], [x0, y1 - 8], [x0 + 5, y1 + 1], [x0 + 14, y1 + 4], [x1 - 14, y1 + 4], [x1 - 5, y1 + 1], [x1, y1 - 8], [x1, 101], [x1 + 9, 95]], '#6f98a4', 2.4); c.fillStyle = 'rgba(255,255,255,.55)'; rrect(s, x0 + 5, 128, 5, 92, 2.5); c.fill();
+  txt(s, K[I.ks][1], 180, 88, { b: 1 });
+  if (I.ks === 'solid' || I.ks === 'melt' || I.ks === 'sol') { ball(s, 312, 150, 8, 'Na'); txt(s, 'Na⁺', 324, 150, { a: 'left' }); ball(s, 312, 178, 11, 'Cl'); txt(s, 'Cl⁻', 327, 178, { a: 'left' }); } if (I.ks === 'sol') { water(s, 312, 206, 0); txt(s, 'পানি', 324, 206, { a: 'left' }); } if (I.ks === 'sugar') { txt(s, 'চিনির', 326, 160); txt(s, 'অণু', 326, 178); path(s, [[308, 170], [250, 176]], '#7f9ba0', 1.2); }
+}
+const kGSet = seg('kG', v => { I.kg = +v; sayK(); }), kSubSet = seg('kSub', v => { I.ks = v; I.kg = null; kGSet(''); I.lit = 0; seedK(); sayK(); });
+function sayK() { if (I.kg === null) return say('kMsg', 'আগে অনুমান করো, তারপর চাবি নিজে থেকেই বন্ধ হবে।'); const ok = I.kg === K[I.ks][0];
+  say('kMsg', (ok ? '<b>অনুমান ঠিক।</b> ' : '<b>অনুমান মেলেনি।</b> ') + { solid: 'আয়ন আছে, কিন্তু কেলাসে আটকে শুধু কাঁপছে। আধান বহন করার কেউ নেই, তাই বাল্ব জ্বলে না।', melt: 'তাপে কেলাস ভেঙে আয়ন মুক্ত হয়েছে। Na⁺ যাচ্ছে (−) দণ্ডে, Cl⁻ যাচ্ছে (+) দণ্ডে, তাই বাল্ব জ্বলছে।', sol: 'পানির অণু আয়নগুলোকে ঘিরে আলাদা করেছে। O প্রান্ত Na⁺-এর দিকে, H প্রান্ত Cl⁻-এর দিকে। মুক্ত আয়ন চলে, তাই বাল্ব জ্বলছে।', sugar: 'চিনি মিশে গেছে, কিন্তু আস্ত অণু হিসেবে। কোনো আয়ন নেই, তাই বাল্ব জ্বলে না।' }[I.ks], ok ? 'good' : 'warn'); }
+kSubSet('solid'); seedK(); sayK();
+const iSet = seg('iSeg', v => { I.mode = v; I.drag = null; ['move', 'cryst', 'cond'].forEach(k => byId('i-' + k).hidden = k !== v); }); iSet('move'); ['cryst', 'cond'].forEach(k => byId('i-' + k).hidden = true);
+const drawI = dt => { I.c += dt; ({ move: drawMove, cryst: drawCryst, cond: drawCond })[I.mode](dt); };
+{ const cv = I.s.cv; let last = null;
+  cv.onpointerdown = e => { const p = I.s.pt(e); if (I.mode === 'cryst') { last = p; I.drag = [0, 0]; cv.setPointerCapture(e.pointerId); } else if (I.mode === 'move' && I.sent < CMP[I.cmp][2]) { const q = metalPos(0); if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 34) { I.drag = p; cv.setPointerCapture(e.pointerId); kick(); } } };
+  cv.onpointermove = e => { if (!I.drag) return; const p = I.s.pt(e); if (I.mode === 'cryst') { I.yaw += (p[0] - last[0]) * .011; I.pit = clamp(I.pit + (p[1] - last[1]) * .009, -1.2, 1.2); last = p; } else I.drag = p; kick(); };
+  cv.onpointerup = cv.onpointercancel = e => { if (!I.drag) return; const p = I.drag; I.drag = null; if (I.mode === 'move' && p[0] > 185 && e.type === 'pointerup') sendE(p[0], p[1]); kick(); }; }
+
+/* ---------- 3. covalent ---------- */
+// atoms: symbol, valence electrons; bonds go from atom 0 to each other atom (diatomic: one bond)
+const MOL = {
+  'H₂': { a: ['H', 'H'], n: 1, nm: 'হাইড্রোজেন' }, 'Cl₂': { a: ['Cl', 'Cl'], n: 1, nm: 'ক্লোরিন' }, 'O₂': { a: ['O', 'O'], n: 2, nm: 'অক্সিজেন' }, 'N₂': { a: ['N', 'N'], n: 3, nm: 'নাইট্রোজেন' },
+  'H₂O': { a: ['O', 'H', 'H'], n: 1, nm: 'পানি', g: [145, 35], lp: [-145, -35] }, 'NH₃': { a: ['N', 'H', 'H', 'H'], n: 1, nm: 'অ্যামোনিয়া', g: [180, 90, 0], lp: [-90] }, 'CH₄': { a: ['C', 'H', 'H', 'H', 'H'], n: 1, nm: 'মিথেন', g: [180, 90, 0, -90], lp: [] }, 'CO₂': { a: ['C', 'O', 'O'], n: 2, nm: 'কার্বন ডাই-অক্সাইড', g: [180, 0], lp: [] } };
+const VAL = { H: 1, C: 4, N: 5, O: 6, Cl: 7 }, BN = { H: 'হাইড্রোজেন', C: 'কার্বন', N: 'নাইট্রোজেন', O: 'অক্সিজেন', Cl: 'ক্লোরিন' }, WORD = ['', 'একক বন্ধন', 'দ্বিবন্ধন', 'ত্রিবন্ধন'], rad = d => d * Math.PI / 180;
+const V = { s: stage('cvC', 280), m: 'Cl₂', n: 0, p: 0, c: 0, view: 0, yaw: .5, pit: .25, drag: null, done: {} };
+const fits = () => { const M = MOL[V.m], nb = M.a.length - 1; return VAL[M.a[0]] >= V.n * nb && M.a.slice(1).every(x => VAL[x] >= V.n); };
+const count = i => { const M = MOL[V.m], nb = M.a.length - 1; return VAL[M.a[i]] + V.n * (i ? 1 : nb); };
+function drawPairs(dt) {
+  const s = V.s, c = s.c, M = MOL[V.m], nb = M.a.length - 1, dia = nb === 1, bad = V.n && !fits(); if (V.n && V.p < 1) V.p = Math.min(1, V.p + (reduced ? 1 : dt / 1.2));
+  const p = bad ? .35 * Math.sin(Math.min(1, V.p) * Math.PI) : ease(V.p), n = bad ? 0 : V.n; s.begin();
+  const small = nb > 1, R = x => x === 'H' ? (dia ? 46 : 30) : small ? 48 : x === 'Cl' ? 60 : 56, cy = V.m === 'H₂O' ? 122 : 138, A = [];
+  const lens = 25, G = M.g ? M.g.map(rad) : [0]; const dist = i => mix(R(M.a[0]) + R(M.a[i]) + (V.m === 'CH₄' || V.m === 'NH₃' ? 14 : 30), R(M.a[0]) + R(M.a[i]) - lens, p);
+  if (dia) { const d = dist(1); A.push([180 - d / 2, cy], [180 + d / 2, cy]); } else { A.push([180, cy]); for (let i = 1; i <= nb; i++) A.push([180 + dist(i) * Math.cos(G[i - 1]), cy + dist(i) * Math.sin(G[i - 1])]); }
+  const TINT = { H: 'rgba(200,214,218,.75)', O: 'rgba(236,110,95,.33)', N: 'rgba(110,135,235,.33)', C: 'rgba(110,122,128,.36)', Cl: 'rgba(120,200,85,.36)' };
+  M.a.forEach((e, i) => { const [x, y] = A[i], r = R(e), g = c.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, TINT[e]); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); });
+  M.a.forEach((e, i) => ring(s, A[i][0], A[i][1], R(e)));
+  M.a.forEach((e, i) => { ball(s, A[i][0], A[i][1], e === 'H' ? 12 : 15, 'nuc'); txt(s, e, A[i][0], A[i][1] + .5, { bare: 1, b: 1, z: 14, f: '#fff' }); });
+  const jig = k => reduced ? 0 : Math.sin(V.c * 2 + k * 1.7) * .8;
+  for (let i = 1; i <= nb; i++) { const a = dia ? 0 : G[i - 1], ux = Math.cos(a), uy = Math.sin(a), mid = R(M.a[0]) - lens / 2, bx = A[0][0] + ux * mid, by = A[0][1] + uy * mid;
+    if (p > .85 && n) halo(s, bx, by, 16 + n * 6, 'rgba(255,205,70,.8)', (p - .85) * 6);
+    for (let k = 0; k < Math.max(1, n); k++) { const o = (k - (Math.max(1, n) - 1) / 2) * 15, px = -uy * o, py = ux * o; const f0 = [A[0][0] + ux * R(M.a[0]) + px, A[0][1] + uy * R(M.a[0]) + py], f1 = [A[i][0] - ux * R(M.a[i]) + px, A[i][1] - uy * R(M.a[i]) + py];
+      const sx = n < 2 ? -uy * 6.8 : ux * 6, sy = n < 2 ? ux * 6.8 : uy * 6, t = n ? p : 0; elec(s, mix(f0[0], bx - sx + px, t) + jig(k) * .5, mix(f0[1], by - sy + py, t), 'own', 5.8); elec(s, mix(f1[0], bx + sx + px, t) - jig(k) * .5, mix(f1[1], by + sy + py, t), 'oth', 5.8); } }
+  // electrons that take no part: pairs on the free side of each ring
+  const lpAt = [], own = Math.max(1, n); M.a.forEach((e, i) => { const free = VAL[e] - own * (i ? 1 : nb); if (free <= 0) return; let dirs; if (dia) dirs = (i ? [0, 90, -90] : [180, 90, -90]).map(rad); else if (i) dirs = [G[i - 1], G[i - 1] + Math.PI / 2, G[i - 1] - Math.PI / 2]; else dirs = (M.lp && M.lp.length ? M.lp : [-90, 90]).map(rad);
+    const np = Math.floor(free / 2), odd = free % 2; const use = np + odd === 2 ? (dia || i ? [dirs[1], dirs[2]] : dirs) : np + odd === 1 ? [dirs[0]] : dirs; if (np + odd === 2 && (dia || i) && n >= 2) { const b = dirs[0]; use[0] = b + .95; use[1] = b - .95; }
+    use.slice(0, np + odd).forEach((a, k) => { const w = 6.8 / R(e), solo = odd && k === np + odd - 1; (solo ? [0] : [-w, w]).forEach(d => elec(s, A[i][0] + R(e) * Math.cos(a + d), A[i][1] + R(e) * Math.sin(a + d), i ? 'oth' : 'own', 5.8)); if (!solo) lpAt.push([A[i][0] + R(e) * Math.cos(a), A[i][1] + R(e) * Math.sin(a), a]); }); });
+  txt(s, `${V.m} · ${M.nm}`, 12, 18, { a: 'left', b: 1, z: 16 });
+  if (n && p > .9) { const good = n === M.n; M.a.forEach((e, i) => { const t = count(i), full = e === 'H' ? 2 : 8, ok = t === full; let x = A[i][0], y = A[i][1] + (V.m === 'H₂O' ? -26 : 27); if (!i && nb > 2) { x -= 23; y = A[i][1] - 22; } if (e === 'H') { const a = dia ? (i ? 0 : Math.PI) : G[i - 1]; x += Math.cos(a) * (Math.abs(Math.cos(a)) > .4 ? (dia ? 63 : 46) : 0); y = A[i][1] + (Math.abs(Math.cos(a)) > .4 ? 0 : Math.sin(a) > 0 ? 0 : 0); if (Math.abs(Math.cos(a)) <= .4) x += 48; } txt(s, t + 'টি', x, y, { b: 1, z: 14, f: ok ? '#15803d' : '#b42318' }); });
+    if (good && lpAt.length) { const up = V.m === 'H₂O' || V.m === 'NH₃', q = up ? lpAt[0] : lpAt.reduce((a, b) => b[1] > a[1] + 1 ? b : a), lx = 60, ly = up ? 52 : 240, sx = lx + (up ? 36 : 10), sy = ly + (up ? 4 : -11), d = Math.hypot(sx - q[0], sy - q[1]); path(s, [[sx, sy], [q[0] + (sx - q[0]) / d * 14, q[1] + (sy - q[1]) / d * 14]], '#7f9ba0', 1.2); txt(s, 'মুক্তজোড়', lx, ly, { f: '#4b635f' }); }
+    if (good) { const a = dia ? 0 : G[nb - 1], mid = R(M.a[0]) - lens / 2, bx = A[0][0] + Math.cos(a) * mid, by = A[0][1] + Math.sin(a) * mid, end = V.m === 'CH₄' ? G[2] : a, X = V.m === 'CH₄' ? [A[0][0] + mid, A[0][1]] : [bx, by]; path(s, dia ? [[180, 247], [180, X[1] + 9 + M.n * 7]] : [[292, 248], [X[0] + 5, X[1] + 10 + M.n * 6]], '#7f9ba0', 1.2); txt(s, 'বন্ধনজোড়', dia ? 180 : 300, 258, { f: '#4b635f' }); } }
+}
+const SHAPE = { // unit positions in angstrom: real bond lengths and angles
+  'H₂': [[-.37, 0, 0], [.37, 0, 0]], 'Cl₂': [[-.99, 0, 0], [.99, 0, 0]], 'O₂': [[-.6, 0, 0], [.6, 0, 0]], 'N₂': [[-.55, 0, 0], [.55, 0, 0]], 'CO₂': [[0, 0, 0], [-1.16, 0, 0], [1.16, 0, 0]],
+  'H₂O': [[0, -.2, 0], [-.759, .388, 0], [.759, .388, 0]], 'NH₃': [[0, -.12, 0], ...[90, 210, 330].map(d => [.938 * Math.cos(rad(d)), .26, .938 * Math.sin(rad(d))])], 'CH₄': [[0, 0, 0], [0, -1.09, 0], ...[90, 210, 330].map(d => [1.028 * Math.cos(rad(d)), .363, 1.028 * Math.sin(rad(d))])] };
+const SHN = { 'H₂O': 'কৌণিক, 104.5°', 'NH₃': 'পিরামিড আকৃতি, 107°', 'CH₄': 'চতুস্তলকীয়, 109.5°', 'CO₂': 'সরলরৈখিক, 180°' };
+function drawShape(dt) {
+  const s = V.s, c = s.c, M = MOL[V.m], P = SHAPE[V.m]; if (!V.drag && !reduced) { const lin = P.length === 2 || V.m === 'CO₂'; if (lin && Math.abs(V.yaw) > .7) V.dir = V.yaw > 0 ? -1 : 1; V.yaw += dt * (lin ? .3 * (V.dir || 1) : .45); } s.begin(); const sc = V.m === 'Cl₂' ? 58 : V.m === 'CO₂' ? 82 : 84, cy = Math.cos(V.yaw), sy = Math.sin(V.yaw), cp = Math.cos(V.pit), sp = Math.sin(V.pit);
+  c.fillStyle = 'rgba(40,80,85,.14)'; c.beginPath(); c.ellipse(180, 246, 78, 11, 0, 0, TAU); c.fill();
+  const Q = P.map(([x, y, z]) => { const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; return [180 + x1 * sc, 134 + (y * cp - z1 * sp) * sc, y * sp + z1 * cp]; }), rA = e => ({ H: 21, C: 31, N: 30, O: 29, Cl: 38 })[e], items = Q.map((q, i) => ({ z: q[2], f: () => { ball(s, q[0], q[1], rA(M.a[i]), M.a[i]); txt(s, M.a[i], q[0], q[1], { bare: 1, b: 1, z: 15, f: M.a[i] === 'H' ? '#33484d' : '#fff' }); } }));
+  for (let i = 1; i < Q.length; i++) items.push({ z: (Q[0][2] + Q[i][2]) / 2 - .01, f: () => { const A0 = Q[0], B0 = Q[i], L = Math.hypot(B0[0] - A0[0], B0[1] - A0[1], (B0[2] - A0[2]) * sc), ta = rA(M.a[0]) * .86 / L, tb = 1 - rA(M.a[i]) * .86 / L, a = [mix(A0[0], B0[0], ta), mix(A0[1], B0[1], ta)], b = [mix(A0[0], B0[0], tb), mix(A0[1], B0[1], tb)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d; for (let k = 0; k < M.n; k++) { const o = (k - (M.n - 1) / 2) * 11, w = M.n > 1 ? 6 : 10, q = [[a[0] + nx * o, a[1] + ny * o], [b[0] + nx * o, b[1] + ny * o]]; path(s, q, '#6b7d82', w); path(s, q, '#b7c5c9', w - 2.4); path(s, q.map(t => [t[0] - nx * 1.2, t[1] - ny * 1.2]), '#eef4f5', w * .22); } } });
+  items.sort((a, b) => a.z - b.z).forEach(t => t.f()); txt(s, `${V.m} · ${M.nm}`, 12, 18, { a: 'left', b: 1, z: 16 }); txt(s, 'আঙুল দিয়ে ঘোরাও', 350, 18, { a: 'right', f: '#4b635f' }); if (SHN[V.m]) txt(s, SHN[V.m], 180, 266, { b: 1, z: 14 });
+  if (V.m === 'H₂O') { txt(s, 'δ⁻', Q[0][0], Q[0][1] - 42, { b: 1, z: 19, f: '#9c1f16' }); [1, 2].forEach(i => txt(s, 'δ⁺', Q[i][0] + (Q[i][0] < 180 ? -1 : 1) * 32, Q[i][1] + 10, { b: 1, z: 19, f: '#1b4a8a' })); }
+}
+const vNSet = seg('vN', v => { V.n = +v; V.p = 0; V.view = 0; vInfo(); });
+byId('vMol').innerHTML = Object.keys(MOL).map(k => `<button class="btn el" data-v="${k}">${k}</button>`).join(''); [...byId('vMol').children].forEach(b => b.onclick = () => { V.m = b.dataset.v; V.n = 0; V.p = 0; V.view = 0; vNSet(''); vInfo(); kick(); });
+byId('vView').onclick = () => { V.view = 1 - V.view; V.yaw = .5; V.pit = .25; vInfo(); kick(); };
+function vInfo() {
+  const M = MOL[V.m], nb = M.a.length - 1, [A, B] = M.a, ok = V.n === M.n; if (ok) V.done[V.m] = 1; [...byId('vMol').children].forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === V.m); b.classList.toggle('done', !!V.done[b.dataset.v]); });
+  byId('vAsk').innerHTML = `${nb > 1 ? 'প্রতিটি ' : ''}<b>${A} ও ${B}</b>-এর মধ্যে কয় জোড়া ইলেকট্রন শেয়ার হবে?`; const w = byId('vView'); w.disabled = !V.done[V.m]; w.setAttribute('aria-pressed', !!V.view); w.textContent = V.view ? 'ইলেকট্রন চিত্রে ফেরো' : 'অণুর আসল আকৃতি দেখাও';
+  byId('vKey').innerHTML = V.view ? '' : `<span><i class="own"></i>${nb > 1 ? 'মাঝের ' + A : 'বাম পাশের ' + A}-এর ইলেকট্রন</span><span><i class="oth"></i>${nb > 1 ? B : 'ডান পাশের ' + B}-এর ইলেকট্রন</span>`;
+  if (V.view) return say('vMsg', { 'H₂O': 'O ইলেকট্রন জোড়াকে নিজের দিকে বেশি টানে। তাই O আংশিক ঋণাত্মক (δ⁻), H আংশিক ধনাত্মক (δ⁺): পানি পোলার।', 'CH₄': 'চারটি H চারদিকে সমানভাবে ছড়ানো। কোনো প্রান্তে বাড়তি আধান নেই, তাই মিথেন পোলার নয় ও পানিতে দ্রবীভূত হয় না।', 'NH₃': 'তিনটি বন্ধনজোড়কে একটি মুক্তজোড় নিচে ঠেলে রাখে, তাই N চূড়ায় ও তিনটি H নিচে।', 'CO₂': 'C-তে মুক্তজোড় নেই, তাই দুটি O দুই বিপরীত পাশে সোজা লাইনে।' }[V.m] || 'দুটি পরমাণু একই, তাই ইলেকট্রন জোড়া ঠিক মাঝখানে থাকে। কোনো প্রান্তে আংশিক আধান নেই।');
+  if (!V.n) { const need = x => (x === 'H' ? 2 : 8) - VAL[x]; return say('vMsg', `বাইরের স্তরে ${A}-এর ${VAL[A]}টি ইলেকট্রন, দরকার আরও ${need(A)}টি।${A === B ? ' দুটি পরমাণুই একই রকম।' : ` ${B}-এর ${VAL[B]}টি, দরকার আরও ${need(B)}টি।`}`); }
+  if (!fits()) { const low = VAL[B] < V.n ? B : A; return say('vMsg', `<b>সম্ভব নয়।</b> ${low}-এর বাইরের স্তরে মাত্র ${VAL[low]}টি ইলেকট্রন; ${nb > 1 && low === A ? nb + 'টি বন্ধনের প্রতিটিতে ' : ''}${V.n}টি করে দেওয়ার মতো নেই।`, 'warn'); }
+  if (ok) { const fr = VAL[A] - V.n * nb; return say('vMsg', `<b>${WORD[V.n]}।</b> ${nb > 1 ? `${nb}টি বন্ধনে মোট ${nb * V.n * 2}টি` : `${V.n * 2}টি`} ইলেকট্রন শেয়ার হলো। এখন ${B === A ? 'প্রতিটি ' : ''}${A}-এর চারপাশে ${count(0)}টি${B !== A ? `, ${B}-এর ${count(1)}টি` : ''}: নিষ্ক্রিয় গ্যাসের মতো।${A !== 'H' ? ` ${A}-এ মুক্তজোড় ${fr ? fr / 2 + 'টি' : 'নেই'}।` : ''}`, 'good'); }
+  const t = count(0), full = A === 'H' ? 2 : 8; say('vMsg', `<b>${t < full ? 'কম হলো।' : 'বেশি হলো।'}</b> ${A}-এর চারপাশে ${t}টি ইলেকট্রন, লক্ষ্য ${full}টি। ${t < full ? 'আরও জোড়া শেয়ার করো।' : 'কম জোড়া শেয়ার করো।'}`, 'warn');
+}
+const drawV = dt => { V.c += dt; V.view ? drawShape(dt) : drawPairs(dt); };
+{ const cv = V.s.cv; cv.onpointerdown = e => { if (V.view) { V.drag = V.s.pt(e); cv.setPointerCapture(e.pointerId); } }; cv.onpointermove = e => { if (V.drag) { const p = V.s.pt(e); V.yaw += (p[0] - V.drag[0]) * .012; V.pit = clamp(V.pit + (p[1] - V.drag[1]) * .01, -1.3, 1.3); V.drag = p; kick(); } }; cv.onpointerup = cv.onpointercancel = () => V.drag = null; }
+vInfo();
+
+/* ---------- 4. metallic ---------- */
+const M = { s: stage('cvM', 262), mode: 'batt', on: 0, flip: 0, lit: 0, fire: 0, sub: 'cu', hits: 0, h: 0, shift: 0, broke: 0, t: 20, gs: null, c: 0 };
+const SL = { x0: 62, x1: 298, y0: 100, y1: 232, dx: 47, dy: 44 }; // metal block
+M.core = []; for (let r = 0; r < 3; r++) for (let q = 0; q < 5; q++) M.core.push({ x: 86 + q * SL.dx, y: 122 + r * SL.dy, w: rr(0, 6) });
+M.e = Array.from({ length: 24 }, (_, i) => ({ x: 74 + (i % 8) * 29 + rr(-8, 8), y: 100 + 22 + Math.floor(i / 8) * 44 + rr(-20, 20), a: rr(0, TAU) })); M.T = Array(12).fill(0);
+const tempAt = x => { const f = clamp((x - SL.x0) / (SL.x1 - SL.x0), 0, 1) * 11, i = Math.floor(f); return mix(M.T[i], M.T[Math.min(11, i + 1)], f - i); };
+function slab(s, x0, x1, y0, y1) { const c = s.c, d = 11; c.fillStyle = 'rgba(40,60,60,.16)'; c.beginPath(); c.ellipse((x0 + x1) / 2 + 4, y1 + 9, (x1 - x0) / 2 + 6, 7, 0, 0, TAU); c.fill(); let g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#fbe6d0'); g.addColorStop(1, '#eec39c'); c.fillStyle = g; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.fillStyle = '#fff3e4'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + d, y0 - d); c.lineTo(x1 + d, y0 - d); c.lineTo(x1, y0); c.closePath(); c.fill(); c.fillStyle = '#d29a68'; c.beginPath(); c.moveTo(x1, y0); c.lineTo(x1 + d, y0 - d); c.lineTo(x1 + d, y1 - d); c.lineTo(x1, y1); c.closePath(); c.fill(); path(s, [[x0, y0], [x0 + d, y0 - d], [x1 + d, y0 - d], [x1 + d, y1 - d], [x1, y1], [x0, y1], [x0, y0], [x1, y0], [x1, y1]], '#a5683a', 1.4); path(s, [[x1, y0], [x1 + d, y0 - d]], '#a5683a', 1.4); }
+function flame(s, x, y, k) { const c = s.c, f = reduced ? 0 : Math.sin(M.c * 13) * 2.4; [[17, 40, '#f59e2e', .85], [11, 28, '#ffd75e', .95], [6, 15, '#5aa9f0', .9]].forEach(([w, h, col, a]) => { c.globalAlpha = a * k; c.fillStyle = col; c.beginPath(); c.moveTo(x, y - h - f); c.bezierCurveTo(x + w * .5, y - h * .55, x + w, y - h * .35, x + w * .55, y); c.quadraticCurveTo(x, y + 4, x - w * .55, y); c.bezierCurveTo(x - w, y - h * .35, x - w * .4, y - h * .55, x, y - h - f); c.fill(); }); c.globalAlpha = 1; }
+function moveE(dt, drift) { const { x0, x1, y0, y1 } = SL; M.e.forEach(p => { if (reduced) return; const hot = M.mode === 'heat' ? tempAt(p.x) : 0, v = 34 + hot * 85; p.a += rr(-1, 1) * 7 * dt; p.x += (Math.cos(p.a) * v + drift * 48) * dt; p.y += Math.sin(p.a) * v * dt;
+    M.core.forEach(q => { const dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy); if (d < 23) { p.x = q.x + dx / d * 23; p.y = q.y + dy / d * 23; if (Math.cos(p.a) * dx + Math.sin(p.a) * dy < 0) p.a = Math.atan2(dy, dx) + rr(-.9, .9); } });
+    if (p.y < y0 + 7) { p.y = y0 + 7; p.a = Math.abs(p.a % TAU) % Math.PI; } if (p.y > y1 - 7) { p.y = y1 - 7; p.a = -Math.abs(p.a % Math.PI); } if (drift) { if (p.x > x1 - 5) p.x = x0 + 6; if (p.x < x0 + 5) p.x = x1 - 6; } else { if (p.x < x0 + 7) { p.x = x0 + 7; p.a = rr(-1, 1); } if (p.x > x1 - 7) { p.x = x1 - 7; p.a = Math.PI + rr(-1, 1); } } }); }
+function drawBatt(dt) {
+  const s = M.s, { x0, x1, y0, y1 } = SL, d = M.on ? (M.flip ? -1 : 1) : 0; M.lit = clamp(M.lit + (M.on ? 1 : -1) * dt * (reduced ? 99 : 2), 0, 1); moveE(dt, d); s.begin();
+  wire(s, [[x0, 166], [30, 166], [30, 40], [92, 40]]); wire(s, [[148, 40], [172, 40], [172, 52], [188, 52]]); wire(s, [[204, 52], [222, 52], [222, 40], [252, 40]]); wire(s, [[284, 40], [334, 40], [334, 160], [x1 + 6, 160]]);
+  path(s, [[252, 40], [280, M.on ? 40 : 26]], '#5f6c72', 4); path(s, [[252, 40], [280, M.on ? 40 : 26]], '#dfe6e8', 1.6); ball(s, 252, 40, 4, 'Cu'); ball(s, 284, 40, 4, 'Cu'); battery(s, 120, 40, M.flip); bulb(s, 196, 28, M.lit); slab(s, x0, x1, y0, y1);
+  M.core.forEach(q => { const w = reduced ? 0 : .7; ball(s, q.x + Math.sin(M.c * 8 + q.w) * w, q.y + Math.cos(M.c * 9 + q.w) * w, 17, 'Cu'); txt(s, '+', q.x, q.y, { bare: 1, b: 1, z: 18, f: '#fff' }); });
+  M.e.forEach(p => { if (d) arrow(s, p.x, p.y, p.x + d * 15, p.y, '#1f56a0', 1.6); elec(s, p.x, p.y, 'own', 5.2); });
+  const L = M.flip ? ['+', '−'] : ['−', '+']; txt(s, L[0], 46, 148, { b: 1, z: 20, f: L[0] === '+' ? '#b42318' : '#1b4a8a' }); txt(s, L[1], 322, 142, { b: 1, z: 20, f: L[1] === '+' ? '#b42318' : '#1b4a8a' });
+  txt(s, 'পারমাণবিক শাঁস', 40, 74, { a: 'left' }); path(s, [[88, 83], [87, 106]], '#6f8b90', 1.2); elec(s, 112, 251, 'own', 5.2); txt(s, 'সঞ্চরণশীল ইলেকট্রন', 122, 252, { a: 'left' }); }
+function drawHeat(dt) {
+  const s = M.s, { x0, x1, y0, y1 } = SL, st = reduced ? 1 : 1; for (let k = 0; k < 3; k++) { const n = M.T.slice(), q = dt / 3 * st; for (let i = 0; i < 12; i++) { const l = M.T[Math.max(0, i - 1)], r = M.T[Math.min(11, i + 1)]; n[i] += (l + r - 2 * M.T[i]) * 9 * q - M.T[i] * (M.fire ? .02 : .35) * q; } if (M.fire) n[0] += (1 - n[0]) * 1.5 * q; M.T = n.map(v => clamp(v, 0, 1)); }
+  moveE(dt, 0); s.begin(); slab(s, x0, x1, y0 - 34, y1 - 34); s.c.save(); s.c.translate(0, -34); const c = s.c;
+  const g = c.createLinearGradient(x0, 0, x1, 0); for (let i = 0; i < 12; i++) g.addColorStop(i / 11, `rgba(235,70,20,${(M.T[i] * .55).toFixed(2)})`); c.fillStyle = g; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+  M.core.forEach(q => { const t = tempAt(q.x), w = reduced ? 0 : .6 + t * 3.4, x = q.x + Math.sin(M.c * (9 + t * 16) + q.w) * w, y = q.y + Math.cos(M.c * (10 + t * 17) + q.w * 2) * w; ball(s, x, y, 17, 'Cu'); ball(s, x, y, 17, 'hot', t * .85); txt(s, '+', x, y, { bare: 1, b: 1, z: 18, f: '#fff' }); });
+  M.e.forEach(p => { const t = tempAt(p.x); if (t > .3 && !reduced) path(s, [[p.x, p.y], [p.x - Math.cos(p.a) * 15 * t, p.y - Math.sin(p.a) * 15 * t]], 'rgba(31,86,160,.45)', 3); elec(s, p.x, p.y, 'own', 5.2); }); c.restore();
+  const bx = 86; c.fillStyle = '#7b888d'; rrect(s, bx - 9, 240, 18, 22, 3); c.fill(); c.strokeStyle = '#46535a'; c.lineWidth = 1.3; c.stroke(); if (M.fire) flame(s, bx, 242, 1);
+  txt(s, 'গরম প্রান্ত', 62, 32, { a: 'left' }); txt(s, 'ঠান্ডা প্রান্ত', 306, 32, { a: 'right' }); if (M.T[0] > .25) { arrow(s, 142, 32, 214, 32, '#b45309', 3); } txt(s, 'তামার পাত', 200, 228); txt(s, 'ইলেকট্রন শক্তি বয়ে নিচ্ছে', 224, 248, { f: M.T[0] > .25 ? '#8a3f05' : 'rgba(0,0,0,0)', bare: 1 });
+  const set = (i, a, b) => { const v = M.T[i]; byId(a).style.width = 6 + v * 94 + '%'; byId(a).style.background = v > .55 ? '#d9480f' : v > .2 ? '#e8962e' : '#4a90c8'; byId(b).textContent = v > .55 ? 'খুব গরম' : v > .2 ? 'গরম' : 'ঠান্ডা'; }; set(0, 'mT0', 'mS0'); set(11, 'mT1', 'mS1');
+}
+function hammer(s, x, y, rot) { const c = s.c; c.save(); c.translate(x, y); c.rotate(rot); let g = c.createLinearGradient(-5, 0, 5, 0); g.addColorStop(0, '#e2b77e'); g.addColorStop(1, '#8f5e28'); c.fillStyle = g; rrect(s, -5, -92, 10, 96, 4); c.fill(); c.strokeStyle = '#6b4417'; c.lineWidth = 1.2; c.stroke(); g = c.createLinearGradient(0, -14, 0, 14); g.addColorStop(0, '#eef2f3'); g.addColorStop(.4, '#a3afb4'); g.addColorStop(1, '#545f65'); c.fillStyle = g; c.beginPath(); c.moveTo(-26, -8); c.lineTo(-12, -13); c.lineTo(18, -13); c.lineTo(20, -15); c.lineTo(26, -15); c.lineTo(26, 15); c.lineTo(20, 15); c.lineTo(18, 13); c.lineTo(-12, 13); c.lineTo(-26, 8); c.closePath(); c.fill(); c.strokeStyle = '#3f4a50'; c.lineWidth = 1.5; c.stroke(); c.restore(); }
+function drawHam(dt) {
+  const s = M.s, c = s.c, salt = M.sub === 'salt'; if (M.h > 0) M.h = Math.max(0, M.h - (reduced ? 1 : dt / .75)); const want = M.hits; const hitDone = M.h < .45; if (hitDone) M.shift += (want - M.shift) * Math.min(1, dt * (reduced ? 99 : 7)); if (salt && M.hits && hitDone && M.shift > .9) M.broke = Math.min(1, M.broke + (reduced ? 1 : dt / 1)); s.begin();
+  const a = 36, ox = 116, oy = 100, rows = 4, cols = 5, b = ease(M.broke), P = [];
+  c.fillStyle = 'rgba(40,60,60,.15)'; c.beginPath(); c.ellipse(190, 238, 130, 9, 0, 0, TAU); c.fill();
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const top = r < 2, sh = top ? M.shift : 0; P.push({ x: ox + q * a + sh * a, y: oy + r * a - (top ? b * 30 : -b * 3), na: (r + q) % 2 === 0, r, q, top, rot: 0 }); }
+  if (!salt) { const L = P.filter(p => p.r < 2), W = P.filter(p => p.r > 1); [L, W].forEach(g => { const x0 = Math.min(...g.map(p => p.x)) - 21, x1 = Math.max(...g.map(p => p.x)) + 21, y0 = Math.min(...g.map(p => p.y)) - 21, y1 = Math.max(...g.map(p => p.y)) + 21; const f = c.createLinearGradient(0, y0, 0, y1); f.addColorStop(0, '#fbe6d0'); f.addColorStop(1, '#efc7a2'); c.fillStyle = f; rrect(s, x0, y0, x1 - x0, y1 - y0, 9); c.fill(); }); }
+  P.forEach(p => { const w = reduced ? 0 : .6, x = p.x + Math.sin(M.c * 8 + p.r * 2 + p.q) * w, y = p.y; if (salt) { ball(s, x, y, p.na ? 14 : 19, p.na ? 'Na' : 'Cl'); txt(s, p.na ? '+' : '−', x, y, { bare: 1, b: 1, z: 18, f: '#fff' }); } else { ball(s, x, y, 14.5, 'Cu'); txt(s, '+', x, y, { bare: 1, b: 1, z: 17, f: '#fff' }); } });
+  if (!salt) for (let i = 0; i < 24; i++) { const top = i < 12, k = i % 12, u = k % 4, w = [.5, -.42, 1.42][Math.floor(k / 4)], t = M.c * 1.1 + i * 2.4; elec(s, ox + (u + .5) * a + (top ? M.shift * a : 0) + (reduced ? 0 : Math.sin(t) * (w === .5 ? 3 : 9)), oy + (w + (top ? 0 : 2)) * a + (reduced ? 0 : Math.cos(t * 1.3) * 3), 'own', 4.8); }
+  if (salt && M.shift > .6 && M.hits) { c.globalAlpha = clamp((M.shift - .6) * 3, 0, 1); for (let q = 1; q < cols; q++) { const x = ox + q * a, y = oy + 1.5 * a - b * 13; arrow(s, x, y - 3, x, y - 14 - b * 4, '#b42318', 2.2); arrow(s, x, y + 3, x, y + 14 + b * 4, '#b42318', 2.2); } c.globalAlpha = 1; txt(s, 'একই আধান মুখোমুখি: বিকর্ষণ', 196, 252, { b: 1, f: '#b42318' }); }
+  else txt(s, salt ? 'Na⁺ ও Cl⁻ পর্যায়ক্রমে সাজানো' : M.hits ? 'স্তর সরেছে, ইলেকট্রন তবু ধরে রেখেছে' : 'শাঁস ও সঞ্চরণশীল ইলেকট্রন', 196, 252, { b: 1 });
+  const k = M.h > 0 ? 1 - M.h : 0, sw = M.h > 0 ? (k < .55 ? mix(0, 1, ease(k / .55)) : mix(1, 0, ease((k - .55) / .45))) : 0; hammer(s, mix(40, ox - 47 + Math.max(0, M.hits - 1) * a, sw), oy + a * .5, -.14 * (1 - sw));
+  txt(s, salt ? 'লবণের কেলাস' : 'তামার টুকরা', 350, 20, { a: 'right', b: 1, z: 15 });
+}
+// melting points in degree C (standard data): iodine 114 (boils 184), NaCl 801, Cu 1085
+const TI = [['আয়োডিন', 'I₂', 114, 184], ['লবণ', 'NaCl', 801, 9e3], ['তামা', 'Cu', 1085, 9e3]];
+M.tp = TI.map((_, k) => { const L = []; if (k === 0) for (let i = 0; i < 9; i++) { const r = Math.floor(i / 3), q = i % 3; L.push({ hx: 26 + q * 31 + (r % 2 ? 0 : 0), hy: 126 - r * 24, ha: r % 2 ? .5 : -.5 }); } else for (let i = 0; i < 20; i++) { const r = Math.floor(i / 5), q = i % 5; L.push({ hx: 16 + q * 19.5, hy: 129 - r * 19.5, na: (r + q) % 2 === 0, ha: 0 }); } return L.map(p => ({ ...p, x: p.hx, y: p.hy, a: p.ha, vx: rr(-1, 1), vy: rr(-1, 1), w: rr(0, 6) })); });
+function drawCmp(dt) {
+  const s = M.s, c = s.c; s.begin(); TI.forEach(([nm, f, mp, bp], k) => { const X = 8 + k * 117, Y = 58, ph = M.t < mp ? 0 : M.t < bp ? 1 : 2, W = 110, H = 146; let g = c.createLinearGradient(0, Y, 0, Y + H); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e6f0f3'); c.fillStyle = g; rrect(s, X, Y, W, H, 8); c.fill(); c.strokeStyle = '#86aab2'; c.lineWidth = 2; c.stroke();
+    txt(s, nm, X + W / 2, 20, { b: 1, z: 15 }); txt(s, f, X + W / 2, 40, { z: 14, f: '#4b635f' });
+    const h = clamp(M.t / mp, 0, 1), P = M.tp[k], rad0 = k === 0 ? 14 : 11; c.save(); c.beginPath(); c.rect(X + 1, Y + 1, W - 2, H - 2); c.clip();
+    if (ph === 1 && k === 2) { c.fillStyle = 'rgba(240,150,80,.22)'; c.fillRect(X, Y + 66, W, H - 66); }
+    P.forEach((p, i) => { if (!reduced || M.fresh) { const dd = reduced ? .1 : dt; if (ph === 0) { const am = .4 + h * 1.6; p.x += (p.hx + Math.sin(M.c * 17 + p.w) * am - p.x) * Math.min(1, dd * 9); p.y += (p.hy + Math.cos(M.c * 19 + p.w * 2) * am - p.y) * Math.min(1, dd * 9); p.a += (p.ha - p.a) * Math.min(1, dd * 6); } else { const v = ph === 1 ? 26 : 95; p.vx += rr(-1, 1) * 6 * dd; p.vy += rr(-1, 1) * 6 * dd; const m = Math.hypot(p.vx, p.vy) || 1; p.vx /= m; p.vy /= m; p.x += p.vx * v * dd; p.y += (p.vy * v + (ph === 1 ? 3 : 0)) * dd; p.a += dd * (ph === 1 ? .8 : 2.6) * (i % 2 ? 1 : -1); const lo = ph === 1 ? 72 : rad0; if (p.x < rad0) { p.x = rad0; p.vx = Math.abs(p.vx); } if (p.x > W - rad0) { p.x = W - rad0; p.vx = -Math.abs(p.vx); } if (p.y < lo) { p.y += Math.min(lo - p.y, 120 * dd); p.vy = Math.abs(p.vy); } if (p.y > H - rad0) { p.y = H - rad0; p.vy = -Math.abs(p.vy); }
+          P.forEach((q, j) => { if (j <= i) return; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, m2 = k === 0 ? 24 : 18.6; if (d < m2) { const e = (m2 - d) / 2; p.x -= dx / d * e; p.y -= dy / d * e; q.x += dx / d * e; q.y += dy / d * e; } }); } } });
+    if (k === 2) P.forEach((p, i) => elec(s, X + p.x + 9.7 + Math.sin(M.c * 2 + i) * 4, Y + p.y + 9.7 + Math.cos(M.c * 1.7 + i * 2) * 4, 'own', 3.2));
+    P.forEach(p => { const x = X + p.x, y = Y + p.y; if (k === 0) { const u = Math.cos(p.a) * 6.5, v = Math.sin(p.a) * 6.5; ball(s, x - u, y - v, 8.6, 'I'); ball(s, x + u, y + v, 8.6, 'I'); } else if (k === 1) ball(s, x, y, p.na ? 7 : 10.5, p.na ? 'Na' : 'Cl'); else ball(s, x, y, 8.6, 'Cu'); }); c.restore();
+    txt(s, ['কঠিন', 'তরল', 'গ্যাস'][ph], X + W / 2, 221, { b: 1, z: 15, f: ['#1b4a8a', '#b45309', '#b42318'][ph] }); txt(s, ['দুর্বল টান', 'প্রবল টান', 'প্রবল টান'][k], X + W / 2, 243, { f: '#4b635f' }); }); if (M.fresh) M.fresh--;
+}
+byId('mOn').onclick = () => { M.on = 1 - M.on; mbSay(); kick(); }; byId('mFlip').onclick = () => { M.flip = 1 - M.flip; mbSay(); kick(); };
+function mbSay() { byId('mOn').textContent = M.on ? 'চাবি খোলো' : 'চাবি বন্ধ করো'; say('mbMsg', M.on ? `ইলেকট্রন (−) প্রান্ত থেকে (+) প্রান্তের দিকে চলছে, এখন ${M.flip ? 'ডান থেকে বামে' : 'বাম থেকে ডানে'}। শাঁসগুলো নিজের জায়গায়ই আছে।` : 'ইলেকট্রনগুলো শাঁসের ফাঁকে এলোমেলো ঘুরছে, তাই কোনো দিকে প্রবাহ নেই। চাবি বন্ধ করলে কোন দিকে যাবে?', M.on ? 'good' : ''); } mbSay();
+byId('mFire').onclick = () => { M.fire = 1 - M.fire; if (reduced) M.T = M.T.map((_, i) => M.fire ? 1 - i * .035 : 0); mhSay(); kick(); };
+function mhSay() { byId('mFire').textContent = M.fire ? 'আগুন সরাও' : 'বাম প্রান্তে তাপ দাও'; say('mhMsg', M.fire ? 'গরম প্রান্তের ইলেকট্রন শক্তি পেয়ে দ্রুত ছুটছে এবং ঠান্ডা প্রান্তে শক্তি পৌঁছে দিচ্ছে। শাঁসও জোরে কাঁপছে, তবে জায়গা ছাড়ছে না।' : 'শুধু বাম পাশে আগুন দিলে ডান প্রান্ত কি গরম হবে? তাপ দিয়ে দেখো।'); } mhSay();
+const mSubSet = seg('mSub', v => { M.sub = v; newPiece(); }); mSubSet('cu');
+function newPiece() { M.hits = 0; M.h = 0; M.shift = 0; M.broke = 0; byId('mHit').disabled = false; mkSay(); kick(); }
+byId('mRe').onclick = newPiece; byId('mHit').onclick = () => { if (M.sub === 'salt' && M.hits) return; if (M.hits >= 2) return; M.hits++; M.h = 1; byId('mHit').disabled = M.sub === 'salt' || M.hits >= 2; mkSay(); kick(); };
+function mkSay() { say('mkMsg', !M.hits ? 'ওপরের দুই স্তরে আঘাত লাগবে। টুকরাটি ভাঙবে, নাকি আকার বদলাবে?' : M.sub === 'cu' ? 'স্তর পিছলে গেছে, কিন্তু ইলেকট্রন সাগর নতুন জায়গাতেও শাঁসগুলোকে ধরে রেখেছে। তাই তামা ভাঙে না, পাতে ছড়িয়ে যায়: এটিই ঘাতসহতা।' : 'এক ঘর সরতেই (+)-এর সামনে (+), (−)-এর সামনে (−)। বিকর্ষণে কেলাস ফেটে গেল। তাই লবণ ভঙ্গুর।', M.hits ? (M.sub === 'cu' ? 'good' : 'warn') : ''); } mkSay();
+seg('mGs', v => { M.gs = +v; mcSay(); }); byId('mTp').oninput = e => { M.t = +e.target.value; M.fresh = 40; mcSay(); kick(); };
+function mcSay() { byId('mTv').textContent = `${M.t}°C`; const t = M.t, g = M.gs; if (t < 114) return say('mcMsg', g === null ? 'আগে অনুমান করো, তারপর তাপমাত্রা বাড়াও।' : 'অনুমান নেওয়া হলো। এবার তাপমাত্রা বাড়িয়ে দেখো।');
+  const h = g === null ? '' : g === 0 ? '<b>অনুমান ঠিক।</b> ' : '<b>সবার আগে গলেছে আয়োডিন।</b> '; say('mcMsg', h + (t < 184 ? 'আয়োডিন গলেছে (114°C)। অণুগুলোর মধ্যে শুধু দুর্বল ভ্যান্ডারওয়ালস আকর্ষণ ছিল।' : t < 801 ? 'আয়োডিন এখন গ্যাস। দেখো, অণুগুলো আলাদা হয়েছে কিন্তু প্রতিটি I–I জোড়া আস্ত আছে: ভেতরের সমযোজী বন্ধন ভাঙেনি।' : t < 1085 ? 'লবণও গলেছে (801°C)। প্রবল আয়নিক আকর্ষণ কাটাতে এত তাপ লাগল।' : 'তামাও গলেছে (1085°C)। শাঁস ও ইলেকট্রন সাগরের টানও প্রবল।'), 'good'); } mcSay();
+const mSet = seg('mSeg', v => { M.mode = v; if (v === 'cmp') M.fresh = 40; ['batt', 'heat', 'ham', 'cmp'].forEach(k => byId('m-' + k).hidden = k !== v); }); mSet('batt'); ['heat', 'ham', 'cmp'].forEach(k => byId('m-' + k).hidden = true);
+const drawM = dt => { M.c += dt; ({ batt: drawBatt, heat: drawHeat, ham: drawHam, cmp: drawCmp })[M.mode](dt); };
+
+/* ---------- loop: only the visible tab runs ---------- */
+const VIEW = { octet: drawO, ionic: drawI, covalent: drawV, metallic: drawM }; let activeTab = '', raf = 0, lastT = 0;
+function frame(t) { raf = 0; const v = VIEW[activeTab]; if (!v || document.hidden) return; const dt = clamp((t - lastT) / 1000 || 0, 0, .05); lastT = t; if (reduced) for (let i = 0; i < 40; i++) v(.05); else v(dt); if (!reduced) raf = requestAnimationFrame(frame); }
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+document.addEventListener('labtab', e => { activeTab = e.detail; kick(); }); document.addEventListener('visibilitychange', kick); addEventListener('resize', kick);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick);
+pickO('Na');
+
+renderQuiz(); fromHash();
 </script>
-
-</body>
-</html>
+</body></html>

@@ -1,964 +1,529 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>মোলের ধারণা, মোলার দ্রবণ প্রস্তুতি ও স্টয়কিওমেট্রি ল্যাব</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --panel: #f1f5f9;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --ink: #0f172a;
-      --heading: #1e293b;
-      --muted: #64748b;
-      --indigo: #0f766e;
-      --indigo-hover: #115e59;
-      --indigo-soft: #f0fdf4;
-      --indigo-border: #99f6e4;
-      --indigo-ink: #134e4a;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --rose: #be123c;
-      --rose-soft: #fff1f2;
-      --blue: #0284c7;
-      --blue-soft: #f0f9ff;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দ্রবণ ও লিমিটিং বিক্রিয়ক ল্যাব</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      padding: 16px;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    header {
-      text-align: center;
-      border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 750;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 1.45rem;
-      color: var(--heading);
-      margin-bottom: 6px;
-    }
-    p.lead {
-      font-size: 0.9rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      background: var(--panel);
-      padding: 6px;
-      border-radius: 12px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 10px 14px;
-      border: none;
-      background: transparent;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: center;
-    }
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--indigo-ink);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-    .tab-btn:hover:not(.active) {
-      color: var(--ink);
-    }
-
-    /* Tab Contents */
-    .tab-content { display: none; flex-direction: column; gap: 16px; }
-    .tab-content.active { display: flex; }
-
-    /* Lab View Area */
-    .lab-stage {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-    @media (max-width: 720px) {
-      .lab-stage { grid-template-columns: 1fr; }
-    }
-
-    .visual-box {
-      background: #0f172a;
-      border-radius: 16px;
-      border: 1px solid #1e293b;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow: hidden;
-      min-height: 360px;
-    }
-    .visual-box svg {
-      width: 100%;
-      height: 300px;
-      display: block;
-    }
-
-    .controls-box {
-      background: var(--panel);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--heading);
-      display: flex;
-      justify-content: space-between;
-    }
-    label span.val {
-      color: var(--indigo);
-      font-weight: 800;
-    }
-
-    select, input[type="range"], input[type="number"] {
-      width: 100%;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
-      font-size: 0.88rem;
-      color: var(--ink);
-      outline: none;
-    }
-    select:focus, input:focus {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 2px var(--indigo-border);
-    }
-
-    /* Action Buttons */
-    .action-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 750;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s;
-    }
-    .btn-primary {
-      background: var(--indigo);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--indigo-hover);
-    }
-    .btn-secondary {
-      background: #fff;
-      border-color: var(--border);
-      color: var(--ink);
-    }
-    .btn-secondary:hover {
-      background: #f8fafc;
-      border-color: #94a3b8;
-    }
-
-    /* Readouts & Cards */
-    .readout-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-    }
-    .readout-card {
-      background: #fff;
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .readout-card .title {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 750;
-      margin-bottom: 2px;
-    }
-    .readout-card .value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--indigo);
-    }
-    .readout-card .unit {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* Formula & Explanation Callout */
-    .callout {
-      background: var(--indigo-soft);
-      border: 1px solid var(--indigo-border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.85rem;
-      color: var(--indigo-ink);
-      line-height: 1.6;
-    }
-    .callout strong {
-      color: #064e3b;
-    }
-    .formula-math {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      text-align: center;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-weight: 700;
-      color: #065f46;
-      font-size: 0.95rem;
-      margin: 6px 0;
-    }
-
-    /* Limiting Reactant Badges */
-    .status-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 750;
-    }
-    .badge-limiting {
-      background: #ffe4e6;
-      color: #9f1239;
-      border: 1px solid #fecdd3;
-    }
-    .badge-excess {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-    .badge-complete {
-      background: #d1fae5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
-    }
-
-    .table-sm {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      margin-top: 6px;
-    }
-    .table-sm th, .table-sm td {
-      border: 1px solid var(--border);
-      padding: 6px 8px;
-      text-align: center;
-    }
-    .table-sm th {
-      background: #e2e8f0;
-      color: #334155;
-    }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+.stage{position:relative;background:linear-gradient(#f3f9fb,#e4eff2)}
+.stage svg{touch-action:manipulation}
+.stage text{font-family:inherit;font-size:13.5px;fill:#23423d}
+.stage .t2{fill:#4b635f}.stage .tb{font-weight:700}
+.stage .num{font-variant-numeric:tabular-nums}
+.stage .sym{font-size:12.6px;font-weight:700;text-anchor:middle;pointer-events:none}
+.ld{stroke:#6d8783;stroke-width:1;fill:none}
+.pane{padding:10px 12px}
+.pane .row+.row,.pane .seg+.row,.pane .row+.seg{margin-top:8px}
+.seg{display:flex;gap:6px}.seg .btn{flex:1 1 0;padding:8px 4px;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.facts div{background:var(--teal-l);border-radius:10px;padding:6px 8px;font-size:14px;line-height:1.4}
+.facts small{display:block;font-size:12.5px;color:var(--mut)}
+.facts b{color:var(--teal-d);font-variant-numeric:tabular-nums}
+.ask{margin:0 0 6px;font-weight:600}
+.sub{display:none}.sub.on{display:block}
+[hidden]{display:none!important}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.note.good{background:var(--ok-l)}.note.warn{background:var(--warn-l)}
+.note p{margin:0 0 4px}.note p:last-child{margin:0}
+.step{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--teal-l);border-radius:12px;padding:6px}
+.step .btn{flex:0 0 42px;padding:0;font-size:20px}
+.step span{text-align:center;font-size:13.5px;line-height:1.35}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:350px){.step{padding:4px;gap:2px}.step .btn{flex-basis:40px}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;line-height:1.35}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+td small{display:block;font-size:12.5px;color:var(--mut)}
+</style>
 </head>
-<body>
-
-<div class="container">
-  <header>
-    <span class="badge">রসায়ন · অধ্যায় ৬ ল্যাবরেটরি</span>
-    <h1>মোলের ধারণা, মোলার দ্রবণ ও স্টয়কিওমেট্রি সিমুলেটর</h1>
-    <p class="lead">আদর্শ মাপক ফ্লাস্কে নির্দিষ্ট ঘনমাত্রার মোলার দ্রবণ তৈরি, লঘুকরণ ক্যালকুলেশন এবং লিমিটিং বিক্রিয়ক ও তাত্ত্বিক উৎপাদ নির্ণয়।</p>
-  </header>
-
-  <!-- Navigation Tabs -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('flask')">🧪 ১. মোলার দ্রবণ প্রস্তুতি</button>
-    <button class="tab-btn" onclick="switchTab('dilution')">💧 ২. দ্রবণ লঘুকরণ (Dilution)</button>
-    <button class="tab-btn" onclick="switchTab('stoich')">⚖️ ৩. স্টয়কিওমেট্রি ও লিমিটিং বিক্রিয়ক</button>
-  </div>
-
-  <!-- TAB 1: Molar Solution Preparation in Volumetric Flask -->
-  <div id="tab-flask" class="tab-content active">
-    <div class="lab-stage">
-      <div class="visual-box">
-        <!-- SVG Volumetric Flask & Digital Balance -->
-        <svg id="flaskSvg" viewBox="0 0 360 300">
-          <defs>
-            <linearGradient id="flaskGlass" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
-              <stop offset="20%" stop-color="#ffffff" stop-opacity="0.1"/>
-              <stop offset="80%" stop-color="#ffffff" stop-opacity="0.05"/>
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3"/>
-            </linearGradient>
-            <linearGradient id="solGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0284c7" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.75"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Digital Balance Table Base -->
-          <rect x="20" y="240" width="120" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-          <rect x="35" y="248" width="90" height="24" rx="4" fill="#020617"/>
-          <text id="balanceText" x="80" y="265" fill="#38bdf8" font-size="13" font-family="monospace" font-weight="bold" text-anchor="middle">5.300 g</text>
-          <text x="80" y="235" fill="#94a3b8" font-size="10" text-anchor="middle">ডিজিটাল ব্যালান্স</text>
-          <!-- Watch glass on balance -->
-          <ellipse cx="80" cy="238" rx="28" ry="4" fill="#64748b" stroke="#94a3b8"/>
-          <!-- Powder crystals on watch glass -->
-          <ellipse id="solutePowder" cx="80" cy="236" rx="16" ry="3" fill="#e2e8f0"/>
-
-          <!-- 250 mL Volumetric Flask -->
-          <!-- Flask Body Outline -->
-          <g transform="translate(140, 20)">
-            <!-- Calibration ring mark at neck -->
-            <line x1="85" y1="80" x2="115" y2="80" stroke="#f43f5e" stroke-width="2" stroke-dasharray="2,2"/>
-            <text x="122" y="83" fill="#f43f5e" font-size="9" font-weight="bold">দাগ (Meniscus)</text>
-
-            <!-- Flask liquid fill (animated height and color) -->
-            <path id="flaskLiquid" d="M 88 120 L 112 120 L 140 215 Q 148 245 100 245 Q 52 245 60 215 Z" fill="url(#solGrad)"/>
-
-            <!-- Flask glass contour -->
-            <path d="M 88 35 L 88 120 L 60 215 Q 52 245 100 245 Q 148 245 140 215 L 112 120 L 112 35 Z"
-                  fill="url(#flaskGlass)" stroke="#94a3b8" stroke-width="2.5"/>
-            <!-- Flask rim / neck lip -->
-            <ellipse cx="100" cy="35" rx="14" ry="4" fill="#334155" stroke="#cbd5e1" stroke-width="1.5"/>
-
-            <!-- Dissolved particles animation -->
-            <g id="particlesGroup">
-              <circle cx="85" cy="180" r="2.5" fill="#ffffff" opacity="0.8"/>
-              <circle cx="115" cy="195" r="2" fill="#ffffff" opacity="0.7"/>
-              <circle cx="95" cy="220" r="3" fill="#ffffff" opacity="0.9"/>
-              <circle cx="75" cy="205" r="2" fill="#ffffff" opacity="0.6"/>
-              <circle cx="120" cy="165" r="2.5" fill="#ffffff" opacity="0.85"/>
-            </g>
-
-            <!-- Label on flask -->
-            <rect x="75" y="160" width="50" height="26" rx="3" fill="#ffffff" opacity="0.85"/>
-            <text id="flaskLabelM" x="100" y="173" fill="#0f172a" font-size="9" font-weight="bold" text-anchor="middle">0.20 M</text>
-            <text id="flaskLabelV" x="100" y="183" fill="#334155" font-size="8" text-anchor="middle">250 mL</text>
-          </g>
-        </svg>
-
-        <div style="font-size:0.75rem; color:#94a3b8; text-align:center;">
-          মাপক ফ্লাস্কের গলায় সূক্ষ্ম বৃত্তাকার দাগ (মেনিস্কাস) পর্যন্ত পাতিত পানি যোগ করে ঝাঁকিয়ে দ্রবণ প্রস্তুত করা হয়।
-        </div>
-      </div>
-
-      <div class="controls-box">
-        <div class="control-group">
-          <label>দ্রব নির্বাচন (Solute):</label>
-          <select id="soluteSelect" onchange="updateFlaskPrep()">
-            <option value="106,Na2CO3,সোডিয়াম কার্বনেট,#38bdf8">Na₂CO₃ (সোডিয়াম কার্বনেট, M = 106 g/mol)</option>
-            <option value="58.5,NaCl,সোডিয়াম ক্লোরাইড,#0284c7">NaCl (সোডিয়াম ক্লোরাইড, M = 58.5 g/mol)</option>
-            <option value="40,NaOH,সোডিয়াম হাইড্রোক্সাইড,#3b82f6">NaOH (সোডিয়াম হাইড্রোক্সাইড, M = 40.0 g/mol)</option>
-            <option value="249.5,CuSO4.5H2O,তুঁতে (কপার সালফেট),#0284c7">CuSO₄·5H₂O (তুঁতে, M = 249.5 g/mol)</option>
-            <option value="158,KMnO4,পটাশিয়াম পারম্যাঙ্গানেট,#a855f7">KMnO₄ (পটাশিয়াম পারম্যাঙ্গানেট, M = 158 g/mol)</option>
-            <option value="180,C6H12O6,গ্লুকোজ,#10b981">C₆H₁₂O₆ (গ্লুকোজ, M = 180 g/mol)</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label>ফ্লাস্কের আয়তন (V): <span id="volVal" class="val">250 mL</span></label>
-          <select id="volSelect" onchange="updateFlaskPrep()">
-            <option value="100">100 mL মাপক ফ্লাস্ক</option>
-            <option value="250" selected>250 mL মাপক ফ্লাস্ক</option>
-            <option value="500">500 mL মাপক ফ্লাস্ক</option>
-            <option value="1000">1000 mL (1 L) মাপক ফ্লাস্ক</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label>কাঙ্ক্ষিত ঘনমাত্রা (Molarity, S): <span id="molarVal" class="val">0.20 M</span></label>
-          <input type="range" id="molarSlider" min="0.05" max="2.0" step="0.05" value="0.2" oninput="updateFlaskPrep()">
-          <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--muted)">
-            <span>0.05 M</span>
-            <span>0.1 M (ডেসি)</span>
-            <span>0.5 M (সেমি)</span>
-            <span>1.0 M (মোলার)</span>
-            <span>2.0 M</span>
-          </div>
-        </div>
-
-        <div class="action-row">
-          <button class="btn btn-secondary" onclick="setPresetMolarity(0.1)">0.1 M (ডেসি)</button>
-          <button class="btn btn-secondary" onclick="setPresetMolarity(0.5)">0.5 M (সেমি)</button>
-          <button class="btn btn-secondary" onclick="setPresetMolarity(1.0)">1.0 M (মোলার)</button>
-          <button class="btn btn-primary" onclick="animateDissolve()">✨ ঝাঁকিয়ে দ্রবীভূত করো</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Readouts & Calculations -->
-    <div class="readout-grid">
-      <div class="readout-card">
-        <div class="title">প্রয়োজনীয় ভর (W)</div>
-        <div class="value" id="massNeeded">5.300</div>
-        <div class="unit">গ্রাম (g)</div>
-      </div>
-      <div class="readout-card">
-        <div class="title">মোল সংখ্যা (n)</div>
-        <div class="value" id="moleCount">0.050</div>
-        <div class="unit">mol</div>
-      </div>
-      <div class="readout-card">
-        <div class="title">দ্রবণের প্রকৃতি</div>
-        <div class="value" id="solType" style="font-size:0.95rem;">সেমিমোলার অপেক্ষা লঘু</div>
-        <div class="unit" id="solStatus">সুনির্দিষ্ট ঘনমাত্রা</div>
-      </div>
-      <div class="readout-card">
-        <div class="title">মোট অণু সংখ্যা (N)</div>
-        <div class="value" id="moleculeCount" style="font-size:0.95rem;">3.011×10²²</div>
-        <div class="unit">টি অণু</div>
-      </div>
-    </div>
-
-    <div class="callout">
-      <strong>মোলার দ্রবণ প্রস্তুতির মূল সূত্র:</strong>
-      <div class="formula-math">W = (S × M × V) / 1000</div>
-      এখানে, <strong>W</strong> = প্রয়োজনীয় দ্রবের ভর (g), <strong>S</strong> = মোলার ঘনমাত্রা (mol/L বা M), <strong>M</strong> = দ্রবের আণবিক/মোলার ভর (g/mol), এবং <strong>V</strong> = মাপক ফ্লাস্কের আয়তন (mL)।<br>
-      ডিজিটাল ব্যালান্সে ঠিক <strong><span id="calloutW">5.300</span> g</strong> মেপে ফ্লাস্কে নিয়ে অল্প পাতিত পানিতে গুলে দাগ পর্যন্ত পানি দিলে প্রস্তুত হবে <strong><span id="calloutS">0.20</span> M</strong> দ্রবণ।
-    </div>
-  </div>
-
-  <!-- TAB 2: Dilution Calculator & Lab -->
-  <div id="tab-dilution" class="tab-content">
-    <div class="lab-stage">
-      <div class="visual-box">
-        <svg viewBox="0 0 360 280">
-          <!-- Stock Beaker 1 -->
-          <g transform="translate(40, 60)">
-            <rect x="10" y="40" width="100" height="130" rx="4" fill="none" stroke="#64748b" stroke-width="2.5"/>
-            <!-- Liquid -->
-            <rect id="beaker1Liquid" x="12" y="70" width="96" height="98" rx="2" fill="#0284c7" opacity="0.9"/>
-            <text x="60" y="30" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">স্টক দ্রবণ (১)</text>
-            <text id="stockText1" x="60" y="120" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">S₁ = 2.0 M</text>
-            <text id="stockTextV1" x="60" y="140" fill="#e2e8f0" font-size="10" text-anchor="middle">V₁ = 25 mL</text>
-          </g>
-
-          <!-- Arrow + Water drop -->
-          <g transform="translate(150, 110)">
-            <path d="M 10 20 L 50 20 M 40 10 L 50 20 L 40 30" stroke="#38bdf8" stroke-width="3" fill="none"/>
-            <text x="30" y="8" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">+ পানি যোগ</text>
-          </g>
-
-          <!-- Diluted Beaker 2 -->
-          <g transform="translate(210, 40)">
-            <rect x="10" y="20" width="115" height="150" rx="4" fill="none" stroke="#64748b" stroke-width="2.5"/>
-            <!-- Liquid lighter color -->
-            <rect id="beaker2Liquid" x="12" y="50" width="111" height="118" rx="2" fill="#38bdf8" opacity="0.45"/>
-            <text x="67" y="10" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">লঘুকৃত দ্রবণ (২)</text>
-            <text id="dilTextS2" x="67" y="110" fill="#0369a1" font-size="13" font-weight="bold" text-anchor="middle">S₂ = 0.50 M</text>
-            <text id="dilTextV2" x="67" y="130" fill="#334155" font-size="11" text-anchor="middle">V₂ = 100 mL</text>
-          </g>
-        </svg>
-        <div style="font-size:0.75rem; color:#94a3b8; text-align:center;">
-          লঘুকরণে দ্রবের মোট মোল সংখ্যা অপরিবর্তিত থাকে: n₁ = n₂ → S₁V₁ = S₂V₂।
-        </div>
-      </div>
-
-      <div class="controls-box">
-        <div class="control-group">
-          <label>স্টক দ্রবণের আদি ঘনমাত্রা (S₁): <span id="s1Val" class="val">2.0 M</span></label>
-          <input type="range" id="s1Slider" min="0.5" max="5.0" step="0.1" value="2.0" oninput="updateDilution()">
-        </div>
-
-        <div class="control-group">
-          <label>প্রয়োজনীয় স্টক আয়তন (V₁): <span id="v1Val" class="val">25 mL</span></label>
-          <input type="range" id="v1Slider" min="5" max="100" step="5" value="25" oninput="updateDilution()">
-        </div>
-
-        <div class="control-group">
-          <label>কাঙ্ক্ষিত শেষ আয়তন (V₂): <span id="v2Val" class="val">100 mL</span></label>
-          <input type="range" id="v2Slider" min="50" max="500" step="10" value="100" oninput="updateDilution()">
-        </div>
-
-        <div class="readout-card" style="margin-top:4px;">
-          <div class="title">লঘুকৃত শেষ ঘনমাত্রা (S₂)</div>
-          <div class="value" id="s2Result">0.50 M</div>
-          <div class="unit">S₂ = (S₁ × V₁) / V₂</div>
-        </div>
-
-        <div class="readout-card">
-          <div class="title">যোগ করতে হবে অতিরিক্ত পানি (ΔV)</div>
-          <div class="value" id="waterAdded">75 mL</div>
-          <div class="unit">V₂ - V₁</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout">
-      <strong>লঘুকরণ সূত্র (Dilution Formula):</strong>
-      <div class="formula-math">S₁ × V₁ = S₂ × V₂</div>
-      স্টক দ্রবণ থেকে পিপেট দিয়ে ঠিক <strong><span id="calloutV1">25</span> mL</strong> নিয়ে তাতে <strong><span id="calloutAddW">75</span> mL</strong> পাতিত পানি মেশালে মোট আয়তন <strong><span id="calloutV2">100</span> mL</strong> হবে এবং ঘনমাত্রা কমে দাঁড়াবে <strong><span id="calloutS2">0.50</span> M</strong>।
-    </div>
-  </div>
-
-  <!-- TAB 3: Stoichiometric Reaction & Limiting Reactant -->
-  <div id="tab-stoich" class="tab-content">
-    <div class="lab-stage">
-      <div class="visual-box">
-        <svg viewBox="0 0 360 280">
-          <!-- Reaction Beaker -->
-          <rect x="80" y="50" width="200" height="180" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
-          <!-- Reaction mixture -->
-          <rect id="reactMix" x="83" y="100" width="194" height="126" rx="4" fill="#0f766e" opacity="0.6"/>
-
-          <!-- Bubbles or Precipitate based on reaction -->
-          <g id="bubbleGroup">
-            <circle cx="140" cy="190" r="5" fill="#ffffff" opacity="0.7"/>
-            <circle cx="160" cy="150" r="4" fill="#ffffff" opacity="0.8"/>
-            <circle cx="210" cy="170" r="6" fill="#ffffff" opacity="0.6"/>
-            <circle cx="180" cy="120" r="4.5" fill="#ffffff" opacity="0.85"/>
-          </g>
-
-          <text id="rxnEquationSvg" x="180" y="35" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">
-            Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)
-          </text>
-          <text id="limitingIndicatorSvg" x="180" y="140" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">
-            বিক্রিয়া সম্পন্ন
-          </text>
-        </svg>
-
-        <div style="font-size:0.78rem; text-align:center; margin-top:6px;">
-          <span id="badgeReactantStatus" class="status-badge badge-limiting">লিমিটিং বিক্রিয়ক: Mg</span>
-          <span id="badgeExcessStatus" class="status-badge badge-excess" style="margin-left:6px;">উদ্বৃত্ত: HCl (অতিরিক্ত)</span>
-        </div>
-      </div>
-
-      <div class="controls-box">
-        <div class="control-group">
-          <label>বিক্রিয়া নির্বাচন:</label>
-          <select id="rxnSelect" onchange="changeReaction()">
-            <option value="mg_hcl">Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)</option>
-            <option value="h2_o2">2H₂(g) + O₂(g) → 2H₂O(l)</option>
-            <option value="n2_h2">N₂(g) + 3H₂(g) → 2NH₃(g)</option>
-            <option value="caco3_hcl">CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)</option>
-          </select>
-        </div>
-
-        <div class="control-group">
-          <label><span id="labelReactantA">Mg-এর ভর (g):</span> <span id="valReactantA" class="val">4.80 g</span></label>
-          <input type="range" id="sliderReactantA" min="0.5" max="24.0" step="0.1" value="4.8" oninput="updateStoichiometry()">
-        </div>
-
-        <div class="control-group">
-          <label><span id="labelReactantB">HCl-এর ভর (g):</span> <span id="valReactantB" class="val">21.90 g</span></label>
-          <input type="range" id="sliderReactantB" min="1.0" max="40.0" step="0.5" value="21.9" oninput="updateStoichiometry()">
-        </div>
-
-        <div class="control-group">
-          <label>পরীক্ষাগারে উৎপাদের শতকরা হার (% Yield): <span id="valYieldPct" class="val">100%</span></label>
-          <input type="range" id="sliderYieldPct" min="50" max="100" step="1" value="100" oninput="updateStoichiometry()">
-        </div>
-      </div>
-    </div>
-
-    <!-- Stoichiometric Summary Table -->
-    <div style="overflow-x:auto;">
-      <table class="table-sm">
-        <thead>
-          <tr>
-            <th>উপাদান</th>
-            <th>প্রদত্ত পরিমাণ (g)</th>
-            <th>মোল সংখ্যা (mol)</th>
-            <th>বিক্রিয়ায় প্রয়োজন</th>
-            <th>অবশিষ্ট পরিমাণ</th>
-            <th>স্ট্যাটাস</th>
-          </tr>
-        </thead>
-        <tbody id="stoichTableBody">
-          <!-- Filled dynamically by JS -->
-        </tbody>
-      </table>
-    </div>
-
-    <div class="readout-grid">
-      <div class="readout-card">
-        <div class="title">তাত্ত্বিক উৎপাদ (Theoretical)</div>
-        <div class="value" id="theoYieldVal">19.04 g</div>
-        <div class="unit" id="theoProductLabel">MgCl₂</div>
-      </div>
-      <div class="readout-card">
-        <div class="title">প্রকৃত উৎপাদ (Actual Yield)</div>
-        <div class="value" id="actualYieldVal">19.04 g</div>
-        <div class="unit">শতকরা <span id="actualYieldPct">100</span>%</div>
-      </div>
-      <div class="readout-card">
-        <div class="title">গ্যাসীয় উৎপাদের আয়তন (STP)</div>
-        <div class="value" id="gasVolumeVal">4.48 L</div>
-        <div class="unit">H₂ গ্যাস (STP-তে)</div>
-      </div>
-    </div>
-
-    <div class="callout">
-      <strong>লিমিটিং বিক্রিয়ক নিয়ম:</strong> যে বিক্রিয়ক বিক্রিয়ায় আগে নিঃশেষ হয়ে যায় তাকে <strong>লিমিটিং বিক্রিয়ক</strong> বলে। উৎপাদের পরিমাণ সবসময় লিমিটিং বিক্রিয়কের পরিমাণের ওপর নির্ভর করে নির্ধারিত হয়।
-    </div>
-  </div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#a9ccd6" stop-opacity=".55"/><stop offset=".12" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#d8ebf0" stop-opacity=".12"/><stop offset=".8" stop-color="#cfe5ec" stop-opacity=".12"/><stop offset="1" stop-color="#8fb7c3" stop-opacity=".55"/></linearGradient>
+<linearGradient id="wa" x1="0" x2="1"><stop offset="0" stop-color="#5da9cf" stop-opacity=".85"/><stop offset=".35" stop-color="#9bd0ea" stop-opacity=".7"/><stop offset="1" stop-color="#4b97bf" stop-opacity=".88"/></linearGradient>
+<linearGradient id="was" x1="0" x2="1"><stop offset="0" stop-color="#d3edf8"/><stop offset="1" stop-color="#8ec6e0"/></linearGradient>
+<linearGradient id="me" x1="0" x2="1"><stop offset="0" stop-color="#7d8a90"/><stop offset=".3" stop-color="#eef3f4"/><stop offset=".6" stop-color="#a9b5b9"/><stop offset="1" stop-color="#5d696e"/></linearGradient>
+<linearGradient id="be" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9b98c"/><stop offset="1" stop-color="#b98f5c"/></linearGradient>
+<radialGradient id="gH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3cdd2"/></radialGradient>
+<radialGradient id="gO" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9d92"/><stop offset="1" stop-color="#c8281c"/></radialGradient>
+<radialGradient id="gN" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#2c57c9"/></radialGradient>
+<radialGradient id="gC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a8f94"/><stop offset="1" stop-color="#2f3336"/></radialGradient>
+<radialGradient id="gCl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c4f0ad"/><stop offset="1" stop-color="#4fa63f"/></radialGradient>
+<radialGradient id="gMg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6f9fa"/><stop offset="1" stop-color="#8b999f"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".6" stop-color="#ffd15c" stop-opacity=".45"/><stop offset="1" stop-color="#ffd15c" stop-opacity="0"/></radialGradient>
+<linearGradient id="stp" x1="0" x2="1"><stop offset="0" stop-color="#c3dfe8"/><stop offset=".35" stop-color="#f5fcff"/><stop offset="1" stop-color="#a9ccd7"/></linearGradient>
+<linearGradient id="pla" x1="0" x2="1"><stop offset="0" stop-color="#d9e4e8"/><stop offset=".3" stop-color="#ffffff"/><stop offset="1" stop-color="#bccdd3"/></linearGradient>
+<linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#a44a30"/><stop offset=".35" stop-color="#e08a69"/><stop offset="1" stop-color="#8a3a24"/></linearGradient>
+<linearGradient id="bod" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f7f8"/><stop offset="1" stop-color="#b4c1c6"/></linearGradient>
+</defs></svg><div class="wrap">
+<h1>দ্রবণ ও লিমিটিং বিক্রিয়ক ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="solution">মোলার দ্রবণ</button>
+  <button role="tab" data-lab-tab="limiting">লিমিটিং বিক্রিয়ক</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
-
+<section class="panel" id="p-solution">
+  <div class="seg" id="so-mode" style="margin-bottom:10px"><button class="btn" data-v="make">দ্রবণ তৈরি</button><button class="btn" data-v="dil">লঘু করা</button></div>
+  <div class="sub" id="so-make">
+    <div class="card stage"><svg id="sv-make" viewBox="0 -34 360 372" role="img" aria-label="নিক্তিতে দ্রব মাপা এবং আয়তনিক ফ্লাস্কে পানি ভরা"></svg></div>
+    <div class="card pane">
+      <label class="lbl" for="mk-task">কাজ বাছাই করো</label>
+      <select id="mk-task" style="width:100%"></select>
+      <div id="mk-weigh" style="margin-top:6px">
+        <label class="lbl" for="mk-w">নিক্তিতে দ্রব: <span class="val" id="mk-wv"></span></label>
+        <input type="range" id="mk-w" min="0" max="15" step="0.1" value="0">
+        <div class="seg" id="mk-fine"><button class="btn" data-v="-0.1">−0.1</button><button class="btn" data-v="-0.005">−0.005</button><button class="btn" data-v="0.005">+0.005</button><button class="btn" data-v="0.1">+0.1</button></div>
+        <div class="row"><button class="btn pri" id="mk-tip" style="flex:1 1 140px">ফ্লাস্কে ঢালো</button><button class="btn" id="mk-hint">হিসাব দেখাও</button></div>
+      </div>
+      <div id="mk-fill" style="margin-top:8px" hidden>
+        <div class="seg"><button class="btn pri hold" id="mk-pour" style="flex:1.7 1 0">পানি ঢালো (চেপে ধরো)</button><button class="btn" id="mk-drop">এক ফোঁটা</button></div>
+        <div class="row"><button class="btn" id="mk-shake" style="flex:1 1 0">ঝাঁকাও</button><button class="btn" id="mk-check" style="flex:1 1 0">যাচাই করো</button><button class="btn" id="mk-re">আবার</button></div>
+      </div>
+      <div class="facts"><div><small>দ্রব</small><b id="mk-f1"></b></div><div><small>আয়তন</small><b id="mk-f2"></b></div><div><small>মোলারিটি</small><b id="mk-f3"></b></div></div>
+      <div class="note" id="mk-why" role="status" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="sub" id="so-dil">
+    <div class="card stage"><svg id="sv-dil" viewBox="0 -34 360 372" role="img" aria-label="গাঢ় দ্রবণ থেকে মেপে নিয়ে আয়তনিক ফ্লাস্কে লঘু দ্রবণ তৈরি"></svg></div>
+    <div class="card pane">
+      <label class="lbl" for="di-task">কাজ বাছাই করো</label>
+      <select id="di-task" style="width:100%"></select>
+      <label class="lbl" for="di-v" style="display:block;margin-top:6px">গাঢ় দ্রবণ নেবে: <span class="val" id="di-vv"></span></label>
+      <input type="range" id="di-v" min="5" max="100" step="5" value="10">
+      <div class="row"><button class="btn pri" id="di-go" style="flex:1 1 0">নাও ও দাগ পর্যন্ত পানি ভরো</button><button class="btn" id="di-re" style="flex:1 1 0" hidden>আবার</button></div>
+      <div class="facts"><div><small>CuSO₄</small><b id="di-f1"></b></div><div><small>আয়তন</small><b id="di-f2"></b></div><div><small>মোলারিটি</small><b id="di-f3"></b></div></div>
+      <div class="note" id="di-why" role="status" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p-limiting">
+  <div class="card stage"><svg id="sv-lim" viewBox="0 0 360 282" role="img" aria-label="বদ্ধ জারে বিক্রিয়কের কণা মিলে উৎপাদ তৈরি হচ্ছে"></svg></div>
+  <div class="card pane">
+    <select id="li-rx" aria-label="বিক্রিয়া বাছাই করো" style="width:100%"></select>
+    <div class="two" style="margin-top:8px"><div class="step" id="li-a"></div><div class="step" id="li-b"></div></div>
+    <p class="ask" style="margin-top:8px" id="li-ask">অনুমান করো: কোনটি আগে শেষ হবে?</p>
+    <div class="seg" id="li-g"></div>
+    <div class="note" id="li-why" role="status" style="margin-top:8px"></div>
+  </div>
+  <div class="card pane" id="li-res" hidden>
+    <h2>প্রতিটি কণাকে 1 মোল ধরলে</h2>
+    <table><thead><tr><th>পদার্থ</th><th>নেওয়া</th><th>খরচ</th><th>শেষে আছে</th></tr></thead><tbody id="li-tb"></tbody></table>
+    <label class="lbl" for="li-y" style="display:block;margin-top:10px">পরীক্ষাগারে সত্যিই পাওয়া গেল: <span class="val" id="li-yv"></span></label>
+    <input type="range" id="li-y" min="50" max="100" step="1" value="90">
+    <div class="note" id="li-yw" role="status"></div>
+  </div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-  // Tab Switching
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    if (tabId === 'flask') {
-      document.querySelectorAll('.tab-btn')[0].classList.add('active');
-      document.getElementById('tab-flask').classList.add('active');
-      updateFlaskPrep();
-    } else if (tabId === 'dilution') {
-      document.querySelectorAll('.tab-btn')[1].classList.add('active');
-      document.getElementById('tab-dilution').classList.add('active');
-      updateDilution();
-    } else if (tabId === 'stoich') {
-      document.querySelectorAll('.tab-btn')[2].classList.add('active');
-      document.getElementById('tab-stoich').classList.add('active');
-      updateStoichiometry();
-    }
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: '250 mL 0.1 মোলার Na₂CO₃ দ্রবণ বানাতে কত গ্রাম Na₂CO₃ লাগে? (M = 106)', opts: ['2.65 g', '10.6 g', '26.5 g', '0.265 g'], a: 0, why: 'w = S × V × M ÷ 1000 = 0.1 × 250 × 106 ÷ 1000 = 2.65 g। 10.6 g লাগে 1000 mL-এ।' },
+  { q: 'আয়তনিক ফ্লাস্কে পানি দাগের ওপরে উঠে গেল। কী করা উচিত?', opts: ['বাড়তি অংশ পিপেটে তুলে ফেলা', 'দ্রবণ ফেলে নতুন করে বানানো', 'আরেকটু দ্রব আন্দাজে মেশানো', 'কিছুই না, মোলারিটি একই থাকে'], a: 1, why: 'আয়তন বাড়ায় মোলারিটি কমে গেছে। দ্রবণ তুললে দ্রবও চলে যায়, তাই ঠিক হয় না।' },
+  { q: 'দ্রবণে শুধু পানি মেশালে কোনটি একই থাকে?', opts: ['মোলারিটি', 'দ্রবণের আয়তন', 'দ্রবের মোল সংখ্যা', 'রঙের গাঢ়ত্ব'], a: 2, why: 'দ্রব যোগ বা বাদ হয় না। একই মোল বেশি আয়তনে ছড়ায় বলে মোলারিটি কমে।' },
+  { q: '0.5 মোলার দ্রবণ থেকে 250 mL 0.1 মোলার দ্রবণ বানাতে গাঢ় দ্রবণ কত mL লাগে?', opts: ['25', '50', '125', '200'], a: 1, why: 'V₁ = 0.1 × 250 ÷ 0.5 = 50 mL। বাকি 200 mL পানি।' },
+  { q: '2Mg + O₂ → 2MgO। 70টি Mg পরমাণু ও 30টি O₂ অণু মেশালে লিমিটিং বিক্রিয়ক কোনটি?', opts: ['Mg', 'O₂', 'MgO', 'কোনোটিই নয়'], a: 1, why: '70টি Mg-এর জন্য লাগে 35টি O₂, আছে 30টি। তাই O₂ আগে শেষ হয়, 10টি Mg থেকে যায়।' },
+  { q: 'হিসাবে MgO হওয়ার কথা 160 g, পাওয়া গেল 136 g। উৎপাদের শতকরা পরিমাণ কত?', opts: ['15%', '24%', '85%', '117.6%'], a: 2, why: '136 × 100 ÷ 160 = 85। প্রকৃত উৎপাদ ওপরে, হিসাবকৃত উৎপাদ নিচে।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
+  });
+  score();
+}
+const el = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2;
+const f2 = (x, d = 2) => (+x).toFixed(d);
+const trim = (x, d = 3) => String(+(+x).toFixed(d));
+let activeTab = '';
+/* one animation loop, running only while a visible tab needs it */
+const loops = {};
+let raf = 0, last = 0;
+function kick() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+function tick(t) {
+  raf = 0; const dt = Math.min(.05, (t - last) / 1000); last = t;
+  let more = false; const fn = loops[activeTab];
+  if (fn) more = fn(dt);
+  if (more && !document.hidden) raf = requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+document.addEventListener('labtab', e => { activeTab = e.detail; kick(); });
+
+/* ---------- volumetric flask: real profile, so level follows volume ---------- */
+const TOP = 62, NECK = 176, BASE = 298, MARK = 112, RN = 10;
+const PROF = [[176, 10], [184, 12.5], [194, 22], [206, 37], [220, 50], [236, 59], [252, 62], [268, 59], [282, 50], [291, 41], [296, 35], [298, 31]];
+function rad(y) {
+  if (y <= NECK) return RN; if (y >= BASE) return 31;
+  let i = 0; while (PROF[i + 1][0] < y) i++;
+  const p = k => PROF[clamp(k, 0, PROF.length - 1)], [x0, a] = p(i - 1), [x1, b] = p(i), [x2, c] = p(i + 1), [x3, d] = p(i + 2);
+  const h = x2 - x1, m1 = i ? (c - a) / (x2 - x0) : (c - b) / h, m2 = (d - b) / ((x3 - x1) || h), t = (y - x1) / h, t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + t) * h * m1 + (3 * t2 - 2 * t3) * c + (t3 - t2) * h * m2;
+}
+const CUM = []; { let s = 0; for (let y = BASE; y >= TOP; y -= .5) { CUM.push([y, s]); s += rad(y - .25) ** 2 * .5; } }
+const VM = CUM.find(c => c[0] <= MARK)[1];
+/* fraction of marked volume -> y of surface */
+function yOf(f) { const v = f * VM; if (v <= 0) return BASE; let lo = 0, hi = CUM.length - 1; if (v >= CUM[hi][1]) return TOP; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (CUM[m][1] < v) lo = m; else hi = m; } const [y0, a] = CUM[lo], [y1, b] = CUM[hi]; return y0 + (y1 - y0) * (v - a) / (b - a); }
+const FMAX = CUM[CUM.length - 1][1] / VM;
+const NECKF = CUM.find(c => c[0] <= NECK)[1] / VM;
+function flaskPath(cx, inset = 0) {
+  const L = [], Rr = []; for (let y = NECK; y <= BASE; y += 2) { const r = rad(y) - inset; Rr.push(`${(cx + r).toFixed(1)} ${y}`); L.unshift(`${(cx - r).toFixed(1)} ${y}`); }
+  return `M${cx - RN + inset} ${TOP}V${NECK}L${[...L].reverse().join('L')}Q${cx - 28} ${BASE + 2 - inset} ${cx - 22} ${BASE + 2 - inset}H${cx + 22}Q${cx + 28} ${BASE + 2 - inset} ${Rr[Rr.length - 1]}L${[...Rr].reverse().join('L')}V${TOP}Z`;
+}
+/* liquid colour: [r,g,b] and strength 0..1 */
+const BLUE = [22, 104, 196];
+function tint(rgb, k) { return rgb && k > 0 ? `rgba(${rgb},${(.1 + .72 * Math.min(1, k)).toFixed(3)})` : ''; }
+function flask(cx, f, o = {}) {
+  const y = yOf(f), id = o.id, r = rad(y) - 1.6, col = tint(o.rgb, o.k || 0), neck = y <= NECK;
+  const ell = neck ? 2.6 : clamp(r * .13, 3, 8);
+  let s = `<ellipse cx="${cx + 5}" cy="${BASE + 3}" rx="54" ry="5" fill="#5c4524" opacity=".28"/>`;
+  s += `<clipPath id="${id}"><path d="${flaskPath(cx, 1.6)}"/></clipPath><path d="${flaskPath(cx)}" fill="url(#gl)"/>`;
+  s += `<g clip-path="url(#${id})">`;
+  if (o.back) s += o.back;
+  if (f > 0) {
+    s += `<rect x="${cx - 66}" y="${y}" width="132" height="${BASE + 4 - y}" fill="url(#wa)"/>`;
+    if (col) s += `<rect x="${cx - 66}" y="${y}" width="132" height="${BASE + 4 - y}" fill="${col}"/>`;
+    s += `<ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${ell}" fill="url(#was)"/>`; if (col) s += `<ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${ell}" fill="${col}" opacity=".75"/>`;
+    s += `<path d="M${cx - r} ${y}A${r} ${ell} 0 0 0 ${cx + r} ${y}" fill="none" stroke="#3f88ab" stroke-width="1.1" opacity=".8"/>`;
   }
+  if (o.inner) s += o.inner;
+  s += '</g>';
+  s += `<path d="${flaskPath(cx)}" fill="none" stroke="#5f8d9d" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<path d="M${cx - 42} 262Q${cx - 50} 232 ${cx - 24} 208" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M${cx - 5.5} 72V168" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M${cx + 46} 268Q${cx + 40} 283 ${cx + 28} 291" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`;
+  /* rim and calibration mark */
+  s += `<ellipse cx="${cx}" cy="${TOP}" rx="13" ry="3.6" fill="#e9f5f9" stroke="#5f8d9d" stroke-width="2"/>`;
+  s += `<path d="M${cx - RN} ${MARK}A${RN} 2.6 0 0 0 ${cx + RN} ${MARK}" fill="none" stroke="#b42318" stroke-width="2"/><path d="M${cx - RN} ${MARK}A${RN} 2.6 0 0 1 ${cx + RN} ${MARK}" fill="none" stroke="#b42318" stroke-width="1" opacity=".5"/>`;
+  s += `<text x="${cx}" y="248" text-anchor="middle" class="tb" fill="#1d4b59">${o.vol} mL</text>`;
+  return s;
+}
+const bench = `<rect x="0" y="300" width="360" height="38" fill="url(#be)"/><path d="M0 300.5H360" stroke="#efd9b4" stroke-width="1.6"/>`;
+function stopper(cx) { return `<path d="M${cx - 9} 66L${cx - 11} 48H${cx + 11}L${cx + 9} 66Z" fill="url(#stp)" stroke="#5f8d9d" stroke-width="1.6"/><ellipse cx="${cx}" cy="46" rx="15" ry="4.6" fill="#eaf6fa" stroke="#5f8d9d" stroke-width="1.8"/>`; }
+function funnel(cx) { return `<path d="M${cx - 27} 24L${cx - 5} 54V84L${cx + 4} 88V54L${cx + 27} 24Z" fill="url(#gl)" stroke="#5f8d9d" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="${cx}" cy="24" rx="27" ry="6" fill="#eef8fb" fill-opacity=".7" stroke="#5f8d9d" stroke-width="1.8"/><path d="M${cx - 18} 31L${cx - 6} 48" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`; }
 
-  // TAB 1: Volumetric Flask Logic
-  function updateFlaskPrep() {
-    const soluteData = document.getElementById('soluteSelect').value.split(',');
-    const M = parseFloat(soluteData[0]);
-    const formula = soluteData[1];
-    const nameBangla = soluteData[2];
-    const color = soluteData[3];
-
-    const V = parseFloat(document.getElementById('volSelect').value);
-    const S = parseFloat(document.getElementById('molarSlider').value);
-
-    document.getElementById('volVal').textContent = V + ' mL';
-    document.getElementById('molarVal').textContent = S.toFixed(2) + ' M';
-
-    // W = (S * M * V) / 1000
-    const W = (S * M * V) / 1000;
-    const n = W / M;
-    const NA = 6.023e23;
-    const molecules = n * NA;
-
-    document.getElementById('massNeeded').textContent = W.toFixed(3);
-    document.getElementById('moleCount').textContent = n.toFixed(3);
-    document.getElementById('balanceText').textContent = W.toFixed(3) + ' g';
-
-    // Formatting molecule count in scientific notation
-    const exp = Math.floor(Math.log10(molecules));
-    const coeff = (molecules / Math.pow(10, exp)).toFixed(2);
-    document.getElementById('moleculeCount').textContent = coeff + '×10²' + (exp - 20 >= 0 ? ['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'][exp-20] : exp);
-
-    // Classification of solution
-    let typeStr = 'লঘু দ্রবণ';
-    if (Math.abs(S - 1.0) < 0.01) typeStr = '১ মোলার দ্রবণ (1 M)';
-    else if (Math.abs(S - 0.5) < 0.01) typeStr = 'সেমিমোলার দ্রবণ (0.5 M)';
-    else if (Math.abs(S - 0.1) < 0.01) typeStr = 'ডেসিমোলার দ্রবণ (0.1 M)';
-    else if (Math.abs(S - 0.01) < 0.005) typeStr = 'সেন্টিমোলার দ্রবণ (0.01 M)';
-    else if (S > 1.0) typeStr = 'গাঢ় দ্রবণ (> 1 M)';
-    else if (S > 0.5) typeStr = 'সেমিমোলারের চেয়ে গাঢ়';
-    else if (S > 0.1) typeStr = 'ডেসিমোলারের চেয়ে গাঢ়';
-    document.getElementById('solType').textContent = typeStr;
-
-    // Visual Updates
-    document.getElementById('flaskLabelM').textContent = S.toFixed(2) + ' M ' + formula;
-    document.getElementById('flaskLabelV').textContent = V + ' mL';
-    document.getElementById('solutePowder').setAttribute('fill', color);
-
-    // Callout text
-    document.getElementById('calloutW').textContent = W.toFixed(3);
-    document.getElementById('calloutS').textContent = S.toFixed(2);
+/* ---------- tab: solution / make ---------- */
+const SOL = {
+  na: { n: 'Na₂CO₃', M: 106, grain: '#ffffff', edge: '#aeb9bf' },
+  cl: { n: 'NaCl', M: 58.5, grain: '#ffffff', edge: '#aeb9bf' },
+  cu: { n: 'CuSO₄·5H₂O', M: 249.5, grain: '#3b8fe0', edge: '#1c5ca3', rgb: BLUE },
+};
+const TASKS = [{ s: 'na', S: .1, V: 250 }, { s: 'cl', S: .2, V: 250 }, { s: 'na', S: .5, V: 200 }, { s: 'cu', S: .1, V: 500 }];
+el('mk-task').innerHTML = TASKS.map((t, i) => `<option value="${i}">${t.V} mL ${t.S} মোলার ${SOL[t.s].n} তৈরি করো</option>`).join('');
+const FX = 232; /* flask centre */
+const mk = { t: 0, w: 0, f: 0, stage: 'weigh', tip: 0, shake: 0, dis: 0, pour: false, sq: 0, drops: [], hint: false, res: null };
+const task = () => TASKS[mk.t];
+const need = t => t.S * t.V * SOL[t.s].M / 1000;
+const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function heap(cx, by, w, sol, k = 1) { /* pile of crystals, size from mass */
+  if (w <= 0 || k <= 0) return ''; const R = clamp(5 + 5.2 * Math.sqrt(w), 6, 25) * Math.sqrt(k), h = R * .62, g = rng(77);
+  let s = `<path d="M${cx - R} ${by}Q${cx - R * .55} ${by - h * .5} ${cx - R * .12} ${by - h}Q${cx + R * .5} ${by - h * .7} ${cx + R} ${by}Z" fill="${sol.rgb ? '#3f91df' : '#edf2f4'}" stroke="${sol.edge}" stroke-width="1.2"/>`;
+  for (let i = 0; i < 34 * R / 25; i++) { const u = g() * 2 - 1, v = g() * (1 - Math.abs(u)), x = cx + u * R * .93, y = by - 1.5 - v * h * .9, a = 2.1; s += `<path d="M${x - a} ${y}L${x} ${y - a}L${x + a} ${y}L${x} ${y + a}Z" fill="${v > .45 ? '#fff' : sol.grain}" fill-opacity="${sol.rgb && v > .45 ? .55 : 1}" stroke="${sol.edge}" stroke-width=".6"/>`; }
+  return s;
+}
+function bottle(w, sol, x, y, rot) { /* weighing bottle, origin at bottom centre */
+  return `<g transform="translate(${x} ${y}) rotate(${rot} 0 -22)">${w > 0 ? heap(0, -3, w, sol) : ''}<path d="M-27 -44V-5Q-27 0 -21 0H21Q27 0 27 -5V-44" fill="url(#gl)" stroke="#5f8d9d" stroke-width="1.8"/><ellipse cx="0" cy="-44" rx="27" ry="5" fill="#eef8fb" fill-opacity=".45" stroke="#5f8d9d" stroke-width="1.8"/><path d="M-21 -36V-10" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".85"/></g>`;
+}
+function washBottle(use) {
+  const b = `<path d="M-19 -58Q-20 -70 -8 -74H8Q20 -70 19 -58V-6Q19 0 13 0H-13Q-19 0 -19 -6Z" fill="url(#pla)" stroke="#7f979f" stroke-width="1.7"/><rect x="-16.5" y="-46" width="33" height="44" rx="4" fill="url(#wa)" opacity=".55"/><rect x="-9" y="-85" width="18" height="12" rx="2.5" fill="url(#cap)" stroke="#7a2f1d" stroke-width="1.3"/><path d="M0 -84V-94Q0 -99 -6 -99H-37Q-42 -99 -44 -93L-46 -87" fill="none" stroke="#7f979f" stroke-width="4.4" stroke-linecap="round"/><path d="M0 -84V-94Q0 -99 -6 -99H-37Q-42 -99 -44 -93L-46 -87" fill="none" stroke="#eef6f8" stroke-width="2" stroke-linecap="round"/><path d="M-13 -60V-14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  return use ? `<g transform="translate(${FX + 38} 102) rotate(14)">${b}</g>` : `<ellipse cx="335" cy="302" rx="24" ry="4" fill="#5c4524" opacity=".25"/><g transform="translate(333 300)">${b}</g>`;
+}
+function molar() { return mk.f > 0 ? 1000 * mk.w / (mk.f * task().V * SOL[task().s].M) : 0; }
+function lens(cx, cy, r) { /* magnified neck around the mark */
+  const z = 4, y = cy + (yOf(mk.f) - MARK) * z, w = 32, col = tint(SOL[task().s].rgb, mk.dis ? molar() : 0);
+  let s = `<path class="ld" d="M${cx + r} ${cy}L${FX - RN} ${MARK}"/><clipPath id="lc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#lc)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f7fcfd"/><rect x="${cx - w / 2}" y="${cy - r}" width="${w}" height="${2 * r}" fill="#eaf5f8"/>`;
+  if (mk.f > 0 && y < cy + r + 10) { const yy = Math.max(y, cy - r - 8), d = `M${cx - w / 2} ${yy - 5}Q${cx} ${yy + 5} ${cx + w / 2} ${yy - 5}V${cy + r}H${cx - w / 2}Z`; s += `<path d="${d}" fill="url(#wa)"/>${col ? `<path d="${d}" fill="${col}"/>` : ''}<path d="M${cx - w / 2} ${yy - 5}Q${cx} ${yy + 5} ${cx + w / 2} ${yy - 5}" fill="none" stroke="#256a8c" stroke-width="1.8"/>`; }
+  s += `<path d="M${cx - w / 2} ${cy - r}V${cy + r}M${cx + w / 2} ${cy - r}V${cy + r}" stroke="#5f8d9d" stroke-width="2.4"/><path d="M${cx - w / 2} ${cy}H${cx + w / 2}" stroke="#b42318" stroke-width="1.8"/></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#me)" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${r + 2}" fill="none" stroke="#5d696e" stroke-width=".8"/>`;
+  return s;
+}
+function drawMake() {
+  const t = task(), sol = SOL[t.s], filling = mk.stage !== 'weigh' && mk.stage !== 'tip', p = mk.tip;
+  let s = bench;
+  /* balance with draught shield */
+  s += `<ellipse cx="82" cy="302" rx="68" ry="5" fill="#5c4524" opacity=".28"/><rect x="20" y="136" width="120" height="112" rx="4" fill="url(#gl)" stroke="#7f979f" stroke-width="1.8"/><path d="M80 138V246" stroke="#9fb7be" stroke-width="1.2" opacity=".7"/><path d="M30 146V236" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
+  s += `<rect x="76" y="230" width="8" height="18" fill="url(#me)"/><ellipse cx="80" cy="231" rx="36" ry="6" fill="#77858b"/><ellipse cx="80" cy="228.5" rx="36" ry="6" fill="url(#me)" stroke="#5d696e" stroke-width="1"/>`;
+  s += `<path d="M14 254Q14 247 22 247H138Q146 247 146 254L150 294Q150 300 143 300H17Q10 300 10 294Z" fill="url(#bod)" stroke="#5f7177" stroke-width="1.8"/><rect x="34" y="258" width="92" height="28" rx="4" fill="#d3e6cf" stroke="#6e8574" stroke-width="1.6"/>`;
+  const shown = mk.stage === 'weigh' ? mk.w : mk.stage === 'tip' ? mk.w * (p < .3 ? 1 : 0) : 0;
+  s += `<text x="118" y="278" text-anchor="end" class="tb num" style="font-size:17px;fill:#1f3b2c">${f2(shown, 3)} g</text>`;
+  s += `<text x="80" y="126" text-anchor="middle" class="t2">নিক্তি</text>`;
+  const L = FX, ang = mk.shake > 0 ? Math.sin(mk.shake * 26) * 7 * Math.min(1, mk.shake * 2) : 0;
+  /* solids lying in the flask */
+  const inFlask = mk.stage === 'tip' ? clamp((p - .4) / .45, 0, 1) : filling ? 1 - mk.dis : 0;
+  let grains = '';
+  if (mk.stage === 'tip' && p > .36 && p < .9) { const g = rng(5 + ((p * 60) | 0)); for (let i = 0; i < 16; i++) { const y = 60 + g() * 230; grains += `<circle cx="${L + (g() - .5) * (y > 180 ? 16 : 9)}" cy="${y}" r="1.9" fill="${sol.grain}" stroke="${sol.edge}" stroke-width=".7"/>`; } }
+  let inner = heap(L, BASE, mk.w, sol, inFlask) + grains;
+  if (filling && mk.dis > 0 && mk.dis < 1 && sol.rgb) inner += `<ellipse cx="${L}" cy="280" rx="46" ry="${20 + 30 * mk.dis}" fill="rgba(22,104,196,.28)"/>`;
+  s += `<g transform="rotate(${ang.toFixed(2)} ${L} 300)">` + flask(L, mk.f, { id: 'fcm', rgb: sol.rgb, k: mk.dis * Math.min(1, molar() * 2.2), vol: t.V, inner });
+  const stoppered = mk.stage === 'shake' || mk.stage === 'done';
+  s += stoppered ? stopper(L) : funnel(L); s += '</g>';
+  if (filling && !stoppered) {
+    s += washBottle(true);
+    if (mk.pour || mk.sq > 0) s += `<path d="M${L + 14} 7Q${L + 9} 22 ${L + 2} 48V${Math.min(yOf(mk.f), 290)}" fill="none" stroke="#69b2d6" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>`;
+    mk.drops.forEach(d => { s += `<path d="M${L} ${d - 6}Q${L + 4} ${d} ${L} ${d + 3}Q${L - 4} ${d} ${L} ${d - 6}Z" fill="#69b2d6" stroke="#3f88ab" stroke-width=".8"/>`; });
+  } else s += washBottle(false) + `<text x="321" y="324" text-anchor="middle" style="fill:#4a3513">ওয়াশ বোতল</text>`;
+  if (filling && mk.stage !== 'shake') s += lens(166, 92, 30) + `<text x="166" y="${52}" text-anchor="middle" class="t2">বড় করে</text>`;
+  if (mk.stage === 'shake') { /* flask is moving: no leader lines */ } else if (!filling || stoppered) s += `<path class="ld" d="M${L + RN + 1} ${MARK}L${L + 26} ${MARK - 8}"/><text x="${L + 29}" y="${MARK - 5}">দাগ</text>`; else s += `<path class="ld" d="M${L + RN + 1} ${MARK + 1}L${L + 26} ${MARK + 24}"/><text x="${L + 28}" y="${MARK + 33}">দাগ</text>`;
+  s += `<text x="${L}" y="324" text-anchor="middle" style="fill:#4a3513">আয়তনিক ফ্লাস্ক</text><text x="80" y="324" text-anchor="middle" style="fill:#4a3513">ওজন বোতলে ${sol.rgb ? 'তুঁতে' : sol.n}</text>`;
+  /* weighing bottle: on pan, or carried over the funnel */
+  let bx = 80, by = 228, br = 0, bw = mk.w;
+  if (mk.stage === 'tip') { const a = ease(clamp(p / .34, 0, 1)), b = ease(clamp((p - .86) / .14, 0, 1)), k = a * (1 - b); bx = 80 + (L - 34 - 80) * k; by = 228 - 196 * k; br = 108 * ease(clamp((p - .3) / .1, 0, 1)) * (1 - b); bw = p < .36 ? mk.w : mk.w * (1 - clamp((p - .38) / .42, 0, 1)); if (bw < .05) bw = 0; }
+  else if (mk.stage !== 'weigh') bw = 0;
+  s += bottle(bw, sol, bx, by, br);
+  el('sv-make').innerHTML = s;
+}
+function say(id, html, cls = '') { el(id).innerHTML = html; el(id).className = 'note ' + cls; }
+function uiMake() {
+  const t = task(), sol = SOL[t.s], fill = mk.stage !== 'weigh' && mk.stage !== 'tip';
+  el('mk-weigh').hidden = fill; el('mk-fill').hidden = !fill;
+  el('mk-w').value = mk.w; el('mk-wv').textContent = f2(mk.w, 3) + ' g'; el('mk-tip').disabled = mk.stage === 'tip';
+  const V = mk.f * t.V; el('mk-f1').textContent = mk.w ? f2(mk.w, 3) + ' g' : '0 g'; el('mk-f2').textContent = (Math.abs(V - Math.round(V)) < .05 ? Math.round(V) : f2(V, 1)) + ' mL';
+  el('mk-f3').textContent = !fill || mk.f <= 0 ? '—' : mk.dis < 1 ? 'গলেনি' : f2(molar(), 4);
+  ['mk-pour', 'mk-drop', 'mk-shake', 'mk-check'].forEach(i => { el(i).disabled = mk.stage === 'done' || mk.stage === 'shake'; el(i).style.opacity = el(i).disabled ? .5 : 1; });
+}
+function helpMake() {
+  const t = task(), sol = SOL[t.s];
+  if (mk.stage === 'weigh') return say('mk-why', mk.hint ? `<p><b>w = S × V × M ÷ 1000</b></p><p>= ${t.S} × ${t.V} × ${sol.M} ÷ 1000 = <b>${trim(need(t))} g</b></p>` : `কত গ্রাম ${sol.n} লাগবে হিসাব করো (M = ${sol.M}), তারপর নিক্তিতে মেপে ফ্লাস্কে ঢালো।${sol.rgb ? ' তুঁতে হাতে ধরবে না, চামচ ব্যবহার করবে।' : ''}`);
+  if (mk.stage === 'fill') {
+    if (mk.f > 1.0014) return say('mk-why', `<b>দাগ পেরিয়ে গেছে।</b> আয়তন বেশি, তাই মোলারিটি কমে গেল। পানি তুলে নিলে দ্রবও চলে যাবে। যাচাই করে দেখো।`, 'warn');
+    if (mk.dis < 1) return say('mk-why', mk.f < .35 ? 'প্রায় অর্ধেক পানি ঢালো।' : 'এবার <b>ঝাঁকাও</b>। তলার দানা না গললে দ্রবণ তৈরি হয় না।');
+    if (mk.f < NECKF - .02) return say('mk-why', 'দ্রব গলে গেছে। পানি যত বাড়ছে, মোলারিটি তত কমছে, কিন্তু দ্রবের ভর একই। গলা পর্যন্ত পানি ঢালো।');
+    if (mk.f < .9986) return say('mk-why', 'সরু গলায় সামান্য পানিতেই উপরিতল অনেক ওঠে। এখন <b>এক ফোঁটা</b> করে দাও; আতশ কাচে দেখো, পানির নিচের বাঁক যেন দাগ ছোঁয়।');
+    return say('mk-why', 'পানির নিচের বাঁক দাগে বসেছে। এবার <b>যাচাই করো</b>।', 'good');
   }
+}
+function checkMake() {
+  const t = task(), sol = SOL[t.s], S = molar(), V = mk.f * t.V, w0 = need(t), okW = Math.abs(mk.w - w0) / w0 < .006, okV = Math.abs(mk.f - 1) <= .0014;
+  if (mk.dis < 1) return say('mk-why', 'তলায় দানা রয়ে গেছে। আগে ঝাঁকিয়ে সবটুকু গলাও।', 'warn');
+  if (mk.f < .9986) return say('mk-why', `আয়তন এখন ${f2(V, 1)} mL, দাগ পর্যন্ত ওঠেনি। এ অবস্থায় মোলারিটি ${f2(S, 4)}। আরও পানি দাও।`, 'warn');
+  mk.stage = 'done';
+  const calc = `<p>S = 1000 × ${trim(mk.w)} ÷ (${trim(V, 1)} × ${sol.M}) = <b>${f2(S, okW && okV ? 3 : 4)} মোলার</b></p>`;
+  if (okW && okV) say('mk-why', `<p><b>ঠিক হয়েছে।</b> দরকার ছিল ${t.S} মোলার।</p>${calc}<p>এবার “লঘু করা” অংশে যাও।</p>`, 'good');
+  else say('mk-why', `<p><b>${t.S} মোলার হয়নি।</b></p>${calc}<p>${okW ? '' : `দ্রব ${trim(mk.w)} g ${mk.w > w0 ? 'বেশি' : 'কম'} হয়েছে; লাগত ${trim(w0)} g। `}${okV ? '' : `দাগের ওপরে ${f2(V - t.V, 1)} mL বেশি পানি পড়েছে। `}ফেলে দিয়ে নতুন করে বানাতে হবে।</p>`, 'warn');
+  uiMake(); drawMake();
+}
+function resetMake(keep) { Object.assign(mk, { w: keep ? mk.w : 0, f: 0, stage: 'weigh', tip: 0, shake: 0, dis: 0, pour: false, sq: 0, drops: [], hint: false }); uiMake(); helpMake(); drawMake(); }
+function setW(v) { mk.w = clamp(Math.round(v * 200) / 200, 0, 15); uiMake(); drawMake(); }
+el('mk-task').onchange = e => { mk.t = +e.target.value; resetMake(); };
+el('mk-w').oninput = e => setW(+e.target.value);
+el('mk-fine').onclick = e => { const b = e.target.closest('button'); if (b && mk.stage === 'weigh') setW(mk.w + +b.dataset.v); };
+el('mk-hint').onclick = () => { mk.hint = !mk.hint; helpMake(); };
+el('mk-tip').onclick = () => {
+  if (mk.stage !== 'weigh') return; if (mk.w < .05) return say('mk-why', 'নিক্তিতে এখনো দ্রব নেই। আগে স্লাইডার টেনে মাপো।', 'warn');
+  mk.stage = 'tip'; mk.tip = 0; if (reduced) { mk.stage = 'fill'; } uiMake(); helpMake(); drawMake(); kick();
+};
+const addWater = df => { mk.f = clamp(mk.f + df, 0, FMAX * .985); };
+{ const b = el('mk-pour'); const on = e => { if (mk.stage !== 'fill') return; e.preventDefault(); mk.pour = true; mk.sq = .12; kick(); }, off = () => { mk.pour = false; };
+  b.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(k => b.addEventListener(k, off)); b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('click', e => { if (e.detail === 0 && mk.stage === 'fill') { mk.sq = .4; kick(); } }); }
+el('mk-drop').onclick = () => { if (mk.stage !== 'fill') return; if (reduced) { addWater(.001); uiMake(); helpMake(); drawMake(); } else { mk.drops.push(88); kick(); } };
+el('mk-shake').onclick = () => { if (mk.stage !== 'fill') return; if (mk.f < .05) return say('mk-why', 'আগে কিছু পানি ঢালো, শুকনো দানা গলবে না।', 'warn'); if (reduced) { mk.dis = 1; uiMake(); helpMake(); drawMake(); return; } mk.stage = 'shake'; mk.shake = 1.3; uiMake(); kick(); };
+el('mk-check').onclick = checkMake;
+el('mk-re').onclick = () => resetMake();
+function stepMake(dt) {
+  let more = false;
+  if (mk.stage === 'tip') { mk.tip += dt / 2.1; more = true; if (mk.tip >= 1) { mk.stage = 'fill'; more = false; uiMake(); helpMake(); } }
+  if (mk.stage === 'shake') { mk.shake -= dt; mk.dis = clamp(mk.dis + dt / 1.1, 0, 1); more = true; if (mk.shake <= 0) { mk.shake = 0; mk.dis = 1; mk.stage = 'fill'; helpMake(); more = false; } uiMake(); }
+  if (mk.stage === 'fill' && (mk.pour || mk.sq > 0)) { addWater(dt * (mk.f < NECKF - .01 ? .24 : .011)); mk.sq = Math.max(0, mk.sq - dt); uiMake(); helpMake(); more = true; }
+  if (mk.drops.length) { const y = yOf(mk.f); mk.drops = mk.drops.map(d => d + 260 * dt).filter(d => { if (d >= y) { addWater(.001); return false; } return true; }); uiMake(); helpMake(); more = true; }
+  drawMake(); return more;
+}
 
-  function setPresetMolarity(val) {
-    document.getElementById('molarSlider').value = val;
-    updateFlaskPrep();
+/* ---------- tab: solution / dilute ---------- */
+const DT = [{ S1: .5, S2: .1, V: 250 }, { S1: 1, S2: .25, V: 100 }, { S1: .5, S2: .2, V: 250 }];
+el('di-task').innerHTML = DT.map((t, i) => `<option value="${i}">${t.S1} মোলার থেকে ${t.V} mL ${t.S2} মোলার CuSO₄</option>`).join('');
+const di = { t: 0, v: 10, p: 0, run: false, done: false };
+const DX = 252, dots = (() => { const g = rng(9), a = []; for (let i = 0; i < 40; i++) a.push([g() * 1.8 - .9, g()]); return a; })();
+function drawDil() {
+  const t = DT[di.t], p = di.p, take = ease(clamp(p / .22, 0, 1)), carry = ease(clamp((p - .22) / .2, 0, 1)), out = clamp((p - .42) / .14, 0, 1), fill = ease(clamp((p - .62) / .38, 0, 1));
+  const v1 = di.v / t.V, f = v1 * out + (1 - v1 * out) * fill * (p > .62 ? 1 : 0), n = Math.round(t.S1 * di.v / 2.5), mol = t.S1 * di.v / 1000, S = f > 0 ? mol * out / (f * t.V / 1000) : 0;
+  let s = bench;
+  /* stock reagent bottle */
+  const lv = 176 + 5 * take, bp = 'M30 164Q30 146 48 140Q58 136 58 126V104H96V126Q96 136 106 140Q124 146 124 164V290Q124 300 114 300H40Q30 300 30 290Z';
+  s += `<ellipse cx="82" cy="302" rx="52" ry="5" fill="#5c4524" opacity=".28"/><clipPath id="sbc"><path d="${bp}"/></clipPath><path d="${bp}" fill="url(#gl)"/><g clip-path="url(#sbc)"><rect x="28" y="${lv}" width="98" height="130" fill="url(#wa)"/><rect x="28" y="${lv}" width="98" height="130" fill="${tint(BLUE, t.S1)}"/><ellipse cx="77" cy="${lv}" rx="46" ry="6" fill="url(#was)"/><ellipse cx="77" cy="${lv}" rx="46" ry="6" fill="${tint(BLUE, t.S1)}" opacity=".75"/></g><path d="${bp}" fill="none" stroke="#5f8d9d" stroke-width="2"/><ellipse cx="77" cy="104" rx="22" ry="4.5" fill="#eaf6fa" fill-opacity=".6" stroke="#5f8d9d" stroke-width="2"/><path d="M39 168V282" stroke="#fff" stroke-width="4.4" stroke-linecap="round" opacity=".65"/>`;
+  s += `<rect x="44" y="208" width="68" height="46" rx="4" fill="#fffdf5" stroke="#b9ab86" stroke-width="1.2"/><text x="78" y="227" text-anchor="middle" class="tb">CuSO₄</text><text x="78" y="245" text-anchor="middle" class="num">${t.S1} M</text>`;
+  /* receiving flask */
+  let inner = ''; if (out > 0) for (let i = 0; i < Math.round(n * out); i++) { const [u, q] = dots[i], y0 = yOf(clamp(q * f, .004, .97 * f)) - 1.5, y = y0 > 230 && y0 < 254 && Math.abs(u) < .75 ? y0 + 24 : y0, r = Math.max(3, rad(y) - 6); inner += `<circle cx="${DX + u * r}" cy="${y}" r="3.1" fill="#ff9d3c" stroke="#8a4a0a" stroke-width=".9"/>`; }
+  s += flask(DX, f, { id: 'fcd', rgb: BLUE, k: S, vol: t.V, inner });
+  if (p > .62 && fill < 1) s += `<path d="M${DX + 1} -34V${Math.min(yOf(f), 292)}" stroke="#69b2d6" stroke-width="3" opacity=".8"/><text x="${DX + 14}" y="44" class="t2">পাতিত পানি</text>`;
+  if (di.done) s += stopper(DX);
+  s += `<path class="ld" d="M${DX + RN + 1} ${MARK}L${DX + 30} ${MARK - 8}"/><text x="${DX + 33}" y="${MARK - 4}">দাগ</text>`;
+  /* pipette: bulb type */
+  if (p < .62) { /* tip height: above bottle, dipped, lifted clear of both rims, lowered into the neck */
+    const px = 77 + (DX - 77) * ease(clamp((p - .29) / .1, 0, 1)), full = take * (1 - out);
+    const K = [[0, 94], [.05, 194], [.22, 194], [.29, 57], [.39, 57], [.43, 104], [.57, 104], [.62, 57]]; let q = 0; while (q < K.length - 2 && K[q + 1][0] <= p) q++;
+    const tipY = K[q][1] + (K[q + 1][1] - K[q][1]) * ease(clamp((p - K[q][0]) / (K[q + 1][0] - K[q][0]), 0, 1));
+    const pd = 'M-3 0V46Q-9 50 -9 58V92Q-9 100 -3 104V138L-1 150H1L3 138V104Q9 100 9 92V58Q9 50 3 46V0Z';
+    s += `<g transform="translate(${px.toFixed(1)} ${(tipY - 78).toFixed(1)}) scale(.52)"><clipPath id="ppc"><path d="${pd}"/></clipPath><path d="${pd}" fill="url(#gl)"/><g clip-path="url(#ppc)"><rect x="-10" y="${150 - 126 * full}" width="20" height="${126 * full}" fill="url(#wa)"/><rect x="-10" y="${150 - 126 * full}" width="20" height="${126 * full}" fill="${tint(BLUE, t.S1)}"/></g><path d="${pd}" fill="none" stroke="#5f8d9d" stroke-width="2.8"/><path d="M-5 62V88" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M-7 2Q-11 -14 0 -18Q11 -14 7 2Z" fill="url(#cap)" stroke="#7a2f1d" stroke-width="1.3"/></g>`;
+    if (p === 0) s += `<path class="ld" d="M83 52L122 40"/><text x="125" y="44">পিপেট</text>`;
   }
+  s += `<text x="80" y="324" text-anchor="middle" style="fill:#4a3513">গাঢ় দ্রবণ</text><text x="${DX}" y="324" text-anchor="middle" style="fill:#4a3513">${di.done ? 'লঘু দ্রবণ' : 'আয়তনিক ফ্লাস্ক'}</text>`;
+  if (out >= 1) s += `<circle cx="150" cy="158" r="4" fill="#ff9d3c" stroke="#8a4a0a"/><text x="159" y="163" class="t2">দ্রব</text>`;
+  el('sv-dil').innerHTML = s;
+  el('di-vv').textContent = di.v + ' mL'; el('di-f1').textContent = out > 0 ? trim(mol, 4) + ' মোল' : '—'; el('di-f2').textContent = f > 0 ? Math.round(f * t.V) + ' mL' : '0 mL'; el('di-f3').textContent = S > 0 ? trim(S, 3) : '—';
+}
+function helpDil() {
+  const t = DT[di.t], S = t.S1 * di.v / t.V, V1 = t.S2 * t.V / t.S1;
+  if (!di.done) return say('di-why', di.run ? 'দেখো: কমলা কণা (দ্রব) সংখ্যায় একই থাকছে, শুধু বেশি জায়গায় ছড়িয়ে পড়ছে।' : `কত mL নেবে? পানি মেশালে দ্রব বদলায় না, তাই <b style="white-space:nowrap">S₁V₁ = S₂V₂</b>।`);
+  const c = `<p>S₂ = ${t.S1} × ${di.v} ÷ ${t.V} = <b>${trim(S, 3)} মোলার</b></p>`;
+  if (Math.abs(di.v - V1) < .01) say('di-why', `<p><b>ঠিক হয়েছে।</b> ${di.v} mL গাঢ় দ্রবণে ${t.V - di.v} mL পানি মিশেছে।</p>${c}<p>দ্রবের কণা একই, আয়তন ${trim(t.V / di.v, 1)} গুণ, তাই মোলারিটি ${trim(t.V / di.v, 1)} ভাগের 1 ভাগ।</p>`, 'good');
+  else say('di-why', `<p>দরকার ${t.S2} মোলার, হয়েছে ${trim(S, 3)}। ${di.v > V1 ? 'গাঢ় দ্রবণ বেশি নেওয়া হয়েছে।' : 'গাঢ় দ্রবণ কম নেওয়া হয়েছে।'}</p>${c}<p>V₁ = ${t.S2} × ${t.V} ÷ ${t.S1} বের করে আবার চেষ্টা করো।</p>`, 'warn');
+}
+function uiDil() { el('di-v').disabled = el('di-go').disabled = di.run; el('di-go').style.opacity = di.run ? .5 : 1; el('di-go').hidden = di.done; el('di-re').hidden = !di.done; }
+function resetDil() { di.p = 0; di.run = di.done = false; uiDil(); helpDil(); drawDil(); }
+el('di-task').onchange = e => { di.t = +e.target.value; resetDil(); };
+el('di-v').oninput = e => { di.v = +e.target.value; if (di.done) resetDil(); else drawDil(); };
+el('di-go').onclick = () => { di.run = true; if (reduced) { di.p = 1; di.run = false; di.done = true; } uiDil(); helpDil(); drawDil(); kick(); };
+el('di-re').onclick = resetDil;
+function stepDil(dt) { if (!di.run) { return false; } di.p += dt / 5.2; if (di.p >= 1) { di.p = 1; di.run = false; di.done = true; uiDil(); helpDil(); } drawDil(); return di.run; }
+let soMode = 'make';
+function setMode(m) { soMode = m; document.querySelectorAll('#so-mode .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m)); el('so-make').classList.toggle('on', m === 'make'); el('so-dil').classList.toggle('on', m === 'dil'); kick(); }
+el('so-mode').onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.v); };
+loops.solution = dt => soMode === 'make' ? stepMake(dt) : stepDil(dt);
+resetMake(); resetDil(); setMode('make');
 
-  function animateDissolve() {
-    const liquid = document.getElementById('flaskLiquid');
-    liquid.style.transition = 'opacity 0.5s ease';
-    liquid.style.opacity = '0.3';
-    setTimeout(() => {
-      liquid.style.opacity = '0.9';
-    }, 400);
+/* ---------- tab: limiting reactant ---------- */
+const AT = { H: [9, 'gH', '#7f8d92', '#23423d'], O: [12, 'gO', '#8f1d16', '#fff'], N: [12, 'gN', '#1d3f94', '#fff'], C: [12, 'gC', '#222', '#fff'], Cl: [14.5, 'gCl', '#2f7a26', '#123d0d'], Mg: [15, 'gMg', '#5d696e', '#1f2f35'] };
+const MOL = {
+  Mg: { t: 'Mg', M: 24, a: [['Mg', 0, 0]], u: 'পরমাণু' }, O2: { t: 'O₂', M: 32, a: [['O', -9, 0], ['O', 9, 0]], u: 'অণু' }, MgO: { t: 'MgO', M: 40, a: [['Mg', -10, 0], ['O', 13, 0]], u: 'অণু' },
+  H2: { t: 'H₂', M: 2, a: [['H', -7, 0], ['H', 7, 0]], u: 'অণু' }, Cl2: { t: 'Cl₂', M: 71, a: [['Cl', -11, 0], ['Cl', 11, 0]], u: 'অণু' }, HCl: { t: 'HCl', M: 36.5, a: [['H', -17, 0], ['Cl', 4, 0]], u: 'অণু' },
+  N2: { t: 'N₂', M: 28, a: [['N', -9, 0], ['N', 9, 0]], u: 'অণু' }, NH3: { t: 'NH₃', M: 17, a: [['H', -16, 5], ['H', 16, 5], ['N', 0, -5], ['H', 0, 14]], u: 'অণু' }, H2O: { t: 'H₂O', M: 18, a: [['H', -12, 9], ['H', 12, 9], ['O', 0, -2]], u: 'অণু' },
+};
+const RX = [
+  { eq: '2Mg + O₂ → 2MgO', A: 'Mg', B: 'O2', P: 'MgO', a: 2, b: 1, p: 2, mA: 8, mB: 6, d: [4, 4] },
+  { eq: '2H₂ + O₂ → 2H₂O', A: 'H2', B: 'O2', P: 'H2O', a: 2, b: 1, p: 2, mA: 8, mB: 6, d: [8, 3] },
+  { eq: 'H₂ + Cl₂ → 2HCl', A: 'H2', B: 'Cl2', P: 'HCl', a: 1, b: 1, p: 2, mA: 7, mB: 7, d: [5, 3] },
+  { eq: 'N₂ + 3H₂ → 2NH₃', A: 'N2', B: 'H2', P: 'NH3', a: 1, b: 3, p: 2, mA: 5, mB: 12, d: [4, 6] },
+];
+el('li-rx').innerHTML = RX.map((r, i) => `<option value="${i}">${r.eq}</option>`).join('');
+const li = { r: 0, a: 4, b: 4, mols: [], ev: [], i: 0, p: 0, state: 'idle', guess: '', t: 0, made: 0 };
+const CELLS = []; { const g = rng(31); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) CELLS.push([48 + 53 * i + (g() - .5) * 10, 86 + 62 * j + (g() - .5) * 12]); }
+const ORDER = [0, 8, 4, 13, 17, 6, 2, 10, 15, 11, 1, 12, 9, 5, 16, 7, 3, 14];
+function atomSvg(e, x, y) { const [r, g, st, tx] = AT[e]; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${r}" fill="url(#${g})" stroke="${st}" stroke-width="1.5"/><text class="sym" y="4.5" style="fill:${tx}">${e}</text></g>`; }
+const rot = (dx, dy, a) => [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
+function wob(m) { if (reduced) return [m.x, m.y, m.r]; const t = li.t; return [m.x + 3 * Math.sin(t * 1.7 + m.k), m.y + 3 * Math.cos(t * 1.4 + m.k * 2), m.r + .16 * Math.sin(t * 1.2 + m.k * 3)]; }
+const atomsOf = m => { const [x, y, r] = wob(m); return MOL[m.s].a.map(([e, dx, dy]) => { const [u, v] = rot(dx, dy, r); return [e, x + u, y + v]; }); };
+function build() {
+  const R = RX[li.r], kinds = []; let a = li.a, b = li.b; const n = a + b;
+  for (let i = 0; i < n; i++) { const useA = a / (a + b) >= b / (a + b) ? a > 0 : b <= 0; if (useA) { kinds.push(R.A); a--; } else { kinds.push(R.B); b--; } }
+  const g = rng(17 + li.r); li.mols = kinds.map((s, i) => ({ s, x: CELLS[ORDER[i]][0], y: CELLS[ORDER[i]][1], r: s === 'Mg' ? 0 : (g() - .5) * 1.6, k: i * 1.3, left: false }));
+  li.ev = []; li.i = 0; li.p = 0; li.made = 0; li.state = 'idle'; li.guess = '';
+}
+const runs = () => { const R = RX[li.r]; return Math.min(li.a / R.a, li.b / R.b); };
+function nextEvent() {
+  const R = RX[li.r]; if (li.i >= runs()) return finish();
+  const pick = (s, n, c) => li.mols.filter(m => m.s === s && !m.busy).sort((p, q) => c ? Math.hypot(p.x - c.x, p.y - c.y) - Math.hypot(q.x - c.x, q.y - c.y) : 0).slice(0, n);
+  const first = pick(R.a <= R.b ? R.A : R.B, 1)[0], got = [...pick(R.A, R.a, first), ...pick(R.B, R.b, first)]; got.forEach(m => m.busy = true);
+  const cx = clamp(got.reduce((s, m) => s + m.x, 0) / got.length, 72, 288), cy = clamp(got.reduce((s, m) => s + m.y, 0) / got.length, 98, 206);
+  const from = got.flatMap(atomsOf), slots = got.slice(0, R.p), prod = slots.map((m, i) => ({ s: R.P, x: m.x, y: m.y, r: (i ? 1 : -1) * .35, k: m.k, prod: true }));
+  const left = [...from], to = prod.flatMap(m => MOL[m.s].a.map(([e, dx, dy]) => { const [u, v] = rot(dx, dy, m.r); return [e, m.x + u, m.y + v]; }));
+  const pairs = to.map(([e, x, y]) => { const i = left.findIndex(q => q[0] === e), q = left.splice(i, 1)[0]; return { e, x0: q[1], y0: q[2], x1: x, y1: y }; });
+  pairs.forEach((q, i) => { const a = i / pairs.length * 6.283, r = pairs.length > 5 ? 21 : 17; q.mx = cx + r * Math.cos(a); q.my = cy + r * Math.sin(a); });
+  li.cur = { got, prod, pairs, cx, cy }; li.p = 0;
+}
+function endEvent() { const c = li.cur; li.mols = li.mols.filter(m => !c.got.includes(m)).concat(c.prod); li.made += c.prod.length; li.i++; li.cur = null; }
+function finish() { li.state = 'done'; li.cur = null; li.mols.forEach(m => m.left = !m.prod); uiLim(); }
+function count(s) { return li.mols.filter(m => m.s === s && !m.busy).length; }
+function drawLim() {
+  const R = RX[li.r]; let s = `<rect x="0" y="262" width="360" height="20" fill="url(#be)"/><path d="M0 262.5H360" stroke="#efd9b4" stroke-width="1.6"/><ellipse cx="184" cy="264" rx="168" ry="5" fill="#5c4524" opacity=".28"/>`;
+  s += `<rect x="12" y="46" width="336" height="216" rx="20" fill="url(#gl)" stroke="#5f8d9d" stroke-width="2.4"/><rect x="17" y="51" width="326" height="206" rx="16" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>`;
+  s += `<path d="M26 78V204" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>`;
+  const chip = (x, sp, n, st) => { const lim = st === 'lim', q = MOL[sp]; return `<rect x="${x}" y="8" width="104" height="29" rx="14.5" fill="${lim ? '#fdecea' : st === 'ex' ? '#fdf3e3' : '#fff'}" stroke="${lim ? '#b42318' : st === 'ex' ? '#b45309' : '#c3d6d2'}" stroke-width="1.4"/><text x="${x + 52}" y="27.5" text-anchor="middle" class="num"><tspan class="tb">${q.t}</tspan>: ${n}টি</text>`; };
+  const done = li.state === 'done', la = li.a / R.a, lb = li.b / R.b;
+  s += chip(14, R.A, count(R.A), done ? (la <= lb ? 'lim' : 'ex') : '') + chip(128, R.B, count(R.B), done ? (lb <= la ? 'lim' : 'ex') : '') + chip(242, R.P, li.made, '');
+  li.mols.filter(m => !m.busy).sort((p, q) => p.y - q.y).forEach(m => {
+    const at = atomsOf(m); if (m.left) { const [x, y] = wob(m); s += `<circle cx="${x}" cy="${y}" r="26" fill="#fdf3e3" fill-opacity=".75" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4 3"/>`; }
+    s += at.map(q => atomSvg(...q)).join('');
+  });
+  if (li.cur) { const p = li.p, c = li.cur, A = ease(clamp(p / .42, 0, 1)), B = ease(clamp((p - .56) / .44, 0, 1)), gl = Math.sin(Math.PI * clamp((p - .3) / .45, 0, 1));
+    if (gl > 0) s += `<circle cx="${c.cx}" cy="${c.cy}" r="${38 + 8 * gl}" fill="url(#glow)" opacity="${gl}"/>`;
+    s += c.pairs.map(q => p < .5 ? atomSvg(q.e, q.x0 + (q.mx - q.x0) * A, q.y0 + (q.my - q.y0) * A) : atomSvg(q.e, q.mx + (q.x1 - q.mx) * B, q.my + (q.y1 - q.my) * B)).join('');
   }
-
-  // TAB 2: Dilution Logic
-  function updateDilution() {
-    const S1 = parseFloat(document.getElementById('s1Slider').value);
-    const V1 = parseFloat(document.getElementById('v1Slider').value);
-    let V2 = parseFloat(document.getElementById('v2Slider').value);
-
-    // Ensure V2 >= V1
-    if (V2 < V1) {
-      V2 = V1;
-      document.getElementById('v2Slider').value = V2;
-    }
-
-    document.getElementById('s1Val').textContent = S1.toFixed(1) + ' M';
-    document.getElementById('v1Val').textContent = V1 + ' mL';
-    document.getElementById('v2Val').textContent = V2 + ' mL';
-
-    // S1 * V1 = S2 * V2 -> S2 = (S1 * V1) / V2
-    const S2 = (S1 * V1) / V2;
-    const addW = V2 - V1;
-
-    document.getElementById('s2Result').textContent = S2.toFixed(3) + ' M';
-    document.getElementById('waterAdded').textContent = addW + ' mL';
-
-    document.getElementById('stockText1').textContent = 'S₁ = ' + S1.toFixed(1) + ' M';
-    document.getElementById('stockTextV1').textContent = 'V₁ = ' + V1 + ' mL';
-    document.getElementById('dilTextS2').textContent = 'S₂ = ' + S2.toFixed(3) + ' M';
-    document.getElementById('dilTextV2').textContent = 'V₂ = ' + V2 + ' mL';
-
-    // Callout text
-    document.getElementById('calloutV1').textContent = V1;
-    document.getElementById('calloutAddW').textContent = addW;
-    document.getElementById('calloutV2').textContent = V2;
-    document.getElementById('calloutS2').textContent = S2.toFixed(3);
+  el('sv-lim').innerHTML = s;
+}
+function uiLim() {
+  const R = RX[li.r], A = MOL[R.A], B = MOL[R.B], P = MOL[R.P], n = runs(), la = li.a / R.a, lb = li.b / R.b;
+  const st = (id, k, m, c, mx, v) => { el(id).innerHTML = `<button class="btn" data-d="-1" aria-label="${m.t} কমাও" ${v <= c ? 'disabled style="opacity:.4"' : ''}>−</button><span><b>${m.t}</b><br><b class="val">${v}টি</b> ${m.u}</span><button class="btn" data-d="1" aria-label="${m.t} বাড়াও" ${v + c > mx || li.a + li.b + c > 18 ? 'disabled style="opacity:.4"' : ''}>+</button>`; };
+  st('li-a', 'a', A, R.a, R.mA, li.a); st('li-b', 'b', B, R.b, R.mB, li.b);
+  const opts = [['A', A.t], ['B', B.t], ['E', 'একসাথে']];
+  el('li-g').innerHTML = opts.map(([v, t]) => `<button class="btn" data-v="${v}" aria-pressed="${li.guess === v}" ${li.state === 'run' ? 'disabled' : ''}>${t}</button>`).join('');
+  el('li-ask').textContent = li.state === 'done' ? 'পরিমাণ বদলে আবার অনুমান করো' : 'অনুমান করো: কোনটি আগে শেষ হবে?';
+  el('li-res').hidden = li.state !== 'done';
+  if (li.state === 'idle') say('li-why', `প্রতিবার ${R.a}টি ${A.t} ও ${R.b}টি ${B.t} মিলে ${R.p}টি ${P.t} হয়। উত্তর বাছলেই বিক্রিয়া শুরু হবে।`);
+  else if (li.state === 'run') say('li-why', `পরমাণুগুলো শুধু সঙ্গী বদলাচ্ছে: ${R.a}টি ${A.t} + ${R.b}টি ${B.t} → ${R.p}টি ${P.t}।`);
+  else {
+    const ans = la < lb ? 'A' : lb < la ? 'B' : 'E', L = ans === 'A' ? A : B, X = ans === 'A' ? B : A, ex = ans === 'A' ? li.b - n * R.b : li.a - n * R.a, ok = li.guess === ans;
+    const c = ans === 'A' ? `${li.a}টি ${A.t}-এর জন্য লাগে ${n * R.b}টি ${B.t}; ছিল ${li.b}টি।` : `${li.b}টি ${B.t}-এর জন্য লাগে ${n * R.a}টি ${A.t}; ছিল ${li.a}টি।`;
+    say('li-why', ans === 'E' ? `<p><b>${ok ? 'অনুমান ঠিক।' : 'অনুমান মেলেনি।'}</b> দুটিই একসাথে শেষ, কিছু বাকি নেই।</p><p>${li.a} : ${li.b} ঠিক সমীকরণের ${R.a} : ${R.b} অনুপাত।</p>` : `<p><b>${ok ? 'অনুমান ঠিক।' : 'অনুমান মেলেনি।'}</b> লিমিটিং বিক্রিয়ক <b>${L.t}</b>। ${c}</p><p>${ex}টি ${X.t} উদ্বৃত্ত (দাগ দেওয়া), ${P.t} হয়েছে ${n * R.p}টি।</p>`, ok ? 'good' : 'warn');
+    const row = (m, a, b, c2) => `<tr><td><b>${m.t}</b></td>${[a, b, c2].map(v => v === null ? '<td>—</td>' : `<td>${v} মোল<small>${trim(v * m.M, 1)} g</small></td>`).join('')}</tr>`;
+    el('li-tb').innerHTML = row(A, li.a, n * R.a, li.a - n * R.a) + row(B, li.b, n * R.b, li.b - n * R.b) + row(P, 0, null, n * R.p);
+    uiYield();
   }
-
-  // TAB 3: Stoichiometry & Limiting Reactant Logic
-  const reactions = {
-    mg_hcl: {
-      eq: 'Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)',
-      nameA: 'Mg', massA: 24.3, coeffA: 1, maxA: 24.0, defaultA: 4.8,
-      nameB: 'HCl', massB: 36.5, coeffB: 2, maxB: 40.0, defaultB: 21.9,
-      prodName: 'MgCl₂', prodMass: 95.3, prodCoeff: 1,
-      gasName: 'H₂', gasCoeff: 1
-    },
-    h2_o2: {
-      eq: '2H₂(g) + O₂(g) → 2H₂O(l)',
-      nameA: 'H₂', massA: 2.0, coeffA: 2, maxA: 10.0, defaultA: 4.0,
-      nameB: 'O₂', massB: 32.0, coeffB: 1, maxB: 64.0, defaultB: 32.0,
-      prodName: 'H₂O', prodMass: 18.0, prodCoeff: 2,
-      gasName: null, gasCoeff: 0
-    },
-    n2_h2: {
-      eq: 'N₂(g) + 3H₂(g) → 2NH₃(g)',
-      nameA: 'N₂', massA: 28.0, coeffA: 1, maxA: 56.0, defaultA: 28.0,
-      nameB: 'H₂', massB: 2.0, coeffB: 3, maxB: 12.0, defaultB: 6.0,
-      prodName: 'NH₃', prodMass: 17.0, prodCoeff: 2,
-      gasName: 'NH₃', gasCoeff: 2
-    },
-    caco3_hcl: {
-      eq: 'CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)',
-      nameA: 'CaCO₃', massA: 100.0, coeffA: 1, maxA: 50.0, defaultA: 20.0,
-      nameB: 'HCl', massB: 36.5, coeffB: 2, maxB: 40.0, defaultB: 14.6,
-      prodName: 'CaCl₂', prodMass: 111.0, prodCoeff: 1,
-      gasName: 'CO₂', gasCoeff: 1
-    }
-  };
-
-  function changeReaction() {
-    const rxnKey = document.getElementById('rxnSelect').value;
-    const r = reactions[rxnKey];
-
-    document.getElementById('rxnEquationSvg').textContent = r.eq;
-    document.getElementById('labelReactantA').textContent = r.nameA + '-এর ভর (g):';
-    document.getElementById('labelReactantB').textContent = r.nameB + '-এর ভর (g):';
-
-    const sA = document.getElementById('sliderReactantA');
-    sA.max = r.maxA;
-    sA.value = r.defaultA;
-
-    const sB = document.getElementById('sliderReactantB');
-    sB.max = r.maxB;
-    sB.value = r.defaultB;
-
-    updateStoichiometry();
-  }
-
-  function updateStoichiometry() {
-    const rxnKey = document.getElementById('rxnSelect').value;
-    const r = reactions[rxnKey];
-
-    const wA = parseFloat(document.getElementById('sliderReactantA').value);
-    const wB = parseFloat(document.getElementById('sliderReactantB').value);
-    const yieldPct = parseFloat(document.getElementById('sliderYieldPct').value);
-
-    document.getElementById('valReactantA').textContent = wA.toFixed(1) + ' g';
-    document.getElementById('valReactantB').textContent = wB.toFixed(1) + ' g';
-    document.getElementById('valYieldPct').textContent = yieldPct + '%';
-    document.getElementById('actualYieldPct').textContent = yieldPct;
-
-    const nA = wA / r.massA;
-    const nB = wB / r.massB;
-
-    // Stoichiometric capacity to produce product
-    // Moles of reaction batches:
-    const batchesA = nA / r.coeffA;
-    const batchesB = nB / r.coeffB;
-
-    let limiting = '';
-    let excess = '';
-    let completedBatches = 0;
-    let excessRemainingGrams = 0;
-
-    if (Math.abs(batchesA - batchesB) < 0.0001) {
-      limiting = 'উভয়ই সুষম (Equimolar)';
-      completedBatches = batchesA;
-    } else if (batchesA < batchesB) {
-      limiting = r.nameA;
-      excess = r.nameB;
-      completedBatches = batchesA;
-      const consumedB = completedBatches * r.coeffB;
-      const remB = nB - consumedB;
-      excessRemainingGrams = remB * r.massB;
-    } else {
-      limiting = r.nameB;
-      excess = r.nameA;
-      completedBatches = batchesB;
-      const consumedA = completedBatches * r.coeffA;
-      const remA = nA - consumedA;
-      excessRemainingGrams = remA * r.massA;
-    }
-
-    // Theoretical yield of main product
-    const prodMoles = completedBatches * r.prodCoeff;
-    const theoMass = prodMoles * r.prodMass;
-    const actualMass = theoMass * (yieldPct / 100);
-
-    document.getElementById('theoYieldVal').textContent = theoMass.toFixed(2) + ' g';
-    document.getElementById('theoProductLabel').textContent = r.prodName + ' (' + prodMoles.toFixed(3) + ' mol)';
-    document.getElementById('actualYieldVal').textContent = actualMass.toFixed(2) + ' g';
-
-    // Gas volume (STP: 22.4 L/mol)
-    if (r.gasName) {
-      const gasMoles = completedBatches * r.gasCoeff;
-      const gasVol = gasMoles * 22.4;
-      document.getElementById('gasVolumeVal').textContent = gasVol.toFixed(2) + ' L';
-    } else {
-      document.getElementById('gasVolumeVal').textContent = 'N/A';
-    }
-
-    // Badges update
-    const bLimit = document.getElementById('badgeReactantStatus');
-    const bExcess = document.getElementById('badgeExcessStatus');
-
-    if (limiting.includes('সুষম')) {
-      bLimit.className = 'status-badge badge-complete';
-      bLimit.textContent = 'সুষম অনুপাত: কোনোটি অবশিষ্ট থাকবে না';
-      bExcess.style.display = 'none';
-    } else {
-      bLimit.className = 'status-badge badge-limiting';
-      bLimit.textContent = 'লিমিটিং বিক্রিয়ক: ' + limiting;
-      bExcess.style.display = 'inline-block';
-      bExcess.textContent = 'উদ্বৃত্ত: ' + excess + ' (' + excessRemainingGrams.toFixed(2) + ' g অবশিষ্ট)';
-    }
-
-    // Table rows
-    const tbody = document.getElementById('stoichTableBody');
-    tbody.innerHTML = `
-      <tr>
-        <td><strong>${r.nameA}</strong></td>
-        <td>${wA.toFixed(1)} g</td>
-        <td>${nA.toFixed(3)} mol</td>
-        <td>${(completedBatches * r.coeffA).toFixed(3)} mol</td>
-        <td>${limiting === r.nameA ? '০ g (নিঃশেষ)' : excessRemainingGrams.toFixed(2) + ' g'}</td>
-        <td>${limiting === r.nameA ? '<span class="status-badge badge-limiting">লিমিটিং</span>' : '<span class="status-badge badge-excess">অতিরিক্ত</span>'}</td>
-      </tr>
-      <tr>
-        <td><strong>${r.nameB}</strong></td>
-        <td>${wB.toFixed(1)} g</td>
-        <td>${nB.toFixed(3)} mol</td>
-        <td>${(completedBatches * r.coeffB).toFixed(3)} mol</td>
-        <td>${limiting === r.nameB ? '০ g (নিঃশেষ)' : excessRemainingGrams.toFixed(2) + ' g'}</td>
-        <td>${limiting === r.nameB ? '<span class="status-badge badge-limiting">লিমিটিং</span>' : '<span class="status-badge badge-excess">অতিরিক্ত</span>'}</td>
-      </tr>
-      <tr style="background:#f8fafc;">
-        <td><strong>${r.prodName} (উৎপাদ)</strong></td>
-        <td>-</td>
-        <td>${prodMoles.toFixed(3)} mol</td>
-        <td>উৎপাদিত</td>
-        <td>${theoMass.toFixed(2)} g (তাত্ত্বিক)</td>
-        <td><span class="status-badge badge-complete">উৎপাদ</span></td>
-      </tr>
-    `;
-  }
-
-  // Initialize
-  window.onload = function() {
-    updateFlaskPrep();
-  };
+}
+function uiYield() { const R = RX[li.r], P = MOL[R.P], th = runs() * R.p * P.M, y = +el('li-y').value, got = th * y / 100; el('li-yv').textContent = `${trim(got, 1)} g ${P.t}`;
+  el('li-yw').innerHTML = `<p>উৎপাদের শতকরা পরিমাণ = ${trim(got, 1)} × 100 ÷ ${trim(th, 1)} = <b>${y}%</b></p><p>${y === 100 ? 'হিসাবের সমান। বাস্তবে এমন খুব কম হয়।' : 'বিক্রিয়ক 100% বিশুদ্ধ না হলে হিসাবের চেয়ে কম উৎপাদ মেলে।'}</p>`; }
+el('li-y').oninput = uiYield;
+function setRx(i) { li.r = i; el('li-rx').value = i; [li.a, li.b] = RX[i].d; build(); uiLim(); drawLim(); kick(); }
+el('li-rx').onchange = e => setRx(+e.target.value);
+['a', 'b'].forEach(k => el('li-' + k).onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const R = RX[li.r]; li[k] = clamp(li[k] + +b.dataset.d * R[k], R[k], k === 'a' ? R.mA : R.mB); build(); uiLim(); drawLim(); kick(); });
+el('li-g').onclick = e => { const b = e.target.closest('button'); if (!b || li.state === 'run') return; const g = b.dataset.v; build(); li.guess = g; li.state = 'run'; uiLim();
+  if (reduced) { while (li.state === 'run') { nextEvent(); if (li.cur) endEvent(); } drawLim(); } else { nextEvent(); kick(); } };
+loops.limiting = dt => { li.t += dt; if (li.state === 'run') { if (li.cur) { li.p += dt / 1.25; if (li.p >= 1) { endEvent(); nextEvent(); } } } drawLim(); return !reduced; };
+setRx(0);
+renderQuiz(); fromHash();
 </script>
-
-</body>
-</html>
+</body></html>

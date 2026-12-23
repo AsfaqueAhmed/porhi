@@ -247,7 +247,7 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
     'top_ssc_biology_ch14_3',
     chapter14.id,
     3,
-    '১৪.২.২ টিস্যু কালচারের ব্যবহার (Uses of Tissue Culture)',
+    '১৪.৩ টিস্যু কালচারের ব্যবহার (Uses of Tissue Culture)',
     'les_ssc_biology_ch14_3',
     {
       titleBangla: 'মেরিস্টেম কালচার, অর্কিড, জোজোবা ও বাংলাদেশের সাফল্য',
@@ -331,7 +331,7 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
     'top_ssc_biology_ch14_4',
     chapter14.id,
     4,
-    '১৪.৩ জিন প্রকৌশল, রিকম্বিনেন্ট DNA ও GMO (Genetic Engineering and Transgenic Organisms)',
+    '১৪.৪ জিন প্রকৌশল, রিকম্বিনেন্ট DNA ও GMO (Genetic Engineering and Transgenic Organisms)',
     'les_ssc_biology_ch14_4',
     {
       titleBangla: 'জিন প্রকৌশল কী এবং GMO ও ট্রান্সজেনিকের পার্থক্য',
@@ -408,7 +408,7 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
     'top_ssc_biology_ch14_5',
     chapter14.id,
     5,
-    '১৪.৩.১ রিকম্বিনেন্ট DNA তৈরির ধাপ ও প্লাজমিড (Steps of rDNA Technology)',
+    '১৪.৫ রিকম্বিনেন্ট DNA তৈরির ধাপ ও প্লাজমিড (Steps of rDNA Technology)',
     'les_ssc_biology_ch14_5',
     {
       titleBangla: 'প্লাজমিড, আণবিক কাঁচি ও আঠা: পাঁচ ধাপে জিন ক্লোনিং',
@@ -484,7 +484,7 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
     'top_ssc_biology_ch14_6',
     chapter14.id,
     6,
-    '১৪.৩.২ জিন প্রকৌশলের ব্যবহার (Applications of Genetic Engineering)',
+    '১৪.৬ জিন প্রকৌশলের ব্যবহার (Applications of Genetic Engineering)',
     'les_ssc_biology_ch14_6',
     {
       titleBangla: 'ফসল, প্রাণী, ওষুধ ও পরিবেশে জিন প্রকৌশল',

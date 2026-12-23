@@ -1,1155 +1,571 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমাদের জীবনে রসায়ন ল্যাবরেটরি | poRi Chemistry Lab</title>
-  <style>
-    /* PORI UNIFIED SIMULATOR THEME */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #eff6ff;
-      --pori-blue-border: #bfdbfe;
-      --pori-blue-ink: #1e40af;
-      --pori-indigo-soft: #eef2ff;
-      --pori-indigo-border: #c7d2fe;
-      --pori-indigo-ink: #3730a3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .head h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pori-accent-ink);
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .head p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--pori-muted);
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: var(--pori-surface);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--pori-muted);
-      transition: all 0.2s;
-    }
-    .tab-btn:hover {
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-    }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-    .viewport-card {
-      background: #fafbfc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    .canvas-container {
-      width: 100%;
-      height: 380px;
-      position: relative;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid var(--pori-border-soft);
-      overflow: hidden;
-    }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .status-overlay {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--pori-border);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      color: var(--pori-heading);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      z-index: 5;
-    }
-    .panel-card {
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .panel-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin: 0;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .control-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--pori-muted);
-      display: flex;
-      justify-content: space-between;
-    }
-    .control-slider {
-      width: 100%;
-      height: 6px;
-      border-radius: 3px;
-      background: #cbd5e1;
-      outline: none;
-      -webkit-appearance: none;
-    }
-    .control-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--pori-accent);
-      cursor: pointer;
-    }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--pori-border);
-      background: #f8fafc;
-      color: var(--pori-heading);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s;
-    }
-    .btn:hover {
-      background: var(--pori-accent-soft);
-      border-color: var(--pori-accent-border);
-      color: var(--pori-accent-ink);
-    }
-    .btn.primary {
-      background: var(--pori-accent);
-      border-color: var(--pori-accent);
-      color: #fff;
-    }
-    .btn.primary:hover {
-      background: #115e59;
-    }
-    .readout-box {
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--pori-accent-ink);
-      line-height: 1.5;
-    }
-    .formula-tag {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 11px;
-      color: #0f172a;
-    }
-    .fact-card {
-      background: var(--pori-amber-soft);
-      border: 1px solid var(--pori-amber-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--pori-amber-ink);
-      line-height: 1.5;
-    }
-    .quiz-box {
-      margin-top: 16px;
-      border-top: 1px dashed var(--pori-border);
-      padding-top: 12px;
-    }
-    .quiz-q {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin-bottom: 6px;
-    }
-    .quiz-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 6px 10px;
-      margin: 4px 0;
-      border-radius: 6px;
-      border: 1px solid var(--pori-border);
-      background: #fff;
-      font-size: 11px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .quiz-opt:hover {
-      background: #f1f5f9;
-    }
-    .quiz-opt.correct {
-      background: #d1fae5;
-      border-color: #34d399;
-      color: #065f46;
-      font-weight: 700;
-    }
-    .quiz-opt.wrong {
-      background: #fee2e2;
-      border-color: #f87171;
-      color: #991b1b;
-    }
-  
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 14px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.84rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 14px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমাদের জীবনে রসায়ন ল্যাব</title>
+<style>
+/* Shared look of every chemistry lab. Keep these tokens and classes; add lab-specific CSS below. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff;--ok:#15803d;--ok-l:#e8f6ec;--bad:#b42318;--bad-l:#fdecea;--warn:#b45309;--warn-l:#fdf3e3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+h2{font-size:16px;line-height:1.4;margin:0 0 6px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.stage{padding:0;overflow:hidden}
+.stage svg,.stage canvas{display:block;width:100%;height:auto}
+.btn{min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px/1.3 inherit;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.val{font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+select{min-height:42px;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px}
+.eq{font-family:'Noto Sans Bengali',system-ui,sans-serif;font-weight:600;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{background:var(--ok-l);border-color:var(--ok)}.opt.bad{background:var(--bad-l);border-color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stage{position:relative;background:linear-gradient(#f5fafb,#e6f0f2)}
+.stage svg{touch-action:manipulation}
+.stage text{font-family:inherit;font-size:13.5px;fill:#23423d}
+.stage .t2{fill:#4b635f}.stage .tb{font-weight:700}
+.ld{stroke:#6d8783;stroke-width:1;fill:none}
+.pane{padding:10px 12px}
+.pane .row,.pane .seg+.seg{margin-top:8px}
+.seg{display:flex;gap:6px}.seg .btn{flex:1 1 0;padding:8px 4px;min-width:0}
+.scene{margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.facts div{background:#f0f6f5;border-radius:10px;padding:6px 8px;font-size:14px;line-height:1.4}
+.facts small{display:block;font-size:12.5px;color:var(--mut)}
+.facts b{color:var(--teal-d)}
+.ask{margin:0 0 6px;font-weight:600}
+.sub{display:none}.sub.on{display:block}
+.hit{cursor:pointer}
+.note.warn{background:var(--warn-l)}.note.bad{background:var(--bad-l)}
+.rng{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:-6px}
+[hidden]{display:none!important}
+.stage .halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+</style>
 </head>
-<body>
-<div class="app">
-  <div class="head">
-    <div>
-      <h1>🧪 আমাদের জীবনে রসায়ন ল্যাবরেটরি <span class="badge">অধ্যায় ১২ · সিমুলেটর</span></h1>
-      <p>স্যাপোনিফিকেশন (সাবান তৈরি), মাইসেল ও ময়লা পরিষ্কারের কৌশল এবং ভিনেগার-বেকিং সোডার গ্যাস নির্গমন পরীক্ষা</p>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-soap" onclick="switchTab('soap')">🧼 ১. স্যাপোনিফিকেশন (সাবান তৈরি)</button>
-    <button class="tab-btn" id="tab-micelle" onclick="switchTab('micelle')">🫧 ২. মাইসেল ও ময়লা পরিষ্কারের কৌশল</button>
-    <button class="tab-btn" id="tab-effervescence" onclick="switchTab('effervescence')">🧪 ৩. ভিনেগার ও বেকিং সোডা (CO₂ পরীক্ষা)</button>
-  </div>
-  <!-- 1. Intro Section (Before Interactive) -->
-  <div class="intro-box" id="dailyIntroBox">
-    <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ২৮০-২৯০):</strong><br>
-    গৃহস্থালিতে ব্যবহৃত বিভিন্ন রাসায়নিক যেমন সাবান, ডিটারজেন্ট, ভিনেগার ও বেকিং সোডার কার্যপ্রণালী রসায়নের সরাসরি প্রয়োগ। নিচে ৩টি প্রধান বাস্তবমুখী পরীক্ষা নির্বাচন করে রাসায়নিক বিক্রিয়া ও পরিষ্কারক কৌশল প্রত্যক্ষ করো।
-  </div>
-
-
-  <div class="main-grid">
-    <!-- Viewport Column -->
-    <div class="viewport-card">
-      <div class="canvas-container">
-        <canvas id="simCanvas" width="600" height="380"></canvas>
-        <div class="status-overlay" id="statusOverlay">
-          অবস্থা: প্রস্তুত
-        </div>
-      </div>
-      <div style="width: 100%; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--pori-muted);">
-        <span>💡 ইন্টারঅ্যাকশন: কন্ট্রোল প্যানেল থেকে বিক্রিয়ার উপাদান ও শর্ত পরিবর্তন করে দেখুন।</span>
-        <button class="btn" onclick="resetCurrentSim()" style="padding: 4px 8px; font-size: 11px;">🔄 রিসেট</button>
-      </div>
-    </div>
-
-    <!-- Controls & Explanation Column -->
-    <div class="panel-card" id="controlPanel">
-      <!-- Dynamic content injected by JavaScript based on active tab -->
-    </div>
-  </div>
-  <!-- 3. Explainer Section (After Interactive) -->
-  <div class="insight-box" id="dailyExplainerBox" style="margin-top:16px;">
-    <strong>🔬 ফলাফল বিশ্লেষণ ও গভীর বৈজ্ঞানিক ব্যাখ্যা:</strong><br>
-    • <b>স্যাপোনিফিকেশন বিক্রিয়া:</b> চর্বি বা তেল + ক্ষার ($NaOH/KOH$) $\rightarrow$ সাবান + গ্লিসারিন ($C_3H_5(OH)_3$)। দ্রবণে $NaCl$ (লবণ) যোগ করলে সাবানের দ্রাব্যতা কমে তা ভাসমান কেক আকারে পৃথক হয়ে যায় (Salting Out)।<br>
-    • <b>মাইসেল গঠন:</b> সাবানের হাইড্রোকার্বন লেজ তৈল বা গ্রিজের সাথে এবং আয়নিত শীর্ষ পানির সাথে যুক্ত হয়ে গোলাকার মাইসেল গঠন করে কাপড় পরিষ্কার করে।
-  </div>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#a9ccd6" stop-opacity=".6"/><stop offset=".12" stop-color="#fff" stop-opacity=".6"/><stop offset=".3" stop-color="#d8ebf0" stop-opacity=".12"/><stop offset=".8" stop-color="#cfe5ec" stop-opacity=".12"/><stop offset="1" stop-color="#8fb7c3" stop-opacity=".6"/></linearGradient>
+<linearGradient id="wa" x1="0" x2="1"><stop offset="0" stop-color="#5da9cf" stop-opacity=".8"/><stop offset=".35" stop-color="#9bd0ea" stop-opacity=".66"/><stop offset="1" stop-color="#4b97bf" stop-opacity=".84"/></linearGradient>
+<linearGradient id="was" x1="0" x2="1"><stop offset="0" stop-color="#d3edf8"/><stop offset="1" stop-color="#8ec6e0"/></linearGradient>
+<linearGradient id="me" x1="0" x2="1"><stop offset="0" stop-color="#7d8a90"/><stop offset=".3" stop-color="#eef3f4"/><stop offset=".6" stop-color="#a9b5b9"/><stop offset="1" stop-color="#5d696e"/></linearGradient>
+<linearGradient id="mev" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7fafa"/><stop offset=".5" stop-color="#c3ced1"/><stop offset="1" stop-color="#84949a"/></linearGradient>
+<linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".3" stop-color="#f3d58a"/><stop offset=".65" stop-color="#c2933c"/><stop offset="1" stop-color="#76541a"/></linearGradient>
+<linearGradient id="be" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dcbd92"/><stop offset="1" stop-color="#b98f5c"/></linearGradient>
+<linearGradient id="en" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".5" stop-color="#ead9bd"/><stop offset="1" stop-color="#c9ae86"/></linearGradient>
+<linearGradient id="ovOn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a5638"/><stop offset="1" stop-color="#e29a4e"/></linearGradient>
+<linearGradient id="ovOff" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8f857c"/><stop offset="1" stop-color="#b8aca0"/></linearGradient>
+<linearGradient id="fo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fc0fa" stop-opacity=".25"/><stop offset=".45" stop-color="#5b9bf2" stop-opacity=".8"/><stop offset="1" stop-color="#3a74dc" stop-opacity=".85"/></linearGradient>
+<linearGradient id="fi" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#7fd4f5"/></linearGradient>
+<linearGradient id="oil" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe59a"/><stop offset=".55" stop-color="#eab43c"/><stop offset="1" stop-color="#b9801a"/></linearGradient>
+<linearGradient id="por" x1="0" x2="1"><stop offset="0" stop-color="#d9dfe3"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef1f3"/><stop offset="1" stop-color="#b6c0c6"/></linearGradient>
+<linearGradient id="clo" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef2f5"/><stop offset="1" stop-color="#cbd5dc"/></linearGradient>
+<linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d6edf7"/><stop offset="1" stop-color="#9fcfe5"/></linearGradient>
+<linearGradient id="soapb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#e6dcc0"/></linearGradient>
+<linearGradient id="skA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eebf9d"/><stop offset="1" stop-color="#dc9a78"/></linearGradient>
+<linearGradient id="skB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9a68b"/><stop offset="1" stop-color="#d4826d"/></linearGradient>
+<radialGradient id="dro" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#efbd48"/><stop offset="1" stop-color="#b57b16"/></radialGradient>
+<radialGradient id="eH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c6cfd4"/></radialGradient>
+<radialGradient id="eC" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a8f94"/><stop offset="1" stop-color="#2f3336"/></radialGradient>
+<radialGradient id="eO" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a8f"/><stop offset="1" stop-color="#b8231b"/></radialGradient>
+<radialGradient id="eCl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a5e6a4"/><stop offset="1" stop-color="#23823a"/></radialGradient>
+<radialGradient id="eS" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#cf9f0c"/></radialGradient>
+<radialGradient id="eCa" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c9d9c4"/><stop offset="1" stop-color="#5f7f58"/></radialGradient>
+<radialGradient id="lens" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3eff2"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ff8d6b" stop-opacity=".85"/><stop offset="1" stop-color="#ff8d6b" stop-opacity="0"/></radialGradient>
+<radialGradient id="ink"><stop offset="0" stop-color="#27489c"/><stop offset=".7" stop-color="#3a62bf" stop-opacity=".95"/><stop offset="1" stop-color="#5b7fd1" stop-opacity=".25"/></radialGradient>
+<radialGradient id="cl2"><stop offset="0" stop-color="#c3d56b" stop-opacity=".8"/><stop offset="1" stop-color="#c3d56b" stop-opacity="0"/></radialGradient>
+<radialGradient id="cuc" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#eef6cf"/><stop offset=".72" stop-color="#cfe39a"/><stop offset="1" stop-color="#a5c768"/></radialGradient>
+<radialGradient id="bub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#e9f7fc" stop-opacity=".45"/><stop offset="1" stop-color="#7fb8d0" stop-opacity=".75"/></radialGradient>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0H5M0 0V5" stroke="#6d7a7e" stroke-width="1"/></pattern>
+<pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eef1f4"/><rect x="0" y="1" width="6" height="4" rx="2" fill="#fff"/><rect x="6" y="7" width="6" height="4" rx="2" fill="#fff"/><rect x="7" y="0" width="4" height="6" rx="2" fill="#dde4ea"/><rect x="1" y="6" width="4" height="6" rx="2" fill="#dde4ea"/></pattern>
+</defs></svg><div class="wrap">
+<h1>আমাদের জীবনে রসায়ন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="kitchen">রান্নাঘর</button>
+  <button role="tab" data-lab-tab="cleaning">পরিষ্কারক</button>
+  <button role="tab" data-lab-tab="dirt">ময়লা ও ত্বক</button>
+  <button role="tab" data-lab-tab="quiz">যাচাই</button>
 </div>
 
+<section class="panel" id="p-kitchen">
+  <div class="seg scene" data-seg="kitchen"><button class="btn" data-v="cake">কেক ফোলানো</button><button class="btn" data-v="jar">আচারে ভিনেগার</button></div>
+  <div class="sub" id="s-cake">
+    <div class="card stage"><svg id="sv-cake" viewBox="0 0 360 272" role="img" aria-label="ওভেনের ভেতরে কাচের পাত্রে কেক এবং কেকের ভেতরের CO₂ গ্যাসের বিবর্ধিত দৃশ্য"></svg></div>
+    <div class="card pane">
+      <p class="ask">কী দিয়ে ফোলাবে?</p>
+      <div class="seg" id="ck-ag"><button class="btn" data-v="no">কিছু না</button><button class="btn" data-v="bp">বেকিং পাউডার</button><button class="btn" data-v="ye">ইস্ট</button></div>
+      <div id="ck-sl"><label class="lbl" for="ck-r" id="ck-rl"></label><input type="range" id="ck-r" min="0" max="4" step="1" value="2"></div>
+      <div class="row"><button class="btn pri" id="ck-go" style="flex:1">ওভেনে দাও</button></div>
+      <div class="facts"><div><small id="ck-al">CO₂ (STP)</small><b id="ck-a"></b></div><div><small>কেক</small><b id="ck-b"></b></div><div><small>সময়</small><b id="ck-c"></b></div></div>
+      <p class="note" id="ck-why" role="status"></p>
+    </div>
+  </div>
+  <div class="sub" id="s-jar">
+    <div class="card stage"><svg id="sv-jar" viewBox="0 0 360 278" role="img" aria-label="ভিনেগার ছাড়া ও ভিনেগার দেওয়া দুটি আচারের বয়াম এবং ভেতরের ব্যাকটেরিয়া"></svg></div>
+    <div class="card pane">
+      <label class="lbl" for="jr-d">দিন এগিয়ে দাও: <span class="val" id="jr-dv"></span></label>
+      <input type="range" id="jr-d" min="0" max="7" step="1" value="0">
+      <div class="seg" id="jr-s"><button class="btn" data-v="0">ভিনেগার ছাড়া</button><button class="btn" data-v="1">ভিনেগার দেওয়া</button></div>
+      <div class="facts"><div><small>মাধ্যম</small><b id="jr-a"></b></div><div><small>ব্যাকটেরিয়া</small><b id="jr-b"></b></div><div><small>আচার</small><b id="jr-c"></b></div></div>
+      <p class="note" id="jr-why" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-cleaning">
+  <div class="seg scene" data-seg="cleaning"><button class="btn" data-v="soap">সাবান তৈরি</button><button class="btn" data-v="bleach">ব্লিচিং পাউডার</button></div>
+  <div class="sub" id="s-soap">
+    <div class="card stage"><svg id="sv-soap" viewBox="0 0 360 312" role="img" aria-label="স্টিম বাথে সাবান তৈরির যন্ত্র এবং বাটির ভেতরের বিবর্ধিত দৃশ্য"></svg></div>
+    <div class="card pane">
+      <p class="ask">অনুপাত বেছে নাও, তারপর ঠিক ক্রমে কাজ করো</p>
+      <div class="seg" id="so-r"><button class="btn" data-v="o">তেল বেশি</button><button class="btn" data-v="k">ঠিক অনুপাত</button><button class="btn" data-v="a">ক্ষার বেশি</button></div>
+      <div class="seg" id="so-s"><button class="btn" data-v="3">ছাঁকো</button><button class="btn" data-v="1">তাপ দাও</button><button class="btn" data-v="2">NaCl দাও</button><button class="btn" data-v="0">আবার</button></div>
+      <p class="note" id="so-why" role="status"></p>
+    </div>
+  </div>
+  <div class="sub" id="s-bleach">
+    <div class="card stage"><svg id="sv-bleach" viewBox="0 0 360 262" role="img" aria-label="ব্লিচিং পাউডার দিয়ে কাপড়ের কালির দাগ অথবা মেঝের জীবাণু দূর করা"></svg></div>
+    <div class="card pane">
+      <div class="seg" id="bl-t"><button class="btn" data-v="c">কাপড়ের দাগ</button><button class="btn" data-v="g">মেঝের জীবাণু</button></div>
+      <div class="seg" id="bl-a"><button class="btn" data-v="p">পাউডার দাও</button><button class="btn" data-v="w">পানি দাও</button><button class="btn" data-v="r">আবার</button></div>
+      <div class="row"><button class="btn" id="bl-x" style="flex:1">সাথে টয়লেট ক্লিনার মেশালে?</button></div>
+      <p class="note" id="bl-why" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-dirt">
+  <div class="seg scene" data-seg="dirt"><button class="btn" data-v="wash">কাপড় কাচা</button><button class="btn" data-v="skin">ত্বক ও pH</button></div>
+  <div class="sub" id="s-wash">
+    <div class="card stage"><svg id="sv-wash" viewBox="0 0 360 290" role="img" aria-label="পানির নিচে কাপড়ে লেগে থাকা তেল ও সাবান আয়নের বিবর্ধিত দৃশ্য"></svg></div>
+    <div class="card pane">
+      <div class="seg" id="wa-w"><button class="btn" data-v="0">মৃদু পানি</button><button class="btn" data-v="1">খর পানি</button></div>
+      <div class="seg" id="wa-c"><button class="btn" data-v="s">সাবান</button><button class="btn" data-v="d">ডিটারজেন্ট</button></div>
+      <div class="seg" id="wa-a"><button class="btn pri" data-v="add">দাও</button><button class="btn" data-v="rub">ঘষো</button><button class="btn" data-v="rin">পানি ঢালো</button><button class="btn" data-v="re">আবার</button></div>
+      <div class="facts"><div><small>কাপড়ের তেল</small><b id="wa-1"></b></div><div><small>ফেনা</small><b id="wa-2"></b></div><div><small>নষ্ট সাবান</small><b id="wa-3"></b></div></div>
+      <p class="note" id="wa-why" role="status"></p>
+    </div>
+  </div>
+  <div class="sub" id="s-skin">
+    <div class="card stage"><svg id="sv-skin" viewBox="0 0 360 268" role="img" aria-label="ত্বকের প্রস্থচ্ছেদ, ওপরে অম্লীয় আবরণ ও জীবাণু"></svg></div>
+    <div class="card pane">
+      <label class="lbl" for="sk-p">প্রসাধনীর pH বদলাও: <span class="val" id="sk-v"></span></label>
+      <input type="range" id="sk-p" min="2" max="11" step="0.1" value="5.2">
+      <div class="rng"><span>2 (অম্লীয়)</span><span>7</span><span>11 (ক্ষারীয়)</span></div>
+      <div class="seg" id="sk-s" style="margin-top:8px"><button class="btn" data-v="2.4">লেবুর রস</button><button class="btn" data-v="5.2">ফেসওয়াশ</button><button class="btn" data-v="9.5">সাবান</button></div>
+      <div class="facts"><div><small>পণ্যটি</small><b id="sk-a"></b></div><div><small>ত্বকের আবরণ</small><b id="sk-b"></b></div><div><small>জীবাণু</small><b id="sk-c"></b></div></div>
+      <p class="note" id="sk-why" role="status"></p>
+      <p class="lbl" style="margin:0">pH মানগুলো নমুনা; পণ্যভেদে আলাদা হয়।</p>
+    </div>
+  </div>
+</section>
+<section class="panel" id="p-quiz"><div id="quiz"></div></section>
+</div>
 <script>
-// --- Global State ---
-let currentTab = 'soap';
-const canvas = document.getElementById('simCanvas');
-const ctx = canvas.getContext('2d');
-const overlay = document.getElementById('statusOverlay');
-const panel = document.getElementById('controlPanel');
-
-let animFrameId = null;
-let animTimer = 0;
-
-// --- Tab 1: Soap State ---
-let soapState = {
-  fat: 'stearin', // stearin, palm, olive
-  alkali: 'NaOH', // NaOH (কঠিন সাবান), KOH (নরম সাবান)
-  temp: 80, // 40 - 100 C
-  isHeating: false,
-  progress: 0, // 0 - 100%
-  saltedOut: false,
-  isStirring: false,
-  stirAngle: 0
-};
-
-// --- Tab 2: Micelle State ---
-let micelleState = {
-  waterType: 'soft', // soft vs hard
-  cleaningStep: 0, // 0: unwashed, 1: soap added, 2: micelle formed, 3: grease lifted, 4: rinsed
-  surfactantType: 'soap', // soap vs detergent
-  agitation: 0
-};
-
-// --- Tab 3: Effervescence State ---
-let effState = {
-  reagent: 'bakingSoda', // bakingSoda (NaHCO3), eggShell (CaCO3)
-  acidAmount: 50, // 10 - 100 mL
-  reactionProgress: 0,
-  gasVolume: 0, // in mL
-  limewaterTested: false,
-  limewaterCloudy: false,
-  flameTested: false,
-  flameExtinguished: false,
-  bubbles: []
-};
-
-function switchTab(tab) {
-  currentTab = tab;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  renderControls();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+  document.dispatchEvent(new CustomEvent('labtab', { detail: id })); // pause animations of hidden tabs here
 }
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
 
-function resetCurrentSim() {
-  if (currentTab === 'soap') {
-    soapState.progress = 0;
-    soapState.isHeating = false;
-    soapState.saltedOut = false;
-    soapState.isStirring = false;
-  } else if (currentTab === 'micelle') {
-    micelleState.cleaningStep = 0;
-    micelleState.agitation = 0;
-  } else if (currentTab === 'effervescence') {
-    effState.reactionProgress = 0;
-    effState.gasVolume = 0;
-    effState.limewaterTested = false;
-    effState.limewaterCloudy = false;
-    effState.flameTested = false;
-    effState.flameExtinguished = false;
-    effState.bubbles = [];
-  }
-  renderControls();
-}
-
-// -------------------------------------------------------------
-// CONTROL PANELS RENDERING
-// -------------------------------------------------------------
-function renderControls() {
-  if (currentTab === 'soap') {
-    panel.innerHTML = `
-      <div class="panel-title">
-        <span>🧼 স্যাপোনিফিকেশন কন্ট্রোল</span>
-        <span class="formula-tag">তেল + ক্ষার → সাবান + গ্লিসারিন</span>
-      </div>
-      <div class="control-group">
-        <label class="control-label">তেল বা চর্বির ধরন:
-          <span style="font-weight:700; color:var(--pori-accent)">
-            ${soapState.fat === 'stearin' ? 'গ্লিসারিল স্টিয়ারেট (চর্বি)' : soapState.fat === 'palm' ? 'পাম অয়েল' : 'অলিভ অয়েল'}
-          </span>
-        </label>
-        <div class="btn-row">
-          <button class="btn ${soapState.fat==='stearin'?'primary':''}" onclick="soapState.fat='stearin'; renderControls();">গরুর চর্বি/নারকেল</button>
-          <button class="btn ${soapState.fat==='palm'?'primary':''}" onclick="soapState.fat='palm'; renderControls();">পাম অয়েল</button>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">ক্ষার নির্বাচন:
-          <span style="font-weight:700; color:var(--pori-accent)">${soapState.alkali==='NaOH'?'NaOH (সোডিয়াম স্টিয়ারেট - শক্ত সাবান)':'KOH (পটাশিয়াম লবণ - নরম সাবান)'}</span>
-        </label>
-        <div class="btn-row">
-          <button class="btn ${soapState.alkali==='NaOH'?'primary':''}" onclick="soapState.alkali='NaOH'; renderControls();">NaOH (কাপড় কাঁচা)</button>
-          <button class="btn ${soapState.alkali==='KOH'?'primary':''}" onclick="soapState.alkali='KOH'; renderControls();">KOH (গোসল/তরল)</button>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">তাপমাত্রা (°C): <b>${soapState.temp}°C</b></label>
-        <input type="range" class="control-slider" min="40" max="100" value="${soapState.temp}" oninput="soapState.temp=parseInt(this.value); renderControls();">
-      </div>
-
-      <div class="btn-row" style="margin-top:4px;">
-        <button class="btn primary" onclick="startSoapHeating()">
-          ${soapState.isHeating ? '🔥 উত্তপ্ত হচ্ছে...' : '🔥 উত্তপ্ত ও বিক্রিয়া শুরু'}
-        </button>
-        <button class="btn" onclick="soapSaltingOut()" ${soapState.progress < 80 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
-          🧂 সল্টিং আউট (NaCl যোগ)
-        </button>
-      </div>
-
-      <div class="readout-box">
-        <b>বিক্রিয়া অগ্রগতি:</b> ${Math.round(soapState.progress)}%<br>
-        <b>pH মান:</b> ${(13.5 - (soapState.progress/100)*4.5).toFixed(1)} (ক্ষারীয় দ্রবণ প্রশমিত হচ্ছে)<br>
-        <b>অবস্থা:</b> ${soapState.progress >= 100 ? (soapState.saltedOut ? '✅ সাবান উপরে ভেসে উঠেছে (Curd soap) এবং নিচে তরল গ্লিসারিন আলাদা হয়েছে!' : 'বিক্রিয়া সম্পন্ন। এবার NaCl দিয়ে সল্টিং আউট করুন।') : soapState.isHeating ? 'হাইড্রোলাইসিস বিক্রিয়া চলমান...' : 'বিক্রিয়া শুরু করতে "উত্তপ্ত করুন" চাপুন।'}
-      </div>
-
-      <div class="fact-card">
-        <b>💡 মূল বিক্রিয়া:</b><br>
-        গ্লিসারিল ট্রাই-স্টিয়ারেট + 3NaOH → 3 সোডিয়াম স্টিয়ারেট (সাবান) + গ্লিসারল। লবণ (NaCl) যোগ করলে সাধারণ আয়ন প্রভাবে সাবান অদ্রবণীয় হয়ে উপরে কেক আকারে ভেসে ওঠে।
-      </div>
-
-      <div class="quiz-box">
-        <div class="quiz-q">❓ স্যাপোনিফিকেশনের প্রধান উপজাত (by-product) কোনটি?</div>
-        <button class="quiz-opt" onclick="checkQuiz(this, true)">গ্লিসারিন (Glycerol / ট্রাইহাইড্রক্সি অ্যালকোহল)</button>
-        <button class="quiz-opt" onclick="checkQuiz(this, false)">ইথানল</button>
-        <button class="quiz-opt" onclick="checkQuiz(this, false)">সোডিয়াম ক্লোরাইড</button>
-      </div>
-    `;
-  } else if (currentTab === 'micelle') {
-    panel.innerHTML = `
-      <div class="panel-title">
-        <span>🫧 মাইসেল ও ময়লা পরিষ্কার</span>
-        <span class="formula-tag">Hydrophobic Tail + Hydrophilic Head</span>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">পরিষ্কারক সামগ্রী:
-          <span style="font-weight:700; color:var(--pori-accent)">${micelleState.surfactantType==='soap'?'সাবান (R-COONa)':'ডিটারজেন্ট (R-SO₃Na)'}</span>
-        </label>
-        <div class="btn-row">
-          <button class="btn ${micelleState.surfactantType==='soap'?'primary':''}" onclick="micelleState.surfactantType='soap'; renderControls();">সাবান</button>
-          <button class="btn ${micelleState.surfactantType==='detergent'?'primary':''}" onclick="micelleState.surfactantType='detergent'; renderControls();">ডিটারজেন্ট</button>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">পানির ধরন:
-          <span style="font-weight:700; color:var(--pori-accent)">${micelleState.waterType==='soft'?'মৃদু পানি (Soft Water)':'খর পানি (Ca²⁺, Mg²⁺ সমৃদ্ধ)'}</span>
-        </label>
-        <div class="btn-row">
-          <button class="btn ${micelleState.waterType==='soft'?'primary':''}" onclick="micelleState.waterType='soft'; renderControls();">মৃদু পানি</button>
-          <button class="btn ${micelleState.waterType==='hard'?'primary':''}" onclick="micelleState.waterType='hard'; renderControls();">খর পানি (Hard)</button>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">পরিষ্কারের ধাপ:</label>
-        <div class="btn-row">
-          <button class="btn ${micelleState.cleaningStep===0?'primary':''}" onclick="micelleState.cleaningStep=0; renderControls();">১. তেলযুক্ত ময়লা</button>
-          <button class="btn ${micelleState.cleaningStep===1?'primary':''}" onclick="micelleState.cleaningStep=1; renderControls();">২. পরিষ্কারক যোগ</button>
-          <button class="btn ${micelleState.cleaningStep===2?'primary':''}" onclick="micelleState.cleaningStep=2; renderControls();">৩. মাইসেল গঠন</button>
-          <button class="btn ${micelleState.cleaningStep>=3?'primary':''}" onclick="micelleState.cleaningStep=3; renderControls();">৪. কাপড় থেকে ময়লা দূর</button>
-        </div>
-      </div>
-
-      <div class="readout-box">
-        ${getMicelleReadout()}
-      </div>
-
-      <div class="fact-card">
-        <b>💡 কেন খর পানিতে ডিটারজেন্ট সেরা?</b><br>
-        খর পানির Ca²⁺ ও Mg²⁺ আয়ন সাবানের সাথে বিক্রিয়া করে অদ্রবণীয় আঠালো গাদ (Scum) তৈরি করে। কিন্তু ডিটারজেন্টের ক্যালসিয়াম ও ম্যাগনেসিয়াম লবণ পানিতে দ্রবণীয়, তাই ডিটারজেন্ট খর পানিতেও সম্পূর্ণ কার্যকর থাকে।
-      </div>
-
-      <div class="quiz-box">
-        <div class="quiz-q">❓ সাবানের হাইড্রোকার্বন শৃঙ্খলটির ধর্ম কেমন?</div>
-        <button class="quiz-opt" onclick="checkQuiz(this, true)">হাইড্রোফোবিক (পানি-বিকর্ষী / তেল-আকর্ষী)</button>
-        <button class="quiz-opt" onclick="checkQuiz(this, false)">হাইড্রোফিলিক (পানি-আকর্ষী)</button>
-      </div>
-    `;
-  } else if (currentTab === 'effervescence') {
-    panel.innerHTML = `
-      <div class="panel-title">
-        <span>🧪 ভিনেগার ও কার্বনেট পরীক্ষা</span>
-        <span class="formula-tag">CH₃COOH + Carbonate → CO₂↑</span>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">কার্বনেট উপাদান নির্বাচন:
-          <span style="font-weight:700; color:var(--pori-accent)">${effState.reagent==='bakingSoda'?'বেকিং সোডা (NaHCO₃)':'ডিমের খোসার গুঁড়া (CaCO₃)'}</span>
-        </label>
-        <div class="btn-row">
-          <button class="btn ${effState.reagent==='bakingSoda'?'primary':''}" onclick="effState.reagent='bakingSoda'; renderControls();">বেকিং সোডা (NaHCO₃)</button>
-          <button class="btn ${effState.reagent==='eggshell'?'primary':''}" onclick="effState.reagent='eggshell'; renderControls();">ডিমের খোসা (CaCO₃)</button>
-        </div>
-      </div>
-
-      <div class="control-group">
-        <label class="control-label">ভিনেগারের পরিমাণ: <b>${effState.acidAmount} mL</b> (৪-১০% CH₃COOH)</label>
-        <input type="range" class="control-slider" min="10" max="100" value="${effState.acidAmount}" oninput="effState.acidAmount=parseInt(this.value); renderControls();">
-      </div>
-
-      <div class="btn-row" style="margin-top:4px;">
-        <button class="btn primary" onclick="startEffervescence()">
-          🧪 ভিনেগার ঢালুন (বিক্রিয়া শুরু)
-        </button>
-      </div>
-
-      <div class="readout-box">
-        <b>সংগৃহীত CO₂ গ্যাস:</b> ${Math.round(effState.gasVolume)} mL<br>
-        <b>বুদবুদের হার:</b> ${effState.reactionProgress > 0 && effState.reactionProgress < 100 ? 'তীব্র বুদবুদ সৃষ্টি (বুদবুদ নির্গমন)' : effState.reactionProgress >= 100 ? 'বিক্রিয়া সমাপ্ত' : 'অপেক্ষমান'}<br>
-        <b>চুনের পানি পরীক্ষা:</b> ${effState.limewaterTested ? (effState.limewaterCloudy ? '⚪ চুনের পানি ঘোলা হয়েছে (CaCO₃ অধঃক্ষেপ)!' : 'স্বচ্ছ') : 'পরীক্ষা করা হয়নি'}<br>
-        <b>শিখা পরীক্ষা:</b> ${effState.flameTested ? (effState.flameExtinguished ? '🧯 জ্বলন্ত কাঠি নিভে গেছে!' : 'জ্বলছে') : 'পরীক্ষা করা হয়নি'}
-      </div>
-
-      <div class="btn-row">
-        <button class="btn" onclick="testLimewater()" ${effState.gasVolume < 10 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
-          🥛 চুনের পানি পরীক্ষা
-        </button>
-        <button class="btn" onclick="testFlame()" ${effState.gasVolume < 10 ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
-          🕯️ জ্বলন্ত কাঠি পরীক্ষা
-        </button>
-      </div>
-
-      <div class="fact-card">
-        <b>💡 রাসায়নিক সমীকরণ:</b><br>
-        NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑<br>
-        CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + H₂O + CO₂↑<br>
-        উৎপন্ন CO₂ গ্যাস চুনের পানিকে ঘোলা করে: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O।
-      </div>
-
-      <div class="quiz-box">
-        <div class="quiz-q">❓ কেক তৈরিতে বেকিং পাউডারের ভূমিকা কী?</div>
-        <button class="quiz-opt" onclick="checkQuiz(this, true)">উত্তাপে CO₂ গ্যাস নির্গত করে কেককে ফাঁপা ও নরম করে</button>
-        <button class="quiz-opt" onclick="checkQuiz(this, false)">অক্সিজেন গ্যাস তৈরি করে কেক লাল করে</button>
-      </div>
-    `;
-  }
-}
-
-function getMicelleReadout() {
-  if (micelleState.waterType === 'hard' && micelleState.surfactantType === 'soap') {
-    return `<b style="color:var(--pori-rose-ink)">⚠️ খর পানিতে সাবান অকার্যকর:</b><br>
-    সাবান খর পানির Ca²⁺/Mg²⁺ এর সাথে বিক্রিয়া করে অদ্রবণীয় সাদা আঠালো ছিবড়া বা স্কাম [$(C₁₇H₃₅COO)₂Ca$] তৈরি করেছে। ফেনা হচ্ছে না এবং ময়লা পরিষ্কার হচ্ছে না।`;
-  }
-  if (micelleState.cleaningStep === 0) {
-    return `<b>ধাপ ১:</b> কাপড়ের ফাইবারে হাইড্রোকার্বন ও তৈলাক্ত গ্রিজ ময়লা আটকে আছে। পানি একাকী এই তৈলাক্ত ময়লা দ্রবীভূত করতে পারে না।`;
-  } else if (micelleState.cleaningStep === 1) {
-    return `<b>ধাপ ২:</b> ${micelleState.surfactantType==='soap'?'সাবান':'ডিটারজেন্ট'} যোগ করা হয়েছে। অণুগুলোর তেল-আকর্ষী লেজ ময়লার ভেতর প্রবেশ করছে এবং পানি-আকর্ষী মাথা বাইরের দিকে রয়েছে।`;
-  } else if (micelleState.cleaningStep === 2) {
-    return `<b>ধাপ ৩:</b> তেলের ফোঁটার চারদিকে গোলাকার **মাইসেল (Micelle)** গঠিত হয়েছে। বাইরের ঋণাত্মক আধানগুলো পানির সংস্পর্শে থাকে।`;
-  } else {
-    return `<b>ধাপ ৪:</b> পানি নাড়ানোর ফলে ঋণাত্মক আয়নগুলোর পারস্পরিক বিকর্ষণে মাইসেলটি ময়লাসহ কাপড় থেকে সম্পূর্ণ বিচ্ছিন্ন হয়ে পানিতে ভেসে গেছে! কাপড় এখন পরিষ্কার।`;
-  }
-}
-
-function checkQuiz(btn, isCorrect) {
-  const parent = btn.parentElement;
-  parent.querySelectorAll('.quiz-opt').forEach(b => {
-    b.disabled = true;
+// Quiz: {q, opts:[...], a:index of the right option, why}
+const QUIZ = [
+  { q: 'বেকিং পাউডারে 4.2 g NaHCO₃ আছে। সবটুকু টারটারিক এসিডের সাথে বিক্রিয়া করলে STP-তে কত CO₂ হবে?', opts: ['1.12 L', '2.24 L', '4.2 L', '22.4 L'], a: 0, why: 'মোল = 4.2 ÷ 84 = 0.05। NaHCO₃ ও CO₂-এর মোল সমান, তাই আয়তন = 0.05 × 22.4 = 1.12 L।' },
+  { q: 'ভিনেগার আচার পচতে দেয় না, কারণ এর—', opts: ['H⁺ আয়ন ব্যাকটেরিয়া ধ্বংস করে', 'CO₂ গ্যাস ব্যাকটেরিয়াকে ঢেকে রাখে', 'Na⁺ আয়ন আচারকে শুকিয়ে ফেলে', 'O₂ গ্যাস ব্যাকটেরিয়া জারিত করে'], a: 0, why: 'ইথানয়িক এসিড H⁺ দেয়। এই H⁺ ব্যাকটেরিয়া ধ্বংস করে।' },
+  { q: 'সাবানায়নের পরে মিশ্রণে NaCl দেওয়া হয় কেন?', opts: ['সাবানকে ভাসিয়ে আলাদা করতে', 'তেলকে সাবানে পরিণত করতে', 'মিশ্রণকে গরম রাখতে', 'গ্লিসারিন নষ্ট করতে'], a: 0, why: 'NaCl দিলে সাবান দ্রবীভূত থাকতে পারে না, সোপ কেক হয়ে ওপরে ভাসে। গ্লিসারিন নিচে থাকে।' },
+  { q: 'শুকনো ব্লিচিং পাউডার কালির দাগে রেখে দিলে দাগ যায় না কেন?', opts: ['পানি ছাড়া HOCl ও [O] তৈরি হয় না', 'শুকনো পাউডারে ক্লোরিন থাকে না', 'কালি শুধু সাবানে দ্রবীভূত হয়', 'পাউডার আগে গলতে হয়'], a: 0, why: 'পানির সাথে বিক্রিয়ায় HOCl হয়, তা ভেঙে [O] তৈরি হয়। এই [O] কালিকে বর্ণহীন করে।' },
+  { q: 'ব্লিচিং পাউডার ও এসিডযুক্ত টয়লেট ক্লিনার একসাথে মেশালে কী হয়?', opts: ['বিষাক্ত Cl₂ গ্যাস বের হয়', 'পরিষ্কার দ্বিগুণ হয়', 'শুধু পানি ও লবণ হয়', 'সাবান তৈরি হয়'], a: 0, why: 'Ca(OCl)Cl + 2HCl → CaCl₂ + Cl₂ + H₂O। তাই দুটি কখনো একসাথে ব্যবহার করা যাবে না।' },
+  { q: 'খর পানিতে ডিটারজেন্ট কাজ করে, কিন্তু সাবান ভালো কাজ করে না কেন?', opts: ['সাবানের ক্যালসিয়াম লবণ অদ্রবণীয়, ডিটারজেন্টেরটি দ্রবণীয়', 'ডিটারজেন্টের কার্বন শিকল নেই, সাবানের আছে', 'ডিটারজেন্ট খর পানিকে অম্লীয় করে, সাবান করে না', 'সাবান খর পানিতে গ্যাস হয়ে উড়ে যায়'], a: 0, why: 'সাবান Ca²⁺-এর সাথে অদ্রবণীয় তলানি তৈরি করে নষ্ট হয়। ডিটারজেন্টের লবণ দ্রবীভূত থাকে।' },
+];
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function renderQuiz() {
+  const box = document.getElementById('quiz'); let done = 0, right = 0;
+  box.innerHTML = '<div class="card lbl" id="score"></div>';
+  const score = () => { document.getElementById('score').innerHTML = `উত্তর দিয়েছ ${bn(done)}/${bn(QUIZ.length)} · সঠিক <span class="val">${bn(right)}</span>` + (done === QUIZ.length ? ' <button class="btn" onclick="renderQuiz()">আবার করো</button>' : ''); };
+  QUIZ.forEach((it, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = `<h2>${bn(i + 1)}. ${it.q}</h2>`;
+    const order = it.opts.map((_, k) => k).sort((a, b) => ((a * 7 + i * 3) % 5) - ((b * 7 + i * 3) % 5));
+    const why = document.createElement('p'); why.className = 'note'; why.hidden = true; why.setAttribute('role', 'status');
+    order.forEach(k => { const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = it.opts[k]; b.dataset.k = k;
+      b.onclick = () => { if (!why.hidden) return; done++; if (k === it.a) right++; else b.classList.add('bad');
+        c.querySelector(`[data-k="${it.a}"]`).classList.add('ok'); why.hidden = false; why.innerHTML = (k === it.a ? '<b>ঠিক।</b> ' : '<b>ঠিক হয়নি।</b> ') + it.why; score(); };
+      c.append(b); });
+    c.append(why); box.append(c);
   });
-  if (isCorrect) {
-    btn.classList.add('correct');
-  } else {
-    btn.classList.add('wrong');
-  }
+  score();
+}
+const byId = id => document.getElementById(id);
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const F = v => (+v).toFixed(1);
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const p = hex(a), q = hex(b); return 'rgb(' + p.map((v, i) => Math.round(lerp(v, q[i], clamp(t, 0, 1)))).join(',') + ')'; };
+const rnd = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }; // fixed pseudo-random, so pictures stay put
+const T = (x, y, s, o = {}) => `<text x="${F(x)}" y="${F(y)}" text-anchor="${o.a || 'start'}" class="${o.c || ''}"${o.s ? ` style="${o.s}"` : ''}>${s}</text>`;
+const LD = (x1, y1, x2, y2) => `<path class="ld" d="M${F(x1)} ${F(y1)}L${F(x2)} ${F(y2)}"/><circle cx="${F(x2)}" cy="${F(y2)}" r="2" fill="#6d8783"/>`;
+const at = (e, x, y, r) => `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="url(#e${e})" stroke="${{ H: '#8d999f', C: '#1f2326', O: '#8e1a14', Cl: '#1b642d', S: '#94710a', Ca: '#3f5a3a' }[e]}" stroke-width=".8"/>`;
+const table = (y, h) => `<rect y="${y}" width="360" height="${h}" fill="url(#be)"/><path d="M0 ${y + .7}H360" stroke="#efd9b8" stroke-width="1.6"/><path d="M0 ${y + h * .45}C90 ${y + h * .38} 220 ${y + h * .6} 360 ${y + h * .46}" stroke="#a97f4d" stroke-width=".8" fill="none" opacity=".6"/>`;
+const sh = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#5f4323" opacity=".25"/>`;
+// magnifier: cone from the object to a round window
+const LENS = (id, cx, cy, r, fx, fy, inner, bg) => { const a = Math.atan2(cy - fy, cx - fx), n = a + Math.PI / 2, c = Math.cos(n) * r, s = Math.sin(n) * r;
+  return `<path d="M${F(fx)} ${F(fy)}L${F(cx + c)} ${F(cy + s)}L${F(cx - c)} ${F(cy - s)}Z" fill="#7fb5bd" opacity=".2"/><circle cx="${fx}" cy="${fy}" r="4" fill="none" stroke="#3f7d84" stroke-width="1.6"/>
+  <clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r - 1}"/></clipPath><circle cx="${cx + 1}" cy="${cy + 3}" r="${r + 1}" fill="#30545a" opacity=".16"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${bg || 'url(#lens)'}"/><g clip-path="url(#${id})">${inner}</g>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#54707a" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#dfeaed" stroke-width="1.4"/><path d="M${F(cx - r * .72)} ${F(cy - r * .45)}A${r * .85} ${r * .85} 0 0 1 ${F(cx - r * .2)} ${F(cy - r * .82)}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>`; };
+const CO2 = (x, y, a, k = 1) => { const c = Math.cos(a) * 6.2 * k, s = Math.sin(a) * 6.2 * k; return at('O', x - c, y - s, 4.2 * k) + at('O', x + c, y + s, 4.2 * k) + at('C', x, y, 4.4 * k); };
+// rod-shaped bacterium with flagellum
+const GERM = (x, y, a, dead, k = 1) => `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)}) scale(${k})" opacity="${dead ? .55 : 1}"><path d="M-9 0C-13 -4 -15 4 -19 0" stroke="${dead ? '#a3a99f' : '#5b8a3c'}" stroke-width="1.2" fill="none"/><rect x="-9" y="-4.6" width="18" height="9.2" rx="4.6" fill="${dead ? '#d2d5cc' : '#97c56b'}" stroke="${dead ? '#8f958b' : '#4a7a2e'}" stroke-width="1.3"${dead ? ' stroke-dasharray="4 2"' : ''}/><path d="M-5.5 -2.2H3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".6"/><circle cx="3.5" cy="1" r="1.3" fill="${dead ? '#a9ada3' : '#5e8f3f'}"/><circle cx="-2.5" cy="1.4" r="1" fill="${dead ? '#a9ada3' : '#5e8f3f'}"/></g>`;
+
+const seg = (id, get, set) => { const b = [...byId(id).children]; const p = () => b.forEach(x => x.setAttribute('aria-pressed', x.dataset.v === String(get()))); b.forEach(x => x.onclick = () => { set(x.dataset.v); p(); }); p(); return p; };
+const SC = {}; let cur = '', sub = { kitchen: 'cake', cleaning: 'soap', dirt: 'wash' }, clock = 0;
+const say = (id, html, k) => { const e = byId(id); if (e.dataset.h === html + k) return; e.dataset.h = html + k; e.innerHTML = html; e.className = 'note' + (k ? ' ' + k : ''); };
+
+/* ---------- cake ---------- */
+{
+  const S = { ag: 'bp', lv: { bp: 2, ye: 2 }, t: 0, run: false };
+  const G = [0, 2.1, 4.2, 6.3, 8.4], MIN = [0, 15, 30, 45, 60];
+  const pores = Array.from({ length: 34 }, (_, i) => ({ u: rnd(i + 1), v: rnd(i + 50), r: .55 + rnd(i + 90) * .9 }));
+  const full = () => S.ag === 'no' ? .05 : S.ag === 'bp' ? [.05, .38, .68, .88, 1][S.lv.bp] : [.05, .3, .66, .9, 1][S.lv.ye];
+  const rise = () => S.ag === 'ye' ? full() * (S.t < .5 ? ease(S.t / .5) * .9 : .9 + .1 * ease((S.t - .5) / .2)) : full() * ease(S.t / .62);
+  const bake = () => S.ag === 'ye' ? clamp((S.t - .55) / .45, 0, 1) : clamp((S.t - .25) / .75, 0, 1);
+  const hot = () => S.run && (S.ag !== 'ye' || S.t >= .5) || S.t >= 1;
+  const stat = () => {
+    const on = hot(), k = [38, 58, 78].map((x, i) => `<circle cx="${x}" cy="33" r="7.5" fill="url(#me)" stroke="#5a686d" stroke-width="1.2"/><path d="M${x} 33L${x + (on ? 4 : 0)} ${on ? 28.5 : 26.5}" stroke="#37474b" stroke-width="2" stroke-linecap="round"/>`).join('');
+    byId('sv-cake').innerHTML = `${table(246, 26)}${sh(122, 249, 116, 7)}
+      <rect x="10" y="16" width="222" height="230" rx="14" fill="url(#en)" stroke="#9b7f56" stroke-width="2"/><path d="M20 24V236" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+      <rect x="20" y="22" width="202" height="22" rx="8" fill="#f8f1e2" stroke="#c2a77d"/>${k}<circle cx="206" cy="33" r="4.5" fill="${on ? '#e8472e' : '#b9aea2'}" stroke="#7c6a58"/>
+      <rect x="52" y="52" width="138" height="8" rx="4" fill="url(#mev)" stroke="#6b7a80" stroke-width="1.2"/>
+      <rect x="22" y="68" width="198" height="164" rx="12" fill="#c6ac84" stroke="#9b7f56" stroke-width="1.6"/><rect x="30" y="76" width="182" height="148" rx="8" fill="url(#ov${on ? 'On' : 'Off'})" stroke="#6b4a30" stroke-width="1.8"/>
+      <g id="ck-dyn"></g><path d="M36 82H92L52 218H36Z" fill="#fff" opacity=".09"/><path d="M108 82H120L80 218H68Z" fill="#fff" opacity=".07"/><g id="ck-len"></g>`;
+  };
+  const dyn = () => {
+    const r = rise(), b = bake(), H = 24 + r * 66, top = 206 - H, over = clamp((H - 56) / 34, 0, 1), dome = 4 + r * 14;
+    const xl = 58, xr = 184, crumb = mix('#f7e9c2', '#efd193', b), crust = mix('#ead09a', '#bd7a35', b);
+    const edge = y => 6 * (206 - Math.max(y, 150)) / 56; let h = '';
+    if (hot()) for (let i = 0; i < 4; i++) { const x = 60 + i * 41, o = .25 + .2 * Math.sin(clock * 3 + i); h += `<path d="M${x} 146q5 -8 0 -16t0 -16" stroke="#ffe2b0" stroke-width="2" fill="none" opacity="${F(o)}"/>`; }
+    h += `<path d="M34 220H208" stroke="${hot() ? '#ff6a2b' : '#6f655d'}" stroke-width="4" stroke-linecap="round"/>${hot() ? '<path d="M34 220H208" stroke="#ffd08a" stroke-width="1.4"/>' : ''}<path d="M32 210H210" stroke="#d8dee0" stroke-width="3"/><path d="M32 211.5H210" stroke="#7d8a90" stroke-width="1"/>`;
+    // cake body seen through a glass dish
+    const L = xl - edge(top), R = xr + edge(top), ov = over * 5;
+    h += `<path d="M${xl + 3} 205L${F(L + 3)} ${F(Math.max(top, 152))}C${F(L - ov)} ${F(top + 6)} ${F(L + 6)} ${F(top)} ${F(L + 22)} ${F(top - dome * .55)}C${F(L + 48)} ${F(top - dome * 1.25)} ${F(R - 48)} ${F(top - dome * 1.2)} ${F(R - 22)} ${F(top - dome * .5)}C${F(R - 6)} ${F(top)} ${F(R + ov)} ${F(top + 6)} ${F(R - 3)} ${F(Math.max(top, 152))}L${xr - 3} 205Z" fill="${crumb}" stroke="${crust}" stroke-width="${F(1.6 + b * 4)}" stroke-linejoin="round"/>`;
+    for (const p of pores) { const y = 200 - p.v * (H - 8 + dome * .3), x = xl + 12 + p.u * (xr - xl - 24), q = p.r * r * (S.ag === 'no' ? .5 : 4.6); if (q > .5) h += `<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(q * 1.15)}" ry="${F(q)}" fill="${mix('#fff6da', '#dcb36c', b)}" stroke="${mix('#d9c08a', '#b78643', b)}" stroke-width=".8"/>`; }
+    h += `<path d="M52 148L60 204Q61 208 66 208H176Q181 208 182 204L190 148" fill="#e6f6fb" fill-opacity=".2" stroke="#d4ecf4" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M${xl - 3} 156L${xl + 4} 198" stroke="#fff" stroke-width="2.4" opacity=".8" stroke-linecap="round"/>`;
+    byId('ck-dyn').innerHTML = h;
+    // lens
+    const cx = 294, cy = 104, R2 = 54; let z = '';
+    for (let i = 0; i < 6; i++) z += `<path d="M${cx - 60} ${cy - 46 + i * 19}C${cx - 25} ${cy - 62 + i * 19 + rnd(i) * 18} ${cx + 20} ${cy - 30 + i * 18} ${cx + 62} ${cy - 48 + i * 19}" stroke="#e5c98d" stroke-width="${3 + rnd(i + 3) * 2}" fill="none" opacity=".75" stroke-linecap="round"/>`;
+    if (S.ag === 'ye') { const dead = S.t > .62; for (let i = 0; i < 6; i++) { const x = cx - 34 + (i % 3) * 32, y = cy + 4 + (i / 3 | 0) * 27 + (i % 2) * 6; z += `<g opacity="${dead ? .6 : 1}"><ellipse cx="${x}" cy="${y}" rx="10" ry="8" fill="${dead ? '#d8d2c6' : '#f0dda4'}" stroke="${dead ? '#99907f' : '#b08a3a'}" stroke-width="1.4"/><circle cx="${x + 9}" cy="${y - 7}" r="4.4" fill="${dead ? '#d8d2c6' : '#f5e6b8'}" stroke="${dead ? '#99907f' : '#b08a3a'}" stroke-width="1.2"/><circle cx="${x - 2}" cy="${y + 1}" r="2.6" fill="${dead ? '#b5ad9e' : '#cda550'}"/></g>`; } }
+    const n = r > .06 ? 1 : 0, ye = S.ag === 'ye';
+    if (n) (ye ? [[-24, -28, 17], [15, -30, 20]] : [[-22, -22, 23], [24, -8, 21], [-12, 26, 20], [30, 34, 13]]).forEach(([dx, dy, R0], i) => { const q = R0 * clamp(.35 + r * .75, 0, 1.05), x = cx + dx, y = cy + dy; z += `<circle cx="${x}" cy="${y}" r="${F(q)}" fill="#fffdf7" stroke="#cfa55a" stroke-width="2"/><path d="M${F(x - q * .6)} ${F(y - q * .45)}A${F(q * .75)} ${F(q * .75)} 0 0 1 ${F(x - q * .1)} ${F(y - q * .74)}" stroke="#fff" stroke-width="2.4" fill="none"/>`; const m = Math.max(1, Math.round(q * q / 125)); for (let k = 0; k < m; k++) { const a = k / m * 6.283 + clock * .5 + i, d = m > 1 ? q * .5 : 0; z += CO2(x + Math.cos(a) * d, y + Math.sin(a) * d, a * 1.7 + clock * .8, .72); } });
+    else if (S.ag === 'bp' && S.lv.bp) for (let i = 0; i < 3 + S.lv.bp * 4; i++) { const x = cx - 38 + rnd(i + 21) * 76, y = cy - 36 + rnd(i + 7) * 72; z += `<rect x="${F(x)}" y="${F(y)}" width="8" height="8" rx="1.5" fill="#fff" stroke="#8fa3aa" stroke-width="1.2" transform="rotate(${i * 29} ${F(x + 4)} ${F(y + 4)})"/>`; }
+    byId('ck-len').innerHTML = LENS('ckc', cx, cy, R2, 170, 180, z, '#fdf6e4') + T(cx, 42, 'কেকের ভেতরে', { a: 'middle', c: 'tb' }) + (n ? CO2(cx - 40, 173, 0, .85) + T(cx - 26, 178, 'CO₂ গ্যাস') : T(cx, 178, S.t >= 1 ? 'CO₂ নেই' : S.ag === 'bp' && S.lv.bp ? 'বেকিং পাউডার' : 'এখনো CO₂ নেই', { a: 'middle' })) + (S.ag === 'ye' ? T(cx, 197, S.t > .62 ? 'ইস্ট মৃত' : 'ইস্ট কোষ', { a: 'middle', c: 't2' }) : '');
+  };
+  const txt = () => {
+    const g = G[S.lv.bp], V = g / 84 * 22.4, d = S.t >= 1, m = MIN[S.lv.ye];
+    byId('ck-sl').hidden = S.ag === 'no'; byId('ck-r').value = S.lv[S.ag] ?? 0;
+    byId('ck-rl').innerHTML = S.ag === 'ye' ? `উষ্ণ জায়গায় রাখার সময়: <span class="val">${bn(m)} মিনিট</span>` : `NaHCO₃-এর পরিমাণ: <span class="val">${g} g</span>`;
+    byId('ck-go').textContent = S.run ? (S.ag === 'ye' && S.t < .5 ? 'ইস্ট কাজ করছে…' : 'বেক হচ্ছে…') : d ? 'আবার করো' : S.ag === 'ye' ? 'রেখে দাও, তারপর ওভেনে দাও' : 'ওভেনে দাও'; byId('ck-go').disabled = S.run;
+    byId('ck-a').textContent = S.ag === 'no' ? '0 L' : S.ag === 'bp' ? (V * rise() / full() * (g ? 1 : 0)).toFixed(2) + ' L' : ['নেই', 'অল্প', 'মাঝারি', 'বেশি', 'অনেক'][S.lv.ye];
+    byId('ck-al').textContent = S.ag === 'bp' ? 'CO₂ (STP-তে)' : 'CO₂';
+    const f = rise(); byId('ck-b').textContent = f < .1 ? 'চ্যাপটা' : f < .45 ? 'একটু ফোলা' : f < .8 ? 'ফোলা' : 'খুব ফোলা';
+    byId('ck-c').textContent = S.ag === 'ye' ? (S.t < .5 ? bn(Math.round(S.t * 2 * m)) + ' মিনিট' : bn(m + Math.round((S.t - .5) * 60)) + ' মিনিট') : bn(Math.round(S.t * 30)) + ' মিনিট';
+    if (!d && !S.run) say('ck-why', S.ag === 'no' ? 'অনুমান করো: কিছু না মেশালে কেক কেমন হবে?' : S.ag === 'bp' ? 'অনুমান করো: NaHCO₃ দ্বিগুণ করলে CO₂ কত গুণ হবে? পরিমাণ বদলে দেখো।' : 'ইস্ট জীবন্ত ছত্রাক। ওভেনে দেওয়ার আগে তাকে সময় দিতে হয়। ০ মিনিট দিলে কী হবে?');
+    else if (d) say('ck-why', S.ag === 'no' || (S.ag === 'bp' && !g) ? '<b>কেক চ্যাপটা ও শক্ত।</b> CO₂ তৈরি হয়নি, তাই ভেতরে বুদবুদও নেই।' : S.ag === 'bp' ? `<b class="eq">2NaHCO₃ + C₄H₆O₆ → C₄H₄Na₂O₆ + 2CO₂ + 2H₂O</b><br>${g} g NaHCO₃ = ${(g / 84).toFixed(3)} mol, তাই CO₂-ও ${(g / 84).toFixed(3)} mol। বুদবুদ ময়দায় আটকে কেক ফুলেছে।` : m ? '<b>আগে ফোলা, পরে বেক।</b> ইস্টের শ্বসনে CO₂ তৈরি হয়েছে। ওভেনের তাপে ইস্ট মারা গেছে, তাই আর ফুলছে না।' : '<b>প্রায় ফোলেনি।</b> ইস্ট শ্বসনের সময় পায়নি, ওভেনের তাপে আগেই মারা গেছে।');
+    else say('ck-why', S.ag === 'ye' && S.t < .5 ? 'ইস্ট চিনি ব্যবহার করে শ্বসন চালাচ্ছে, CO₂ জমছে।' : S.ag === 'ye' ? 'তাপে ইস্ট মারা যাচ্ছে।' : S.ag === 'bp' && g ? 'তাপে NaHCO₃ ও টারটারিক এসিড বিক্রিয়া করছে, CO₂ বের হচ্ছে।' : 'কেক শুধু গরম হচ্ছে।');
+  };
+  const reset = () => { S.t = 0; S.run = false; stat(); dyn(); txt(); };
+  const paint = seg('ck-ag', () => S.ag, v => { S.ag = v; reset(); });
+  byId('ck-r').oninput = e => { S.lv[S.ag] = +e.target.value; reset(); };
+  byId('ck-go').onclick = () => { if (S.t >= 1) return reset(); S.run = true; if (reduced) { S.t = 1; S.run = false; } stat(); dyn(); txt(); };
+  SC.cake = { show: () => { paint(); stat(); dyn(); txt(); }, step: dt => { if (S.run) { const h = hot(); S.t = Math.min(1, S.t + dt / (S.ag === 'ye' ? 7 : 5)); if (S.t >= 1) S.run = false; if (hot() !== h) stat(); txt(); } dyn(); } };
 }
 
-// -------------------------------------------------------------
-// SIMULATION ACTION HANDLERS
-// -------------------------------------------------------------
-function startSoapHeating() {
-  if (soapState.isHeating) return;
-  soapState.isHeating = true;
-  renderControls();
+/* ---------- jars ---------- */
+{
+  const S = { d: 0, s: 0 };
+  const cnt = d => Math.round(Math.min(30, 3 * Math.pow(1.6, d)));
+  const jar = (x, vin) => {
+    const bad = vin ? 0 : clamp((S.d - 1) / 5, 0, 1), liq = vin ? '#dfe9b4' : mix('#d9ecdc', '#b9b48a', bad); let h = sh(x + 50, 252, 52, 6);
+    h += `<path d="M${x + 8} 84C${x} 90 ${x} 98 ${x} 106V236Q${x} 250 ${x + 14} 250H${x + 86}Q${x + 100} 250 ${x + 100} 236V106C${x + 100} 98 ${x + 100} 90 ${x + 92} 84Z" fill="#eef7f9" fill-opacity=".7"/>`;
+    h += `<path d="M${x + 4} 104V236Q${x + 4} 246 ${x + 14} 246H${x + 86}Q${x + 96} 246 ${x + 96} 236V104Z" fill="${liq}" fill-opacity=".8"/><ellipse cx="${x + 50}" cy="104" rx="46" ry="6" fill="${vin ? '#edf3cc' : mix('#e9f5ea', '#cfc99f', bad)}" stroke="#a7b98a" stroke-width=".8"/>`;
+    for (let i = 0; i < 4; i++) { const cx = x + 20 + i * 20, ang = -8 + i * 5; h += `<g transform="rotate(${ang} ${cx} 160)"><rect x="${cx - 6}" y="${126 + (i % 2) * 8}" width="12" height="52" rx="4" fill="${mix('#f0903a', '#b88558', bad)}" stroke="${mix('#bf6416', '#86603c', bad)}" stroke-width="1.4"/><path d="M${cx - 2.5} ${132 + (i % 2) * 8}V${168 + (i % 2) * 8}" stroke="#fff" stroke-width="1.6" opacity=".45" stroke-linecap="round"/></g>`; }
+    for (let i = 0; i < 9; i++) { const cx = x + 20 + (i % 3) * 29 + (i / 3 | 0) % 2 * 4, cy = 232 - (i / 3 | 0) * 18, dl = i * 17; h += `<g transform="translate(${cx} ${cy}) rotate(${dl % 40 - 20})"><ellipse rx="17" ry="11" fill="${mix('#4f8c3a', '#7d7b4c', bad)}" stroke="${mix('#35652a', '#5b5a38', bad)}" stroke-width="1.4"/><ellipse rx="14" ry="8.6" fill="url(#cuc)" opacity="${1 - bad * .45}"/>${[-7, 0, 7].map(q => `<ellipse cx="${q}" cy="${q ? 1 : -2.5}" rx="2.2" ry="1.2" fill="#f8f6dc" stroke="#b8c07a" stroke-width=".6"/>`).join('')}</g>`; }
+    if (!vin && S.d > 1) { for (let i = 0; i < S.d * 2; i++) h += `<circle cx="${F(x + 14 + rnd(i + 5) * 72)}" cy="${F(112 + rnd(i + 31) * 120)}" r="${F(1.4 + rnd(i) * 2)}" fill="#fff" fill-opacity=".55" stroke="#9a9b78" stroke-width=".6"/>`; }
+    if (!vin && S.d > 3) for (let i = 0; i < S.d - 3; i++) { const mx = x + 22 + i * 19, r = 6 + (S.d - 4) * 1.2; h += `<ellipse cx="${mx}" cy="103" rx="${F(r)}" ry="${F(r * .42)}" fill="#8fa58c" stroke="#66805f" stroke-width="1"/><ellipse cx="${mx - 1}" cy="101.6" rx="${F(r * .55)}" ry="${F(r * .22)}" fill="#dfe8d8"/>`; }
+    h += `<path d="M${x + 8} 84C${x} 90 ${x} 98 ${x} 106V236Q${x} 250 ${x + 14} 250H${x + 86}Q${x + 100} 250 ${x + 100} 236V106C${x + 100} 98 ${x + 100} 90 ${x + 92} 84Z" fill="url(#gl)" stroke="#6f97a3" stroke-width="2"/><path d="M${x + 11} 108V226" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>`;
+    h += `<rect x="${x + 5}" y="66" width="90" height="19" rx="5" fill="url(#br)" stroke="#76541a" stroke-width="1.5"/><path d="M${x + 5} 78H${x + 95}M${x + 5} 81.5H${x + 95}" stroke="#76541a" stroke-width=".8" opacity=".6"/><ellipse cx="${x + 50}" cy="66" rx="45" ry="5" fill="#eccd83" stroke="#8a6420" stroke-width="1.4"/>`;
+    return `<g class="hit" data-j="${vin}">${h}</g>`;
+  };
+  const stat = () => {
+    byId('sv-jar').innerHTML = table(246, 32) + jar(10, 0) + jar(122, 1) + [0, 1].map(i => T(60 + i * 112, 48, ['ভিনেগার ছাড়া', 'ভিনেগার দেওয়া'][i], { a: 'middle', c: 'tb' }) + (S.s === i ? `<path d="M${24 + i * 112} 55H${96 + i * 112}" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>` : '')).join('') + '<g id="jr-len"></g>';
+    byId('sv-jar').querySelectorAll('.hit').forEach(g => g.onclick = () => { S.s = +g.dataset.j; paint(); SC.jar.show(); });
+  };
+  const dyn = () => {
+    const cx = 296, cy = 128, vin = S.s; let z = '', n = vin ? 4 : cnt(S.d), dead = vin ? Math.min(4, S.d * 2) : 0;
+    const shown = vin && S.d > 4 ? 2 : n;
+    if (vin) for (let i = 0; i < 13; i++) { const q = i * 2.4, d = 14 * Math.sqrt(i + .4), x = cx + Math.cos(q) * d + Math.sin(clock * 1.4 + i * 2) * 4, y = cy + Math.sin(q) * d + Math.cos(clock * 1.2 + i) * 4; z += `<circle cx="${F(x)}" cy="${F(y)}" r="6.6" fill="#fbe3df" stroke="#c0392b" stroke-width="1.2"/><path d="M${F(x - 3)} ${F(y)}h6M${F(x)} ${F(y - 3)}v6" stroke="#c0392b" stroke-width="1.6"/>`; }
+    for (let i = 0; i < shown; i++) { const q = rnd(i + 11) * 6.28, r = Math.sqrt(rnd(i + 60)) * 43, dd = i < dead; z += GERM(cx + Math.cos(q) * r + (dd ? 0 : Math.sin(clock + i) * 2.5), cy + Math.sin(q) * r + (dd ? 0 : Math.cos(clock * .8 + i) * 2.5), i * 47 + (dd ? 0 : Math.sin(clock * .7 + i) * 12), dd, .92); }
+    byId('jr-len').innerHTML = LENS('jrc', cx, cy, 54, S.s ? 200 : 92, 190, z, vin ? '#f4f8df' : '#eef6ee') + T(cx, 48, 'ভেতরের দৃশ্য', { a: 'middle', c: 'tb' }) + (vin ? T(cx, 203, dead >= 4 ? 'মৃত ব্যাকটেরিয়া' : 'ব্যাকটেরিয়া', { a: 'middle' }) + `<circle cx="${cx - 38}" cy="217" r="6" fill="#fbe3df" stroke="#c0392b" stroke-width="1.2"/><path d="M${cx - 41} 217h6M${cx - 38} 214v6" stroke="#c0392b" stroke-width="1.5"/>` + T(cx - 27, 222, 'H⁺ আয়ন') : T(cx, 203, 'ব্যাকটেরিয়া', { a: 'middle' }));
+  };
+  const txt = () => {
+    byId('jr-dv').textContent = bn(S.d) + ' দিন'; byId('jr-d').value = S.d;
+    byId('jr-a').textContent = S.s ? 'অম্লীয়' : 'প্রায় নিরপেক্ষ'; byId('jr-b').textContent = S.s ? (S.d < 1 ? 'আছে' : S.d < 2 ? 'মরছে' : 'মৃত') : (S.d < 1 ? 'অল্প' : S.d < 4 ? 'বাড়ছে' : 'অসংখ্য'); byId('jr-c').textContent = S.s || S.d < 2 ? 'ভালো' : S.d < 4 ? 'পচতে শুরু' : 'পচে গেছে';
+    say('jr-why', !S.d ? 'অনুমান করো: এক সপ্তাহ পরে কোন বয়ামটি ভালো থাকবে? দিন এগিয়ে দেখো, দুই বয়ামের ভেতরেই উঁকি দাও।' : S.s ? '<b class="eq">CH₃COOH ⇌ CH₃COO⁻ + H⁺</b><br>ইথানয়িক এসিডের H⁺ আয়ন ব্যাকটেরিয়া ধ্বংস করছে, তাই আচার ভালো আছে।' : S.d < 4 ? 'এসিড নেই, তাই ব্যাকটেরিয়া বংশবৃদ্ধি করছে। পাশের বয়ামে কী হচ্ছে দেখো।' : 'ব্যাকটেরিয়া বেড়ে আচার ঘোলা ও দুর্গন্ধযুক্ত হয়েছে, ওপরে ছত্রাকও জন্মেছে। এটি খাওয়া যাবে না।', !S.s && S.d > 3 ? 'warn' : '');
+  };
+  const paint = seg('jr-s', () => S.s, v => { S.s = +v; SC.jar.show(); });
+  byId('jr-d').oninput = e => { S.d = +e.target.value; SC.jar.show(); };
+  SC.jar = { show: () => { stat(); dyn(); txt(); }, step: dyn };
 }
 
-function soapSaltingOut() {
-  if (soapState.progress < 80) return;
-  soapState.saltedOut = true;
-  renderControls();
+/* ---------- soap making ---------- */
+{
+  const S = { r: 'k', st: 0, t: 1, msg: '' }; // st 0 mixed, 1 heated, 2 salted, 3 filtered; t = progress of the current step
+  const chain = (x, y, n, dir, col) => { let d = `M${F(x)} ${F(y)}`; for (let i = 1; i <= n; i++) d += `L${F(x + dir * i * 4.4)} ${F(y + (i % 2 ? -3 : 0))}`; return `<path d="${d}" stroke="${col}" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`; };
+  const soapI = (x, y, a, k = 1) => `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)}) scale(${k})">${chain(4, 0, 6, 1, '#6b5a3c')}${at('O', 0, 0, 4.6)}<path d="M-2.4 0h4.8" stroke="#fff" stroke-width="1.4"/></g>`;
+  const glyc = (x, y) => `<g>${[-7, 0, 7].map(d => at('O', x + 7, y + d, 2.9) + at('C', x, y + d, 3.8)).join('')}</g>`;
+  const fat = (x, y, p) => `<g>${[-8, 0, 8].map((d, i) => chain(x + 7 + p * (8 + i * 4), y + d + p * (i - 1) * 6, 7, 1, '#b7851e') + at('O', x + 6 + p * (6 + i * 4), y + d + p * (i - 1) * 6, 3)).join('')}${[-8, 0, 8].map(d => at('C', x, y + d, 3.8)).join('')}</g>`;
+  const naoh = (x, y) => `<circle cx="${F(x)}" cy="${F(y)}" r="5.4" fill="#d9c9f2" stroke="#6b4aa0" stroke-width="1"/>` + at('O', x + 9, y, 4) + at('H', x + 14, y - 2, 2.6);
+  const stat = () => {
+    const fire = S.st === 1 && S.t < 1; let h = table(274, 38) + sh(112, 280, 84, 8);
+    h += `<path d="M52 214L36 282M172 214L188 282" stroke="#4d5a60" stroke-width="6" stroke-linecap="round"/><path d="M51 214L35 281M171 214L187 281" stroke="#a9b7bd" stroke-width="1.8" stroke-linecap="round"/>`;
+    h += `<ellipse cx="112" cy="283" rx="27" ry="6.5" fill="url(#mev)" stroke="#4d5a60" stroke-width="1.4"/><rect x="104" y="250" width="16" height="31" rx="2" fill="url(#br)" stroke="#76541a" stroke-width="1.3"/><rect x="101" y="258" width="22" height="7" rx="3" fill="url(#br)" stroke="#76541a" stroke-width="1.1"/><path d="M121 276C146 270 160 290 190 294" stroke="#8b4a35" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M121 275C146 269 160 289 190 293" stroke="#d1917a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    if (fire) h += '<g class="flame"><path d="M112 250C98 244 104 228 112 217C120 228 126 244 112 250Z" fill="url(#fo)"/><path d="M112 250C105 246 108 238 112 231C116 238 119 246 112 250Z" fill="url(#fi)"/></g>';
+    h += `<ellipse cx="112" cy="212" rx="72" ry="8" fill="#e8ecee"/><ellipse cx="112" cy="212" rx="72" ry="8" fill="url(#mesh)" stroke="#5d696e" stroke-width="2.4"/>`;
+    h += `<path d="M62 128V200Q62 210 72 210H152Q162 210 162 200V128Z" fill="#eef7f9" fill-opacity=".55"/><path d="M64 146V199Q64 208 73 208H151Q160 208 160 199V146Z" fill="url(#wa)"/><ellipse cx="112" cy="146" rx="48" ry="6" fill="url(#was)" stroke="#5a9cbb" stroke-width=".9"/><g id="so-bub"></g>`;
+    h += `<path d="M62 126V200Q62 210 72 210H152Q162 210 162 200V126" fill="url(#gl)" stroke="#6f97a3" stroke-width="2.2"/><path d="M70 140V196" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/><g id="so-bowl"></g><g id="so-len"></g>`;
+    byId('sv-soap').innerHTML = h;
+  };
+  const dyn = () => {
+    const fire = S.st === 1 && S.t < 1; let h = '';
+    if (fire) for (let i = 0; i < 14; i++) { const v = (rnd(i) + clock * .55) % 1; h += `<circle cx="${F(72 + rnd(i + 9) * 80)}" cy="${F(204 - v * 56)}" r="${F(1.4 + v * 2.2)}" fill="url(#bub)" stroke="#5d9fbd" stroke-width=".6"/>`; }
+    byId('so-bub').innerHTML = h;
+    // porcelain dish, front cut away to show the contents
+    const conv = S.st === 0 ? 0 : S.st === 1 ? S.t : 1, sep = S.st < 2 ? 0 : S.st === 2 ? ease(S.t) : 1, f3 = S.st === 3, base = mix('#f0c75a', '#efe2b6', conv), lid = f3 ? 0 : 1; h = '';
+    if (fire) for (let i = 0; i < 3; i++) h += `<path d="M${92 + i * 20} 78q6 -8 0 -16t0 -15" stroke="#fff" stroke-width="4" fill="none" opacity="${F(.45 + .3 * Math.sin(clock * 2.4 + i))}" stroke-linecap="round"/>`;
+    h += `<path d="M54 100C58 134 82 142 112 142S166 134 170 100Z" fill="url(#por)" stroke="#8c9aa2" stroke-width="2"/>`;
+    h += `<path d="M63 106C67 130 88 136 112 136S157 130 161 106Z" fill="${lid ? base : '#d5e8ee'}" stroke="#b39a5a" stroke-width=".8"/>`;
+    if (sep > 0 && !f3) h += `<path d="M64 112C69 131 88 136 112 136S155 131 160 112Z" fill="#dcebf0" opacity="${F(sep)}"/><path d="M62 104H162L159 ${F(110 + sep * 6)}Q112 ${F(116 + sep * 8)} 65 ${F(110 + sep * 6)}Z" fill="url(#soapb)" stroke="#c4b78f" stroke-width="1.2" opacity="${F(sep)}"/>`;
+    if (S.r === 'o' && S.st > 0) for (let i = 0; i < 5; i++) h += `<ellipse cx="${78 + i * 17}" cy="${107 + i % 2 * 3}" rx="5" ry="2.4" fill="#f2c444" stroke="#b9881c" stroke-width=".7" opacity=".9"/>`;
+    h += `<ellipse cx="112" cy="101" rx="58" ry="9" fill="${f3 ? '#e6f3f7' : sep > .5 ? '#fffbee' : mix('#f8da85', '#f7eecb', conv)}" stroke="#97a4ab" stroke-width="3"/><path d="M58 98Q74 91 100 91.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    if (!f3) { const w = fire ? Math.sin(clock * 3) * 8 : 0; h += `<path d="M${F(118 + w)} 102L${F(158 + w * .6)} 40" stroke="#7fa3ae" stroke-width="6" stroke-linecap="round"/><path d="M${F(118 + w)} 101L${F(157 + w * .6)} 41" stroke="#eaf6fa" stroke-width="3" stroke-linecap="round"/>`; }
+    if (S.st === 2 && S.t < .55) for (let i = 0; i < 16; i++) { const v = (rnd(i) + clock * .9) % 1; h += `<rect x="${F(82 + rnd(i + 4) * 50)}" y="${F(40 + v * 56)}" width="3.4" height="3.4" fill="#fff" stroke="#8da2ab" stroke-width=".7" transform="rotate(${i * 31} ${F(83 + rnd(i + 4) * 50)} ${F(41 + v * 56)})"/>`; }
+    byId('so-bowl').innerHTML = h;
+    // lens
+    const cx = 284, cy = 96, R = 60; let z = '';
+    if (S.st < 2) { for (let i = 0; i < 3; i++) { const p = clamp(conv * 3 - i, 0, 1), y = cy - 34 + i * 34, x = cx - 32; if (p < .98) z += fat(x, y, p) + (p < .5 ? naoh(cx + 12 + (i % 2) * 12 - p * 14, y + 14) : ''); else z += glyc(x - 6, y) + [0, 1, 2].map(k => soapI(cx + (k - 1) * 4 - 4, y - 10 + k * 10, (k - 1) * 8)).join(''); }
+      if (S.r === 'o') z += `<circle cx="${cx + 38}" cy="${cy + 20}" r="9" fill="url(#dro)" stroke="#a87415"/><circle cx="${cx + 30}" cy="${cy - 30}" r="6" fill="url(#dro)" stroke="#a87415"/>`; if (S.r === 'a') z += naoh(cx + 34, cy + 18) + naoh(cx + 26, cy - 40) + naoh(cx - 14, cy + 52); }
+    else if (f3) { z += `<rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" fill="#dcebf0"/>`; for (let i = 0; i < 7; i++) z += glyc(cx - 40 + (i % 3) * 34 + (i / 3 | 0) % 2 * 10, cy - 32 + (i / 3 | 0) * 33 + Math.sin(clock + i) * 2); if (S.r === 'a') z += naoh(cx + 20, cy + 32) + naoh(cx - 8, cy - 6); }
+    else { const k = sep; z += `<rect x="${cx - R}" y="${F(cy + 4)}" width="${2 * R}" height="${R}" fill="#dcebf0"/><rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${R + 4}" fill="#fdf7e4"/>`;
+      for (let i = 0; i < 12; i++) { const x = cx - 54 + (i % 3) * 37, y0 = cy - 30 + rnd(i) * 84, y1 = cy - 42 + (i / 3 | 0) * 12; z += soapI(x + (i / 3 | 0) % 2 * 8, lerp(y0, y1, k), lerp(rnd(i + 5) * 180, 0, k), .9); }
+      for (let i = 0; i < 4; i++) z += glyc(cx - 38 + i * 25, lerp(cy - 20 + i * 14, cy + 26 + (i % 2) * 10, k));
+      if (S.r === 'a') z += naoh(cx + 20, cy - 34) + naoh(cx - 30, cy - 4) + naoh(cx - 6, cy + 46); if (S.r === 'o') z += `<circle cx="${cx + 30}" cy="${cy - 18}" r="8" fill="url(#dro)" stroke="#a87415"/><circle cx="${cx - 24}" cy="${cy - 30}" r="6" fill="url(#dro)" stroke="#a87415"/>`; }
+    h = LENS('soc', cx, cy, R, 150, 118, z, S.st < 2 ? '#fdf5dd' : '#fdf7e4') + T(cx, 24, S.st === 0 || fire ? 'তেল + NaOH' : S.st === 1 ? 'সাবান + গ্লিসারিন' : S.st === 3 ? 'ছাঁকার পরে তরলে' : 'সাবান ওপরে', { a: 'middle', c: 'tb' });
+    // legend / result under the lens
+    if (S.st === 3) { const c = { o: ['#f3e3a8', '#c9a13a'], k: ['#fffdf3', '#c4b78f'], a: ['#f6f2ea', '#a99fb8'] }[S.r];
+      h += sh(284, 262, 58, 7) + `<path d="M232 250Q284 272 336 250L328 262Q284 276 240 262Z" fill="url(#por)" stroke="#8c9aa2" stroke-width="1.5"/><path d="M246 214Q246 206 256 206H314Q324 206 324 214V244Q324 254 314 254H256Q246 254 246 244Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/><path d="M246 218Q284 230 324 218" stroke="${c[1]}" stroke-width="1.2" fill="none" opacity=".7"/><path d="M254 212H308" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>` + (S.r === 'o' ? [260, 288, 308].map((x, i) => `<ellipse cx="${x}" cy="${232 + i % 2 * 10}" rx="6" ry="3.6" fill="url(#dro)" stroke="#a87415" stroke-width=".8"/>`).join('') : '') + glyc(240, 168) + T(256, 173, 'গ্লিসারিন') + T(284, 200, { o: 'তৈলাক্ত সাবান', k: 'ভালো সাবান', a: 'বেশি ক্ষারীয় সাবান' }[S.r], { a: 'middle', c: 'tb' }); }
+    else { const y = 186; h += S.st < 2 && conv < .98 ? `<g>${fat(214, y + 4, 0)}</g>` + T(268, y + 9, 'তেলের অণু') + naoh(220, y + 32) + T(268, y + 38, 'NaOH') : soapI(216, y + 6, 0) + T(268, y + 11, 'সাবান') + glyc(226, y + 34) + T(268, y + 40, 'গ্লিসারিন'); }
+    h += T(6, 128, 'বাটি', { c: 't2' }) + LD(32, 124, 58, 116) + T(4, 176, 'পানি', { c: 't2' }) + LD(32, 172, 68, 172);
+    byId('so-len').innerHTML = h;
+  };
+  const txt = () => {
+    const f = S.st, run = S.t < 1; [...byId('so-s').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === f && f > 0));
+    if (S.msg) return say('so-why', S.msg, 'warn');
+    if (!f) say('so-why', 'বাটিতে নারকেল তেল ও NaOH দ্রবণ আছে। এর পরের কাজ কোনটি? <b>সতর্কতা:</b> গরম NaOH খুব ক্ষয়কারক।');
+    else if (f === 1) say('so-why', run ? 'স্টিম বাথে ৩০ মিনিট ধরে ফুটছে। NaOH তেলের অণু ভাঙছে।' : '<b class="eq">(RCOO)₃C₃H₅ + 3NaOH → 3RCOONa + C₃H₅(OH)₃</b><br>১টি তেলের অণু থেকে ৩টি সাবান ও ১টি গ্লিসারিন হলো। কিন্তু সব মিশে আছে; আলাদা করবে কীভাবে?');
+    else if (f === 2) say('so-why', run ? 'ঠান্ডা মিশ্রণে সম্পৃক্ত NaCl দ্রবণ পড়ছে।' : '<b>সোপ কেক ভেসে উঠেছে।</b> NaCl দেওয়ায় সাবান দ্রবীভূত থাকতে পারল না। গ্লিসারিন নিচে রয়ে গেছে।');
+    else say('so-why', S.r === 'k' ? '<b>তেল ও ক্ষার পুরোপুরি বিক্রিয়া করেছে।</b> তবু পরীক্ষাগারে তৈরি সাবান হাতে বা গায়ে মাখবে না। আগে pH মাপা দরকার।' : S.r === 'o' ? '<b>কিছু তেল রয়ে গেছে।</b> এ সাবান তৈলাক্ত, তেমন ফেনা দেবে না।' : '<b>কিছু NaOH রয়ে গেছে।</b> এ সাবান ত্বকের ক্ষতি করবে।', S.r === 'k' ? '' : 'warn');
+  };
+  const go = v => {
+    S.msg = ''; if (S.t < 1 && v) return;
+    if (!v) { S.st = 0; S.t = 1; } else if (v === S.st + 1) { S.st = v; S.t = reduced || v === 3 ? 1 : 0; }
+    else S.msg = v <= S.st ? 'এ কাজটি হয়ে গেছে। পরের ধাপে যাও।' : v === 2 ? '<b>এখনই NaCl নয়।</b> তাপ না দিলে সাবান তৈরিই হয়নি, NaCl দিয়ে আলাদা করার মতো কিছু নেই।' : S.st === 0 ? '<b>এখনই ছাঁকা নয়।</b> বাটিতে শুধু তেল ও NaOH দ্রবণ আছে।' : '<b>এখনই ছাঁকা নয়।</b> সাবান, গ্লিসারিন ও পানি মিশে আছে। আগে সাবানকে ভাসিয়ে তুলতে হবে।';
+    SC.soap.show();
+  };
+  const paint = seg('so-r', () => S.r, v => { S.r = v; S.msg = ''; S.st = 0; S.t = 1; SC.soap.show(); });
+  [...byId('so-s').children].forEach(b => b.onclick = () => go(+b.dataset.v));
+  SC.soap = { show: () => { stat(); dyn(); txt(); }, step: dt => { if (S.t < 1) { S.t = Math.min(1, S.t + dt / (S.st === 1 ? 5 : 3)); if (S.t >= 1) { stat(); } txt(); } dyn(); } };
 }
 
-function startEffervescence() {
-  if (effState.reactionProgress > 0 && effState.reactionProgress < 100) return;
-  effState.reactionProgress = 1;
-  effState.gasVolume = 0;
-  effState.limewaterTested = false;
-  effState.limewaterCloudy = false;
-  effState.flameTested = false;
-  effState.flameExtinguished = false;
-  renderControls();
+/* ---------- bleaching ---------- */
+{
+  const S = { m: 'c', p: false, w: false, x: false, t: 0, drop: 0 };
+  const TG = Array.from({ length: 8 }, (_, i) => ({ x: 250 + (i % 3) * 38 + (i / 3 | 0) % 2 * 14, y: 74 + (i / 3 | 0) * 33, a: i * 50 }));
+  const dye = (x, y, a, o) => { const hx = (cx, cy) => `<path d="M${cx} ${cy - 6}L${cx + 5.2} ${cy - 3}V${cy + 3}L${cx} ${cy + 6}L${cx - 5.2} ${cy + 3}V${cy - 3}Z" fill="${mix('#3f66c8', '#f3f6f8', o)}" stroke="${mix('#1f3b86', '#b6c2c9', o)}" stroke-width="1.5"/>`; return `<g transform="translate(${F(x)} ${F(y)}) rotate(${F(a)})"><path d="M-7 0H7" stroke="${mix('#1f3b86', '#b6c2c9', o)}" stroke-width="2.6"/>${hx(-9, 0)}${hx(9, 0)}</g>`; };
+  const nas = (x, y) => `<circle cx="${F(x)}" cy="${F(y)}" r="12" fill="url(#glow)"/>` + at('O', x, y, 5.4);
+  const hocl = (x, y) => at('H', x - 8, y - 3, 3.2) + at('Cl', x + 8, y - 1, 5.6) + at('O', x, y, 4.8);
+  const stat = () => {
+    let h = '';
+    if (S.m === 'c') h = table(84, 178) + `<path d="M0 132C110 126 230 140 360 130M0 214C120 206 220 224 360 212M0 246C90 242 250 252 360 244" stroke="#a97f4d" stroke-width=".9" fill="none" opacity=".55"/><path d="M20 112Q112 100 204 114Q214 160 206 218Q112 228 16 216Q10 160 20 112Z" fill="#5f4323" opacity=".28"/><path d="M18 104Q64 98 112 101T204 106Q210 156 204 210Q160 216 112 212T14 210Q12 156 18 104Z" fill="url(#clo)" stroke="#9fadb7" stroke-width="2"/><path d="M24 110Q112 103 198 112Q203 156 198 204Q112 210 21 204Q19 156 24 110Z" fill="none" stroke="#b9c5cd" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M62 104C58 140 66 176 60 209M166 106C172 144 162 178 168 211" stroke="#c9d3da" stroke-width="2.4" fill="none"/><path d="M66 104C62 140 70 176 64 209M170 106C176 144 166 178 172 211" stroke="#fff" stroke-width="2.4" fill="none"/>`;
+    else { h = `<rect y="84" width="360" height="178" fill="#d8e3e4"/><g stroke="#aebfc1" stroke-width="2">`; for (let i = 0; i < 6; i++) h += `<path d="M0 ${F(86 + i * i * 7)}H360"/>`; for (let i = 0; i <= 14; i++) { const u = -300 + i * 60, w = -780 + i * 146; h += `<path d="M${180 + u * .9} 84L${180 + w * .9} 262"/>`; } h += '</g><rect y="76" width="360" height="9" fill="#f4f8f8" stroke="#aebfc1"/>'; }
+    h += '<rect x="230" y="176" width="126" height="78" rx="10" fill="#fff" fill-opacity=".92" stroke="#c5d4d3"/>';
+    byId('sv-bleach').innerHTML = h + '<g id="bl-dyn"></g>';
+  };
+  const dyn = () => {
+    const t = S.t, cx = 110, cy = 154; let h = '';
+    if (S.m === 'c') { h += '<g transform="translate(0 8)">'; if (S.w) h += `<ellipse cx="${cx}" cy="${cy}" rx="74" ry="40" fill="#a9cfe0" opacity=".38"/>`; h += `<g opacity="${F(1 - ease(t) * .97)}"><path d="M74 146C70 128 88 118 104 122C118 112 146 120 146 138C156 150 144 168 126 166C112 178 82 170 74 146Z" fill="url(#ink)"/><circle cx="66" cy="126" r="5" fill="url(#ink)"/><circle cx="154" cy="120" r="4" fill="url(#ink)"/><circle cx="150" cy="172" r="3.4" fill="url(#ink)"/></g></g>`; }
+    else { h += `<ellipse cx="${cx}" cy="${cy + 12}" rx="70" ry="34" fill="#8a7a5a" opacity="${F(.42 * (1 - ease(t)))}"/>`; if (S.w) h += `<ellipse cx="${cx}" cy="${cy + 12}" rx="80" ry="38" fill="#a9d4e4" opacity=".45"/>`; for (let i = 0; i < 7; i++) if (t < (i + 1) / 8) h += GERM(66 + rnd(i + 3) * 88, 138 + rnd(i + 17) * 40, i * 55, false, .62); }
+    if (S.p) { const k = S.w ? 1 - t : 1; for (let i = 0; i < 60 * k; i++) { const q = rnd(i) * 6.28, r = Math.sqrt(rnd(i + 80)); h += `<circle cx="${F(cx + Math.cos(q) * r * 38)}" cy="${F(cy + Math.sin(q) * r * 20 - (1 - r) * 9)}" r="${F(1.8 + rnd(i + 7) * 2)}" fill="#fff" stroke="#a7b3ba" stroke-width=".7"/>`; } }
+    if (!S.p) h += `<g transform="translate(150 58) rotate(-24)"><path d="M10 0H64" stroke="#7d8a90" stroke-width="7" stroke-linecap="round"/><path d="M12 -1H62" stroke="#eef3f4" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="-6" cy="0" rx="21" ry="9" fill="url(#mev)" stroke="#6b7a80" stroke-width="1.6"/><path d="M-24 -1Q-6 -21 12 -1Z" fill="#fff" stroke="#b1bdc3" stroke-width="1.3"/></g>`;
+    if (S.drop > 0) { h += `<path d="M104 4H116V44L111.500 66H108.500L104 44Z" fill="#cfe9f4" stroke="#6f97a3" stroke-width="1.8"/><path d="M107 20V46" stroke="#fff" stroke-width="2"/>`; for (let i = 0; i < 4; i++) { const v = (clock * 1.6 + i * .25) % 1, y = 70 + v * 64; h += `<path d="M110 ${F(y - 7)}C114 ${F(y - 1)} 114 ${F(y + 4)} 110 ${F(y + 4)}S106 ${F(y - 1)} 110 ${F(y - 7)}Z" fill="#69b3d6" stroke="#3f87aa" stroke-width=".8"/>`; } }
+    if (S.x) for (let i = 0; i < 7; i++) h += `<circle cx="${F(50 + rnd(i) * 120 + Math.sin(clock + i) * 6)}" cy="${F(128 - i * 11 + Math.cos(clock * .8 + i) * 5)}" r="${F(30 + rnd(i + 4) * 14)}" fill="url(#cl2)"/>`;
+    // lens
+    const lx = 294, ly = 103, R = 58; let z = '';
+    if (S.x) { for (let i = 0; i < 9; i++) { const x = lx - 38 + (i % 3) * 36 + Math.sin(clock * 1.5 + i) * 5, y = ly - 36 + (i / 3 | 0) * 35 + Math.cos(clock * 1.3 + i) * 5, a = clock * .6 + i; z += at('Cl', x - Math.cos(a) * 5.6, y - Math.sin(a) * 5.6, 7) + at('Cl', x + Math.cos(a) * 5.6, y + Math.sin(a) * 5.6, 7); } }
+    else TG.forEach((g, i) => { const c = (i + .7) / 8.6, o = clamp((t - c) / .06, 0, 1), j = Math.sin(clock * 1.2 + i) * 1.6; z += S.m === 'c' ? dye(g.x + j, g.y, g.a, o) : GERM(g.x + (o ? 0 : j * 1.5), g.y, g.a, o >= 1, .95);
+      if (S.p && S.w && t < 1) { const q = (t - c + .2) / .2; if (q > 0 && q < 1) { const sx = lx - 44 + (i * 37) % 88, sy = i % 2 ? ly - 62 : ly + 62; const x = lerp(sx, g.x, ease(q)), y = lerp(sy, g.y, ease(q)); z += q < .4 ? hocl(x, y) : nas(x, y); } } });
+    h += LENS('blc', lx, ly, R, 134, S.m === 'c' ? 154 : 164, z, S.x ? '#f7fadf' : '#f3fafc');
+    h += T(lx, 32, S.x ? 'ক্লোরিন গ্যাস' : 'ভেতরের দৃশ্য', { a: 'middle', c: 'tb' });
+    if (S.x) h += `<g transform="translate(110 116)"><path d="M0 -30L34 28H-34Z" fill="#ffd75a" stroke="#7a5200" stroke-width="3" stroke-linejoin="round"/><path d="M0 -12V10" stroke="#5a3c00" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="19" r="3.4" fill="#5a3c00"/></g>` + at('Cl', 246, 194, 6) + at('Cl', 256, 194, 6) + T(270, 199, 'Cl₂, বিষাক্ত') + T(293, 222, 'শ্বাস নেবে না,', { a: 'middle' }) + T(293, 242, 'সরে যাও', { a: 'middle' });
+    else { h += S.m === 'c' ? dye(251, 190, 0, 0) + T(270, 195, 'রঙিন পদার্থ') + dye(250, 213, 0, 1) + T(270, 218, 'বর্ণহীন পদার্থ') : GERM(252, 190, 0, false, .9) + T(270, 195, 'জীবাণু') + GERM(252, 213, 0, true, .9) + T(270, 218, 'মৃত জীবাণু'); h += nas(250, 238) + T(270, 243, 'জায়মান [O]'); }
+    byId('bl-dyn').innerHTML = h;
+  };
+  const txt = () => {
+    [...byId('bl-a').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === 'p' ? S.p : b.dataset.v === 'w' ? S.w : false)); byId('bl-x').setAttribute('aria-pressed', S.x);
+    const o = S.m === 'c' ? 'দাগ' : 'জীবাণু';
+    if (S.x) say('bl-why', '<b>কখনো মেশাবে না।</b> টয়লেট ক্লিনারের HCl ব্লিচিং পাউডার থেকে বিষাক্ত Cl₂ গ্যাস বের করে। ভুল করে মিশে গেলে সাথে সাথে খোলা বাতাসে যাও।<br><span class="eq">Ca(OCl)Cl + 2HCl → CaCl₂ + Cl₂ + H₂O</span>', 'bad');
+    else if (S.p && S.w) say('bl-why', S.t < 1 ? '<span class="eq">2Ca(OCl)Cl + 2H₂O → CaCl₂ + Ca(OH)₂ + 2HOCl</span><br>HOCl ভেঙে জায়মান অক্সিজেন [O] ছাড়ছে, ভেতরের দৃশ্যে দেখো।' : `<b class="eq">HOCl → HCl + [O]</b><br>${S.m === 'c' ? '[O] কালিকে বর্ণহীন করেছে। দাগ ধুয়ে যায়নি, রং নষ্ট হয়েছে।' : '[O] জীবাণু ধ্বংস করেছে। কাপড়ের দাগের বেলায়ও একই [O] কাজ করে।'}`);
+    else if (S.p) say('bl-why', `শুকনো পাউডারে ${o} আগের মতোই আছে। আর কী লাগবে?`); else if (S.w) say('bl-why', `শুধু পানিতে ${o} যাচ্ছে না। আর কী লাগবে?`); else say('bl-why', `অনুমান করো: ${o} দূর করতে শুধু ব্লিচিং পাউডার যথেষ্ট, নাকি পানিও লাগবে? একটি একটি করে দিয়ে দেখো।`);
+  };
+  const act = v => { if (v === 'r') Object.assign(S, { p: false, w: false, x: false, t: 0, drop: 0 }); else { S.x = false; if (v === 'p') S.p = true; else { S.w = true; S.drop = reduced ? 0 : 1.4; } if (reduced && S.p && S.w) S.t = 1; } SC.bleach.show(); };
+  seg('bl-t', () => S.m, v => { S.m = v; act('r'); }); [...byId('bl-a').children].forEach(b => b.onclick = () => act(b.dataset.v));
+  byId('bl-x').onclick = () => { S.x = !S.x; SC.bleach.show(); };
+  SC.bleach = { show: () => { stat(); dyn(); txt(); }, step: dt => { S.drop = Math.max(0, S.drop - dt); if (S.p && S.w && !S.x && S.t < 1) { S.t = Math.min(1, S.t + dt / 7); if (S.t >= 1) txt(); } dyn(); } };
 }
 
-function testLimewater() {
-  effState.limewaterTested = true;
-  effState.limewaterCloudy = true;
-  renderControls();
+/* ---------- washing ---------- */
+{
+  const S = { hard: 0, c: 's', ions: [], ca: [], drops: [], oil: 3, rub: 0, rin: 0, waste: 0, dose: 0, msg: '' };
+  const OIL = { x: 180, y: 246 };
+  const slot = (i, n) => { const w = 34 + S.oil * 18, a = Math.PI * (1.06 + .88 * (i + .5) / n); return { x: OIL.x + Math.cos(a) * w, y: OIL.y - 2 + Math.sin(a) * (10 + S.oil * 9), a: Math.atan2(Math.sin(a) * w, Math.cos(a) * (10 + S.oil * 9)) }; };
+  const free = () => S.ions.filter(o => !o.lost);
+  const reset = () => { Object.assign(S, { ions: [], drops: [], oil: 3, rub: 0, rin: 0, waste: 0, dose: 0, msg: '' }); S.ca = S.hard ? Array.from({ length: 9 }, (_, i) => ({ x: 34 + (i % 5) * 72 + rnd(i) * 20, y: 78 + (i / 5 | 0) * 66 + rnd(i + 9) * 24, k: i, got: 0 })) : []; };
+  const add = () => {
+    S.dose++; const st = S.ions.length;
+    for (let i = 0; i < 18; i++) { const o = { x: 30 + rnd(st + i) * 300, y: 46 + rnd(st + i + 33) * 30, a: rnd(st + i + 70) * 6.28, k: st + i }; if (S.c === 's') { const c = S.ca.find(q => q.got < 2); if (c) { o.lost = c; o.n = c.got++; S.waste++; } } S.ions.push(o); }
+  };
+  const dropTo = [[96, 120], [262, 112], [180, 164]];
+  const step = dt => {
+    const wave = o => Math.sin(clock * 1.3 + o.k) * 2.4; S.rub = Math.max(0, S.rub - dt);
+    if (S.rin > 0 && S.rin < 1) S.rin = Math.min(1, S.rin + dt / 2.2);
+    const f = 1 - Math.pow(.03, dt), dr = S.drops.length * 6, fr = free(), rest = fr.slice(dr), onOil = S.oil > 0 ? rest : [];
+    S.drops.forEach((d, i) => { const g = dropTo[i]; d.x += (g[0] + Math.sin(clock * .7 + i * 2) * 8 - d.x) * f * .6; d.y += (g[1] + Math.cos(clock * .6 + i) * 6 - d.y) * f * .6; });
+    fr.forEach((o, i) => { let q; if (i < dr) { const d = S.drops[i / 6 | 0], a = (i % 6) / 6 * 6.283 + clock * .15; q = { x: d.x + Math.cos(a) * 25, y: d.y + Math.sin(a) * 25, a }; } else if (onOil.length) { q = slot(i - dr, onOil.length); } else q = { x: 40 + rnd(o.k) * 280, y: 60 + rnd(o.k + 5) * 140, a: o.k + clock * .2 };
+      o.x += (q.x + wave(o) * .3 - o.x) * f; o.y += (q.y - o.y) * f; let da = ((q.a - o.a + 9.4248) % 6.2832) - 3.1416; o.a += da * f; });
+    S.ca.forEach((c, i) => { const g = c.got > 1 ? { x: [34, 60, 34, 66, 300, 328, 296, 326, 312][i], y: [244, 230, 218, 206, 244, 231, 219, 206, 194][i] } : { x: c.x + Math.sin(clock * .6 + i) * .5, y: c.y + Math.cos(clock * .5 + i) * .4 }; const s = c.got > 1 ? 1 - Math.pow(.35, dt) : 1; c.x += (g.x - c.x) * s; c.y += (g.y - c.y) * s; });
+    S.ions.forEach(o => { if (o.lost) { const c = o.lost, a = o.n ? 2.7 : .4; o.x += (c.x + Math.cos(a) * 11 - o.x) * f; o.y += (c.y - 3 - Math.sin(a) * 2 - o.y) * f; let da = ((a + 3.1416 - o.a + 9.4248) % 6.2832) - 3.1416; o.a += da * f; } });
+  };
+  // head points outwards along angle a, tail points back
+  const ION = o => { const tl = S.c === 's' ? 7 : 6; let d = 'M-4 0'; for (let i = 1; i <= tl; i++) d += `L${F(-4 - i * 3.2)} ${i % 2 ? 2.2 : -1}`; return `<g transform="translate(${F(o.x)} ${F(o.y)}) rotate(${F(o.a * 57.296)})"><path d="${d}" stroke="${o.lost ? '#9b9484' : '#5c4a2c'}" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>${at(o.d ? 'S' : 'O', 0, 0, 5)}<path d="M-2.6 0h5.200" stroke="${o.d ? '#5a4300' : '#fff'}" stroke-width="1.6" transform="rotate(${F(-o.a * 57.296)})"/></g>`; };
+  const stat = () => { byId('sv-wash').innerHTML = `<rect width="360" height="290" fill="#f3f9fb"/><rect y="40" width="360" height="250" fill="url(#sea)"/><path d="M0 41C40 36 80 45 120 41S200 37 240 41S320 45 360 40" stroke="#fff" stroke-width="3" fill="none"/><g id="wa-dyn"></g>`; };
+  const dyn = () => {
+    let h = `<path d="M0 252C60 246 120 256 180 250S300 246 360 252V290H0Z" fill="url(#weave)" stroke="#9fb0bb" stroke-width="2"/>`;
+    const sq = S.rub > 0 ? Math.sin(S.rub * 22) * 7 : 0;
+    if (S.oil > 0) { const w = 34 + S.oil * 18, t = 10 + S.oil * 9; h += `<g transform="translate(${F(sq)} 0)"><path d="M${F(OIL.x - w)} 252C${F(OIL.x - w - 4)} ${F(252 - t * .9)} ${F(OIL.x - w * .45)} ${F(247 - t)} ${F(OIL.x)} ${F(247 - t)}S${F(OIL.x + w + 4)} ${F(252 - t * .9)} ${F(OIL.x + w)} 252Q${OIL.x} 262 ${F(OIL.x - w)} 252Z" fill="url(#oil)" stroke="#a8761a" stroke-width="2"/><path d="M${F(OIL.x - w * .62)} ${F(250 - t * .62)}Q${F(OIL.x - w * .3)} ${F(246 - t * .86)} ${OIL.x} ${F(250 - t * .86)}" stroke="#fff6d2" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>${Array.from({ length: S.oil * 5 }, (_, i) => `<circle cx="${F(OIL.x + (rnd(i + 2) - .5) * w * 1.4)}" cy="${F(249 - rnd(i + 12) * t * .55)}" r="${F(1.8 + rnd(i) * 1.6)}" fill="#6b5237"/>`).join('')}</g>`; }
+    h += S.ca.map(c => (c.got > 1 ? `<ellipse cx="${F(c.x)}" cy="${F(c.y)}" rx="24" ry="8" fill="#f4f1e6" stroke="#b9b29b" stroke-width="1.2"/>` : '') + at('Ca', c.x, c.y, 7) + `<path d="M${F(c.x - 3)} ${F(c.y)}h6M${F(c.x)} ${F(c.y - 3)}v6" stroke="#fff" stroke-width="1.4"/>`).join('');
+    const out = ease(S.rin) * 330;
+    h += `<g transform="translate(${F(out)} ${F(-out * .1)})">` + S.drops.map(d => `<circle cx="${F(d.x)}" cy="${F(d.y)}" r="17" fill="url(#dro)" stroke="#a8761a" stroke-width="1.6"/>${[0, 1, 2, 3].map(i => `<circle cx="${F(d.x - 7 + i * 5)}" cy="${F(d.y + (i % 2 ? 5 : -2))}" r="2" fill="#6b5237"/>`).join('')}<circle cx="${F(d.x)}" cy="${F(d.y)}" r="33" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>`).join('') + S.ions.filter(o => !o.lost).map(o => ION({ ...o, d: S.c === 'd' })).join('') + '</g>' + S.ions.filter(o => o.lost).map(ION).join('');
+    const foam = S.rin ? 0 : Math.min(1, free().length / 18) * (S.drops.length ? 1 : .45); for (let i = 0; i < 110 * foam; i++) h += `<circle cx="${F(6 + rnd(i + 1) * 348)}" cy="${F(41 - rnd(i + 41) * 15 * foam)}" r="${F(4 + rnd(i + 81) * 6)}" fill="url(#bub)" stroke="#8fbdd0" stroke-width=".8"/>`;
+    if (S.rin > 0 && S.rin < 1) for (let i = 0; i < 9; i++) h += `<path d="M${F((i * 47 + clock * 260) % 400 - 40)} ${70 + i * 17}h44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+    if (S.oil > 0) h += T(180, 283, 'কাপড়ে লাগা তেল ও ধুলা', { a: 'middle', c: 'tb halo' }); else h += T(180, 283, 'কাপড়', { a: 'middle', c: 'tb halo' });
+    if (!S.dose) { h += T(12, 28, 'পানি (বড় করে দেখানো)', { c: 't2' }); if (S.hard) h += at('Ca', 262, 23, 7) + `<path d="M259 23h6M262 20v6" stroke="#fff" stroke-width="1.4"/>` + T(275, 28, 'Ca²⁺ আয়ন'); }
+    else if (!foam) h += S.hard && S.waste ? `<ellipse cx="26" cy="22" rx="16" ry="6.500" fill="#f4f1e6" stroke="#b9b29b"/>` + at('Ca', 26, 22, 5.6) + T(48, 27, 'অদ্রবণীয় ক্যালসিয়াম সাবান') : '';
+    else h += T(8, 17, 'ফেনা', { c: 'tb' });
+    byId('wa-dyn').innerHTML = h;
+  };
+  const N = () => S.c === 's' ? 'সাবান' : 'ডিটারজেন্ট';
+  const txt = () => {
+    byId('wa-1').textContent = S.oil === 3 ? 'পুরোটা' : S.oil ? bn(Math.round(S.oil / 3 * 100)) + '%' : 'নেই'; byId('wa-2').textContent = S.rin ? 'ধুয়ে গেছে' : !free().length ? 'নেই' : S.drops.length ? 'প্রচুর' : 'হচ্ছে'; byId('wa-3').textContent = S.c === 'd' ? 'নেই' : S.waste ? bn(S.waste) + 'টি আয়ন' : 'নেই';
+    byId('wa-a').children[0].textContent = N() + ' দাও'; byId('wa-3').previousElementSibling.textContent = 'নষ্ট ' + N();
+    if (S.msg) return say('wa-why', S.msg, S.k || '');
+    say('wa-why', S.hard ? 'খর পানিতে Ca²⁺ আয়ন আছে। অনুমান করো: সাবান দিলে কী হবে? ডিটারজেন্ট দিলে?' : 'আগে শুধু পানিতে ঘষে দেখো। তারপর সাবান দিয়ে আবার ঘষো।');
+  };
+  const settle = () => { if (reduced) for (let i = 0; i < 90; i++) { step(.05); } };
+  const act = v => {
+    S.k = '';
+    if (v === 're') reset();
+    else if (S.rin) S.msg = 'কাজ শেষ। আবার দেখতে “আবার” চাপো।';
+    else if (v === 'add') {
+      if (free().length >= 18) S.msg = N() + ' যথেষ্ট আছে। এবার কাপড় ঘষো।';
+      else { add(); if (S.c === 's' && S.waste && !free().length) { S.k = 'warn'; S.msg = '<b>ফেনা হলো না, সব সাবান নষ্ট।</b><br><span class="eq">2C₁₇H₃₅COONa + CaCl₂ → (C₁₇H₃₅COO)₂Ca + 2NaCl</span><br>সাদা তলানি কাপড়ে জমছে। Ca²⁺ শেষ হয়েছে, এবার আরও সাবান দিয়ে দেখো।'; }
+        else S.msg = S.c === 'd' && S.hard ? 'Ca²⁺ থাকলেও তলানি পড়েনি, কারণ ডিটারজেন্টের ক্যালসিয়াম লবণ দ্রবণীয়। এবার ঘষো।' : (S.waste ? 'Ca²⁺ আর মুক্ত নেই, তাই এবার সাবান কাজ করছে। কিন্তু সাবান লাগল দ্বিগুণ। ' : '') + 'কার্বন শিকলের লেজ তেলে ঢুকেছে, ঋণাত্মক মাথা পানির দিকে। এবার ঘষো।'; } }
+    else if (v === 'rub') { S.rub = reduced ? 0 : .8; if (S.oil && free().length >= (S.drops.length + 1) * 6) { S.oil--; S.drops.push({ x: OIL.x + (S.drops.length - 1) * 30, y: 226 }); S.msg = S.oil ? 'তেলের একটি কণা উঠে এসেছে, চারপাশে সাবান আয়নের ঋণাত্মক বলয়। আবার ঘষো।'.replace('সাবান', N()) : '<b>সব তেল উঠে গেছে।</b> কণাগুলোর ঋণাত্মক বলয় পরস্পরকে বিকর্ষণ করছে, তাই জোড়া লাগছে না। এবার পানি ঢালো।'; } else S.msg = S.oil ? '<b>তেল নড়ল, কিন্তু উঠল না।</b> তেল ও পানি মেশে না, ঘিরে ধরার মতো পরিষ্কারক আয়নও নেই।' : 'কাপড়ে আর তেল নেই। এবার পানি ঢালো।'; }
+    else if (v === 'rin') { if (S.oil) S.msg = 'কাপড়ে এখনো তেল আছে, পানি ঢাললেও যাবে না। আগে পরিষ্কারক দিয়ে ঘষো।'; else { S.rin = reduced ? 1 : .01; S.msg = `<b>ফেনার সাথে তেল ও ধুলা ধুয়ে গেল।</b> ${S.waste ? 'তবে খর পানির সাদা তলানি কাপড়ে রয়ে গেছে। একই কাজ ডিটারজেন্ট দিয়ে করে তুলনা করো।' : S.hard ? 'খর পানিতেও ডিটারজেন্ট কাজ করেছে। সাবান দিয়ে করে তুলনা করো।' : 'এবার খর পানিতে চেষ্টা করো।'}`; } }
+    settle(); dyn(); txt();
+  };
+  seg('wa-w', () => S.hard, v => { S.hard = +v; act('re'); }); seg('wa-c', () => S.c, v => { S.c = v; act('re'); }); [...byId('wa-a').children].forEach(b => b.onclick = () => act(b.dataset.v));
+  reset(); SC.wash = { show: () => { stat(); dyn(); txt(); }, step: dt => { step(dt); dyn(); } };
 }
 
-function testFlame() {
-  effState.flameTested = true;
-  effState.flameExtinguished = true;
-  renderControls();
+/* ---------- skin ---------- */
+{
+  const S = { p: 5.2, s: 5.2 };
+  const X = p => 24 + (p - 2) / 9 * 312;
+  const PC = p => p < 4 ? mix('#d9462f', '#ee8a35', (p - 2) / 2) : p < 6 ? mix('#ee8a35', '#e4d04a', (p - 4) / 2) : p < 7.5 ? mix('#e4d04a', '#57a84f', (p - 6) / 1.5) : mix('#57a84f', '#3a5cb0', (p - 7.5) / 3.5);
+  const stat = () => { let g = ''; for (let i = 0; i < 45; i++) { const p = 2 + i / 5; g += `<rect x="${F(X(p))}" y="24" width="7.300" height="14" fill="${PC(p)}"/>`; }
+    byId('sv-skin').innerHTML = `${T(X(5.15), 15, 'ত্বকের pH 4.8–5.5', { a: 'middle', c: 'tb' })}${g}<rect x="24" y="24" width="312" height="14" fill="none" stroke="#6d8783" stroke-width="1.2"/><rect x="${F(X(4.8))}" y="20" width="${F(X(5.5) - X(4.8))}" height="22" rx="4" fill="none" stroke="#0f766e" stroke-width="2.600"/><g id="sk-dyn"></g>`; };
+  const dyn = () => {
+    const p = S.s, hi = clamp((p - 5.5) / 3.5, 0, 1), lo = clamp((4.8 - p) / 2.2, 0, 1), irr = Math.max(lo, hi * .55); let h = `<path d="M${F(X(p))} 42l-7 11h14Z" fill="#12302c"/>`;
+    const y = x => 168 + Math.sin(x * .035) * 5 + Math.sin(x * .09 + 1) * 1.6; let top = ''; for (let x = 0; x <= 360; x += 12) top += (x ? 'L' : 'M') + x + ' ' + F(y(x));
+    // film of the product above the skin
+    h += `<path d="M0 ${F(y(0) - 30)}Q90 ${F(y(90) - 40)} 180 ${F(y(180) - 32)}T360 ${F(y(360) - 34)}V175H0Z" fill="${PC(p)}" opacity=".2"/>`;
+    h += `${top}V268H0Z`.replace('M', '<path d="M') + `" fill="url(#skB)"/>`;
+    // dermis: vessels, follicle
+    h += `<path d="M-6 250C40 236 70 258 120 246S210 236 250 250S330 244 368 252" stroke="#c44b45" stroke-width="5" fill="none" opacity="${F(.55 + irr * .45)}"/><path d="M-6 258C50 250 90 266 150 256S270 262 368 260" stroke="#5a76b8" stroke-width="4" fill="none" opacity=".6"/>`;
+    [70, 292].forEach(x => { h += `<path d="M${x - 9} ${F(y(x) + 2)}C${x - 6} 200 ${x - 12} 222 ${x - 7} 236Q${x} 244 ${x + 7} 236C${x + 11} 220 ${x + 5} 196 ${x + 9} ${F(y(x) + 2)}Z" fill="#e8b394" stroke="#a8604c" stroke-width="1.6"/><path d="M${x} 234C${x + 1} 200 ${x + 4} 160 ${x + 20} 112" stroke="#4a3426" stroke-width="3.4" fill="none" stroke-linecap="round"/>`; });
+    // epidermis cells
+    let low = ''; for (let x = 360; x >= 0; x -= 12) low += `L${x} ${F(206 + Math.sin(x * .08) * 7)}`;
+    h += `<path d="${top}${low}Z" fill="${mix('#f0c3a3', '#e8806c', irr)}" stroke="#b8745a" stroke-width="1.4"/>`;
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 15; i++) { const x = 8 + i * 25 + (r % 2) * 12, yy = y(x) + 10 + r * 10.5; if (Math.abs(x - 70) < 14 || Math.abs(x - 292) < 14) continue; h += `<ellipse cx="${x}" cy="${F(yy)}" rx="11" ry="${3.6 + r * .9}" fill="${mix('#f8dac3', '#f0a28f', irr)}" stroke="#c98d72" stroke-width=".9"/><ellipse cx="${x}" cy="${F(yy)}" rx="2.6" ry="1.5" fill="#b56f5c"/>`; }
+    // acid mantle
+    h += `<path d="${top}" stroke="#f4a63a" stroke-width="7" fill="none" opacity="${F((1 - hi) * .95)}" stroke-linecap="round" transform="translate(0 -4)"/>`;
+    if (hi > .35) [36, 128, 176, 232, 330].forEach((x, i) => { h += `<path d="M${x} ${F(y(x) - 2)}l4 ${F(8 * hi)}l-5 ${F(7 * hi)}l4 ${F(7 * hi)}" stroke="#8c4a38" stroke-width="2" fill="none" stroke-linejoin="round"/>`; });
+    const nH = Math.round(clamp(12 * Math.pow(10, (4.9 - p) * .22), 0, 20)); for (let i = 0; i < nH; i++) { const x = 14 + ((i * 61.8) % 334), yy = y(x) - 14 - rnd(i + 3) * 20 + Math.sin(clock * 1.6 + i) * 3; h += `<circle cx="${F(x)}" cy="${F(yy)}" r="6" fill="#fbe3df" stroke="#c0392b" stroke-width="1.2"/><path d="M${F(x - 2.800)} ${F(yy)}h5.600M${F(x)} ${F(yy - 2.800)}v5.600" stroke="#c0392b" stroke-width="1.5"/>`; }
+    const live = Math.round(2 + hi * 12); for (let i = 0; i < live; i++) { const x = 110 + ((i * 47.300) % 160) + (hi > .3 ? (i % 2 ? -70 : 50) * hi : 0), yy = hi > .3 ? y(x) - 8 - (i % 3) * 13 : 86 + (i % 2) * 14; h += GERM(clamp(x, 26, 340) + Math.sin(clock + i) * 3, yy + Math.cos(clock * .9 + i) * 2, i * 50, false, .8); }
+    h += GERM(24, 76, 0, false, .8) + T(38, 81, 'জীবাণু') + `<circle cx="24" cy="97" r="6" fill="#fbe3df" stroke="#c0392b" stroke-width="1.2"/><path d="M21.200 97h5.600M24 94.200v5.600" stroke="#c0392b" stroke-width="1.5"/>` + T(38, 102, 'H⁺ আয়ন') + T(354, 80, hi > .8 ? 'আবরণ নষ্ট' : 'অম্লীয় আবরণ', { a: 'end', c: 'tb' }) + LD(326, 85, 326, y(326) - 5) + T(180, 232, 'ত্বক', { a: 'middle', c: 'tb' });
+    byId('sk-dyn').innerHTML = h;
+  };
+  const txt = () => {
+    const p = S.p; byId('sk-v').textContent = p.toFixed(1); byId('sk-p').value = p; [...byId('sk-s').children].forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.dataset.v - p) < .05));
+    byId('sk-a').textContent = p < 6.95 ? 'অম্লীয়' : p < 7.05 ? 'নিরপেক্ষ' : 'ক্ষারীয়'; const ok = p >= 4.75 && p <= 5.55; byId('sk-b').textContent = ok ? 'ঠিক আছে' : p < 4.8 ? 'অতিরিক্ত অম্ল' : p < 7 ? 'পাতলা হচ্ছে' : 'নষ্ট'; byId('sk-c').textContent = p <= 5.55 ? 'কম' : p < 7 ? 'বাড়ছে' : 'অনেক';
+    const r = Math.pow(10, Math.abs(p - 5.2)), rr = r < 10 ? r.toFixed(1) : String(+r.toPrecision(2)); 
+    say('sk-why', ok ? '<b>উপযোগী।</b> pH ত্বকের সীমার মধ্যে। ত্বকের অম্লীয় আবরণ জীবাণুর আক্রমণ ঠেকাচ্ছে।' : p < 4.8 ? `<b>বেশি অম্লীয়।</b> pH 5.2-এর ত্বকের তুলনায় H⁺ প্রায় ${bn(rr)} গুণ। ত্বক জ্বালা করতে পারে।` : `<b>উপযোগী নয়।</b> pH 5.2-এর ত্বকের তুলনায় এতে H⁺ প্রায় ${bn(rr)} ভাগের ১ ভাগ। ত্বকের অম্লত্ব কমে, ত্বক শুষ্ক হয় এবং জীবাণু সহজে বাড়ে।`, ok ? '' : 'warn');
+  };
+  const set = v => { S.p = +v; if (reduced) S.s = S.p; SC.skin.show(); };
+  byId('sk-p').oninput = e => set(e.target.value); [...byId('sk-s').children].forEach(b => b.onclick = () => set(b.dataset.v));
+  SC.skin = { show: () => { stat(); dyn(); txt(); }, step: dt => { S.s += (S.p - S.s) * (1 - Math.pow(.01, dt)); dyn(); } };
 }
 
-// -------------------------------------------------------------
-// CANVAS ANIMATION LOOP
-// -------------------------------------------------------------
-function animate() {
-  animTimer++;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+/* ---------- scene switching and the single animation loop ---------- */
+function openSub(tab, v) { sub[tab] = v; [...document.querySelectorAll(`[data-seg="${tab}"] .btn`)].forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === v); byId('s-' + b.dataset.v).classList.toggle('on', b.dataset.v === v); }); cur = v; SC[v].show(); }
+document.querySelectorAll('[data-seg]').forEach(s => [...s.children].forEach(b => b.onclick = () => openSub(s.dataset.seg, b.dataset.v)));
+document.addEventListener('labtab', e => { cur = ''; if (sub[e.detail]) openSub(e.detail, sub[e.detail]); });
+let last = 0, acc = 0;
+function loop(ts) { const dt = Math.min(.1, (ts - last) / 1000 || 0); last = ts; acc += dt; if (cur && !document.hidden && acc >= .03) { clock += acc; SC[cur].step(acc); acc = 0; } requestAnimationFrame(loop); }
+if (!reduced) requestAnimationFrame(loop);
 
-  if (currentTab === 'soap') {
-    drawSoapSimulation();
-  } else if (currentTab === 'micelle') {
-    drawMicelleSimulation();
-  } else if (currentTab === 'effervescence') {
-    drawEffervescenceSimulation();
-  }
-
-  animFrameId = requestAnimationFrame(animate);
-}
-
-// --- DRAW TAB 1: SOAP SIMULATION ---
-function drawSoapSimulation() {
-  const cx = 300;
-  const cy = 200;
-
-  // Reaction logic update
-  if (soapState.isHeating && soapState.progress < 100) {
-    const rate = 0.25 * (soapState.temp / 80);
-    soapState.progress = Math.min(100, soapState.progress + rate);
-    if (soapState.progress >= 100) {
-      soapState.isHeating = false;
-      renderControls();
-    }
-  }
-
-  overlay.innerText = `স্যাপোনিফিকেশন ল্যাব | প্রগ্রেস: ${Math.round(soapState.progress)}% | তাপমাত্রা: ${soapState.temp}°C | ক্ষার: ${soapState.alkali}`;
-
-  // 1. Draw Bunsen Burner & Stand
-  ctx.fillStyle = '#64748b';
-  ctx.fillRect(cx - 70, 310, 140, 10); // tripod top
-  ctx.fillRect(cx - 65, 320, 10, 50); // tripod leg left
-  ctx.fillRect(cx + 55, 320, 10, 50); // tripod leg right
-  ctx.fillRect(cx - 15, 335, 30, 35); // burner base
-
-  // Burner Flame
-  if (soapState.isHeating) {
-    const flameH = 25 + Math.sin(animTimer * 0.4) * 5;
-    const grad = ctx.createRadialGradient(cx, 330, 2, cx, 320, 20);
-    grad.addColorStop(0, '#60a5fa');
-    grad.addColorStop(0.4, '#38bdf8');
-    grad.addColorStop(0.8, '#f59e0b');
-    grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(cx - 14, 335);
-    ctx.quadraticCurveTo(cx, 335 - flameH, cx + 14, 335);
-    ctx.fill();
-  }
-
-  // 2. Beaker
-  const bw = 160;
-  const bh = 180;
-  const bx = cx - bw / 2;
-  const by = 310 - bh;
-
-  // Liquid inside beaker
-  const liquidH = 120;
-  const liquidY = by + bh - liquidH;
-
-  // Color changes based on progress
-  let liquidColor;
-  if (!soapState.saltedOut) {
-    const r = Math.round(245 - (soapState.progress / 100) * 30);
-    const g = Math.round(180 + (soapState.progress / 100) * 50);
-    const b = Math.round(100 + (soapState.progress / 100) * 80);
-    liquidColor = `rgb(${r}, ${g}, ${b})`;
-  } else {
-    // Salted out: Curd soap top layer + glycerol bottom layer
-    liquidColor = '#fef08a';
-  }
-
-  ctx.fillStyle = liquidColor;
-  ctx.fillRect(bx + 6, liquidY, bw - 12, liquidH);
-
-  // If salted out, draw soap cake layer on top
-  if (soapState.saltedOut) {
-    ctx.fillStyle = '#f8fafc'; // white curd soap
-    ctx.fillRect(bx + 6, liquidY, bw - 12, 34);
-    ctx.strokeStyle = '#e2e8f0';
-    ctx.strokeRect(bx + 6, liquidY, bw - 12, 34);
-
-    ctx.fillStyle = '#0f766e';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('🧼 সাবানের স্তর (Curd Soap)', bx + 16, liquidY + 22);
-
-    ctx.fillStyle = '#b45309';
-    ctx.fillText('🧪 গ্লিসারিন ও লবণ দ্রবণ', bx + 22, liquidY + 70);
-  }
-
-  // Heating Bubbles
-  if (soapState.isHeating) {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-    for (let i = 0; i < 8; i++) {
-      const bxPos = bx + 20 + ((i * 19 + animTimer * 2) % (bw - 40));
-      const byPos = liquidY + liquidH - ((animTimer * 2 + i * 25) % liquidH);
-      ctx.beginPath();
-      ctx.arc(bxPos, byPos, 3 + (i % 3), 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Glass Beaker Outline
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#94a3b8';
-  ctx.beginPath();
-  ctx.moveTo(bx - 10, by);
-  ctx.lineTo(bx + 4, by);
-  ctx.lineTo(bx + 4, by + bh);
-  ctx.lineTo(bx + bw - 4, by + bh);
-  ctx.lineTo(bx + bw - 4, by);
-  ctx.stroke();
-
-  // Volume graduation marks
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = '#64748b';
-  for (let m = 1; m <= 4; m++) {
-    const my = by + bh - m * 28;
-    ctx.beginPath();
-    ctx.moveTo(bx + 4, my);
-    ctx.lineTo(bx + 18, my);
-    ctx.stroke();
-  }
-
-  // Stirring Rod
-  ctx.save();
-  ctx.translate(cx, by + 40);
-  const tilt = Math.sin(animTimer * 0.1) * 0.12;
-  ctx.rotate(tilt);
-  ctx.fillStyle = '#cbd5e1';
-  ctx.fillRect(-4, -60, 8, 140);
-  ctx.restore();
-
-  // Floating Molecules / Reactants Labeling
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 12px sans-serif';
-  if (!soapState.saltedOut) {
-    if (soapState.progress < 50) {
-      ctx.fillText('চর্বি (তেল) + ক্ষার (NaOH) মিশ্রণ', cx - 80, liquidY - 12);
-    } else {
-      ctx.fillText('স্যাপোনিফিকেশন বিক্রিয়া চলছে...', cx - 75, liquidY - 12);
-    }
-  }
-}
-
-// --- DRAW TAB 2: MICELLE & DIRT CLEANING ---
-function drawMicelleSimulation() {
-  const cx = 300;
-  const cy = 200;
-
-  overlay.innerText = `মাইসেল সিমুলেশন | পানি: ${micelleState.waterType==='soft'?'মৃদু':'খর (Hard)'} | পরিষ্কারক: ${micelleState.surfactantType==='soap'?'সাবান':'ডিটারজেন্ট'}`;
-
-  // Water Background
-  ctx.fillStyle = micelleState.waterType === 'soft' ? '#f0fdfa' : '#f8fafc';
-  ctx.fillRect(40, 40, 520, 300);
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.strokeRect(40, 40, 520, 300);
-
-  // Hard water ions (Ca2+, Mg2+) if hard water
-  if (micelleState.waterType === 'hard') {
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 11px sans-serif';
-    for (let i = 0; i < 6; i++) {
-      const ix = 70 + (i * 85);
-      const iy = 65 + ((i * 35 + animTimer * 0.5) % 80);
-      ctx.fillText(i % 2 === 0 ? 'Ca²⁺' : 'Mg²⁺', ix, iy);
-    }
-  }
-
-  // Cloth Fabric at bottom
-  ctx.fillStyle = '#e2e8f0';
-  ctx.fillRect(40, 270, 520, 70);
-  ctx.strokeStyle = '#94a3b8';
-  ctx.lineWidth = 1;
-  for (let fx = 40; fx < 560; fx += 16) {
-    ctx.beginPath();
-    ctx.moveTo(fx, 270);
-    ctx.lineTo(fx + 10, 340);
-    ctx.stroke();
-  }
-  ctx.fillStyle = '#475569';
-  ctx.font = 'bold 12px sans-serif';
-  ctx.fillText('🧵 কাপড়ের সুতা (Fabric Fiber)', 50, 330);
-
-  // Dirt Position logic
-  let dirtY = 270;
-  if (micelleState.cleaningStep >= 3) {
-    if (micelleState.waterType === 'hard' && micelleState.surfactantType === 'soap') {
-      dirtY = 270; // stays on cloth because soap failed
-    } else {
-      dirtY = 170 - Math.sin(animTimer * 0.05) * 8; // lifted and floating away
-    }
-  } else if (micelleState.cleaningStep === 2) {
-    dirtY = 250;
-  }
-
-  // Draw Dirt / Grease Droplet
-  const dirtR = 26;
-  ctx.fillStyle = (micelleState.waterType === 'hard' && micelleState.surfactantType === 'soap') ? '#a16207' : '#78350f';
-  ctx.beginPath();
-  ctx.arc(cx, dirtY, dirtR, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#fef3c7';
-  ctx.font = 'bold 10px sans-serif';
-  ctx.fillText('তৈলাক্ত ময়লা', cx - 22, dirtY + 3);
-
-  // If hard water + soap: draw SCUM curd precipitate
-  if (micelleState.waterType === 'hard' && micelleState.surfactantType === 'soap') {
-    ctx.fillStyle = 'rgba(254, 243, 199, 0.9)';
-    ctx.strokeStyle = '#ca8a04';
-    ctx.lineWidth = 2;
-    for (let s = 0; s < 7; s++) {
-      const sx = cx - 45 + s * 14;
-      const sy = dirtY - 20 + Math.sin(s + animTimer * 0.1) * 8;
-      ctx.beginPath();
-      ctx.arc(sx, sy, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#b91c1c';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.fillText('⚠️ অদ্রবণীয় স্কাম / ছিবড়া [(C₁₇H₃₅COO)₂Ca↓]', cx - 110, dirtY - 45);
-    return;
-  }
-
-  // Draw Surfactant Molecules (Soap/Detergent)
-  const numMolecules = 12;
-  if (micelleState.cleaningStep >= 1) {
-    for (let i = 0; i < numMolecules; i++) {
-      const angle = (i / numMolecules) * Math.PI * 2 + animTimer * 0.01;
-      let tailLen = 28;
-      let headDist = dirtR + tailLen;
-
-      if (micelleState.cleaningStep === 1) {
-        // Approaching dirt
-        headDist = dirtR + 45;
-      }
-
-      const tailX = cx + Math.cos(angle) * dirtR;
-      const tailY = dirtY + Math.sin(angle) * dirtR;
-      const headX = cx + Math.cos(angle) * headDist;
-      const headY = dirtY + Math.sin(angle) * headDist;
-
-      // Hydrophobic Tail (Wiggly zigzag line)
-      ctx.strokeStyle = '#0f766e';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(headX, headY);
-      const midX = (headX + tailX) / 2 + Math.sin(animTimer * 0.1 + i) * 3;
-      const midY = (headY + tailY) / 2 + Math.cos(animTimer * 0.1 + i) * 3;
-      ctx.lineTo(midX, midY);
-      ctx.lineTo(tailX, tailY);
-      ctx.stroke();
-
-      // Hydrophilic Head (Polar Circle)
-      ctx.fillStyle = micelleState.surfactantType === 'soap' ? '#3b82f6' : '#8b5cf6';
-      ctx.beginPath();
-      ctx.arc(headX, headY, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // Ionic Sign (-)
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 8px sans-serif';
-      ctx.fillText('-', headX - 2, headY + 3);
-    }
-  }
-
-  // Labels
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 11px sans-serif';
-  if (micelleState.cleaningStep === 2) {
-    ctx.fillText('পোলার শীর্ষ (-COO⁻ বা -SO₃⁻, পানি-আকর্ষী)', cx + 45, dirtY - 35);
-    ctx.fillText('অপোলার লেজ (তেল-আকর্ষী ময়লার ভেতর বিদ্ধ)', cx + 45, dirtY - 15);
-  } else if (micelleState.cleaningStep >= 3) {
-    ctx.fillStyle = '#059669';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.fillText('✨ মাইসেল তৈরি হয়ে ময়লা সম্পূর্ণ দ্রবীভূত ও মুক্ত!', cx - 120, 75);
-  }
-}
-
-// --- DRAW TAB 3: EFFERVESCENCE & CO2 TEST ---
-function drawEffervescenceSimulation() {
-  const cx = 240;
-  const cy = 240;
-
-  // Reaction logic
-  if (effState.reactionProgress > 0 && effState.reactionProgress < 100) {
-    effState.reactionProgress += 0.8;
-    const maxGas = effState.acidAmount * 1.5;
-    effState.gasVolume = (effState.reactionProgress / 100) * maxGas;
-
-    // Generate bubbles in flask
-    if (Math.random() < 0.6) {
-      effState.bubbles.push({
-        x: cx - 35 + Math.random() * 70,
-        y: cy + 40,
-        r: 2 + Math.random() * 3,
-        speed: 1.5 + Math.random() * 2
-      });
-    }
-
-    if (effState.reactionProgress >= 100) {
-      renderControls();
-    }
-  }
-
-  // Update bubbles
-  for (let i = effState.bubbles.length - 1; i >= 0; i--) {
-    effState.bubbles[i].y -= effState.bubbles[i].speed;
-    if (effState.bubbles[i].y < cy - 10) {
-      effState.bubbles.splice(i, 1);
-    }
-  }
-
-  overlay.innerText = `ভিনেগার + কার্বনেট | গ্যাস: ${Math.round(effState.gasVolume)} mL | চুনের পানি: ${effState.limewaterCloudy?'ঘোলা':'স্বচ্ছ'}`;
-
-  // 1. Conical Flask (Erlenmeyer Flask)
-  ctx.fillStyle = 'rgba(238, 242, 255, 0.4)';
-  ctx.beginPath();
-  ctx.moveTo(cx - 15, cy - 60);
-  ctx.lineTo(cx - 15, cy - 20);
-  ctx.lineTo(cx - 55, cy + 60);
-  ctx.lineTo(cx + 55, cy + 60);
-  ctx.lineTo(cx + 15, cy - 20);
-  ctx.lineTo(cx + 15, cy - 60);
-  ctx.closePath();
-  ctx.fill();
-
-  // Reactant Powder at bottom
-  ctx.fillStyle = '#f8fafc';
-  ctx.beginPath();
-  ctx.ellipse(cx, cy + 54, 45, 8, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Acid Liquid in flask
-  if (effState.reactionProgress > 0) {
-    ctx.fillStyle = 'rgba(186, 230, 253, 0.6)';
-    ctx.beginPath();
-    ctx.moveTo(cx - 40, cy + 20);
-    ctx.lineTo(cx - 55, cy + 60);
-    ctx.lineTo(cx + 55, cy + 60);
-    ctx.lineTo(cx + 40, cy + 20);
-    ctx.closePath();
-    ctx.fill();
-
-    // Draw active bubbles
-    ctx.fillStyle = '#ffffff';
-    effState.bubbles.forEach(b => {
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-
-  // Flask Outline
-  ctx.strokeStyle = '#64748b';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(cx - 15, cy - 60);
-  ctx.lineTo(cx - 15, cy - 20);
-  ctx.lineTo(cx - 55, cy + 60);
-  ctx.lineTo(cx + 55, cy + 60);
-  ctx.lineTo(cx + 15, cy - 20);
-  ctx.lineTo(cx + 15, cy - 60);
-  ctx.stroke();
-
-  // Cork/Rubber Stopper
-  ctx.fillStyle = '#78350f';
-  ctx.fillRect(cx - 14, cy - 64, 28, 12);
-
-  // Delivery Tube (Glass delivery tube leading from flask to test tube)
-  ctx.strokeStyle = '#94a3b8';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - 60);
-  ctx.lineTo(cx, cy - 90);
-  ctx.lineTo(440, cy - 90);
-  ctx.lineTo(440, cy + 10);
-  ctx.stroke();
-
-  // 2. Limewater Test Tube on Right
-  const ttx = 440;
-  const tty = cy + 40;
-  const ttw = 28;
-  const tth = 90;
-
-  // Limewater inside tube
-  ctx.fillStyle = effState.limewaterCloudy ? 'rgba(241, 245, 249, 0.95)' : 'rgba(224, 242, 254, 0.5)';
-  ctx.beginPath();
-  ctx.roundRect(ttx - ttw/2 + 2, tty - tth/2 + 20, ttw - 4, tth - 22, [0, 0, 10, 10]);
-  ctx.fill();
-
-  // Test tube outline
-  ctx.strokeStyle = '#64748b';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.roundRect(ttx - ttw/2, tty - tth/2, ttw, tth, [0, 0, 12, 12]);
-  ctx.stroke();
-
-  // Bubbles in Limewater test tube
-  if (effState.reactionProgress > 0 && effState.reactionProgress < 100) {
-    ctx.fillStyle = '#ffffff';
-    for (let k = 0; k < 3; k++) {
-      const byk = tty + 30 - ((animTimer * 2 + k * 15) % 40);
-      ctx.beginPath();
-      ctx.arc(ttx + (k % 2 === 0 ? 3 : -3), byk, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Labels
-  ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 11px sans-serif';
-  ctx.fillText(effState.reagent === 'bakingSoda' ? 'বেকিং সোডা + ভিনেগার' : 'ডিমের খোসা + ভিনেগার', cx - 60, cy + 80);
-  ctx.fillText('চুনের পানি [Ca(OH)₂]', ttx - 45, tty + tth/2 + 18);
-
-  if (effState.limewaterCloudy) {
-    ctx.fillStyle = '#0f766e';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.fillText('ঘোলা চুনের পানি (CaCO₃↓)', ttx - 55, tty - tth/2 - 6);
-  }
-
-  // 3. Flame Test Visualization if tested
-  if (effState.flameTested) {
-    const fx = cx + 80;
-    const fy = cy - 40;
-    // Wood splint
-    ctx.fillStyle = '#d97706';
-    ctx.fillRect(fx, fy, 40, 4);
-
-    if (effState.flameExtinguished) {
-      // Smoke
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
-      ctx.beginPath();
-      ctx.arc(fx - 4, fy + 2, 4 + Math.sin(animTimer*0.2)*2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#b91c1c';
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillText('নিভে গেছে! (CO₂ দহনে বাধা দেয়)', fx - 30, fy - 12);
-    }
-  }
-}
-
-// Start Simulator
-renderControls();
-animate();
+renderQuiz(); fromHash();
 </script>
-</body>
-</html>
+</body></html>
