@@ -56,16 +56,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .play{flex:none}.app{--tc:4}
-#kPick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px}#kPick .btn{padding:4px 3px;line-height:1.25;font-size:13.5px}#kPick small{display:block;font-size:12px;color:#475569;font-weight:500}
+#kPick{display:grid;grid-template-columns:repeat(5,auto);gap:5px;margin-bottom:6px}#kPick .btn{padding:4px 2px;line-height:1.25;font-size:13.5px}
+#kEx{display:flex;align-items:center;gap:6px;min-height:42px;margin-bottom:8px;font-size:13.5px;color:#475569}#kEx b{color:#1e293b}#kEx .btn{padding:4px 14px;font-size:13.5px}
 #lSteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:8px}#lSteps .btn{padding:4px 2px;font-size:13.5px}
 #trs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}#trs .btn{font-size:13px;line-height:1.3;padding:5px 8px;text-align:left}
+#trx{grid-column:1/-1;text-align:center!important}.legend.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 #kds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}.kd{border:2px solid #0f766e;border-radius:12px;padding:6px;text-align:center;transition:opacity .25s;background:#fff}.kd svg{display:block;width:100%;height:120px;pointer-events:none}.kd b{display:block;color:#134e4a}.kd span{display:block;font-size:12.5px;color:#475569;line-height:1.4}.kd.off{opacity:.25;border-color:#cbd5e1}
 input[type=range]{width:100%;height:40px;accent-color:#0f766e;margin:0}
-@media(max-width:760px){#kPick{grid-template-columns:repeat(4,minmax(0,1fr))}#trs{grid-template-columns:repeat(2,minmax(0,1fr))}#kds{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kd svg{height:92px}}
+@media(max-width:760px){#kPick{gap:4px}#kPick .btn{font-size:12.5px}#trs{grid-template-columns:repeat(2,minmax(0,1fr))}#kds{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.kd{grid-column:span 2}.kd:nth-child(4){grid-column:2/span 2}.kd svg{height:92px}}
 </style></head><body><div class="app">
 <h1>জীব ও পাঁচ রাজ্য ল্যাব</h1><p class="sub">জীবের গঠন দেখে রাজ্য চেনো। (অধ্যায় ১, পৃষ্ঠা ৩ ও ৭–১০)</p>
-<div class="tabs" role="tablist"><button class="tab-btn" data-lab-tab="micro">পাঁচ রাজ্য</button><button class="tab-btn" data-lab-tab="filter">বৈশিষ্ট্য ছাঁকনি</button><button class="tab-btn" data-lab-tab="life">জীব ও জড়</button><button class="tab-btn" data-lab-tab="drill">যাচাই করো</button></div>
-<section class="pane" id="pane-micro"><div id="kPick"></div><div class="two"><div><div class="stage" id="kStage"><div id="kBox"></div></div><div class="legend" id="kLeg"></div></div><div class="card" id="kCard"></div></div></section>
+<div class="tabs" role="tablist"><button class="tab-btn" data-lab-tab="micro">পাঁচ রাজ্য</button><button class="tab-btn" data-lab-tab="filter">ছাঁকনি</button><button class="tab-btn" data-lab-tab="life">জীব ও জড়</button><button class="tab-btn" data-lab-tab="drill">যাচাই করো</button></div>
+<section class="pane" id="pane-micro"><div id="kPick"></div><div id="kEx"></div><div class="two"><div><div class="stage" id="kStage"><div id="kBox"></div></div><div class="legend" id="kLeg"></div></div><div class="card" id="kCard"></div></div></section>
 <section class="pane" id="pane-filter"><div id="trs"></div><p class="note" id="fr" aria-live="polite"></p><div id="kds"></div></section>
 <section class="pane" id="pane-life"><div id="lSteps"></div><div class="two"><div class="stage" id="lStage"><div id="lBox"></div></div><div class="card" id="lCard"></div></div><div class="card" style="margin-top:10px"><h3>কোনটি শুধু জীবের গুণ?</h3><div id="lSort"></div></div></section>
 <section class="pane" id="pane-drill"><div class="card" id="drill"></div></section>
@@ -247,7 +249,7 @@ KA.bacteria=()=>{const o=shape(0,0,122,60,{p:3.1,n:34}),w=inset(o,9),m=inset(o,1
  for(let i=0;i<46;i++){const t=q()*6.283,d=.66+q()*.3;ri+=G(Math.cos(t)*100*d,Math.sin(t)*42*d,q()*90,ORG.ribo(3.1))}
  const fl=(y,L)=>{const v=[0,1.57,3.14,4.71,6.283].map(k=>flag(k,L));return G(116,y,y*.5,P(v[0],'fill="none" stroke="#2f5a60" stroke-width="5" stroke-linecap="round"').replace('/>','>'+anim(v,1.6)+'</path>')+P(v[0],'fill="none" stroke="#8fc0c0" stroke-width="1.6" stroke-linecap="round"').replace('/>','>'+anim(v,1.6)+'</path>'))};
  const d=tangle(120,66,26,33);
- return`<g transform="translate(160 178) rotate(24)">`+part('flagella',fl(-9,120)+fl(12,104)+`<g fill="none" stroke="#5a8a8c" stroke-width="2" stroke-linecap="round">${pi}</g>`)+shadow(126,60,6,16)+
+ return`<g transform="translate(160 178) rotate(24)">`+part('flagella',fl(-9,100)+fl(12,104)+`<g fill="none" stroke="#5a8a8c" stroke-width="2" stroke-linecap="round">${pi}</g>`)+shadow(126,60,6,16)+
  part('wall',P(smooth(o),'fill="url(#kWall)" stroke="#234c50" stroke-width="2"')+P(smooth(inset(o,3.5)),'fill="none" stroke="#d5ecea" stroke-width="1.5" opacity=".8"')+P(smooth(w),'fill="url(#kMemb)" stroke="#8c5a1e" stroke-width="1.6"'))+
  `<g class="bgc">${P(smooth(m),'fill="url(#kCyt)"')}${grain(0,0,102,40,120,4,'#7f9a7a')}</g>`+part('chromatin',E(0,0,76,33,'fill="#e6daf3" opacity=".75"')+P(smooth(d,false),'fill="none" stroke="#4e3279" stroke-width="3.4" stroke-linejoin="round" opacity=".45"')+P(smooth(d,false),'fill="none" stroke="#8b6cbc" stroke-width="2.1" stroke-linejoin="round"'))+part('ribosome',ri)+E(-30,-47,66,4,'fill="#fff" opacity=".55"')+`</g>`};
 KA.nostoc=()=>{const c=[[40,300],[52,232],[96,196],[152,206],[196,238],[246,240],[280,204],[276,152],[232,122],[176,122],[130,104],[112,62],[140,28],[196,24],[250,36]],q=dense(c,30);const pts=[];let acc=0,last=q[0];const step=20.5;pts.push([...q[0],0]);
@@ -314,13 +316,13 @@ const KS=[
  ['prok','একটি কোষ, বড় করে',[98,340,196,350],'DNA মাঝখানে খোলা অবস্থায় আছে, কোনো নিউক্লিয়ার পর্দা নেই। সবুজ স্তরে আলো আটকায়, কিন্তু সেগুলো প্লাস্টিডের ভেতরে নয়।'],
  ['sheath','পিচ্ছিল আবরণ',[262,262,300,310],'সুতাটিকে ঘিরে আঠালো আবরণ থাকে। (বইয়ের বাইরের তথ্য)'],
  ['het','বড় ফ্যাকাশে কোষ',[262,136,340,166],'এর নাম হেটেরোসিস্ট। এটি বাতাসের নাইট্রোজেন ধরে রাখতে পারে। (বইয়ের বাইরের তথ্য)']]},
-{id:'amoeba',t:'অ্যামিবা',k:'প্রোটিস্টা',size:'প্রায় ০.২-০.৫ মিলিমিটার',cell:'প্রকৃতকোষ, এককোষী',food:'শোষণ বা গ্রহণ',rep:'মাইটোসিস (অযৌন), কনজুগেশন (যৌন)',emb:'গঠিত হয় না',m:'একটিমাত্র কোষই পুরো জীব। কোষে সুগঠিত নিউক্লিয়াস ও সব ধরনের অঙ্গাণু আছে, কিন্তু কখনো ভ্রূণ গঠিত হয় না।',p:[
+{id:'amoeba',t:'অ্যামিবা',k:'প্রোটিস্টা',size:'প্রায় ০.২-০.৫ মিলিমিটার',cell:'প্রকৃতকোষ, এককোষী',food:'শোষণ বা গ্রহণ',rep:'মাইটোসিস (অযৌন)',emb:'গঠিত হয় না',m:'একটিমাত্র কোষই পুরো জীব। কোষে সুগঠিত নিউক্লিয়াস ও সব ধরনের অঙ্গাণু আছে, কিন্তু কখনো ভ্রূণ গঠিত হয় না।',p:[
  ['nucleus','সুগঠিত নিউক্লিয়াস',[184,184,90,28],'ক্রোমাটিন বস্তু নিউক্লিয়ার পর্দায় ঘেরা। ক্রোমাটিনে DNA, RNA ও প্রোটিন থাকে।'],
  ['pseudo','ক্ষণপদ',[330,176,362,226],'দেহের অংশ ঠেলে বেরিয়ে ক্ষণপদ হয়। ক্ষণপদ দিয়ে অ্যামিবা চলে এবং খাদ্য ঘিরে ফেলে। তাই এর নির্দিষ্ট আকার নেই।'],
  ['foodv','খাদ্যগহ্বর',[142,232,14,330],'ক্ষণপদে ঘেরা খাদ্যকণা গহ্বরের মধ্যে হজম হয়।'],
  ['cv','সংকোচী গহ্বর',[252,220,362,290],'কোষের বাড়তি পানি জমিয়ে সংকুচিত হয়ে বাইরে ফেলে দেয়।'],
  ['mito','মাইটোকন্ড্রিয়া',[118,176,14,130],'প্রকৃতকোষ বলেই মাইটোকন্ড্রিয়াসহ সব ধরনের অঙ্গাণু আছে।']]},
-{id:'diatom',t:'ডায়াটম',k:'প্রোটিস্টা',size:'প্রায় ০.০২-০.২ মিলিমিটার',cell:'প্রকৃতকোষ, এককোষী',food:'সালোকসংশ্লেষণ',rep:'মাইটোসিস',emb:'গঠিত হয় না',m:'ডায়াটম নিজে খাদ্য তৈরি করে এবং এর নিউক্লিয়াস সুগঠিত। কিন্তু ভ্রূণ হয় না, তাই এটি প্লানটি নয়, প্রোটিস্টা।',p:[
+{id:'diatom',t:'ডায়াটম',k:'প্রোটিস্টা',size:'প্রায় ০.০২-০.২ মিলিমিটার',cell:'প্রকৃতকোষ, এককোষী',food:'সালোকসংশ্লেষণ',rep:'মাইটোসিস (অযৌন)',emb:'গঠিত হয় না',m:'ডায়াটম নিজে খাদ্য তৈরি করে এবং এর নিউক্লিয়াস সুগঠিত। কিন্তু ভ্রূণ হয় না, তাই এটি প্লানটি নয়, প্রোটিস্টা।',p:[
  ['photo','ক্লোরোপ্লাস্ট',[186,142,90,60],'বাদামি-সোনালি রঙের বড় দুটি প্লাস্টিড। আলো ব্যবহার করে খাদ্য তৈরি করে।'],
  ['nuc','সুগঠিত নিউক্লিয়াস',[190,200,320,240],'কোষের ঠিক মাঝখানে, পর্দায় ঘেরা। তাই ডায়াটম প্রকৃতকোষী।'],
  ['shell','খোলস',[124,318,40,250],'নৌকার মতো শক্ত, নকশাকাটা খোলস; দুই পাশ দেখতে একই রকম। মাঝের লম্বা দাগ বরাবর কোষ পিছলে চলতে পারে।']]},
@@ -330,20 +332,22 @@ const KS=[
  ['spore','ফুলকা ও স্পোর',[96,160,30,196],'ছাতার নিচের পাতলা পর্দায় স্পোর তৈরি হয়ে ঝরে পড়ে। স্পোর হ্যাপ্লয়েড, অর্থাৎ ক্রোমোজোম এক সেট।'],
  ['cap','ছাতা',[288,80,352,40],'মাটির ওপরের যে অংশ আমরা দেখি, সেটি শুধু স্পোর ছড়ানোর অঙ্গ।'],
  ['stem','দণ্ড',[178,236,110,214],'ছাতাকে উঁচুতে ধরে রাখে, যাতে স্পোর দূরে ছড়ায়।']]},
-{id:'plant',t:'উদ্ভিদ',k:'প্লানটি',size:'কোষ প্রায় ১০-১০০ মাইক্রোমিটার',cell:'প্রকৃতকোষ, উন্নত টিস্যুতন্ত্র',food:'সালোকসংশ্লেষণ',rep:'যৌন, অ্যানাইসোগ্যামাস',emb:'গঠিত হয়; ভ্রূণ থেকে ডিপ্লয়েড পর্যায় শুরু',m:'কাঁঠাল গাছের একটি পাতার কোষ। প্রাচীর, ক্লোরোপ্লাস্ট ও বড় কোষগহ্বর তিনটিই একসঙ্গে আছে।',p:[
+{id:'plant',t:'কাঁঠাল গাছ',k:'প্লানটি',size:'কোষ প্রায় ১০-১০০ মাইক্রোমিটার',cell:'প্রকৃতকোষ, উন্নত টিস্যুতন্ত্র',food:'সালোকসংশ্লেষণ',rep:'যৌন, অ্যানাইসোগ্যামাস',emb:'গঠিত হয়; ভ্রূণ থেকে ডিপ্লয়েড পর্যায় শুরু',m:'সব সবুজ উদ্ভিদ এই রাজ্যে। চিত্রে কাঁঠাল পাতার একটি কোষ: প্রাচীর, ক্লোরোপ্লাস্ট ও বড় কোষগহ্বর তিনটিই একসঙ্গে আছে।',p:[
  ['wall','কোষপ্রাচীর',[52,300,14,340],'জড় প্রাচীর, প্রধান উপাদান সেলুলোজ। কোষকে আকার ও দৃঢ়তা দেয়।'],
  ['chloroplast','ক্লোরোপ্লাস্ট',[250,74,366,62],'আলো দিয়ে খাদ্য তৈরি করে। তাই উদ্ভিদ স্বভোজী।'],
  ['vacuole','বড় কোষগহ্বর',[112,240,14,200],'কোষরসে ভরা। কোষের বেশির ভাগ জায়গা জুড়ে থাকে।'],
  ['nucleus','নিউক্লিয়াস',[272,182,366,150],'সুগঠিত, পর্দাঘেরা।']]},
-{id:'animal',t:'প্রাণী',k:'অ্যানিমেলিয়া',size:'কোষ প্রায় ১০-৩০ মাইক্রোমিটার',cell:'প্রকৃতকোষ, বহুকোষী, জটিল টিস্যুতন্ত্র',food:'পরভোজী, গলাধঃকরণ',rep:'প্রধানত যৌন; হ্যাপ্লয়েড গ্যামেট',emb:'গঠিত হয়; ভ্রূণীয় স্তর তৈরি হয়',m:'রয়েল বেঙ্গল টাইগারের একটি কোষ। জড় কোষপ্রাচীর, প্লাস্টিড ও বড় কোষগহ্বর নেই, তাই তাকে খাবার গিলে খেতে হয়।',p:[
+{id:'animal',t:'রয়েল বেঙ্গল টাইগার',k:'অ্যানিমেলিয়া',size:'কোষ প্রায় ১০-৩০ মাইক্রোমিটার',cell:'প্রকৃতকোষ, বহুকোষী, জটিল টিস্যুতন্ত্র',food:'পরভোজী, গলাধঃকরণ',rep:'প্রধানত যৌন; হ্যাপ্লয়েড গ্যামেট',emb:'গঠিত হয়; ভ্রূণীয় স্তর তৈরি হয়',m:'প্রোটোজোয়া ছাড়া সব প্রাণী এই রাজ্যে। চিত্রে বাঘের একটি কোষ: জড় কোষপ্রাচীর, প্লাস্টিড ও বড় কোষগহ্বর নেই, তাই তাকে খাবার গিলে খেতে হয়।',p:[
  ['membrane','শুধু কোষঝিল্লি',[56,262,14,300],'বাইরে জড় প্রাচীর নেই। কোষ তাই নমনীয় এবং আকার বদলাতে পারে।'],
  ['nucleus','নিউক্লিয়াস',[208,226,366,250],'সুগঠিত, পর্দাঘেরা; সাধারণত মাঝামাঝি থাকে।'],
  ['mitochondria','মাইটোকন্ড্রিয়া',[278,112,366,90],'খাবার থেকে শক্তি বের করে। প্লাস্টিড না থাকায় খাবার বাইরে থেকেই আসতে হয়।'],
  ['centrosome','সেন্ট্রোজোম',[208,126,200,14],'প্রধানত প্রাণিকোষে থাকে; কোষ বিভাজনে সাহায্য করে।']]}];
 let ki=0,kp=null,div=false,apK;const spec=()=>KS[ki];
 function drawK(){const s=spec();div=false;qs('#kBox').innerHTML=svg(380,400,`<g id="kArt">${KA[s.id]()}</g>`+s.p.map((p,i)=>badge(i+1,p[2][2],p[2][3],p[2][0],p[2][1],p[0])).join(''),s.t);
- qs('#kPick').innerHTML=KS.map((x,i)=>`<button class="btn ${i===ki?'on':''}" data-i="${i}">${x.t}<small>${x.k}</small></button>`).join('');qa('#kPick button').forEach(b=>b.onclick=()=>{ki=+b.dataset.i;kp=null;drawK()});
- qs('#kLeg').innerHTML=s.p.map((p,i)=>`<button class="leg" data-p="${p[0]}"><b>${bn(i+1)}</b>${p[1]}</button>`).join('');
+ const go=i=>{ki=i;kp=null;drawK()},same=KS.map((x,i)=>i).filter(i=>KS[i].k===s.k);
+ qs('#kPick').innerHTML=[...new Set(KS.map(x=>x.k))].map(k=>`<button class="btn ${k===s.k?'on':''}" aria-pressed="${k===s.k}" data-k="${k}">${k}</button>`).join('');qa('#kPick button').forEach(b=>b.onclick=()=>go(KS.findIndex(x=>x.k===b.dataset.k)));
+ qs('#kEx').innerHTML='<span>উদাহরণ:</span>'+(same.length>1?same.map(i=>`<button class="btn ${i===ki?'on':''}" aria-pressed="${i===ki}" data-i="${i}">${KS[i].t}</button>`).join(''):`<b>${s.t}</b>`);qa('#kEx button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ qs('#kLeg').classList.toggle('four',s.p.length===4);qs('#kLeg').innerHTML=s.p.map((p,i)=>`<button class="leg" data-p="${p[0]}"><b>${bn(i+1)}</b>${p[1]}</button>`).join('');
  const has=k=>s.p.some(p=>p[0]===k);qa('#kBox [data-p],#kLeg [data-p]').forEach(e=>{if(has(e.dataset.p))e.onclick=()=>pickK(e.dataset.p)});
  qs('#kCard').innerHTML=`<div id="kh" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h2>${s.t} <small style="font-size:14px;color:#0f766e">রাজ্য: ${s.k}</small></h2></div><div id="kPart" aria-live="polite"></div><p class="note">${s.m}</p>${s.id==='bacteria'?'<button class="btn main" id="dv" style="margin-top:8px;width:100%">দ্বিবিভাজন চালিয়ে দেখো</button>':''}<dl class="kv"><dt>কোষ</dt><dd>${s.cell}</dd><dt>খাদ্যগ্রহণ</dt><dd>${s.food}</dd><dt>জনন</dt><dd>${s.rep}</dd><dt>ভ্রূণ</dt><dd>${s.emb}</dd><dt>আকার</dt><dd>${s.size}</dd></dl>`;
  if(qs('#dv'))qs('#dv').onclick=runDiv;apK=player(qs('#kStage'),qs('#kh'));pickK(s.p[0][0],true)}
@@ -354,7 +358,7 @@ function runDiv(){div=true;qs('#kLeg').innerHTML=`<div style="grid-column:1/-1">
 
 /* ---------- traits ---------- */
 const TR=[['প্রকৃতকোষ (সুগঠিত নিউক্লিয়াস)','PFLA'],['আদিকোষ (নিউক্লিয়ার পর্দা নেই)','M'],['সালোকসংশ্লেষণ করে (সব বা কিছু সদস্য)','MPL'],['শোষণ করে খাদ্য নেয়','MPF'],['খাদ্য গলাধঃকরণ করে','A'],['কাইটিনের কোষপ্রাচীর','F'],['প্রাচীর, প্লাস্টিড, গহ্বর নেই','A'],['ভ্রূণ গঠিত হয়','LA'],['ভ্রূণ গঠিত হয় না','MPF'],['দ্বিবিভাজনে বংশবৃদ্ধি','M']];
-const KD=[['M','মনেরা','bacteria','ব্যাকটেরিয়া, Nostoc','0 60 380 260'],['P','প্রোটিস্টা','amoeba','অ্যামিবা, প্যারামেসিয়াম, ডায়াটম','0 50 380 330'],['F','ফানজাই','fungi','ইস্ট, Penicillium, মাশরুম','20 20 350 330'],['L','প্লানটি','plant','সব সবুজ উদ্ভিদ','30 10 320 380'],['A','অ্যানিমেলিয়া','animal','প্রোটোজোয়া ছাড়া সব প্রাণী','30 20 330 360']];
+const KD=[['M','মনেরা','bacteria','ব্যাকটেরিয়া, Nostoc','0 60 380 260'],['P','প্রোটিস্টা','amoeba','অ্যামিবা, প্যারামেসিয়াম, ডায়াটম','0 50 380 330'],['F','ফানজাই','fungi','ইস্ট, Penicillium, মাশরুম','20 20 350 330'],['L','প্লানটি','plant','কাঁঠাল, আম, ধান','30 10 320 380'],['A','অ্যানিমেলিয়া','animal','বাঘ, পাখি, মাছ','30 20 330 360']];
 const tr=new Set();
 function filt(){qs('#trs').innerHTML=TR.map((t,i)=>`<button class="btn ${tr.has(i)?'on':''}" aria-pressed="${tr.has(i)}" data-i="${i}">${t[0]}</button>`).join('')+`<button class="btn" id="trx" ${tr.size?'':'disabled'}>সব মুছো</button>`;
  const L=KD.filter(k=>[...tr].every(i=>TR[i][1].includes(k[0])));qa('#kds .kd').forEach(e=>e.classList.toggle('off',!L.some(k=>k[0]===e.dataset.k)));
@@ -390,11 +394,11 @@ sorter(qs('#lSort'),['শুধু জীবে','জীব ও জড় দু
 {t:'ভর আছে ও জায়গা দখল করে',b:1,w:'এটি সব পদার্থের গুণ।'}]);
 const pic=(k,vb)=>`<svg viewBox="${vb}" style="display:block;width:100%;max-width:230px;height:auto;margin:6px auto" aria-label="একটি জীবের চিত্র">${KA[k]()}</svg>`;
 quiz(qs('#drill'),[
-{q:'চিত্রের জীবটি কোন রাজ্যের?'+pic('nostoc','10 0 316 394'),o:['মনেরা','প্রোটিস্টা','প্লানটি','ফানজাই'],w:'পুঁতির মালার মতো Nostoc। বড় করা কোষটিতে নিউক্লিয়ার পর্দা নেই, তাই আদিকোষী এবং মনেরা।'},
+{q:'চিত্রের জীবটি কোন রাজ্যের?'+pic('nostoc','10 0 316 394'),o:['মনেরা','প্রোটিস্টা','প্লানটি','ফানজাই','অ্যানিমেলিয়া'],w:'পুঁতির মালার মতো Nostoc। বড় করা কোষটিতে নিউক্লিয়ার পর্দা নেই, তাই আদিকোষী এবং মনেরা।'},
 {q:'চিত্রের জীবটি সম্পর্কে কোনটি ভুল?'+pic('diatom','60 20 260 360'),o:['এর ভ্রূণ গঠিত হয়','এটি খাদ্য তৈরি করে','এর নিউক্লিয়াস সুগঠিত','এটি প্রোটিস্টা রাজ্যের'],w:'ডায়াটম সালোকসংশ্লেষণ করে ও প্রকৃতকোষী, কিন্তু প্রোটিস্টায় ভ্রূণ হয় না।'},
-{q:'কোন রাজ্যের কোষপ্রাচীর কাইটিনের তৈরি?',o:['ফানজাই','মনেরা','প্লানটি','প্রোটিস্টা'],w:'ফানজাইয়ের প্রাচীর কাইটিনের; উদ্ভিদের প্রাচীরে প্রধানত সেলুলোজ।'},
-{q:'জড় কোষপ্রাচীর, প্লাস্টিড ও কোষগহ্বর নেই এমন রাজ্য কোনটি?',o:['অ্যানিমেলিয়া','ফানজাই','প্লানটি','মনেরা'],w:'প্লাস্টিড না থাকায় প্রাণী পরভোজী; তারা খাদ্য গলাধঃকরণ করে।'},
-{q:'কোন রাজ্যের যৌন জনন অ্যানাইসোগ্যামাস এবং ভ্রূণ থেকে ডিপ্লয়েড পর্যায় শুরু হয়?',o:['প্লানটি','ফানজাই','প্রোটিস্টা','মনেরা'],w:'অ্যানাইসোগ্যামাস মানে ভিন্ন আকার বা গঠনের দুটি গ্যামেটের মিলন; এটি প্লানটির বৈশিষ্ট্য।'},
+{q:'কোন রাজ্যের কোষপ্রাচীর কাইটিনের তৈরি?',o:['ফানজাই','মনেরা','প্লানটি','প্রোটিস্টা','অ্যানিমেলিয়া'],w:'ফানজাইয়ের প্রাচীর কাইটিনের; উদ্ভিদের প্রাচীরে প্রধানত সেলুলোজ।'},
+{q:'জড় কোষপ্রাচীর, প্লাস্টিড ও কোষগহ্বর নেই এমন রাজ্য কোনটি?',o:['অ্যানিমেলিয়া','ফানজাই','প্লানটি','মনেরা','প্রোটিস্টা'],w:'প্লাস্টিড না থাকায় প্রাণী পরভোজী; তারা খাদ্য গলাধঃকরণ করে।'},
+{q:'কোন রাজ্যের যৌন জনন অ্যানাইসোগ্যামাস এবং ভ্রূণ থেকে ডিপ্লয়েড পর্যায় শুরু হয়?',o:['প্লানটি','ফানজাই','প্রোটিস্টা','মনেরা','অ্যানিমেলিয়া'],w:'অ্যানাইসোগ্যামাস মানে ভিন্ন আকার বা গঠনের দুটি গ্যামেটের মিলন; এটি প্লানটির বৈশিষ্ট্য।'},
 {q:'১৯৭৪ সালে কে জীবজগৎকে দুটি সুপার কিংডমে ভাগ করেন?',o:['মারগুলিস','লিনিয়াস','হুইটেকার','কেভলিয়ার-স্মিথ'],w:'প্রোক্যারিওটা ও ইউক্যারিওটা। হুইটেকার পাঁচ রাজ্যের প্রস্তাব দেন ১৯৬৯ সালে।'}]);
 qa('#drill svg').forEach(s=>s.pauseAnimations());
 tabs(id=>{if(id==='micro'&&!qs('#kArt')){const q=(location.search.match(/k=(\w+)/)||[])[1];ki=Math.max(0,KS.findIndex(k=>k.id===q));drawK()}if(id==='filter')filtInit()});
