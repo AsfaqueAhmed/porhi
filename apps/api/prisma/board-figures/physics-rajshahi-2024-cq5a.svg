@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 255" width="460" height="255" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="460" height="255" fill="#fff"/><path d="M83.8 22A288 288 0 0 0 83.8 198" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="83.8,22.0 71.8,27.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="80.5,33.0 68.5,38.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="77.7,44.0 65.7,49.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="75.3,55.0 63.3,60.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.4,66.0 61.4,71.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="71.9,77.0 59.9,82.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.8,88.0 58.8,93.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.2,99.0 58.2,104.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,110.0 58.0,115.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.2,121.0 58.2,126.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.8,132.0 58.8,137.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="71.9,143.0 59.9,148.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.4,154.0 61.4,159.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="75.3,165.0 63.3,170.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="77.7,176.0 65.7,181.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="80.5,187.0 68.5,192.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="83.8,198.0 71.8,203.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="70.0,110.0 358.0,110.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="214" cy="110" r="4" fill="#111"/>
+<text x="214" y="135" text-anchor="middle" font-size="16">F</text>
+<circle cx="358" cy="110" r="4" fill="#111"/>
+<text x="358" y="135" text-anchor="middle" font-size="16">O</text>
+<circle cx="70" cy="110" r="3.5" fill="#111"/>
+<polyline points="74.0,60.0 358.0,60.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="358.0,48.0 358.0,72.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="214" y="50" text-anchor="middle" font-size="17">36 cm</text>
+<text x="250" y="178" text-anchor="middle" font-size="16">বস্তুর প্রতিবিম্বের দূরত্ব = 6 cm</text>
+<text x="250" y="235" text-anchor="middle" font-size="17">চিত্র-১</text></svg>

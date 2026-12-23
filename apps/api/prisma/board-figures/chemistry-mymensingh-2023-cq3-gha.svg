@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 265" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" fill="#1a1a1a">
+<rect width="450" height="265" fill="#fff"/>
+<text x="30.0" y="126.8" font-size="19" text-anchor="middle">H</text>
+<text x="75.0" y="126.8" font-size="19" text-anchor="middle">C</text>
+<text x="125.0" y="126.8" font-size="19" text-anchor="middle">C</text>
+<text x="170.0" y="126.8" font-size="19" text-anchor="middle">H</text>
+<line x1="40.0" y1="120.0" x2="64.0" y2="120.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="136.0" y1="120.0" x2="160.0" y2="120.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="86.0" y1="115.0" x2="114.0" y2="115.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="86.0" y1="120.0" x2="114.0" y2="120.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="86.0" y1="125.0" x2="114.0" y2="125.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="100.0" y="251.1" font-size="17" text-anchor="middle">X: ইথাইন, C₂H₂</text>
+<text x="335.0" y="71.8" font-size="19" text-anchor="middle">C</text>
+<text x="335.0" y="33.8" font-size="19" text-anchor="middle">H</text>
+<line x1="335.0" y1="54.0" x2="335.0" y2="38.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="345.4" y1="71.0" x2="372.2" y2="86.5" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="344.1" y1="77.2" x2="367.5" y2="90.7" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="382.6" y="99.3" font-size="19" text-anchor="middle">C</text>
+<text x="415.5" y="80.3" font-size="19" text-anchor="middle">H</text>
+<line x1="392.2" y1="87.0" x2="406.0" y2="79.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="382.6" y1="104.5" x2="382.6" y2="135.5" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="382.6" y="154.3" font-size="19" text-anchor="middle">C</text>
+<text x="415.5" y="173.3" font-size="19" text-anchor="middle">H</text>
+<line x1="392.2" y1="153.0" x2="406.0" y2="161.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="372.2" y1="153.5" x2="345.4" y2="169.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="367.5" y1="149.3" x2="344.1" y2="162.8" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="335.0" y="181.8" font-size="19" text-anchor="middle">C</text>
+<text x="335.0" y="219.8" font-size="19" text-anchor="middle">H</text>
+<line x1="335.0" y1="186.0" x2="335.0" y2="202.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="324.6" y1="169.0" x2="297.8" y2="153.5" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="287.4" y="154.3" font-size="19" text-anchor="middle">C</text>
+<text x="254.5" y="173.3" font-size="19" text-anchor="middle">H</text>
+<line x1="277.8" y1="153.0" x2="264.0" y2="161.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="287.4" y1="135.5" x2="287.4" y2="104.5" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="293.4" y1="133.5" x2="293.4" y2="106.5" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="287.4" y="99.3" font-size="19" text-anchor="middle">C</text>
+<text x="254.5" y="80.3" font-size="19" text-anchor="middle">H</text>
+<line x1="277.8" y1="87.0" x2="264.0" y2="79.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<line x1="297.8" y1="86.5" x2="324.6" y2="71.0" stroke="#1a1a1a" stroke-width="2.2"/>
+<text x="335.0" y="251.1" font-size="17" text-anchor="middle">Y: বেনজিন, C₆H₆</text>
+</svg>

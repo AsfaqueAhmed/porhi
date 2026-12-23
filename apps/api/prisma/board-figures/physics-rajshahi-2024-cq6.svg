@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 225" width="460" height="225" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="460" height="225" fill="#fff"/><circle cx="80" cy="95" r="52" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<circle cx="80" cy="95" r="6" fill="#111"/>
+<text x="80" y="30" text-anchor="middle" font-size="17">q<tspan font-size="14" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan> = 100 C</text>
+<polyline points="80.0,152.0 80.0,180.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="380" cy="95" r="52" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<circle cx="380" cy="95" r="6" fill="#111"/>
+<text x="380" y="30" text-anchor="middle" font-size="17">q<tspan font-size="14" dy="4">2</tspan><tspan dy="-4">&#8203;</tspan> = – 80 C</text>
+<polyline points="380.0,152.0 380.0,180.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="80.0,166.0 380.0,166.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="230" y="195" text-anchor="middle" font-size="17">F = 4.5 × 10<tspan font-size="13" dy="-6">12</tspan><tspan dy="6">&#8203;</tspan> N</text></svg>

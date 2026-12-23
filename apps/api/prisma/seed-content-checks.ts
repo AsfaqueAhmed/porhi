@@ -20,7 +20,7 @@ export async function captureSeed(run: (prisma: any) => Promise<unknown>) {
   return written;
 }
 
-function collectStrings(value: unknown, at: string, out: Array<[string, string]> = []) {
+export function collectStrings(value: unknown, at: string, out: Array<[string, string]> = []) {
   if (typeof value === 'string') out.push([at, value]);
   else if (Array.isArray(value)) value.forEach((v, i) => collectStrings(v, `${at}[${i}]`, out));
   else if (value && typeof value === 'object') {
@@ -30,7 +30,7 @@ function collectStrings(value: unknown, at: string, out: Array<[string, string]>
 }
 
 /** Problems that make a math segment render as an error or as raw text. */
-function textProblems(at: string, text: string): string[] {
+export function textProblems(at: string, text: string): string[] {
   const problems: string[] = [];
   if (/[\x00-\x08\x0b-\x1f]|\t/.test(text)) problems.push(`${at}: control character (unescaped LaTeX backslash)`);
   if ((text.match(/\$/g) ?? []).length % 2 !== 0) problems.push(`${at}: unbalanced $`);

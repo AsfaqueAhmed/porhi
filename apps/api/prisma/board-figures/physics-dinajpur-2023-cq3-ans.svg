@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 250" width="450" height="250" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="250" fill="#fff"/><polyline points="80.0,71.0 390.0,71.0" fill="none" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" opacity=".5"/>
+<polyline points="80.0,215.0 390.0,215.0" fill="none" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 4" opacity=".5"/>
+<polyline points="235.0,71.0 235.0,125.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="297.0,125.0 297.0,215.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="390.0,125.0 390.0,215.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="80.0,235.0 80.0,18.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="80.0,125.0 425.0,125.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="80.0,71.0 235.0,71.0" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round" />
+<polyline points="235.0,125.0 297.0,125.0" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round" />
+<polyline points="297.0,215.0 390.0,215.0" fill="none" stroke="#111" stroke-width="4.5" stroke-linejoin="round" />
+<polyline points="111.0,121.0 111.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="142.0,121.0 142.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="173.0,121.0 173.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="204.0,121.0 204.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="235.0,121.0 235.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="266.0,121.0 266.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="297.0,121.0 297.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="328.0,121.0 328.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="359.0,121.0 359.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="390.0,121.0 390.0,129.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" />
+<text x="235" y="145" text-anchor="middle" font-size="15">5</text>
+<text x="288" y="145" text-anchor="middle" font-size="15">7</text>
+<text x="381" y="145" text-anchor="middle" font-size="15">10</text>
+<text x="72" y="76.0" text-anchor="end" font-size="15">90</text>
+<text x="72" y="130.0" text-anchor="end" font-size="15">0</text>
+<text x="72" y="220.0" text-anchor="end" font-size="15">−150</text>
+<text x="90" y="24" text-anchor="start" font-size="15">বল F (N)</text>
+<text x="438" y="113" text-anchor="end" font-size="15">সময় t (s)</text>
+<text x="157.5" y="62.0" text-anchor="middle" font-size="15">90 N</text>
+<text x="343.5" y="207" text-anchor="middle" font-size="15">−150 N</text></svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 278" width="450" height="278" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="278" fill="#fff"/><polyline points="73.0,215.0 435.0,215.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="95.0,237.0 95.0,15.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="95.0,215.0 191.0,65.0 287.0,65.0 383.0,215.0" fill="none" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="90.0,65.0 100.0,65.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="83.0" y="70.0" text-anchor="end" font-size="16">30</text>
+<polyline points="191.0,210.0 191.0,220.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="191.0" y="239.0" text-anchor="middle" font-size="16">10</text>
+<polyline points="287.0,210.0 287.0,220.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="287.0" y="239.0" text-anchor="middle" font-size="16">20</text>
+<polyline points="383.0,210.0 383.0,220.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="383.0" y="239.0" text-anchor="middle" font-size="16">30</text>
+<text x="239.0" y="50.0" text-anchor="middle" font-size="16">১ম গাড়ি</text>
+<text x="83.0" y="235.0" text-anchor="middle" font-size="16">O</text>
+<text x="109.0" y="24.0" text-anchor="middle" font-size="16">Y</text>
+<text x="428.0" y="239.0" text-anchor="middle" font-size="16">X</text>
+<text x="239.0" y="263.0" text-anchor="middle" font-size="16">সময় (s)</text>
+<text x="30.0" y="125.0" text-anchor="middle" font-size="16" transform="rotate(-90 30 125)">বেগ (ms<tspan font-size="12" dy="-6">−1</tspan><tspan dy="6">&#8203;</tspan>)</text>
+<polyline points="58.0,150.0 58.0,100.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/></svg>

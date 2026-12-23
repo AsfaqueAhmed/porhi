@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 242" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" fill="#1a1a1a">
+<rect width="450" height="242" fill="#fff"/>
+<line x1="46" y1="72.0" x2="191" y2="72.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="39" y1="82.5" x2="191" y2="82.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="46" y1="93.0" x2="191" y2="93.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="39" y1="103.5" x2="191" y2="103.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="46" y1="114.0" x2="191" y2="114.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="39" y1="124.5" x2="191" y2="124.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="46" y1="135.0" x2="191" y2="135.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="39" y1="145.5" x2="191" y2="145.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="46" y1="156.0" x2="191" y2="156.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="39" y1="166.5" x2="191" y2="166.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="46" y1="177.0" x2="191" y2="177.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="39" y1="187.5" x2="191" y2="187.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<rect x="73" y="86" width="84" height="80" fill="#fff"/>
+<path d="M23 14 Q35 22 35 40 V200 H195 V40 Q195 22 207 14" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="115" y="107" font-size="17" text-anchor="middle">250 ml</text>
+<text x="115" y="131" font-size="17" text-anchor="middle">0.2M</text>
+<text x="115" y="155" font-size="17" text-anchor="middle">NaHCO<tspan font-size="12" dy="4">3</tspan></text>
+<text x="115" y="228" font-size="18" text-anchor="middle">পাত্র-A</text>
+<line x1="266" y1="72.0" x2="411" y2="72.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="259" y1="82.5" x2="411" y2="82.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="266" y1="93.0" x2="411" y2="93.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="259" y1="103.5" x2="411" y2="103.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="266" y1="114.0" x2="411" y2="114.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="259" y1="124.5" x2="411" y2="124.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="266" y1="135.0" x2="411" y2="135.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="259" y1="145.5" x2="411" y2="145.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="266" y1="156.0" x2="411" y2="156.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="259" y1="166.5" x2="411" y2="166.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="266" y1="177.0" x2="411" y2="177.0" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<line x1="259" y1="187.5" x2="411" y2="187.5" stroke="#555" stroke-width="1.3" stroke-dasharray="8 6"/>
+<rect x="293" y="86" width="84" height="80" fill="#fff"/>
+<path d="M243 14 Q255 22 255 40 V200 H415 V40 Q415 22 427 14" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+<text x="335" y="107" font-size="17" text-anchor="middle">375 ml</text>
+<text x="335" y="131" font-size="17" text-anchor="middle">8.5g</text>
+<text x="335" y="155" font-size="17" text-anchor="middle">HCl</text>
+<text x="335" y="228" font-size="18" text-anchor="middle">পাত্র-B</text>
+</svg>

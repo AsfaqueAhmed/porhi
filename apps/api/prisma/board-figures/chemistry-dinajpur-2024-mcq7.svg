@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 280" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 L4,6 z" fill="#222" stroke="none"/></marker></defs>
+<rect width="450" height="280" fill="#fff" stroke="none"/>
+<circle cx="150" cy="140" r="24"/><circle cx="150" cy="140" r="56"/><circle cx="150" cy="140" r="89"/><circle cx="150" cy="140" r="119"/><text x="150" y="147" text-anchor="middle" font-size="22" fill="#111" stroke="none" >+</text>
+<circle cx="150.0" cy="84.0" r="5" fill="#111" stroke="none"/>
+<circle cx="150.0" cy="196.0" r="5" fill="#111" stroke="none"/>
+<circle cx="183.3" cy="57.5" r="5" fill="#111" stroke="none"/>
+<circle cx="205.9" cy="34.9" r="5" fill="#111" stroke="none"/>
+<line x1="205.867115971521" y1="34.929236449787695" x2="320" y2="34.929236449787695" marker-end="url(#a)" />
+<text x="330" y="40.929236449787695" text-anchor="start" font-size="16" fill="#111" stroke="none" >ইলেকট্রন</text>
+<line x1="182.12028043565857" y1="94.12748551981646" x2="320" y2="94.12748551981646" marker-end="url(#a)" />
+<text x="330" y="100.12748551981646" text-anchor="start" font-size="16" fill="#111" stroke="none" >A শক্তিস্তর</text>
+<line x1="238.78320047312434" y1="146.20832616322716" x2="320" y2="146.20832616322716" marker-end="url(#a)" />
+<text x="330" y="152.20832616322716" text-anchor="start" font-size="16" fill="#111" stroke="none" >B শক্তিস্তর</text>
+<line x1="238.4342342318099" y1="219.62654215670415" x2="320" y2="219.62654215670415" marker-end="url(#a)" />
+<text x="330" y="225.62654215670415" text-anchor="start" font-size="16" fill="#111" stroke="none" >C শক্তিস্তর</text>
+
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 238" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
+<rect width="450" height="238" fill="#fff"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="205" y="12" width="40" height="36"/><text x="225" y="37" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none" >A</text><path d="M225 48V80" marker-end="url(#a)"/><rect x="135" y="80" width="180" height="42"/><text x="225" y="107" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none" >ইউরিনিফেরাস নালিকা</text><path d="M225 122V150" marker-end="url(#a)"/><path d="M95 184V152H355V184" /><path d="M95 160V184" marker-end="url(#a)"/><path d="M355 160V184" marker-end="url(#a)"/><rect x="75" y="184" width="40" height="38"/><text x="95" y="210" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none" >B</text><rect x="285" y="184" width="140" height="38"/><text x="355" y="209" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none" >সংগ্রাহী নালিকা</text>
+</g></svg>

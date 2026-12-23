@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 272" width="450" height="272" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="272" fill="#fff"/><defs><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#333"/></pattern></defs><circle cx="170" cy="32" r="16" fill="url(#h)" stroke="#111" stroke-width="2.2"/>
+<polyline points="70.0,48.0 270.0,48.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="170.0,48.0 170.0,248.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="192" y="34" text-anchor="start" font-size="16">m = 5 kg</text>
+<polyline points="158.0,98.0 182.0,98.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="145" y="104" text-anchor="middle" font-size="16">B</text>
+<polyline points="158.0,148.0 182.0,148.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="145" y="154" text-anchor="middle" font-size="16">C</text>
+<polyline points="158.0,198.0 182.0,198.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="145" y="204" text-anchor="middle" font-size="16">D</text>
+<text x="155" y="67" text-anchor="middle" font-size="16">A</text>
+<text x="155" y="241" text-anchor="middle" font-size="16">E</text>
+<polyline points="55.0,248.0 285.0,248.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="62.0,249.0 54.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="72.0,249.0 64.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="82.0,249.0 74.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="92.0,249.0 84.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="102.0,249.0 94.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="112.0,249.0 104.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="122.0,249.0 114.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="132.0,249.0 124.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="142.0,249.0 134.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="152.0,249.0 144.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="162.0,249.0 154.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="172.0,249.0 164.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="182.0,249.0 174.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="192.0,249.0 184.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="202.0,249.0 194.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="212.0,249.0 204.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="222.0,249.0 214.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="232.0,249.0 224.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="242.0,249.0 234.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="252.0,249.0 244.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="262.0,249.0 254.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="272.0,249.0 264.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="282.0,249.0 274.0,259.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="200" y="130" text-anchor="start" font-size="16">AB = BC = CD = DE = 8m</text></svg>

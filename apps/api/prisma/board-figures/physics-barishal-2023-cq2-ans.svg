@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 272" width="450" height="272" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="272" fill="#fff"/><polyline points="70.0,125.0 440.0,125.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="70.0,225.0 70.0,18.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="65.0,69.0 75.0,69.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="74.0" text-anchor="end" font-size="15">0.4</text>
+<polyline points="65.0,97.0 75.0,97.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="102.0" text-anchor="end" font-size="15">0.2</text>
+<polyline points="65.0,153.0 75.0,153.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="158.0" text-anchor="end" font-size="15">−0.2</text>
+<polyline points="65.0,181.0 75.0,181.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="186.0" text-anchor="end" font-size="15">−0.4</text>
+<polyline points="65.0,209.0 75.0,209.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="214.0" text-anchor="end" font-size="15">−0.6</text>
+<text x="60" y="130" text-anchor="end" font-size="15">0</text>
+<polyline points="154.0,121.0 154.0,129.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="266.0,121.0 266.0,129.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="322.0,121.0 322.0,129.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="378.0,121.0 378.0,129.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="406.0,121.0 406.0,129.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="154.0" y="146" text-anchor="middle" font-size="15">15</text>
+<text x="266.0" y="115" text-anchor="middle" font-size="15">35</text>
+<text x="322.0" y="115" text-anchor="middle" font-size="15">45</text>
+<text x="378.0" y="115" text-anchor="middle" font-size="15">55</text>
+<text x="411.0" y="115" text-anchor="middle" font-size="15">60</text>
+<polyline points="70.0,69.0 154.0,69.0" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="154.0,125.0 266.0,125.0" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="266.0,209.0 322.0,209.0" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="322.0,125.0 378.0,125.0" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="378.0,181.0 406.0,181.0" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<polyline points="154.0,69.0 154.0,125.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="266.0,125.0 266.0,209.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="322.0,209.0 322.0,125.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="378.0,125.0 378.0,181.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="406.0,181.0 406.0,125.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="112.0" y="59.0" text-anchor="middle" font-size="16">AB</text>
+<text x="210.0" y="115" text-anchor="middle" font-size="16">BC</text>
+<text x="294.0" y="229.0" text-anchor="middle" font-size="16">CD</text>
+<text x="350.0" y="146" text-anchor="middle" font-size="16">DE</text>
+<text x="392.0" y="201.0" text-anchor="middle" font-size="16">EF</text>
+<text x="18" y="125" text-anchor="middle" font-size="16" transform="rotate(-90 18 125)">ত্বরণ (ms<tspan dy="-6" font-size="12">−2</tspan><tspan dy="6">)</tspan></text>
+<text x="250" y="258" text-anchor="middle" font-size="16">সময় (s)</text></svg>

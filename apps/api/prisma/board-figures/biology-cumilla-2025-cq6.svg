@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 325" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker></defs>
+<rect width="400" height="325" fill="#fff" stroke="none"/>
+<path d="M168 62Q150 40 130 52Q136 70 142 80Q152 120 142 168Q104 208 118 258Q130 288 158 296V316H176V296Q204 288 216 258Q230 208 192 168Q182 120 192 80Q198 70 204 52Q184 40 176 62" stroke-width="3"/>
+<path d="M158 292L142 288L146 298L138 306L158 306M176 292L192 288L188 298L196 306L176 306" />
+<ellipse cx="167" cy="30" rx="20" ry="17" fill="#fff"/>
+<path d="M187.0 30.0L192.0 30.0" />
+<path d="M185.0 37.4L189.5 39.5" />
+<path d="M179.5 43.3L182.6 47.2" />
+<path d="M171.5 46.6L172.6 51.4" />
+<path d="M162.5 46.6L161.4 51.4" />
+<path d="M154.5 43.3L151.4 47.2" />
+<path d="M149.0 37.4L144.5 39.5" />
+<path d="M147.0 30.0L142.0 30.0" />
+<path d="M149.0 22.6L144.5 20.5" />
+<path d="M154.5 16.7L151.4 12.8" />
+<path d="M162.5 13.4L161.4 8.6" />
+<path d="M171.5 13.4L172.6 8.6" />
+<path d="M179.5 16.7L182.6 12.8" />
+<path d="M185.0 22.6L189.5 20.5" />
+<circle cx="158" cy="24" r="1.4" fill="#222" stroke="none"/>
+<circle cx="168" cy="20" r="1.4" fill="#222" stroke="none"/>
+<circle cx="176" cy="28" r="1.4" fill="#222" stroke="none"/>
+<circle cx="162" cy="34" r="1.4" fill="#222" stroke="none"/>
+<circle cx="172" cy="38" r="1.4" fill="#222" stroke="none"/>
+<path d="M160 46V96Q162 112 168 112Q175 112 176 96V46" fill="#fff"/>
+<ellipse cx="168" cy="74" rx="4" ry="7" fill="#222"/>
+<ellipse cx="168" cy="95" rx="4" ry="7" fill="#222"/>
+<ellipse cx="167" cy="226" rx="28" ry="46" fill="#fff"/>
+<ellipse cx="157" cy="190" rx="6" ry="5" />
+<ellipse cx="168" cy="187" rx="6" ry="5" />
+<ellipse cx="178" cy="191" rx="6" ry="5" />
+<ellipse cx="163" cy="222" rx="6" ry="6" fill="#777"/>
+<ellipse cx="173" cy="222" rx="6" ry="6" fill="#777"/>
+<ellipse cx="156" cy="256" rx="6" ry="8" />
+<ellipse cx="178" cy="256" rx="6" ry="8" />
+<ellipse cx="167" cy="253" rx="8" ry="11" fill="#fff"/>
+<ellipse cx="167" cy="254" rx="3" ry="3" fill="#222"/>
+<path d="M188 28H280" />
+<text x="296" y="35" font-size="20" text-anchor="middle" fill="#111" stroke="none">K</text>
+<path d="M172 74L280 88M172 95L280 88" />
+<text x="296" y="95" font-size="20" text-anchor="middle" fill="#111" stroke="none">L</text>
+<path d="M170 250L222 196H280" />
+<text x="296" y="203" font-size="20" text-anchor="middle" fill="#111" stroke="none">M</text>
+</svg>

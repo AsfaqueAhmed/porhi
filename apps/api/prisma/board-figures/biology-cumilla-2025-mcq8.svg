@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 265" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker></defs>
+<rect width="450" height="265" fill="#fff" stroke="none"/>
+<path d="M225 12L30 252H420Z" />
+<path d="M161.6 90H288.4" />
+<path d="M117.7 144H332.2" />
+<path d="M73.9 198H376.1" />
+<text x="225" y="78" font-size="15" text-anchor="middle" fill="#111" stroke="none">বড়ো মাছ</text>
+<text x="225" y="124" font-size="18" text-anchor="middle" fill="#111" stroke="none">ছোটো মাছ</text>
+<text x="225" y="178" font-size="18" text-anchor="middle" fill="#111" stroke="none">জুপ্লাংকটন</text>
+<text x="225" y="232" font-size="18" text-anchor="middle" fill="#111" stroke="none">ফাইটোপ্লাংকটন</text>
+</svg>

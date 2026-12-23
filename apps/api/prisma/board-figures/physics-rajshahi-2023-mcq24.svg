@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 285" width="450" height="285" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="285" fill="#fff"/><polyline points="200.0,40.0 60.0,40.0 60.0,175.0 180.0,175.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="250.0,40.0 350.0,40.0 350.0,82.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="350.0,132.0 350.0,175.0 196.0,175.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="200.0,40.0 202.5,33.0 207.5,47.0 212.5,33.0 217.5,47.0 222.5,33.0 227.5,47.0 232.5,33.0 237.5,47.0 242.5,33.0 247.5,47.0 250.0,40.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="350.0,82.0 357.0,84.5 343.0,89.5 357.0,94.5 343.0,99.5 357.0,104.5 343.0,109.5 357.0,114.5 343.0,119.5 357.0,124.5 343.0,129.5 350.0,132.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="180.0,159.0 180.0,191.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="196.0,166.0 196.0,184.0" fill="none" stroke="#111" stroke-width="3.4" stroke-linejoin="round"/>
+<polyline points="105.0,175.0 105.0,240.0 165.0,240.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="215.0,240.0 275.0,240.0 275.0,175.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="165.0,240.0 167.5,233.0 172.5,247.0 177.5,233.0 182.5,247.0 187.5,233.0 192.5,247.0 197.5,233.0 202.5,247.0 207.5,233.0 212.5,247.0 215.0,240.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="105.0" cy="175.0" r="3.5" fill="#111"/>
+<circle cx="275.0" cy="175.0" r="3.5" fill="#111"/>
+<text x="225.0" y="24.0" text-anchor="middle" font-size="16">R<tspan font-size="12" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan> = 2Ω</text>
+<text x="366.0" y="112.0" text-anchor="start" font-size="16">R<tspan font-size="12" dy="4">2</tspan><tspan dy="-4">&#8203;</tspan> = 3Ω</text>
+<text x="188.0" y="150.0" text-anchor="middle" font-size="16">V = 5V</text>
+<text x="190.0" y="268.0" text-anchor="middle" font-size="16">R<tspan font-size="12" dy="4">3</tspan><tspan dy="-4">&#8203;</tspan> = 5Ω</text></svg>

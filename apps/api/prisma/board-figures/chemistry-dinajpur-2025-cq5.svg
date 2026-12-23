@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 285" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" font-size="16" fill="#111">
+<rect width="430" height="285" fill="#fff"/>
+<path d="M80 78 L98 104 V238 Q98 270 130 272 H220 Q252 270 252 238 V104 L270 78 Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M102 122H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="0"/>
+<path d="M102 134H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="6"/>
+<path d="M102 146H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="0"/>
+<path d="M102 158H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="6"/>
+<path d="M102 170H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="0"/>
+<path d="M102 182H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="6"/>
+<path d="M102 194H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="0"/>
+<path d="M102 206H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="6"/>
+<path d="M102 218H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="0"/>
+<path d="M102 230H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="6"/>
+<path d="M102 242H248" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="0"/>
+<path d="M108 254H242" stroke="#777" stroke-width="1.4" stroke-dasharray="8 5" stroke-dashoffset="6"/>
+<rect x="117" y="55" width="12" height="185" fill="#fff" stroke="#111" stroke-width="2.2"/><rect x="221" y="55" width="12" height="185" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<path d="M123 55V34H160M227 55V34H190" stroke="#111" stroke-width="2" fill="none"/><path d="M160 16V52M170 25V43M180 16V52M190 25V43" stroke="#111" stroke-width="2" fill="none"/>
+<text x="140" y="26" font-size="18">+</text><text x="198" y="26" font-size="18">−</text>
+<path d="M290 205H246" stroke="#111" stroke-width="2"/><path d="M237 205l11 -5v10z"/><text x="296" y="211">গাঢ় NaCl দ্রবণ</text>
+</svg>

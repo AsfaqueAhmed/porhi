@@ -147,53 +147,43 @@ class ImageLightboxViewer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(
         children: [
-          Stack(
-            alignment: Alignment.bottomRight,
-            children: [
-              GestureDetector(
-                onTap: () => _openLightbox(context, resolvedUrl),
-                child: ClipRRect(
+          GestureDetector(
+            onTap: () => _openLightbox(context, resolvedUrl),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(color: PorhiTheme.slate200),
                   borderRadius: BorderRadius.circular(14),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: Border.all(color: PorhiTheme.slate200),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxHeight: 320),
-                      child: _buildImage(context, resolvedUrl),
-                    ),
+                ),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 320),
+                  child: _buildImage(context, resolvedUrl),
+                ),
+              ),
+            ),
+          ),
+          // Below the image, so it never covers a label in a figure.
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  alt.trim(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: PorhiTheme.slate600,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: IconButton.filled(
-                  onPressed: () => _openLightbox(context, resolvedUrl),
-                  tooltip: 'জুম করুন',
-                  style: IconButton.styleFrom(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(34, 34),
-                    padding: const EdgeInsets.all(6),
-                  ),
-                  icon: const Icon(Icons.fullscreen_rounded, size: 18),
-                ),
+              IconButton(
+                onPressed: () => _openLightbox(context, resolvedUrl),
+                tooltip: 'জুম করুন',
+                color: PorhiTheme.slate600,
+                icon: const Icon(Icons.fullscreen_rounded, size: 22),
               ),
             ],
           ),
-          if (alt.trim().isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              alt.trim(),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                color: PorhiTheme.slate600,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
         ],
       ),
     );

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="460" height="240" fill="#fff"/><polyline points="20.0,105.0 440.0,105.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M230 25Q274 105 230 185Q186 105 230 25Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="230.0,25.0 230.0,185.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60" cy="105" r="4" fill="#111"/>
+<text x="60" y="130" text-anchor="middle" font-size="16">2f</text>
+<circle cx="145" cy="105" r="4" fill="#111"/>
+<text x="145" y="130" text-anchor="middle" font-size="16">f</text>
+<circle cx="315" cy="105" r="4" fill="#111"/>
+<text x="315" y="130" text-anchor="middle" font-size="16">f</text>
+<circle cx="400" cy="105" r="4" fill="#111"/>
+<text x="400" y="130" text-anchor="middle" font-size="16">2f</text>
+<polyline points="400.0,105.0 400.0,57.0" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="400" y="49" text-anchor="middle" font-size="16">A</text>
+<text x="386" y="97" text-anchor="middle" font-size="16">O</text>
+<text x="430" y="77" text-anchor="middle" font-size="15" transform="rotate(-90 430 77)">লক্ষ্যবস্তু</text>
+<text x="230" y="222" text-anchor="middle" font-size="17">চিত্র-২</text></svg>

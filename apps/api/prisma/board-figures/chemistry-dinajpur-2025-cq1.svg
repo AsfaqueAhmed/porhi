@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 260" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" font-size="16" fill="#111">
+<rect width="510" height="260" fill="#fff"/>
+<circle cx="118.0" cy="115.0" r="33" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="118.0" cy="115.0" r="57" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="118.0" cy="115.0" r="81" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="118.0" cy="115.0" r="10" fill="#fff" stroke="#111" stroke-width="2"/>
+<circle cx="118.0" cy="82.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M114.5 82.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="118.0" cy="148.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M114.5 148.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="109.0" cy="58.7" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M105.5 58.7h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="61.7" cy="106.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M58.2 106.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="127.0" cy="58.7" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M123.5 58.7h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="61.7" cy="124.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M58.2 124.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="109.0" cy="171.3" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M105.5 171.3h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="174.3" cy="106.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M170.8 106.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="127.0" cy="171.3" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M123.5 171.3h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="174.3" cy="124.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M170.8 124.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="109.0" cy="34.5" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M105.5 34.5h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="37.5" cy="106.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M34.0 106.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="127.0" cy="34.5" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M123.5 34.5h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="37.5" cy="124.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M34.0 124.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="109.0" cy="195.5" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M105.5 195.5h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="198.5" cy="106.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M195.0 106.0h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="127.0" cy="195.5" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M123.5 195.5h7" stroke="#111" stroke-width="1.6"/>
+<circle cx="198.5" cy="124.0" r="6.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<path d="M195.0 124.0h7" stroke="#111" stroke-width="1.6"/>
+<path d="M32 18H18V212H32M204 18H218V212H204" fill="none" stroke="#111" stroke-width="2.2"/>
+<text x="223" y="26">2+</text>
+<text x="118" y="245" text-anchor="middle">চিত্র : A</text>
+<circle cx="345.0" cy="115.0" r="30" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="345.0" cy="115.0" r="48" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="345.0" cy="115.0" r="66" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="345.0" cy="115.0" r="84" fill="none" stroke="#111" stroke-width="2"/>
+<circle cx="345.0" cy="115.0" r="10" fill="#fff" stroke="#111" stroke-width="2"/>
+<path d="M398.2 50H450" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M407.2 93H450" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M387.1 138H450" fill="none" stroke="#111" stroke-width="2"/>
+<path d="M345 145V184H450" fill="none" stroke="#111" stroke-width="2"/>
+<text x="456" y="55">n = 4</text>
+<text x="456" y="98">n = 3</text>
+<text x="456" y="143">n = 2</text>
+<text x="456" y="189">n = 1</text>
+<text x="345" y="245" text-anchor="middle">চিত্র : B</text>
+</svg>

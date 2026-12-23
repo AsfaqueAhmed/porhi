@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 262" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
+<rect width="450" height="262" fill="#fff"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M224 74C252 96 288 92 296 60C304 26 278 8 244 8C196 8 162 52 164 106C166 160 196 178 220 174C250 168 254 138 246 122C242 110 234 102 228 94" stroke-width="2.5" /><path d="M250 86C270 92 276 130 274 160C273 182 271 200 269 216M246 122C249 150 250 186 250 218M244 218H256M263 216H275" stroke-width="2.5" /><text x="224" y="248" font-size="18" text-anchor="middle" fill="#1a1a1a" stroke="none">চিত্র-W</text>
+</g></svg>

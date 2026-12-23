@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="460" height="240" fill="#fff"/><polyline points="15.0,115.0 445.0,115.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M230 25Q274 115 230 205Q186 115 230 25Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="230.0,25.0 230.0,205.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="145" cy="115" r="4" fill="#111"/>
+<text x="157" y="105" text-anchor="middle" font-size="16">f</text>
+<circle cx="315" cy="115" r="4" fill="#111"/>
+<text x="315" y="140" text-anchor="middle" font-size="16">f</text>
+<circle cx="60" cy="115" r="4" fill="#111"/>
+<circle cx="400" cy="115" r="4" fill="#111"/>
+<text x="60" y="105" text-anchor="middle" font-size="16">2f</text>
+<text x="400" y="157" text-anchor="middle" font-size="16">2f</text>
+<polyline points="400.0,115.0 400.0,65.0" fill="none" stroke="#111" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="60.0,115.0 60.0,165.0" fill="none" stroke="#111" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="400.0,65.0 310.0,65.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="315.0,65.0 230.0,65.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="230.0,65.0 187.5,90.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="190.0,88.5 60.0,165.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="400.0,65.0 300.0,94.4" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="305.0,93.0 150.0,138.5" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="155.0,137.0 60.0,165.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<text x="412" y="61" text-anchor="middle" font-size="16">A</text>
+<text x="414" y="133" text-anchor="middle" font-size="16">O</text>
+<text x="60" y="189" text-anchor="middle" font-size="16">A′</text>
+<text x="44" y="133" text-anchor="middle" font-size="16">O′</text></svg>

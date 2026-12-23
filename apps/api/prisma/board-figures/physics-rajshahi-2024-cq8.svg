@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 275" width="480" height="275" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="480" height="275" fill="#fff"/><path d="M150 30H340V245H150Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M180 62H310V213H180Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M150 72.0C141 72.0 141 64.0 150 65.0L180 67.0C189 67.0 189 75.0 180 74.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M150 99.0C141 99.0 141 91.0 150 92.0L180 94.0C189 94.0 189 102.0 180 101.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M150 126.0C141 126.0 141 118.0 150 119.0L180 121.0C189 121.0 189 129.0 180 128.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M150 153.0C141 153.0 141 145.0 150 146.0L180 148.0C189 148.0 189 156.0 180 155.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M150 180.0C141 180.0 141 172.0 150 173.0L180 175.0C189 175.0 189 183.0 180 182.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M150 207.0C141 207.0 141 199.0 150 200.0L180 202.0C189 202.0 189 210.0 180 209.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 72.0C301 72.0 301 64.0 310 65.0L340 67.0C349 67.0 349 75.0 340 74.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 83.2C301 83.2 301 75.2 310 76.2L340 78.2C349 78.2 349 86.2 340 85.2" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 94.5C301 94.5 301 86.5 310 87.5L340 89.5C349 89.5 349 97.5 340 96.5" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 105.8C301 105.8 301 97.8 310 98.8L340 100.8C349 100.8 349 108.8 340 107.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 117.0C301 117.0 301 109.0 310 110.0L340 112.0C349 112.0 349 120.0 340 119.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 128.2C301 128.2 301 120.2 310 121.2L340 123.2C349 123.2 349 131.2 340 130.2" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 139.5C301 139.5 301 131.5 310 132.5L340 134.5C349 134.5 349 142.5 340 141.5" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 150.8C301 150.8 301 142.8 310 143.8L340 145.8C349 145.8 349 153.8 340 152.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 162.0C301 162.0 301 154.0 310 155.0L340 157.0C349 157.0 349 165.0 340 164.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 173.2C301 173.2 301 165.2 310 166.2L340 168.2C349 168.2 349 176.2 340 175.2" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 184.5C301 184.5 301 176.5 310 177.5L340 179.5C349 179.5 349 187.5 340 186.5" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 195.8C301 195.8 301 187.8 310 188.8L340 190.8C349 190.8 349 198.8 340 197.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M310 207.0C301 207.0 301 199.0 310 200.0L340 202.0C349 202.0 349 210.0 340 209.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="148.0,62.0 80.0,62.0 80.0,82.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="148.0,213.0 80.0,213.0 80.0,193.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="148.0,62.0 150.0,64.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="80" cy="137" r="24" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<path d="M68 139C72 126 78 130 80 137S88 148 92 135" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="80.0,94.0 80.0,113.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="80.0,161.0 80.0,181.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="80" cy="88" r="6" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<circle cx="80" cy="187" r="6" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="342.0,62.0 400.0,62.0 400.0,96.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="342.0,213.0 400.0,213.0 400.0,179.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="400" cy="102" r="6" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<circle cx="400" cy="173" r="6" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<text x="112" y="50" text-anchor="middle" font-size="16">60A</text>
+<text x="50" y="132" text-anchor="end" font-size="16">Input</text>
+<text x="50" y="152" text-anchor="end" font-size="16">200V</text>
+<text x="411" y="143" text-anchor="start" font-size="16">Output</text>
+<text x="195" y="130" text-anchor="start" font-size="16">n<tspan font-size="13" dy="4">p</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="195" y="152" text-anchor="start" font-size="16">= 800</text>
+<text x="296" y="130" text-anchor="end" font-size="16">n<tspan font-size="13" dy="4">s</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="296" y="152" text-anchor="end" font-size="16">= 6000</text></svg>

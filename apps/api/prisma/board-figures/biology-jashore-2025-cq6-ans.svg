@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
+<rect width="520" height="300" fill="#fff"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="160" cy="150" r="132" stroke-width="2.8"/>
+<path d="M149.7 60Q-1.7 150 149.7 240" stroke-width="1.5"/>
+<path d="M154.5 60Q73.5 150 154.5 240" stroke-width="1.5"/>
+<path d="M160.0 60Q160.0 150 160.0 240" stroke-width="1.5"/>
+<path d="M165.5 60Q246.5 150 165.5 240" stroke-width="1.5"/>
+<path d="M170.3 60Q321.7 150 170.3 240" stroke-width="1.5"/>
+<circle cx="141.8" cy="47.9" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="131.4" cy="45.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="121.2" cy="42.8" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="143.7" cy="45.8" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="135.5" cy="41.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="126.7" cy="37.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="147.3" cy="43.5" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="140.1" cy="38.5" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="130.0" cy="35.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="150.0" cy="42.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="145.7" cy="36.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="141.8" cy="30.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="154.0" cy="41.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="154.2" cy="34.7" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="152.2" cy="28.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="158.7" cy="40.8" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="161.0" cy="34.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="161.2" cy="28.0" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="164.2" cy="41.1" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="167.7" cy="35.0" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="168.3" cy="28.5" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="169.0" cy="42.1" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="176.0" cy="36.9" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="179.3" cy="30.7" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="173.1" cy="43.7" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="180.1" cy="38.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="188.9" cy="34.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="176.3" cy="45.7" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="185.3" cy="41.9" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="194.9" cy="38.7" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="178.5" cy="48.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="189.5" cy="47.0" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="199.1" cy="43.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="141.3" cy="251.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="130.7" cy="253.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="120.1" cy="255.4" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="143.8" cy="254.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="133.6" cy="257.1" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="124.2" cy="260.5" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="146.8" cy="256.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="137.9" cy="260.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="131.4" cy="265.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="151.8" cy="258.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="144.7" cy="263.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="140.7" cy="269.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="155.7" cy="258.9" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="153.4" cy="265.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="152.5" cy="271.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="160.0" cy="259.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="158.7" cy="265.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="161.4" cy="272.0" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="163.8" cy="259.0" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="167.2" cy="265.1" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="167.6" cy="271.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="168.5" cy="258.1" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="173.6" cy="263.8" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="180.3" cy="269.0" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="173.9" cy="255.9" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="179.2" cy="261.8" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="190.0" cy="264.8" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="176.0" cy="254.5" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="185.0" cy="258.3" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="193.2" cy="262.7" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="178.2" cy="252.1" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="188.1" cy="255.2" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="199.2" cy="256.6" r="0.9" fill="#1a1a1a" stroke="none"/>
+<circle cx="160" cy="50" r="8" fill="#1a1a1a"/>
+<circle cx="160" cy="250" r="8" fill="#1a1a1a"/>
+<path d="M90.80000000000001 122Q92.80000000000001 106 99.80000000000001 100Q106.80000000000001 106 108.80000000000001 122" stroke-width="4.5"/>
+<circle cx="99.80000000000001" cy="100" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M90.80000000000001 178Q92.80000000000001 194 99.80000000000001 200Q106.80000000000001 194 108.80000000000001 178" stroke-width="4.5"/>
+<circle cx="99.80000000000001" cy="200" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M120.03999999999999 122Q122.03999999999999 106 129.04 100Q136.04 106 138.04 122" stroke-width="4.5"/>
+<circle cx="129.04" cy="100" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M120.03999999999999 178Q122.03999999999999 194 129.04 200Q136.04 194 138.04 178" stroke-width="4.5"/>
+<circle cx="129.04" cy="200" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M181.96 122Q183.96 106 190.96 100Q197.96 106 199.96 122" stroke-width="4.5"/>
+<circle cx="190.96" cy="100" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M181.96 178Q183.96 194 190.96 200Q197.96 194 199.96 178" stroke-width="4.5"/>
+<circle cx="190.96" cy="200" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M211.2 122Q213.2 106 220.2 100Q227.2 106 229.2 122" stroke-width="4.5"/>
+<circle cx="220.2" cy="100" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M211.2 178Q213.2 194 220.2 200Q227.2 194 229.2 178" stroke-width="4.5"/>
+<circle cx="220.2" cy="200" r="2.6" fill="#fff" stroke-width="1.2"/>
+<path d="M170 50L320 40M224 101L320 86M228 150L320 142M224 200L320 206M170 250L320 262" stroke-width="1.3"/>
+<text x="326" y="46" font-size="17" text-anchor="start" fill="#1a1a1a" stroke="none">মেরু ও সেন্ট্রিওল</text>
+<text x="326" y="92" font-size="17" text-anchor="start" fill="#1a1a1a" stroke="none">অপত্য ক্রোমোজোম</text>
+<text x="326" y="148" font-size="17" text-anchor="start" fill="#1a1a1a" stroke="none">স্পিন্ডল তন্তু</text>
+<text x="326" y="212" font-size="17" text-anchor="start" fill="#1a1a1a" stroke="none">সেন্ট্রোমিয়ার (মেরুর দিকে)</text>
+<text x="326" y="268" font-size="17" text-anchor="start" fill="#1a1a1a" stroke="none">বিপরীত মেরু</text>
+</g></svg>

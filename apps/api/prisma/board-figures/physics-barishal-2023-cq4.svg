@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 328" width="470" height="328" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="470" height="328" fill="#fff"/><polyline points="100.0,30.0 340.0,30.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="104.0,30.0 96.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="114.0,30.0 106.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="124.0,30.0 116.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="134.0,30.0 126.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="144.0,30.0 136.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="154.0,30.0 146.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="164.0,30.0 156.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="174.0,30.0 166.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="184.0,30.0 176.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="194.0,30.0 186.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="204.0,30.0 196.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="214.0,30.0 206.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="224.0,30.0 216.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="234.0,30.0 226.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="244.0,30.0 236.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="254.0,30.0 246.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="264.0,30.0 256.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="274.0,30.0 266.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="284.0,30.0 276.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="294.0,30.0 286.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="304.0,30.0 296.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="314.0,30.0 306.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="324.0,30.0 316.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="334.0,30.0 326.0,20.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="235.0,30.0 235.0,215.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="150.0,32.0 150.0,165.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="205.0,32.0 205.0,213.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+<polyline points="150.0,165.0 205.0,165.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="175.0,215.0 235.0,215.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="172.0,166.0 166.0,170.0 166.0,185.0 159.0,190.0 166.0,195.0 166.0,210.0 172.0,214.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="205.0,110.0 252.0,110.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="258" y="116" text-anchor="start" font-size="16">3.003m</text>
+<text x="142" y="95" text-anchor="end" font-size="15">দৈর্ঘ্য = 3 m</text>
+<text x="152" y="195" text-anchor="end" font-size="15">বর্ধিত দৈর্ঘ্য</text>
+<text x="246" y="60" text-anchor="start" font-size="15">তারের প্রস্থচ্ছেদের ক্ষেত্রফল 1 mm<tspan dy="-6" font-size="12">2</tspan><tspan dy="6"></tspan></text>
+<polyline points="235.0,215.0 207.0,258.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="235.0,215.0 263.0,258.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<ellipse cx="235" cy="258" rx="28" ry="7" fill="none" stroke="#111" stroke-width="2.2"/>
+<text x="205" y="290" text-anchor="start" font-size="15">ঝুলানো ভর = 10kg,</text>
+<text x="205" y="314" text-anchor="start" font-size="15">পানির ঘনত্ব = 1 gm/cc</text></svg>

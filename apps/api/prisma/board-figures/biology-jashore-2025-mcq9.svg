@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 455" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
+<rect width="560" height="455" fill="#fff"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M258 152Q262 138 254 130Q244 130 243 120Q238 114 241 108Q234 98 235 92L243 78Q238 46 262 32Q290 14 318 30Q344 56 326 88Q318 104 307 110L302 152" />
+<path d="M256 40Q296 36 308 62Q316 92 298 112" />
+<path d="M258 152Q240 164 190 180Q176 262 140 310Q106 346 58 376" />
+<path d="M214 240Q204 300 150 350L95 392" />
+<path d="M208 272Q226 340 208 418" />
+<path d="M302 152Q380 190 405 215Q442 270 416 424" />
+<path d="M360 246Q408 300 398 350L386 418" />
+<path d="M364 262Q354 340 368 434" />
+<path d="M264 134Q258 154 272 154Q280 146 288 154Q302 154 295 134Q290 146 280 144Q270 146 264 134Z" fill="#ddd"/>
+<circle cx="268" cy="152" r="2.4" fill="#1a1a1a"/>
+<circle cx="292" cy="152" r="2.4" fill="#1a1a1a"/>
+<ellipse cx="278" cy="188" rx="8" ry="11" fill="#ddd"/>
+<path d="M295 137L496 86" stroke-width="1.5"/>
+<path d="M293 153L496 186" stroke-width="1.5"/>
+<path d="M282 190L500 290" stroke-width="1.5"/>
+<path d="M258 348L286 326L320 348M286 326L502 370" stroke-width="1.5"/>
+<g transform="translate(262 395) scale(1 1)"><path d="M4 -34C-26 -38 -28 38 2 40C18 40 16 18 8 10C2 4 2 -2 8 -8C16 -18 18 -32 4 -34Z" fill="#fff"/><path d="M-16 -30Q-10 -52 8 -44Q16 -38 14 -28Q0 -40 -16 -30Z" fill="#ddd"/></g>
+<g transform="translate(316 395) scale(-1 1)"><path d="M4 -34C-26 -38 -28 38 2 40C18 40 16 18 8 10C2 4 2 -2 8 -8C16 -18 18 -32 4 -34Z" fill="#fff"/><path d="M-16 -30Q-10 -52 8 -44Q16 -38 14 -28Q0 -40 -16 -30Z" fill="#ddd"/></g>
+<path d="M271 392Q281 394 281 438M307 392Q297 394 297 438" />
+<text x="520" y="94" font-size="24" text-anchor="middle" fill="#1a1a1a" stroke="none">A</text>
+<text x="520" y="194" font-size="24" text-anchor="middle" fill="#1a1a1a" stroke="none">B</text>
+<text x="520" y="298" font-size="24" text-anchor="middle" fill="#1a1a1a" stroke="none">C</text>
+<text x="520" y="378" font-size="24" text-anchor="middle" fill="#1a1a1a" stroke="none">D</text>
+</g></svg>

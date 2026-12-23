@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 218" width="450" height="218" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="218" fill="#fff"/><defs><pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><rect width="3.6" height="9" fill="#333"/></pattern></defs>
+<polygon points="110,55 148,23 393,23 355,55" fill="url(#h)" stroke="#111" stroke-width="2.2"/>
+<rect x="110" y="55" width="245" height="112" fill="url(#h)" stroke="#111" stroke-width="2.2"/>
+<polygon points="355,55 393,23 393,135 355,167" fill="#fff" stroke="#111" stroke-width="2.2"/>
+<polyline points="96.0,56.0 96.0,166.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="86" y="116.0" text-anchor="end" font-size="16">1.6 cm</text>
+<polyline points="111.0,182.0 354.0,182.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="232.5" y="203" text-anchor="middle" font-size="16">3.5 cm</text>
+<polyline points="365.0,173.0 402.0,142.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="389" y="175" text-anchor="start" font-size="16">2 cm</text></svg>

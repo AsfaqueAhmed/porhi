@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 222" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
+<rect width="484" height="222" fill="#fff"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 98L62 90M10 110L66 98M8 98Q4 104 10 110Q14 104 8 98M62 90C84 56 130 42 160 62C190 80 216 84 246 82C216 104 186 130 146 134C104 136 80 112 66 98" />
+<path d="M62 93Q150 100 246 82M92 94Q104 74 122 72M128 97Q142 78 160 76M164 96Q174 82 190 82M96 96Q112 104 120 124M134 98Q144 112 160 116M170 95Q182 108 196 108M206 90L224 88" stroke-width="1.8"/>
+<path d="M110 30L102 62" marker-end="url(#a)"/>
+<text x="116" y="22" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none">O<tspan font-size="13" dy="5">2</tspan></text>
+<path d="M170 108L164 154" marker-end="url(#a)"/>
+<text x="166" y="176" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none">CO<tspan font-size="13" dy="5">2</tspan></text>
+<path d="M282 176L304 142M294 184L312 150M282 176Q284 186 294 184Q292 174 282 176M304 142C296 96 326 68 370 64Q420 64 456 36C458 84 430 128 384 146C352 158 324 156 312 150" />
+<path d="M308 146Q340 118 388 102Q430 80 456 36M326 128Q324 104 336 92M356 112Q356 90 370 78M392 100Q396 78 410 66M340 122Q364 134 388 128M376 106Q398 114 420 104M414 88Q428 90 438 80" stroke-width="1.8"/>
+<path d="M388 30L366 76" marker-end="url(#a)"/>
+<text x="398" y="22" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none">CO<tspan font-size="13" dy="5">2</tspan></text>
+<path d="M444 146L396 132" marker-end="url(#a)"/>
+<text x="462" y="154" font-size="19" text-anchor="middle" fill="#1a1a1a" stroke="none">O<tspan font-size="13" dy="5">2</tspan></text>
+<text x="128" y="208" font-size="20" text-anchor="middle" fill="#1a1a1a" stroke="none">চিত্র-X</text>
+<text x="380" y="208" font-size="20" text-anchor="middle" fill="#1a1a1a" stroke="none">চিত্র-Y</text>
+</g></svg>

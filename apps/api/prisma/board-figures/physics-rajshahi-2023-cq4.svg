@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 274" width="450" height="274" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="274" fill="#fff"/><polyline points="120.0,51.0 120.0,237.0 368.0,237.0 120.0,51.0" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="342.4,217.8 356.8,198.6 320.0,171.0 305.6,190.2" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="331.2" y="199.4" text-anchor="middle" font-size="15">A</text>
+<polyline points="312.8,180.6 282.4,157.8" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="253.0,95.8 146.4,15.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="287.8,121.8 394.4,201.8" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="141.0,23.0 151.8,8.6" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="389.0,209.0 399.8,194.6" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="270.4" y="113.8" text-anchor="middle" font-size="16">5 m</text>
+<polyline points="88.0,130.0 88.0,51.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="88.0,158.0 88.0,237.0" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="76.0,51.0 108.0,51.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="76.0,237.0 108.0,237.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="88.0" y="149.0" text-anchor="middle" font-size="16">3 m</text>
+<text x="118.0" y="41.0" text-anchor="middle" font-size="16">P</text>
+<text x="116.0" y="259.0" text-anchor="middle" font-size="16">Q</text>
+<text x="370.0" y="259.0" text-anchor="middle" font-size="16">R</text></svg>

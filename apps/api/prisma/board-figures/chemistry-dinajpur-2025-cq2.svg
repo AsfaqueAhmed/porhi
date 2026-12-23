@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 130" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" font-size="16" fill="#111">
+<rect width="450" height="130" fill="#fff"/>
+<rect x="10" y="10" width="430" height="38" stroke="#111" stroke-width="2" fill="none"/><path d="M85 10V48M230 10V48M282 10V48M334 10V48M386 10V48" stroke="#111" stroke-width="2" fill="none"/><path d="M10 48V120H85V48M10 84H85" stroke="#111" stroke-width="2" fill="none"/>
+<text x="47" y="35" text-anchor="middle" font-size="18"><tspan font-size="13" dy="5">4</tspan><tspan dy="-5">P</tspan></text>
+<text x="47" y="72" text-anchor="middle" font-size="18"><tspan font-size="13" dy="5">12</tspan><tspan dy="-5">Q</tspan></text>
+<text x="47" y="108" text-anchor="middle" font-size="18"><tspan font-size="13" dy="5">20</tspan><tspan dy="-5">R</tspan></text>
+<text x="256" y="35" text-anchor="middle" font-size="18">X</text>
+<text x="308" y="35" text-anchor="middle" font-size="18">Y</text>
+<text x="360" y="35" text-anchor="middle" font-size="18">F</text>
+<text x="413" y="35" text-anchor="middle" font-size="18">Ne</text>
+</svg>

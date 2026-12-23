@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 218" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker></defs>
+<rect width="505" height="218" fill="#fff" stroke="none"/>
+<path d="M84 88C62 84 50 62 58 42C70 14 104 6 130 12C176 24 194 76 190 122C186 176 152 214 108 212C72 210 50 186 56 160C60 144 74 138 88 144" />
+<path d="M10 74Q50 78 96 84M10 82Q50 88 94 94M10 90Q50 97 90 101" />
+<ellipse cx="10" cy="78" rx="3" ry="5" fill="#222"/>
+<ellipse cx="10" cy="87" rx="3" ry="4" fill="#222"/>
+<path d="M90 101Q34 104 26 190M40 190Q44 142 80 142L96 146" />
+<path d="M96 84L100 74L106 86L116 72L118 84L130 74L124 92L136 96L126 104M126 104Q118 112 128 118L138 124L126 130L130 144L118 138L114 152L106 142L96 146" />
+<path d="M150 88H226" marker-end="url(#a)"/>
+<text x="242" y="95" font-size="20" text-anchor="middle" fill="#111" stroke="none">Q</text>
+<path d="M328 40Q334 34 338 42L342 176Q340 184 330 186L276 204Q262 120 300 66Q314 48 328 40Z" fill="#b9b9b9"/>
+<path d="M388 40Q382 34 378 42L374 176Q376 184 386 186L440 204Q454 120 416 66Q402 48 388 40Z" fill="#b9b9b9"/>
+<path d="M351 8V150L342 164M365 8V150L374 164M358 158L350 170M358 158L366 170" />
+<path d="M351 16H365" stroke-width="1.5"/>
+<path d="M351 26H365" stroke-width="1.5"/>
+<path d="M351 36H365" stroke-width="1.5"/>
+<path d="M351 46H365" stroke-width="1.5"/>
+<path d="M351 56H365" stroke-width="1.5"/>
+<path d="M351 66H365" stroke-width="1.5"/>
+<path d="M351 76H365" stroke-width="1.5"/>
+<path d="M351 86H365" stroke-width="1.5"/>
+<path d="M351 96H365" stroke-width="1.5"/>
+<path d="M351 106H365" stroke-width="1.5"/>
+<path d="M351 116H365" stroke-width="1.5"/>
+<path d="M351 126H365" stroke-width="1.5"/>
+<path d="M351 136H365" stroke-width="1.5"/>
+<path d="M351 146H365" stroke-width="1.5"/>
+<path d="M374 160L392 172L408 168M392 172L402 184" stroke="#fff" stroke-width="4"/>
+<path d="M424 92H476" marker-end="url(#a)"/>
+<text x="490" y="99" font-size="20" text-anchor="middle" fill="#111" stroke="none">P</text>
+</svg>

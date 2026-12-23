@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 232" width="450" height="232" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="450" height="232" fill="#fff"/><polyline points="130.0,92.0 124.0,94.5 136.0,99.5 124.0,104.5 136.0,109.5 124.0,114.5 136.0,119.5 124.0,124.5 136.0,129.5 130.0,132.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="195.0,92.0 189.0,94.5 201.0,99.5 189.0,104.5 201.0,109.5 189.0,114.5 201.0,119.5 189.0,124.5 201.0,129.5 195.0,132.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="240.0,45.0 242.5,39.0 247.5,51.0 252.5,39.0 257.5,51.0 262.5,39.0 267.5,51.0 272.5,39.0 277.5,51.0 280.0,45.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="355.0,45.0 357.5,39.0 362.5,51.0 367.5,39.0 372.5,51.0 377.5,39.0 382.5,51.0 387.5,39.0 392.5,51.0 395.0,45.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="225.0,180.0 227.5,174.0 232.5,186.0 237.5,174.0 242.5,186.0 247.5,174.0 252.5,186.0 257.5,174.0 262.5,186.0 265.0,180.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="130.0,92.0 130.0,45.0 240.0,45.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="280.0,45.0 355.0,45.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="395.0,45.0 435.0,45.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="195.0,45.0 195.0,92.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="130.0,132.0 130.0,180.0 225.0,180.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="195.0,132.0 195.0,180.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="265.0,180.0 292.0,180.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="292.0,160.0 292.0,200.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="305.0,169.0 305.0,191.0" fill="none" stroke="#111" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="305.0,180.0 340.0,180.0 340.0,45.0" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="116" y="48" text-anchor="middle" font-size="16">A</text>
+<text x="260" y="27" text-anchor="middle" font-size="16">R<tspan dy="4" font-size="12">4</tspan><tspan dy="-4">&#160;= 3Ω</tspan></text>
+<text x="385" y="27" text-anchor="middle" font-size="16">R<tspan dy="4" font-size="12">5</tspan><tspan dy="-4">&#160;= 4Ω</tspan></text>
+<text x="116" y="118" text-anchor="end" font-size="16">R<tspan dy="4" font-size="12">2</tspan><tspan dy="-4">&#160;= 3Ω</tspan></text>
+<text x="209" y="118" text-anchor="start" font-size="16">R<tspan dy="4" font-size="12">3</tspan><tspan dy="-4">&#160;= 6Ω</tspan></text>
+<text x="236" y="210" text-anchor="middle" font-size="16">R<tspan dy="4" font-size="12">1</tspan><tspan dy="-4">&#160;= 5Ω</tspan></text>
+<text x="278" y="171" text-anchor="middle" font-size="18">+</text>
+<text x="320" y="171" text-anchor="middle" font-size="18">−</text>
+<text x="300" y="218" text-anchor="middle" font-size="16">20V</text></svg>

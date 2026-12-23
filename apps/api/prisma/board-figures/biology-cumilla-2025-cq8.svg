@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker></defs>
+<rect width="720" height="220" fill="#fff" stroke="none"/>
+<path d="M78.0 34.0A58 58 0 0 1 102.5 39.4L96.2 53.0A43 43 0 0 0 78.0 49.0Z" fill="#aaa" stroke-width="1.2"/>
+<path d="M102.5 39.4A58 58 0 0 1 135.1 102.1L120.3 99.5A43 43 0 0 0 96.2 53.0Z" fill="#ccc" stroke-width="1.2"/>
+<path d="M135.1 102.1A58 58 0 0 1 125.5 125.3L113.2 116.7A43 43 0 0 0 120.3 99.5Z" fill="#aaa" stroke-width="1.2"/>
+<path d="M125.5 125.3A58 58 0 0 1 40.7 136.4L50.4 124.9A43 43 0 0 0 113.2 116.7Z" fill="#888" stroke-width="1.2"/>
+<path d="M40.7 136.4A58 58 0 0 1 20.0 92.0L35.0 92.0A43 43 0 0 0 50.4 124.9Z" fill="#ddd" stroke-width="1.2"/>
+<path d="M20.0 92.0A58 58 0 0 1 78.0 34.0L78.0 49.0A43 43 0 0 0 35.0 92.0Z" fill="#888" stroke-width="1.2"/>
+<text x="78" y="206" font-size="24" text-anchor="middle" fill="#111" stroke="none">চিত্র : P প্রক্রিয়া</text>
+<path d="M232 158V92M232 120L214 98M232 112L250 92" stroke-width="4"/>
+<path d="M232 158L218 168M232 158L246 168M232 158V170" stroke-width="2.5"/>
+<path d="M206 104Q184 102 188 82Q174 64 194 52Q198 28 220 34Q236 16 252 34Q276 30 276 54Q292 68 278 84Q278 104 256 102Q244 112 232 102Q218 114 206 104Z" fill="#fff"/>
+<path d="M200 70Q208 60 216 70M232 56Q240 46 250 56M246 82Q254 72 264 82M216 88Q224 80 232 88" />
+<path d="M268 122H292" marker-end="url(#a)"/>
+<path d="M322 108Q306 98 300 116Q300 142 322 144Q344 142 344 116Q338 98 322 108ZM322 108Q322 96 328 90" fill="#fff"/>
+<g transform="translate(324 98) rotate(-10) scale(0.9)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<path d="M350 122H372" marker-end="url(#a)"/>
+<path d="M402 158V78M402 158L390 167M402 158L414 167M402 158V169" stroke-width="2.5"/><g transform="translate(402 124.4) rotate(-25) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(402 124.4) rotate(205) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(402 100.4) rotate(-30) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(402 100.4) rotate(210) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(402 78) rotate(-90) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<text x="306" y="206" font-size="24" text-anchor="middle" fill="#111" stroke="none">চিত্র : Q প্রক্রিয়া</text>
+<path d="M500 158V78M500 158L488 167M500 158L512 167M500 158V169" stroke-width="2.5"/><g transform="translate(500 124.4) rotate(-25) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(500 124.4) rotate(205) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(500 100.4) rotate(-30) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(500 100.4) rotate(210) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(500 78) rotate(-90) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<path d="M530 122H556" marker-end="url(#a)"/>
+<path d="M576 66H598M580 66V98L560 146Q558 152 566 152H608Q616 152 614 146L594 98V66" fill="#fff"/>
+<path d="M568 130H606" />
+<path d="M587 142V104" stroke-width="2.5"/>
+<g transform="translate(587 118) rotate(-40) scale(0.55)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<g transform="translate(587 118) rotate(220) scale(0.55)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<g transform="translate(587 104) rotate(-90) scale(0.55)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<path d="M618 122H642" marker-end="url(#a)"/>
+<path d="M674 158V78M674 158L662 167M674 158L686 167M674 158V169" stroke-width="2.5"/><g transform="translate(674 124.4) rotate(-25) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(674 124.4) rotate(205) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(674 100.4) rotate(-30) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(674 100.4) rotate(210) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g><g transform="translate(674 78) rotate(-90) scale(1)"><path d="M0 0Q10 -12 26 0Q10 12 0 0ZM0 0H20" fill="#fff" stroke-width="1.8"/></g>
+<text x="588" y="206" font-size="24" text-anchor="middle" fill="#111" stroke="none">চিত্র : R প্রক্রিয়া</text>
+</svg>

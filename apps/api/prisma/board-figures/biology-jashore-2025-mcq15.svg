@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 290" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker></defs>
+<rect width="320" height="290" fill="#fff"/>
+<g fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M69 145H115V75H141M115 145V215H141M189 75H225V40H251M225 75V110H251M189 215H225V180H251M225 215V250H251" />
+<circle cx="45" cy="145" r="24" />
+<text x="45" y="151" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+<circle cx="165" cy="75" r="24" />
+<text x="165" y="81" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+<circle cx="165" cy="215" r="24" />
+<text x="165" y="221" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+<circle cx="275" cy="40" r="24" />
+<text x="275" y="46" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+<circle cx="275" cy="110" r="24" />
+<text x="275" y="116" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+<circle cx="275" cy="180" r="24" />
+<text x="275" y="186" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+<circle cx="275" cy="250" r="24" />
+<text x="275" y="256" font-size="17" text-anchor="middle" fill="#1a1a1a" stroke="none">2n</text>
+</g></svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 270" width="450" height="270">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+<rect width="450" height="270" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="70.0,115.0 70.0,60.0" />
+<polyline points="52.0,115.0 88.0,115.0" />
+<polyline points="60.0,126.0 80.0,126.0" />
+<polyline points="70.0,126.0 70.0,190.0 110.0,190.0" />
+<polyline points="70.0,60.0 117.0,60.0 120.8,52.0 128.5,68.0 136.2,52.0 143.8,68.0 151.5,52.0 159.2,68.0 163.0,60.0 210.0,60.0" />
+<polyline points="210.0,60.0 277.0,60.0 280.8,52.0 288.5,68.0 296.2,52.0 303.8,68.0 311.5,52.0 319.2,68.0 323.0,60.0 390.0,60.0" />
+<polyline points="390.0,60.0 390.0,102.0 398.0,105.8 382.0,113.5 398.0,121.2 382.0,128.8 398.0,136.5 382.0,144.2 390.0,148.0 390.0,190.0" />
+<polyline points="390.0,190.0 353.0,190.0 349.2,198.0 341.5,182.0 333.8,198.0 326.2,182.0 318.5,198.0 310.8,182.0 307.0,190.0 270.0,190.0" />
+<polyline points="110.0,190.0 167.0,190.0 170.8,182.0 178.5,198.0 186.2,182.0 193.8,198.0 201.5,182.0 209.2,198.0 213.0,190.0 270.0,190.0" />
+<polyline points="390.0,60.0 345.6,108.1 348.9,116.3 331.9,111.1 338.5,127.6 321.5,122.4 328.1,138.9 311.1,133.7 314.4,141.9 270.0,190.0" />
+<polyline points="110.0,190.0 110.0,222.0" />
+<polyline points="88.0,222.0 132.0,222.0" />
+<polyline points="95.0,230.0 125.0,230.0" />
+<polyline points="101.0,238.0 119.0,238.0" />
+<polyline points="106.0,246.0 114.0,246.0" />
+</g>
+<g fill="#111" font-family="Noto Sans Bengali, Kohinoor Bangla, Bangla Sangam MN, sans-serif">
+<text x="70" y="46" font-size="17" text-anchor="middle" >A</text>
+<text x="210" y="46" font-size="17" text-anchor="middle" >B</text>
+<text x="396" y="46" font-size="17" text-anchor="middle" >C</text>
+<text x="396" y="214" font-size="17" text-anchor="middle" >D</text>
+<text x="270" y="214" font-size="17" text-anchor="middle" >E</text>
+<text x="62" y="214" font-size="17" text-anchor="middle" >F</text>
+<text x="60" y="96" font-size="16" text-anchor="end" >120 V</text>
+<text x="140" y="40" font-size="17" text-anchor="middle" >5 Ω</text>
+<text x="300" y="40" font-size="17" text-anchor="middle" >2 Ω</text>
+<text x="404" y="130" font-size="17" text-anchor="start" >4 Ω</text>
+<text x="330" y="218" font-size="17" text-anchor="middle" >4 Ω</text>
+<text x="190" y="218" font-size="17" text-anchor="middle" >1 Ω</text>
+<text x="304" y="112" font-size="17" text-anchor="end" >8 Ω</text>
+</g>
+</svg>
