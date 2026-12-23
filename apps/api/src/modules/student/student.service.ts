@@ -217,11 +217,17 @@ export class StudentService {
     }
 
     // Fetch user events, mistakes, exam sessions, bookmarks, and lesson notes
-    const [events, mistakes, examSessions, bookmarkRows, noteRows] = await Promise.all([
+    const [events, completions, mistakes, examSessions, bookmarkRows, noteRows] = await Promise.all([
       this.prisma.eventLog?.findMany?.({
         where: { userId },
         orderBy: { timestamp: 'desc' },
         take: 250,
+      }) || Promise.resolve([]),
+      // Asked for separately, so heavy practice never pushes a completed lesson
+      // out of the recent events above.
+      this.prisma.eventLog?.findMany?.({
+        where: { userId, eventType: 'LESSON_COMPLETE' },
+        select: { eventType: true, payload: true },
       }) || Promise.resolve([]),
       this.prisma.revisionMistake?.findMany?.({
         where: { userId, resolved: false },
@@ -265,6 +271,12 @@ export class StudentService {
     ]);
 
     const completedSet = new Set<string>();
+    for (const ev of completions as any[]) {
+      const tId = ev.payload?.topicId;
+      if (ev.eventType === 'LESSON_COMPLETE' && tId && typeof tId === 'string') {
+        completedSet.add(tId);
+      }
+    }
     let lastStudiedTopic: StudentOverviewResponse['lastStudiedTopic'] = null;
     const studyDateSet = new Set<string>();
     const practiceQuestionAttempts: Array<{ questionId: string; isCorrect: boolean }> = [];
@@ -278,8 +290,8 @@ export class StudentService {
       const payload = (ev.payload || {}) as any;
       if (ev.eventType === 'LESSON_OPEN' || ev.eventType === 'LESSON_COMPLETE') {
         const tId = payload.topicId;
+        // Opening a lesson moves "continue learning"; it does not complete it.
         if (tId && typeof tId === 'string') {
-          completedSet.add(tId);
           if (!lastStudiedTopic && topicMap.has(tId)) {
             const meta = topicMap.get(tId)!;
             lastStudiedTopic = {

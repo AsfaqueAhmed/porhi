@@ -230,6 +230,42 @@ describe('StudentService', () => {
       expect(overview.streakDays).toBe(0);
       expect(overview.weakTopics[0].accuracy).toBe(0);
     });
+
+    it('counts a topic as completed only after LESSON_COMPLETE, however old that event is', async () => {
+      const topics = ['top_opened', 'top_done'].map((id, i) => ({
+        id,
+        orderIndex: i + 1,
+        titleBangla: id,
+      }));
+      prisma.subject.findUnique.mockResolvedValue({ id: 'sub_1', code: 'ssc_physics' });
+      prisma.chapter.findMany.mockResolvedValue([
+        { id: 'chap_1', orderIndex: 1, titleBangla: 'ভৌত রাশি ও পরিমাপ', topics },
+      ]);
+      prisma.revisionMistake.findMany.mockResolvedValue([]);
+      prisma.examSession.findMany.mockResolvedValue([]);
+      const events = [
+        ...Array.from({ length: 300 }, (_, i) => ({
+          eventType: 'LESSON_OPEN',
+          payload: { topicId: 'top_opened' },
+          timestamp: new Date(Date.UTC(2026, 5, 1) - i * 60_000),
+        })),
+        {
+          eventType: 'LESSON_COMPLETE',
+          payload: { topicId: 'top_done' },
+          timestamp: new Date(Date.UTC(2026, 0, 1)),
+        },
+      ];
+      prisma.eventLog.findMany.mockImplementation(async (args: any) =>
+        events
+          .filter((e) => !args?.where?.eventType || e.eventType === args.where.eventType)
+          .slice(0, args?.take),
+      );
+
+      const overview = await studentService.getOverview('sub_1', 'user-1');
+
+      expect(overview.completedTopicIds).toEqual(['top_done']);
+      expect(overview.lastStudiedTopic?.topicId).toBe('top_opened');
+    });
   });
 
   describe('markLessonComplete & resolveMistake', () => {
