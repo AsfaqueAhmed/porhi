@@ -12,6 +12,12 @@ export 'package:porhi/core/theme/porhi_palette.dart';
 /// colour, `slate` the neutrals, and `emerald`, `rose` and `amber` mean correct,
 /// wrong and warning.
 class PorhiTheme {
+  /// Keeps a label that wraps at a large text size clear of the border.
+  static const EdgeInsets _buttonPadding = EdgeInsets.symmetric(
+    horizontal: 18,
+    vertical: 10,
+  );
+
   /// Set by the app when the student changes colour or light/dark mode.
   static PorhiPalette palette = PorhiPalette.of(
     PorhiColorTheme.evergreen,
@@ -368,6 +374,7 @@ class PorhiTheme {
           backgroundColor: indigo600,
           foregroundColor: onBrand,
           minimumSize: const Size(0, 50),
+          padding: _buttonPadding,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -384,6 +391,7 @@ class PorhiTheme {
           backgroundColor: indigo600,
           foregroundColor: onBrand,
           minimumSize: const Size(0, 50),
+          padding: _buttonPadding,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -398,6 +406,7 @@ class PorhiTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: slate900,
           minimumSize: const Size(0, 50),
+          padding: _buttonPadding,
           side: BorderSide(color: slate200, width: 1.2),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),

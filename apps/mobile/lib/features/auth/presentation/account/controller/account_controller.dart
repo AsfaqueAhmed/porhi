@@ -15,6 +15,9 @@ class AccountController extends GetxController {
   final SetLanguageUseCase _setLanguageUseCase;
   final ClearOfflineDataUseCase _clearOfflineDataUseCase;
 
+  /// Lets the shell redraw its navigation bar in the new language.
+  final VoidCallback? _onLanguageChanged;
+
   AccountController({
     required this._getMeUseCase,
     required this._updateProfileUseCase,
@@ -23,6 +26,7 @@ class AccountController extends GetxController {
     required this._getLanguageUseCase,
     required this._setLanguageUseCase,
     required this._clearOfflineDataUseCase,
+    this._onLanguageChanged,
   });
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -131,7 +135,7 @@ class AccountController extends GetxController {
   Future<void> setLanguage(AppLanguage next) async {
     language.value = next;
     await _setLanguageUseCase(next.code);
-    if (isClosed) return;
+    _onLanguageChanged?.call();
   }
 
   String? validateFullName(String? value) {

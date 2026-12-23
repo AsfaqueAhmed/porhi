@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
@@ -152,7 +154,7 @@ class DailyGoalSelectorChips extends StatelessWidget {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 160),
                   width: itemWidth,
-                  height: 60,
+                  height: max(60, MediaQuery.textScalerOf(context).scale(60)),
                   decoration: BoxDecoration(
                     color: isSelected
                         ? PorhiTheme.selectedSurface
@@ -168,28 +170,31 @@ class DailyGoalSelectorChips extends StatelessWidget {
                   child: Stack(
                     children: <Widget>[
                       Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Text(
-                              value,
-                              style: TextStyle(
-                                color: PorhiTheme.slate900,
-                                fontSize: 17,
-                                height: 1,
-                                fontWeight: FontWeight.w900,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                value,
+                                style: TextStyle(
+                                  color: PorhiTheme.slate900,
+                                  fontSize: 17,
+                                  height: 1,
+                                  fontWeight: FontWeight.w900,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              AppStrings.tr('মিনিট', 'MIN / DAY', language),
-                              style: TextStyle(
-                                color: PorhiTheme.slate600,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
+                              const SizedBox(height: 4),
+                              Text(
+                                AppStrings.tr('মিনিট', 'MIN / DAY', language),
+                                style: TextStyle(
+                                  color: PorhiTheme.slate600,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       if (isSelected)

@@ -5,6 +5,7 @@ import 'package:porhi/core/theme/app_theme_controller.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
 import 'package:porhi/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:porhi/features/auth/presentation/account/controller/account_controller.dart';
+import 'package:porhi/features/auth/presentation/widgets/text_size_picker.dart';
 import 'package:porhi/features/auth/presentation/widgets/track_selector.dart';
 
 class AccountView extends GetView<AccountController> {
@@ -143,48 +144,44 @@ class AccountView extends GetView<AccountController> {
                     step: '03',
                     title: AppStrings.tr('অ্যাপ সেটিংস', 'APP SETTINGS', lang),
                     subtitle: AppStrings.tr(
-                      'ভাষা ও ডিভাইসে রাখা পড়ার তথ্য',
-                      'Language and offline study data',
+                      'ভাষা, লেখার আকার, থিম ও অফলাইন তথ্য',
+                      'Language, text size, theme and offline data',
                       lang,
                     ),
                   ),
                   const SizedBox(height: 10),
                   _SettingsSurface(
                     children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: _FieldLabel(
-                              icon: Icons.translate_rounded,
-                              title: AppStrings.t('common.language', lang),
+                      _FieldLabel(
+                        icon: Icons.translate_rounded,
+                        title: AppStrings.t('common.language', lang),
+                      ),
+                      const SizedBox(height: 10),
+                      SegmentedButton<AppLanguage>(
+                        segments: const <ButtonSegment<AppLanguage>>[
+                          ButtonSegment<AppLanguage>(
+                            value: AppLanguage.bn,
+                            label: Text(
+                              'বাংলা',
+                              key: Key('language_toggle_bn'),
                             ),
                           ),
-                          SegmentedButton<AppLanguage>(
-                            segments: const <ButtonSegment<AppLanguage>>[
-                              ButtonSegment<AppLanguage>(
-                                value: AppLanguage.bn,
-                                label: Text(
-                                  'বাংলা',
-                                  key: Key('language_toggle_bn'),
-                                ),
-                              ),
-                              ButtonSegment<AppLanguage>(
-                                value: AppLanguage.en,
-                                label: Text(
-                                  'EN',
-                                  key: Key('language_toggle_en'),
-                                ),
-                              ),
-                            ],
-                            selected: <AppLanguage>{lang},
-                            onSelectionChanged: (selection) {
-                              if (selection.isNotEmpty) {
-                                controller.setLanguage(selection.first);
-                              }
-                            },
+                          ButtonSegment<AppLanguage>(
+                            value: AppLanguage.en,
+                            label: Text('EN', key: Key('language_toggle_en')),
                           ),
                         ],
+                        selected: <AppLanguage>{lang},
+                        onSelectionChanged: (selection) {
+                          if (selection.isNotEmpty) {
+                            controller.setLanguage(selection.first);
+                          }
+                        },
                       ),
+                      const SizedBox(height: 14),
+                      const Divider(height: 1),
+                      const SizedBox(height: 12),
+                      TextSizePicker(language: lang),
                       const SizedBox(height: 14),
                       const Divider(height: 1),
                       const SizedBox(height: 12),

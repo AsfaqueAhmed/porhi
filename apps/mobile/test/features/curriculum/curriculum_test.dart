@@ -772,6 +772,80 @@ void main() {
     );
 
     testWidgets(
+      'chapter index header keeps equal buttons and one filter row at every text size',
+      (tester) async {
+        final chapters = ChapterListModel.fromJson(<String, dynamic>{
+          'json': _sampleChaptersJson(),
+        }).toEntities();
+        when(() => mockCurriculumRepo.getChapters('sub_ssc_physics'))
+            .thenAnswer((_) async => Right(chapters));
+        registerTestDeps();
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        var scale = 1.0;
+        late StateSetter rebuild;
+        await tester.pumpWidget(
+          GetMaterialApp(
+            theme: PorhiTheme.light,
+            builder: (context, child) => StatefulBuilder(
+              builder: (context, setState) {
+                rebuild = setState;
+                return MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    textScaler: TextScaler.linear(scale),
+                  ),
+                  child: child!,
+                );
+              },
+            ),
+            initialRoute: AppRoutes.chaptersForSubject('sub_ssc_physics'),
+            getPages: <GetPage<dynamic>>[
+              GetPage<dynamic>(
+                name: AppRoutes.chapters,
+                page: () => const ChapterIndexView(),
+                binding: CurriculumBinding(),
+              ),
+            ],
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('গতি (Motion)'));
+        await tester.pumpAndSettle();
+
+        Rect rectOf(String key) => tester.getRect(find.byKey(Key(key)));
+        for (final language in AppLanguage.values) {
+          Get.find<ChapterIndexController>().language.value = language;
+          for (final width in <double>[320, 400]) {
+            tester.view.physicalSize = Size(width, 1400);
+            for (final factor in <double>[1, 1.15, 1.3, 1.5]) {
+              rebuild(() => scale = factor);
+              await tester.pumpAndSettle();
+              final reason = '$language $width x$factor';
+              expect(tester.takeException(), isNull, reason: reason);
+              expect(
+                rectOf('board_archive_btn').width,
+                rectOf('full_subject_exam_btn').width,
+                reason: reason,
+              );
+              expect(
+                rectOf('chapter_exam_btn_chap_ssc_phy_2').height,
+                rectOf('chapter_practice_btn_chap_ssc_phy_2').height,
+                reason: reason,
+              );
+              expect(
+                rectOf('topic_filter_bookmarked').top,
+                rectOf('topic_filter_all').top,
+                reason: reason,
+              );
+            }
+          }
+        }
+      },
+    );
+
+    testWidgets(
       'ChapterIndexView supports topic filter pills, offline pack download/delete, and error retry UI on null message',
       (tester) async {
         final chapters = ChapterListModel.fromJson(<String, dynamic>{

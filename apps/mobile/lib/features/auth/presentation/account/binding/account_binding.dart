@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
 import 'package:porhi/features/auth/presentation/account/controller/account_controller.dart';
@@ -8,7 +9,7 @@ class AccountBinding extends Bindings {
     registerDependencies();
   }
 
-  static void registerDependencies() {
+  static void registerDependencies({VoidCallback? onLanguageChanged}) {
     if (Get.isRegistered<AccountController>()) return;
     Get.lazyPut<AccountController>(
       () => AccountController(
@@ -19,6 +20,7 @@ class AccountBinding extends Bindings {
         getLanguageUseCase: Get.find<GetLanguageUseCase>(),
         setLanguageUseCase: Get.find<SetLanguageUseCase>(),
         clearOfflineDataUseCase: Get.find<ClearOfflineDataUseCase>(),
+        onLanguageChanged: onLanguageChanged,
       ),
     );
   }

@@ -108,7 +108,13 @@ class MainShellBinding extends Bindings {
       },
     );
     ProgressBinding.registerDependencies();
-    AccountBinding.registerDependencies();
+    AccountBinding.registerDependencies(
+      onLanguageChanged: () {
+        if (Get.isRegistered<MainShellController>()) {
+          Get.find<MainShellController>().refreshPreferences();
+        }
+      },
+    );
 
     for (final binding in tabBindings) {
       binding.dependencies();

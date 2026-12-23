@@ -498,177 +498,168 @@ class _CurriculumHeaderCard extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text(
-              AppStrings.tr(
-                'অধ্যায় ও টপিক সিলেবাস',
-                'Chapter & Topic Syllabus',
-                language,
-              ),
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
-                color: PorhiTheme.slate900,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: PorhiTheme.indigo50,
-                borderRadius: BorderRadius.circular(12),
-              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
-                      Flexible(
+                      Expanded(
                         child: Text(
                           AppStrings.tr(
-                            'সামগ্রিক অগ্রগতি',
-                            'Overall Progress',
+                            'অধ্যায় ও টপিক সিলেবাস',
+                            'Chapter & Topic Syllabus',
                             language,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: PorhiTheme.indigo700,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: PorhiTheme.slate900,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 12),
                       Text(
-                        '$completedStr/$totalStr ($pctStr%)',
+                        '$pctStr%',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 18,
                           fontWeight: FontWeight.w800,
-                          color: PorhiTheme.indigo700,
+                          color: PorhiTheme.indigo600,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(999),
                     child: LinearProgressIndicator(
                       value: (progressPercent / 100).clamp(0.0, 1.0),
-                      minHeight: 6,
-                      backgroundColor: PorhiTheme.surface,
+                      minHeight: 8,
+                      backgroundColor: PorhiTheme.indigo50,
                       valueColor: AlwaysStoppedAnimation<Color>(
                         PorhiTheme.indigo600,
                       ),
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  Text(
+                    AppStrings.tr(
+                      '$totalStrটি টপিকের মধ্যে $completedStrটি শেষ',
+                      '$completedStr of $totalStr topics completed',
+                      language,
+                    ),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: PorhiTheme.slate600,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _HeaderActions(
+                    first: FilledButton(
+                      key: const Key('full_subject_exam_btn'),
+                      onPressed: onOpenSubjectExam,
+                      style: FilledButton.styleFrom(
+                        padding: _HeaderActions.buttonPadding,
+                        backgroundColor: PorhiTheme.inkPanel,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: _HeaderActionLabel(
+                        icon: Icons.emoji_events_rounded,
+                        iconColor: const Color(0xFFFBBF24),
+                        label: AppStrings.tr(
+                          'পূর্ণ বিষয় মডেল টেস্ট',
+                          'Full Subject Model Test',
+                          language,
+                        ),
+                      ),
+                    ),
+                    second: OutlinedButton(
+                      key: const Key('board_archive_btn'),
+                      onPressed: onOpenBoardArchive,
+                      style: OutlinedButton.styleFrom(
+                        padding: _HeaderActions.buttonPadding,
+                        backgroundColor: PorhiTheme.indigo50,
+                        foregroundColor: PorhiTheme.indigo600,
+                        side: BorderSide(color: PorhiTheme.indigo200),
+                      ),
+                      child: _HeaderActionLabel(
+                        icon: Icons.account_balance_outlined,
+                        label: AppStrings.tr(
+                          'বোর্ড প্রশ্ন ব্যাংক',
+                          'Board Archive',
+                          language,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    key: const Key('chapter_search_input'),
+                    controller: searchController,
+                    onChanged: onSearchChanged,
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      hintText: AppStrings.tr(
+                        'অধ্যায় বা টপিক খুঁজুন...',
+                        'Search chapters or topics...',
+                        language,
+                      ),
+                      suffixIcon: searchQuery.isEmpty
+                          ? null
+                          : IconButton(
+                              icon: const Icon(Icons.clear_rounded, size: 18),
+                              onPressed: onClearSearch,
+                            ),
+                    ),
+                  ),
                 ],
               ),
             ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                FilledButton.icon(
-                  key: const Key('full_subject_exam_btn'),
-                  onPressed: onOpenSubjectExam,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: PorhiTheme.inkPanel,
-                    foregroundColor: Colors.white,
+            const SizedBox(height: 8),
+            // One row that scrolls to the card's edge, so the filters never
+            // take a second line.
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: <Widget>[
+                  _TopicFilterChip(
+                    chipKey: const Key('topic_filter_all'),
+                    label: AppStrings.tr('সব টপিক', 'All Topics', language),
+                    selected: filterMode == TopicFilterMode.all,
+                    onTap: () => onSelectFilter(TopicFilterMode.all),
                   ),
-                  icon: const Icon(
-                    Icons.emoji_events_rounded,
-                    size: 16,
-                    color: Color(0xFFFBBF24),
+                  const SizedBox(width: 8),
+                  _TopicFilterChip(
+                    chipKey: const Key('topic_filter_incomplete'),
+                    label: AppStrings.tr('অসম্পন্ন', 'Incomplete', language),
+                    selected: filterMode == TopicFilterMode.incomplete,
+                    onTap: () => onSelectFilter(TopicFilterMode.incomplete),
                   ),
-                  label: Text(
-                    AppStrings.tr(
-                      'পূর্ণ বিষয় মডেল টেস্ট',
-                      'Full Subject Model Test',
-                      language,
-                    ),
-                    style: const TextStyle(fontSize: 12),
+                  const SizedBox(width: 8),
+                  _TopicFilterChip(
+                    chipKey: const Key('topic_filter_lab'),
+                    icon: Icons.science_outlined,
+                    label: AppStrings.tr('ল্যাব', 'Labs', language),
+                    selected: filterMode == TopicFilterMode.lab,
+                    onTap: () => onSelectFilter(TopicFilterMode.lab),
                   ),
-                ),
-                OutlinedButton.icon(
-                  key: const Key('board_archive_btn'),
-                  onPressed: onOpenBoardArchive,
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: PorhiTheme.indigo50,
-                    foregroundColor: PorhiTheme.indigo600,
-                    side: BorderSide(color: PorhiTheme.indigo200),
+                  const SizedBox(width: 8),
+                  _TopicFilterChip(
+                    chipKey: const Key('topic_filter_bookmarked'),
+                    icon: Icons.bookmark_outline_rounded,
+                    label: AppStrings.tr('বুকমার্ক', 'Bookmarked', language),
+                    selected: filterMode == TopicFilterMode.bookmarked,
+                    onTap: () => onSelectFilter(TopicFilterMode.bookmarked),
                   ),
-                  icon: const Icon(Icons.account_balance_outlined, size: 16),
-                  label: Text(
-                    AppStrings.tr(
-                      'বোর্ড প্রশ্ন ব্যাংক',
-                      'Board Archive',
-                      language,
-                    ),
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('chapter_search_input'),
-              controller: searchController,
-              onChanged: onSearchChanged,
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search_rounded),
-                hintText: AppStrings.tr(
-                  'অধ্যায় বা টপিক খুঁজুন...',
-                  'Search chapters or topics...',
-                  language,
-                ),
-                suffixIcon: searchQuery.isEmpty
-                    ? null
-                    : IconButton(
-                        icon: const Icon(Icons.clear_rounded, size: 18),
-                        onPressed: onClearSearch,
-                      ),
+                ],
               ),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                _TopicFilterChip(
-                  chipKey: const Key('topic_filter_all'),
-                  label: AppStrings.tr('সব টপিক', 'All Topics', language),
-                  selected: filterMode == TopicFilterMode.all,
-                  onTap: () => onSelectFilter(TopicFilterMode.all),
-                ),
-                _TopicFilterChip(
-                  chipKey: const Key('topic_filter_lab'),
-                  label: AppStrings.tr(
-                    '⚡ ইন্টারেক্টিভ ল্যাব',
-                    '⚡ Interactive Lab',
-                    language,
-                  ),
-                  selected: filterMode == TopicFilterMode.lab,
-                  onTap: () => onSelectFilter(TopicFilterMode.lab),
-                ),
-                _TopicFilterChip(
-                  chipKey: const Key('topic_filter_incomplete'),
-                  label: AppStrings.tr('অসম্পন্ন', 'Incomplete', language),
-                  selected: filterMode == TopicFilterMode.incomplete,
-                  onTap: () => onSelectFilter(TopicFilterMode.incomplete),
-                ),
-                _TopicFilterChip(
-                  chipKey: const Key('topic_filter_bookmarked'),
-                  label: AppStrings.tr('বুকমার্ক করা', 'Bookmarked', language),
-                  selected: filterMode == TopicFilterMode.bookmarked,
-                  onTap: () => onSelectFilter(TopicFilterMode.bookmarked),
-                ),
-              ],
             ),
           ],
         ),
@@ -677,9 +668,82 @@ class _CurriculumHeaderCard extends StatelessWidget {
   }
 }
 
+/// Two buttons of the same size: side by side, or one above the other when the
+/// phone is narrow or the text is large.
+class _HeaderActions extends StatelessWidget {
+  static const EdgeInsets buttonPadding = EdgeInsets.symmetric(
+    horizontal: 10,
+    vertical: 10,
+  );
+
+  final Widget first;
+  final Widget second;
+
+  const _HeaderActions({required this.first, required this.second});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        if (constraints.maxWidth / textScale < 270) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[first, const SizedBox(height: 8), second],
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Expanded(child: first),
+              const SizedBox(width: 10),
+              Expanded(child: second),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _HeaderActionLabel extends StatelessWidget {
+  final IconData icon;
+  final Color? iconColor;
+  final String label;
+
+  const _HeaderActionLabel({
+    required this.icon,
+    required this.label,
+    this.iconColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Icon(icon, size: 20, color: iconColor),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 13,
+              height: 1.3,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _TopicFilterChip extends StatelessWidget {
   final Key chipKey;
   final String label;
+  final IconData? icon;
   final bool selected;
   final VoidCallback onTap;
 
@@ -688,21 +752,28 @@ class _TopicFilterChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
+    final color = selected ? PorhiTheme.onBrand : PorhiTheme.slate700;
     return ChoiceChip(
       key: chipKey,
+      avatar: icon == null ? null : Icon(icon, size: 16, color: color),
+      labelPadding: icon == null
+          ? null
+          : const EdgeInsets.only(left: 2, right: 6),
       label: Text(label),
       selected: selected,
+      // The fill already shows the choice; a tick would change the width.
+      showCheckmark: false,
       selectedColor: PorhiTheme.indigo600,
-      checkmarkColor: PorhiTheme.onBrand,
       backgroundColor: PorhiTheme.surface,
       labelStyle: TextStyle(
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: FontWeight.w700,
-        color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
+        color: color,
       ),
       onSelected: (_) => onTap(),
     );

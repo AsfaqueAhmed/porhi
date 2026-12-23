@@ -337,15 +337,17 @@ class _ModeTabButton extends StatelessWidget {
                 ]
               : null,
         ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.w700,
-            color: selected ? PorhiTheme.indigo700 : PorhiTheme.slate600,
+        // Both names stay whole at large text sizes.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: selected ? PorhiTheme.indigo700 : PorhiTheme.slate600,
+            ),
           ),
         ),
       ),

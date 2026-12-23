@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:porhi/core/i18n/app_strings.dart';
+import 'package:porhi/core/theme/porhi_text_scale.dart';
 import 'package:porhi/core/theme/porhi_theme_scope.dart';
 import 'package:porhi/routes/app_pages.dart';
 import 'package:porhi/routes/app_routes.dart';
@@ -25,6 +26,8 @@ class PorhiApp extends StatelessWidget {
         initialBinding: initialBinding,
         getPages: AppPages.routes,
         debugShowCheckedModeBanner: false,
+        builder: (context, child) =>
+            PorhiTextScale(child: child ?? const SizedBox.shrink()),
       ),
     );
   }

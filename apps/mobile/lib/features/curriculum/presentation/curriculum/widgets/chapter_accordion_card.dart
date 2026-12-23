@@ -138,7 +138,7 @@ class ChapterAccordionCard extends StatelessWidget {
                             const SizedBox(height: 6),
                             Text(
                               chapter.titleBangla,
-                              maxLines: 2,
+                              maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 15.5,
@@ -171,64 +171,67 @@ class ChapterAccordionCard extends StatelessWidget {
                   ),
                   if (!isCollapsed) ...<Widget>[
                     const SizedBox(height: 12),
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: _ChapterActionButton(
-                            key: Key('offline_pack_btn_${chapter.id}'),
-                            icon: isDownloaded
-                                ? Icons.download_done_rounded
-                                : Icons.download_rounded,
-                            label: isDownloading
-                                ? AppStrings.tr(
-                                    'ডাউনলোড হচ্ছে',
-                                    'Saving offline',
-                                    language,
-                                  )
-                                : isDownloaded
-                                ? AppStrings.tr(
-                                    'অফলাইন সংরক্ষিত',
-                                    'Saved offline',
-                                    language,
-                                  )
-                                : AppStrings.tr(
-                                    'অফলাইনে রাখুন',
-                                    'Save offline',
-                                    language,
-                                  ),
-                            selected: isDownloaded,
-                            isLoading: isDownloading,
-                            onTap: isDownloading ? null : onToggleOfflinePack,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _ChapterActionButton(
-                            key: Key('chapter_practice_btn_${chapter.id}'),
-                            icon: Icons.quiz_outlined,
-                            label: AppStrings.tr(
-                              'MCQ প্র্যাকটিস',
-                              'MCQ practice',
-                              language,
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Expanded(
+                            child: _ChapterActionButton(
+                              key: Key('offline_pack_btn_${chapter.id}'),
+                              icon: isDownloaded
+                                  ? Icons.download_done_rounded
+                                  : Icons.download_rounded,
+                              label: isDownloading
+                                  ? AppStrings.tr(
+                                      'ডাউনলোড হচ্ছে',
+                                      'Saving offline',
+                                      language,
+                                    )
+                                  : isDownloaded
+                                  ? AppStrings.tr(
+                                      'অফলাইন সংরক্ষিত',
+                                      'Saved offline',
+                                      language,
+                                    )
+                                  : AppStrings.tr(
+                                      'অফলাইনে রাখুন',
+                                      'Save offline',
+                                      language,
+                                    ),
+                              selected: isDownloaded,
+                              isLoading: isDownloading,
+                              onTap: isDownloading ? null : onToggleOfflinePack,
                             ),
-                            onTap: onPracticeTap,
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: _ChapterActionButton(
-                            key: Key('chapter_exam_btn_${chapter.id}'),
-                            icon: Icons.fact_check_outlined,
-                            label: AppStrings.tr(
-                              'মডেল টেস্ট',
-                              'Model test',
-                              language,
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _ChapterActionButton(
+                              key: Key('chapter_practice_btn_${chapter.id}'),
+                              icon: Icons.quiz_outlined,
+                              label: AppStrings.tr(
+                                'MCQ প্র্যাকটিস',
+                                'MCQ practice',
+                                language,
+                              ),
+                              onTap: onPracticeTap,
                             ),
-                            prominent: true,
-                            onTap: onExamTap,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _ChapterActionButton(
+                              key: Key('chapter_exam_btn_${chapter.id}'),
+                              icon: Icons.fact_check_outlined,
+                              label: AppStrings.tr(
+                                'মডেল টেস্ট',
+                                'Model test',
+                                language,
+                              ),
+                              prominent: true,
+                              onTap: onExamTap,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ],
@@ -400,7 +403,7 @@ class _TopicRowTile extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     topic.titleBangla,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13.5,

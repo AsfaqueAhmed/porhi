@@ -61,4 +61,23 @@ void main() {
     await controller.selectMode(ThemeMode.light);
     expect(controller.paletteFor(Brightness.dark).isDark, isFalse);
   });
+
+  test('remembers text size and falls back to normal', () async {
+    final controller = await start({'porhi_text_size': 'gigantic'});
+    expect(controller.textSize.value, PorhiTextSize.normal);
+    await controller.selectTextSize(PorhiTextSize.larger);
+
+    final restored = AppThemeController()..onInit();
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    expect(restored.textSize.value, PorhiTextSize.larger);
+  });
+
+  test('text size adds to the phone setting without shrinking it', () {
+    double scale(PorhiTextSize size, double phone) =>
+        size.applyTo(TextScaler.linear(phone)).scale(10) / 10;
+    expect(scale(PorhiTextSize.normal, 1.2), closeTo(1.2, 0.001));
+    expect(scale(PorhiTextSize.large, 1), closeTo(1.15, 0.001));
+    expect(scale(PorhiTextSize.largest, 1.3), closeTo(1.6, 0.001));
+    expect(scale(PorhiTextSize.large, 2), closeTo(2, 0.001));
+  });
 }

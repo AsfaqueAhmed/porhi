@@ -192,16 +192,24 @@ class _FloatingNavItem extends StatelessWidget {
                       : Colors.white.withValues(alpha: 0.78),
                 ),
                 const SizedBox(height: 3),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: selected
-                        ? PorhiTheme.selectedForeground
-                        : Colors.white.withValues(alpha: 0.78),
-                    fontSize: 12,
-                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                // Five labels share one row, so they grow only while they fit.
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.15,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: selected
+                            ? PorhiTheme.selectedForeground
+                            : Colors.white.withValues(alpha: 0.78),
+                        fontSize: 12,
+                        fontWeight: selected
+                            ? FontWeight.w800
+                            : FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],
