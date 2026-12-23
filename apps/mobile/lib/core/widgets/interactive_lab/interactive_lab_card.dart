@@ -218,6 +218,11 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
   WebViewController? _controller;
   final ValueNotifier<int> _reloadTickNotifier = ValueNotifier<int>(0);
   final ValueNotifier<bool> _isLoadingNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _crashedNotifier = ValueNotifier<bool>(false);
+  bool _autoReloadUsed = false;
+
+  /// Address of the page now on screen, without its #fragment.
+  Uri? _shownPage;
   bool _isFullscreenOpen = false;
   bool _disposed = false;
 
@@ -248,6 +253,7 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
         if (_controller == null) {
           _initWebViewController();
         } else {
+          _resetCrashRecovery();
           unawaited(_loadIntoController(_controller!, _resolved));
         }
       }
@@ -276,13 +282,18 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
             if (!mounted || _disposed) return;
             _isLoadingNotifier.value = true;
           },
-          onPageFinished: (_) {
+          onPageFinished: (url) {
             if (!mounted || _disposed) return;
+            _shownPage = Uri.tryParse(url)?.removeFragment();
             _isLoadingNotifier.value = false;
           },
-          onWebResourceError: (_) {
+          onWebResourceError: (error) {
             if (!mounted || _disposed) return;
             _isLoadingNotifier.value = false;
+            if (error.errorType ==
+                WebResourceErrorType.webContentProcessTerminated) {
+              _recoverFromCrash();
+            }
           },
         ),
       );
@@ -302,7 +313,12 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
       } else if (resolved.isLocalFile) {
         await controller.loadFile(resolved.source);
       } else {
-        await controller.loadRequest(Uri.parse(resolved.source));
+        final uri = Uri.parse(resolved.source);
+        final alreadyShown = _shownPage == uri.removeFragment();
+        await controller.loadRequest(uri);
+        // With a #tab in the address, loading the page already on screen only
+        // switches tabs and never reports "finished", so reload explicitly.
+        if (alreadyShown && uri.hasFragment) await controller.reload();
       }
     } catch (_) {
       if (!mounted || _disposed) return;
@@ -310,7 +326,27 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
     }
   }
 
+  /// iOS can kill a web page (low memory, WebKit crash), leaving it blank.
+  /// Reload once; if it dies again, let the student decide so we never loop.
+  void _recoverFromCrash() {
+    final controller = _controller;
+    if (controller == null) return;
+    _shownPage = null;
+    if (_autoReloadUsed) {
+      _crashedNotifier.value = true;
+      return;
+    }
+    _autoReloadUsed = true;
+    unawaited(_loadIntoController(controller, _resolved));
+  }
+
+  void _resetCrashRecovery() {
+    _autoReloadUsed = false;
+    _crashedNotifier.value = false;
+  }
+
   void _reload() {
+    _resetCrashRecovery();
     widget.onReloadCallback?.call();
     _reloadTickNotifier.value = _reloadTickNotifier.value + 1;
     if (_controller != null) {
@@ -360,7 +396,11 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
     ResolvedLabSource resolved,
   ) {
     return ListenableBuilder(
-      listenable: Listenable.merge([_reloadTickNotifier, _isLoadingNotifier]),
+      listenable: Listenable.merge([
+        _reloadTickNotifier,
+        _isLoadingNotifier,
+        _crashedNotifier,
+      ]),
       builder: (context, _) {
         if (widget.webViewBuilder != null) {
           return KeyedSubtree(
@@ -376,6 +416,10 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
 
         if (_controller == null) {
           return const SizedBox.shrink();
+        }
+
+        if (_crashedNotifier.value) {
+          return _LabCrashedMessage(onRetry: _reload);
         }
 
         return Stack(
@@ -406,6 +450,7 @@ class _InteractiveLabWebViewState extends State<InteractiveLabWebView> {
     }
     _reloadTickNotifier.dispose();
     _isLoadingNotifier.dispose();
+    _crashedNotifier.dispose();
     super.dispose();
   }
 
@@ -505,6 +550,41 @@ class InteractiveLabCard extends InteractiveLabWebView {
     super.onCloseCallback,
     super.fullScreen,
   });
+}
+
+class _LabCrashedMessage extends StatelessWidget {
+  final VoidCallback onRetry;
+
+  const _LabCrashedMessage({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'ল্যাবটি হঠাৎ বন্ধ হয়ে গেছে।',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                color: PorhiTheme.slate700,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: const Text('আবার চেষ্টা করো'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _LabTopBar extends StatelessWidget {
