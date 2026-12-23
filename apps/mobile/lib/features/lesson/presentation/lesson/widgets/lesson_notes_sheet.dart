@@ -147,7 +147,7 @@ class _LessonNotesSheetState extends State<LessonNotesSheet> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: PorhiTheme.slate600,
                             ),
                           ),

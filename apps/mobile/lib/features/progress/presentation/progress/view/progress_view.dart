@@ -49,7 +49,7 @@ class ProgressView extends GetView<ProgressController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.amber800,
                     ),
@@ -285,7 +285,7 @@ class _KpiSummaryGrid extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: PorhiTheme.slate600,
                         ),
@@ -421,7 +421,7 @@ class _ScoreTrendCard extends StatelessWidget {
                             return Text(
                               '${AppStrings.formatNumber(value.toInt(), lang)}%',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 color: PorhiTheme.slate600,
                               ),
                             );
@@ -443,7 +443,7 @@ class _ScoreTrendCard extends StatelessWidget {
                               child: Text(
                                 AppStrings.formatNumber(idx + 1, lang),
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   color: PorhiTheme.slate600,
                                 ),
                               ),
@@ -621,7 +621,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                                   Text(
                                     mistake.topicTitle,
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       color: PorhiTheme.slate600,
                                     ),
                                   ),
@@ -735,7 +735,7 @@ class _BookmarksAndNotesCard extends StatelessWidget {
                               bookmark.subtitleBangla!,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 11),
+                              style: const TextStyle(fontSize: 12),
                             )
                           : null,
                       trailing: const Icon(
@@ -883,7 +883,7 @@ class _ReportStatusBadge extends StatelessWidget {
       ),
       child: Text(
         normalized,
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: fg),
+        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fg),
       ),
     );
   }

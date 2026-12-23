@@ -389,7 +389,7 @@ class _CqRubricCardState extends State<CqRubricCard> {
             ),
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 11.5,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: PorhiTheme.amber800,
             ),
@@ -471,7 +471,7 @@ class _CqRubricCardState extends State<CqRubricCard> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: PorhiTheme.slate700,
             ),

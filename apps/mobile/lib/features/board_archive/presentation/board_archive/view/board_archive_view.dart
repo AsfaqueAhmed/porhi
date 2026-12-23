@@ -219,7 +219,7 @@ class _BoardFilterPanel extends StatelessWidget {
                           lang,
                         ),
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.indigo600,
                         ),
@@ -428,7 +428,7 @@ class _BoardFilterPanel extends StatelessWidget {
                   label: Text(
                     AppStrings.tr('শুধু ভেরিফায়েড', 'Verified Only', lang),
                     style: const TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -479,7 +479,7 @@ class _FilterPill extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 11.5,
+            fontSize: 12,
             fontWeight: FontWeight.w700,
             color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
           ),
@@ -601,7 +601,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
                                     child: Text(
                                       boardText,
                                       style: TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.w800,
                                         color: q.isVerifiedBoard
                                             ? PorhiTheme.emerald600
@@ -673,7 +673,7 @@ class _BoardQuestionCardState extends State<_BoardQuestionCard> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: PorhiTheme.slate600,
                 ),
@@ -909,7 +909,7 @@ class _SmallBadge extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 10.5,
+          fontSize: 12,
           fontWeight: FontWeight.w800,
           color: fg,
         ),

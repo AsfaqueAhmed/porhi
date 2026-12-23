@@ -291,7 +291,7 @@ class _QuickSearchBody extends StatelessWidget {
                           child: Text(
                             AppStrings.tr('ল্যাব', 'Lab', lang),
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: PorhiTheme.indigo700,
                             ),

@@ -433,7 +433,7 @@ class _DialogStatPill extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 11.5,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: textColor,
             ),
@@ -525,7 +525,7 @@ class _RunnerProgressHeader extends StatelessWidget {
                       child: Text(
                         AppStrings.t('common.offline', lang),
                         style: TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: PorhiTheme.amber800,
                         ),
@@ -689,7 +689,7 @@ class _ExamQuestionCard extends StatelessWidget {
                                     ? AppStrings.tr('ফ্ল্যাগড', 'Flagged', lang)
                                     : AppStrings.tr('রিভিউ ফ্ল্যাগ', 'Flag', lang),
                                 style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: isFlagged
                                       ? PorhiTheme.amber600

@@ -47,9 +47,8 @@ class FeatureIntroCard extends StatelessWidget {
                   eyebrow.toUpperCase(),
                   style: const TextStyle(
                     color: PorhiTheme.onHeroMuted,
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 1.05,
                   ),
                 ),
                 const SizedBox(height: 4),

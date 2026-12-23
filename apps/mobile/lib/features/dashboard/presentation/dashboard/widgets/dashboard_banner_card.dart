@@ -80,7 +80,7 @@ class DashboardBannerCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -109,7 +109,7 @@ class DashboardBannerCard extends StatelessWidget {
                             '${AppStrings.formatNumber(streakDays, lang)} ${AppStrings.tr('দিন', 'day streak', lang)}',
                             style: TextStyle(
                               color: PorhiTheme.onCitrus,
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -179,8 +179,7 @@ class DashboardBannerCard extends StatelessWidget {
                             ),
                             style: const TextStyle(
                               color: PorhiTheme.onHeroMuted,
-                              fontSize: 10,
-                              letterSpacing: 0.8,
+                              fontSize: 12,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -239,7 +238,7 @@ class DashboardBannerCard extends StatelessWidget {
                                 color: active
                                     ? PorhiTheme.onCitrus
                                     : Colors.white.withValues(alpha: 0.8),
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

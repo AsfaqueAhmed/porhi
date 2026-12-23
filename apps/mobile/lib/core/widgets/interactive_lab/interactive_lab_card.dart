@@ -639,7 +639,7 @@ class _LabTopBar extends StatelessWidget {
                 Text(
                   'ল্যাব সিমুলেশন',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.indigo700,
                   ),

@@ -59,7 +59,7 @@ class DashboardView extends GetView<DashboardController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.amber800,
                     ),
@@ -382,7 +382,7 @@ class _ContinueLearningCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: PorhiTheme.indigo600,
                       ),
@@ -549,7 +549,7 @@ class _RevisionDueCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w800,
                     color: PorhiTheme.amber800,
                   ),
@@ -625,7 +625,7 @@ class _RevisionDueCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: PorhiTheme.amber600,
                           ),

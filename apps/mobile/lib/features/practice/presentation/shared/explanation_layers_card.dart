@@ -143,7 +143,7 @@ class _ExplanationLayersCardState extends State<ExplanationLayersCard> {
                                 ? AppStrings.tr('ব্যাখ্যা দেখুন', 'Show', lang)
                                 : AppStrings.tr('লুকান', 'Hide', lang),
                             style: const TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),

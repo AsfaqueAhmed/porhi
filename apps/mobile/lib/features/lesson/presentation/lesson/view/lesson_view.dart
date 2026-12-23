@@ -65,7 +65,7 @@ class LessonView extends GetView<LessonController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.amber800,
                     ),
@@ -245,6 +245,7 @@ class LessonView extends GetView<LessonController> {
         final lang = controller.language.value;
         final completed = controller.isCompleted.value;
         final completing = controller.isCompleting.value;
+        final next = controller.nextTopic.value;
         final bookmarked = controller.isBookmarked.value;
         final togglingBookmark = controller.isTogglingBookmark.value;
         final hasNote = controller.savedNote.value.trim().isNotEmpty;
@@ -260,56 +261,71 @@ class LessonView extends GetView<LessonController> {
             ),
             child: Row(
               children: <Widget>[
-                Expanded(
-                  child: FilledButton.icon(
-                    key: const Key('lesson_complete_btn'),
-                    onPressed: (completing || completed)
-                        ? null
-                        : controller.completeLesson,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: completed
-                          ? PorhiTheme.emerald600
-                          : PorhiTheme.indigo600,
-                      foregroundColor: PorhiTheme.onBrand,
-                      disabledBackgroundColor: completed
-                          ? PorhiTheme.emerald600
-                          : null,
-                      disabledForegroundColor: completed
-                          ? PorhiTheme.onBrand
-                          : null,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 12,
+                if (completed) ...<Widget>[
+                  _LessonDoneBadge(
+                    key: const Key('lesson_done_badge'),
+                    label: AppStrings.tr('পাঠ সম্পন্ন', 'Completed', lang),
+                    expanded: next == null,
+                  ),
+                  if (next != null) ...<Widget>[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton(
+                        key: const Key('lesson_footer_next_btn'),
+                        onPressed: () => controller.switchToTopic(next.id),
+                        style: FilledButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Flexible(
+                              child: Text(
+                                AppStrings.tr(
+                                  'পরের টপিক',
+                                  'Next topic',
+                                  lang,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            const Icon(Icons.arrow_forward_rounded, size: 18),
+                          ],
+                        ),
                       ),
                     ),
-                    icon: completing
-                        ? SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: PorhiTheme.onBrand,
-                            ),
-                          )
-                        : Icon(
-                            completed
-                                ? Icons.check_circle_rounded
-                                : Icons.task_alt_rounded,
-                            size: 18,
-                          ),
-                    label: Text(
-                      completed
-                          ? AppStrings.tr('✓ পাঠ সম্পন্ন', '✓ Completed', lang)
-                          : AppStrings.tr(
-                              'পাঠ সম্পন্ন করুন',
-                              'Complete Lesson',
-                              lang,
-                            ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  ],
+                ] else
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const Key('lesson_complete_btn'),
+                      onPressed: completing ? null : controller.completeLesson,
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                      ),
+                      icon: completing
+                          ? SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: PorhiTheme.slate500,
+                              ),
+                            )
+                          : const Icon(Icons.task_alt_rounded, size: 18),
+                      label: Text(
+                        AppStrings.tr(
+                          'পাঠ সম্পন্ন করো',
+                          'Complete Lesson',
+                          lang,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
-                ),
                 const SizedBox(width: 8),
                 IconButton.outlined(
                   key: const Key('lesson_footer_bookmark_btn'),
@@ -400,6 +416,62 @@ class LessonView extends GetView<LessonController> {
         ),
       ),
     );
+  }
+}
+
+/// Shows that the lesson is finished. It is a status, not a button.
+class _LessonDoneBadge extends StatelessWidget {
+  final String label;
+  final bool expanded;
+
+  const _LessonDoneBadge({
+    super.key,
+    required this.label,
+    required this.expanded,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = Icon(
+      Icons.check_circle_rounded,
+      size: 22,
+      color: PorhiTheme.emerald600,
+    );
+    final badge = Container(
+      width: expanded ? null : 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: PorhiTheme.emerald50,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: expanded
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                icon,
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: PorhiTheme.emerald600,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : Tooltip(
+              message: label,
+              excludeFromSemantics: true,
+              child: Semantics(label: label, child: icon),
+            ),
+    );
+    return expanded ? Expanded(child: badge) : badge;
   }
 }
 
@@ -531,7 +603,7 @@ class _LessonHeaderCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: PorhiTheme.indigo700,
                             ),
@@ -557,7 +629,7 @@ class _LessonHeaderCard extends StatelessWidget {
                           ? 'টপিক ${AppStrings.formatNumber(topicPosition, language)}/${AppStrings.formatNumber(totalTopics, language)}'
                           : 'Topic $topicPosition/$totalTopics',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: PorhiTheme.slate700,
                       ),
@@ -855,7 +927,7 @@ class _ImportantTermsCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 11.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w600,
                                 color: PorhiTheme.slate600,
                               ),
@@ -945,7 +1017,7 @@ class _WorkedExampleCard extends StatelessWidget {
                   Text(
                     AppStrings.tr('সমস্যা:', 'Problem:', language),
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.violet600,
                     ),
@@ -982,7 +1054,7 @@ class _WorkedExampleCard extends StatelessWidget {
                       language,
                     ),
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: PorhiTheme.emerald600,
                     ),
@@ -1114,7 +1186,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: PorhiTheme.slate600,
                           ),
@@ -1163,7 +1235,7 @@ class _PrevNextTopicRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: PorhiTheme.indigo600,
                           ),

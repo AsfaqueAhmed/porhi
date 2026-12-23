@@ -263,7 +263,7 @@ class LoginView extends GetView<LoginController> {
                                   child: Text(
                                     AppStrings.tr('অথবা', 'OR', lang),
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: PorhiTheme.slate500,
                                     ),
@@ -307,7 +307,7 @@ class LoginView extends GetView<LoginController> {
                                       child: Text(
                                         AppStrings.tr('অথবা', 'OR', lang),
                                         style: TextStyle(
-                                          fontSize: 11,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w700,
                                           color: PorhiTheme.slate500,
                                         ),

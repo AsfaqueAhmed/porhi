@@ -185,9 +185,8 @@ class DailyGoalSelectorChips extends StatelessWidget {
                               AppStrings.tr('মিনিট', 'MIN / DAY', language),
                               style: TextStyle(
                                 color: PorhiTheme.slate600,
-                                fontSize: 8,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                letterSpacing: 0.3,
                               ),
                             ),
                           ],

@@ -50,7 +50,7 @@ class PracticeView extends GetView<PracticeController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.amber800,
                     ),
@@ -424,7 +424,7 @@ class _StatPill extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 11.5,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           color: fg,
         ),
@@ -535,7 +535,7 @@ class _QuestionCardState extends State<_QuestionCard> {
                           child: Text(
                             question.boardSource!,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: PorhiTheme.slate700,
                             ),
@@ -670,7 +670,7 @@ class _DifficultyBadge extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           color: fg,
         ),

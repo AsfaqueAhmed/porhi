@@ -200,7 +200,7 @@ class _FloatingNavItem extends StatelessWidget {
                     color: selected
                         ? PorhiTheme.selectedForeground
                         : Colors.white.withValues(alpha: 0.78),
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                   ),
                 ),

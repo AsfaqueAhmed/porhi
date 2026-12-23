@@ -577,7 +577,7 @@ class _ReviewedQuestionCardState extends State<_ReviewedQuestionCard> {
                   child: Text(
                     '${AppStrings.tr('প্রশ্ন', 'Q', lang)} ${AppStrings.formatNumber(index + 1, lang)} • $statusLabel',
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: statusColor,
                     ),

@@ -202,10 +202,9 @@ class MarkdownBlockView extends StatelessWidget {
                 Text(
                   'মূল বিষয়বস্তু',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.indigo600,
-                    letterSpacing: 0.4,
                   ),
                 ),
               ],

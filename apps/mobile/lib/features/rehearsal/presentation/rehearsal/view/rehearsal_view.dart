@@ -201,7 +201,7 @@ class _SetupAndHistoryStage extends StatelessWidget {
                           ? preset.subtitleEnglish
                           : preset.subtitleBangla,
                       style: TextStyle(
-                        fontSize: 10.5,
+                        fontSize: 12,
                         color: PorhiTheme.slate600,
                       ),
                     ),
@@ -650,7 +650,7 @@ class _StatusBadge extends StatelessWidget {
             ? '${AppStrings.formatNumber(item.totalScore ?? 0, lang)}/${AppStrings.formatNumber(item.totalMarks, lang)}'
             : AppStrings.tr('চলমান', 'Resume', lang),
         style: TextStyle(
-          fontSize: 11.5,
+          fontSize: 12,
           fontWeight: FontWeight.w800,
           color: isDone ? PorhiTheme.emerald600 : PorhiTheme.indigo700,
         ),
@@ -964,7 +964,7 @@ class _ActivePaperStepper extends StatelessWidget {
                           lang,
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: fg,
                         ),
@@ -1537,7 +1537,7 @@ class _MetricChip extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: PorhiTheme.slate600,
             ),

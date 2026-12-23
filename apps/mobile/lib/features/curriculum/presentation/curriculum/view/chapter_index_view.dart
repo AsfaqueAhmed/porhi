@@ -45,7 +45,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.amber800,
                     ),

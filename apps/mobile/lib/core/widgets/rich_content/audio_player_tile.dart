@@ -268,7 +268,7 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
                 child: Text(
                   '${formatMediaDuration(_position)} / ${formatMediaDuration(_duration)}',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: PorhiTheme.indigo700,
                   ),
@@ -318,7 +318,7 @@ class _AudioPlayerTileState extends State<AudioPlayerTile> {
               child: Text(
                 'অডিও লোড করা যায়নি',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   color: PorhiTheme.rose600,
                   fontWeight: FontWeight.w600,
                 ),

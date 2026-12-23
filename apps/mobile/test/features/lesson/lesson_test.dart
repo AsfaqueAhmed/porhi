@@ -1575,11 +1575,9 @@ void main() {
 
         await tester.tap(find.byKey(const Key('lesson_complete_btn')));
         await tester.pumpAndSettle();
-        expect(find.text('✓ পাঠ সম্পন্ন'), findsOneWidget);
-
-        // Repeated tap while completed must be disabled and not re-invoke completeLesson
-        await tester.tap(find.byKey(const Key('lesson_complete_btn')));
-        await tester.pumpAndSettle();
+        // The finished state replaces the button, so it cannot be sent twice.
+        expect(find.byKey(const Key('lesson_done_badge')), findsOneWidget);
+        expect(find.byKey(const Key('lesson_complete_btn')), findsNothing);
         verify(
           () => mockLessonRepo.completeLesson(
             topicId: any(named: 'topicId'),

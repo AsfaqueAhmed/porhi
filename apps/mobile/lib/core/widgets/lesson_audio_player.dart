@@ -334,7 +334,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                           ? 'রেকর্ডেড অডিও ক্লিপ অথবা ভয়েস রিডার চালু করে শুনুন'
                           : 'ভয়েস রিডার দিয়ে পাঠের সারাংশ শুনুন',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: PorhiTheme.slate600,
                       ),
                     ),
@@ -369,7 +369,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
                     ),
@@ -413,7 +413,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                 Text(
                   formatMediaClock(_position),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.slate600,
                   ),
@@ -431,7 +431,7 @@ class _LessonAudioPlayerState extends State<LessonAudioPlayer> {
                 Text(
                   formatMediaClock(_duration),
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: PorhiTheme.slate600,
                   ),

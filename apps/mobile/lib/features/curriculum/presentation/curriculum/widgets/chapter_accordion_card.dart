@@ -101,7 +101,7 @@ class ChapterAccordionCard extends StatelessWidget {
                                 Text(
                                   '${AppStrings.tr('অধ্যায়', 'Chapter', language)} $orderText',
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w700,
                                     color: PorhiTheme.indigo700,
                                   ),
@@ -336,7 +336,7 @@ class _ChapterActionButton extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: foreground,
-                  fontSize: 9.5,
+                  fontSize: 12,
                   height: 1.1,
                   fontWeight: FontWeight.w700,
                 ),
@@ -487,7 +487,7 @@ class _SmallPill extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 10.5,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           color: textColor,
         ),

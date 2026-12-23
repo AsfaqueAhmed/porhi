@@ -44,7 +44,7 @@ class PlannerView extends GetView<PlannerController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: PorhiTheme.amber800,
                     ),
@@ -781,9 +781,8 @@ class _SchedulePickTile extends StatelessWidget {
                       label,
                       style: TextStyle(
                         color: PorhiTheme.slate600,
-                        fontSize: 9,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 0.55,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -917,9 +916,8 @@ class _ComposerSectionLabel extends StatelessWidget {
           label,
           style: TextStyle(
             color: PorhiTheme.slate700,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.w800,
-            letterSpacing: 0.4,
           ),
         ),
       ],
@@ -1128,7 +1126,7 @@ class _MetaPill extends StatelessWidget {
           Text(
             text,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: textColor,
             ),

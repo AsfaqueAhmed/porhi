@@ -101,7 +101,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           language,
                         ),
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: PorhiTheme.slate600,
                         ),
                       ),
@@ -122,7 +122,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                     child: Text(
                       '${AppStrings.formatNumber(questionIndex + 1, language)}/${AppStrings.formatNumber(totalQuestions, language)}',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: PorhiTheme.indigo700,
                       ),
@@ -219,7 +219,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           language,
                         ),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: PorhiTheme.amber800,
                         ),
@@ -346,7 +346,7 @@ class LessonQuickCheckCard extends StatelessWidget {
                           language,
                         ),
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: PorhiTheme.slate600,
                         ),
                       ),
