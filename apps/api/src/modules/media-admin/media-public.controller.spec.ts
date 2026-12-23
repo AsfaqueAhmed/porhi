@@ -1,3 +1,6 @@
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import { describe, expect, it, vi } from 'vitest';
 import { NotFoundException } from '@nestjs/common';
 import { MediaPublicController } from './media-public.controller';
@@ -42,7 +45,9 @@ describe('MediaPublicController', () => {
 
   it('falls back to prisma/sample-simulations if missing in uploads', () => {
     let sentFile = '';
-    // chemical-bonding-simulator-lab.html is in sample-simulations but not in uploads
+    // Run from an empty folder: seeding copies the labs into the real uploads/
+    const emptyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'porhi-uploads-'));
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(emptyDir);
     const req = {
       params: ['interactive/chemical-bonding-simulator-lab.html'],
       path: '/uploads/interactive/chemical-bonding-simulator-lab.html',
@@ -53,7 +58,12 @@ describe('MediaPublicController', () => {
       }),
     } as any;
 
-    controller.serveFile(req, res);
+    try {
+      controller.serveFile(req, res);
+    } finally {
+      cwd.mockRestore();
+      fs.rmdirSync(emptyDir);
+    }
     expect(res.sendFile).toHaveBeenCalled();
     expect(sentFile).toContain('chemical-bonding-simulator-lab.html');
     expect(sentFile).toContain('sample-simulations');
