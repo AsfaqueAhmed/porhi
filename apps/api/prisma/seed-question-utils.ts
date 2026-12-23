@@ -86,7 +86,7 @@ export async function upsertQuestions(
       explanation: q.explanation,
       cqRubric: q.cqRubric ?? undefined,
       difficulty: q.difficulty,
-      boardSource: q.boardSource ?? null,
+      boardSource: q.boardSource ?? 'মডেল প্রশ্ন',
       isVerified: q.isVerified,
       status: q.status,
       version: q.version,

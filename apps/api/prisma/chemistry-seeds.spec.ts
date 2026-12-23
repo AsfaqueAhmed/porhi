@@ -19,4 +19,11 @@ describe.each(CHAPTERS)('chemistry chapter %i seed', (chapter) => {
     const written = await captureSeed(seed[`seedChemistryChapter${chapter}`]);
     expect(findContentProblems(written, TOPICS_WITHOUT_LAB)).toEqual([]);
   });
+
+  // A board name here puts the question in the board question bank, so it needs a real exam paper as its source.
+  it('labels every question as a model question', async () => {
+    const seed = await import(`./seed-chemistry-chapter-${chapter}.ts`);
+    const written = await captureSeed(seed[`seedChemistryChapter${chapter}`]);
+    expect([...new Set(written.question.map((q) => q.boardSource))]).toEqual(['মডেল প্রশ্ন']);
+  });
 });

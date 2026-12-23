@@ -211,7 +211,7 @@ const PHASE2_TRACK_SEEDS: TrackSeedItem[] = [
               textbookCitation: { bookTitle: 'এসএসসি রসায়ন (NCTB)', chapterName: 'পদার্থের গঠন', pageNumber: 54 },
             },
             difficulty: 'MEDIUM',
-            boardSource: 'Chattogram Board 2024',
+            boardSource: 'মডেল প্রশ্ন',
             isVerified: true,
           },
           {
@@ -231,7 +231,7 @@ const PHASE2_TRACK_SEEDS: TrackSeedItem[] = [
               textbookCitation: { bookTitle: 'এসএসসি রসায়ন (NCTB)', chapterName: 'পদার্থের গঠন', pageNumber: 49 },
             },
             difficulty: 'EASY',
-            boardSource: 'Dhaka Board 2020',
+            boardSource: 'মডেল প্রশ্ন',
             isVerified: true,
           },
         ],
