@@ -1,806 +1,459 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>নিউরন স্নায়ু তাড়না, প্রতিবর্ত চাপ ও হরমোন ফিডব্যাক ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #eff6ff;
-      --pori-blue-border: #bfdbfe;
-      --pori-blue-ink: #1e40af;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .head h1 {
-      margin: 0;
-      font-size: 1.45rem;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 0.75rem;
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.88rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 16px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.88rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 18px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
-
-    /* Tab Controls */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid var(--pori-border-soft);
-      padding-bottom: 8px;
-    }
-    .tab-btn {
-      background: none;
-      border: none;
-      padding: 8px 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--pori-muted);
-      cursor: pointer;
-      border-radius: 8px;
-      transition: all 0.2s;
-    }
-    .tab-btn:hover {
-      background: #f1f5f9;
-      color: var(--pori-ink);
-    }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #ffffff;
-    }
-
-    /* Lab Panels */
-    .panel {
-      display: none;
-    }
-    .panel.active {
-      display: block;
-    }
-
-    /* Canvas and SVG visualization containers */
-    .sim-stage {
-      background: #0f172a;
-      border-radius: 14px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-      min-height: 320px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* Controls bar */
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-top: 14px;
-    }
-    .btn {
-      background: var(--pori-accent);
-      color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.9; }
-    .btn.secondary {
-      background: #ffffff;
-      color: var(--pori-ink);
-      border: 1px solid var(--pori-border);
-    }
-    .btn.danger {
-      background: #e11d48;
-      color: #fff;
-    }
-    .slider-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--pori-muted);
-    }
-    input[type="range"] {
-      cursor: pointer;
-    }
-
-    /* Status readout */
-    .readout-card {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .readout-item {
-      background: #f1f5f9;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-    }
-    .readout-item strong {
-      display: block;
-      color: var(--pori-heading);
-      font-size: 0.9rem;
-      margin-bottom: 2px;
-    }
-
-    /* SVG Canvas Styles */
-    svg text {
-      user-select: none;
-      font-family: inherit;
-    }
-  </style>
-</head>
-<body>
-<div class="app">
-  <div class="head">
-    <div>
-      <span class="badge">SSC জীববিজ্ঞান · অধ্যায় ১০ সমন্বয়</span>
-      <h1>🧬 নিউরন ইমপালস, প্রতিবর্ত চাপ ও হরমোন ফিডব্যাক ল্যাব</h1>
-    </div>
-    <div style="font-size:0.85rem;color:var(--pori-muted);">NCTB ২০২৬ পাঠ্যক্রম সম্বলিত ভার্চুয়াল ল্যাবরেটরি</div>
-  </div>
-
-  <!-- 1. Intro Section (Before Interactive) -->
-  <div class="intro-box">
-    <strong>📖 পরীক্ষার পরিচিতি ও মূল তত্ত্ব (পাঠ্যবই পৃষ্ঠা ২১০-২২৫):</strong><br>
-    মানবদেহের সমন্বয় ব্যবস্থা দুটি ঘনিষ্ঠ অংশীদার দ্বারা পরিচালিত হয়: দ্রুত সংকেত সঞ্চালনকারী <b>স্নায়ুতন্ত্র (Nervous System)</b> এবং ধীর অথচ সুদূরপ্রসারী রাসায়নিক <b>অন্তঃক্ষরা হরমোন তন্ত্র (Endocrine System)</b>।<br>
-    এই ভার্চুয়াল ল্যাবে তিনটি মৌলিক শারীরবৃত্তীয় প্রক্রিয়া স্বয়ংক্রিয়ভাবে পর্যবেক্ষণ করো:<br>
-    <b>১. নিউরন ও সাইন্যাপস:</b> মায়েলিনযুক্ত র‍্যানভিয়ারের পর্বে লম্ফমান সঞ্চালন (Saltatory conduction) এবং নিউরোট্রান্সমিটার নিঃসরণ।<br>
-    <b>২. প্রতিবর্ত চাপ (Reflex Arc):</b> সুষুম্নাকাণ্ডের ৫টি উপাদানের তাৎক্ষণিক প্রতিরক্ষামূলক অনৈচ্ছিক হাত প্রত্যাহার।<br>
-    <b>৩. হরমোন নেগেটিভ ফিডব্যাক:</b> ইনসুলিন ও গ্লুকাগন দ্বারা রক্তের গ্লুকোজের ভারসাম্য (হোমিওস্ট্যাসিস) নিয়ন্ত্রণ।
-  </div>
-
-  <!-- Tab Headers -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('tab-neuron')">⚡ ১. নিউরন ও সাইন্যাপস সঞ্চালন</button>
-    <button class="tab-btn" onclick="switchTab('tab-reflex')">🖐️ ২. প্রতিবর্ত চাপ (Reflex Arc)</button>
-    <button class="tab-btn" onclick="switchTab('tab-hormone')">🩸 ৩. হরমোন ও রক্তের গ্লুকোজ ফিডব্যাক</button>
-  </div>
-
-  <!-- Tab 1: Neuron & Synapse -->
-  <div id="tab-neuron" class="panel active">
-    <div class="sim-stage">
-      <svg id="neuron-svg" width="940" height="280" viewBox="0 0 940 280">
-        <!-- Background grid/glow -->
-        <rect width="100%" height="100%" fill="#090d16" rx="10" />
-        
-        <!-- Pre-synaptic Neuron: Soma and Dendrites -->
-        <g id="soma-group" transform="translate(60, 140)">
-          <!-- Dendrites -->
-          <path d="M-20,-20 L-50,-60 M-20,0 L-60,-10 M-20,20 L-50,60 M-10,-35 L-40,-45 M-10,35 L-40,45" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-          <!-- Cell Body -->
-          <circle cx="0" cy="0" r="32" fill="#0284c7" stroke="#38bdf8" stroke-width="3"/>
-          <circle cx="0" cy="0" r="14" fill="#0369a1" />
-          <text x="0" y="4" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="700">কোষদেহ</text>
-        </g>
-        <text x="60" y="200" fill="#94a3b8" font-size="12" text-anchor="middle">ডেনড্রাইট ও নিউক্লিয়াস</text>
-
-        <!-- Axon Hillock & Axon Trunk -->
-        <line x1="92" y1="140" x2="520" y2="140" stroke="#0284c7" stroke-width="8" />
-
-        <!-- Myelin Sheaths and Nodes of Ranvier -->
-        <!-- Sheath 1 -->
-        <rect id="myelin1" x="120" y="125" width="70" height="30" rx="8" fill="#fcd34d" stroke="#f59e0b" stroke-width="2"/>
-        <text x="155" y="145" fill="#78350f" font-size="10" text-anchor="middle" font-weight="700">মায়েলিন ১</text>
-        <!-- Node 1 -->
-        <circle id="node1" cx="200" cy="140" r="6" fill="#38bdf8" />
-
-        <!-- Sheath 2 -->
-        <rect id="myelin2" x="210" y="125" width="70" height="30" rx="8" fill="#fcd34d" stroke="#f59e0b" stroke-width="2"/>
-        <text x="245" y="145" fill="#78350f" font-size="10" text-anchor="middle" font-weight="700">মায়েলিন ২</text>
-        <!-- Node 2 -->
-        <circle id="node2" cx="290" cy="140" r="6" fill="#38bdf8" />
-
-        <!-- Sheath 3 -->
-        <rect id="myelin3" x="300" y="125" width="70" height="30" rx="8" fill="#fcd34d" stroke="#f59e0b" stroke-width="2"/>
-        <text x="335" y="145" fill="#78350f" font-size="10" text-anchor="middle" font-weight="700">মায়েলিন ৩</text>
-        <!-- Node 3 -->
-        <circle id="node3" cx="380" cy="140" r="6" fill="#38bdf8" />
-
-        <!-- Sheath 4 -->
-        <rect id="myelin4" x="390" y="125" width="70" height="30" rx="8" fill="#fcd34d" stroke="#f59e0b" stroke-width="2"/>
-        <text x="425" y="145" fill="#78350f" font-size="10" text-anchor="middle" font-weight="700">মায়েলিন ৪</text>
-        <!-- Node 4 -->
-        <circle id="node4" cx="470" cy="140" r="6" fill="#38bdf8" />
-
-        <!-- Labels for Nodes -->
-        <text x="290" y="180" fill="#38bdf8" font-size="11" text-anchor="middle">রেনভিয়ারের পর্ব (Node of Ranvier)</text>
-
-        <!-- Axon Terminal (Synaptic Bulb) -->
-        <path d="M470,140 Q510,140 530,110 M470,140 Q510,140 530,170 M470,140 L540,140" stroke="#0284c7" stroke-width="4"/>
-        <!-- Synaptic Knob -->
-        <circle id="synaptic-knob" cx="545" cy="140" r="16" fill="#0ea5e9" stroke="#38bdf8" stroke-width="2"/>
-        <text x="545" y="115" fill="#38bdf8" font-size="11" text-anchor="middle">অ্যাক্সন বোতাম (Knob)</text>
-
-        <!-- Synaptic Cleft representation (gap ~ 30px) -->
-        <rect x="562" y="90" width="20" height="100" fill="rgba(56,189,248,0.06)" stroke="rgba(56,189,248,0.2)" stroke-dasharray="3,3" rx="4"/>
-        <text x="572" y="80" fill="#f59e0b" font-size="11" text-anchor="middle">সাইন্যাপটিক ফাঁক</text>
-
-        <!-- Neurotransmitter Particles Container -->
-        <g id="neurotransmitter-particles"></g>
-
-        <!-- Post-synaptic Dendrite -->
-        <path d="M585,100 C600,120 600,160 585,180 L620,170 C630,155 630,125 620,110 Z" fill="#059669" stroke="#10b981" stroke-width="2"/>
-        <line x1="620" y1="140" x2="720" y2="140" stroke="#10b981" stroke-width="8"/>
-        <!-- Next Neuron Soma -->
-        <circle id="post-soma" cx="750" cy="140" r="28" fill="#047857" stroke="#10b981" stroke-width="3"/>
-        <text x="750" y="144" fill="#ffffff" font-size="10" text-anchor="middle" font-weight="700">পরবর্তী নিউরন</text>
-
-        <!-- Animated Impulse Spark -->
-        <circle id="impulse-spark" cx="60" cy="140" r="8" fill="#f43f5e" opacity="0" filter="drop-shadow(0 0 6px #f43f5e)" />
-      </svg>
-    </div>
-
-    <div class="controls-bar">
-      <button class="btn" onclick="fireImpulse()">⚡ স্নায়ু উদ্দীপনা পাঠাও (Fire Impulse)</button>
-      <button class="btn secondary" id="btn-toggle-myelin" onclick="toggleMyelin()">মায়েলিন আবরণী: চালু (লম্ফমান দ্রুত বেগ)</button>
-      <div class="slider-wrap">
-        <label>নিউরোট্রান্সমিটার (অ্যাসিটাইলকোলিন):</label>
-        <input type="range" id="slider-nt" min="5" max="30" value="18" onchange="updateNtCount(this.value)">
-        <span id="nt-val">১৮ কণা</span>
-      </div>
-    </div>
-
-    <div class="readout-card">
-      <div class="readout-item">
-        <strong>সঞ্চালন বেগ (Conduction Speed):</strong>
-        <span id="speed-readout" style="color:#0f766e;font-weight:700;">১০০ মি/সেকেন্ড (Saltatory jumping)</span>
-      </div>
-      <div class="readout-item">
-        <strong>সাইন্যাপস অবস্থা:</strong>
-        <span id="synapse-status" style="color:#64748b;">অ্যাক্সন বোতাম নিষ্ক্রিয় (বিশ্রাম বিভব -৭০mV)</span>
-      </div>
-      <div class="readout-item">
-        <strong>প্রবাহের অভিমুখ:</strong>
-        <span style="color:#0369a1;font-weight:700;">সর্বদা একমুখী (Dendrite → Axon → Synapse)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tab 2: Reflex Arc -->
-  <div id="tab-reflex" class="panel">
-    <div class="sim-stage">
-      <svg id="reflex-svg" width="940" height="300" viewBox="0 0 940 300">
-        <rect width="100%" height="100%" fill="#0a0f1d" rx="10" />
-
-        <!-- 1. Stimulus: Candle Flame / Pin -->
-        <g id="stimulus-source" transform="translate(80, 200)">
-          <!-- Candle -->
-          <rect x="-8" y="0" width="16" height="50" fill="#e2e8f0" rx="3"/>
-          <!-- Flame -->
-          <path id="candle-flame" d="M0,0 Q-8,-20 0,-35 Q8,-20 0,0" fill="#f59e0b"/>
-          <circle cx="0" cy="-15" r="5" fill="#ef4444"/>
-          <text x="0" y="65" fill="#f59e0b" font-size="11" text-anchor="middle">১. উদ্দীপক (শিখা/তাপ)</text>
-        </g>
-
-        <!-- 2. Receptor in Skin / Hand -->
-        <g id="hand-arm" transform="translate(140, 160)">
-          <!-- Finger touching close to flame -->
-          <path id="hand-path" d="M0,0 C20,-10 60,-15 100,-10 L140,-25 L150,-10 L100,5 C60,10 20,10 0,0" fill="#fbcfe8" stroke="#f472b6" stroke-width="2"/>
-          <circle id="skin-receptor" cx="2" cy="0" r="7" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
-          <text x="35" y="30" fill="#f472b6" font-size="11" font-weight="750">২. গ্রাহক অঙ্গ (ত্বক)</text>
-        </g>
-
-        <!-- 3. Sensory Neuron Pathway (Blue dashed line to spinal cord) -->
-        <path id="sensory-path" d="M142,160 C240,110 380,80 500,110" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6,4"/>
-        <text x="310" y="85" fill="#38bdf8" font-size="11" font-weight="700">৩. সংবেদী নিউরন (পৃষ্ঠীয় মূল)</text>
-
-        <!-- Spinal Cord Cross Section -->
-        <g id="spinal-cord" transform="translate(560, 150)">
-          <!-- Outer White Matter -->
-          <ellipse cx="0" cy="0" rx="75" ry="60" fill="#334155" stroke="#64748b" stroke-width="3"/>
-          <!-- Inner H-shaped Gray Matter -->
-          <path d="M-40,-30 C-30,-15 -30,15 -40,30 C-20,10 -20,-10 -40,-30 Z M40,-30 C30,-15 30,15 40,30 C20,10 20,-10 40,-30 Z M-25,-5 L25,-5 L25,5 L-25,5 Z" fill="#64748b" stroke="#94a3b8" stroke-width="2"/>
-          <!-- Central Canal -->
-          <circle cx="0" cy="0" r="4" fill="#0f172a"/>
-          <!-- Interneuron / Relay in center -->
-          <circle id="interneuron" cx="0" cy="0" r="8" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
-          <text x="0" y="-40" fill="#fcd34d" font-size="11" font-weight="700" text-anchor="middle">৪. সুষুম্নাকাণ্ড (ইন্টারনিউরন)</text>
-        </g>
-
-        <!-- 4. Motor Neuron Pathway (Red line back to muscle) -->
-        <path id="motor-path" d="M520,180 C420,220 300,210 240,155" fill="none" stroke="#f43f5e" stroke-width="4" stroke-dasharray="6,4"/>
-        <text x="360" y="240" fill="#f43f5e" font-size="11" font-weight="700">৫. আজ্ঞাবাহী নিউরন (সম্মুখ মূল)</text>
-
-        <!-- Effector Bicep Muscle -->
-        <g id="effector-muscle" transform="translate(230, 145)">
-          <ellipse id="muscle-body" cx="0" cy="0" rx="22" ry="14" fill="#dc2626" stroke="#ef4444" stroke-width="2"/>
-          <text x="0" y="26" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="700">৬. কারক পেশি (বাইসেপস)</text>
-        </g>
-
-        <!-- Ascending Path to Brain (Sensory cortex notification) -->
-        <path d="M560,90 Q650,40 760,60" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="4,4"/>
-        <g transform="translate(800, 60)">
-          <circle cx="0" cy="0" r="26" fill="#581c87" stroke="#a855f7" stroke-width="2"/>
-          <text x="0" y="4" fill="#e9d5ff" font-size="10" text-anchor="middle" font-weight="700">মস্তিষ্ক</text>
-          <text x="0" y="42" fill="#c084fc" font-size="10" text-anchor="middle">দেরিতে ব্যথা অনুভব</text>
-        </g>
-
-        <!-- Pulse Dot Moving Along Path -->
-        <circle id="reflex-pulse" cx="142" cy="160" r="7" fill="#facc15" opacity="0"/>
-      </svg>
-    </div>
-
-    <div class="controls-bar">
-      <button class="btn danger" onclick="triggerReflex()">🔥 উদ্দীপক প্রয়োগ করো (আগুনে হাত লাগাও)</button>
-      <button class="btn secondary" onclick="resetReflex()">🔄 রিসেট করো</button>
-      <span id="reflex-stage-text" style="font-size:0.88rem;color:#0f766e;font-weight:700;">অবস্থা: উদ্দীপনার অপেক্ষায়...</span>
-    </div>
-
-    <div class="readout-card">
-      <div class="readout-item">
-        <strong>১ ও ২: গ্রাহক ও সেন্সরি সংকেত:</strong>
-        <span id="rf-step1">ত্বক তাপ অনুভব করে সুষুম্নাকাণ্ডে সংকেত পাঠায়</span>
-      </div>
-      <div class="readout-item">
-        <strong>৩ ও ৪: স্নায়ুকেন্দ্র ও মোটর নির্দেশ:</strong>
-        <span id="rf-step2">সুষুম্নাকাণ্ড তাৎক্ষণিক পেশি সংকোচনের নির্দেশ দেয়</span>
-      </div>
-      <div class="readout-item">
-        <strong>৫: কারক ও মস্তিষ্কের উপলব্ধি:</strong>
-        <span id="rf-step3">পেশি সংকুচিত হয়ে হাত সরে যায়, পরে মস্তিষ্ক ব্যথা পায়</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tab 3: Hormone Glucose Feedback -->
-  <div id="tab-hormone" class="panel">
-    <div class="sim-stage" style="min-height:360px;">
-      <svg id="hormone-svg" width="940" height="320" viewBox="0 0 940 320">
-        <rect width="100%" height="100%" fill="#0a101f" rx="10" />
-
-        <!-- Blood Vessel in center -->
-        <rect x="50" y="130" width="840" height="60" fill="#881337" rx="10" stroke="#be123c" stroke-width="2"/>
-        <text x="70" y="165" fill="#fecdd3" font-size="13" font-weight="700">রক্তস্রোত (Blood Stream)</text>
-        
-        <!-- Glucose molecules container inside blood vessel -->
-        <g id="glucose-particles"></g>
-
-        <!-- Pancreas (Upper Center) -->
-        <g id="pancreas-gland" transform="translate(470, 60)">
-          <path d="M-70,0 C-40,-35 40,-35 70,0 C40,25 -40,25 -70,0 Z" fill="#ca8a04" stroke="#eab308" stroke-width="2"/>
-          <text x="0" y="-5" fill="#ffffff" font-size="12" text-anchor="middle" font-weight="800">অগ্ন্যাশয় (Pancreas)</text>
-          <text x="0" y="14" fill="#fef08a" font-size="10" text-anchor="middle">আইলেটস অব ল্যাঙ্গারহ্যানস</text>
-          <!-- Hormone secretor arrows -->
-          <path id="insulin-arrow" d="M-20,28 L-20,68" stroke="#10b981" stroke-width="4" marker-end="url(#arrow-green)" stroke-dasharray="4,2"/>
-          <text x="-25" y="55" fill="#10b981" font-size="10" text-anchor="end" font-weight="700">ইনসুলিন (β)</text>
-          <path id="glucagon-arrow" d="M20,28 L20,68" stroke="#f59e0b" stroke-width="4" marker-end="url(#arrow-yellow)" stroke-dasharray="4,2"/>
-          <text x="25" y="55" fill="#f59e0b" font-size="10" text-anchor="start" font-weight="700">গ্লুকাগন (α)</text>
-        </g>
-
-        <!-- Liver (Lower Left) -->
-        <g id="liver-organ" transform="translate(220, 255)">
-          <path d="M-80,-20 Q-20,-45 70,-20 Q60,30 -40,30 Z" fill="#991b1b" stroke="#dc2626" stroke-width="2"/>
-          <text x="0" y="-5" fill="#ffffff" font-size="12" text-anchor="middle" font-weight="800">যকৃৎ (Liver)</text>
-          <text id="liver-glycogen" x="0" y="14" fill="#fca5a5" font-size="10" text-anchor="middle">গ্লাইকোজেন সঞ্চয়: স্বাভাবিক</text>
-        </g>
-
-        <!-- Body Cells (Lower Right) -->
-        <g id="body-cells" transform="translate(720, 255)">
-          <circle cx="-35" cy="0" r="22" fill="#047857" stroke="#10b981" stroke-width="2"/>
-          <circle cx="10" cy="-15" r="20" fill="#047857" stroke="#10b981" stroke-width="2"/>
-          <circle cx="35" cy="10" r="22" fill="#047857" stroke="#10b981" stroke-width="2"/>
-          <text x="0" y="2" fill="#ffffff" font-size="12" text-anchor="middle" font-weight="800">দেহকোষ</text>
-          <text id="cell-uptake" x="0" y="38" fill="#a7f3d0" font-size="10" text-anchor="middle">কোষীয় গ্লুকোজ গ্রহণ</text>
-        </g>
-
-        <!-- Marker arrows -->
-        <defs>
-          <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
-          </marker>
-          <marker id="arrow-yellow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
-          </marker>
-        </defs>
-      </svg>
-    </div>
-
-    <div class="controls-bar">
-      <button class="btn" style="background:#0284c7;" onclick="simulateMeal()">🍚 খাবার খাও (গ্লুকোজ বৃদ্ধি +4.0)</button>
-      <button class="btn" style="background:#ea580c;" onclick="simulateFast()">🏃 ব্যায়াম / উপবাস (গ্লুকোজ হ্রাস -3.5)</button>
-      <button class="btn secondary" onclick="resetGlucose()">🔄 স্বাভাবিক মাত্রা (5.0 mmol/L)</button>
-      <div class="slider-wrap">
-        <label>রক্তের গ্লুকোজ লেভেল:</label>
-        <input type="range" id="slider-glucose" min="2.0" max="14.0" step="0.5" value="5.0" oninput="setGlucose(parseFloat(this.value))">
-        <strong id="glucose-value" style="color:#0f766e;font-size:1rem;">5.0 mmol/L</strong>
-      </div>
-    </div>
-
-    <div class="readout-card">
-      <div class="readout-item">
-        <strong>রক্তের বর্তমান অবস্থা:</strong>
-        <span id="glucose-status" style="color:#059669;font-weight:700;">স্বাভাবিক রক্ত শর্করা (Homeostasis)</span>
-      </div>
-      <div class="readout-item">
-        <strong>সক্রিয় অগ্ন্যাশয় হরমোন:</strong>
-        <span id="active-hormone" style="color:#475569;">ভারসাম্য বজায় রয়েছে</span>
-      </div>
-      <div class="readout-item">
-        <strong>যকৃৎ ও কোষে প্রভাব:</strong>
-        <span id="action-summary">কোষে পরিমিত গ্লুকোজ প্রবেশ করছে</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Explainer Section (After Interactive) -->
-  <div class="insight-box">
-    <strong>🔬 ফলাফল বিশ্লেষণ ও বোর্ড পরীক্ষার ফাঁদ সতর্কতা (পাঠ্যবই পৃষ্ঠা ২১০-২২৫):</strong><br>
-    • <b>লম্ফমান সঞ্চালন (Saltatory conduction):</b> চর্বিজাতীয় মায়েলিন শিথ বিদ্যুৎ অপরিবাহী। ফলে স্নায়ু উদ্দীপনা কেবল মায়েলিনবিহীন রেনভিয়ারের পর্বগুলোতে লাফিয়ে লাফিয়ে সঞ্চালিত হয়, যা মায়েলিনহীন তন্তুর চেয়ে প্রায় <b>৫০ থেকে ১০০ গুণ দ্রুত বেগ</b> (১০০ মি/সেকেন্ড পর্যন্ত) নিশ্চিত করে।<br>
-    • <b>সাইন্যাপসের একমুখিতা (Unidirectionality):</b> নিউরোট্রান্সমিটার (অ্যাসিটাইলকোলিন) নিঃসরণকারী থলি বা ভেসিকল কেবল অ্যাক্সন প্রান্তের সাইন্যাপটিক নব-এই থাকে। ডেনড্রাইট প্রান্তে কেবল রিসেপ্টর থাকে। তাই উদ্দীপনা কেবল <i>অ্যাক্সন → সাইন্যাপস → পরবর্তী ডেনড্রাইটের</i> দিকেই যেতে পারে, কখনো উল্টো দিকে ফেরে না।<br>
-    • <b>প্রতিবর্ত চাপের স্বয়ংক্রিয়তা:</b> প্রতিবর্ত চাপের কেন্দ্র হলো <b>সুষুম্নাকাণ্ডের গ্রে ম্যাটার</b>। এটি মস্তিষ্কের অনুমতি ছাড়াই পেশিকে প্রত্যাহার করিয়ে তাৎক্ষণিক অঙ্গহানি রক্ষা করে। সংকেত পরে মস্তিষ্কে যাওয়ায় মানুষ ব্যথা উপলব্ধি করতে সামান্য সময় নেয়।<br>
-    • <b>গ্লুকোজের নেগেটিভ ফিডব্যাক:</b> খাওয়ার পর গ্লুকোজ বাড়লে অগ্ন্যাশয়ের $\beta$ কোষ থেকে <b>ইনসুলিন</b> নিঃসৃত হয়ে গ্লুকোজ কমায়। অনাহারে গ্লুকোজ কমলে $\alpha$ কোষ থেকে <b>গ্লুকাগন</b> ক্ষরিত হয়ে যকৃতের গ্লাইকোজেন ভেঙে গ্লুকোজ বাড়ায়। ইনসুলিনের অভাবে রক্তের অতিরিক্ত গ্লুকোজ মূত্রে অপচয় হয় (ডায়াবেটিস মেলিটাস)।
-  </div>
-</div>
-
-<script>
-  // Tab Switching
-  function switchTab(tabId) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    event.currentTarget.classList.add('active');
-  }
-
-  /* ---------------- Tab 1: Neuron Simulation Logic ---------------- */
-  let isMyelinated = true;
-  let ntParticlesCount = 18;
-  let isImpulseFiring = false;
-
-  function toggleMyelin() {
-    isMyelinated = !isMyelinated;
-    const btn = document.getElementById('btn-toggle-myelin');
-    const speed = document.getElementById('speed-readout');
-    const sheaths = [1, 2, 3, 4];
-    sheaths.forEach(i => {
-      const el = document.getElementById('myelin' + i);
-      if (el) el.setAttribute('fill', isMyelinated ? '#fcd34d' : '#334155');
-    });
-    if (isMyelinated) {
-      btn.innerText = 'মায়েলিন আবরণী: চালু (লম্ফমান দ্রুত বেগ)';
-      speed.innerText = '১০০ মি/সেকেন্ড (Saltatory jumping)';
-      speed.style.color = '#0f766e';
-    } else {
-      btn.innerText = 'মায়েলিন আবরণী: বন্ধ (ধারাবাহিক ধীর বেগ)';
-      speed.innerText = '১-২ মি/সেকেন্ড (Continuous slow)';
-      speed.style.color = '#d97706';
-    }
-  }
-
-  function updateNtCount(val) {
-    ntParticlesCount = parseInt(val, 10);
-    document.getElementById('nt-val').innerText = val + ' কণা';
-  }
-
-  function fireImpulse() {
-    if (isImpulseFiring) return;
-    isImpulseFiring = true;
-    const spark = document.getElementById('impulse-spark');
-    const status = document.getElementById('synapse-status');
-    const knob = document.getElementById('synaptic-knob');
-    const postSoma = document.getElementById('post-soma');
-
-    spark.setAttribute('opacity', '1');
-    status.innerText = 'স্নায়ু তাড়না সঞ্চালিত হচ্ছে (বিভব পরিবর্তন +৩০mV)...';
-    status.style.color = '#0284c7';
-
-    // Jump points: Node 1 (200), Node 2 (290), Node 3 (380), Node 4 (470), Knob (545)
-    const points = isMyelinated ? [60, 200, 290, 380, 470, 545] : [60, 150, 240, 330, 420, 510, 545];
-    const duration = isMyelinated ? 700 : 2000;
-    const stepTime = duration / points.length;
-
-    let idx = 0;
-    const interval = setInterval(() => {
-      if (idx < points.length) {
-        spark.setAttribute('cx', points[idx]);
-        idx++;
-      } else {
-        clearInterval(interval);
-        // Arrived at synaptic knob: release neurotransmitters
-        knob.setAttribute('fill', '#f59e0b');
-        status.innerText = 'অ্যাক্সন বোতামে ক্যালসিয়াম প্রবেশ ও অ্যাসিটাইলকোলিন ক্ষরণ!';
-        status.style.color = '#d97706';
-        releaseNeurotransmitters();
-
-        setTimeout(() => {
-          spark.setAttribute('opacity', '0');
-          postSoma.setAttribute('fill', '#10b981');
-          status.innerText = 'পরবর্তী নিউরনে সংকেত গৃহীত হয়েছে (একমুখী সঞ্চালন সম্পন্ন)!';
-          status.style.color = '#059669';
-
-          setTimeout(() => {
-            knob.setAttribute('fill', '#0ea5e9');
-            postSoma.setAttribute('fill', '#047857');
-            status.innerText = 'নিউরন স্বাভাবিক বিশ্রাম বিভবে ফিরেছে (-৭০mV)';
-            status.style.color = '#64748b';
-            isImpulseFiring = false;
-          }, 1200);
-        }, 900);
-      }
-    }, stepTime);
-  }
-
-  function releaseNeurotransmitters() {
-    const container = document.getElementById('neurotransmitter-particles');
-    container.innerHTML = '';
-    for (let i = 0; i < ntParticlesCount; i++) {
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      const startY = 110 + Math.random() * 60;
-      circle.setAttribute('cx', '545');
-      circle.setAttribute('cy', startY);
-      circle.setAttribute('r', '3');
-      circle.setAttribute('fill', '#f59e0b');
-      container.appendChild(circle);
-
-      // Animate diffusion across synaptic cleft (x from 545 to 585)
-      let curX = 545;
-      const targetX = 585 + Math.random() * 8;
-      const driftY = startY + (Math.random() - 0.5) * 20;
-      const moveInterval = setInterval(() => {
-        curX += 2;
-        circle.setAttribute('cx', curX);
-        if (curX >= targetX) {
-          clearInterval(moveInterval);
-          setTimeout(() => {
-            if (circle.parentNode) circle.parentNode.removeChild(circle);
-          }, 600);
-        }
-      }, 30);
-    }
-  }
-
-  /* ---------------- Tab 2: Reflex Arc Logic ---------------- */
-  let isReflexRunning = false;
-
-  function triggerReflex() {
-    if (isReflexRunning) return;
-    isReflexRunning = true;
-
-    const pulse = document.getElementById('reflex-pulse');
-    const hand = document.getElementById('hand-arm');
-    const muscle = document.getElementById('muscle-body');
-    const stageText = document.getElementById('reflex-stage-text');
-    const step1 = document.getElementById('rf-step1');
-    const step2 = document.getElementById('rf-step2');
-    const step3 = document.getElementById('rf-step3');
-
-    pulse.setAttribute('opacity', '1');
-    stageText.innerText = 'ধাপ ১: গ্রাহক অঙ্গ (ত্বক) তাপীয় উদ্দীপনা গ্রহণ করেছে!';
-    step1.innerText = 'ত্বকের সংবেদী স্নায়ু সংকেত সুষুম্নাকাণ্ডের দিকে ছুটছে';
-    step1.style.color = '#0284c7';
-
-    // Step 1: Move from hand (142,160) along sensory nerve to spinal cord (500,110)
-    let p = 0;
-    const sensoryTimer = setInterval(() => {
-      p += 0.05;
-      const cx = 142 + (500 - 142) * p;
-      const cy = 160 + (110 - 160) * p - Math.sin(p * Math.PI) * 40;
-      pulse.setAttribute('cx', cx);
-      pulse.setAttribute('cy', cy);
-
-      if (p >= 1) {
-        clearInterval(sensoryTimer);
-        // In spinal cord
-        stageText.innerText = 'ধাপ ২: সুষুম্নাকাণ্ডে ইন্টারনিউরন সিদ্ধান্ত তৈরি করল!';
-        step2.innerText = 'সুষুম্নাকাণ্ড তাৎক্ষণিক মোটর নির্দেশ পাঠাচ্ছে';
-        step2.style.color = '#d97706';
-
-        setTimeout(() => {
-          // Step 2: Return along motor nerve to muscle (520,180 to 240,155)
-          let q = 0;
-          const motorTimer = setInterval(() => {
-            q += 0.05;
-            const mx = 520 + (240 - 520) * q;
-            const my = 180 + (155 - 180) * q + Math.sin(q * Math.PI) * 35;
-            pulse.setAttribute('cx', mx);
-            pulse.setAttribute('cy', my);
-
-            if (q >= 1) {
-              clearInterval(motorTimer);
-              pulse.setAttribute('opacity', '0');
-              // Muscle contraction & hand jerks away
-              stageText.innerText = 'ধাপ ৩: বাইসেপস পেশি সংকুচিত—হাত তাৎক্ষণিক প্রত্যাহার!';
-              muscle.setAttribute('fill', '#10b981');
-              hand.style.transition = 'transform 0.15s ease-out';
-              hand.style.transform = 'translate(140px, 110px) rotate(-15deg)';
-              step3.innerText = 'হাত নিরাপদ স্থানে সরে গেল। এখন সংকেত মস্তিষ্কে গিয়ে ব্যথা অনুভব করাচ্ছে!';
-              step3.style.color = '#059669';
-
-              isReflexRunning = false;
-            }
-          }, 25);
-        }, 150);
-      }
-    }, 25);
-  }
-
-  function resetReflex() {
-    const hand = document.getElementById('hand-arm');
-    const muscle = document.getElementById('muscle-body');
-    const stageText = document.getElementById('reflex-stage-text');
-    const pulse = document.getElementById('reflex-pulse');
-    hand.style.transition = 'transform 0.3s ease-in';
-    hand.style.transform = 'translate(140px, 160px) rotate(0deg)';
-    muscle.setAttribute('fill', '#dc2626');
-    pulse.setAttribute('opacity', '0');
-    stageText.innerText = 'অবস্থা: উদ্দীপনার অপেক্ষায়...';
-  }
-
-  /* ---------------- Tab 3: Glucose Hormone Feedback Logic ---------------- */
-  let currentGlucose = 5.0;
-
-  function setGlucose(val) {
-    currentGlucose = Math.round(val * 10) / 10;
-    document.getElementById('slider-glucose').value = currentGlucose;
-    document.getElementById('glucose-value').innerText = currentGlucose.toFixed(1) + ' mmol/L';
-    updateGlucoseVisualization();
-  }
-
-  function simulateMeal() {
-    setGlucose(Math.min(14.0, currentGlucose + 4.0));
-  }
-
-  function simulateFast() {
-    setGlucose(Math.max(2.0, currentGlucose - 3.5));
-  }
-
-  function resetGlucose() {
-    setGlucose(5.0);
-  }
-
-  function updateGlucoseVisualization() {
-    const status = document.getElementById('glucose-status');
-    const hormone = document.getElementById('active-hormone');
-    const action = document.getElementById('action-summary');
-    const liverTxt = document.getElementById('liver-glycogen');
-    const cellTxt = document.getElementById('cell-uptake');
-    const insArrow = document.getElementById('insulin-arrow');
-    const gluArrow = document.getElementById('glucagon-arrow');
-
-    // Update Glucose Particles in Blood Vessel
-    const gContainer = document.getElementById('glucose-particles');
-    gContainer.innerHTML = '';
-    const numDots = Math.floor(currentGlucose * 4);
-    for (let i = 0; i < numDots; i++) {
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('cx', 120 + Math.random() * 750);
-      circle.setAttribute('cy', 140 + Math.random() * 40);
-      circle.setAttribute('r', '3.5');
-      circle.setAttribute('fill', '#facc15');
-      gContainer.appendChild(circle);
-    }
-
-    if (currentGlucose > 6.5) {
-      // High Glucose -> Insulin secreted
-      status.innerText = 'উচ্চ রক্ত শর্করা (Hyperglycemia: ' + currentGlucose.toFixed(1) + ' mmol/L)';
-      status.style.color = '#dc2626';
-      hormone.innerText = 'বিটা (β) কোষ সক্রিয় → ইনসুলিন নিঃসরণ বৃদ্ধি!';
-      hormone.style.color = '#059669';
-      action.innerText = 'ইনসুলিন রক্ত থেকে গ্লুকোজ কোষে ঢোকাচ্ছে ও যকৃতে গ্লাইকোজেন জমা করছে।';
-      liverTxt.innerText = 'গ্লাইকোজেনেসিস সক্রিয় (গ্লুকোজ সঞ্চয় ↑)';
-      cellTxt.innerText = 'কোষে দ্রুত গ্লুকোজ শোষণ হচ্ছে';
-      insArrow.setAttribute('stroke-width', '6');
-      gluArrow.setAttribute('stroke-width', '1');
-    } else if (currentGlucose < 4.0) {
-      // Low Glucose -> Glucagon secreted
-      status.innerText = 'নিম্ন রক্ত শর্করা (Hypoglycemia: ' + currentGlucose.toFixed(1) + ' mmol/L)';
-      status.style.color = '#ea580c';
-      hormone.innerText = 'আলফা (α) কোষ সক্রিয় → গ্লুকাগন নিঃসরণ বৃদ্ধি!';
-      hormone.style.color = '#d97706';
-      action.innerText = 'গ্লুকাগন যকৃতের সঞ্চিত গ্লাইকোজেন ভেঙে রক্তে মুক্ত গ্লুকোজ সরবরাহ করছে।';
-      liverTxt.innerText = 'গ্লাইকোজেনোলাইসিস সক্রিয় (গ্লাইকোজেন ভাঙন ↑)';
-      cellTxt.innerText = 'কোষীয় শক্তি সঞ্চয় মোড';
-      insArrow.setAttribute('stroke-width', '1');
-      gluArrow.setAttribute('stroke-width', '6');
-    } else {
-      // Normal
-      status.innerText = 'স্বাভাবিক রক্ত শর্করা (Homeostasis: ' + currentGlucose.toFixed(1) + ' mmol/L)';
-      status.style.color = '#059669';
-      hormone.innerText = 'ইনসুলিন ও গ্লুকাগন সুষম ভারসাম্যে রয়েছে।';
-      hormone.style.color = '#475569';
-      action.innerText = 'দেহের স্বাভাবিক বিপাকীয় কাজ সুন্দরভাবে চলছে।';
-      liverTxt.innerText = 'গ্লাইকোজেন সঞ্চয়: পরিমিত';
-      cellTxt.innerText = 'কোষীয় গ্লুকোজ গ্রহণ: স্বাভাবিক';
-      insArrow.setAttribute('stroke-width', '3');
-      gluArrow.setAttribute('stroke-width', '3');
-    }
-  }
-
-  // Initialize
-  updateGlucoseVisualization();
-</script>
-</body>
-</html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>সমন্বয়: উদ্ভিদ হরমোন, স্নায়ু ও গ্রন্থির ল্যাব</title><style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f3f8f7;color:#1c2f2d;font:15px/1.6 "Hind Siliguri","Noto Sans Bengali","Kohinoor Bangla","Bangla Sangam MN",Vrinda,"Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:760px;margin:0 auto;padding:8px 8px 32px}
+h1{font-size:17px;line-height:1.35;margin:2px 4px 8px;color:#0b5a54}
+.tabs{display:grid;gap:6px;margin-bottom:8px}
+.tabs button{min-height:42px;padding:4px 2px;border:1px solid #cfe1de;border-radius:10px;background:#fff;font-size:13px;line-height:1.25;font-weight:600;color:#33524e}
+.tabs button[aria-selected=true]{background:#0f766e;border-color:#0f766e;color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid #d9e7e4;border-radius:14px;padding:8px;margin-bottom:10px}
+.lead{margin:0 4px 6px;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.seg button,.btn{flex:1 1 auto;min-height:42px;padding:4px 10px;border:1px solid #bcd6d2;border-radius:10px;background:#eff7f5;font-size:13.5px;font-weight:600;line-height:1.25;color:#17534d}
+.seg button[aria-pressed=true]{background:#0f766e;border-color:#0f766e;color:#fff}
+.btn.pri{background:#b45309;border-color:#b45309;color:#fff}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+svg.art{display:block;width:100%;height:auto;max-height:74vh;border-radius:10px;background:linear-gradient(#fbfdfc,#eef5f3);touch-action:manipulation}
+svg.art text{font-family:inherit;font-size:14px;fill:#1c2f2d;font-weight:600}
+svg.art text.sm{font-size:13px;font-weight:500}
+.ld{stroke:#5d7572;stroke-width:1;fill:none}.ldd{fill:#33524e}
+[data-p]{cursor:pointer;transition:opacity .25s}
+svg.sel [data-p]{opacity:.28}svg.sel [data-p].hot{opacity:1}
+svg.sel g.lab.hot text{fill:#a63c0b}svg.sel g.lab.hot .ld{stroke:#a63c0b;stroke-width:1.8}svg.sel g.lab.hot .ldd{fill:#a63c0b}
+.info{margin-top:6px;padding:8px 10px;border-left:4px solid #0f766e;background:#f1f8f6;border-radius:6px 10px 10px 6px;font-size:14px;min-height:64px}
+.info b{color:#0b5a54}.info.warn{border-color:#b45309;background:#fdf5ea}.info.warn b{color:#8a3d05}
+.sl{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13.5px;font-weight:600}
+.sl input{flex:1;min-width:0;height:40px;accent-color:#0f766e;margin:0}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.leg button{min-height:40px;padding:3px 8px;text-align:left;border:1px solid #d5e4e1;border-radius:9px;background:#fff;font-size:13.5px;line-height:1.25}
+.leg button[aria-pressed=true]{background:#0f766e;color:#fff;border-color:#0f766e}
+.leg i{font-style:normal;display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:11px;background:#dcebe8;color:#0b5a54;text-align:center;font-size:12.5px;font-weight:700;margin-right:6px}
+details{margin-top:8px;background:#fff;border:1px solid #d9e7e4;border-radius:12px;padding:0 12px}
+summary{min-height:42px;display:flex;align-items:center;font-weight:700;color:#0b5a54;cursor:pointer}
+details ul{margin:0 0 10px;padding-left:18px}details p{margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:0 0 10px}td,th{border:1px solid #d5e4e1;padding:5px 7px;text-align:left;vertical-align:top}th{background:#edf6f4}
+.q{padding:4px 2px}.q p{margin:4px 2px 8px;font-weight:700}
+.q button{display:block;width:100%;min-height:44px;margin:0 0 7px;padding:7px 12px;text-align:left;border:1px solid #cfe1de;border-radius:10px;background:#fff;font-size:14.5px;line-height:1.35}
+.q button.ok{background:#e2f4e8;border-color:#2f855a}.q button.no{background:#fbe9e7;border-color:#c0392b}
+@media(min-width:620px){svg.art{max-width:560px;margin:0 auto}.leg{grid-template-columns:1fr 1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.tabs{grid-template-columns:repeat(4,1fr)}@media(min-width:620px){.tabs{grid-template-columns:repeat(8,1fr)}}
+.on-soil text{fill:#fff!important}.on-soil .ld{stroke:#fff}.on-soil .ldd{fill:#fff}.g3{display:grid;grid-template-columns:repeat(3,1fr)}.g2{display:grid;grid-template-columns:repeat(2,1fr)}
+</style></head><body><div class="app">
+<h1>সমন্বয়: হরমোন ও স্নায়ু চালিয়ে দেখো</h1>
+<div class="tabs" role="tablist">
+<button data-lab-tab="plant" role="tab">উদ্ভিদ হরমোন</button><button data-lab-tab="tropism" role="tab">উদ্ভিদের চলন</button><button data-lab-tab="neuron" role="tab">নিউরন</button><button data-lab-tab="brain" role="tab">মস্তিষ্ক</button><button data-lab-tab="reflex" role="tab">প্রতিবর্তী ক্রিয়া</button><button data-lab-tab="glands" role="tab">হরমোন গ্রন্থি</button><button data-lab-tab="disorder" role="tab">স্নায়ু ও হরমোনের রোগ</button><button data-lab-tab="quiz" role="tab">নিজেকে যাচাই</button></div>
+
+<section class="panel" id="p-plant"><div class="card">
+<div class="seg g3" id="plm"><button data-v="aux">অক্সিন</button><button data-v="gib">জিবেরেলিন</button><button data-v="cyt">সাইটোকাইনিন</button><button data-v="eth">ইথিলিন</button><button data-v="flo">ফ্লোরিজেন</button><button data-v="aba">অ্যাবসিসিক অ্যাসিড</button></div>
+<div id="plh"></div>
+<div class="row"><button class="btn pri" id="plg">হরমোন দাও</button><button class="btn" id="plr">আগের অবস্থা</button></div>
+<div class="info" id="pli"></div></div>
+<details><summary>কোন হরমোনের কী কাজ?</summary><table><tr><th>হরমোন</th><th>মূল কাজ</th></tr><tr><td>অক্সিন</td><td>শাখাকলমে মূল গজানো, অগ্রভাগের বৃদ্ধি, অকালে ফল ঝরা রোধ</td></tr><tr><td>জিবেরেলিন</td><td>পর্বমধ্য লম্বা করা, বীজের সুপ্তাবস্থা কাটানো</td></tr><tr><td>সাইটোকাইনিন</td><td>কোষ বিভাজন, বার্ধক্য বিলম্বিত করা</td></tr><tr><td>ইথিলিন</td><td>ফল পাকানো, পাতা ও ফল ঝরানো</td></tr><tr><td>ফ্লোরিজেন</td><td>পাতায় তৈরি হয়ে পত্রমুকুলকে পুষ্পমুকুল করা</td></tr></table></details></section>
+
+<section class="panel" id="p-tropism"><div class="card">
+<div class="seg g3" id="trm"><button data-v="light">আলো</button><button data-v="grav">অভিকর্ষ</button><button data-v="day">দিনের দৈর্ঘ্য</button></div>
+<div id="trh"></div><div id="trc"></div><div class="info" id="tri"></div></div>
+<details><summary>চলনের ধরন</summary><ul><li><b>ফটোট্রপিজম:</b> কাণ্ড আলোর দিকে, মূল আলোর বিপরীতে বাঁকে।</li><li><b>জিওট্রপিজম:</b> মূল অভিকর্ষের দিকে, কাণ্ড বিপরীতে বাড়ে।</li><li><b>ফটোপিরিওডিজম:</b> দিন ও রাতের দৈর্ঘ্য ফুল ফোটা নিয়ন্ত্রণ করে।</li></ul></details></section>
+
+<section class="panel" id="p-neuron"><div class="card">
+<div class="seg g2" id="nem"><button data-v="cell">নিউরনের গঠন</button><button data-v="syn">সিন্যাপস কাছ থেকে</button></div>
+<div id="neh"></div><div class="row" id="nec"></div><div class="info" id="nei"></div></div>
+<details><summary>নিউরন কেন বিশেষ কোষ?</summary><ul><li>নিউরনে সক্রিয় সেন্ট্রিওল থাকে না, তাই এটি বিভাজিত হয় না।</li><li>ডেনড্রাইট উদ্দীপনা গ্রহণ করে, অ্যাক্সন তা পরের কোষে পৌঁছায়।</li><li>একটি নিউরনের অ্যাক্সন ও পরের নিউরনের ডেনড্রাইটের সংযোগস্থলই সিন্যাপস।</li></ul></details></section>
+
+<section class="panel" id="p-brain"><div class="card">
+<p class="lead" id="brq"></p>
+<div id="brh"></div><div class="info" id="bri"></div>
+<div class="row"><button class="btn pri" id="brn">পরের কাজ</button><button class="btn" id="brf">শুধু গঠন দেখো</button></div></div>
+<details><summary>মস্তিষ্কের তিন ভাগ</summary><ul><li><b>অগ্রমস্তিষ্ক:</b> সেরিব্রাম, থ্যালামাস, হাইপোথ্যালামাস।</li><li><b>মধ্যমস্তিষ্ক:</b> অগ্র ও পশ্চাৎমস্তিষ্ককে যুক্ত করে।</li><li><b>পশ্চাৎমস্তিষ্ক:</b> সেরিবেলাম, পনস, মেডুলা অবলংগাটা।</li></ul></details></section>
+
+<section class="panel" id="p-reflex"><div class="card">
+<div class="seg g3" id="rem"><button data-v="ok">সব ঠিক</button><button data-v="s">সংবেদী কাটা</button><button data-v="m">আজ্ঞাবাহী কাটা</button></div>
+<div id="reh"></div>
+<div class="row"><button class="btn pri" id="re1">আগুনে ছোঁয়াও</button><button class="btn" id="re2">এক ধাপ এগোও</button></div>
+<div class="info" id="rei"></div></div>
+<details><summary>প্রতিবর্তী পথের পাঁচটি অংশ</summary><p>গ্রাহক অঙ্গ (ত্বক) → সংবেদী নিউরন → অনুবর্তী নিউরন (সুষুম্নাকাণ্ডে) → আজ্ঞাবাহী নিউরন → সাড়া দেওয়ার অঙ্গ (পেশি)।</p></details></section>
+
+<section class="panel" id="p-glands"><div class="card">
+<div class="seg g3" id="glm"><button data-v="f">নারীদেহ</button><button data-v="m">পুরুষদেহ</button><button data-v="glu">রক্তের গ্লুকোজ</button></div>
+<div id="glh"></div><div id="glc"></div><div class="info" id="gli"></div></div>
+<details><summary>নালিহীন গ্রন্থি মানে কী?</summary><p>এসব গ্রন্থির নিজস্ব নালি নেই। হরমোন সরাসরি রক্তে মেশে এবং রক্তের সাথে দূরের অঙ্গে গিয়ে কাজ করে।</p></details></section>
+
+<section class="panel" id="p-disorder"><div class="card">
+<div class="seg g2" id="dsm"><button data-v="str">স্ট্রোক</button><button data-v="par">পারকিনসন</button><button data-v="epi">এপিলেপসি (মৃগী)</button><button data-v="goi">গলগণ্ড</button></div>
+<div id="dsh"></div><div id="dsc"></div><div class="info" id="dsi"></div></div>
+<details><summary>ডায়াবেটিস নিয়ন্ত্রণের তিন D</summary><ul><li><b>Discipline:</b> শৃঙ্খলা</li><li><b>Diet:</b> খাদ্য নিয়ন্ত্রণ</li><li><b>Drug:</b> ওষুধ সেবন</li><li>ইনসুলিন না থাকলে কী হয়, তা “হরমোন গ্রন্থি” ট্যাবের গ্লুকোজ মডেলে চালিয়ে দেখো।</li></ul></details></section>
+
+<section class="panel" id="p-quiz"><div class="card" id="qz"></div></section>
+</div><script>
+'use strict';
+const Q=(s,r)=>(r||document).querySelector(s),QA=(s,r)=>[...(r||document).querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f1=n=>Math.round(n*10)/10,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* smooth curve through points (Catmull-Rom to cubic) */
+function curve(p,closed,k){k=k||6;const n=p.length,g=i=>closed?p[(i+n)%n]:p[clamp(i,0,n-1)];let d='M'+f1(p[0][0])+' '+f1(p[0][1]);
+ for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+='C'+f1(b[0]+(c[0]-a[0])/k)+' '+f1(b[1]+(c[1]-a[1])/k)+' '+f1(c[0]-(e[0]-b[0])/k)+' '+f1(c[1]-(e[1]-b[1])/k)+' '+f1(c[0])+' '+f1(c[1]);}
+ return d+(closed?'Z':'');}
+const B=(...a)=>curve(pts(a),true),L=(...a)=>curve(pts(a),false);
+function pts(a){if(Array.isArray(a[0]))return a[0].length&&Array.isArray(a[0][0])?a[0]:a;const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o;}
+/* sample a centreline and offset it: organic tube of changing width */
+function sample(p,n){const o=[],m=p.length-1;for(let i=0;i<=n;i++){const u=i/n*m,j=Math.min(Math.floor(u),m-1),t=u-j,a=p[Math.max(j-1,0)],b=p[j],c=p[j+1],e=p[Math.min(j+2,m)];const q=k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-e[k])*t*t+(-a[k]+3*b[k]-3*c[k]+e[k])*t*t*t);o.push([q(0),q(1)]);}return o;}
+function normals(s){return s.map((_,i)=>{const a=s[Math.max(i-1,0)],b=s[Math.min(i+1,s.length-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l];});}
+function wAt(w,t){if(typeof w==='function')return w(t);const u=t*(w.length-1),j=Math.min(Math.floor(u),w.length-2),x=u-j,s=x*x*(3-2*x);return lerp(w[j],w[j+1],s);}
+function tubePts(p,w,n,w2){n=n||12;const s=sample(p,n),N=normals(s),l=[],r=[];s.forEach((q,i)=>{const a=wAt(w,i/n),b=wAt(w2||w,i/n);l.push([q[0]+N[i][0]*a,q[1]+N[i][1]*a]);r.unshift([q[0]-N[i][0]*b,q[1]-N[i][1]*b]);});return l.concat(r);}
+const T=(p,w,n,w2)=>curve(tubePts(p,w,n,w2),true);
+let uid=0;
+/* solid form lit from upper left */
+function form(d,fill,line,o){o=o||{};const id='c'+(++uid);return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"${o.op?` opacity="${o.op}"`:''}/><g clip-path="url(#${id})">${o.tex||''}<path d="${d}" fill="none" stroke="${line}" stroke-width="${o.sh||9}" opacity="${o.so||.28}" transform="translate(${o.dx||-1.5} ${o.dy||-2})"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${o.hi||5}" opacity="${o.ho||.4}" transform="translate(${o.hx||2.5} ${o.hy||3})"/></g><path d="${d}" fill="none" stroke="${line}" stroke-width="${o.sw||1.7}" stroke-linejoin="round"/>`;}
+const P=(d,a)=>`<path d="${d}" ${a||''}/>`;
+const line=(d,c,w,x)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||1.5}" stroke-linecap="round" stroke-linejoin="round" ${x||''}/>`;
+const G=(id,s,x)=>`<g data-p="${id}" ${x||''}>${s}</g>`;
+const hit=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r||21}" fill="transparent"/>`;
+/* label with leader: text at x,y ; dot at tx,ty */
+const mctx=document.createElement('canvas').getContext('2d');
+function tw(t){mctx.font='600 14px '+getComputedStyle(document.body).fontFamily;return mctx.measureText(t).width;}
+function LB(id,t,x,y,tx,ty,an){an=an||'start';const ls=String(t).split('|'),w=Math.max(...ls.map(tw)),n=ls.length,my=y-5+(n-1)*8;
+ const sx=f1(an==='start'?x+w+3:an==='end'?x-w-3:x),sy=an==='middle'?(ty>y?y+4+(n-1)*16:y-15):my;
+ return `<g class="lab" data-p="${id}"><path class="ld" d="M${sx} ${sy}L${tx} ${ty}"/><circle class="ldd" cx="${tx}" cy="${ty}" r="2.6"/><rect x="${f1(an==='start'?x-4:an==='end'?x-w-4:x-w/2-4)}" y="${y-26}" width="${f1(w+8)}" height="${28+n*16}" fill="transparent"/>${ls.map((z,i)=>`<text x="${x}" y="${y+i*16}" text-anchor="${an}">${z}</text>`).join('')}</g>`;}
+const NUM=(id,n,x,y)=>`<g class="num" data-p="${id}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="9.5" fill="#fff" stroke="#0f766e" stroke-width="1.6"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="font-size:12.5px">${bn(n)}</text></g>`;
+const svg=(id,w,h,s,al)=>`<svg class="art" id="${id}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${al||''}">${s}</svg>`;
+/* tappable parts */
+function pick(sv,id,info,db,leg){if(typeof sv==='string')sv=Q(sv);const on=id&&db[id]&&sv.dataset.sel!==id;sv.dataset.sel=on?id:'';sv.classList.toggle('sel',!!on);
+ QA('[data-p]',sv).forEach(e=>e.classList.toggle('hot',!!on&&e.dataset.p===id));if(leg)QA('button',Q(leg)).forEach(b=>b.setAttribute('aria-pressed',!!on&&b.dataset.k===id));
+ Q(info).innerHTML=on?`<b>${db[id][0]}</b><br>${db[id][1]}`:db._;return on;}
+function wire(svs,info,db,leg){const sv=Q(svs);Q(info).innerHTML=db._;sv.addEventListener('click',e=>{const g=e.target.closest('[data-p]');pick(sv,g?g.dataset.p:'',info,db,leg);});if(leg)Q(leg).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(sv,b.dataset.k,info,db,leg);});}
+function seg(sel,fn){const el=Q(sel);el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.v);});function set(v){QA('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));fn(v);}return set;}
+function tween(ms,step,done){if(RM||ms<=0){step(1);done&&done();return()=>{};}let t0,on=true;const k=t=>{if(!on)return;t0=t0||t;const u=Math.min(1,(t-t0)/ms);step(ease(u));u<1?requestAnimationFrame(k):done&&done();};requestAnimationFrame(k);return()=>{on=false;};}
+/* looping clock that runs only while its panel is visible */
+function clock(panel,fn,btn){let run=!RM,last=0,t=0;const b=btn&&Q(btn),lab=()=>{if(b){b.textContent=run?'❚❚ থামাও':'▶ চালাও';}};lab();if(b)b.onclick=()=>{run=!run;lab();};
+ const k=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(run&&Q('#p-'+panel).classList.contains('on')&&!document.hidden){t+=dt;fn(t,dt);}requestAnimationFrame(k);};fn(0,0);requestAnimationFrame(k);return{set:v=>{run=v;lab();},get on(){return run;},step:d=>{t+=d;fn(t,d);}};}
+function quiz(sel,qs){let i=0,sc=0;const el=Q(sel);const show=()=>{if(i>=qs.length){el.innerHTML=`<div class="info"><b>${bn(qs.length)}টির মধ্যে ${bn(sc)}টি সঠিক।</b><br>${sc===qs.length?'চমৎকার, সব ধারণা পরিষ্কার।':'যেগুলো ভুল হয়েছে, সেই ট্যাবের মডেলটি আরেকবার চালিয়ে দেখো।'}</div><div class="row"><button class="btn" id="qa">আবার দাও</button></div>`;Q('#qa').onclick=()=>{i=sc=0;show();};return;}
+ const q=qs[i];el.innerHTML=`<div class="q"><div style="font-size:13px;color:#4c6663">প্রশ্ন ${bn(i+1)} / ${bn(qs.length)}</div><p>${q[0]}</p>${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}<div id="qf"></div></div>`;
+ QA('.q button',el).forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===q[2];if(ok)sc++;QA('.q button',el).forEach((x,m)=>{x.disabled=true;if(m===q[2])x.className='ok';else if(m===j)x.className='no';});Q('#qf').innerHTML=`<div class="info${ok?'':' warn'}"><b>${ok?'সঠিক।':'ঠিক হয়নি।'}</b> ${q[3]}</div><div class="row"><button class="btn pri" id="qn">${i<qs.length-1?'পরের প্রশ্ন':'ফল দেখো'}</button></div>`;Q('#qn').onclick=()=>{i++;show();};});};show();}
+function openTab(id){const bs=QA('[data-lab-tab]');if(!bs.some(b=>b.dataset.labTab===id))id=bs[0].dataset.labTab;bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));QA('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));}
+const fromHash=()=>openTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+function boot(){QA('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.labTab;try{history.replaceState(null,'','#tab='+id);}catch(e){}openTab(id);}));addEventListener('hashchange',fromHash);fromHash();}
+/* shared paints */
+const lg=(id,a,b,c,x)=>`<linearGradient id="${id}" ${x||'x1="0" y1="0" x2="1" y2="1"'}><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const rg=(id,a,b,c)=>`<radialGradient id="${id}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${lg('bone','#fffaf0','#efe3c8','#d2bd90')}${lg('boneD','#eadbb9','#d9c598','#b99f6c')}${lg('skin','#fbe8d9','#f1d1b8','#dcae8e')}${lg('mus','#d9756a','#b8483f','#8b2f2a','x1="0" y1="0" x2="1" y2="0"')}${lg('cart','#f2fafc','#cfe5ec','#9fc2cf')}${lg('nerve','#f8dd92','#e3b23c','#b98618')}${rg('nuc','#b9a3d6','#7a5aa6','#563c80')}${lg('tend','#fffdf6','#ece6d2','#c9bf9f')}${rg('fluid','#fdf6d8','#f3e29a','#dcc05c')}${rg('red','#e98176','#c8372d','#8f211b')}${lg('liver','#b45a4e','#8a3b32','#65261f')}${lg('stem','#a9cf82','#78ab4f','#4d7d34','x1="0" y1="0" x2="1" y2="0"')}${lg('leaf','#9ccf6c','#5f9e4a','#3c7736')}</defs></svg>`);
+
+const hx=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=h(a),y=h(b);return'#'+x.map((v,i)=>Math.round(lerp(v,y[i],t)).toString(16).padStart(2,'0')).join('');};
+const at=(s,u)=>{const v=clamp(u,0,1)*(s.length-1),i=Math.min(Math.floor(v),s.length-2),t=v-i;return[lerp(s[i][0],s[i+1][0],t),lerp(s[i][1],s[i+1][1],t)];};
+const txt=(x,y,s,a)=>`<text x="${x}" y="${y}" ${a||'text-anchor="middle"'}>${s}</text>`;
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe27a"/><stop offset="1" stop-color="#f29a1f" stop-opacity="0"/></radialGradient>
+${lg('soil','#9a7450','#7d5a3b','#5d4129','x1="0" y1="0" x2="0" y2="1"')}${lg('pot','#dd9468','#c26f45','#8f4a2a','x1="0" y1="0" x2="1" y2="0"')}${lg('brainP','#f7d3c6','#e6a897','#c07c6d')}${lg('brainD','#efc0a9','#d9957f','#aa6555')}${lg('kid','#c9786a','#a24a3f','#742f29')}${lg('panc','#f6dca6','#e3b56c','#b98540')}${lg('glan','#f0a58b','#d4694f','#9a3f2c')}${lg('gonad','#fbe3d6','#eab59e','#c1806a')}
+<linearGradient id="som" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="170" y2="170"><stop offset="0" stop-color="#fbe6a9"/><stop offset=".55" stop-color="#ecc55c"/><stop offset="1" stop-color="#c9962a"/></linearGradient></defs></svg>`);
+const glow=(x,y,r,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||11}" fill="url(#glow)" opacity="${o==null?1:o}"/>`;
+/* ================= plant ================= */
+function leaf(x,y,len,ang,o){o=o||{};const w=len*(o.w||.27),c=o.c||['url(#leaf)','#35662f'];let v='';for(let i=1;i<5;i++){const a=len*i/5.4,h=w*.78*Math.sin(Math.PI*Math.min(.95,i/5.2+.08));v+=`M${f1(a)} 0L${f1(a+len*.13)} ${f1(-h)}M${f1(a)} 0L${f1(a+len*.13)} ${f1(h)}`;}
+ const d=`M0 0C${f1(len*.12)} ${f1(-w*.9)} ${f1(len*.55)} ${f1(-w*1.35)} ${f1(len)} 0C${f1(len*.55)} ${f1(w*1.2)} ${f1(len*.12)} ${f1(w*.9)} 0 0Z`;
+ return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})">${line('M-7 0L2 0',c[1],2.4)}<path d="${d}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.3"/><path d="M0 0C${f1(len*.12)} ${f1(w*.9)} ${f1(len*.55)} ${f1(w*1.2)} ${f1(len)} 0Z" fill="#1f4a22" opacity=".16"/>${line(v,'#dff0c0',.9,'opacity=".6"')}${line(`M0 0L${f1(len*.95)} 0`,'#e6f4c9',1.5,'opacity=".85"')}</g>`;}
+function flower(x,y,r,o){o=o||{};if(r<1)return'';const n=o.n||9;let s='';for(let k=0;k<2;k++)for(let i=0;i<n;i++){const a=i*360/n+k*180/n,l=r*(k?.72:1),w=r*.24;s+=`<path transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})" d="M0 0C${f1(l*.3)} ${f1(-w)} ${f1(l*.85)} ${f1(-w*1.1)} ${f1(l)} 0C${f1(l*.85)} ${f1(w*1.1)} ${f1(l*.3)} ${f1(w)} 0 0Z" fill="${k?(o.c2||'#fbd3dc'):(o.c||'#eda0b5')}" stroke="${o.s||'#b9597a'}" stroke-width=".8"/>`;}
+ return s+`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.25)}" fill="#e9b83a" stroke="#a87a17"/><circle cx="${f1(x-r*.06)}" cy="${f1(y-r*.07)}" r="${f1(r*.1)}" fill="#f9e08c"/>`;}
+function roots(x,y,t,n){let s='';seed=11;for(let i=0;i<n;i++){const a=lerp(-1,1,i/(n-1)),l=(34+rnd()*22)*t,p=[[x+a*4,y],[x+a*(10+l*.35),y+l*.4],[x+a*(16+l*.75),y+l*.78],[x+a*(18+l*.95)+rnd()*4,y+l]];if(l>2){s+=P(T(p,[2.4,1.8,1.2,.4],10),'fill="#f0e2c2" stroke="#a5875a" stroke-width=".9"');if(t>.5)s+=line(`M${f1(p[1][0])} ${f1(p[1][1])}l${f1(a*9+3)} 9M${f1(p[2][0])} ${f1(p[2][1])}l${f1(a*7-4)} 10`,'#d9c294',1.1);}}return s;}
+const SO=s=>`<g class="on-soil">${s}</g>`;const soil=(y,h)=>`<path d="M0 ${y}C60 ${y-5} 120 ${y+4} 180 ${y-2}C240 ${y-7} 300 ${y+4} 360 ${y-2}V${h}H0Z" fill="url(#soil)"/>`+(()=>{seed=5;let s='';for(let i=0;i<34;i++)s+=`<ellipse cx="${f1(rnd()*360)}" cy="${f1(y+12+rnd()*(h-y-16))}" rx="${f1(1.5+rnd()*3.5)}" ry="${f1(1+rnd()*2)}" fill="${i%2?'#4f3722':'#b48d64'}" opacity=".5"/>`;return s;})();
+function fruit(x,y,r,c){return line(`M${x} ${y-r-10}Q${x-2} ${y-r-4} ${x} ${y-r+3}`,'#4d7d34',2.4)+form(`M${x} ${y-r*.82}C${x+r*.6} ${y-r*1.15} ${x+r*1.12} ${y-r*.5} ${x+r*1.05} ${y+r*.1}C${x+r} ${y+r*.8} ${x+r*.4} ${y+r} ${x} ${y+r*.94}C${x-r*.4} ${y+r} ${x-r} ${y+r*.8} ${x-r*1.05} ${y+r*.1}C${x-r*1.12} ${y-r*.5} ${x-r*.6} ${y-r*1.15} ${x} ${y-r*.82}Z`,c,hx(c,'#3c2410',.5),{sh:9,hi:4,sw:1.4})+`<path d="M${x} ${y-r*.8}l-8 -3l5 5l-5 5l8 -4l8 4l-5 -5l5 -5Z" fill="#5f9e4a" stroke="#35662f" stroke-width=".8"/>`;}
+function cells(cx,cy,r,t){ /* inset: cells dividing */
+ let s=`<clipPath id="cyc"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" fill="#dcecc6"/><g clip-path="url(#cyc)">`;
+ const c=(x,y,w,h,nu)=>`<rect x="${f1(x+1)}" y="${f1(y+1)}" width="${f1(w-2)}" height="${f1(h-2)}" rx="6" fill="#eef7dc" stroke="#5f9e4a" stroke-width="2.2"/>`+nu.map(q=>`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(Math.min(8,w*.2))}" fill="url(#nuc)" stroke="#563c80" stroke-width=".8"/>`).join('');
+ const W=r*2/2;for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=cx-r+i*W,y=cy-r+j*W,my=y+W/2,mx=x+W/2;
+  if(t<.15)s+=c(x,y,W,W,[[mx,my]]);else if(t<.4){const q=(t-.15)/.25*W*.26;s+=c(x,y,W,W,[[mx-q,my],[mx+q,my]]);}
+  else if(t<.6)s+=c(x,y,W/2,W,[[x+W/4,my]])+c(mx,y,W/2,W,[[x+W*.75,my]]);
+  else if(t<.8){const q=(t-.6)/.2*W*.25;s+=c(x,y,W/2,W,[[x+W/4,my-q],[x+W/4,my+q]])+c(mx,y,W/2,W,[[x+W*.75,my-q],[x+W*.75,my+q]]);}
+  else for(let k=0;k<4;k++)s+=c(x+(k%2)*W/2,y+(k>>1)*W/2,W/2,W/2,[[x+(k%2)*W/2+W/4,y+(k>>1)*W/2+W/4]]);}
+ return s+`</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#33524e" stroke-width="2"/>`;}
+let ph='aux',pt=0,pstop=null;
+function plant(){const k=ph,t=pt,cut=k==='aux',gap=k==='gib'?lerp(29,43,t):cut?32:36,n=cut?4:5,by=250,top=by-gap*n-8;
+ let s=soil(by,340),lab='';
+ if(cut)s+=roots(180,284,t,7);else s+=roots(180,258,1,9);
+ const pts=[[180,cut?290:264]];for(let i=0;i<=n;i++)pts.push([180+Math.sin(i*1.7)*4,by-gap*i-(i?4:0)]);
+ const stem=T(pts,cut?[6.5,6.5,6,5,4,3,2.2]:[8,7,6.5,5.6,4.4,3.4,2],30);
+ for(let i=1;i<=n;i++){const p=pts[i+1],r=i%2,big=[0,60,66,58,46,32][i]*(cut?.82:1);let o={},x=p[0]+(r?6:-6),y=p[1],a=r?-14-i*3:194+i*3;
+  if(k==='eth'&&i<3){const q=clamp(t*1.6,0,1),c=hx('#6fae52','#e0b040',q);o={c:[c,hx('#35662f','#94691a',q)]};const f=clamp((t-.45)/.55,0,1);if(f>0){x+=(r?26:-26)*f;y=lerp(y,by-6,f*f);a=lerp(a,r?12:168,f);}}
+  if(k==='aba'){a=r?lerp(a,38,t):lerp(a,142,t);}
+  s+=leaf(x,y,big,a,o);}
+ s+=form(stem,'url(#stem)','#3f6a2b',{sh:4,hi:2,sw:1.3});for(let i=1;i<=n;i++)s+=line(`M${f1(pts[i+1][0]-6)} ${f1(pts[i+1][1]+2)}q6 3 12 0`,'#3f6a2b',1.3);
+ const tp=pts[n+1];
+ if(k==='flo'){const u=clamp(t*1.4-.4,0,1);if(t<.5)s+=leaf(tp[0],tp[1],18*(1-t),-65)+leaf(tp[0],tp[1],18*(1-t),-115);s+=form(B(tp[0]-7,tp[1]-3,tp[0],tp[1]-20*(1-u*.5),tp[0]+7,tp[1]-3,tp[0],tp[1]+3),'url(#leaf)','#35662f',{sh:3,hi:2,sw:1.2})+flower(tp[0],tp[1]-10,32*u);}
+ else s+=leaf(tp[0],tp[1]+2,22,-62)+leaf(tp[0],tp[1]+2,22,-118);
+ if(k==='eth'){const c=t<.5?hx('#6fa84c','#e5a63a',t*2):hx('#e5a63a','#cf3f2c',t*2-1);const y=t>.9?lerp(0,46,(t-.9)*10):0;s+=line('M184 150Q214 146 224 160','#4d7d34',3)+fruit(226,186+y,17,c);}
+ if(cut)lab=LB('x','কাণ্ডের কাটা ডাল',12,40,177,150)+(t>.4?SO(LB('x','নতুন অস্থানিক মূল',352,326,206,312,'end')):SO(LB('x','কাটা প্রান্ত',352,326,186,288,'end')));
+ if(k==='gib')lab=line(`M192 ${f1(pts[3][1])}H262M192 ${f1(pts[4][1])}H262`,'#b45309',1,'stroke-dasharray="3 4"')+line(`M262 ${f1(pts[3][1])}H274M268 ${f1(pts[3][1])}V${f1(pts[4][1])}M262 ${f1(pts[4][1])}H274`,'#b45309',2)+txt(282,f1((pts[3][1]+pts[4][1])/2)-3,'পর্বমধ্য','text-anchor="start"')+txt(282,f1((pts[3][1]+pts[4][1])/2)+14,t>.9?'লম্বা':t<.1?'খাটো':'বাড়ছে','text-anchor="start" class="sm"');
+ if(k==='cyt')lab=line('M182 70L226 96','#33524e',1.2)+cells(284,122,60,t)+txt(284,202,t<.15?'কোষ ৪টি':t<.8?'বিভাজন চলছে':'কোষ ১৬টি')+LB('x','ভাজক কলা',12,34,177,68);
+ if(k==='eth')lab=(t<.95?LB('x',t<.15?'কাঁচা ফল':t<.75?'পাকছে':'পাকা ফল',352,140,238,177,'end'):LB('x','পাকা ফল',352,184,238,222,'end'))+(t>.5?SO(LB('x','ঝরে পড়া পাতা',10,322,118,by+2,'start')):'');
+ if(k==='flo')lab=LB('x','পাতায় তৈরি|হচ্ছে ফ্লোরিজেন',10,212,140,162,'start')+LB('x',t<.45?'পত্রমুকুল':t<.9?'পুষ্পমুকুল':'ফুল',12,34,tp[0]-8,tp[1]-8)+(t>.02&&t<.6?[0,.33,.66].map(o=>{const u=(t*2.4+o)%1;return`<circle cx="${f1(lerp(170,180,u*3>1?1:u*3))}" cy="${f1(lerp(176,tp[1],u))}" r="4" fill="#e8872c" stroke="#fff"/>`;}).join(''):'');
+ if(k==='aba'){const o=1-t;lab=`<circle cx="292" cy="96" r="54" fill="#cfe4b6" stroke="#33524e" stroke-width="2"/>`+line('M196 130L240 106','#33524e',1.2)+form(T([[292,56],[292-9.5-10*o,96],[292,136]],[4,11,4],14),'#9ccb78','#3c7736',{sh:4,hi:3,sw:1.6})+form(T([[292,56],[292+9.5+10*o,96],[292,136]],[4,11,4],14),'#9ccb78','#3c7736',{sh:4,hi:3,sw:1.6})+`<ellipse cx="292" cy="96" rx="${f1(.2+9*o)}" ry="24" fill="#24452a"/>`+txt(292,170,t>.8?'পত্ররন্ধ্র বন্ধ':t<.1?'পত্ররন্ধ্র খোলা':'বন্ধ হচ্ছে');}
+ Q('#plh').innerHTML=svg('pls',360,340,s+lab,'উদ্ভিদে হরমোনের প্রভাব');}
+const PI={aux:['একটি ডাল কেটে মাটিতে পুঁতলে শুরুতে মূল থাকে না। অক্সিন মাখালে কী হবে?','<b>শাখাকলমে মূল গজাল।</b> অক্সিনের প্রভাবে কাটা প্রান্ত থেকে অস্থানিক মূল বের হয়। কলম করার সময় মালিরা এটাই কাজে লাগান।'],gib:['জিবেরেলিন দিলে খাটো গাছে কোন অংশ বদলাবে: পাতার সংখ্যা, নাকি দুই পর্বের মাঝের দূরত্ব?','<b>পর্বমধ্য লম্বা হলো।</b> পর্বের সংখ্যা একই আছে, কিন্তু মাঝের দূরত্ব বেড়েছে। তাই খাটো উদ্ভিদ লম্বা হয়।'],cyt:['বৃত্তে কাণ্ডের আগার কোষ দেখা যাচ্ছে। সাইটোকাইনিন দিলে কোষ বড় হবে, না সংখ্যায় বাড়বে?','<b>কোষ বিভাজিত হয়ে ৪টি থেকে ১৬টি হলো।</b> সাইটোকাইনিন কোষ বিভাজন ঘটায়। ফলে উদ্ভিদ বাড়ে এবং বার্ধক্য দেরিতে আসে।'],eth:['ইথিলিন একটি গ্যাসীয় হরমোন। কাঁচা ফল আর নিচের পুরোনো পাতায় কী ঘটবে?','<b>ফল পাকল, পুরোনো পাতা ঝরল।</b> ইথিলিন ফল পাকায় এবং পাতা, ফুল ও ফল ঝরে পড়া ত্বরান্বিত করে।'],flo:['ফ্লোরিজেন তৈরি হয় পাতায়। কিন্তু কাজ করবে কোথায়?','<b>পত্রমুকুল পুষ্পমুকুলে বদলে ফুল ফুটল।</b> পাতা থেকে ফ্লোরিজেন কাণ্ডের আগায় পৌঁছে এই পরিবর্তন ঘটায়।'],aba:['পানির অভাবে অ্যাবসিসিক অ্যাসিড বাড়ে। বৃত্তের পত্ররন্ধ্রটি তখন খুলবে, না বন্ধ হবে?','<b>পত্ররন্ধ্র বন্ধ হলো, পানি কম বেরোবে।</b> অ্যাবসিসিক অ্যাসিড বৃদ্ধি কমায়। পত্ররন্ধ্রে এর কাজটি অতিরিক্ত তথ্য।']};
+const pask=()=>{Q('#pli').innerHTML='<b>আগে ভাবো:</b> '+PI[ph][0];Q('#pli').className='info';};
+const pset=seg('#plm',v=>{pstop&&pstop();ph=v;pt=0;plant();pask();});
+Q('#plg').onclick=()=>{pstop&&pstop();const k=ph;pstop=tween(2600,t=>{pt=t;plant();},()=>{Q('#pli').innerHTML=PI[k][1];});};
+Q('#plr').onclick=()=>{pstop&&pstop();pt=0;plant();pask();};pset('aux');
+/* ================= tropism ================= */
+const pot=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})">${form('M-34 6L34 6L27 58Q0 64 -27 58Z','url(#pot)','#7a3d20',{sh:8,hi:4})}${form('M-39 -5Q0 2 39 -5L37 9Q0 16 -37 9Z','url(#pot)','#7a3d20',{sh:4,hi:3})}<ellipse cx="0" cy="-5" rx="38" ry="6.500" fill="#6b4a2f" stroke="#7a3d20" stroke-width="1.300"/></g>`;
+let tb=0,tg=0,td=12,tmode='light',tstop=null;
+function bend(x,y,len,n,b,from){const p=[[x,y]];let a=from==null?-Math.PI/2:from;for(let i=0;i<n;i++){const u=i/n;a+=b/n*2*(u>.3?(u-.3)*2:0);x+=Math.cos(a)*len/n;y+=Math.sin(a)*len/n;p.push([x,y]);}return{p,a};}
+function cellFan(cx,cy,b,r){ /* two files of cells, the shaded file longer */
+ let s=`<clipPath id="fan"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r}" fill="#eef6e2"/><g clip-path="url(#fan)">`;
+ const N=5,k=-b*.2,h=22,nd=[];let x=cx+b*4,y=cy+h*2.5,a=-Math.PI/2-k*2.5;for(let i=0;i<=N;i++){nd.push([x,y,a]);a+=k;x+=Math.cos(a-k/2)*h;y+=Math.sin(a-k/2)*h;}
+ const off=(q,o)=>[q[0]-Math.sin(q[2])*o,q[1]+Math.cos(q[2])*o];
+ for(let j=0;j<4;j++)for(let i=0;i<N;i++){const o0=-32+j*16,o1=o0+16,c=[off(nd[i],o0),off(nd[i],o1),off(nd[i+1],o1),off(nd[i+1],o0)],m=[(c[0][0]+c[2][0])/2,(c[0][1]+c[2][1])/2];s+=`<path d="M${c.map(q=>f1(q[0])+' '+f1(q[1])).join('L')}Z" fill="#d6ebb6" stroke="#5f9e4a" stroke-width="2" stroke-linejoin="round"/><circle cx="${f1(m[0])}" cy="${f1(m[1])}" r="3" fill="url(#nuc)"/>`;
+  seed=i*13+j*7+3;const cnt=Math.round(2+(b*(j-1.5))*1.6);for(let q=0;q<cnt;q++)s+=`<circle cx="${f1(m[0]+(rnd()-.5)*11)}" cy="${f1(m[1]+(rnd()-.5)*15)}" r="2" fill="#d9601f"/>`;}
+ return s+`</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#33524e" stroke-width="2"/>`;}
+function dLight(){const b=tb,lx=180-b*122,ly=52+Math.abs(b)*22;let s='';
+ const an=Math.atan2(150-ly,150-lx);s+=`<path d="M${f1(lx)} ${f1(ly)}L${f1(150+Math.sin(an)*-90)} ${f1(150+Math.cos(an)*90)}L${f1(150+Math.sin(an)*90)} ${f1(150-Math.cos(an)*90)}Z" fill="#ffe9a0" opacity=".45"/>`;
+ s+=`<g transform="translate(${f1(lx)} ${f1(ly)}) rotate(${f1(an*57.3-90)})">${form('M-9 -30H9V-18L22 2H-22L-9 -18Z','#6e8a86','#33524e',{sh:5,hi:3})}<ellipse cy="4" rx="15" ry="8" fill="#fff3bf" stroke="#c99a2b"/></g>`;
+ const g=bend(150,272,150,24,-b*1.05);const e=g.p[24],m=g.p[15],q=g.p[19];
+ s+=pot(150,276)+leaf(m[0]-3,m[1],46,198-b*30)+leaf(q[0]+3,q[1],40,-18-b*50)+form(T(g.p.filter((_,i)=>i%3===0),[5.5,5,4.5,4,3.4],26),'url(#stem)','#3f6a2b',{sh:4,hi:2,sw:1.3})+leaf(e[0],e[1],28,g.a*57.3-30)+leaf(e[0],e[1],28,g.a*57.3+30);
+ for(let i=0;i<14;i++){const c=g.p[9+i],z=(i%2?1:-1),o=Math.abs(b)>.1?(i%4===0?-1:1)*Math.sign(b):z;s+=`<circle cx="${f1(c[0]+o*2.8)}" cy="${f1(c[1])}" r="2" fill="#d9601f"/>`;}
+ const c=g.p[13];s+=line(`M${f1(c[0]+6)} ${f1(c[1])}L242 218`,'#33524e',1.2)+cellFan(290,220,b,62);
+ s+=txt(290,304,Math.abs(b)<.2?'দুই পাশের কোষ সমান':b>0?'ডান পাশের কোষ লম্বা':'বাঁ পাশের কোষ লম্বা','text-anchor="middle" class="sm"')+`<circle cx="14" cy="318" r="4" fill="#d9601f"/>`+txt(23,323,'অক্সিন','text-anchor="start" class="sm"');
+ Q('#trh').innerHTML=svg('trs',360,340,s,'আলোর দিকে চারাগাছের বাঁক');}
+function dGrav(){const t=tg;let s='';
+ s+=`<rect x="20" y="96" width="320" height="150" rx="14" fill="#7d5a3b" opacity=".16"/>`+line('M328 30V74M328 74l-6 -10M328 74l6 -10','#4c6663',2.500)+txt(318,58,'অভিকর্ষ','text-anchor="end" class="sm"');
+ const st=bend(196,170,130,24,-1.45*t,0),rt=bend(164,170,112,24,-1.5*t,Math.PI),e=st.p[24],m=st.p[13];
+ s+=`<g>`+P(T(rt.p.filter((_,i)=>i%3===0),[6,5,4,3,.8],26),'fill="#f0e2c2" stroke="#a5875a" stroke-width="1.400"');
+ [6,9,12,15].forEach((i,j)=>{const c=rt.p[i];s+=line(`M${f1(c[0])} ${f1(c[1])}q${j%2?-8:-3} ${j%2?-9:10} ${j%2?-13:-10} ${lerp(j%2?-16:16,j%2?6:22,t)}`,'#cdb27f',1.6);});
+ const rc=rt.p[24];s+=`<circle cx="${f1(rc[0])}" cy="${f1(rc[1])}" r="4.500" fill="#e2c78e" stroke="#a5875a"/>`;
+ s+=leaf(m[0],m[1]-3,42,lerp(-60,-150,t))+leaf(m[0],m[1]+3,42,lerp(58,-12,t))+form(T(st.p.filter((_,i)=>i%3===0),[6,5.4,4.8,4,3.2],26),'url(#stem)','#3f6a2b',{sh:4,hi:2,sw:1.3})+leaf(e[0],e[1],30,st.a*57.3-32)+leaf(e[0],e[1],30,st.a*57.3+32);
+ s+=form(B(160,150,178,144,196,152,204,170,196,188,178,194,162,188,154,170),'#c99a5a','#7a5426',{sh:9,hi:5,tex:line('M168 148Q190 168 176 194','#a4733a',2)})+'</g>';
+ s+=t>.6?LB('x','কাণ্ড উপরে:|অভিকর্ষের বিপরীতে',16,28,f1(e[0]-6),f1(e[1]+16))+LB('x','মূল নিচে:|অভিকর্ষের দিকে',344,292,f1(rc[0]+8),f1(rc[1]-6),'end'):LB('x','কাণ্ড',250,130,262,166)+LB('x','মূল',60,130,96,168)+LB('x','শুইয়ে রাখা চারা',120,274,178,194);
+ Q('#trh').innerHTML=svg('trs',360,320,s,'শোয়ানো চারার কাণ্ড উপরে ও মূল নিচে বাঁকে');}
+function dDay(){const h=td,x0=24,W=312,dw=W*h/24;let s=`<rect x="${x0}" y="22" width="${W}" height="34" rx="10" fill="#33456b"/><path d="M${x0+10} 22H${f1(x0+dw)}V56H${x0+10}Q${x0} 56 ${x0} 46V32Q${x0} 22 ${x0+10} 22Z" fill="#ffe08a"/><circle cx="${f1(x0+dw/2-48)}" cy="39" r="8" fill="#eaa21e"/>`+txt(f1(x0+dw/2+8),44,'আলো '+bn(h)+' ঘ.')+txt(f1(x0+dw+(W-dw)/2),44,'আঁধার '+bn(24-h)+' ঘ.','text-anchor="middle" style="fill:#fff"');
+ s+=line(`M${x0+W/2} 58v8`,'#5d7572',1.5)+txt(x0+W/2,80,'১২ ঘণ্টা','text-anchor="middle" class="sm"');
+ const mum=h<12,let_=h>12;
+ const base=(x)=>pot(x,252,.95);
+ /* chrysanthemum */
+ let a=base(66)+form(T([[66,248],[65,210],[67,150]],[4,3.6,2.6],14),'url(#stem)','#3f6a2b',{sh:3,hi:1.5,sw:1.2})+leaf(68,226,34,-22,{w:.36})+leaf(63,212,34,204,{w:.36})+leaf(69,190,30,-28,{w:.36})+leaf(64,178,28,208,{w:.36});
+ a+=mum?flower(66,144,25,{n:14,c:'#f0b53a',c2:'#f8d675',s:'#a8740f'})+line('M67 196Q88 178 92 168','#4d7d34',3)+flower(94,164,15,{n:12,c:'#f0b53a',c2:'#f8d675',s:'#a8740f'}):leaf(67,152,20,-60)+leaf(67,152,20,-120);
+ /* lettuce */
+ let b=base(180);if(let_)b+=form(T([[180,240],[181,190],[180,138]],[6,5,2.6],14),'url(#stem)','#3f6a2b',{sh:3,hi:1.5,sw:1.2})+line('M181 184L160 158M181 176L203 150M180 160L166 134M180 154L196 130','#4d7d34',2.4);
+ const lf=(x,y,r,q,c)=>{const p=[];for(let i=0;i<18;i++){const z=i/18*Math.PI*2,o=r*(1+(i%2?.09:-.05));p.push([x+Math.cos(z)*o*1.05,y+Math.sin(z)*o*q]);}return form(curve(p,true),c,'#4a7d33',{sh:6,hi:4,sw:1.2,tex:line(`M${x} ${y+r*q}Q${x-2} ${y} ${x} ${y-r*q*.8}M${x} ${y+4}l${-r*.6} ${-r*.4}M${x} ${y+4}l${r*.6} ${-r*.4}`,'#eaf6cf',1.8)});};
+ b+=lf(156,232,22,.8,'#7db85a')+lf(204,232,22,.8,'#7db85a')+lf(168,220,22,.95,'#93c86c')+lf(193,220,22,.95,'#93c86c')+(let_?'':lf(180,214,20,1,'#acd986'))+lf(180,234,22,.72,'#b9e08f');
+ if(let_)b+=[[160,156],[203,148],[166,132],[196,128],[180,134]].map(q=>flower(q[0],q[1],10,{n:10,c:'#f2cf45',c2:'#f8e28a',s:'#a8860f'})).join('');
+ /* cucumber */
+ let c=base(294)+line('M330 250V120','#a98a5a',4)+form(T([[294,248],[302,215],[288,180],[300,150],[294,124]],[4,3.4,3,2.6,1.8],20),'url(#stem)','#3f6a2b',{sh:3,hi:1.5,sw:1.2})+line('M298 208Q316 200 326 204Q334 208 328 212','#5f9e4a',1.8)+line('M299 152Q314 142 326 146Q334 150 328 154','#5f9e4a',1.8)+leaf(300,220,32,24,{w:.5})+leaf(291,192,34,196,{w:.5})+leaf(298,158,32,-12,{w:.5})+leaf(294,128,24,-160,{w:.5})+form(T([[286,190],[280,205],[281,232]],[4,7,5],12),'#5d9a45','#2f5e28',{sh:4,hi:2,sw:1.2})+flower(297,122,14,{n:6,c:'#f2cf45',c2:'#f8e28a',s:'#a8860f'})+flower(272,176,11,{n:6,c:'#f2cf45',c2:'#f8e28a',s:'#a8860f'});
+ s+=a+b+c;[['চন্দ্রমল্লিকা','ছোট দিনের',66,mum],['লেটুস','বড় দিনের',180,let_],['শসা','দিন-নিরপেক্ষ',294,1]].forEach(q=>{s+=txt(q[2],330,q[0])+txt(q[2],347,q[1],'text-anchor="middle" class="sm"')+txt(q[2],100,q[3]?'ফুল ফুটেছে':'ফুল নেই',`text-anchor="middle" style="fill:${q[3]?'#1d6b43':'#9a3d14'}"`);});
+ Q('#trh').innerHTML=svg('trs',360,356,s,'দিনের দৈর্ঘ্য ও ফুল ফোটা');
+ Q('#tri').innerHTML=h<12?'<b>দিন ছোট, রাত বড়।</b> চন্দ্রমল্লিকায় ফুল এসেছে। ছোট দিনের উদ্ভিদের দৈনিক গড়ে ৮-১২ ঘণ্টা আলো লাগে।':h>12?'<b>দিন বড়, রাত ছোট।</b> লেটুসে ফুল এসেছে। বড় দিনের উদ্ভিদের দৈনিক গড়ে ১২-১৬ ঘণ্টা আলো লাগে।':'<b>আগে ভাবো:</b> দিন ছোট করলে কোন গাছে ফুল আসবে? শসায় ফুল আসে কেন সব অবস্থায়? স্লাইডার সরিয়ে দেখো।';}
+const trs=seg('#trm',v=>{tstop&&tstop();tmode=v;const c=Q('#trc'),i=Q('#tri');
+ if(v==='light'){tb=0;dLight();c.innerHTML='<div class="row"><button class="btn" data-b="1">আলো বাঁয়ে</button><button class="btn" data-b="0">উপরে</button><button class="btn" data-b="-1">ডানে</button></div>';i.innerHTML='<b>আগে ভাবো:</b> আলো বাঁ দিক থেকে এলে কোন পাশের কোষ বেশি লম্বা হবে, আলোর পাশের না অন্ধকার পাশের?';
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;tstop&&tstop();const a=tb,z=+b.dataset.b;tstop=tween(2200,t=>{tb=lerp(a,z,t);dLight();},()=>{i.innerHTML=z?`<b>কাণ্ড ${z>0?'বাঁয়ে':'ডানে'}, আলোর দিকে বাঁকল।</b> অন্ধকার পাশে অক্সিন বেশি জমে। সেখানকার কোষ বেশি লম্বা হয়ে কাণ্ডকে আলোর দিকে ঠেলে দেয়।`:'<b>কাণ্ড সোজা।</b> আলো সমান পড়লে দুই পাশে অক্সিন সমান, তাই কোষও সমান বাড়ে।';});};}
+ else if(v==='grav'){tg=0;dGrav();c.innerHTML='<div class="row"><button class="btn pri" data-g="1">কয়েক দিন পরে</button><button class="btn" data-g="0">আবার শোয়াও</button></div>';i.innerHTML='<b>আগে ভাবো:</b> চারাটি শুইয়ে অন্ধকারে রাখা হলো। কাণ্ড আর মূল কোন দিকে বাঁকবে?';
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;tstop&&tstop();const a=tg,z=+b.dataset.g;tstop=tween(z?2600:500,t=>{tg=lerp(a,z,t);dGrav();},()=>{i.innerHTML=z?'<b>মূল নিচে, কাণ্ড উপরে।</b> আলো ছাড়াই এমন হলো, কারণ উদ্ভিদ অভিকর্ষ অনুভব করে। এটিই জিওট্রপিজম।':'<b>আগে ভাবো:</b> কাণ্ড আর মূল কোন দিকে বাঁকবে?';});};}
+ else{td=12;c.onclick=null;c.innerHTML='<div class="sl"><span>৮ ঘ.</span><input type="range" min="8" max="16" step="1" value="12" id="tds" aria-label="দিনের দৈর্ঘ্য"><span>১৬ ঘ.</span></div>';Q('#tds').oninput=e=>{td=+e.target.value;dDay();};dDay();}});trs('light');
+/* ================= neuron ================= */
+const NX=[[120,122],[138,146],[166,168],[200,184],[232,204],[256,234],[264,272]],NAX=sample(NX,120),NDEN=[[[112,110],[82,78],[54,54],[36,28]],[[112,110],[116,62],[108,34],[118,10]],[[112,110],[152,82],[180,62],[202,38]],[[112,110],[72,116],[42,110],[14,96]],[[112,110],[84,146],[62,170],[34,184]]],NBR=[[[62,60],[42,58],[22,66]],[[111,44],[98,28],[86,12]],[[172,68],[192,72],[212,66]],[[50,112],[34,124],[14,130]],[[68,163],[62,182],[66,202]],[[100,90],[84,50],[76,34]]],NTE=[[[264,268],[250,292],[230,306]],[[264,268],[260,300],[256,322]],[[264,268],[280,294],[288,318]],[[264,268],[290,282],[314,290]]];
+let nmy=true,nmode='cell',nrev=false,nclk=null,np=0;
+const NDB={_:'<b>আগে ভাবো:</b> মায়েলিন সরালে উদ্দীপনা দ্রুত যাবে, না ধীরে? বোতাম চেপে মেলাও। কোনো অংশে চাপ দিলে তার কাজ দেখবে।',den:['ডেনড্রাইট','ডেনড্রনের সরু শাখা। অন্য নিউরন বা গ্রাহক থেকে উদ্দীপনা গ্রহণ করে।'],dron:['ডেনড্রন','কোষদেহের চারপাশের ছোট প্রলম্বিত অংশ। এর শাখাগুলোই ডেনড্রাইট।'],body:['কোষদেহ','নিউরনের প্রধান অংশ। এতে সাইটোপ্লাজম, নিউক্লিয়াস, মাইটোকন্ড্রিয়া, গলজিবডি থাকে। সক্রিয় সেন্ট্রিওল নেই বলে নিউরন বিভাজিত হয় না।'],nuc:['নিউক্লিয়াস','কোষদেহের কেন্দ্রে থাকে এবং কোষের কাজ নিয়ন্ত্রণ করে।'],nis:['নিসল দানা','কোষদেহের সাইটোপ্লাজমে ছড়ানো দানা। এখানে প্রোটিন তৈরি হয়।'],ax:['অ্যাক্সন','কোষদেহ থেকে বেরোনো লম্বা তন্তু। উদ্দীপনা কোষদেহ থেকে দূরে বয়ে নেয়। একটি নিউরনে অ্যাক্সন একটিই।'],my:['মায়েলিন','অ্যাক্সনকে ঘিরে থাকা স্নেহপদার্থের স্তর। এটি অন্তরকের মতো কাজ করে।'],neu:['নিউরিলেমা','অ্যাক্সনের বাইরের পাতলা আবরণ।'],node:['র‍্যানভিয়ারের পর্ব','দুই মায়েলিন খণ্ডের মাঝের ফাঁকা জায়গা। উদ্দীপনা এক পর্ব থেকে আরেক পর্বে লাফিয়ে যায়।'],end:['প্রান্তীয় শাখা','অ্যাক্সনের শেষ প্রান্ত। এখান থেকে সিন্যাপস পার হয়ে পরের নিউরনে সংকেত যায়।']};
+function tubes(list,w,fill,ln,n){const d=list.map((p,i)=>T(p,typeof w[0]==='object'?w[i]:w,n||14)).join('');return P(d,`fill="${fill}" stroke="${ln}" stroke-width="3" stroke-linejoin="round"`);}
+function neuronArt(){const ln='#94690f',w1=[13,7,4,2.2,1],soma=B(84,86,106,78,132,84,146,104,140,128,124,140,102,140,84,126,78,106);
+ const all=NDEN.map(p=>T(p,w1,18)).concat(NBR.map(p=>T(p,[3,2.2,.8],10))),axn=T(NX,[10,5,4.2,4.2,4.2,4.2,4],40),te=NTE.map(p=>T(p,[3.6,2.6,2],10));
+ let s=P(axn+te.join(''),`fill="url(#som)" stroke="${ln}" stroke-width="3"`)+NTE.map(p=>`<circle cx="${p[2][0]}" cy="${p[2][1]}" r="7" fill="url(#nerve)" stroke="${ln}" stroke-width="1.500"/>`).join('');
+ s=G('ax',P(axn,`fill="url(#som)" stroke="${ln}" stroke-width="3"`))+G('end',P(te.join(''),`fill="url(#som)" stroke="${ln}" stroke-width="3"`)+P(te.join(''),'fill="url(#som)"')+NTE.map(p=>form(B(p[2][0]-7,p[2][1],p[2][0],p[2][1]-7,p[2][0]+7,p[2][1],p[2][0],p[2][1]+7),'url(#nerve)',ln,{sh:3,hi:2,sw:1.3})).join('')+hit(262,312,24));
+ const br=P(all.join(''),`fill="url(#som)" stroke="${ln}" stroke-width="3" stroke-linejoin="round"`);
+ s+=G('den',br+P(all.join(''),'fill="url(#som)"')+hit(34,44)+hit(196,50)+hit(26,112)+hit(50,186)+hit(108,20));
+ s+=G('body',P(soma,`fill="none" stroke="${ln}" stroke-width="3"`)+P(soma,'fill="url(#som)"')+P(all.join(''),'fill="url(#som)"')+P(axn,'fill="url(#som)"')+`<clipPath id="som1"><path d="${soma}"/></clipPath><g clip-path="url(#som1)">${line('M88 122Q112 150 142 118','#a87a17',9,'opacity=".25"')}${line('M88 98Q104 82 130 88','#fff',6,'opacity=".45"')}</g>`+NDEN.map(p=>{const q=sample(p,20);return line(L(q.slice(5,17).map(z=>[z[0]-1.5,z[1]-1.5])),'#fff',1.6,'opacity=".55"');}).join(''));
+ s+=G('dron',[[140,90],[92,88],[88,138]].map(p=>hit(p[0],p[1],14)).join(''));
+ seed=23;let ni='';for(let i=0;i<30;i++){const a=rnd()*6.28,r=19+rnd()*9;ni+=`<ellipse cx="${f1(112+Math.cos(a)*r)}" cy="${f1(109+Math.sin(a)*r*.92)}" rx="${f1(2+rnd()*1.8)}" ry="${f1(1.2+rnd())}" transform="rotate(${f1(a*57)} ${f1(112+Math.cos(a)*r)} ${f1(109+Math.sin(a)*r*.92)})" fill="#8b5a9c" opacity=".75"/>`;}
+ s+=G('nis',ni)+G('nuc','<circle cx="112" cy="109" r="15" fill="url(#nuc)" stroke="#4c3472" stroke-width="1.600"/><circle cx="115" cy="111" r="4.500" fill="#4c3472"/><circle cx="106" cy="103" r="3.500" fill="#fff" opacity=".35"/>');
+ if(nmy){let m='',ne='';for(let i=0;i<5;i++){const a=.15+i*.165,z=[];for(let j=0;j<=6;j++)z.push(at(NAX,a+j/6*.145));const d=T(z,[5,9.5,10.5,10.5,10.5,9.5,5],22);m+=form(d,'url(#tend)','#a08d58',{sh:5,hi:3,sw:1.2})+line(L(z.slice(1,6)),'#c9962a',2,'opacity=".5"');const y=T(z,[7,12,13,13,13,12,7],22);ne+=P(y,'fill="none" stroke="#5f9aa8" stroke-width="1.700"');}
+  s+=G('my',m)+G('neu',ne);let nd='';for(let i=0;i<4;i++){const c=at(NAX,.15+i*.165+.155);nd+=hit(c[0],c[1],10);}s+=G('node',nd);}
+ return s+'<g id="nimp" pointer-events="none"></g>';}
+function neuronLabels(){const n1=at(NAX,.15+.165*2+.155),m=at(NAX,.15+.165*3+.07),m2=at(NAX,.15+.165*4+.07),ax=at(NAX,.09);
+ return LB('den','ডেনড্রাইট',352,24,202,40,'end')+LB('dron','ডেনড্রন',352,56,150,84,'end')+LB('nuc','নিউক্লিয়াস',352,88,120,106,'end')+LB('nis','নিসল দানা',352,120,137,116,'end')+LB('ax','অ্যাক্সন',352,152,f1(ax[0]+2),f1(ax[1]),'end')+(nmy?LB('my','মায়েলিন',352,200,f1(m[0]+4),f1(m[1]-3),'end')+LB('neu','নিউরিলেমা',352,238,f1(m2[0]+13),f1(m2[1]),'end')+LB('node','র‍্যানভিয়ারের|পর্ব',8,262,f1(n1[0]),f1(n1[1])):'')+LB('body','কোষদেহ',8,232,96,130)+LB('end','প্রান্তীয় শাখা',8,326,226,307);}
+const NRT=sample(NDEN[0].slice().reverse(),20).concat(NAX);
+function nimp(t){const g=Q('#nimp');if(!g)return;const T0=nmy?2.4:6,u=(t%T0)/T0,k=21/NRT.length;let v=u;
+ if(nmy){const d=.35;if(u<d)v=u/d*(k+(1-k)*.12);else{const w=(u-d)/(1-d)*7,i=Math.floor(w),f=ease(clamp((w-i)*2.2,0,1));const st=i=>i===0?.12:i<6?Math.min(1,.15+(i-1)*.165+.155):1;v=k+(1-k)*lerp(st(i),st(i+1),f);}}
+ const p=at(NRT,v),q=at(NRT,Math.max(0,v-.03));g.innerHTML=glow(q[0],q[1],10,.5)+glow(p[0],p[1],15);}
+/* synapse */
+const VES=[[112,150],[140,154],[170,152],[202,154],[236,150],[126,128],[158,130],[190,128],[222,130],[176,108],[204,104],[150,106]];
+const SYD={_:'<b>আগে ভাবো:</b> সংকেত কি উল্টো দিকেও যেতে পারে? বোতাম চেপে দেখো ভেসিকল কোন পাশে আছে।',pre:['অ্যাক্সনের প্রান্ত','আগের নিউরনের শেষ অংশ। উদ্দীপনা এখানে পৌঁছালে ভেসিকল ঝিল্লির দিকে সরে।'],ves:['ভেসিকল','ছোট থলি। এর ভেতরে নিউরোহিউমার নামের রাসায়নিক পদার্থ জমা থাকে।'],mit:['মাইটোকন্ড্রিয়া','নিউরোহিউমার তৈরি ও নিঃসরণের শক্তি জোগায়।'],cl:['সিন্যাপটিক ফাঁক','দুই নিউরন একে অন্যকে ছোঁয় না। মাঝের এই ফাঁক নিউরোহিউমার পার হয়।'],post:['পরের নিউরনের ডেনড্রাইট','নিউরোহিউমার গ্রাহকে লাগলে এখানে নতুন উদ্দীপনা তৈরি হয়।']};
+function synArt(){const pre='M156 -8C158 30 154 52 134 70C104 92 74 108 74 138C76 164 118 172 180 172C242 172 284 164 286 138C286 108 256 92 226 70C206 52 202 30 204 -8Z',post='M44 222C70 200 120 202 180 202C240 202 290 200 316 222C322 252 262 262 232 288C218 302 214 326 214 356H146C146 326 142 302 128 288C98 262 38 252 44 222Z';
+ const mit=`<g transform="translate(232 104) rotate(28)">${form(B(-20,0,-14,-9,6,-10,19,-4,18,7,2,10,-15,8),'#d98b6a','#8d4a30',{sh:4,hi:2,sw:1.3})}${line('M-14 -5V4M-7 8V-4M0 -7V5M7 8V-3M13 -5V4','#8d4a30',1.7)}</g>`;
+ return '<g transform="translate(-16 0)">'+G('pre',form(pre,'url(#nerve)','#94690f',{sh:12,hi:7})+line('M170 0V70M180 0V80M190 0V70','#94690f',1.2,'opacity=".45"')+line('M84 158Q110 170 180 170Q250 170 276 158','#7d560c',3))+G('mit',mit)+G('post',form(post,'url(#nerve)','#94690f',{sh:12,hi:7})+line('M56 212Q90 203 180 203Q270 203 304 212','#7d560c',3)+[86,114,142,170,198,226,254,280].map(x=>P(`M${x-6} ${x<100||x>270?203:200}q0 8 6 8q6 0 6 -8`,'fill="#7fb0bd" stroke="#33646f" stroke-width="1.500"')).join(''))+G('cl','<rect x="70" y="173" width="220" height="24" fill="transparent"/>')+'<g id="syv"></g></g>'+LB('pre','অ্যাক্সনের|প্রান্ত',8,26,146,34)+LB('ves','ভেসিকল|(নিউরোহিউমার)',352,26,194,98,'end')+LB('mit','মাইটোকন্ড্রিয়া',352,74,224,104,'end')+LB('cl','সিন্যাপটিক|ফাঁক',354,168,266,188,'end')+LB('post','পরের নিউরনের|ডেনড্রাইট',8,300,134,290);}
+function synT(p){const g=Q('#syv');if(!g)return;let s='';const mv=clamp(p-1,0,1),rel=clamp(p-2,0,1),bk=clamp(p-4,0,1);
+ VES.forEach((v,i)=>{let y=v[1],o=1;const fr=i<5&&!nrev;if(fr){y=lerp(v[1],163,ease(mv));if(p>2)o=p>4?bk:clamp(1-rel*2.5,0,1);if(p>4)y=lerp(v[1]-18,v[1],bk);}
+  if(o>0)s+=`<g opacity="${f1(o)}"><circle cx="${v[0]}" cy="${f1(y)}" r="9" fill="#fbeedd" stroke="#a2521f" stroke-width="1.600"/>${[[-3,-2],[3,-3],[0,3],[-4,3],[4,2]].map(q=>`<circle cx="${v[0]+q[0]}" cy="${f1(y+q[1])}" r="1.700" fill="#c4531a"/>`).join('')}</g>`;
+  if(fr&&p>2&&p<4.4){seed=i*31+5;for(let j=0;j<7;j++){const a=clamp(rel*1.25-j*.03,0,1),dx=(rnd()-.5)*30;s+=`<circle cx="${f1(v[0]+dx*a)}" cy="${f1(lerp(168,203,a)-2+(j%2)*2)}" r="2.300" fill="#c4531a" opacity="${f1(clamp(4.4-p,0,1))}"/>`;}}});
+ g.innerHTML=G('ves',s)+(nrev?(p<3?glow(180,lerp(345,214,clamp(p/2,0,1)),20,p>2?3-p:1):''):(p<1?glow(180,lerp(4,130,p),20):'')+(p>2.9&&p<4?glow(180,lerp(212,345,p-2.9),20):''));}
+function nmount(){Q('#neh').innerHTML=nmode==='cell'?svg('nes',360,344,neuronArt()+neuronLabels(),'বহুমেরু নিউরনের গঠন'):svg('nes',360,344,synArt(),'সিন্যাপসের কাছ থেকে দৃশ্য');wire('#nes','#nei',nmode==='cell'?NDB:SYD);if(nmode==='cell')nimp(1.1);else synT(2.45);}
+seg('#nem',v=>{nmode=v;nmy=true;nrev=false;Q('#nec').innerHTML=`<button class="btn" id="nep"></button><button class="btn pri" id="net">${v==='cell'?'মায়েলিন সরাও':'উল্টো দিকে পাঠাও'}</button>`;nmount();const lab=()=>Q('#nep').textContent=nclk&&nclk.on?'❚❚ থামাও':'▶ চালাও';lab();Q('#nep').onclick=()=>{nclk.set(!nclk.on);lab();};
+ Q('#net').onclick=()=>{if(nmode==='cell'){nmy=!nmy;nmount();Q('#net').textContent=nmy?'মায়েলিন সরাও':'মায়েলিন ফেরাও';Q('#nei').innerHTML=nmy?'<b>মায়েলিন আছে।</b> উদ্দীপনা পর্ব থেকে পর্বে লাফিয়ে দ্রুত এগোয়।':'<b>মায়েলিন নেই।</b> উদ্দীপনাকে অ্যাক্সনের প্রতিটি বিন্দু পার হতে হয়, তাই গতি কমে গেছে।';}
+  else{nrev=!nrev;np=0;synT(0);Q('#net').textContent=nrev?'ঠিক দিকে পাঠাও':'উল্টো দিকে পাঠাও';Q('#nei').innerHTML=nrev?'<b>সংকেত ফাঁকে এসে থেমে যায়।</b> ডেনড্রাইটের পাশে নিউরোহিউমারভরা ভেসিকল নেই। তাই সিন্যাপসে সংকেত একমুখী।':'<b>সংকেত পার হলো।</b> ভেসিকল থেকে নিউরোহিউমার বেরিয়ে ফাঁক পেরিয়ে পরের নিউরনে নতুন উদ্দীপনা জাগায়।';}};})('cell');
+nclk=clock('neuron',(t,dt)=>{if(!nclk)return;if(nmode==='cell')nimp(t);else{np=(np+dt*.8)%5;synT(np);}});Q('#nep').textContent=nclk.on?'❚❚ থামাও':'▶ চালাও';
+/* ================= brain ================= */
+const HEAD=B(116,356,114,318,104,302,80,298,66,288,66,274,71,266,62,258,66,248,62,240,46,234,50,222,64,196,68,176,63,160,66,118,92,66,140,30,200,18,258,34,298,78,308,136,294,190,270,232,264,280,274,356);
+function gyri(c,o){const m='M112 134C112 108 136 88 176 82C216 80 244 98 252 124M104 118q12 -2 12 -14M108 92q10 8 20 0M124 74q2 12 14 14M142 58q-4 12 6 24M164 50q6 8 0 18q-2 8 4 14M184 47q-8 12 2 20M202 48q8 10 0 20q-6 8 2 14M222 54q-6 10 4 16q8 6 2 16M240 64q-2 12 8 16M256 78q-10 8 -4 18M270 98q-12 0 -14 12M276 118q-10 -2 -12 10M274 146q-10 -10 -20 -6M258 158q-2 -10 -16 -12M104 142q8 4 14 -2M128 104q10 6 16 -4M160 96q8 -6 16 -2M196 92q10 -4 16 4M232 108q4 8 -2 14';return line(m,c||'#9a5747',2.3,o||'')+line(m,'#fff3ec',1.2,'opacity=".6" transform="translate(1.600 1.800)"');}
+function brainArt(){
+ const skull=B(80,122,88,84,128,46,178,32,236,38,280,72,295,120,288,170,262,204,236,214,222,222,206,218,186,206,172,190,146,184,116,180,92,168,82,148),cav=B(88,124,96,90,132,55,178,41,234,47,272,78,286,122,280,166,256,196,236,206,220,214,206,212,190,198,176,182,148,174,120,170,98,160,90,144);
+ const cere=B(94,130,98,102,120,72,160,50,210,46,250,62,276,96,282,132,272,156,250,164,228,158,216,146,200,150,170,152,146,158,124,166,104,158,95,146);
+ let s=form(HEAD,'url(#skin)','#a87659',{sh:12,hi:6})+line('M72 268Q82 270 92 266','#a87659',2)+P('M70 188Q82 180 94 188Q82 196 70 188Z','fill="#fff" stroke="#7a5038" stroke-width="1.300"')+'<circle cx="77" cy="188" r="4.200" fill="#4b3524"/>'+line('M66 172Q80 164 98 171','#7a5038',3)+line('M56 238Q64 242 68 236','#a87659',1.500);
+ for(let i=0;i<4;i++)s+=form(B(246+i*2,238+i*29,262+i*2,234+i*29,276+i,244+i*29,262+i*2,256+i*29,246+i*2,256+i*29),'url(#bone)','#8d7547',{sh:4,hi:2,sw:1.1});
+ s+=G('skull',form(skull,'url(#bone)','#8d7547',{sh:6,hi:3}))+P(cav,'fill="#cfe0ea" stroke="#8d7547" stroke-width="1"');
+ s+=G('cord',form(T([[214,206],[222,240],[230,290],[234,356]],[11,9.5,9,9],20),'url(#nerve)','#94690f',{sh:5,hi:3})+line('M216 216Q228 270 234 350','#94690f',1,'opacity=".4"')+hit(226,280));
+ s+=G('cerebrum',form(cere,'url(#brainP)','#93503f',{sh:12,hi:6,tex:gyri()}));
+ s+=P(B(140,138,146,114,186,108,222,122,226,142,206,156,168,160),'fill="#d5a08c" stroke="#93503f" stroke-width="1"');
+ s+=G('cc',form(T([[146,140],[137,124],[150,109],[186,102],[218,112],[230,130],[222,140]],[2.5,5,6,5.5,6,7.500,4],30),'url(#tend)','#a08d58',{sh:4,hi:2,sw:1.3}));
+ const cb=B(216,176,228,162,252,160,274,170,280,188,266,204,242,210,222,202,214,190);
+ let fol='';for(let i=0;i<9;i++){const a=-2.4+i*.55;fol+=`M${f1(247+Math.cos(a)*18)} ${f1(186+Math.sin(a)*13)}Q${f1(247+Math.cos(a+.18)*28)} ${f1(186+Math.sin(a+.18)*20)} ${f1(247+Math.cos(a)*38)} ${f1(186+Math.sin(a)*27)}`;}
+ s+=G('cbl',form(cb,'url(#brainD)','#7d4334',{sh:8,hi:4,tex:line(fol,'#7d4334',1.5)+line('M218 188Q236 186 246 184M232 186L240 170M232 186L238 202M244 184L262 172M244 184L268 186M244 184L258 200M252 178L254 168M256 185L264 194','#fbeedd',3)})+hit(250,186));
+ s+=G('med',form(T([[204,192],[208,206],[216,222]],[14,12.5,10.5],14),'#eab08a','#8d5a37',{sh:5,hi:3})+hit(210,212,18));
+ s+=G('pons',form(B(184,172,196,166,212,170,220,182,214,196,200,202,184,198,176,186),'#e59d77','#8d4f30',{sh:7,hi:4,tex:line('M180 180Q196 176 214 182M180 188Q196 186 214 190M186 196Q198 194 210 197','#b96f49',1.2)}));
+ s+=G('mid',form(B(190,154,204,148,220,150,226,158,220,170,204,172,190,170),'#f0bd92','#8d5a37',{sh:5,hi:3})+hit(207,160,14));
+ s+=G('thal',form(B(172,134,186,124,204,126,214,138,204,150,184,150),'#c98fa0','#7d4456',{sh:7,hi:4})+hit(192,138,16));
+ s+=G('hypo',form(B(156,146,168,142,182,150,180,162,168,166,162,176,157,166,152,156),'#d9793f','#8a4316',{sh:5,hi:3})+form(B(153,174,162,172,168,179,160,187,151,183),'#c9786a','#742f29',{sh:3,hi:2,sw:1.2})+hit(164,158,18));
+ return s;}
+const BRD={_:'মস্তিষ্কের মাঝ বরাবর কাটা দৃশ্য। একটি অংশে চাপ দাও।',skull:['করোটি','অস্থির শক্ত আবরণ। মস্তিষ্ককে আঘাত থেকে বাঁচায়।'],cerebrum:['সেরিব্রাম (গুরুমস্তিষ্ক)','অগ্রমস্তিষ্কের সবচেয়ে বড় অংশ। চিন্তা, স্মৃতি, বুদ্ধি, ইচ্ছা ও ঐচ্ছিক পেশির কাজ নিয়ন্ত্রণ করে। বাঁ অংশ দেহের ডান পাশ নিয়ন্ত্রণ করে।'],cc:['কর্পাস ক্যালোসাম','স্নায়ুতন্তুর গুচ্ছ। সেরিব্রামের ডান ও বাঁ অংশকে যুক্ত রাখে।'],thal:['থ্যালামাস','সংবেদী সংকেত এখান হয়ে সেরিব্রামে যায়। (কাজটি অতিরিক্ত তথ্য)'],hypo:['হাইপোথ্যালামাস','ক্ষুধা, তৃষ্ণা, দেহের তাপ, ঘুম নিয়ন্ত্রণ করে এবং ঠিক নিচের পিটুইটারি গ্রন্থিকে চালায়। (কাজের কিছু অংশ অতিরিক্ত তথ্য)'],mid:['মধ্যমস্তিষ্ক','অগ্র ও পশ্চাৎমস্তিষ্ককে যুক্ত করে। দেখা ও শোনার প্রতিক্রিয়ার সমন্বয় করে।'],pons:['পনস','সেরিবেলাম ও মেডুলার মাঝের সংযোগ। স্নায়ুতন্তুর বড় গুচ্ছ এর ভেতর দিয়ে যায়।'],cbl:['সেরিবেলাম (লঘুমস্তিষ্ক)','দেহের ভারসাম্য ও চলনের সমন্বয় রাখে।'],med:['মেডুলা অবলংগাটা','হৃৎস্পন্দন, শ্বাস-প্রশ্বাস ও গিলে ফেলার কাজ নিয়ন্ত্রণ করে।'],cord:['সুষুম্নাকাণ্ড','মেডুলা থেকে নিচে নামা স্নায়ুরজ্জু। মস্তিষ্ক ও দেহের মধ্যে সংকেত বয় এবং প্রতিবর্তী ক্রিয়া চালায়।']};
+Q('#brh').innerHTML=svg('brs',360,352,`<g transform="translate(-40 0)">${brainArt()}</g>`+LB('skull','করোটি',354,22,232,64,'end')+LB('cerebrum','সেরিব্রাম',354,56,206,78,'end')+LB('cc','কর্পাস|ক্যালোসাম',354,92,190,126,'end')+LB('thal','থ্যালামাস',354,142,160,140,'end')+LB('mid','মধ্যমস্তিষ্ক',354,176,176,160,'end')+LB('cbl','সেরিবেলাম',354,212,226,194,'end')+LB('med','মেডুলা|অবলংগাটা',354,246,174,212,'end')+LB('cord','সুষুম্না|কাণ্ড',354,300,192,300,'end')+LB('hypo','হাইপোথ্যালামাস',6,322,126,158)+LB('pons','পনস',6,346,152,188),'মস্তিষ্কের লম্বচ্ছেদ');
+const BQ=[['তুমি মনে মনে অঙ্ক কষছ।','cerebrum','চিন্তা, বুদ্ধি ও স্মৃতির কেন্দ্র সেরিব্রাম।'],['সরু আলের ওপর ভারসাম্য রেখে হাঁটছ।','cbl','ভারসাম্য ও চলনের সমন্বয় করে সেরিবেলাম।'],['ঘুমের মধ্যেও শ্বাস আর হৃৎস্পন্দন চলছে।','med','শ্বাস ও হৃৎস্পন্দন চালায় মেডুলা অবলংগাটা।'],['বাঁ মস্তিষ্ক ডান মস্তিষ্ককে খবর পাঠাচ্ছে।','cc','দুই পাশের সংযোগ রাখে কর্পাস ক্যালোসাম।']];
+let bi=0,bq=true;function bshow(){Q('#brq').innerHTML=bq?`<b>কোন অংশ কাজ করছে?</b> ${BQ[bi][0]} ছবিতে চাপ দাও।`:'<b>ঘুরে দেখো:</b> যেকোনো অংশ বা নামে চাপ দাও।';pick('#brs','','#bri',{_:bq?'ছবির অংশ অথবা নামে চাপ দিয়ে উত্তর দাও।':BRD._});Q('#brf').textContent=bq?'শুধু গঠন দেখো':'প্রশ্নে ফেরো';Q('#brn').style.display=bq?'':'none';}
+Q('#brs').addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(!g)return;const id=g.dataset.p;Q('#brs').dataset.sel='';pick('#brs',id,'#bri',BRD);if(bq){const ok=id===BQ[bi][1];Q('#bri').className='info'+(ok?'':' warn');Q('#bri').innerHTML=ok?`<b>ঠিক, ${BRD[id][0]}।</b> ${BQ[bi][2]}`:`<b>এটি ${BRD[id][0]}।</b> ${BRD[id][1]} আবার চেষ্টা করো।`;}else Q('#bri').className='info';});
+Q('#brn').onclick=()=>{bi=(bi+1)%BQ.length;Q('#bri').className='info';bshow();};Q('#brf').onclick=()=>{bq=!bq;Q('#bri').className='info';bshow();};bshow();
+/* ================= reflex ================= */
+function arm(o){o=o||{};const f='M392 240C330 238 262 244 214 250C196 252 184 246 166 248C148 250 134 258 118 262L92 268C82 270 82 282 93 283L124 282C118 290 122 298 132 299C136 308 148 312 160 309C178 312 198 306 214 300C262 308 330 310 392 308Z';
+ return form(f,'url(#skin)','#a87659',{sh:12,hi:6})+line('M124 282Q140 279 152 283M132 299Q146 296 158 298M152 283Q162 290 158 298','#a87659',1.6)+P('M90 269Q97 267 101 271Q97 275 88 274Z','fill="#fff4ec" stroke="#a87659" stroke-width="1"')+line('M212 252Q208 276 213 299','#a87659',1.2,'opacity=".6"')+line('M170 250Q186 262 204 263','#a87659',1.300,'opacity=".6"');}
+const RS=(d)=>[[100+d[0],276+d[1]],[136+d[0]*.9,271+d[1]],[176+d[0]*.7,266+d[1]*.8],[190+d[0]*.4,244+d[1]*.5],[150,204],[96,172],[56,132],[70,92],[112,66],[156,60],[190,70]],RM2=(d)=>[[190,134],[160,148],[112,142],[74,132],[112,164],[164,196],[214,226+d[1]*.4],[248+d[0]*.7,256+d[1]*.7],[268+d[0],272+d[1]]],RC=[[190,70],[200,88],[198,108],[190,134]];
+let rcut='ok',rt=0,rstop=null;
+const REF=[['গ্রাহক অঙ্গ','আঙুলের ত্বকে তাপ লাগল।'],['সংবেদী নিউরন','উদ্দীপনা পৃষ্ঠমূল দিয়ে সুষুম্নাকাণ্ডে ঢুকল।'],['অনুবর্তী নিউরন','সুষুম্নাকাণ্ডের ধূসর পদার্থে সংকেত হাতবদল হলো। মস্তিষ্কের নির্দেশ লাগল না।'],['আজ্ঞাবাহী নিউরন','নির্দেশ অঙ্কীয়মূল দিয়ে পেশিতে গেল।'],['পেশি সাড়া দিল','পেশি সংকুচিত হয়ে হাত সরিয়ে নিল। মস্তিষ্ক ব্যথা টের পায় একটু পরে।']];
+function reflex(){const wd=ease(clamp(rt-3,0,1)),d=[58*wd,-16*wd],c=Q('#p-reflex')?1:1;let s='';
+ const cord=B(150,104,160,70,190,52,222,48,242,48,274,52,304,70,314,104,304,142,272,162,246,166,234,158,232,150,230,158,218,166,192,162,160,142);
+ s+=form('M190 52C200 30 230 20 262 22C310 26 344 58 346 98C346 130 330 150 304 146L272 162L306 104L274 52Z','#eadfc6','#a08d58',{sh:8,hi:3});
+ s+=G('w',form(cord,'#fbf3e2','#a08d58',{sh:9,hi:5,tex:(()=>{seed=9;let q='';for(let i=0;i<120;i++){const a=rnd()*6.28,r=.72+rnd()*.24;q+=`<circle cx="${f1(232+Math.cos(a)*80*r)}" cy="${f1(106+Math.sin(a)*56*r)}" r="1.300" fill="#cdb98a"/>`;}return q;})()})+line('M232 50V82','#a08d58',1.4));
+ const hf=[[232,96],[216,93],[204,80],[193,62],[184,62],[186,80],[194,100],[182,118],[176,136],[190,148],[208,142],[218,122],[232,114]],gm=curve(hf.concat(hf.slice(1,-1).reverse().map(p=>[464-p[0],p[1]])),true,7);
+ s+=G('g',form(gm,'#dcb6a4','#8f6252',{sh:7,hi:4,sw:1.5})+'<circle cx="232" cy="105" r="3.500" fill="#fff" stroke="#8f6252"/>');
+ const root=(p,w)=>form(T(p,w,24),'#f3e6c4','#a08d58',{sh:4,hi:2,sw:1.3});
+ s+=root([[180,142],[150,152],[108,144],[66,130]],[4,6,6,6])+root([[182,62],[156,59],[132,60],[112,66],[92,76],[70,94],[56,124]],[4,6,9,14,10,6,6]);
+ s+=root([[56,120],[70,144],[108,170],[160,202],[200,232],[222,256]],[7,8,8,7,6,4]);
+ /* arm & candle */
+ const fl=RM?0:Math.sin(performance.now()/90)*2;
+ s+=form('M58 306L88 306L88 356L58 356Z','#f6efe0','#a99a78',{sh:7,hi:4})+form('M56 304Q73 296 90 304Q93 312 86 314Q84 322 80 314Q70 318 62 314Q54 312 56 304Z','#fffaf0','#a99a78',{sh:3,hi:2,sw:1.2})+line('M73 304V296','#3d2f22',2)+P(`M73 256C${84+fl} 272 88 286 80 296C76 301 69 301 65 296C58 286 ${64+fl} 274 73 256Z`,'fill="#ef8f22" opacity=".9"')+P('M73 274C80 284 80 292 76 297Q73 299 70 297C66 292 66 284 73 274Z','fill="#ffe588"');
+ const cut=rcut==='m',sc=1+.45*wd;
+ s+=`<g transform="translate(${f1(d[0])} ${f1(d[1])})">${arm()}${G('mus',`<g transform="translate(278 275) scale(${f1(1-.16*wd)} ${f1(sc)})">${form('M-62 0C-40 -4 -28 -17 0 -18C28 -17 44 -6 66 0C44 7 28 15 0 16C-28 15 -40 5 -62 0Z','url(#mus)','#74221d',{sh:6,hi:3,tex:line('M-52 0Q0 -22 56 0M-50 0Q0 -10 54 0M-50 1Q0 6 54 1M-46 3Q0 20 50 3','#e7a097',1,'opacity=".7"')})}</g>`)}</g>`;
+ const A=RS(d),M=RM2(d),as=sample(A,90),ms=sample(M,80),cs=sample(RC,20);
+ const nv=(p,col,id)=>G(id,line(curve(p,false),'#fff',5,'opacity=".7"')+line(curve(p,false),col,2.8));
+ s+=nv(A,'#2f8f4e','sen')+nv(RC,'#b0368c','con')+nv(M,'#2f62b5','mot');
+ s+=`<g pointer-events="none"><circle cx="112" cy="74" r="6.500" fill="#5fb87a" stroke="#1f6636" stroke-width="1.500"/>${line('M112 67V72','#2f8f4e',2.4)}<circle cx="112" cy="74" r="2.200" fill="#1f6636"/>${P(B(192,96,199,90,206,97,204,106,197,108,191,103),'fill="#d878ba" stroke="#7d2263" stroke-width="1.300"')}<circle cx="199" cy="99" r="2.200" fill="#7d2263"/>${P(B(180,132,188,126,198,129,200,138,192,144,183,141),'fill="#7ba1dc" stroke="#1d427f" stroke-width="1.300"')}<circle cx="190" cy="135" r="2.300" fill="#1d427f"/>${line(`M${f1(96+d[0])} ${f1(273+d[1])}l8 -2M${f1(96+d[0])} ${f1(277+d[1])}l9 3`,'#2f8f4e',1.6)}</g>`;
+ const cutm=(p)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="8" fill="#fdf5ea" stroke="#b42318" stroke-width="1.500"/>`+line(`M${f1(p[0]-4)} ${f1(p[1]-4)}l8 8m0 -8l-8 8`,'#b42318',2.4);
+ const cs1=as[45],cm1=ms[44];if(rcut==='s')s+=cutm(cs1);if(cut)s+=cutm(cm1);
+ let q=null;if(rt>0&&rt<3){q=rt<1?at(as,Math.min(rt,rcut==='s'?.48:1)):rt<2?at(cs,rt-1):at(ms,cut?Math.min(rt-2,.53):rt-2);}if(q)s+=glow(q[0],q[1],15);
+ s+=LB('sen','সংবেদী নিউরন',6,24,84,82)+LB('con','অনুবর্তী নিউরন',118,24,198,90)+LB('w','শ্বেত পদার্থ',354,186,284,146,'end')+LB('g','ধূসর পদার্থ',354,208,264,136,'end')+LB('mot','আজ্ঞাবাহী|নিউরন',6,204,140,182)+LB('rec','ত্বক|(গ্রাহক)',106,336,f1(98+d[0]),f1(281+d[1]))+LB('mus','পেশি',354,340,f1(286+d[0]*.6),f1(284+d[1]),'end');
+ Q('#reh').innerHTML=svg('res',360,356,s,'সুষুম্নাকাণ্ডের ছেদ ও প্রতিবর্তী পথ');}
+const RFD={sen:['সংবেদী নিউরন (সবুজ)','গ্রাহক থেকে উদ্দীপনা সুষুম্নাকাণ্ডে আনে। এর কোষদেহ পৃষ্ঠমূলের ফোলা অংশে থাকে।'],con:['অনুবর্তী নিউরন (বেগুনি)','সংবেদী ও আজ্ঞাবাহী নিউরনের মাঝে সংযোগ ঘটায়।'],mot:['আজ্ঞাবাহী নিউরন (নীল)','সুষুম্নাকাণ্ড থেকে নির্দেশ পেশিতে নেয়।'],w:['শ্বেত পদার্থ','সুষুম্নাকাণ্ডে বাইরের দিকে থাকে। মস্তিষ্কে এর উল্টো: ধূসর পদার্থ বাইরে।'],g:['ধূসর পদার্থ','সুষুম্নাকাণ্ডের ভেতরে প্রজাপতির মতো অংশ। এখানে নিউরনের কোষদেহ থাকে।'],mus:['পেশি','সাড়া দেওয়ার অঙ্গ। সংকুচিত হয়ে হাত টেনে নেয়।'],rec:['গ্রাহক অঙ্গ','ত্বকের স্নায়ুপ্রান্ত তাপ অনুভব করে।']};
+Q('#reh').addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(g&&RFD[g.dataset.p])Q('#rei').innerHTML=`<b>${RFD[g.dataset.p][0]}</b><br>${RFD[g.dataset.p][1]}`;});
+const rask=()=>{Q('#rei').innerHTML='<b>আগে ভাবো:</b> '+(rcut==='ok'?'আগুনে আঙুল লাগলে হাত সরানোর নির্দেশ দেয় কে, মস্তিষ্ক না সুষুম্নাকাণ্ড?':rcut==='s'?'সংবেদী নিউরন কাটা থাকলে হাত সরবে? ব্যথা লাগবে?':'আজ্ঞাবাহী নিউরন কাটা থাকলে হাত সরবে? ব্যথা লাগবে?');};
+const rend=()=>{Q('#rei').innerHTML=rcut==='ok'?'<b>নির্দেশ এল সুষুম্নাকাণ্ড থেকে।</b> '+REF[4][1]:rcut==='s'?'<b>হাত সরল না, ব্যথাও লাগল না।</b> খবর সুষুম্নাকাণ্ডে পৌঁছায়নি।':'<b>হাত সরল না, কিন্তু ব্যথা টের পাওয়া যায়।</b> খবর পৌঁছেছে, নির্দেশ পেশিতে যেতে পারেনি।';};
+const rlast=()=>rcut==='ok'?4:rcut==='s'?.99:2.99;
+Q('#re1').onclick=()=>{rstop&&rstop();rt=0;const e=rlast();let c=true;rstop=()=>{c=false;};let l=0;if(RM){rt=e;reflex();rend();return;}const k=n=>{if(!c)return;const dt=l?Math.min(.05,(n-l)/1000):0;l=n;rt=Math.min(e,rt+dt*.8);reflex();if(rt<4&&rcut==='ok'){const i=Math.min(4,Math.floor(rt)+1);Q('#rei').innerHTML=`<b>${bn(i)}. ${REF[i][0]}</b><br>${REF[i][1]}`;}rt<e?requestAnimationFrame(k):rend();};requestAnimationFrame(k);};
+Q('#re2').onclick=()=>{rstop&&rstop();const e=rlast();if(rt>=e){rt=0;reflex();rask();return;}const a=rt,b=Math.min(e,Math.floor(rt+.02)+1),i=Math.floor(b-.01)+1;if(rcut==='ok'||b<e)Q('#rei').innerHTML=`<b>${bn(i)}. ${REF[i][0]}</b><br>${REF[i][1]}`;rstop=tween(1100,t=>{rt=lerp(a,b,t);reflex();},()=>{if(rt>=e&&rcut!=='ok')rend();});};
+seg('#rem',v=>{rstop&&rstop();rcut=v;rt=0;reflex();rask();})('ok');
+/* ================= glands ================= */
+const mirX=(p,c)=>p.concat(p.slice().reverse().map(q=>[2*c-q[0],q[1]]));
+function torso(f){const w=f?[242,234,252,256]:[248,243,246,246],p=[[180,8],[203,17],[211,40],[208,60],[200,75],[198,84],[200,97],[220,107],[248,114],[266,136],[272,178],[280,222],[287,262],[270,266],[260,226],[250,184],[246,158],[w[0],196],[w[1],232],[w[2],280],[w[3],320],[246,384],[190,384],[184,346]];
+ return curve(mirX(p,180),true,7);}
+const GLD={_:'<b>আগে ভাবো:</b> কোন গ্রন্থি অন্য গ্রন্থিগুলোকে নিয়ন্ত্রণ করে? গ্রন্থিতে চাপ দিয়ে খুঁজে বের করো।',hy:['হাইপোথ্যালামাস','মস্তিষ্কের অংশ। পিটুইটারিকে নিয়ন্ত্রণ করে স্নায়ুতন্ত্র ও হরমোনকে যুক্ত রাখে।'],pi:['পিটুইটারি (প্রধান গ্রন্থি)','সবচেয়ে ছোট, কিন্তু এর হরমোন বেশি এবং অন্য গ্রন্থিকেও নিয়ন্ত্রণ করে। যেমন TSH থাইরয়েডকে চালায়।'],th:['থাইরয়েড','থাইরক্সিন তৈরি করে, যা বিপাক নিয়ন্ত্রণ করে। এর জন্য আয়োডিন লাগে।'],pa:['প্যারাথাইরয়েড','থাইরয়েডের পেছনে চারটি ছোট দানা। প্যারাথরমোন রক্তে ক্যালসিয়াম ও ফসফরাসের মাত্রা ঠিক রাখে।'],ty:['থাইমাস','থাইমোসিন নিঃসরণ করে। রোগপ্রতিরোধ ব্যবস্থার বিকাশে সাহায্য করে। শিশুকালে বড় থাকে, পরে ছোট হয়।'],ad:['অ্যাড্রেনাল','কিডনির উপরে টুপির মতো বসে থাকে। অ্যাড্রেনালিন ভয় বা চাপের মুহূর্তে দেহকে তৈরি করে।'],pc:['অগ্ন্যাশয়ের আইলেটস','আইলেটস অফ ল্যাঙ্গারহ্যানস থেকে ইনসুলিন ও গ্লুকাগন আসে। দুটি মিলে রক্তের গ্লুকোজ ঠিক রাখে।'],ov:['ডিম্বাশয়','ইস্ট্রোজেন ও প্রোজেস্টেরন নিঃসরণ করে। মেয়েদের বয়ঃসন্ধির পরিবর্তন ও গর্ভধারণে কাজ করে।'],te:['শুক্রাশয়','টেস্টোস্টেরন নিঃসরণ করে। দাড়ি-গোঁফ গজানো, গলার স্বর ভারী হওয়া এর কাজ।']};
+const kidney=(m)=>{const k=form(B(144,216,152,208,162,212,164,224,159,232,164,242,160,254,150,256,142,246,140,230),'url(#kid)','#6b2a25',{sh:6,hi:3,sw:1.3});return m?`<g transform="matrix(-1 0 0 1 360 0)">${k}</g>`:k;};
+const pancreas=(o)=>form(B(164,232,172,222,186,220,204,214,222,208,232,210,228,220,212,227,196,232,184,238,174,248,164,246),'url(#panc)','#8a5f25',Object.assign({sh:6,hi:3,sw:1.4,tex:line('M170 236q6 -8 12 -2q4 -8 10 -3q4 -8 10 -4q5 -7 10 -3M172 243q5 -4 9 0','#b98540',1.500)},o));
+function glandArt(f){let s=form(torso(f),'url(#skin)','#a87659',{sh:14,hi:7});
+ s+=`<g opacity=".75">${P(B(162,40,166,24,180,17,196,22,202,38,196,52,182,56,168,52),'fill="url(#brainP)" stroke="#93503f" stroke-width="1.200"')}${line('M168 34q6 -6 10 0q4 -8 10 -2q5 -4 9 4M172 46q6 -6 10 -1q6 -5 10 0','#93503f',1.300)}</g>`;
+ s+=`<g opacity=".6">${[0,1].map(m=>`<g ${m?'transform="matrix(-1 0 0 1 360 0)"':''}>${P(B(168,124,158,126,144,146,136,176,140,190,158,188,170,180,172,150),'fill="#e59a93" stroke="#a85d57" stroke-width="1.200"')}</g>`).join('')}${P('M176 84H184V122L190 132L186 134L180 127L174 134L170 132L176 122Z','fill="#e3edf0" stroke="#7f9ca4" stroke-width="1.200"')}${line('M176 89H184M176 94H184M176 99H184M176 104H184M176 109H184M176 114H184','#7f9ca4',1)}${P(B(176,158,190,156,202,168,200,184,186,192,174,180),'fill="#b8483f" stroke="#74221d" stroke-width="1.200"')}</g>`;
+ s+=kidney()+kidney(1);
+ s+=G('hy',form(B(176,40,184,38,189,44,184,50,177,48),'#d9793f','#8a4316',{sh:3,hi:2,sw:1.2})+hit(181,38,14));
+ s+=G('pi',line('M182 50V55','#8a4316',2)+form(B(178,55,187,55,189,61,183,65,177,61),'url(#kid)','#742f29',{sh:3,hi:2,sw:1.2})+hit(183,64,14));
+ s+=G('th',form('M176 101C172 94 167 92 164 96C160 104 162 116 168 118C174 118 175 112 180 111C185 112 186 118 192 118C198 116 200 104 196 96C193 92 188 94 184 101C182 104 178 104 176 101Z','url(#glan)','#7d2f21',{sh:4,hi:2.5,sw:1.4})+hit(170,104,20));
+ s+=G('pa',[[167,99],[166,112],[193,99],[194,112]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="2.800" ry="3.400" fill="#f2cf6b" stroke="#7a5710"/>`).join('')+hit(196,104,13));
+ s+=G('ty',form(B(172,130,179,134,180,160,174,168,165,158,166,140),'#efc3a5','#a3694a',{sh:4,hi:3,sw:1.3})+form(B(188,130,181,134,180,160,187,166,195,158,194,140),'#efc3a5','#a3694a',{sh:4,hi:3,sw:1.3})+hit(180,150));
+ s+=G('ad',[0,1].map(m=>`<g ${m?'transform="matrix(-1 0 0 1 360 0)"':''}>${form(B(140,214,146,202,156,199,166,210,158,211,150,210),'#f0b949','#8a5f10',{sh:4,hi:2,sw:1.3})}</g>`).join('')+hit(152,206,18)+hit(208,206,18));
+ s+=G('pc',pancreas()+[[180,232],[196,226],[212,219]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.600" fill="#7a5aa6"/>`).join('')+hit(190,232));
+ if(f)s+=`<g opacity=".7">${P('M168 308C174 300 186 300 192 308C194 320 187 328 186 344H174C173 328 166 320 168 308Z','fill="#e9a99a" stroke="#93503f" stroke-width="1.300"')}${line('M168 308C158 300 150 302 146 308M192 308C202 300 210 302 214 308','#c98472',4)}</g>`+G('ov',[146,214].map(x=>form(B(x-9,318,x-2,310,x+8,313,x+9,322,x,328,x-8,325),'url(#gonad)','#8d5a45',{sh:4,hi:2,sw:1.4})+[[-3,317],[3,321],[2,315]].map(q=>`<circle cx="${x+q[0]}" cy="${q[1]}" r="1.800" fill="#c77a5c"/>`).join('')+hit(x,319)).join(''));
+ else s+=G('te',form(B(170,346,180,342,190,346,196,358,194,370,186,376,180,373,174,376,166,370,164,358),'#e9bd9f','#a87659',{sh:4,hi:2,sw:1.2})+[172,188].map(x=>form(B(x-6,360,x,352,x+6,360,x,369),'url(#gonad)','#8d5a45',{sh:3,hi:2,sw:1.3})).join('')+hit(180,362));
+ return s+LB('hy','হাইপোথ্যালামাস',354,24,186,43,'end')+LB('pi','পিটুইটারি',6,30,177,60)+LB('th','থাইরয়েড',6,74,163,104)+LB('pa','প্যারাথাইরয়েড',354,74,195,100,'end')+LB('ty','থাইমাস',6,112,168,150)+LB('ad','অ্যাড্রেনাল',354,150,214,205,'end')+LB('pc','অগ্ন্যাশয়ের|আইলেটস',6,184,180,232)+(f?LB('ov','ডিম্বাশয়',6,310,140,318):LB('te','শুক্রাশয়',6,350,168,360));}
+/* glucose loop */
+let gg=5,gins=0,glu=0,ghist=[],gok=true,gclk=null,gt=0,gacc=0;
+const liverD=B(16,42,44,22,92,20,132,34,146,50,124,62,92,74,62,92,34,92,16,72);
+function gStatic(){let s=form(liverD,'url(#liver)','#4d1a16',{sh:10,hi:6,tex:line('M98 22Q92 46 100 70','#5b211b',2)})+`<g transform="translate(98 -170)">${pancreas()}${[[180,232],[196,226],[212,219]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.800" fill="#7a5aa6"/>`).join('')}</g>`;
+ s+=P('M-4 116C60 108 130 124 190 116S310 108 364 118V176C310 168 250 182 190 176S60 168 -4 176Z','fill="#e9958c" stroke="#8f211b" stroke-width="4"')+P('M-4 126C60 118 130 134 190 126S310 118 364 128V166C310 158 250 172 190 166S60 158 -4 166Z','fill="#f6cfc6"');
+ return s+'<g id="gdy"></g>'+txt(16,16,'যকৃৎ','text-anchor="start"')+txt(346,30,'অগ্ন্যাশয়','text-anchor="end"')+txt(12,198,'রক্তনালি','text-anchor="start" class="sm"')
+ +'<rect x="40" y="258" width="308" height="28" fill="#cfe9d8"/>'+line('M40 212V326H350','#5d7572',1.5)+txt(346,277,'স্বাভাবিক সীমা','text-anchor="end" class="sm" style="fill:#1d6b43"')+txt(46,224,'বেশি','text-anchor="start" class="sm"')+txt(46,322,'কম','text-anchor="start" class="sm"')+txt(346,342,'সময় →','text-anchor="end" class="sm"')+'<path id="ggr" fill="none" stroke="#b45309" stroke-width="2.800" stroke-linejoin="round"/><circle id="ggd" r="5" fill="#b45309"/>';}
+const gy=g=>clamp(272-(g-5)*8,214,324);
+function gdraw(){const n=Math.round(clamp(gg*3.4,4,50));let s='';for(let i=0;i<n;i++){const x=((i*61.8+gt*26*(1+(i%3)*.12))%376)-8,y=132+(i*37%29);s+=`<path transform="translate(${f1(x)} ${f1(y+Math.sin(x/60)*3)})" d="M-4.500 0L-2.300 -4H2.300L4.500 0L2.300 4H-2.300Z" fill="#f4c542" stroke="#8a5f10" stroke-width="1.100"/>`;}
+ const fl=(m,c,st)=>{for(let i=0;i<Math.round(m*7);i++){const u=(gt*.35+i/Math.max(1,Math.round(m*7)))%1,x=lerp(292,84,u),y=u<.25?lerp(60,142,u*4):u>.78?lerp(142,76,(u-.78)/.22):142+Math.sin(u*20)*5;s+=st?`<circle cx="${f1(x)}" cy="${f1(y)}" r="4.600" fill="${c}" stroke="#fff" stroke-width="1.200"/>`:`<rect x="${f1(x-4)}" y="${f1(y-4)}" width="8" height="8" fill="${c}" stroke="#fff" stroke-width="1.200"/>`;}};
+ fl(gins,'#7a5aa6',1);fl(glu,'#1f7a6d',0);
+ if(gins>.12)s+=txt(180,96,'ইনসুলিন ●','text-anchor="middle" style="fill:#5a3d86"');else if(glu>.12)s+=txt(180,96,'গ্লুকাগন ■','text-anchor="middle" style="fill:#155c52"');
+ Q('#gdy').innerHTML=s;const h=ghist,w=304;if(h.length){const d=h.map((v,i)=>(i?'L':'M')+f1(42+i/220*w)+' '+f1(gy(v))).join('');Q('#ggr').setAttribute('d',d);Q('#ggd').setAttribute('cx',f1(42+(h.length-1)/220*w));Q('#ggd').setAttribute('cy',f1(gy(h[h.length-1])));}}
+function gstep(dt){gt+=dt;const ti=gok?clamp((gg-5.6)/3.5,0,1):0,tl=clamp((4.6-gg)/1.4,0,1);gins+=(ti-gins)*dt*1.4;glu+=(tl-glu)*dt*1.4;gg+=dt*(-1.35*gins*Math.min(1,(gg-4.8)/1.5)+1.05*glu-(gok?.0:-.03));gacc+=dt;if(gacc>.09){gacc=0;ghist.push(gg);if(ghist.length>220)ghist.shift();}}
+const gsay=t=>{Q('#gli').innerHTML=t;};
+const ghelp=()=>gsay('<b>আগে ভাবো:</b> মিষ্টি খেলে রক্তে গ্লুকোজ বাড়ে। তারপর কোন হরমোন বেরোবে, আর গ্লুকোজ কোথায় জমা হবে?');
+seg('#glm',v=>{const c=Q('#glc');if(v!=='glu'){gclk&&gclk.set(false);c.innerHTML='';Q('#glh').innerHTML=svg('gls',360,384,glandArt(v==='f'),'দেহে নালিহীন গ্রন্থির অবস্থান');wire('#gls','#gli',GLD);return;}
+ gg=5;gins=glu=0;ghist=Array(30).fill(5);gok=true;Q('#glh').innerHTML=svg('gls',360,346,gStatic(),'রক্তের গ্লুকোজ নিয়ন্ত্রণ');c.innerHTML='<div class="row"><button class="btn pri" id="gl1">মিষ্টি খাও</button><button class="btn" id="gl2">না খেয়ে থাকো</button></div><div class="row"><button class="btn" id="gl3">ইনসুলিন বন্ধ করো (ডায়াবেটিস)</button></div>';ghelp();gdraw();gclk&&gclk.set(true);
+ const hop=(d)=>{gg=clamp(gg+d,2.6,12);if(RM){for(let i=0;i<180;i++)gstep(.05);gdraw();}else gclk.set(true);};
+ Q('#gl1').onclick=()=>{hop(4.5);gsay(gok?'<b>গ্লুকোজ বাড়ল, ইনসুলিন এল।</b> ইনসুলিন বাড়তি গ্লুকোজকে যকৃতে গ্লাইকোজেন হিসেবে জমাতে সাহায্য করে। রেখাটি সবুজ সীমায় ফেরে।':'<b>গ্লুকোজ বেড়েই রইল।</b> ইনসুলিন নেই বলে রেখা নামছে না। এটিই ডায়াবেটিস; বাড়তি গ্লুকোজ প্রস্রাবেও বের হয়।');};
+ Q('#gl2').onclick=()=>{hop(-3);gsay('<b>গ্লুকোজ কমলে গ্লুকাগন আসে।</b> এটি যকৃতের গ্লাইকোজেন ভেঙে রক্তে গ্লুকোজ ফেরায়।');};
+ Q('#gl3').onclick=()=>{gok=!gok;Q('#gl3').textContent=gok?'ইনসুলিন বন্ধ করো (ডায়াবেটিস)':'ইনসুলিন ফিরিয়ে দাও';gsay(gok?'<b>ইনসুলিন ফিরেছে।</b> রেখাটি কোন দিকে যায় দেখো।':'<b>অগ্ন্যাশয় আর ইনসুলিন দিচ্ছে না।</b> এবার মিষ্টি খাও, রেখাটি কি আগের মতো ফিরবে?');};})('f');
+gclk=clock('glands',(t,dt)=>{if(!dt||!Q('#gdy'))return;gstep(dt);gdraw();});gclk.set(false);
+/* ================= disorders ================= */
+let dmode='str',dstop=null,sk={s:'l',k:'clot',t:0},pd=100,ep=0,io=100,dclk=null;
+const body2=B(180,4,199,10,208,34,205,56,198,74,193,86,195,97,222,101,240,110,248,132,254,170,262,208,272,258,282,300,280,326,268,334,258,314,252,272,240,226,230,186,225,152,221,190,220,214,231,250,232,302,226,360,226,412,216,470,212,500,226,530,206,540,188,536,186,500,187,440,186,380,183,310,180,274,177,310,174,380,173,440,174,500,172,536,154,540,134,530,148,500,144,470,134,412,134,360,128,302,129,250,140,214,139,190,135,152,130,186,120,226,108,272,102,314,92,334,80,326,78,300,88,258,98,208,106,170,112,132,120,110,138,101,165,97,167,86,162,74,155,56,152,34,161,10);
+function stroke(){const L_=sk.s==='l',t=sk.t,mx=x=>L_?x:216-x;let s='';
+ const hemi=B(105,40,84,34,56,42,34,66,24,98,28,130,48,152,76,160,98,156,105,146),gy='M100 58q-16 -6 -22 6q-10 -8 -20 2M98 82q-10 8 -22 0q-10 12 -26 4M98 106q-16 -8 -24 4q-14 -10 -26 2q-8 -4 -14 2M98 130q-14 -6 -22 4q-16 -6 -28 0M80 40q2 10 -8 14M50 60q0 10 10 12M34 92q8 0 10 10M62 90q-2 10 4 14M84 88q-4 8 0 16M66 116q0 10 -8 14M84 114q2 8 -4 14M72 138q4 8 -2 16';
+ s+=form(T([[108,150],[108,180],[108,222]],[13,10,8.5],14),'#eab08a','#8d5a37',{sh:5,hi:3});
+ [0,1].forEach(m=>{s+=`<g ${m?'transform="matrix(-1 0 0 1 216 0)"':''}>${form(B(104,150,84,150,58,158,50,174,66,190,92,190,104,180),'url(#brainD)','#7d4334',{sh:7,hi:4,tex:line('M52 170Q80 160 104 162M54 178Q80 170 104 172M64 187Q84 180 104 182','#7d4334',1.300)})}${form(hemi,'url(#brainP)','#93503f',{sh:10,hi:6,tex:line(gy,'#9a5747',2.200)+line(gy,'#fff3ec',1.100,'opacity=".55" transform="translate(1.500 1.500)"')})}</g>`;});
+ let v='';if(t>0){v+=sk.k==='clot'?`<path d="${B(30,96,40,74,62,66,76,80,70,104,52,122,34,118)}" fill="#6f7f8c" opacity="${f1(.72*t)}"/>`:`<path d="${B(40-6*t,92,52,74-8*t,70+6*t,78,76+6*t,98,62,112+10*t,44-4*t,110)}" fill="#7a1712" opacity="${f1(.9*t)}"/>`;}
+ const ar='M86 158C80 140 78 128 66 116C56 106 52 96 54 84M66 116C78 110 84 98 82 80M56 100C46 98 40 90 38 82M80 98C72 92 70 82 70 70';v+=line(ar,'#8f211b',5)+line(ar,'#d9493c',2.800);
+ if(sk.k==='clot')v+=form(B(58,110,64,104,70,110,72,118,66,124,59,118),'#5a120e','#2f0705',{sh:3,hi:2,sw:1.2});else v+=line('M52 92l-7 -5M52 92l-8 3M52 92l3 -9',t>0?'#5a120e':'#8f211b',2.600);
+ s+=`<g ${L_?'':'transform="matrix(-1 0 0 1 216 0)"'}>${v}</g>`;
+ /* body from behind */
+ s+=`<g transform="translate(188 32) scale(.52)"><path d="${body2}" fill="url(#skin)" stroke="#a87659" stroke-width="3"/><clipPath id="hb"><rect x="${L_?180:60}" y="92" width="120" height="460"/></clipPath><path d="${body2}" fill="#5e7388" opacity="${f1(.75*t)}" clip-path="url(#hb)"/></g>`;
+ const e=L_?1:-1;
+ const pt=sample([[108-e*30,96],[108-e*8,150],[108-e*2,192],[108+e*8,212],[108+e*24,230],[108+e*44,238]],80);s+=line(curve(pt,false),'#fff',5,'opacity=".7"')+line(curve(pt,false),t>.5?'#7c8790':'#b98618',2.400,t>.5?'stroke-dasharray="4 6"':'')+line(`M${108+e*37} 231l${e*8} 7l${-e*8} 7`,t>.5?'#7c8790':'#b98618',2.4)+txt(108+e*70,236,'দেহের','text-anchor="middle" class="sm"')+txt(108+e*70,252,L_?'ডান পাশে':'বাঁ পাশে','text-anchor="middle" class="sm"');
+ if(t<.5){const u=(performance.now()/1800)%1,p=at(pt,RM?.6:u);s+=glow(p[0],p[1],11);}
+ s+=txt(108,20,'মস্তিষ্ক (পেছন থেকে)')+txt(282,20,'দেহ (পেছন থেকে)')+txt(40,36,'বাঁ','text-anchor="middle" class="sm"')+txt(176,36,'ডান','text-anchor="middle" class="sm"')+txt(224,66,'বাঁ','text-anchor="middle" class="sm"')+txt(340,66,'ডান','text-anchor="middle" class="sm"')+LB('x',sk.k==='clot'?'রক্তনালিতে|জমাট রক্ত':'ছেঁড়া|রক্তনালি',6,276,L_?64:152,sk.k==='clot'?120:96)+LB('x','স্নায়ুপথ এখানে|পাশ বদলায়',6,318,107,202);
+ Q('#dsh').innerHTML=svg('dss',360,344,s,'স্ট্রোকে মস্তিষ্ক ও দেহের বিপরীত পাশ');}
+function park(tm){const low=(100-pd)/100,amp=low*low*9+low*2,dx=Math.sin(tm*26)*amp*.55,dy=Math.sin(tm*31+1)*amp*.35;let s='';
+ const pre='M66 -6C68 24 60 38 46 50C28 62 18 74 24 90C34 104 62 106 88 106C114 106 142 104 152 90C158 74 148 62 130 50C116 38 108 24 110 -6Z',post='M8 140C30 128 60 130 88 130C116 130 146 128 168 140C172 160 130 164 118 178H58C46 164 4 160 8 140Z';
+ s+=form(pre,'url(#nerve)','#94690f',{sh:9,hi:5})+form(post,'url(#nerve)','#94690f',{sh:8,hi:5})+[40,64,88,112,136].map(x=>P(`M${x-5} 130q0 7 5 7q5 0 5 -7`,'fill="#7fb0bd" stroke="#33646f" stroke-width="1.300"')).join('');
+ const nv=Math.round(1+pd/100*7);for(let i=0;i<nv;i++){const x=42+(i%4)*30,y=88-(i>>2)*22;s+=`<circle cx="${x}" cy="${y}" r="8" fill="#eaf6f4" stroke="#0f5a54" stroke-width="1.500"/>`+[[-3,-2],[3,-2],[0,3]].map(q=>`<circle cx="${x+q[0]}" cy="${y+q[1]}" r="1.800" fill="#0f766e"/>`).join('');}
+ const nd=Math.round(pd/100*20)+1;for(let i=0;i<nd;i++)s+=`<circle cx="${f1(32+(i*47)%116)}" cy="${f1(109+((i*7+tm*16)%19))}" r="2.300" fill="#0f766e"/>`;
+ s+=LB('x','ডোপামিন',352,96,140,118,'end')+LB('x','মস্তিষ্কের স্নায়ুকোষ',352,28,112,30,'end');
+ let w='M36 302';const am=low*low*8;for(let i=0;i<=(RM?100:100);i++){const x=36+i*.92,y=302-Math.sin(i/100*Math.PI*6)*9+Math.sin(i*2.7)*am*.9;w+=`L${f1(x+Math.sin(i*1.9)*am*.3)} ${f1(y)}`;}
+ s+=P('M8 262L350 262L350 330L8 330Z','fill="#fffef9" stroke="#cfd8d6"')+line('M20 284H340M20 306H340','#dbe6e4',1)+line(w,'#23407a',2.400);
+ s+=`<g transform="translate(${f1(dx)} ${f1(dy)}) translate(28 24)"><g transform="rotate(-9 230 240)">${arm()}</g>${line('M97 281L142 214','#23407a',8)+line('M99 277L142 214','#5b7fc0',3)+P('M91 280L101 285L93 297Z','fill="#e9d3a6" stroke="#23407a" stroke-width="1.200"')}${P('M120 262C108 262 100 270 104 276C110 282 126 278 134 272Z','fill="url(#skin)" stroke="#a87659" stroke-width="1.500"')}</g>`;
+ Q('#dsh').innerHTML=svg('dss',360,338,s,'ডোপামিন কমলে হাত কাঁপে');}
+function epi(tm){let s=`<g transform="translate(70 -4) scale(.62)">${brainArt()}</g>`;
+ if(ep){const f=.45+.35*Math.sin(tm*14);s+=[[140,42],[176,34],[214,44],[150,74],[196,62]].map((p,i)=>glow(p[0],p[1],24,f1(RM?.7:clamp(f+Math.sin(tm*9+i)*.25,.1,1)))).join('');}
+ const ch=(y,sd)=>{let d='';for(let i=0;i<=170;i++){const x=20+i*1.9,u=i*.32+tm*7;const v=ep?(Math.sin(u*1.5)>0?1:-1)*Math.pow(Math.abs(Math.sin(u*1.5)),4)*21*(.7+.3*Math.sin(u*.5+sd)):Math.sin(u*1.4+sd)*2.600+Math.sin(u*3.3+sd*2)*1.800+Math.sin(u*.6)*1.500;d+=(i?'L':'M')+f1(x)+' '+f1(y+v);}return line(d,ep?'#b42318':'#0f766e',1.900);};
+ s+='<rect x="10" y="214" width="340" height="118" rx="8" fill="#fffef9" stroke="#cfd8d6"/>'+line('M10 243H350M10 273H350M10 303H350M80 214V332M150 214V332M220 214V332M290 214V332','#e3ebea',1)+ch(248,1)+ch(298,2.500)+txt(18,206,'মস্তিষ্কের বৈদ্যুতিক রেখা (EEG)','text-anchor="start" class="sm"');
+ Q('#dsh').innerHTML=svg('dss',360,340,s,'মৃগীতে মস্তিষ্কের বৈদ্যুতিক রেখা');}
+function goi(){const l=1-io/100,k=1+l*1.15,b=l*26;let s='';
+ const n=(m)=>{const p=[[128,96],[126,130],[126-b*.6,164],[124-b,190],[122-b*.5,214],[96,236],[50,252],[16,272],[4,310],[2,344]];return p;};
+ const pl=n(),all=pl.concat(pl.slice().reverse().map(q=>[360-q[0],q[1]]));
+ s+=form(curve(all,true,7),'url(#skin)','#a87659',{sh:14,hi:7});
+ s+=form(B(180,-34,236,-20,262,30,250,78,222,116,196,132,164,132,138,116,110,78,98,30,124,-20),'url(#skin)','#a87659',{sh:14,hi:7})+form(B(152,82,168,77,180,80,192,77,208,82,196,93,180,96,164,93),'#d98f80','#93503f',{sh:4,hi:2,sw:1.300})+line('M153 82Q168 86 180 84Q194 86 207 82','#93503f',1.500)+line('M168 54Q180 62 192 54M164 48q-4 6 4 8M196 48q4 6 -4 8','#a87659',1.800)+line('M162 110Q180 118 198 110','#a87659',1.300,'opacity=".6"');
+ [146,214].forEach(x=>{s+=P(`M${x-17} 22Q${x} 9 ${x+17} 22Q${x} 32 ${x-17} 22Z`,'fill="#fff" stroke="#7a5038" stroke-width="1.500"')+`<circle cx="${x}" cy="21" r="6.500" fill="#4b3524"/><circle cx="${x-2}" cy="19" r="1.800" fill="#fff"/>`;});
+ s+=line('M128 6Q146 -3 163 5M232 6Q214 -3 197 5','#5b3a26',4);s+=line('M150 236Q166 252 176 254M210 236Q194 252 184 254M70 256Q120 250 164 262M290 256Q240 250 196 262','#a87659',2,'opacity=".6"');
+ s+=`<g opacity=".8">${form('M168 146H192V240H168Z','#e3edf0','#7f9ca4',{sh:5,hi:4,sw:1.300})}${line([154,164,174,184,194,204,214,224,234].map(y=>`M168 ${y}H192`).join(''),'#7f9ca4',1.600)}</g>`;
+ s+=G('th',`<g transform="translate(180 186) scale(${f1(k*10)/10} ${f1((1+l*.8)*10)/10})">${form('M-6 0C-12 -16 -20 -26 -27 -20C-36 -8 -34 18 -24 26C-14 28 -8 16 0 14C8 16 14 28 24 26C34 18 36 -8 27 -20C20 -26 12 -16 6 0C3 5 -3 5 -6 0Z','url(#glan)','#7d2f21',{sh:7,hi:4,sw:1.500,tex:l>.4?[[-22,-6],[-24,10],[-15,16],[22,-6],[24,10],[15,16],[-16,-2],[16,2]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#f6b79f" opacity=".5" stroke="#9a3f2c" stroke-width=".8"/>`).join(''):line('M-26 -10q-4 14 4 28M-18 -14q-2 14 2 30M26 -10q4 14 -4 28M18 -14q2 14 -2 30','#f6c2ae',1.200,'opacity=".7"')})}</g>`);
+ const bar=(x,h,c,t1,v)=>`<rect x="${x}" y="100" width="22" height="80" rx="6" fill="#e6efed" stroke="#a9c1bd"/><rect x="${x+2}" y="${f1(178-76*h)}" width="18" height="${f1(76*h)}" rx="4" fill="${c}"/>`+txt(x+11,92,t1,'text-anchor="middle" class="sm"')+txt(x+11,197,v,'text-anchor="middle" class="sm"');
+ s+=bar(28,.25+.65*l,'#7a5aa6','TSH',l>.4?'বেশি':'ঠিক')+bar(308,.75-.55*l,'#b45309','থাইরক্সিন',l>.4?'কম':'ঠিক')+LB('x',l>.4?'ফোলা থাইরয়েড':'থাইরয়েড',10,326,f1(180-24*k),200);
+ Q('#dsh').innerHTML=svg('dss',360,340,s,'আয়োডিনের অভাবে থাইরয়েড ফোলে');}
+const DI={str:'<b>আগে ভাবো:</b> মস্তিষ্কের বাঁ পাশে স্ট্রোক হলে দেহের কোন পাশ অবশ হবে?',par:'<b>আগে ভাবো:</b> ডোপামিন কমিয়ে দিলে হাতের লেখায় কী ঘটবে? স্লাইডার বাঁয়ে টানো।',epi:'<b>আগে ভাবো:</b> খিঁচুনির সময় মস্তিষ্কের রেখা কেমন হবে? বোতাম চেপে দেখো।',goi:'<b>আগে ভাবো:</b> খাবারে আয়োডিন কমলে থাইরয়েড ছোট হবে, না বড় হবে? স্লাইডার বাঁয়ে টানো।'};
+seg('#dsm',v=>{dstop&&dstop();dmode=v;const c=Q('#dsc'),i=Q('#dsi');i.className='info';i.innerHTML=DI[v];c.onclick=null;
+ if(v==='str'){sk={s:'l',k:'clot',t:0};c.innerHTML='<div class="seg g2" style="margin:6px 0 0"><button data-s="l" aria-pressed="true">বাঁ মস্তিষ্ক</button><button data-s="r">ডান মস্তিষ্ক</button><button data-k="clot" aria-pressed="true">রক্ত জমাট</button><button data-k="burst">রক্তক্ষরণ</button></div><div class="row"><button class="btn pri" data-go="1">কী হয় দেখো</button></div>';stroke();
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;dstop&&dstop();if(b.dataset.go){dstop=tween(1500,t=>{sk.t=t;stroke();},()=>{i.innerHTML=`<b>দেহের ${sk.s==='l'?'ডান':'বাঁ'} পাশ অবশ হলো।</b> ${sk.k==='clot'?'জমাট রক্তে নালি বন্ধ, তাই ওই অংশের কোষ অক্সিজেন পাচ্ছে না।':'নালি ছিঁড়ে রক্ত বেরিয়ে কোষের ক্ষতি করছে।'} স্নায়ুপথ পাশ বদলায় বলে প্রভাব পড়ে বিপরীত পাশে। দেরি না করে হাসপাতালে নিতে হবে।`;});return;}
+   if(b.dataset.s)sk.s=b.dataset.s;if(b.dataset.k)sk.k=b.dataset.k;sk.t=0;QA('[data-s]',c).forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sk.s));QA('[data-k]',c).forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===sk.k));stroke();i.innerHTML='<b>আগে ভাবো:</b> এবার দেহের কোন পাশ অবশ হবে?';};}
+ if(v==='par'){pd=100;c.innerHTML='<div class="sl"><span>ডোপামিন কম</span><input type="range" min="10" max="100" value="100" id="dpr" aria-label="ডোপামিনের পরিমাণ"><span>স্বাভাবিক</span></div>';park(0);Q('#dpr').oninput=e=>{pd=+e.target.value;park(.13);i.innerHTML=pd>75?'<b>ডোপামিন স্বাভাবিক।</b> পেশি মসৃণভাবে নড়ে, লেখার রেখা সমান।':pd>45?'<b>হাত সামান্য কাঁপছে।</b> ডোপামিন কমলে স্নায়ুকোষ পেশিকে ঠিকমতো নির্দেশ দিতে পারে না।':'<b>হাত স্পষ্ট কাঁপছে, রেখা ভাঙা।</b> পারকিনসন রোগে ডোপামিন তৈরির কোষ নষ্ট হয়। সাধারণত পঞ্চাশের পরে হয়; ধীরে নড়া ও মাংসপেশি শক্ত হওয়াও লক্ষণ।';};}
+ if(v==='epi'){ep=0;epi(.3);const st=()=>{c.innerHTML=`<div class="row"><button class="btn pri" data-e="1">${ep?'রেখা স্বাভাবিক করো':'খিঁচুনি শুরু হলে'}</button></div>`+(ep?'<div class="seg" style="margin-top:6px;display:grid"><button data-a="0">মুখে চামচ ঢোকাও</button><button data-a="1">পাশ ফিরিয়ে শোয়াও, আশপাশ নিরাপদ করো</button><button data-a="2">হাত-পা জোরে চেপে ধরো</button></div>':'');};st();
+  c.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e){ep=1-ep;st();epi(.3);i.className='info';i.innerHTML=ep?'<b>অনেক স্নায়ুকোষ একসাথে অতিরিক্ত সংকেত দিচ্ছে।</b> তাই রেখা বড় ও খোঁচা খোঁচা। তুমি পাশে থাকলে কী করবে? উপরে বেছে নাও।':DI.epi;return;}const a=+b.dataset.a;QA('[data-a]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));i.className='info'+(a===1?'':' warn');i.innerHTML=['<b>না।</b> দাঁত ভাঙতে পারে, শ্বাস আটকে যেতে পারে। মুখে কিছুই দেবে না।','<b>ঠিক।</b> পাশ ফেরালে শ্বাসপথ খোলা থাকে। ধারালো জিনিস সরাও, সময় দেখো, খিঁচুনি না থামলে হাসপাতালে নাও।','<b>না।</b> জোরে চেপে ধরলে হাড় বা পেশিতে আঘাত লাগতে পারে।'][a];i.scrollIntoView({block:'nearest'});};}
+ if(v==='goi'){io=100;c.innerHTML='<div class="sl"><span>আয়োডিন কম</span><input type="range" min="0" max="100" value="100" id="dio" aria-label="আয়োডিনের পরিমাণ"><span>যথেষ্ট</span></div>';goi();Q('#dio').oninput=e=>{io=+e.target.value;goi();i.innerHTML=io>60?'<b>আয়োডিন যথেষ্ট।</b> থাইরক্সিন ঠিকমতো তৈরি হচ্ছে, গ্রন্থি স্বাভাবিক।':'<b>থাইরয়েড ফুলে উঠেছে।</b> আয়োডিন কম, তাই থাইরক্সিন কম। পিটুইটারি বেশি TSH পাঠিয়ে গ্রন্থিকে তাড়া দেয়, ফলে গ্রন্থি বড় হয়। আয়োডিনযুক্ত লবণ ও সামুদ্রিক মাছ এটি ঠেকায়।';};}
+})('str');
+let dl=0;dclk=clock('disorder',(t,dt)=>{if(!dt||t-dl<.045)return;dl=t;if(dmode==='par')park(t);else if(dmode==='epi'&&ep)epi(t);else if(dmode==='str'&&sk.t===0)stroke();});
+quiz('#qz',[['অন্ধকার ঘরে জানালার দিকে চারা বেঁকে গেল। কেন?',['আলোর পাশে অক্সিন বেশি জমে','অন্ধকার পাশের কোষ বেশি লম্বা হয়','জিবেরেলিন ফল পাকায়','মূল আলোর দিকে যায়'],1,'অন্ধকার পাশে অক্সিন বেশি জমে, কোষ বেশি লম্বা হয়, কাণ্ড আলোর দিকে বাঁকে।'],['কাঁচা কলা ঘরে তাড়াতাড়ি পাকাতে কোন হরমোন কাজ করে?',['ফ্লোরিজেন','সাইটোকাইনিন','ইথিলিন','অক্সিন'],2,'ইথিলিন গ্যাসীয় হরমোন, ফল পাকায়।'],['সিন্যাপসে সংকেত একমুখী কেন?',['ডেনড্রাইটে নিউক্লিয়াস নেই','মায়েলিন পথ আটকায়','নিউরোহিউমারের ভেসিকল শুধু অ্যাক্সনের প্রান্তে থাকে','ফাঁকটি বাতাসে ভরা'],2,'ভেসিকল অ্যাক্সনের প্রান্তে থাকে, তাই সংকেত অ্যাক্সন থেকে পরের নিউরনে যায়।'],['একজন হাঁটতে গেলে টলে পড়ে, কিন্তু অঙ্ক ঠিকই পারে। ক্ষতি সম্ভবত কোথায়?',['সেরিবেলামে','সেরিব্রামে','করোটিতে','পিটুইটারিতে'],0,'ভারসাম্য রাখে সেরিবেলাম। চিন্তার কেন্দ্র সেরিব্রাম ঠিক আছে।'],['আজ্ঞাবাহী নিউরন কাটা গেলে গরম পাত্রে হাত লাগলে কী হবে?',['হাত সরবে, ব্যথা লাগবে না','হাত সরবে না, ব্যথা লাগবে','হাত সরবে না, ব্যথাও লাগবে না','কিছুই বদলাবে না'],1,'খবর পৌঁছায়, তাই ব্যথা লাগে। কিন্তু নির্দেশ পেশিতে যায় না।'],['খাওয়ার পর রক্তে গ্লুকোজ বাড়লে কোনটি ঘটে?',['গ্লুকাগন বাড়ে','থাইরক্সিন বন্ধ হয়','ইনসুলিন বাড়ে, যকৃতে গ্লাইকোজেন জমে','অ্যাড্রেনাল গ্রন্থি ফোলে'],2,'ইনসুলিন বাড়তি গ্লুকোজ জমাতে সাহায্য করে, মাত্রা স্বাভাবিকে ফেরে।']]);
+boot();</script></body></html>

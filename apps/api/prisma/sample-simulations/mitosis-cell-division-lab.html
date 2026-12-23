@@ -1,993 +1,558 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>মাইটোসিস কোষ বিভাজন ও ক্রোমোজোম ডাইনামিক্স ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #eff6ff;
-      --pori-blue-border: #bfdbfe;
-      --pori-blue-ink: #1e40af;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-    }
-    .head h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pori-accent-ink);
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .head p {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: var(--pori-muted);
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: var(--pori-surface);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--pori-muted);
-      transition: all 0.2s;
-    }
-    .tab-btn:hover {
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-    }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-    .viewport-card {
-      background: #fafbfc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    .svg-container {
-      width: 100%;
-      max-width: 580px;
-      height: 380px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
-    }
-    .svg-container svg {
-      width: 100%;
-      height: 100%;
-    }
-    .ctrl-bar {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      width: 100%;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--pori-border);
-      background: var(--pori-surface);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--pori-ink);
-      transition: all 0.15s;
-    }
-    .btn:hover {
-      border-color: var(--pori-accent);
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-    }
-    .btn.primary {
-      background: var(--pori-accent);
-      color: #ffffff;
-      border-color: var(--pori-accent);
-    }
-    .btn.primary:hover {
-      background: #115e59;
-    }
-    .timeline {
-      display: flex;
-      gap: 4px;
-      margin-top: 12px;
-      width: 100%;
-      max-width: 580px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .step-pill {
-      flex: 1;
-      text-align: center;
-      padding: 6px 4px;
-      border-radius: 6px;
-      background: #e2e8f0;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--pori-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .step-pill.active {
-      background: var(--pori-accent);
-      color: #ffffff;
-    }
-    .inspector-card {
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .inspector-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--pori-heading);
-      margin: 0;
-    }
-    .inspector-sub {
-      font-size: 12.5px;
-      color: var(--pori-accent);
-      font-weight: 600;
-    }
-    .desc-box {
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 12.5px;
-      color: var(--pori-accent-ink);
-      line-height: 1.6;
-    }
-    .mnemonic-box {
-      background: var(--pori-amber-soft);
-      border: 1px solid var(--pori-amber-border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12px;
-      color: var(--pori-amber-ink);
-      line-height: 1.5;
-    }
-    .attr-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--pori-border-soft);
-    }
-    .attr-label { color: var(--pori-muted); }
-    .attr-val { font-weight: 600; color: var(--pori-heading); }
-    /* Quiz mode */
-    .quiz-box {
-      background: #ffffff;
-      border: 1px solid var(--pori-border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-    .quiz-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 9px 12px;
-      margin: 6px 0;
-      border-radius: 8px;
-      border: 1px solid var(--pori-border);
-      background: #f8fafc;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .quiz-opt:hover { background: #f1f5f9; }
-    .quiz-opt.right { background: #dcfce7; border-color: #22c55e; color: #15803d; font-weight: 600; }
-    .quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
-  </style>
-</head>
-<body>
-
-<div class="app">
-  <div class="head">
-    <div>
-      <h1>🔬 মাইটোসিস কোষ বিভাজন ও ক্রোমোজোম ল্যাব <span class="badge">SSC অধ্যায় ৩</span></h1>
-      <p>ইন্টারফেজ থেকে সাইটোকাইনেসিস—মাইটোসিসের প্রতিটি পর্যায় পর্যবেক্ষণ, ক্রোমোজোম চলন (V, L, J, I) এবং সক্রিয় আত্মযাচাই।</p>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="setMode('mitosis')">🔄 মাইটোসিস স্টেজ সিমুলেটর</button>
-    <button class="tab-btn" onclick="setMode('chromosome')">🧬 ক্রোমোজোম রূপ এক্সপ্লোরার (V, L, J, I)</button>
-    <button class="tab-btn" onclick="setMode('comparison')">⚖️ মাইটোসিস বনাম মিয়োসিস তুলনা</button>
-    <button class="tab-btn" onclick="setMode('quiz')">⚡ ড্রিল ও তাৎক্ষণিক কুইজ</button>
-  </div>
-
-  <!-- MODE 1: MITOSIS SIMULATOR -->
-  <div id="mode-mitosis" class="main-grid">
-    <div class="viewport-card">
-      <div style="display:flex;justify-content:space-between;width:100%;max-width:580px;margin-bottom:8px;">
-        <span style="font-size:12px;font-weight:600;color:var(--pori-muted);" id="cell-type-label">উদ্ভিদকোষ পর্যবেক্ষণ</span>
-        <label style="font-size:12px;cursor:pointer;color:var(--pori-accent);font-weight:600;">
-          <input type="checkbox" id="toggle-animal" onchange="toggleCellType()"> প্রাণিকোষ মোড (সেন্ট্রিওল ও খাঁজ)
-        </label>
-      </div>
-
-      <div class="svg-container" id="mitosis-stage-svg">
-        <!-- Dynamic SVG will be rendered here -->
-      </div>
-
-      <div class="timeline" id="stage-timeline">
-        <div class="step-pill active" onclick="goToStage(0)">ইন্টারফেজ</div>
-        <div class="step-pill" onclick="goToStage(1)">প্রোফেজ</div>
-        <div class="step-pill" onclick="goToStage(2)">প্রো-মেটাফেজ</div>
-        <div class="step-pill" onclick="goToStage(3)">মেটাফেজ</div>
-        <div class="step-pill" onclick="goToStage(4)">অ্যানাফেজ</div>
-        <div class="step-pill" onclick="goToStage(5)">টেলোফেজ</div>
-        <div class="step-pill" onclick="goToStage(6)">সাইটোকাইনেসিস</div>
-      </div>
-
-      <div class="ctrl-bar">
-        <button class="btn" onclick="prevStage()">◀ পূর্ববর্তী ধাপ</button>
-        <button class="btn primary" id="play-btn" onclick="togglePlay()">▶ অটো অ্যানিমেশন</button>
-        <button class="btn" onclick="nextStage()">পরবর্তী ধাপ ▶</button>
-        <button class="btn" onclick="goToStage(0)">↺ রিসেট</button>
-      </div>
-    </div>
-
-    <div class="inspector-card">
-      <div>
-        <h2 class="inspector-title" id="stage-title">ইন্টারফেজ (Interphase)</h2>
-        <span class="inspector-sub" id="stage-en">Pre-mitotic Preparation Stage</span>
-      </div>
-
-      <div class="attr-row">
-        <span class="attr-label">ক্রোমোজোম অবস্থা:</span>
-        <span class="attr-val" id="stage-chrom">ক্রোমাটিন সূক্ষ্ম জালিকা</span>
-      </div>
-      <div class="attr-row">
-        <span class="attr-label">নিউক্লিয়ার মেমব্রেন:</span>
-        <span class="attr-val" id="stage-mem">সম্পূর্ণ অক্ষত ও স্পষ্ট</span>
-      </div>
-      <div class="attr-row">
-        <span class="attr-label">স্পিন্ডল কাঠামো:</span>
-        <span class="attr-val" id="stage-spindle">অনুপস্থিত (প্রস্তুতি পর্যায়)</span>
-      </div>
-      <div class="attr-row">
-        <span class="attr-label">সেন্ট্রোমিয়ার বিভাজন:</span>
-        <span class="attr-val" id="stage-centro">ঘটে না</span>
-      </div>
-
-      <div class="desc-box" id="stage-desc">
-        কোষ বিভাজন শুরুর পূর্বে নিউক্লিয়াসে প্রয়োজনীয় জৈব রাসায়নিক উপাদান ও শক্তি সঞ্চয়ের বিশেষ প্রস্তুতিমূলক কাজ সম্পন্ন হয়। নিউক্লিয়াস স্পষ্ট এবং ক্রোমাটিন সূক্ষ্ম জালিকাকারে থাকে।
-      </div>
-
-      <div class="mnemonic-box">
-        <strong>⚡ দ্রুত মনে রাখার কৌশল (Mnemonic):</strong>
-        <span id="stage-mnemonic">P-PM-M-A-T (প্রোফেজ → প্রো-মেটাফেজ → মেটাফেজ → অ্যানাফেজ → টেলোফেজ)</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODE 2: CHROMOSOME MORPHOLOGY -->
-  <div id="mode-chromosome" class="main-grid" style="display:none;">
-    <div class="viewport-card">
-      <div class="svg-container" id="chromo-svg">
-        <!-- SVG for V, L, J, I -->
-      </div>
-      <div class="ctrl-bar" style="margin-top:14px;">
-        <button class="btn primary" onclick="showChromo('meta')">মেটাসেন্ট্রিক (V)</button>
-        <button class="btn" onclick="showChromo('sub')">সাবমেটাসেন্ট্রিক (L)</button>
-        <button class="btn" onclick="showChromo('acro')">অ্যাক্রোসেন্ট্রিক (J)</button>
-        <button class="btn" onclick="showChromo('telo')">টেলোসেন্ট্রিক (I)</button>
-      </div>
-    </div>
-
-    <div class="inspector-card">
-      <div>
-        <h2 class="inspector-title" id="chromo-title">মেটাসেন্ট্রিক ক্রোমোজোম (Metacentric)</h2>
-        <span class="inspector-sub" id="chromo-sub">ইংরেজি 'V' আকৃতির রূপ</span>
-      </div>
-
-      <div class="attr-row">
-        <span class="attr-label">সেন্ট্রোমিয়ার অবস্থান:</span>
-        <span class="attr-val" id="chromo-pos">ক্রোমোজোমের ঠিক মাঝখানে</span>
-      </div>
-      <div class="attr-row">
-        <span class="attr-label">বাহুদ্বয়ের অনুপাত:</span>
-        <span class="attr-val" id="chromo-ratio">সমান সমান (p-arm = q-arm)</span>
-      </div>
-      <div class="attr-row">
-        <span class="attr-label">অ্যানাফেজ চলন রূপ:</span>
-        <span class="attr-val" id="chromo-shape">ইংরেজি V বর্ণের মতো</span>
-      </div>
-
-      <div class="desc-box" id="chromo-desc">
-        অ্যানাফেজ ধাপে মেরুর দিকে আকর্ষণের সময় সেন্ট্রোমিয়ার ঠিক মাঝখানে থাকায় দুটি সমান বাহু পেছন দিকে বেকে যায়। ফলে এটি দেখতে ইংরেজি 'V' অক্ষরের মতো দেখায়।
-      </div>
-
-      <div class="mnemonic-box">
-        <strong>💡 মনে রাখার ট্রিক:</strong>
-        <i>"ভাজা লেবু জলদি খাও"</i> = V (মেটাসেন্ট্রিক), L (সাবমেটাসেন্ট্রিক), J (অ্যাক্রোসেন্ট্রিক), I (টেলোসেন্ট্রিক)।
-      </div>
-    </div>
-  </div>
-
-  <!-- MODE 3: COMPARISON -->
-  <div id="mode-comparison" style="display:none;">
-    <div style="background:#fff;border:1px solid var(--pori-border);border-radius:14px;padding:20px;overflow-x:auto;">
-      <h3 style="margin-top:0;color:var(--pori-heading);">⚖️ মাইটোসিস বনাম মিয়োসিস সম্পূর্ণ তুলনামূলক ছক</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.7;">
-        <thead>
-          <tr style="background:#f1f5f9;text-align:left;">
-            <th style="padding:10px;border-bottom:2px solid var(--pori-border);">তুলনার বিষয়</th>
-            <th style="padding:10px;border-bottom:2px solid var(--pori-border);color:#0f766e;">মাইটোসিস (Mitosis)</th>
-            <th style="padding:10px;border-bottom:2px solid var(--pori-border);color:#1e40af;">মিয়োসিস (Meiosis)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>বিভাজনের স্থান</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">জীবের দেহকোষ (Somatic cell) ও বর্ধনশীল ভাজক টিস্যু</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">জনন মাতৃকোষ (Germ mother cell) এবং নিম্নশ্রেণির জাইগোটে</td>
-          </tr>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>নিউক্লিয়াস বিভাজন</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">নিউক্লিয়াস মাত্র একবার বিভাজিত হয়</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">নিউক্লিয়াস পর পর দুবার বিভাজিত হয়</td>
-          </tr>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>ক্রোমোজোম বিভাজন</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">ক্রোমোজোম একবার বিভাজিত হয়</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">ক্রোমোজোম মাত্র একবার বিভাজিত হয় (হ্রাস ঘটে)</td>
-          </tr>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>উৎপন্ন অপত্য কোষ</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">২টি অপত্য কোষ সৃষ্টি হয়</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">৪টি অপত্য কোষ সৃষ্টি হয়</td>
-          </tr>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>ক্রোমোজোম সংখ্যা</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">মাতৃকোষের সমান থাকে (2n → 2n)</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">মাতৃকোষের অর্ধেক হয় (2n → n)</td>
-          </tr>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>অন্য নাম</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">সমীকরণিক বিভাজন (Equational)</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">হ্রাসমূলক বিভাজন (Reductional)</td>
-          </tr>
-          <tr>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;"><strong>প্রধান ভূমিকা</strong></td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">দেহের বৃদ্ধি, পুনরুৎপত্তি ও ক্ষত নিরাময়</td>
-            <td style="padding:10px;border-bottom:1px solid #e2e8f0;">প্রজাতির ক্রোমোজোম ধ্রুব রাখা ও জেনেটিক বৈচিত্র্য সৃষ্টি</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- MODE 4: QUIZ -->
-  <div id="mode-quiz" style="display:none;">
-    <div class="quiz-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;color:var(--pori-heading);">⚡ মাইটোসিস চ্যালেঞ্জ কুইজ</h3>
-        <span style="font-weight:700;color:var(--pori-accent);" id="quiz-score">স্কোর: ০/০</span>
-      </div>
-      <p id="q-stem" style="font-size:15px;font-weight:600;margin-bottom:14px;"></p>
-      <div id="q-opts"></div>
-      <div id="q-feedback" style="margin-top:14px;font-size:13px;padding:10px;border-radius:8px;display:none;"></div>
-      <button class="btn primary" id="q-next-btn" style="margin-top:12px;display:none;" onclick="loadNextQuestion()">পরবর্তী প্রশ্ন ▶</button>
-    </div>
-  </div>
-
-</div>
-
-<script>
-  // STAGES DATA
-  const stages = [
-    {
-      title: "ইন্টারফেজ (Interphase)",
-      en: "Pre-mitotic Preparation Stage",
-      chrom: "ক্রোমাটিন সূক্ষ্ম জালিকা",
-      mem: "সম্পূর্ণ অক্ষত ও স্পষ্ট",
-      spindle: "অনুপস্থিত (প্রস্তুতি পর্যায়)",
-      centro: "ঘটে না",
-      desc: "কোষ বিভাজন শুরুর পূর্বে নিউক্লিয়াসে প্রয়োজনীয় জৈব রাসায়নিক উপাদান, এটিপি ও ডিএনএ অনুলিপন সম্পন্ন হয়। নিউক্লিয়াস আকারে বড় থাকে এবং ক্রোমাটিন সূক্ষ্ম জালিকাকারে বিন্যস্ত থাকে।",
-      mnemonic: "P-PM-M-A-T (প্রোফেজ → প্রো-মেটাফেজ → মেটাফেজ → অ্যানাফেজ → টেলোফেজ)"
-    },
-    {
-      title: "প্রোফেজ (Prophase)",
-      en: "First & Longest Mitotic Phase",
-      chrom: "সংকুচিত, স্পষ্ট ২ ক্রোমাটিড বিশিষ্ট",
-      mem: "বিদ্যমান, বিলুপ্তির সূচনা",
-      spindle: "তৈরি হতে শুরু করে",
-      centro: "অবিভক্ত (একত্রে যুক্ত)",
-      desc: "নিউক্লিয়াস আকারে বড় হয়। ক্রোমোজোমগুলো সংকুচিত হয়ে ক্রমশ মোটা ও খাটো হতে শুরু করে। প্রতিটি ক্রোমোজোম সেন্ট্রোমিয়ার ব্যতীত লম্বালম্বিভাবে বিভক্ত হয়ে দুটি ক্রোমাটিড উৎপন্ন করে।",
-      mnemonic: "Pro = প্রথমে ক্রোমোজোম দৃশ্যমান ও খাটো হওয়া।"
-    },
-    {
-      title: "প্রো-মেটাফেজ (Pro-metaphase)",
-      en: "Transition to Metaphase",
-      chrom: "স্পিন্ডল তন্তুর সাথে সংযুক্ত হচ্ছে",
-      mem: "লুপ্তপ্রায় (Disappearing)",
-      spindle: "সুস্পষ্ট দুই মেরুবিশিষ্ট স্পিন্ডল যন্ত্র",
-      centro: "আকর্ষণ তন্তুর সাথে যুক্ত",
-      desc: "মাইক্রোটিউবিউল তন্তু দিয়ে দুই মেরুবিশিষ্ট স্পিন্ডল যন্ত্র তৈরি হয়। ক্রোমোজোমের সেন্ট্রোমিয়ার স্পিন্ডলের আকর্ষণ তন্তুর (Traction fibre) সাথে যুক্ত হয়। প্রাণিকোষে অ্যাস্টার রশ্মি বিচ্ছুরিত হয়।",
-      mnemonic: "স্পিন্ডল যন্ত্র তৈরি ও আকর্ষণ তন্তুতে ক্রোমোজোম নোঙর করা।"
-    },
-    {
-      title: "মেটাফেজ (Metaphase)",
-      en: "Equatorial Alignment Phase",
-      chrom: "সর্বাধিক খাটো, মোটা ও স্পষ্ট",
-      mem: "সম্পূর্ণ বিলুপ্ত",
-      spindle: "পূর্ণাঙ্গ ও সুগঠিত",
-      centro: "বিষুবীয় অঞ্চলে সারিবদ্ধ, শেষভাগে বিভাজন শুরু",
-      desc: "সব ক্রোমোজোম স্পিন্ডল যন্ত্রের বিষুবীয় অঞ্চলে অবস্থান নেয় (মেটাকাইনেসিস)। ক্রোমোজোমগুলো সর্বাধিক খাটো ও মোটা হয়। পর্যায়ের শেষভাগে সেন্ট্রোমিয়ারের পূর্ণ বিভাজন সূচিত হয়।",
-      mnemonic: "M for Metaphase = Middle (বিষুবীয় অঞ্চলে ক্রোমোজোমের সমাহার)!"
-    },
-    {
-      title: "অ্যানাফেজ (Anaphase)",
-      en: "Poleward Movement Phase",
-      chrom: "অপত্য ক্রোমোজোমে রূপান্তর (V, L, J, I)",
-      mem: "সম্পূর্ণ অনুপস্থিত",
-      spindle: "আকর্ষণ তন্তু সংকুচিত",
-      centro: "সম্পূর্ণ বিভক্ত এবং মেরুর দিকে অগ্রগামী",
-      desc: "প্রতিটি সেন্ট্রোমিয়ার দুভাগে বিভক্ত হওয়ায় ক্রোমাটিড দুটি আলাদা হয়ে অপত্য ক্রোমোজোমে রূপ নেয়। সেন্ট্রোমিয়ার অগ্রগামী হয়ে বিপরীত মেরুর দিকে ধাবিত হয় এবং V, L, J, I অক্ষরের মতো আকৃতি ধারণ করে।",
-      mnemonic: "A for Anaphase = Away (মেরুর দিকে অপত্য ক্রোমোজোমের ছুটে চলা)!"
-    },
-    {
-      title: "টেলোফেজ (Telophase)",
-      en: "Final Stage of Karyokinesis",
-      chrom: "মেরুতে স্থির, পুনরায় সরু ও দীর্ঘ",
-      mem: "পুনর্গঠিত (Reappearing)",
-      spindle: "ভেঙে পড়ে অদৃশ্য হচ্ছে",
-      centro: "পুনরায় ক্রোমাটিন তন্তুতে মিশ্রিত",
-      desc: "প্রোফেজের বিপরীত ঘটনা ঘটে। দুই মেরুর ক্রোমোজোমগুলোকে ঘিরে নিউক্লিয়ার ঝিল্লি ও নিউক্লিওলাসের পুনর্গঠন হয়। ফলে দুই প্রান্তে দুটি সুনির্দিষ্ট অপত্য নিউক্লিয়াস আত্মপ্রকাশ করে।",
-      mnemonic: "T for Telophase = Two Nuclei (দুটি নতুন নিউক্লিয়াসের জন্ম)!"
-    },
-    {
-      title: "সাইটোকাইনেসিস (Cytokinesis)",
-      en: "Division of Cytoplasm",
-      chrom: "সম্পূর্ণ ক্রোমাটিন জালিকা",
-      mem: "সম্পূর্ণ অক্ষত",
-      spindle: "সম্পূর্ণ বিলুপ্ত",
-      centro: "দুই অপত্য কোষে সমবন্টিত",
-      desc: "উদ্ভিদকোষে বিষুবীয় তলে এন্ডোপ্লাজমিক জালিকা ও গলজি উপাদান মিলে কোষপ্লেট (Cell plate) তৈরি করে। প্রাণিকোষে প্লাজমামেমব্রেন খাঁজ সৃষ্টির মাধ্যমে দুটি পৃথক অপত্য কোষে বিভক্ত হয়।",
-      mnemonic: "সাইটোকাইনেসিস = সাইটোপ্লাজম দুভাগ হয়ে ২ অপত্য কোষ তৈরি।"
-    }
-  ];
-
-  let currentStage = 0;
-  let isAnimal = false;
-  let timer = null;
-
-  function setMode(mode) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
-
-    document.getElementById('mode-mitosis').style.display = mode === 'mitosis' ? 'grid' : 'none';
-    document.getElementById('mode-chromosome').style.display = mode === 'chromosome' ? 'grid' : 'none';
-    document.getElementById('mode-comparison').style.display = mode === 'comparison' ? 'block' : 'none';
-    document.getElementById('mode-quiz').style.display = mode === 'quiz' ? 'block' : 'none';
-
-    if (mode === 'chromosome') showChromo('meta');
-    if (mode === 'quiz') startQuiz();
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>কোষ বিভাজন ল্যাব</title>
+<style>*{box-sizing:border-box;margin:0}
+:root{--t:#0f766e;--td:#115e59;--tl:#ccfbf1;--ink:#17312e;--mut:#4b635f;--line:#cfe3df;--bg:#f3faf8}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hind Siliguri","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:10px 12px 40px}
+h1{font-size:18px;line-height:1.35;color:var(--td);margin:2px 0 8px}
+h2{font-size:17px;line-height:1.4;color:var(--td)}
+h3{font-size:15px;color:var(--td);margin-bottom:4px}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tabs button{min-height:42px;padding:4px 2px;font-size:13.5px;font-weight:600;line-height:1.2;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--td)}
+.tabs button[aria-selected=true]{background:var(--t);border-color:var(--t);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.fig svg{display:block;width:100%;height:auto;max-height:560px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fig text{font-family:inherit}
+.cap{padding:8px 12px 10px;border-top:1px solid var(--line);min-height:62px}
+.cap b{color:var(--td)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--t);color:#fff}
+.btn[aria-pressed=true]{background:var(--tl);border-width:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.grow{flex:1 1 0;min-width:0}
+.seg{display:flex;border:1px solid var(--t);border-radius:10px;overflow:hidden}
+.seg button{flex:1 1 0;min-width:0;min-height:42px;padding:4px 6px;border:0;border-right:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14px;line-height:1.25}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend button{min-height:40px;padding:4px 11px 4px 6px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;display:flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--td);color:#fff;display:grid;place-items:center;flex:none}
+.legend button[aria-pressed=true]{background:var(--tl);border-color:var(--t)}
+.info{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--tl);min-height:44px}
+label.sl{display:block;margin-top:10px;font-weight:600}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--t);display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.opts button{min-height:44px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font-size:14.5px;line-height:1.4}
+.opts.one{grid-template-columns:1fr}
+.opts button.ok{background:#dcfce7;border-color:#15803d}
+.opts button.no{background:#fee2e2;border-color:#b91c1c}
+.opts button:disabled{color:var(--ink);cursor:default}
+.fb{margin-top:8px;padding:9px 12px;border-radius:10px;background:#f0fdf4;border-left:4px solid #15803d}
+.fb.no{background:#fef2f2;border-left-color:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:7px 6px;text-align:center;font-size:13px;line-height:1.35}
+.stats b{display:block;font-size:18px;color:var(--td);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{background:var(--bg);color:var(--td)}
+.mk{cursor:pointer}
+[data-p]{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(min-width:620px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}h1{font-size:21px}}
+.opts.ctr button{text-align:center}#re-tb td{white-space:nowrap;padding-left:6px;padding-right:4px}
+</style></head><body><main>
+<h1>কোষ বিভাজন ল্যাব</h1>
+<nav class="tabs" role="tablist" aria-label="ল্যাবের অংশ">
+<button type="button" role="tab" data-lab-tab="mitosis">মাইটোসিস</button>
+<button type="button" role="tab" data-lab-tab="growth">কোষ বৃদ্ধি</button>
+<button type="button" role="tab" data-lab-tab="cytokinesis">কোষ ভাগ</button>
+<button type="button" role="tab" data-lab-tab="control">টিউমার</button>
+<button type="button" role="tab" data-lab-tab="meiosis">মিয়োসিস</button>
+<button type="button" role="tab" data-lab-tab="chromosome">V L J I</button>
+<button type="button" role="tab" data-lab-tab="quiz">যাচাই</button>
+</nav>
+<section class="panel" id="tab-mitosis">
+<div class="seg" id="mit-kind"><button type="button" data-v="p" aria-pressed="true">উদ্ভিদকোষ</button><button type="button" data-v="a" aria-pressed="false">প্রাণিকোষ</button></div>
+<div class="fig"><svg id="sv-mit" viewBox="0 0 360 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="মাইটোসিসের ধাপ দেখানো কোষ"></svg><div class="cap" id="mit-cap" aria-live="polite"></div></div>
+<div class="row"><button type="button" class="btn grow" id="mit-prev">আগে</button><button type="button" class="btn p grow" id="mit-play">চালাও</button><button type="button" class="btn grow" id="mit-next">পরে</button></div>
+<input type="range" id="mit-sl" min="0" max="6" step="1" value="3" aria-label="মাইটোসিসের ধাপ">
+<div class="info" id="in-mit" aria-live="polite"></div><div class="legend" id="lg-mit"></div>
+<div class="card"><h3>নিজে করো: ধাপ সাজাও</h3><p>ধাপগুলোতে সঠিক ক্রমে চাপো।</p><div class="row" id="ord"></div><p id="ord-fb" aria-live="polite"></p><button type="button" class="btn" id="ord-r">আবার</button></div>
+<div class="card"><h3>কী দেখলে</h3><p>নিউক্লিয়াস ও ক্রোমোজোম একবার করে বিভাজিত হয়। তাই শেষে দুটি কোষেই ৪টি করে ক্রোমোজোম থাকে। এজন্য মাইটোসিসকে সমীকরণিক বিভাজন বলে।</p></div>
+</section>
+<section class="panel" id="tab-growth">
+<div class="seg" id="gr-kind"><button type="button" data-v="m" aria-pressed="true">বহুকোষী: জাইগোট</button><button type="button" data-v="u" aria-pressed="false">এককোষী: ব্যাকটেরিয়া</button></div>
+<div class="fig"><svg id="sv-gr" viewBox="0 0 360 336" preserveAspectRatio="xMidYMid meet" role="img" aria-label="কোষের সংখ্যা বৃদ্ধি"></svg><div class="cap" id="gr-cap" aria-live="polite"></div></div>
+<label class="sl" for="gr-sl" id="gr-lb"></label><input type="range" id="gr-sl" min="0" max="50" value="2">
+<div class="stats" id="gr-st"></div><div class="row"><button type="button" class="btn p" id="gr-play">শুরু থেকে চালাও</button></div>
+<div class="card" id="gr-pre"></div>
+</section>
+<section class="panel" id="tab-cytokinesis">
+<div class="seg" id="cy-kind"><button type="button" data-v="p" aria-pressed="true">উদ্ভিদকোষ</button><button type="button" data-v="a" aria-pressed="false">প্রাণিকোষ</button></div>
+<div class="fig"><svg id="sv-cy" viewBox="0 0 360 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="সাইটোকাইনেসিস"></svg><div class="cap" id="cy-cap" aria-live="polite"></div></div>
+<label class="sl" for="cy-sl">সাইটোকাইনেসিসের অগ্রগতি</label><input type="range" id="cy-sl" min="0" max="100" value="55">
+<div class="row"><button type="button" class="btn p" id="cy-play">চালাও</button><button type="button" class="btn" id="cy-no" aria-pressed="false">সাইটোকাইনেসিস না ঘটলে?</button></div>
+<div class="info" id="in-cy" aria-live="polite"></div><div class="legend" id="lg-cy"></div>
+<div class="card" id="cy-pre"></div>
+</section>
+<section class="panel" id="tab-control">
+<div class="seg" id="ct-kind"><button type="button" data-v="n" aria-pressed="true">স্বাভাবিক</button><button type="button" data-v="b" aria-pressed="false">সীমাবদ্ধ টিউমার</button><button type="button" data-v="m" aria-pressed="false">ক্যান্সার</button></div>
+<div class="fig"><svg id="sv-ct" viewBox="0 0 360 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="টিস্যুতে নিয়ন্ত্রিত ও অনিয়ন্ত্রিত কোষ বিভাজন"></svg><div class="cap" id="ct-cap" aria-live="polite"></div></div>
+<label class="sl" for="ct-sl">সময়</label><input type="range" id="ct-sl" min="0" max="100" value="35">
+<div class="row"><button type="button" class="btn p" id="ct-play">শুরু থেকে চালাও</button></div>
+<div class="card" id="ct-pre"></div>
+<div class="card"><h3>মনে রেখো</h3><p>একই মাইটোসিস নিয়ন্ত্রিত থাকলে ক্ষত সারায়, আর নিয়ন্ত্রণ হারালে টিউমার তৈরি করে। তামাক ও তেজস্ক্রিয় বিকিরণের মতো কারণ নিয়ন্ত্রণ নষ্ট করার ঝুঁকি বাড়ায়।</p></div>
+</section>
+<section class="panel" id="tab-meiosis">
+<div class="fig" style="margin-top:0"><svg id="sv-me" viewBox="0 0 360 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="মিয়োসিসের ধাপ"></svg><div class="cap" id="me-cap" aria-live="polite"></div></div>
+<div class="row"><button type="button" class="btn grow" id="me-prev">আগে</button><button type="button" class="btn p grow" id="me-play">চালাও</button><button type="button" class="btn grow" id="me-next">পরে</button></div>
+<input type="range" id="me-sl" min="0" max="7" step="1" value="2" aria-label="মিয়োসিসের ধাপ">
+<div class="info" id="in-me" aria-live="polite"></div><div class="legend" id="lg-me"></div>
+<div class="card"><h3>বৈচিত্র্য তৈরি করো</h3><div class="row"><button type="button" class="btn" id="me-x" aria-pressed="true">ক্রসিং ওভার: চালু</button><button type="button" class="btn" id="me-f" aria-pressed="false">নীল জোড়া উল্টে দাও</button></div><p id="me-out" aria-live="polite"></p></div>
+<div class="card" id="me-pre"></div>
+<div class="card"><h3>মিয়োসিস না হলে কী হতো?</h3><div class="seg" id="gen-kind"><button type="button" data-v="y" aria-pressed="true">মিয়োসিস হয়</button><button type="button" data-v="n" aria-pressed="false">মিয়োসিস হয় না</button></div>
+<svg id="sv-gen" viewBox="0 0 360 326" style="display:block;width:100%;margin-top:8px" role="img" aria-label="প্রজন্মে ক্রোমোজোম সংখ্যা"></svg><p id="gen-cap" aria-live="polite"></p><div class="row"><button type="button" class="btn p" id="gen-n">পরের প্রজন্ম</button><button type="button" class="btn" id="gen-r">আবার</button></div></div>
+<div class="card"><h3>মাইটোসিস ও মিয়োসিসের তুলনা</h3><table><tr><th>বিষয়</th><th>মাইটোসিস</th><th>মিয়োসিস</th></tr><tr><td>কোথায়</td><td>দেহকোষ</td><td>জনন মাতৃকোষ</td></tr><tr><td>নিউক্লিয়াস</td><td>একবার বিভাজিত</td><td>দুবার বিভাজিত</td></tr><tr><td>অপত্য কোষ</td><td>২টি</td><td>৪টি</td></tr><tr><td>ক্রোমোজোম</td><td>সমান (2n)</td><td>অর্ধেক (n)</td></tr><tr><td>কাজ</td><td>বৃদ্ধি, ক্ষয়পূরণ</td><td>গ্যামেট, বৈচিত্র্য</td></tr></table></div>
+</section>
+<section class="panel" id="tab-chromosome">
+<label class="sl" for="sh-sl" style="margin-top:0">সেন্ট্রোমিয়ার সরাও: মাঝখান → প্রান্ত</label><input type="range" id="sh-sl" min="0" max="3" step="1" value="0">
+<div class="fig" style="margin-top:0"><svg id="sv-sh" viewBox="0 0 360 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="সেন্ট্রোমিয়ারের অবস্থান ও ক্রোমোজোমের আকৃতি"></svg><div class="cap" id="sh-cap" aria-live="polite"></div></div>
+<div class="opts ctr" id="sh-op" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button type="button" data-v="V">V</button><button type="button" data-v="L">L</button><button type="button" data-v="J">J</button><button type="button" data-v="I">I</button></div><div id="sh-fb" aria-live="polite"></div>
+<div class="card"><h3>হাতে-কলমে করো</h3><p>একই মাপের দুই টুকরো সুতা পাশাপাশি রেখে গিঁট দাও। গিঁট হলো সেন্ট্রোমিয়ার। গিঁট বরাবর কেটে দুই দিকে টানো। গিঁটের জায়গা বদলে V, L, J ও I চারটি রূপই তৈরি করো।</p></div>
+</section>
+<section class="panel" id="tab-quiz"><h2>নিজেকে যাচাই করো</h2><div id="qz"></div></section>
+</main><script>const el=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const ramp=(v,a,b)=>clamp((v-a)/(b-a));
+const smooth=(v,a,b)=>{const t=ramp(v,a,b);return t*t*(3-2*t)};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const f1=n=>Math.round(n*10)/10;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+/* ট্যাব */
+const onShow={};let current='';
+function openTab(id){
+  const bs=[...document.querySelectorAll('[data-lab-tab]')];
+  if(!bs.some(b=>b.dataset.labTab===id))id=bs[0].dataset.labTab;
+  current=id;halt();
+  bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
+  Object.values(players).forEach(p=>p.stop());
+  if(onShow[id])onShow[id]();
+}
+const players={};
+const fromHash=()=>openTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+function boot(){
+  document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{openTab(b.dataset.labTab);try{history.replaceState(null,'','#tab='+b.dataset.labTab)}catch(e){}}));
+  addEventListener('hashchange',fromHash);fromHash();
+}
+/* একবারের নড়াচড়া */
+function tween(ms,draw,done){
+  if(calm){draw(1);done&&done();return()=>{}}
+  let on=true,t0=null;
+  const step=t=>{if(!on)return;t0??=t;const k=clamp((t-t0)/ms);draw(ease(k));k<1?requestAnimationFrame(step):done&&done()};
+  requestAnimationFrame(step);return()=>{on=false};
+}
+let halt=()=>{};const run=(ms,draw)=>{halt();halt=tween(ms,draw)};
+addEventListener('input',e=>{if(e.target.type==='range')halt()},true);
+/* ধাপে ধাপে চলা দৃশ্য */
+function stepper(key,o){
+  let at=o.start||0,playing=false,cancel=()=>{},timer;
+  const paint=(v,rest)=>o.draw(v,rest);
+  const ui=()=>o.ui(Math.round(at),playing);
+  function go(to,done){cancel();clearTimeout(timer);to=clamp(to,0,o.max);const a=at;
+    if(a===to){paint(at,true);ui();done&&done();return}
+    const n=Math.abs(to-a);
+    o.ui(to,playing);
+    cancel=tween(Math.min(n*(o.ms||1900),3600),k=>{at=lerp(a,to,k);paint(at,k===1)},()=>{at=to;ui();done&&done()});}
+  function next(){if(!playing)return;if(at>=o.max){playing=false;ui();return}go(Math.floor(at)+1,()=>{timer=setTimeout(next,calm?1800:1100)})}
+  const api={go:i=>{playing=false;go(i)},stop(){playing=false;cancel();clearTimeout(timer);at=Math.round(at);paint(at,true);ui()},
+    toggle(){if(playing){api.stop();return}if(at>=o.max)at=0;playing=true;ui();next()},redraw(){paint(at,Number.isInteger(at))},get at(){return Math.round(at)},get playing(){return playing}};
+  return players[key]=api;
+}
+/* চিহ্নিত ছবি: অংশে বা নম্বরে চাপলে নাম ও কাজ */
+function Figure(svgId,legId,infoId,names,hint){
+  const svg=el(svgId),leg=el(legId),info=el(infoId);let focus='',marks=[],again=()=>{};
+  const pick=id=>{focus=focus===id||!names[id]?'':id;again();show()};
+  function show(){info.innerHTML=focus?'<b>'+names[focus][0]+'</b>: '+names[focus][1]:hint}
+  svg.addEventListener('click',e=>{const m=e.target.closest('[data-mark]')||e.target.closest('[data-p]');if(m)pick(m.dataset.mark||m.dataset.p)});
+  leg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+  const F={
+    G:(id,s,op=1)=>s?`<g data-p="${id}" opacity="${f1((focus&&focus!==id?.18:1)*op*100)/100}">${s}</g>`:'',
+    bg:(s)=>`<g opacity="${focus?.4:1}">${s}</g>`,
+    set(body,ms,rest,redo){again=redo||again;marks=ms;
+      if(focus&&!ms.some(m=>m[0]===focus)){focus='';show()}
+      svg.innerHTML=body+(rest?lay(ms):'');
+      if(rest){leg.innerHTML=ms.map((m,i)=>`<button type="button" data-id="${m[0]}" aria-pressed="${focus===m[0]}"><i>${bn(i+1)}</i>${names[m[0]][0]}</button>`).join('')}},
+    clear(){focus='';show()},get focus(){return focus}};
+  function lay(ms){
+    const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;
+    const it=ms.map((m,i)=>({id:m[0],x:m[1],y:m[2],s:m[3]||(m[1]<W/2?'l':'r'),i}));
+    for(const s of 'lr'){const a=it.filter(m=>m.s===s).sort((p,q)=>p.y-q.y);let y=-99;
+      a.forEach(m=>{m.by=Math.max(clamp(m.y,18,H-18),y+42);y=m.by});
+      let lim=H-18;for(let k=a.length-1;k>=0;k--){a[k].by=Math.min(a[k].by,lim);lim=a[k].by-42}}
+    return it.map(m=>{const bx=m.s==='l'?17:W-17,on=focus===m.id,dim=focus&&!on?.3:1;
+      return `<g class="mk" data-mark="${m.id}" opacity="${dim}"><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#24433f" stroke-width="1.2"/><circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="2.8" fill="#24433f" stroke="#fff"/><circle cx="${bx}" cy="${m.by}" r="12.5" fill="${on?'#f59e0b':'#115e59'}"/><text x="${bx}" y="${m.by+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${bn(m.i+1)}</text><circle cx="${bx}" cy="${m.by}" r="21" fill="transparent"/></g>`}).join('')}
+  show();return F;
+}
+/* অনুমান → কাজ → ফল */
+function predict(box,q,opts,good,why,after){
+  const b=el(box);b.innerHTML=`<h3>আগে অনুমান করো</h3><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div>`;
+  b.querySelector('.opts').onclick=e=>{const c=e.target.closest('button');if(!c||c.disabled)return;const i=+c.dataset.i;
+    b.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(j===good)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    b.lastElementChild.innerHTML=`<div class="fb ${i===good?'':'no'}"><b>${i===good?'ঠিক ধরেছ।':'আরেকবার ভাবো।'}</b> ${why}</div>`;after&&after(i===good)};
+}
+function quiz(box,qs){
+  const b=el(box);let done=0,right=0;
+  b.innerHTML=qs.map((q,n)=>`<div class="card"><p><b>${bn(n+1)}।</b> ${q[0]}</p><div class="opts one" data-n="${n}">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div></div>`).join('')+`<div class="card"><b id="${box}-s">উত্তর দিতে শুরু করো।</b><div class="row"><button type="button" class="btn" id="${box}-r">আবার শুরু</button></div></div>`;
+  b.onclick=e=>{const c=e.target.closest('.opts button');if(e.target.id===box+'-r'){quiz(box,qs);return}if(!c||c.disabled)return;
+    const w=c.parentElement,q=qs[+w.dataset.n],i=+c.dataset.i;done++;if(i===q[2])right++;
+    w.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    w.nextElementSibling.innerHTML=`<div class="fb ${i===q[2]?'':'no'}"><b>${i===q[2]?'সঠিক।':'ভুল হয়েছে।'}</b> ${q[3]}</div>`;
+    el(box+'-s').textContent=`${bn(done)}টির মধ্যে ${bn(right)}টি সঠিক`+(done===qs.length?(right===qs.length?'। চমৎকার!':'। ভুলগুলোর ব্যাখ্যা আবার পড়ো।'):'')};
+}
+function segs(id,fn){el(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+/* ---------- ক্রোমোজোম আঁকা ---------- */
+const COL=[['#b5344a','#7d1f31','#e88a97'],['#ee9d80','#a8563c','#fbd3c2'],['#3f55a5','#26356f','#8c9cdc'],['#86aee2','#40669c','#cfe0f7']];
+const TAIL=[[34,34],[34,34],[13,27],[13,27]];
+/* x,y = সেন্ট্রোমিয়ার; f = এগোনোর দিক; a = বাহুর কোণ (+ সামনে, − পেছনে) */
+function chromatid(o){
+  const {x,y,f,a,Lp,Lq,W,wv=0,ph=0,c=0,swap=null,sgn=1}=o,N=13;
+  const e1=[Math.cos(f),Math.sin(f)],e2=[-Math.sin(f)*sgn,Math.cos(f)*sgn];
+  const arm=(L,sd)=>{const r=[];let px=x,py=y;const ds=L/N;for(let i=1;i<=N;i++){const t=i/N,g=a*(Lp<=1&&a<-1.4?1:Math.min(1.12,.25+t*1.7))+wv*Math.sin(t*8.5+ph+(sd>0?0:1.3));px+=ds*(sd*Math.cos(g)*e2[0]+Math.sin(g)*e1[0]);py+=ds*(sd*Math.cos(g)*e2[1]+Math.sin(g)*e1[1]);r.push([px,py,i*ds])}return r};
+  const P=Lp>1?arm(Lp,-1).reverse():[],Q=arm(Lq,1),pts=[...P.map(p=>[p[0],p[1],p[2]]),[x,y,0],...Q],n=pts.length,ci=P.length;
+  const LR=pts.map((p,i)=>{const u=pts[Math.max(0,i-1)],v=pts[Math.min(n-1,i+1)];let dx=v[0]-u[0],dy=v[1]-u[1];const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+    const w=W/2*(ci===0?1:.62+.38*Math.min(1,p[2]/(W*.8)));return{l:[p[0]+dy*w,p[1]-dx*w],r:[p[0]-dy*w,p[1]+dx*w],w}});
+  const s=q=>f1(q[0])+' '+f1(q[1]);
+  const poly=(i,j)=>{let d='M'+s(LR[i].l);for(let k=i+1;k<=j;k++)d+='L'+s(LR[k].l);
+    d+=j===n-1?`A${f1(LR[j].w)} ${f1(LR[j].w)} 0 0 1 ${s(LR[j].r)}`:'L'+s(LR[j].r);
+    for(let k=j-1;k>=i;k--)d+='L'+s(LR[k].r);d+=i===0?`A${f1(LR[0].w)} ${f1(LR[0].w)} 0 0 1 ${s(LR[0].l)}`:'';return d+'Z'};
+  const all=poly(0,n-1),C=COL[c];
+  let h=`<path d="${all}" fill="${C[1]}" stroke="${C[1]}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if(swap){const cut=ci+Math.round((n-1-ci)*.5);h+=`<path d="${poly(0,cut)}" fill="${C[0]}"/><path d="${poly(cut,n-1)}" fill="${COL[swap.c][0]}"/>`}
+  else h+=`<path d="${all}" fill="${C[0]}"/>`;
+  if(W>5){let b='';for(let i=1;i<n-1;i++){if(Math.abs(i-ci)<2)continue;const L=LR[i],m=pts[i+1]||pts[i];b+=`M${s(L.l)}Q${s([lerp(pts[i][0],m[0],.9),lerp(pts[i][1],m[1],.9)])} ${s(L.r)}`}
+    h+=`<path d="${b}" fill="none" stroke="${C[1]}" stroke-width="1" opacity=".38"/>`}
+  let g='';pts.forEach((p,i)=>{if(i>0&&i<n-1)g+=(g?'L':'M')+s([p[0]-W*.17,p[1]-W*.2])});
+  return h+`<path d="${g}" fill="none" stroke="#fff" stroke-width="${f1(W*.2)}" stroke-linecap="round" opacity=".5"/>`;
+}
+const kin=(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#f7e7b4" stroke="#8a6a1f" stroke-width="1.3"/>`;
+/* ---------- কোষের অংশ ---------- */
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gA" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#fbe6cf"/><stop offset="1" stop-color="#eec5a0"/></radialGradient>
+<linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfde9"/><stop offset=".6" stop-color="#eaf3c6"/><stop offset="1" stop-color="#d0e2a0"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9d08e"/><stop offset="1" stop-color="#5f9e4a"/></linearGradient>
+<radialGradient id="gN" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f3eefb"/><stop offset=".6" stop-color="#d8cbee"/><stop offset="1" stop-color="#b19ad6"/></radialGradient>
+<radialGradient id="gO" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b59ae0"/><stop offset="1" stop-color="#5b3d8c"/></radialGradient>
+<linearGradient id="gM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b48e"/><stop offset="1" stop-color="#c8703f"/></linearGradient>
+<radialGradient id="gV" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b7d9a0"/></radialGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b635f"/></marker>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6dc"/><stop offset=".55" stop-color="#cfe3ab"/><stop offset="1" stop-color="#9dbd77"/></linearGradient></defs></svg>`);
+const DEFS='';
+/* দুই গোলকের মিলিত রূপ: d বাড়লে মাঝখানে গর্ত গভীর হয় */
+function blob(x,y,r,seed){let p=[];for(let i=0;i<72;i++){const a=i*Math.PI/36,q=r*(1+.014*Math.sin(3*a+seed)+.01*Math.sin(5*a+seed*2));p.push(f1(x+Math.cos(a)*q)+' '+f1(y+Math.sin(a)*q))}return'M'+p.join('L')+'Z'}
+function twin(cx,cy,r,d,e,hor,seed=0){
+  if(d>r+1)return hor?blob(cx-d,cy,r,seed)+blob(cx+d,cy,r,seed+2):blob(cx,cy-d,r,seed)+blob(cx,cy+d,r,seed+2);
+  if(d===0)return blob(cx,cy,r,seed);
+  const top=r+d,N=64,A=[],B=[];
+  for(let i=0;i<=N;i++){const t=-Math.cos(Math.PI*i/N)*top,z=Math.sqrt(t*t+e*e)-(e?Math.sqrt(e*e)*(1-Math.abs(t)/top):0);const w=Math.sqrt(Math.max(0,r*r-(z-d)*(z-d)))*(1+.018*Math.sin(t*.05+seed)+.012*Math.sin(t*.11+seed*2));A.push([w,t]);B.push([-w,t])}
+  const pt=q=>hor?f1(cx+q[1])+' '+f1(cy+q[0]):f1(cx+q[0])+' '+f1(cy+q[1]);
+  return 'M'+A.map(pt).join('L')+'L'+B.reverse().map(pt).join('L')+'Z';
+}
+const R0=rng(77),GR=[...Array(90)].map(()=>{const a=R0()*6.28,r=Math.sqrt(R0());return[Math.cos(a)*r,Math.sin(a)*r,.6+R0()*1.1]});
+const grain=(cx,cy,rx,ry,k=90)=>GR.slice(0,k).map(g=>`<circle cx="${f1(cx+g[0]*rx)}" cy="${f1(cy+g[1]*ry)}" r="${f1(g[2])}" fill="#a07b4a" opacity=".28"/>`).join('');
+const mito=(x,y,r,s=1)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${r}) scale(${s})"><path d="M-13 1C-14-6-6-8 1-7C9-7 14-4 13 1C12 7 5 8-3 7C-9 7-13 6-13 1Z" fill="url(#gM)" stroke="#8f4a24" stroke-width="1.4"/><path d="M-9 4V-2M-5-5V2M-1 5V-2M3-5V2M7 4V-2" stroke="#fbe0cd" stroke-width="1.5" stroke-linecap="round"/></g>`;
+const centri=(x,y,rot=0)=>{const b='<rect x="-8" y="-4" width="16" height="8" rx="1.6" fill="#e8b84a" stroke="#7d5a12" stroke-width="1.2"/><path d="M-4-4V4M0-4V4M4-4V4" stroke="#7d5a12" stroke-width="1"/>';return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot})"><g transform="translate(-4 0)">${b}</g><g transform="translate(8 -5) rotate(90) scale(.85)">${b}</g></g>`};
+function nucleus(x,y,r,o={}){ // o.gap: ০ অক্ষত … ১ ভেঙে গেছে
+  const g=o.gap||0,op=1-g*g;if(op<=.02||r<4)return'';
+  const c=2*Math.PI*r,dash=g>0?`stroke-dasharray="${f1(lerp(16,3,g))} ${f1(lerp(1,14,g))}"`:`stroke-dasharray="${f1(c/14-4)} 4"`;
+  return `<g opacity="${f1(op*(o.op??1)*100)/100}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#gN)" opacity="${f1((1-g)*100)/100}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="none" stroke="#6a4b9c" stroke-width="2" ${dash}/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r-4)}" fill="none" stroke="#8a6cb8" stroke-width="1.3" ${dash}/></g>`}
+const nucleolus=(x,y,r,op)=>op>.02?`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#gO)" stroke="#432a6b" stroke-width="1" opacity="${f1(op*100)/100}"/>`:'';
+const CH=(()=>{const r=rng(19);return[0,1,2,3].map(c=>{let x=(r()-.5)*1.1,y=(r()-.5)*1.1,a=r()*6.28;const p=[[x,y]];for(let i=0;i<34;i++){a+=(r()-.5)*2.1;let nx=x+Math.cos(a)*.2,ny=y+Math.sin(a)*.2;if(nx*nx+ny*ny>.62){a+=2.4;nx=x+Math.cos(a)*.2;ny=y+Math.sin(a)*.2}x=nx;y=ny;p.push([x,y])}return p})})();
+function chromatin(x,y,r,op){if(op<=.02)return'';
+  return `<g opacity="${f1(op*100)/100}">`+CH.map((p,c)=>{const q=p.map(v=>[x+v[0]*r*.95,y+v[1]*r*.95]);let d=`M${f1(q[0][0])} ${f1(q[0][1])}`;for(let i=1;i<q.length-1;i++)d+=`Q${f1(q[i][0])} ${f1(q[i][1])} ${f1((q[i][0]+q[i+1][0])/2)} ${f1((q[i][1]+q[i+1][1])/2)}`;return `<path d="${d}" fill="none" stroke="${COL[c][1]}" stroke-width="2.6" opacity=".55"/><path d="${d}" fill="none" stroke="${COL[c][0]}" stroke-width="1.6"/>`}).join('')+'</g>'}
+function plantCell(cx,cy,hx,hy){
+  const X=cx-hx,Y=cy-hy,W=2*hx,H=2*hy,shape=(i)=>`M${X+i+14} ${Y+i+1}Q${cx} ${Y+i-3} ${X+W-i-14} ${Y+i+1}Q${X+W-i} ${Y+i+1} ${X+W-i-1} ${Y+i+16}Q${X+W-i+3} ${cy} ${X+W-i-1} ${Y+H-i-16}Q${X+W-i} ${Y+H-i-1} ${X+W-i-14} ${Y+H-i-1}Q${cx} ${Y+H-i+3} ${X+i+14} ${Y+H-i-1}Q${X+i} ${Y+H-i-1} ${X+i+1} ${Y+H-i-16}Q${X+i-3} ${cy} ${X+i+1} ${Y+i+16}Q${X+i} ${Y+i+1} ${X+i+14} ${Y+i+1}Z`;
+  const ext=[[X+6,Y+5,-16,-13],[X+W-6,Y+5,16,-13],[X+6,Y+H-5,-16,13],[X+W-6,Y+H-5,16,13]].map(e=>`<path d="M${e[0]} ${e[1]}l${e[2]} ${e[3]}" stroke="#4c8439" stroke-width="13" stroke-linecap="round"/><path d="M${e[0]} ${e[1]}l${e[2]} ${e[3]}" stroke="#8fc07a" stroke-width="9.5" stroke-linecap="round"/>`).join('');
+  return{wall:ext+`<path d="${shape(0)}" fill="url(#gW)" stroke="#4c8439" stroke-width="2"/>`,mem:`<path d="${shape(9)}" fill="url(#gP)" stroke="#a9b04b" stroke-width="2"/><path d="${shape(12)}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>`}}
+/* ---------- মাইটোসিসের পুরো দৃশ্য ---------- */
+const MC={x:180,y:190};
+const KX=[-70,-23,26,68];
+const PRO=[[-22,-20,.55],[14,24,-.35],[24,-20,1.25],[-26,24,2.2]];
+function key(p,arr){const i=Math.min(arr.length-2,Math.max(0,Math.floor(p))),t=smooth(p,i,i+1);return lerp(arr[i],arr[i+1],t)}
+function mitosisScene(F,p,plant,opt={}){
+  const {x:cx,y:cy}=MC,G=F.G;let h=DEFS;const nc=opt.noCyto;
+  const cyto=nc?5:p;
+  let d=plant?0:key(cyto,[0,0,0,0,20,54,90]),r=plant?0:key(cyto,[112,112,112,112,107,99,86]);
+  const e=plant?0:key(cyto,[0,0,0,0,26,24,0]);
+  const pole=plant?key(p,[126,126,126,128,130,128,128]):key(p,[60,84,90,90,104,122,118]);
+  const poleOut=smooth(p,.2,1.7);
+  const apart=plant?key(p,[0,0,0,0,70,92,92]):key(p,[0,0,0,0,64,80,90]);
+  /* কোষ */
+  if(plant){const c=plantCell(cx,cy,106,168);h+=G('wall',c.wall)+G('membrane',c.mem)+F.bg(grain(cx,cy,88,148)+mito(cx-72,cy-118,30)+mito(cx+74,cy-92,-50)+mito(cx-76,cy+104,-35)+mito(cx+66,cy+128,15)+
+    `<path d="M${cx+44} ${cy-146}c14-8 34 0 32 14c-2 12-26 14-34 6c-6-6-6-15 2-20Z" fill="#cfe6f3" stroke="#7fabc6" stroke-width="1.3"/><path d="M${cx-78} ${cy+128}c10-6 26-1 27 10c0 10-20 13-27 7c-6-5-6-13 0-17Z" fill="#cfe6f3" stroke="#7fabc6" stroke-width="1.3"/>`)}
+  else{const s=(d+r)/112;h+=`<ellipse cx="${cx+4}" cy="${f1(cy+d+r+1)}" rx="${f1(r*.7)}" ry="5" fill="#6b4a2b" opacity=".14"/>`+G('membrane',`<path d="${twin(cx,cy,r,d,e,false,1)}" fill="url(#gA)" stroke="#b7713e" stroke-width="2.4"/><path d="${twin(cx-1,cy-1,Math.max(1,r-4),d,e,false,1)}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".65"/>`)+F.bg((d>40?grain(cx,cy-d,r*.8,r*.8,45)+grain(cx,cy+d,r*.8,r*.8,45):grain(cx,cy,r*.84,(r+d)*.84))+mito(cx-66,cy-52*s,55)+mito(cx+72,cy-44*s,-60)+mito(cx-70,cy+50*s,-55)+mito(cx+64,cy+58*s,40))}
+  /* পুরোনো নিউক্লিয়াস */
+  const gap=smooth(p,1.15,2.75),nr=key(p,[50,60,64,64,64,64,64]);
+  if(p<3)h+=G('nucleus',nucleus(cx,cy,nr,{gap}))+G('chromatin',chromatin(cx,cy,nr*.92,1-smooth(p,.1,.8)));
+  /* স্পিন্ডল */
+  const so=smooth(p,1.2,2)*(1-smooth(p,4.35,5.25)),py=s=>cy+s*pole;
+  const chr=[];const spots=[];
+  for(let c=0;c<4;c++)for(const s of[-1,1]){
+    const [px,pyy,rt]=PRO[c];const tw=.62+.1*(c%2);
+    const X=cx+key(p,[px,px,KX[c]*.7+px*.2,KX[c],KX[c]*.62,KX[c]*.27,KX[c]*.25]);
+    const Y=cy+key(p,[pyy,pyy,[-30,26,-16,22][c],0,0,0,0]);
+    const rot=key(p,[rt,rt,rt*.45,0,0,0,0])*(c===3?1:1);
+    const W=key(p,[5,7,9,11.5,10.5,6.5,5]),ls=key(p,[1.15,1.1,.92,.78,.8,.66,.6]);
+    const a=key(p,[.12,.12,.45,.82,-1.0,-.7,-.6]),wv=key(p,[.75,.6,.18,0,0,.55,.7]);
+    const off=p<=3?W*.44:lerp(W*.44,apart,smooth(p,3,4));
+    const ff=(s<0?-Math.PI/2:Math.PI/2)+rot,ofx=Math.cos(ff)*off,ofy=Math.sin(ff)*off;
+    const yy=p>4?Y+s*apart:Y+ofy, xx=p>4?X:X+ofx;
+    spots.push([xx,yy,s,c]);
+    chr.push([c,s,chromatid({x:xx,y:yy,f:ff,a,Lp:TAIL[c][0]*ls,Lq:TAIL[c][1]*ls,W,wv:wv*(s<0?1:-1),ph:c*1.7,c,sgn:s<0?1:-1}),kin(xx,yy,W*.26),xx,yy]);
   }
-
-  function toggleCellType() {
-    isAnimal = document.getElementById('toggle-animal').checked;
-    document.getElementById('cell-type-label').textContent = isAnimal ? "প্রাণিকোষ পর্যবেক্ষণ (সেন্ট্রিওল/অ্যাস্টার)" : "উদ্ভিদকোষ পর্যবেক্ষণ (কোষপ্রাচীর/কোষপ্লেট)";
-    renderStageSvg();
-  }
-
-  function goToStage(idx) {
-    currentStage = idx;
-    updateStageUI();
-  }
-
-  function nextStage() {
-    currentStage = (currentStage + 1) % stages.length;
-    updateStageUI();
-  }
-
-  function prevStage() {
-    currentStage = (currentStage - 1 + stages.length) % stages.length;
-    updateStageUI();
-  }
-
-  function togglePlay() {
-    const btn = document.getElementById('play-btn');
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-      btn.textContent = "▶ অটো অ্যানিমেশন";
-      btn.classList.add('primary');
-    } else {
-      btn.textContent = "⏸ থামাও";
-      btn.classList.remove('primary');
-      timer = setInterval(() => {
-        nextStage();
-      }, 2500);
-    }
-  }
-
-  function updateStageUI() {
-    const s = stages[currentStage];
-    document.getElementById('stage-title').textContent = s.title;
-    document.getElementById('stage-en').textContent = s.en;
-    document.getElementById('stage-chrom').textContent = s.chrom;
-    document.getElementById('stage-mem').textContent = s.mem;
-    document.getElementById('stage-spindle').textContent = s.spindle;
-    document.getElementById('stage-centro').textContent = s.centro;
-    document.getElementById('stage-desc').textContent = s.desc;
-    document.getElementById('stage-mnemonic').textContent = s.mnemonic;
-
-    const pills = document.querySelectorAll('.step-pill');
-    pills.forEach((p, i) => {
-      p.classList.toggle('active', i === currentStage);
-    });
-
-    renderStageSvg();
-  }
-
-  function renderStageSvg() {
-    const container = document.getElementById('mitosis-stage-svg');
-    const cellWall = isAnimal ? 'rx="150" ry="150" stroke="#0284c7" fill="#f0f9ff"' : 'rx="30" ry="30" stroke="#059669" stroke-width="8" fill="#f0fdf4"';
-    let innerSvg = '';
-
-    // Stage 0: Interphase
-    if (currentStage === 0) {
-      innerSvg = `
-        <circle cx="280" cy="180" r="95" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="none"/>
-        <circle cx="250" cy="150" r="18" fill="#b45309" opacity="0.8"/>
-        <!-- Chromatin threads -->
-        <path d="M 220 160 Q 250 200 280 170 T 330 200 Q 300 230 260 210 T 220 180" fill="none" stroke="#dc2626" stroke-width="2.5" opacity="0.7"/>
-        <path d="M 240 140 Q 280 150 310 170 T 320 220 Q 280 240 240 210" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0.7"/>
-        <text x="280" y="295" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">নিউক্লিয়ার মেমব্রেন ও ক্রোমাটিন তন্তু</text>
-      `;
-    }
-    // Stage 1: Prophase
-    else if (currentStage === 1) {
-      innerSvg = `
-        <circle cx="280" cy="180" r="105" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
-        <circle cx="240" cy="140" r="14" fill="#b45309" opacity="0.5"/>
-        <!-- Thick chromosomes condensing -->
-        <g stroke="#dc2626" stroke-width="5" stroke-linecap="round">
-          <line x1="240" y1="165" x2="270" y2="205"/>
-          <line x1="242" y1="205" x2="268" y2="165"/>
-          <circle cx="255" cy="185" r="4" fill="#fbbf24" stroke="#000" stroke-width="1"/>
-        </g>
-        <g stroke="#2563eb" stroke-width="5" stroke-linecap="round">
-          <line x1="290" y1="165" x2="320" y2="205"/>
-          <line x1="292" y1="205" x2="318" y2="165"/>
-          <circle cx="305" cy="185" r="4" fill="#fbbf24" stroke="#000" stroke-width="1"/>
-        </g>
-        <text x="280" y="305" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">ক্রোমোজোম সংকুচিত ও ২ ক্রোমাটিড বিশিষ্ট</text>
-      `;
-    }
-    // Stage 2: Pro-metaphase
-    else if (currentStage === 2) {
-      innerSvg = `
-        <!-- Spindle fibres -->
-        <path d="M 170 180 Q 280 110 390 180" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-        <path d="M 170 180 Q 280 145 390 180" fill="none" stroke="#0f766e" stroke-width="2"/>
-        <path d="M 170 180 Q 280 215 390 180" fill="none" stroke="#0f766e" stroke-width="2"/>
-        <path d="M 170 180 Q 280 250 390 180" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-        <!-- Breaking nuclear envelope -->
-        <circle cx="280" cy="180" r="100" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,8"/>
-        <!-- Chromosomes attaching -->
-        <g stroke="#dc2626" stroke-width="5" stroke-linecap="round">
-          <line x1="255" y1="135" x2="275" y2="165"/>
-          <line x1="255" y1="165" x2="275" y2="135"/>
-          <circle cx="265" cy="150" r="4" fill="#fbbf24"/>
-        </g>
-        <g stroke="#2563eb" stroke-width="5" stroke-linecap="round">
-          <line x1="285" y1="195" x2="305" y2="225"/>
-          <line x1="285" y1="225" x2="305" y2="195"/>
-          <circle cx="295" cy="210" r="4" fill="#fbbf24"/>
-        </g>
-        <!-- Centrosomes/Asters if animal -->
-        ${isAnimal ? `
-          <circle cx="170" cy="180" r="6" fill="#f59e0b"/>
-          <circle cx="390" cy="180" r="6" fill="#f59e0b"/>
-          <path d="M 160 170 L 150 160 M 160 190 L 150 200 M 170 170 L 170 160 M 170 190 L 170 200" stroke="#f59e0b" stroke-width="2"/>
-          <path d="M 400 170 L 410 160 M 400 190 L 410 200 M 390 170 L 390 160 M 390 190 L 390 200" stroke="#f59e0b" stroke-width="2"/>
-        ` : ''}
-        <text x="280" y="305" text-anchor="middle" font-size="12" fill="#475569" font-weight="600">স্পিন্ডল গঠন ও আকর্ষণ তন্তুতে সংযুক্তি</text>
-      `;
-    }
-    // Stage 3: Metaphase
-    else if (currentStage === 3) {
-      innerSvg = `
-        <!-- Spindle fibres -->
-        <path d="M 140 180 Q 280 80 420 180" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-        <path d="M 140 180 Q 280 130 420 180" fill="none" stroke="#0f766e" stroke-width="2.5"/>
-        <path d="M 140 180 Q 280 180 420 180" fill="none" stroke="#0f766e" stroke-width="2.5"/>
-        <path d="M 140 180 Q 280 230 420 180" fill="none" stroke="#0f766e" stroke-width="2.5"/>
-        <path d="M 140 180 Q 280 280 420 180" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-        <!-- Equatorial plate line -->
-        <line x1="280" y1="90" x2="280" y2="270" stroke="#94a3b8" stroke-dasharray="4,4"/>
-        <!-- Chromosomes aligned at equator (Metakinesis) -->
-        <g stroke="#dc2626" stroke-width="6" stroke-linecap="round">
-          <line x1="270" y1="120" x2="290" y2="120"/>
-          <line x1="280" y1="110" x2="280" y2="130"/>
-          <circle cx="280" cy="120" r="4" fill="#fbbf24"/>
-        </g>
-        <g stroke="#2563eb" stroke-width="6" stroke-linecap="round">
-          <line x1="270" y1="180" x2="290" y2="180"/>
-          <line x1="280" y1="170" x2="280" y2="190"/>
-          <circle cx="280" cy="180" r="4" fill="#fbbf24"/>
-        </g>
-        <g stroke="#dc2626" stroke-width="6" stroke-linecap="round">
-          <line x1="270" y1="240" x2="290" y2="240"/>
-          <line x1="280" y1="230" x2="280" y2="250"/>
-          <circle cx="280" cy="240" r="4" fill="#fbbf24"/>
-        </g>
-        ${isAnimal ? `
-          <circle cx="140" cy="180" r="6" fill="#f59e0b"/>
-          <circle cx="420" cy="180" r="6" fill="#f59e0b"/>
-        ` : ''}
-        <text x="280" y="305" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">বিষুবীয় অঞ্চলে মেটাকাইনেসিস (সর্বোচ্চ সংকোচন)</text>
-      `;
-    }
-    // Stage 4: Anaphase
-    else if (currentStage === 4) {
-      innerSvg = `
-        <line x1="280" y1="90" x2="280" y2="270" stroke="#e2e8f0" stroke-dasharray="4,4"/>
-        <!-- Spindle pulling -->
-        <path d="M 130 180 L 220 130" stroke="#0f766e" stroke-width="2"/>
-        <path d="M 130 180 L 220 230" stroke="#0f766e" stroke-width="2"/>
-        <path d="M 430 180 L 340 130" stroke="#0f766e" stroke-width="2"/>
-        <path d="M 430 180 L 340 230" stroke="#0f766e" stroke-width="2"/>
-        <!-- Moving Daughter Chromosomes: V and L shapes -->
-        <!-- Left group (moving to 130,180) -->
-        <g stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="none">
-          <path d="M 240 120 L 220 130 L 240 140"/>
-          <circle cx="220" cy="130" r="4" fill="#fbbf24"/>
-        </g>
-        <g stroke="#2563eb" stroke-width="5" stroke-linecap="round" fill="none">
-          <path d="M 240 220 L 220 230 L 235 245"/>
-          <circle cx="220" cy="230" r="4" fill="#fbbf24"/>
-        </g>
-        <!-- Right group (moving to 430,180) -->
-        <g stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="none">
-          <path d="M 320 120 L 340 130 L 320 140"/>
-          <circle cx="340" cy="130" r="4" fill="#fbbf24"/>
-        </g>
-        <g stroke="#2563eb" stroke-width="5" stroke-linecap="round" fill="none">
-          <path d="M 320 220 L 340 230 L 325 245"/>
-          <circle cx="340" cy="230" r="4" fill="#fbbf24"/>
-        </g>
-        <text x="280" y="305" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="700">মেরুমুখী চলন (সেন্ট্রোমিয়ার অগ্রগামী, বাহু অনুগামী)</text>
-      `;
-    }
-    // Stage 5: Telophase
-    else if (currentStage === 5) {
-      innerSvg = `
-        <!-- Left Daughter Nucleus -->
-        <circle cx="200" cy="180" r="65" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
-        <circle cx="180" cy="165" r="10" fill="#b45309" opacity="0.6"/>
-        <path d="M 180 180 Q 200 195 220 180 T 210 200" fill="none" stroke="#dc2626" stroke-width="2"/>
-        <path d="M 190 170 Q 210 180 200 200" fill="none" stroke="#2563eb" stroke-width="2"/>
-        <!-- Right Daughter Nucleus -->
-        <circle cx="360" cy="180" r="65" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
-        <circle cx="380" cy="165" r="10" fill="#b45309" opacity="0.6"/>
-        <path d="M 340 180 Q 360 195 380 180 T 370 200" fill="none" stroke="#dc2626" stroke-width="2"/>
-        <path d="M 350 170 Q 370 180 360 200" fill="none" stroke="#2563eb" stroke-width="2"/>
-        <!-- Disappearing spindle -->
-        <line x1="230" y1="180" x2="330" y2="180" stroke="#cbd5e1" stroke-dasharray="3,3"/>
-        <text x="280" y="305" text-anchor="middle" font-size="12" fill="#16a34a" font-weight="700">দুই মেরুতে দুটি অপত্য নিউক্লিয়াস পুনর্গঠন</text>
-      `;
-    }
-    // Stage 6: Cytokinesis
-    else if (currentStage === 6) {
-      if (!isAnimal) {
-        // Plant: Cell plate
-        innerSvg = `
-          <!-- Cell plate forming in middle -->
-          <line x1="280" y1="70" x2="280" y2="290" stroke="#059669" stroke-width="6"/>
-          <g fill="#10b981">
-            <circle cx="280" cy="100" r="5"/><circle cx="280" cy="130" r="5"/>
-            <circle cx="280" cy="160" r="5"/><circle cx="280" cy="190" r="5"/>
-            <circle cx="280" cy="220" r="5"/><circle cx="280" cy="250" r="5"/>
-          </g>
-          <!-- Left and right nuclei -->
-          <circle cx="190" cy="180" r="50" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <circle cx="370" cy="180" r="50" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <text x="280" y="315" text-anchor="middle" font-size="12" fill="#059669" font-weight="700">উদ্ভিদকোষে মধ্যপর্দায় কোষপ্লেট (Cell Plate) সৃষ্টি</text>
-        `;
-      } else {
-        // Animal: Furrowing
-        innerSvg = `
-          <!-- Cleavage furrow indents -->
-          <path d="M 120 180 C 120 100 250 80 280 130 C 310 80 440 100 440 180 C 440 260 310 280 280 230 C 250 280 120 260 120 180 Z" fill="#f0f9ff" stroke="#0284c7" stroke-width="3"/>
-          <circle cx="200" cy="180" r="45" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <circle cx="360" cy="180" r="45" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-          <text x="280" y="315" text-anchor="middle" font-size="12" fill="#0284c7" font-weight="700">প্রাণিকোষে খাঁজ সৃষ্টি (Cleavage Furrow) দ্বারা ২ অপত্য কোষ</text>
-        `;
-      }
-    }
-
-    container.innerHTML = `
-      <svg viewBox="0 0 560 360">
-        <!-- Cell outline -->
-        <rect x="70" y="50" width="420" height="260" ${cellWall}/>
-        ${innerSvg}
-      </svg>
-    `;
-  }
-
-  // CHROMOSOME MORPHOLOGY
-  const chromoData = {
-    meta: {
-      title: "মেটাসেন্ট্রিক ক্রোমোজোম (Metacentric)",
-      sub: "ইংরেজি 'V' অক্ষরের রূপ",
-      pos: "সেন্ট্রোমিয়ার ঠিক মাঝখানে অবস্থিত",
-      ratio: "সমান দৈর্ঘ্য (p-arm = q-arm)",
-      shape: "ইংরেজি V বর্ণের মতো",
-      desc: "সেন্ট্রোমিয়ার ক্রোমোজোমের মাঝখানে থাকে বলে মেরুমুখী আকর্ষণের সময় এর দুটি বাহু সমানভাবে পেছন দিকে ঝুলে পড়ে এবং নিখুঁত ইংরেজি 'V' আকৃতি সৃষ্টি করে।",
-      svg: `
-        <svg viewBox="0 0 400 300">
-          <path d="M 140 120 L 200 190 L 260 120" fill="none" stroke="#dc2626" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="200" cy="190" r="14" fill="#fbbf24" stroke="#000" stroke-width="2"/>
-          <text x="200" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">সেন্ট্রোমিয়ার (মাঝখানে)</text>
-          <text x="120" y="110" font-size="12" fill="#64748b">বাহু ১ (সমান)</text>
-          <text x="250" y="110" font-size="12" fill="#64748b">বাহু ২ (সমান)</text>
-          <path d="M 200 250 L 200 280" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)"/>
-          <text x="200" y="295" text-anchor="middle" font-size="11" fill="#0284c7">মেরুমুখী টান</text>
-        </svg>
-      `
-    },
-    sub: {
-      title: "সাব-মেটাসেন্ট্রিক ক্রোমোজোম (Sub-metacentric)",
-      sub: "ইংরেজি 'L' অক্ষরের রূপ",
-      pos: "মাঝখান থেকে কিছুটা একপাশে সরে অবস্থিত",
-      ratio: "একটি দীর্ঘ বাহু (q) এবং একটি কিছুটা ছোট বাহু (p)",
-      shape: "ইংরেজি L বর্ণের মতো",
-      desc: "সেন্ট্রোমিয়ারের অবস্থান সামান্য একপাশে সরে থাকায় একটি বাহু অন্যটির চেয়ে দৃশ্যমানভাবে দীর্ঘ হয়। অ্যানাফেজে এটি ইংরেজি 'L' অক্ষরের প্রতিচ্ছবি তৈরি করে।",
-      svg: `
-        <svg viewBox="0 0 400 300">
-          <path d="M 160 130 L 210 190 L 290 150" fill="none" stroke="#2563eb" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="210" cy="190" r="14" fill="#fbbf24" stroke="#000" stroke-width="2"/>
-          <text x="210" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">সেন্ট্রোমিয়ার (একপাশে)</text>
-          <text x="135" y="120" font-size="12" fill="#64748b">ছোট বাহু (p)</text>
-          <text x="290" y="140" font-size="12" fill="#64748b">দীর্ঘ বাহু (q)</text>
-        </svg>
-      `
-    },
-    acro: {
-      title: "অ্যাক্রোসেন্ট্রিক ক্রোমোজোম (Acrocentric)",
-      sub: "ইংরেজি 'J' অক্ষরের রূপ",
-      pos: "এক প্রান্তের খুব কাছাকাছি অবস্থিত",
-      ratio: "একটি অতি দীর্ঘ বাহু ও একটি অতি ক্ষুদ্র বাহু",
-      shape: "ইংরেজি J বর্ণের মতো",
-      desc: "সেন্ট্রোমিয়ার একপ্রান্তের খুব নিকটে অবস্থান করায় একটি বাহু অত্যন্ত ছোট ও অপরটি অনেক লম্বা হয়। টান দেওয়ার সময় এটি ইংরেজি 'J' বা হুকের মতো বেকে যায়।",
-      svg: `
-        <svg viewBox="0 0 400 300">
-          <path d="M 185 165 L 210 190 L 310 140" fill="none" stroke="#f59e0b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="210" cy="190" r="14" fill="#fbbf24" stroke="#000" stroke-width="2"/>
-          <text x="210" y="235" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">সেন্ট্রোমিয়ার (প্রান্তের নিকটে)</text>
-          <text x="155" y="155" font-size="12" fill="#64748b">অতি ক্ষুদ্র বাহু</text>
-          <text x="310" y="130" font-size="12" fill="#64748b">অতি দীর্ঘ বাহু</text>
-        </svg>
-      `
-    },
-    telo: {
-      title: "টেলোসেন্ট্রিক ক্রোমোজোম (Telocentric)",
-      sub: "ইংরেজি 'I' অক্ষরের রূপ",
-      pos: "একেবারে শেষ প্রান্তে অবস্থিত",
-      ratio: "কেবল একটিমাত্র দৃশ্যমান বাহু",
-      shape: "ইংরেজি I বা সোজা লাঠির মতো",
-      desc: "সেন্ট্রোমিয়ার একদম অগ্রভাগে থাকায় কোনো দ্বিতীয় বাহু দৃশ্যমান থাকে না। অ্যানাফেজ চলনে এটি সোজা লাঠি বা ইংরেজি 'I' অক্ষরের মতো দেখায়।",
-      svg: `
-        <svg viewBox="0 0 400 300">
-          <line x1="200" y1="180" x2="200" y2="80" stroke="#0f766e" stroke-width="18" stroke-linecap="round"/>
-          <circle cx="200" cy="180" r="14" fill="#fbbf24" stroke="#000" stroke-width="2"/>
-          <text x="200" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">সেন্ট্রোমিয়ার (একদম শীর্ষে)</text>
-          <text x="240" y="130" font-size="12" fill="#64748b">একক দীর্ঘ বাহু</text>
-        </svg>
-      `
-    }
-  };
-
-  function showChromo(type) {
-    const d = chromoData[type];
-    document.getElementById('chromo-title').textContent = d.title;
-    document.getElementById('chromo-sub').textContent = d.sub;
-    document.getElementById('chromo-pos').textContent = d.pos;
-    document.getElementById('chromo-ratio').textContent = d.ratio;
-    document.getElementById('chromo-shape').textContent = d.shape;
-    document.getElementById('chromo-desc').textContent = d.desc;
-    document.getElementById('chromo-svg').innerHTML = d.svg;
-  }
-
-  // QUIZ ENGINE
-  const quizQuestions = [
-    {
-      q: "মাইটোসিস কোষ বিভাজনের কোন ধাপে ক্রোমোজোমগুলো বিষুবীয় অঞ্চলে অবস্থান নেয় (মেটাকাইনেসিস)?",
-      opts: ["প্রোফেজ", "মেটাফেজ", "অ্যানাফেজ", "টেলোফেজ"],
-      ans: 1,
-      exp: "মেটাফেজ ধাপে সব ক্রোমোজোম বিষুবীয় অঞ্চলে সারিবদ্ধ হয় এবং সর্বাধিক সংকুচিত, খাটো ও মোটা হয়।"
-    },
-    {
-      q: "অ্যানাফেজ ধাপে সেন্ট্রোমিয়ার ঠিক মাঝখানে অবস্থান করলে ক্রোমোজোমটি দেখতে কেমন দেখায়?",
-      opts: ["ইংরেজি V অক্ষরের মতো", "ইংরেজি L অক্ষরের মতো", "ইংরেজি J অক্ষরের মতো", "ইংরেজি I অক্ষরের মতো"],
-      ans: 0,
-      exp: "সেন্ট্রোমিয়ার মাঝখানে থাকলে তা মেটাসেন্ট্রিক এবং অ্যানাফেজে ইংরেজি V অক্ষরের রূপ ধারণ করে।"
-    },
-    {
-      q: "উদ্ভিদকোষের সাইটোকাইনেসিসে বিষুবীয় তলে কোনটি গঠিত হয়?",
-      opts: ["ক্লিভেজ খাঁজ", "কোষপ্লেট (Cell Plate)", "অ্যাস্টার রশ্মি", "নিউক্লিওলাস"],
-      ans: 1,
-      exp: "উদ্ভিদকোষে এন্ডোপ্লাজমিক জালিকা ও গলজি উপাদানের জমাটবদ্ধতায় কোষপ্লেট তৈরি হয়।"
-    },
-    {
-      q: "স্পিন্ডল তন্তুর সাথে ক্রোমোজোমের সেন্ট্রোমিয়ার সংযুক্ত তন্তুকে কী বলা হয়?",
-      opts: ["অ্যাস্টার তন্তু", "আকর্ষণ তন্তু (Traction fibre)", "ক্রোমাটিন তন্তু", "কোষকঙ্কাল"],
-      ans: 1,
-      exp: "যেসব স্পিন্ডল তন্তুর সাথে সেন্ট্রোমিয়ার যুক্ত থাকে তাদের আকর্ষণ তন্তু বা ক্রোমোজোমাল তন্তু বলে।"
-    },
-    {
-      q: "মাইটোসিসের কোন ধাপটিকে প্রোফেজের ঠিক বিপরীত ধাপ বলা হয়?",
-      opts: ["প্রো-মেটাফেজ", "মেটাফেজ", "অ্যানাফেজ", "টেলোফেজ"],
-      ans: 3,
-      exp: "টেলোফেজে প্রোফেজের বিপরীত প্রক্রিয়ায় ক্রোমোজোমে জলযোজন ঘটে, প্যাঁচ খুলে সরু হয় এবং নিউক্লিয়ার পর্দা ও নিউক্লিওলাস ফিরে আসে।"
-    }
-  ];
-
-  let qIndex = 0;
-  let qScore = 0;
-
-  function startQuiz() {
-    qIndex = 0;
-    qScore = 0;
-    loadQuestion();
-  }
-
-  function loadQuestion() {
-    const q = quizQuestions[qIndex];
-    document.getElementById('quiz-score').textContent = `স্কোর: ${qScore}/${qIndex}`;
-    document.getElementById('q-stem').textContent = `${qIndex + 1}. ${q.q}`;
-    const optsDiv = document.getElementById('q-opts');
-    optsDiv.innerHTML = '';
-    document.getElementById('q-feedback').style.display = 'none';
-    document.getElementById('q-next-btn').style.display = 'none';
-
-    q.opts.forEach((opt, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'quiz-opt';
-      btn.textContent = `${['ক', 'খ', 'গ', 'ঘ'][i]}. ${opt}`;
-      btn.onclick = () => checkAns(i);
-      optsDiv.appendChild(btn);
-    });
-  }
-
-  function checkAns(chosen) {
-    const q = quizQuestions[qIndex];
-    const opts = document.querySelectorAll('.quiz-opt');
-    opts.forEach(b => b.disabled = true);
-
-    const fb = document.getElementById('q-feedback');
-    fb.style.display = 'block';
-
-    if (chosen === q.ans) {
-      opts[chosen].classList.add('right');
-      qScore++;
-      fb.style.background = '#dcfce7';
-      fb.style.color = '#15803d';
-      fb.innerHTML = `✅ <strong>সঠিক!</strong> ${q.exp}`;
-    } else {
-      opts[chosen].classList.add('wrong');
-      opts[q.ans].classList.add('right');
-      fb.style.background = '#fee2e2';
-      fb.style.color = '#b91c1c';
-      fb.innerHTML = `❌ <strong>ভুল হয়েছে।</strong> ${q.exp}`;
-    }
-
-    document.getElementById('quiz-score').textContent = `স্কোর: ${qScore}/${qIndex + 1}`;
-    const nextBtn = document.getElementById('q-next-btn');
-    if (qIndex < quizQuestions.length - 1) {
-      nextBtn.textContent = "পরবর্তী প্রশ্ন ▶";
-      nextBtn.style.display = 'inline-block';
-    } else {
-      nextBtn.textContent = "পুনরায় কুইজ শুরু করো ↺";
-      nextBtn.style.display = 'inline-block';
-      nextBtn.onclick = startQuiz;
-    }
-  }
-
-  function loadNextQuestion() {
-    qIndex++;
-    loadQuestion();
-  }
-
-  // Initialize
-  updateStageUI();
-</script>
-
-</body>
-</html>
+  if(so>.02){const mx=plant?86:84;let f='',k='';
+    for(const u of[-1,-.72,-.42,-.12,.18,.48,.75,1]){const t=plant?u*13:0;f+=`M${f1(cx+t)} ${f1(py(-1))}Q${f1(cx+u*mx*1.75)} ${cy} ${f1(cx+t)} ${f1(py(1))}`}
+    const at=smooth(p,1.35,1.95);
+    if(at>0&&p<5)spots.forEach(q=>{const ty=py(q[2]);for(const j of[-1.6,0,1.6])k+=`M${f1(q[0]+j)} ${f1(q[1])}L${f1(lerp(q[0]+j,cx+(plant?clamp(q[0]-cx,-12,12):j),at))} ${f1(lerp(q[1],ty,at))}`});
+    h+=G('spindle',`<path d="${f}" fill="none" stroke="#5d7fb4" stroke-width="1.5" opacity=".75"/>`,so)+G('traction',`<path d="${k}" fill="none" stroke="#2f5d9b" stroke-width="1.25"/>`,so);}
+  if(!plant){const vis=1;const ps=[-1,1].map(s=>[lerp(cx+(s<0?-30:-46),cx,poleOut),lerp(cy+(s<0?-72:-58),py(s),poleOut)]);
+    const ao=smooth(p,.6,1.6)*(1-smooth(p,4.8,5.6));let ray='';ps.forEach(q=>{for(let i=0;i<18;i++){const a=i*Math.PI/9,l=16+6*(i%2);ray+=`M${f1(q[0]+Math.cos(a)*9)} ${f1(q[1]+Math.sin(a)*9)}L${f1(q[0]+Math.cos(a)*l)} ${f1(q[1]+Math.sin(a)*l)}`}});
+    h+=G('aster',ao>.02?`<path d="${ray}" stroke="#a8791b" stroke-width="1.3" stroke-linecap="round" opacity="${f1(ao*100)/100}"/>`:'')+G('centrosome',ps.map((q,i)=>centri(q[0],q[1],i?160:-15)).join(''),vis)}
+  /* নতুন নিউক্লিয়াস */
+  const no=smooth(p,4.45,4.95);
+  if(no>.02)h+=[-1,1].map(s=>G('newnucleus',`<g opacity="${f1(no*100)/100}">${nucleus(cx,cy+s*apart,key(p,[42,42,42,42,42,45,42]),{})}</g>${chromatin(cx,cy+s*apart,38,smooth(p,5.05,5.8))}`)).join('');
+  /* ক্রোমোজোম */
+  const co=smooth(p,.15,.8)*(1-smooth(p,5.05,5.8));
+  if(co>.02)h+=G('chromosome',chr.map(c=>c[2]).join(''),co)+(p<4.8&&p>.8?G('centromere',(p<=3.05?[0,1,2,3].map(c=>{const a=chr.filter(q=>q[0]===c);return kin((a[0][4]+a[1][4])/2,(a[0][5]+a[1][5])/2,key(p,[2,2.6,3.2,3.8,3.6,3,3]))}):chr.map(q=>q[3])).join(''),co):'');
+  h+=G('nucleolus',nucleolus(cx+lerp(16,22,smooth(p,0,1)),cy-18,10,p<3?1-smooth(p,1.4,2.7):0)+(p>4.6?[-1,1].map(s=>nucleolus(cx+13,cy+s*apart-9,7,smooth(p,4.75,5.3))).join(''):''));
+  /* কোষপ্লেট */
+  if(plant&&p>4.75&&!nc){const k=smooth(p,4.75,5.95);let v='';for(let i=-9;i<=9;i++){const o=clamp(k*2.2-Math.abs(i)/9*1.1);if(o>0)v+=`<circle cx="${cx+i*9.7}" cy="${f1(cy+(1-o)*(i%2?13:-13))}" r="${f1(3+2.2*o)}" fill="url(#gV)" stroke="#5f9e4a" stroke-width="1.3" opacity="${f1(o*(1-smooth(k,.82,1))*100)/100}"/>`}
+    const hl=96*smooth(k,.25,1);h+=G('plate',(hl>4?`<path d="M${f1(cx-hl)} ${cy}Q${cx} ${cy-2} ${f1(cx+hl)} ${cy}" stroke="#4c8439" stroke-width="${f1(lerp(2,12,smooth(k,.6,1)))}" stroke-linecap="butt"/><path d="M${f1(cx-hl)} ${cy}Q${cx} ${cy-2} ${f1(cx+hl)} ${cy}" stroke="#a9d08e" stroke-width="${f1(lerp(1,8,smooth(k,.6,1)))}"/>`:'')+v)}
+  /* চিহ্ন */
+  const s0=chr[1],i=Math.round(p),m=[];const right=chr[7];
+  if(plant)m.push(['wall',cx-101,cy+80,'l']);
+  if(i<=1)m.push(['nucleus',cx+nr*.8,cy+nr*.6,'r'],['nucleolus',cx+(i?22:16)+4,cy-20,'r']);
+  if(i===0)m.push(['chromatin',cx-24,cy+4,'l']);
+  if(i>=1&&i<=4){m.push(['chromosome',right[4]+(i===4?8:14),right[5]+(i===4?-17:i===3?16:4),'r']);}
+  if(i>=2&&i<=3)m.push(['centromere',chr[0][4],(chr[0][5]+chr[1][5])/2,'l']);
+  if(i===4)m.push(['centromere',chr[0][4],chr[0][5],'l'],['traction',lerp(chr[1][4],cx,.4),lerp(chr[1][5],py(1),.4),'l']);
+  if(i===2||i===3)m.push(['spindle',cx-54,cy-56,'l'],['traction',lerp(chr[7][4],cx,.45),lerp(chr[7][5],py(1),.45),'r']);
+  if(!plant&&i<=5)m.push(['centrosome',i===0?cx-30:cx+3,i===0?cy-72:py(-1),i===0?'l':'r']);
+  if(!plant&&i>=1&&i<=4)m.push(['aster',cx-13,py(1)+8,'l']);
+  if(i>=5)m.push(['newnucleus',cx+30,cy-apart+22,'r'],['nucleolus',cx+14,cy+apart-10,'r']);
+  if(!nc&&i>=5)m.push(plant?['plate',cx+58,cy,'r']:['membrane',cx-(i===5?Math.sqrt(Math.max(0,r*r-(d)*(d)))*.98:2),cy,'l']);
+  return[h,m];
+}
+const NM={wall:['কোষপ্রাচীর','সেলুলোজের শক্ত আবরণ। এটি ভাঁজ হতে পারে না বলেই উদ্ভিদকোষে গর্তের বদলে কোষপ্লেট তৈরি হয়।'],
+membrane:['কোষঝিল্লি','কোষকে ঘিরে রাখা নমনীয় পর্দা। প্রাণিকোষে এটি বিষুবীয় তলে গর্তের মতো ভেতরে ঢুকে কোষকে দুভাগ করে।'],
+nucleus:['নিউক্লিয়ার মেমব্রেন','নিউক্লিয়াসের ছিদ্রযুক্ত দ্বিস্তরী পর্দা। প্রো-মেটাফেজে ভাঙতে শুরু করে, মেটাফেজে একেবারে থাকে না।'],
+nucleolus:['নিউক্লিওলাস','নিউক্লিয়াসের ভেতরের গাঢ় গোলকার অংশ। মেমব্রেনের সাথে এটিও বিলুপ্ত হয় এবং টেলোফেজে ফিরে আসে।'],
+chromatin:['ক্রোমাটিন','ইন্টারফেজে ক্রোমোজোম সরু সুতার মতো জড়িয়ে থাকে। এ সময় DNA-র অনুলিপি তৈরি হয়।'],
+chromosome:['ক্রোমোজোম','প্রতিটিতে দুটি ক্রোমাটিড থাকে। এখানে দুই জোড়া দেখানো হয়েছে (2n = ৪); একই রঙের গাঢ় ও হালকা মিলে এক জোড়া।'],
+centromere:['সেন্ট্রোমিয়ার','দুই ক্রোমাটিডের সংযোগস্থল। আকর্ষণ তন্তু এখানেই যুক্ত হয়, তাই অ্যানাফেজে এটি আগে চলে।'],
+spindle:['স্পিন্ডল তন্তু','এক মেরু থেকে অন্য মেরু পর্যন্ত বিস্তৃত মাইক্রোটিউবিউলের তন্তু। মাঝখানের অংশ বিষুবীয় অঞ্চল।'],
+traction:['আকর্ষণ তন্তু','সেন্ট্রোমিয়ারের সাথে যুক্ত তন্তু। এটি ছোট হয়ে অপত্য ক্রোমোজোমকে মেরুর দিকে নেয়।'],
+centrosome:['সেন্ট্রিওল','প্রাণিকোষে থাকে। বিভাজনের সময় দুই মেরুতে সরে যায়। উন্নত উদ্ভিদকোষে থাকে না।'],
+aster:['অ্যাস্টার-রে','সেন্ট্রিওলের চারদিকে বিচ্ছুরিত রশ্মি। উদ্ভিদকোষে দেখা যায় না।'],
+newnucleus:['অপত্য নিউক্লিয়াস','ক্রোমোজোম সরু ও লম্বা হয়ে জড়িয়ে যায় এবং চারদিকে নতুন মেমব্রেন হয়। প্রতিটিতে মাতৃকোষের সমান ৪টি ক্রোমোজোম।'],
+plate:['কোষপ্লেট','এন্ডোপ্লাজমিক জালিকার ক্ষুদ্র অংশ জমা ও মিলিত হয়ে তৈরি। মাঝখান থেকে কিনারার দিকে বাড়ে।'],
+pair:['সমসংস্থ জোড়া','একটি মায়ের ও একটি বাবার কাছ থেকে আসা একই ধরনের দুটি ক্রোমোজোম। মিয়োসিস-১-এ এরা আলাদা হয়।'],
+chiasma:['ক্রসিং ওভার','জোড়ার দুটি ক্রোমাটিডের মধ্যে অংশের বিনিময়। এতে জিনের নতুন সমন্বয় হয়।']};
+/* ৩.২ */
+const ST=[['ইন্টারফেজ (প্রস্তুতি)','বিভাজনের আগের প্রস্তুতি। DNA-র অনুলিপি হয়। ক্রোমোজোম সরু সুতার মতো, আলাদা করে চেনা যায় না।'],
+['প্রোফেজ','নিউক্লিয়াস বড় হয়। ক্রোমোজোম খাটো ও মোটা হতে থাকে এবং সেন্ট্রোমিয়ার ছাড়া লম্বালম্বি দুটি ক্রোমাটিডে ভাগ হয়।'],
+['প্রো-মেটাফেজ','স্পিন্ডল যন্ত্র তৈরি হয় এবং তন্তু সেন্ট্রোমিয়ারে লাগে। নিউক্লিয়ার মেমব্রেন ও নিউক্লিওলাস বিলুপ্ত হতে থাকে।'],
+['মেটাফেজ','সব ক্রোমোজোম বিষুবীয় অঞ্চলে সাজে, বাহু থাকে মেরুর দিকে। এ সময় ক্রোমোজোম সবচেয়ে মোটা ও খাটো।'],
+['অ্যানাফেজ','সেন্ট্রোমিয়ার ভাগ হয়। অপত্য ক্রোমোজোম মেরুর দিকে যায়; সেন্ট্রোমিয়ার আগে, বাহু পেছনে।'],
+['টেলোফেজ','প্রোফেজের উল্টো। ক্রোমোজোম আবার সরু ও লম্বা হয়, নতুন মেমব্রেন ও নিউক্লিওলাস তৈরি হয়।'],
+['সাইটোকাইনেসিস','সাইটোপ্লাজম ভাগ হয়ে দুটি অপত্য কোষ হয়। প্রতিটিতে মাতৃকোষের সমান ৪টি ক্রোমোজোম।']];
+let plant=true;
+const F1=Figure('sv-mit','lg-mit','in-mit',NM,'ছবির কোনো অংশ বা নম্বরে চাপো; নাম ও কাজ দেখা যাবে।');
+const drawM=(p,rest)=>{const[h,m]=mitosisScene(F1,p,plant);F1.set(h,m,rest,()=>mit.redraw())};
+const mit=stepper('mit',{max:6,start:3,draw:drawM,ui(i,pl){el('mit-cap').innerHTML=`<b>${i?'ধাপ '+bn(i)+': ':''}${ST[i][0]}</b><br>${ST[i][1]}`;el('mit-play').textContent=pl?'থামাও':'চালাও';el('mit-prev').disabled=i<=0;el('mit-next').disabled=i>=6;el('mit-sl').value=i}});
+el('mit-play').onclick=()=>mit.toggle();el('mit-prev').onclick=()=>mit.go(mit.at-1);el('mit-next').onclick=()=>mit.go(mit.at+1);
+el('mit-sl').oninput=e=>mit.go(+e.target.value);
+segs('mit-kind',v=>{plant=v==='p';F1.clear();mit.redraw()});
+/* সাজানোর খেলা */
+const ORD=[1,2,3,4,5];let need=1;
+function orderGame(){need=1;const mixed=[4,1,5,2,3];el('ord').innerHTML=mixed.map(i=>`<button type="button" class="btn" data-i="${i}">${ST[i][0]}</button>`).join('');el('ord-fb').textContent='প্রথম ধাপ থেকে শুরু করো।'}
+el('ord').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===need){b.disabled=true;b.textContent=bn(i)+'. '+ST[i][0];need++;el('ord-fb').textContent=need>5?'দারুণ! প্রোফেজ → প্রো-মেটাফেজ → মেটাফেজ → অ্যানাফেজ → টেলোফেজ।':'ঠিক আছে। এর পরে কোনটি?'}else el('ord-fb').innerHTML=`এখনও নয়। খুঁজছ এমন ধাপ, যেখানে: ${ST[need][1]}`};
+el('ord-r').onclick=orderGame;orderGame();
+onShow.mitosis=()=>mit.redraw();
+/* ৩.৩ সাইটোকাইনেসিস */
+let cyP=true,cyNo=false;
+const F2=Figure('sv-cy','lg-cy','in-cy',NM,'ছবির অংশে চাপলে নাম ও কাজ দেখা যাবে।');
+function drawCy(){const v=+el('cy-sl').value/100,p=5+v;const[h,m]=mitosisScene(F2,cyNo?5+Math.min(v,.97):p,cyP,{noCyto:cyNo});
+  const mm=m.filter(q=>q[0]!=='centrosome');F2.set(h,mm,true,drawCy);
+  el('cy-cap').innerHTML=cyNo?'<b>সাইটোকাইনেসিস হয়নি</b><br>নিউক্লিয়াস দুটি হয়েছে, কিন্তু কোষ একটিই আছে। এভাবে চললে একটি কোষে বহু নিউক্লিয়াস জমত।':
+  cyP?(v<.15?'<b>টেলোফেজের শেষ</b><br>দুই মেরুতে দুটি নিউক্লিয়াস। মাঝের তলে এন্ডোপ্লাজমিক জালিকার অংশ জমতে শুরু করছে।':v<.9?'<b>কোষপ্লেট বাড়ছে</b><br>জালিকার ক্ষুদ্র অংশগুলো মিলিত হয়ে মাঝখান থেকে কিনারার দিকে কোষপ্লেট গড়ছে।':'<b>দুটি অপত্য কোষ</b><br>কোষপ্লেটের ওপর নতুন কোষপ্রাচীর গঠিত হয়েছে।'):
+  (v<.15?'<b>টেলোফেজের শেষ</b><br>বিষুবীয় তলে কোষঝিল্লি ভেতরে ঢুকতে শুরু করেছে।':v<.9?'<b>গর্ত গভীর হচ্ছে</b><br>কোষঝিল্লি সব দিক থেকে ভেতরে ঢুকছে। কোষপ্রাচীর নেই বলে এটি সম্ভব।':'<b>দুটি অপত্য কোষ</b><br>গর্তগুলো মিলিত হয়ে কোষটি দুভাগ হয়েছে।')}
+el('cy-sl').oninput=drawCy;
+el('cy-play').onclick=()=>{const s=el('cy-sl');let a=+s.value>=100?0:+s.value;run(3200,k=>{s.value=lerp(a,100,k);drawCy()})};
+segs('cy-kind',v=>{cyP=v==='p';F2.clear();drawCy()});
+el('cy-no').onclick=e=>{cyNo=!cyNo;e.target.setAttribute('aria-pressed',cyNo);drawCy()};
+onShow.cytokinesis=drawCy;
+predict('cy-pre','উদ্ভিদকোষের মাঝখানের দেয়াল কোন দিক থেকে তৈরি হয়?',['মাঝখান থেকে কিনারায়','কিনারা থেকে মাঝখানে'],0,'জালিকার অংশ আগে মাঝখানে জমে, পরে কোষপ্লেট কিনারার দিকে বাড়ে। প্রাণিকোষে উল্টোটা ঘটে। স্লাইডার টেনে মিলিয়ে দেখো।');
+/* ক্রোমোজোমের আকৃতি */
+const SH=[[.5,'মেটাসেন্ট্রিক','V','ঠিক মাঝখানে','দুই বাহু সমান'],[.33,'সাবমেটাসেন্ট্রিক','L','মাঝখান থেকে একটু সরে','এক বাহু ছোট, অন্যটি বড়'],[.13,'অ্যাক্রোসেন্ট্রিক','J','প্রায় প্রান্তে','এক বাহু খুব ছোট'],[0,'টেলোসেন্ট্রিক','I','একেবারে প্রান্তে','কার্যত একটি বাহু']];
+let shp=0,shK=0;
+function drawShape(){const s=SH[shp],T=124,Lp=T*s[0],Lq=T-Lp,k=shK;let h=DEFS;
+  h+=`<rect x="0" y="0" width="360" height="330" fill="#f6fbfa"/><path d="M180 26V300" stroke="#cfe3df" stroke-dasharray="4 5"/>`;
+  h+=`<text x="90" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">মেটাফেজে</text><text x="270" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">অ্যানাফেজে</text>`;
+  /* বাঁয়ে: লম্বভাবে রাখা দুই ক্রোমাটিড */
+  const cyy=172-(T/2-Lp)*1;for(const d of[-1,1])h+=chromatid({x:90+d*8,y:cyy,f:d<0?Math.PI:0,a:.3,Lp,Lq,W:20,c:0,sgn:d<0?-1:1});
+  h+=kin(90,cyy,7);
+  h+=`<text x="90" y="292" text-anchor="middle" font-size="13.5" fill="#17312e">দুটি ক্রোমাটিড,</text><text x="90" y="311" text-anchor="middle" font-size="13.5" fill="#17312e">এক সেন্ট্রোমিয়ার</text>`;
+  /* ডানে: মেরুর টানে */
+  const y1=lerp(190,96,k),a=lerp(.1,s[0]===0?-1.57:-1.16,k);
+  h+=`<path d="M270 44L266 ${f1(y1)}M270 44V${f1(y1)}M270 44L274 ${f1(y1)}" stroke="#2f5d9b" stroke-width="1.6"/><circle cx="270" cy="44" r="6" fill="#e8b84a" stroke="#7d5a12" stroke-width="1.4"/><text x="286" y="50" font-size="13.5" fill="#17312e">মেরু</text>`;
+  h+=chromatid({x:270,y:y1,f:-Math.PI/2,a,Lp,Lq,W:20,c:0,sgn:1})+kin(270,y1,6);
+  if(k>.95)h+=`<text x="270" y="306" text-anchor="middle" font-size="30" font-weight="700" fill="#b5344a">${s[2]}</text>`;
+  else h+=`<text x="270" y="300" text-anchor="middle" font-size="13.5" fill="#17312e">আকৃতি কী হবে?</text>`;
+  el('sv-sh').innerHTML=h;
+  el('sh-cap').innerHTML=k>.95?`<b>${s[1]}, ${s[2]} আকৃতি</b><br>সেন্ট্রোমিয়ার ${s[3]}; ${s[4]}। তন্তুর টানে সেন্ট্রোমিয়ার আগে গেছে, বাহু পেছনে পড়েছে।`:`<b>সেন্ট্রোমিয়ার ${s[3]}</b><br>নিচে আকৃতিটি অনুমান করো, তারপর ক্রোমোজোম মেরুর দিকে যাবে।`}
+function setShape(i){shp=i;shK=0;el('sh-sl').value=i;drawShape();el('sh-op').querySelectorAll('button').forEach(b=>{b.disabled=false;b.className=''});el('sh-fb').innerHTML=''}
+el('sh-sl').oninput=e=>setShape(+e.target.value);
+el('sh-op').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const g=SH[shp][2],ok=b.dataset.v===g;el('sh-op').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.v===g)x.className='ok';else if(x===b)x.className='no'});
+  el('sh-fb').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?'সঠিক।':'মিলল না।'}</b> সেন্ট্রোমিয়ার ${SH[shp][3]} থাকলে ${SH[shp][4]}, তাই ${g} আকৃতি।</div>`;tween(1500,k=>{shK=k;drawShape()})};
+onShow.chromosome=drawShape;
+/* ৩.১ বৃদ্ধি */
+let uni=false;
+const ball=(x,y,r,i)=>`<g><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#gA)" stroke="#b7713e" stroke-width="${f1(clamp(r*.05,.8,2.4))}"/>${r>7?`<circle cx="${f1(x+r*.08)}" cy="${f1(y+r*.06)}" r="${f1(r*.36)}" fill="url(#gN)" stroke="#6a4b9c" stroke-width="${f1(clamp(r*.03,.6,1.8))}"/><circle cx="${f1(x+r*.17)}" cy="${f1(y)}" r="${f1(r*.1)}" fill="#5b3d8c"/>`:`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.38)}" fill="#8a6cb8"/>`}${r>22?`<path d="M${f1(x-r*.62)} ${f1(y-r*.42)}Q${f1(x-r*.42)} ${f1(y-r*.7)} ${f1(x-r*.1)} ${f1(y-r*.76)}" stroke="#fff" stroke-width="${f1(r*.07)}" stroke-linecap="round" fill="none" opacity=".75"/>`:''}</g>`;
+function morula(n){const N=2**Math.min(n,8),cx=180,cy=168;let P;
+  if(N===1)P=[[0,0,96]];else if(N===2)P=[[-50,2,62],[50,-2,62]];else if(N===4)P=[[0,-46,50],[-50,8,50],[50,8,50],[0,46,52]];
+  else{P=[];const R=102,r=N===8?40:R*1.22/Math.sqrt(N)*1.12;for(let i=0;i<N;i++){const t=(i+.5)/N,q=Math.sqrt(t)*(R-r*.62),a=i*2.39996;P.push([Math.cos(a)*q,Math.sin(a)*q,r])}P.reverse()}
+  return DEFS+`<rect width="360" height="336" fill="#f6fbfa"/><ellipse cx="184" cy="${cy+126}" rx="86" ry="8" fill="#6b4a2b" opacity=".13"/><circle cx="${cx}" cy="${cy}" r="122" fill="#eaf4f7" stroke="#9cc3cf" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="115" fill="#f8fcfd" stroke="#c9e0e6"/>`+P.map((p,i)=>ball(cx+p[0],cy+p[1],p[2],i)).join('')+
+  `<text x="180" y="326" text-anchor="middle" font-size="14.5" fill="#17312e">${n===0?'জাইগোট: দেহের প্রথম কোষ':n<=8?bn(2**n)+'টি কোষ আঁকা হয়েছে':'এত কোষ আঁকা যায় না; ছবিটি প্রতীকী'}</text>`}
+function rodPath(cx,cy,H,R,k,off=0){const A=[],B=[];for(let i=0;i<=80;i++){const x=-Math.cos(Math.PI*i/80)*H,ax=Math.abs(x),cap=ax>H-R?Math.sqrt(Math.max(0,1-((ax-H+R)/R)**2)):1;const w=R*cap*(1-k*Math.exp(-((x/11)**2)));A.push(f1(cx+x)+' '+f1(cy-w+off));B.push(f1(cx+x)+' '+f1(cy+w+off))}return'M'+A.join('L')+'L'+B.reverse().join('L')+'Z'}
+const loop=(x,y,s,c1,c2)=>`<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s*100)/100})"><path d="M-26 0C-30-14-14-18-8-8C-4 0 4-20 14-14C26-8 30 6 18 12C10 16 6 2-2 8C-10 16-22 14-26 0Z" fill="none" stroke="${c2}" stroke-width="6"/><path d="M-26 0C-30-14-14-18-8-8C-4 0 4-20 14-14C26-8 30 6 18 12C10 16 6 2-2 8C-10 16-22 14-26 0Z" fill="none" stroke="${c1}" stroke-width="3.4"/></g>`;
+function bact(v){const cx=180,cy=168,H=lerp(72,122,smooth(v,.1,.7)),k=smooth(v,.5,.98),R=44,sp=smooth(v,.12,.65)*lerp(20,62,smooth(v,.3,.8)),ap=smooth(v,.98,1)*0;
+  let g='';const r=rng(5);for(let i=0;i<70;i++){const x=(r()*2-1)*(H-20),y=(r()*2-1)*32;if(Math.abs(x)<14&&Math.abs(y)>32*(1-k))continue;g+=`<circle cx="${f1(cx+x)}" cy="${f1(cy+y)}" r="1.7" fill="#8a6a3a" opacity=".5"/>`}
+  const wave=(x,d,y)=>{let p=`M${x} ${y}`;for(let i=1;i<=22;i++)p+=`L${f1(x+d*i*2.1)} ${f1(y+Math.sin(i*.75)*6)}`;return`<path d="${p}" fill="none" stroke="#7d9b6a" stroke-width="2.4" stroke-linecap="round"/>`};
+  let pili='';for(let i=-3;i<=3;i++)pili+=`M${f1(cx+i*(H-26)/3)} ${cy-43}l${i*2} -13M${f1(cx+i*(H-26)/3)} ${cy+43}l${i*2} 13`;
+  return DEFS+`<rect width="360" height="336" fill="#f6fbfa"/><ellipse cx="${cx}" cy="${cy+62}" rx="${f1(H*.9)}" ry="7" fill="#3f4b2b" opacity=".13"/>`+wave(f1(cx+H-2),1,cy+6)+`<path d="${pili}" stroke="#8aa877" stroke-width="1.6"/>`+
+  `<path d="${v>.97?rodPath(cx-H/2-3,cy,H/2,R,0)+rodPath(cx+H/2+3,cy,H/2,R,0):rodPath(cx,cy,H,R,k)}" fill="#7fa65c" stroke="#4f7436" stroke-width="2"/><path d="${v>.97?rodPath(cx-H/2-3,cy,H/2-6,R-6,0)+rodPath(cx+H/2+3,cy,H/2-6,R-6,0):rodPath(cx,cy,H-6,R-6,Math.min(1,k*1.05))}" fill="url(#gB)" stroke="#a88a45" stroke-width="1.8"/>`+g+
+  (sp<4?loop(cx,cy,1.05,'#3f55a5','#26356f'):loop(cx-sp,cy,1,'#3f55a5','#26356f')+loop(cx+sp,cy,1,'#3f55a5','#26356f'))+
+  `<path d="M${cx-H+34} ${cy-28}Q${cx} ${cy-34} ${cx-18} ${cy-29}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"/>`+
+  `<path d="M${f1(cx-sp-8)} ${cy+10}L96 262" stroke="#24433f" stroke-width="1.2"/><circle cx="${f1(cx-sp-8)}" cy="${cy+10}" r="2.6" fill="#24433f"/><text x="92" y="278" text-anchor="middle" font-size="14" fill="#17312e">DNA</text><path d="M${f1(cx+H-40)} ${cy+41}L268 262" stroke="#24433f" stroke-width="1.2"/><circle cx="${f1(cx+H-40)}" cy="${cy+41}" r="2.6" fill="#24433f"/><text x="268" y="278" text-anchor="middle" font-size="14" fill="#17312e">কোষপ্রাচীর</text>`+
+  `<text x="180" y="318" text-anchor="middle" font-size="14.5" fill="#17312e">${v<.12?'মাতৃকোষ':v<.5?'DNA-র অনুলিপি হয়ে দুদিকে সরছে':v<.97?'মাঝখানে সংকুচিত হচ্ছে':'দুটি নতুন ব্যাকটেরিয়া'}</text>`}
+const big=n=>{const v=2**n;return v<1e5?bn(v.toLocaleString('en-IN')):v<1e7?bn(f1(v/1e5))+' লাখ':v<1e12?bn(Math.round(v/1e7).toLocaleString('en-IN'))+' কোটি':bn(f1(v/1e12))+' ট্রিলিয়ন'};
+function drawG(){const s=el('gr-sl'),n=+s.value;
+  if(uni){const v=n/100;el('sv-gr').innerHTML=bact(v);el('gr-lb').textContent='দ্বি-বিভাজনের অগ্রগতি';el('gr-cap').innerHTML='<b>এককোষী জীব: বিভাজনই বংশবৃদ্ধি</b><br>স্পিন্ডল যন্ত্র বা মাইটোসিসের পর্যায় দেখা যায় না। একটি ব্যাকটেরিয়া থেকে সরাসরি দুটি নতুন জীব হয়।';el('gr-st').style.display='none'}
+  else{el('sv-gr').innerHTML=morula(n);el('gr-lb').textContent='দিন: '+bn(n)+' (প্রতিদিন একবার বিভাজন ধরে)';el('gr-st').style.display='';el('gr-st').innerHTML=`<div>বিভাজন<b>${bn(n)} বার</b></div><div>কোষ (2ⁿ)<b>${big(n)}</b></div><div>৩০ ট্রিলিয়নের<b>${n>=45?'পূর্ণ':n<30?'প্রায় ০%':bn(f1(2**n/3e13*100))+'%'}</b></div>`;
+    el('gr-cap').innerHTML=n<3?'<b>বহুকোষী জীব: একটি জাইগোট থেকে শুরু</b><br>মাইটোসিসে প্রতিবার কোষের সংখ্যা দ্বিগুণ হয়। স্লাইডার টানো।':n<45?'<b>শুরুতে ধীর, পরে খুব দ্রুত</b><br>প্রতিবার সংখ্যা দ্বিগুণ হয় বলে শেষ কয়েক দিনেই বেশির ভাগ কোষ তৈরি হয়।':'<b>প্রায় '+bn(n)+' দিনেই ৩০ ট্রিলিয়নের বেশি কোষ</b><br>পাঠ্যবইয়ের হিসাবও ৪০ থেকে ৫০ দিন। বাস্তবে সব কোষ সমান হারে বিভাজিত হয় না।'}}
+el('gr-sl').oninput=drawG;
+segs('gr-kind',v=>{uni=v==='u';const s=el('gr-sl');s.max=uni?100:50;s.value=uni?0:2;drawG()});
+el('gr-play').onclick=()=>{const s=el('gr-sl');const a=0;run(uni?4200:6500,k=>{s.value=lerp(a,uni?100:46,uni?k:k);drawG()})};
+onShow.growth=drawG;
+predict('gr-pre','একটি কোষ প্রতিদিন একবার করে বিভাজিত হলে ৩০ ট্রিলিয়ন কোষ হতে কত দিন লাগবে?',['প্রায় ৪৫ দিন','প্রায় ৪৫ বছর','৩০ ট্রিলিয়ন দিন','প্রায় ১০ দিন'],0,'প্রতিদিন সংখ্যা দ্বিগুণ হয়: 2⁴⁵ প্রায় ৩৫ ট্রিলিয়ন। স্লাইডার ৪৫-এ নিয়ে দেখো।');
+/* ৩.৪ নিয়ন্ত্রণ */
+let cs='n';
+const CEL=(()=>{const r=rng(31),a=[];for(let y=0;y<4;y++)for(let x=0;x<10;x++)a.push([x*40+(y%2?20:0)-10+(r()-.5)*5,150+y*31+(r()-.5)*4,r()]);return a})();
+function tcell(x,y,rx,ry,bad,j){const n=8;let d='';for(let i=0;i<=n;i++){const a=i/n*6.283,w=1+(bad?.16:.05)*Math.sin(i%n*2.7+j*9);const px=f1(x+Math.cos(a)*rx*w),py=f1(y+Math.sin(a)*ry*w);if(!i)d='M'+px+' '+py;else{const b=(i-.5)/n*6.283,w2=1.12*(1+(bad?.12:.03)*Math.sin(i*1.9+j*5));d+=`Q${f1(x+Math.cos(b)*rx*w2)} ${f1(y+Math.sin(b)*ry*w2)} ${px} ${py}`}}
+  return `<path d="${d}Z" fill="${bad?'url(#gT)':'url(#gE)'}" stroke="${bad?'#6d3b78':'#c0705a'}" stroke-width="1.6"/><ellipse cx="${f1(x+1)}" cy="${f1(y+1)}" rx="${f1(rx*(bad?.56:.36))}" ry="${f1(ry*(bad?.6:.42))}" fill="${bad?'#5b2f7a':'#8a6cb8'}" stroke="#432a6b" stroke-width="1"/><circle cx="${f1(x-rx*.1)}" cy="${f1(y-ry*.1)}" r="${bad?2.2:1.4}" fill="#e7daf5"/>`}
+function drawC(){const t=+el('ct-sl').value/10;let h=`<defs><radialGradient id="gE" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fdeee6"/><stop offset="1" stop-color="#f0b9a3"/></radialGradient><radialGradient id="gT" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ead2ee"/><stop offset="1" stop-color="#b887c2"/></radialGradient><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9c4"/><stop offset="1" stop-color="#eebf9f"/></linearGradient><linearGradient id="gBl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3a79c"/><stop offset=".5" stop-color="#f9d3cb"/><stop offset="1" stop-color="#dd7b6c"/></linearGradient></defs>`;
+  h+=`<rect width="360" height="370" fill="#f3f8fb"/><path d="M0 262C60 254 120 270 180 262S300 254 360 262V370H0Z" fill="url(#gD)"/>`;
+  const r=rng(8);for(let i=0;i<14;i++){const x=r()*350,y=274+r()*28;h+=`<path d="M${f1(x)} ${f1(y)}q12-6 24 0t24 1" stroke="#d99f7c" stroke-width="1.6" fill="none" opacity=".7"/>`}
+  h+=`<path d="M0 318C70 304 130 334 200 320S310 306 360 318V352C300 342 250 356 200 352S70 340 0 352Z" fill="url(#gBl)" stroke="#a5382c" stroke-width="2.6"/>`;
+  for(let i=0;i<9;i++){const x=(i*43+t*14)%370-5,y=335+Math.sin(x*.03)*5;h+=`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${i*31%60-30})"><ellipse rx="8.5" ry="6.3" fill="#c8372d" stroke="#8a1f18"/><ellipse rx="3.6" ry="2.4" fill="#e2695f"/></g>`}
+  h+=`<path d="M0 262C60 254 120 270 180 262S300 254 360 262" fill="none" stroke="#8d6b2f" stroke-width="4"/><path d="M0 261C60 253 120 269 180 261S300 253 360 261" fill="none" stroke="#e3c98a" stroke-width="1.6"/>`;
+  const wound=cs==='n'?1-smooth(t,1,9):0;let tum=[];
+  if(cs!=='n'){const max=cs==='b'?34:62,N=Math.round(1+(max-1)*Math.pow(t/10,1.7));for(let i=0;i<N;i++){const q=Math.sqrt(i)*(cs==='b'?10.4:10.8),a=i*2.39996+.6;let x=180+Math.cos(a)*q*1.12,y=(cs==='b'?196:212)+Math.sin(a)*q*(cs==='b'?.86:1.06);tum.push([x,y,i])}}
+  const R=tum.length?Math.sqrt(tum.length)*10.6+9:0,ty=cs==='b'?196:212;
+  CEL.forEach((c,i)=>{let[x,y,j]=c;if(cs==='n'){const dx=Math.abs(x-180);const dep=(y-150)/31;if(dx<52-dep*10&&wound>0){const o=1-ramp((1-wound)*1.25,.02+dx/170+(.5-dep*.16),.3+dx/170+(.5-dep*.16));if(o>.75)return;const s=1-o;h+=tcell(x,y,19.5*lerp(.55,1,s),16*lerp(.55,1,s),false,j);return}}
+    else{const dx=x-180,dy=y-ty,dd=Math.hypot(dx/1.12,dy);if(dd<R-3)return;if(dd<R+20){const k=(R+20-dd)*.35;x+=dx/(dd||1)*k;y+=dy/(dd||1)*k*.5}}
+    h+=tcell(x,y,19.5,16,false,j)});
+  if(cs==='b'&&tum.length>3)h+=`<ellipse cx="180" cy="196" rx="${f1(R*1.12+5)}" ry="${f1(R*.88+5)}" fill="#f7ebd2" stroke="#a88a45" stroke-width="3"/>`;
+  tum.sort((a,b)=>a[1]-b[1]).forEach(q=>h+=tcell(q[0],q[1],11+q[2]%3,10+q[2]%2,true,q[2]*.37));
+  if(cs==='m'&&t>7.5)[[232,336],[272,332],[318,334]].slice(0,Math.ceil((t-7.5)*1.4)).forEach((q,i)=>h+=tcell(q[0],q[1],10,9,true,i));
+  const lab=(x,y,t2,ax,ay,an='middle')=>`<path d="M${ax} ${ay}L${x} ${y+(y<ay?6:-14)}" stroke="#24433f" stroke-width="1.2"/><circle cx="${ax}" cy="${ay}" r="2.6" fill="#24433f"/><text x="${x}" y="${y}" text-anchor="${an}" font-size="14" fill="#17312e">${t2}</text>`;
+  h+=lab(66,30,'আবরণী টিস্যুর কোষ',44,147)+(cs==='n'?(wound>.35?lab(262,30,'ক্ষতস্থান',192,160):lab(262,30,'নতুন কোষ',200,150)):t>1?lab(270,30,cs==='b'?'আবরণে ঘেরা টিউমার':'নিয়ন্ত্রণহীন কোষ',cs==='b'?196:192,f1(ty-R*.6)):'');
+  h+=`<text x="12" y="300" font-size="13.5" font-weight="600" fill="#5b3a1f">যোজক টিস্যু</text><text x="12" y="366" font-size="13.5" font-weight="600" fill="#7d1f18">রক্তনালি</text>`;
+  el('sv-ct').innerHTML=h;
+  el('ct-cap').innerHTML=cs==='n'?(t<9?'<b>নিয়ন্ত্রিত মাইটোসিস</b><br>ক্ষতের কিনারার কোষ বিভাজিত হয়ে ফাঁকা জায়গা পূরণ করছে।':'<b>জায়গা পূরণ হলে বিভাজন থেমেছে</b><br>টিস্যু আগের মতো হয়েছে, বাড়তি কোষ জমেনি।'):cs==='b'?'<b>নিয়ন্ত্রণ নষ্ট, কিন্তু সীমাবদ্ধ</b><br>কোষ জমে টিউমার হয়েছে। এটি আবরণের ভেতরে থাকে, আশপাশের টিস্যু আক্রমণ করে না।':(t<7.5?'<b>নিয়ন্ত্রণহীন মাইটোসিস</b><br>কোষ থামছে না, পাশের সুস্থ টিস্যু ঠেলে নিচের দিকেও ঢুকছে।':'<b>প্রাণঘাতী টিউমার = ক্যান্সার</b><br>কোষ রক্তনালিতে পৌঁছেছে এবং দেহের অন্য জায়গায় ছড়াতে পারে।')}
+el('ct-sl').oninput=drawC;segs('ct-kind',v=>{cs=v;el('ct-sl').value=v==='n'?0:30;drawC()});
+el('ct-play').onclick=()=>{const s=el('ct-sl');run(5000,k=>{s.value=k*100;drawC()})};
+onShow.control=drawC;
+predict('ct-pre','ক্ষত পূরণ হওয়ার পরও কোষ বিভাজন না থামলে কী হবে?',['কোষ জমে টিউমার হবে','ত্বক আরও ভালো হবে','কোষ মরে যাবে','কিছুই হবে না'],0,'থামার নিয়ন্ত্রণ নষ্ট হলে অপ্রয়োজনীয় কোষ জমতে থাকে। উপরের তিনটি অবস্থা চালিয়ে তুলনা করো।');
+/* ৩.৫ মিয়োসিস */
+let cross=true,flip=false;
+const MS=[['জনন মাতৃকোষ (2n = ৪)','DNA-র অনুলিপি হয়েছে, তাই প্রতিটি ক্রোমোজোমে দুটি ক্রোমাটিড। একই রঙের গাঢ় ও হালকা মিলে এক জোড়া।'],
+['জোড় বাঁধা','সমসংস্থ ক্রোমোজোম পাশাপাশি আসে। ক্রসিং ওভার চালু থাকলে দুটি ক্রোমাটিড অংশ বদল করে।'],
+['মেটাফেজ-১','জোড়াগুলো বিষুবীয় অঞ্চলে সাজে। কোন ক্রোমোজোম কোন মেরুর দিকে থাকবে, তা প্রতিবার আলাদা হতে পারে।'],
+['অ্যানাফেজ-১','জোড়ার দুটি ক্রোমোজোম আলাদা মেরুতে যায়। সেন্ট্রোমিয়ার ভাগ হয় না; ক্রোমাটিড দুটি একসাথেই থাকে।'],
+['মিয়োসিস-১ শেষ: দুটি কোষ (n = ২)','ক্রোমোজোম সংখ্যা ৪ থেকে ২ হয়েছে। এখানেই সংখ্যা অর্ধেক হয়।'],
+['মেটাফেজ-২','প্রতিটি কোষে ২টি ক্রোমোজোম মাঝ বরাবর সাজে। এবার আর DNA-র অনুলিপি হয়নি।'],
+['অ্যানাফেজ-২','মাইটোসিসের মতো সেন্ট্রোমিয়ার ভাগ হয় এবং ক্রোমাটিড দুটি আলাদা হয়ে যায়।'],
+['চারটি অপত্য কোষ (n = ২)','একটি মাতৃকোষ থেকে চারটি হ্যাপ্লয়েড কোষ। এগুলো থেকে গ্যামেট বা রেণু হয়।']];
+function meiScene(F,q){const cx=180,cy=190,G=F.G;let h=DEFS;
+  const d=key(q,[0,0,0,28,92,92,92,92]),r=key(q,[112,112,112,105,85,85,85,85]),e=key(q,[0,0,0,24,0,0,0,0]);
+  const D=key(q,[0,0,0,0,0,0,22,77]),r2=key(q,[85,85,85,85,85,85,82,71]),e2=key(q,[0,0,0,0,0,0,20,0]);
+  const skin=p=>`<path d="${p}" fill="url(#gA)" stroke="#b7713e" stroke-width="2.4"/>`;
+  if(q<=4)h+=G('membrane',skin(twin(cx,cy,r,d,e,false,2)))+F.bg(d>40?grain(cx,cy-d,r*.8,r*.8,40)+grain(cx,cy+d,r*.8,r*.8,40):grain(cx,cy,r*.84,(r+d)*.84));
+  else h+=G('membrane',[-1,1].map(s=>skin(twin(cx,cy+s*92,r2,D,e2,true,2+s))).join(''))+F.bg([-1,1].map(s=>D>50?grain(cx-D,cy+s*92,r2*.8,r2*.8,26)+grain(cx+D,cy+s*92,r2*.8,r2*.8,26):grain(cx,cy+s*92,(r2+D)*.8,r2*.75,40)).join(''));
+  /* নিউক্লিয়াস */
+  h+=G('nucleus',nucleus(cx,cy,72,{gap:smooth(q,1.05,1.8)}));
+  const n4=smooth(q,3.6,4)*(1-smooth(q,4.1,4.7));if(n4>.02)h+=G('newnucleus',[-1,1].map(s=>nucleus(cx,cy+s*92,58,{})).join(''),n4);
+  const n7=smooth(q,6.6,7);if(n7>.02)h+=G('newnucleus',[-1,1].flatMap(s=>[-1,1].map(t=>nucleus(cx+t*77,cy+s*92,46,{}))).join(''),n7);
+  /* ক্রোমাটিড */
+  const L=[],up=[-1,1,flip?1:-1,flip?-1:1],P0=[[-30,-24,.5],[26,32,-.5],[34,-28,1.1],[-34,30,-.9]];
+  for(let c=0;c<4;c++)for(let s=0;s<2;s++){const A=c<2,u=up[c],sd=s?1:-1,cyy=u*92;
+    const x=key(q,[P0[c][0],A?-32:36,A?-42:44,A?-34:36,A?-18:18,0,sd*46,sd*77+(A?-5:6)]);
+    const y=key(q,[P0[c][1],(A?-6:4)+u*12,u*13,u*66,cyy+(A?-14:16),cyy+(A?-27:30),cyy+(A?-27:30),cyy+(A?-15:17)]);
+    const rt=P0[c][2];
+    /* দিক */
+    const base=u<0?-Math.PI/2:Math.PI/2,out=s?0:(u<0?-Math.PI:Math.PI);
+    const pr=sd<0?-Math.PI/2:Math.PI/2; // শুরুতে বোন ক্রোমাটিড দুদিকে মুখ করে
+    let ff,a,sg;const W=key(q,[8.5,8.5,10,10,8.5,10,10,8]),ls=key(q,[.92,.9,.74,.74,.74,.72,.74,.66]);
+    if(q<=1){ff=pr+lerp(rt,0,smooth(q,0,1));a=.12;sg=sd<0?1:-1}
+    else if(q<4){ff=base;sg=u<0?1:-1;const lead=(sd===u);a=key(q,[0,lead?.14:-.12,lead?.42:-.12,lead?-.5:-1.08,lead?-.3:-.9])}
+    else{const t=smooth(q,4,5);ff=lerp(base,out,smooth(q,3.5,4.6));if(q<5)ff=lerp(base,out,t);sg=(s?-1:1);sg=s?1:-1;const lead=(sd===u);const a4=lead?-.3:-.9;a=q<5?lerp(a4,.62,t):key(q,[0,0,0,0,0,.62,-.95,-.6]);
+      const s4=u<0?1:-1;if(t<.5)sg=s4;else sg=s?(1):(-1)}
+    const oo=q<=1?W*.44:q<4?W*.14:W*.4*smooth(q,4,5)*(1-smooth(q,5,5.4));
+    const ox=q<=1?Math.cos(ff)*oo:q<4?sd*0:sd*oo,oy=q<=1?Math.sin(ff)*oo:q<4?(sd)*W*lerp(.44,.25,smooth(q,1,2)):0;
+    const sw=cross&&q>1&&c<2&&((c===0&&s===1)||(c===1&&s===0))?{c:1-c}:null;
+    const swNow=cross&&q>=1&&c<2&&((c===0&&s===1)||(c===1&&s===0))?{c:1-c}:null;
+    L.push({c,s,x:cx+x+ox,y:cy+y+oy,k:chromatid({x:cx+x+ox,y:cy+y+oy,f:ff,a,Lp:TAIL[c][0]*ls,Lq:TAIL[c][1]*ls,W,wv:key(q,[.4,0,0,0,.12,0,0,.15])*(sd<0?1:-1),ph:c,c,swap:swNow,sgn:sg})})}
+  /* স্পিন্ডল */
+  const s1=smooth(q,1.3,2)*(1-smooth(q,3.2,3.8)),s2=smooth(q,4.4,5)*(1-smooth(q,6.2,6.8));
+  if(s1>.02){const py=key(q,[88,88,92,112,150]);let f='',k='';for(const u of[-1,-.62,-.22,.22,.62,1])f+=`M${cx} ${f1(cy-py)}Q${f1(cx+u*140)} ${cy} ${cx} ${f1(cy+py)}`;L.forEach(l=>{const u=up[l.c];k+=`M${f1(l.x+(l.s?1.5:-1.5))} ${f1(l.y)}L${cx} ${f1(cy+u*py)}`});
+    h+=G('spindle',`<path d="${f}" fill="none" stroke="#5d7fb4" stroke-width="1.4" opacity=".75"/>`,s1)+G('traction',`<path d="${k}" fill="none" stroke="#2f5d9b" stroke-width="1.5"/>`,s1)+G('centrosome',centri(cx,cy-py,-15)+centri(cx,cy+py,160),s1)}
+  if(s2>.02){const px=key(q,[70,70,70,70,70,70,86,100]);let f='',k='';for(const s of[-1,1])for(const u of[-1,-.5,0,.5,1])f+=`M${f1(cx-px)} ${cy+s*92}Q${cx} ${f1(cy+s*92+u*100)} ${f1(cx+px)} ${cy+s*92}`;L.forEach(l=>{k+=`M${f1(l.x)} ${f1(l.y)}L${f1(cx+(l.s?px:-px))} ${cy+up[l.c]*92}`});
+    h+=G('spindle',`<path d="${f}" fill="none" stroke="#5d7fb4" stroke-width="1.4" opacity=".75"/>`,s2)+G('traction',`<path d="${k}" fill="none" stroke="#2f5d9b" stroke-width="1.5"/>`,s2)+G('centrosome',[-1,1].flatMap(s=>[-1,1].map(t=>centri(cx+t*px,cy+s*92,t<0?0:180))).join(''),s2)}
+  h+=G('chromosome',L.map(l=>l.k).join(''));
+  const pairs=q<5.05;h+=G('centromere',pairs?[0,1,2,3].map(c=>{const a=L.filter(l=>l.c===c);return kin((a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,3.6)}).join(''):L.map(l=>kin(l.x,l.y,2.8)).join(''));
+  const ch=cross?smooth(q,.7,1)*(1-smooth(q,1.1,1.5)):0;if(ch>.02)h+=G('chiasma',`<circle cx="${cx-14}" cy="${cy-6}" r="17" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="5 3"/>`,ch);
+  const i=Math.round(q),m=[];
+  if(i<=1)m.push(['nucleus',cx+60,cy+40,'r']);
+  if(i===0)m.push(['chromosome',cx+38,cy-22,'r'],['centromere',cx-30,cy-24,'l']);
+  if(i===1){m.push(['pair',cx+44,cy+6,'r'],['centromere',cx-32,cy-18,'l']);if(cross)m.push(['chiasma',cx-14,cy-23,'r'])}
+  if(i===2)m.push(['pair',cx-62,cy+8,'l'],['traction',cx+22,cy+52,'r'],['spindle',cx-58,cy-40,'l'],['centrosome',cx+4,cy-92,'r']);
+  if(i===3)m.push(['chromosome',cx+44,cy-60,'r'],['traction',cx-16,cy+90,'l'],['centromere',cx-34,cy-67,'l'],['membrane',cx+99,cy,'r']);
+  if(i===4||i===7)m.push(['newnucleus',cx+(i===7?110:50),cy-(i===7?66:66),'r'],['chromosome',cx-(i===7?86:22),cy+(i===7?80:74),'l']);
+  if(i===5)m.push(['centromere',cx-1,cy-119,'l'],['traction',cx+34,cy+107,'r']);
+  if(i===6)m.push(['chromosome',cx+40,cy-108,'r'],['centromere',cx-46,cy+65,'l']);
+  return[h,m]}
+NM.chromosome2=NM.chromosome;
+const F3=Figure('sv-me','lg-me','in-me',NM,'ছবির অংশে বা নম্বরে চাপো; নাম ও কাজ দেখা যাবে।');
+const mei=stepper('mei',{max:7,start:2,ms:2100,draw(q,rest){const[h,m]=meiScene(F3,q);F3.set(h,m,rest,()=>mei.redraw())},ui(i,pl){el('me-cap').innerHTML=`<b>${MS[i][0]}</b><br>${MS[i][1]}`;el('me-play').textContent=pl?'থামাও':'চালাও';el('me-prev').disabled=i<=0;el('me-next').disabled=i>=7;el('me-sl').value=i}});
+el('me-play').onclick=()=>mei.toggle();el('me-prev').onclick=()=>mei.go(mei.at-1);el('me-next').onclick=()=>mei.go(mei.at+1);el('me-sl').oninput=e=>mei.go(+e.target.value);
+function meiOut(){el('me-out').innerHTML=cross?'ক্রসিং ওভার হয়েছে: চারটি কোষের জিনের সমন্বয় <b>চার রকম</b>।':'ক্রসিং ওভার হয়নি: চারটি কোষে সমন্বয় মাত্র <b>দুই রকম</b>।';el('me-out').innerHTML+=flip?' লাল জোড়ার গাঢ় ক্রোমোজোমটি এবার নীল জোড়ার হালকাটির সাথে গেছে।':' লাল জোড়ার গাঢ় ক্রোমোজোমটি নীল জোড়ার গাঢ়টির সাথে গেছে।'}
+el('me-x').onclick=e=>{cross=!cross;e.target.setAttribute('aria-pressed',cross);e.target.textContent=cross?'ক্রসিং ওভার: চালু':'ক্রসিং ওভার: বন্ধ';mei.redraw();meiOut()};
+el('me-f').onclick=e=>{flip=!flip;e.target.setAttribute('aria-pressed',flip);mei.redraw();meiOut()};meiOut();
+let gen=0,gm=true;
+const mini=(x,y,n,r)=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gA)" stroke="#b7713e" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="url(#gN)" stroke="#6a4b9c" stroke-width="1.4"/>`;const k=clamp(1.15-n*.018,.42,1);for(let i=0;i<n;i++){const q=n===1?0:Math.sqrt((i+.5)/n)*r*.6,a=i*2.4+.4,c=i%4;s+=`<g transform="translate(${f1(x+Math.cos(a)*q)} ${f1(y+Math.sin(a)*q)}) rotate(${i*47%90}) scale(${f1(k*10)/10})"><path d="M-4-7Q0 0-4 7M4-7Q0 0 4 7" stroke="${COL[c][1]}" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M-4-7Q0 0-4 7M4-7Q0 0 4 7" stroke="${COL[c][0]}" stroke-width="3.2" stroke-linecap="round" fill="none"/></g>`}return s};
+function drawGen(){const p=gm?4:4*2**gen,g=gm?2:p,z=g*2;const T=(x,y,t,b)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" ${b?'font-weight="700"':''} fill="#17312e">${t}</text>`,ar=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="#4b635f" stroke-width="2.2" marker-end="url(#ah)"/>`;
+  el('sv-gen').innerHTML=T(96,18,'মা (2n)',1)+T(264,18,'বাবা (2n)',1)+mini(96,64,p,38)+mini(264,64,p,38)+ar(100,106,108,134)+ar(260,106,252,134)+T(47,126,gm?'মিয়োসিস':'মিয়োসিস নেই')+mini(114,166,g,29)+mini(246,166,g,29)+T(48,170,'ডিম্বাণু')+T(312,170,'শুক্রাণু')+ar(134,192,156,214)+ar(226,192,204,214)+mini(180,252,z,42)+T(180,314,`জাইগোট: ${bn(z)}টি ক্রোমোজোম`,1);
+  el('gen-cap').innerHTML=`<b>প্রজন্ম ${bn(gen+1)}: ${bn(g)} + ${bn(g)} = ${bn(z)}</b><br>`+(gm?'গ্যামেটে সংখ্যা অর্ধেক হয় বলে প্রতি প্রজন্মে ৪টিই থাকে।':'গ্যামেটে সংখ্যা অর্ধেক না হলে প্রতি প্রজন্মে তা দ্বিগুণ হতে থাকে।');el('gen-n').disabled=gen>=2}
+segs('gen-kind',v=>{gm=v==='y';gen=0;drawGen()});el('gen-n').onclick=()=>{gen=Math.min(2,gen+1);drawGen()};el('gen-r').onclick=()=>{gen=0;drawGen()};
+onShow.meiosis=()=>{mei.redraw();drawGen()};
+predict('me-pre','ক্রোমোজোম সংখ্যা অর্ধেক হয় কখন?',['মিয়োসিস-১-এ','মিয়োসিস-২-এ'],0,'মিয়োসিস-১-এ জোড়ার দুটি ক্রোমোজোম আলাদা হয়, তাই ৪ থেকে ২ হয়। মিয়োসিস-২-এ শুধু ক্রোমাটিড আলাদা হয়, সংখ্যা ২-ই থাকে। ধাপগুলো চালিয়ে দেখো।');
+quiz('qz',[
+['অণুবীক্ষণে দেখা গেল, সব ক্রোমোজোম কোষের মাঝ বরাবর সাজানো এবং সবচেয়ে মোটা ও খাটো। কোষটি কোন ধাপে আছে?',['প্রোফেজ','মেটাফেজ','অ্যানাফেজ','টেলোফেজ'],1,'বিষুবীয় অঞ্চলে সাজানো এবং সবচেয়ে মোটা ও খাটো ক্রোমোজোম মেটাফেজের বৈশিষ্ট্য।'],
+['অ্যানাফেজে একটি ক্রোমোজোম J আকৃতির দেখাল। এর সেন্ট্রোমিয়ার কোথায়?',['ঠিক মাঝখানে','মাঝখান থেকে একটু সরে','প্রায় প্রান্তে','একেবারে প্রান্তে'],2,'প্রায় প্রান্তে থাকলে এক বাহু খুব ছোট হয়, তাই J দেখায়। এটি অ্যাক্রোসেন্ট্রিক।'],
+['উদ্ভিদকোষে কোষপ্লেট গঠনের জন্য বিষুবীয় তলে কী জমা হয়?',['সেন্ট্রিওল','এন্ডোপ্লাজমিক জালিকার অংশ','নিউক্লিওলাস','ক্রোমাটিন'],1,'টেলোফেজের শেষে জালিকার ক্ষুদ্র অংশ জমা ও মিলিত হয়ে কোষপ্লেট হয়।'],
+['জনন মাতৃকোষে ক্রোমোজোম ৮টি। মিয়োসিস শেষে কয়টি কোষ হবে এবং প্রতিটিতে কয়টি ক্রোমোজোম থাকবে?',['২টি কোষ, ৮টি করে','৪টি কোষ, ৮টি করে','৪টি কোষ, ৪টি করে','২টি কোষ, ৪টি করে'],2,'নিউক্লিয়াস দুবার বিভাজিত হয় বলে কোষ চারটি। ক্রোমোজোম একবার বিভাজিত হয় বলে সংখ্যা অর্ধেক, অর্থাৎ ৪টি।'],
+['টিউমার ও ক্যান্সার সম্পর্কে কোন কথাটি ঠিক?',['সব টিউমারই ক্যান্সার','প্রাণঘাতী টিউমারকে ক্যান্সার বলে','ক্যান্সার কোষে বিভাজন হয় না','টিউমার হয় মিয়োসিসের ভুলে'],1,'অনিয়ন্ত্রিত মাইটোসিসে টিউমার হয়; তার মধ্যে প্রাণঘাতীগুলোই ক্যান্সার।'],
+['মিয়োসিস-১-এর অ্যানাফেজে কী আলাদা হয়?',['একই ক্রোমোজোমের দুই ক্রোমাটিড','জোড়ার দুটি ক্রোমোজোম','কোষপ্রাচীর','দুটি নিউক্লিওলাস'],1,'মিয়োসিস-১-এ জোড়ার ক্রোমোজোম দুটি আলাদা হয়। ক্রোমাটিড আলাদা হয় মিয়োসিস-২-এ।']]);
+boot();
+</script></body></html>

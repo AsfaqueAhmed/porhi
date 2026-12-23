@@ -1,875 +1,642 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আদর্শ ফুল ব্যবচ্ছেদ ও দ্বিনিষেক ভার্চুয়াল ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #eff6ff;
-      --pori-blue-border: #bfdbfe;
-      --pori-blue-ink: #1e40af;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .head h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pori-accent-ink);
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .head p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--pori-muted);
-    }
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ফুল, নিষেক ও প্রজনন ল্যাব</title>
+<style>*{box-sizing:border-box;margin:0}
+:root{--t:#0f766e;--td:#115e59;--tl:#ccfbf1;--ink:#17312e;--mut:#4b635f;--line:#cfe3df;--bg:#f3faf8}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hind Siliguri","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:10px 12px 40px}
+h1{font-size:18px;line-height:1.35;color:var(--td);margin:2px 0 8px}
+h2{font-size:17px;line-height:1.4;color:var(--td)}
+h3{font-size:15px;color:var(--td);margin-bottom:4px}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tabs button{min-height:42px;padding:4px 2px;font-size:13.5px;font-weight:600;line-height:1.2;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--td)}
+.tabs button[aria-selected=true]{background:var(--t);border-color:var(--t);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.fig svg{display:block;width:100%;height:auto;max-height:560px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fig text{font-family:inherit}
+.cap{padding:8px 12px 10px;border-top:1px solid var(--line);min-height:62px}
+.cap b{color:var(--td)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--t);color:#fff}
+.btn[aria-pressed=true]{background:var(--tl);border-width:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.grow{flex:1 1 0;min-width:0}
+.seg{display:flex;border:1px solid var(--t);border-radius:10px;overflow:hidden}
+.seg button{flex:1 1 0;min-width:0;min-height:42px;padding:4px 6px;border:0;border-right:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14px;line-height:1.25}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend button{min-height:40px;padding:4px 11px 4px 6px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;display:flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--td);color:#fff;display:grid;place-items:center;flex:none}
+.legend button[aria-pressed=true]{background:var(--tl);border-color:var(--t)}
+.info{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--tl);min-height:44px}
+label.sl{display:block;margin-top:10px;font-weight:600}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--t);display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.opts button{min-height:44px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font-size:14.5px;line-height:1.4}
+.opts.one{grid-template-columns:1fr}
+.opts button.ok{background:#dcfce7;border-color:#15803d}
+.opts button.no{background:#fee2e2;border-color:#b91c1c}
+.opts button:disabled{color:var(--ink);cursor:default}
+.fb{margin-top:8px;padding:9px 12px;border-radius:10px;background:#f0fdf4;border-left:4px solid #15803d}
+.fb.no{background:#fef2f2;border-left-color:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:7px 6px;text-align:center;font-size:13px;line-height:1.35}
+.stats b{display:block;font-size:18px;color:var(--td);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{background:var(--bg);color:var(--td)}
+.mk{cursor:pointer}
+[data-p]{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(min-width:620px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}h1{font-size:21px}}
+.view{display:none}.view.on{display:block}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:8px}.ctl input{flex:1}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.tag{display:inline-block;padding:1px 8px;border-radius:9px;background:var(--tl);color:var(--td);font-size:13px;font-weight:700}
+.note{font-size:13.5px;color:var(--mut)}
+[data-p]{-webkit-tap-highlight-color:transparent}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg><main>
+<h1>ফুল, নিষেক ও প্রজনন ল্যাব</h1>
+<nav class="tabs" role="tablist" aria-label="ল্যাবের অংশ">
+<button type="button" role="tab" data-lab-tab="repro">অযৌন ও যৌন</button>
+<button type="button" role="tab" data-lab-tab="flower">ফুলের গঠন</button>
+<button type="button" role="tab" data-lab-tab="pollination">পরাগায়ন</button>
+<button type="button" role="tab" data-lab-tab="fertilization">নিষেক</button>
+<button type="button" role="tab" data-lab-tab="embryo">মানব ভ্রূণ</button>
+<button type="button" role="tab" data-lab-tab="health">HIV ও স্বাস্থ্য</button>
+<button type="button" role="tab" data-lab-tab="quiz">যাচাই</button>
+</nav>
 
-    /* Standardized Pedagogical Boxes (Intro & Explainer) */
-    .intro-box {
-      background: #eff6ff !important;
-      border-left: 4px solid #3b82f6 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.88rem !important;
-      color: #1e3a8a !important;
-      line-height: 1.6 !important;
-      margin-bottom: 16px !important;
-    }
-    .intro-box strong {
-      color: #172554 !important;
-    }
-    .insight-box, .explainer-box {
-      background: #f0fdfa !important;
-      border-left: 4px solid #0d9488 !important;
-      padding: 12px 16px !important;
-      border-radius: 0 12px 12px 0 !important;
-      font-size: 0.88rem !important;
-      color: #134e4a !important;
-      line-height: 1.6 !important;
-      margin-top: 18px !important;
-    }
-    .insight-box strong, .explainer-box strong {
-      color: #042f2e !important;
-    }
+<section class="panel" id="tab-repro">
+<div class="seg" id="rp-seg"><button type="button" data-v="a" aria-pressed="true">অযৌন (একটি জনক)</button><button type="button" data-v="s" aria-pressed="false">যৌন (দুটি জনক)</button></div>
+<div class="fig"><svg id="rp-svg" viewBox="0 0 360 372" role="img" aria-label="জনক উদ্ভিদ ও তার বংশধর"></svg><div class="cap" id="rp-cap" aria-live="polite"></div></div>
+<div class="row"><button type="button" class="btn p grow" id="rp-new">নতুন প্রজন্ম</button><button type="button" class="btn grow" id="rp-dis">রোগ আক্রমণ করুক</button></div>
+<div class="card" id="rp-pred"></div>
+<div class="card"><h3>মূল কথা</h3><table><tr><th>বিষয়</th><th>অযৌন</th><th>যৌন</th></tr><tr><td>জননকোষ</td><td>লাগে না</td><td>শুক্রাণু ও ডিম্বাণুর মিলন লাগে</td></tr><tr><td>গতি ও সংখ্যা</td><td>দ্রুত, অনেক</td><td>তুলনায় ধীর</td></tr><tr><td>বংশধর</td><td>প্রায় হুবহু জনকের মতো</td><td>বৈচিত্র্যময়</td></tr></table></div>
+</section>
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: var(--pori-surface);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--pori-muted);
-      transition: all 0.2s;
-    }
-    .tab-btn:hover {
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-    }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-
-    .viewport-card {
-      background: #fafbfc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    .svg-container {
-      width: 100%;
-      max-width: 540px;
-      height: 380px;
-      cursor: pointer;
-    }
-    .svg-container svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.03));
-    }
-    .flower-part {
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-    .flower-part:hover {
-      filter: brightness(1.15) drop-shadow(0 0 6px rgba(15, 118, 110, 0.6));
-    }
-    .flower-part.active {
-      stroke: #0f766e !important;
-      stroke-width: 3.5px !important;
-      filter: drop-shadow(0 0 8px rgba(15, 118, 110, 0.8));
-    }
-
-    .inspector-card {
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .inspector-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--pori-heading);
-      margin: 0 0 4px;
-    }
-    .inspector-en {
-      font-size: 12px;
-      color: var(--pori-muted);
-      margin-bottom: 10px;
-      display: block;
-    }
-    .prop-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-right: 4px;
-      margin-bottom: 8px;
-    }
-    .prop-essential {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-    .prop-accessory {
-      background: #eff6ff;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
-    }
-    .inspector-desc {
-      font-size: 13.5px;
-      color: #334155;
-      line-height: 1.6;
-      margin: 8px 0;
-    }
-
-    /* Simulation Controls */
-    .controls-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      width: 100%;
-      flex-wrap: wrap;
-    }
-    .ctrl-btn {
-      flex: 1;
-      padding: 8px 12px;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border);
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--pori-ink);
-      transition: all 0.2s;
-    }
-    .ctrl-btn:hover {
-      background: var(--pori-accent-soft);
-      border-color: var(--pori-accent);
-      color: var(--pori-accent-ink);
-    }
-    .ctrl-btn.primary {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-    .ctrl-btn.primary:hover {
-      background: #115e59;
-    }
-
-    .meter-box {
-      background: #f8fafc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 12px;
-      text-align: center;
-    }
-    .meter-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pori-muted);
-      text-transform: uppercase;
-    }
-    .meter-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--pori-accent-ink);
-      margin: 4px 0;
-    }
-
-    /* Transformation quiz table */
-    .transform-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .trans-card {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    }
-    .trans-pre {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--pori-muted);
-    }
-    .trans-arrow {
-      font-size: 18px;
-      color: var(--pori-accent);
-      margin: 4px 0;
-    }
-    .trans-post {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f766e;
-    }
-  </style>
-</head>
-<body>
-
-<div class="app">
-  <div class="head">
-    <div>
-      <h1>🌸 সপুষ্পক উদ্ভিদের প্রজনন ও দ্বিনিষেক ল্যাব <span class="badge">SSC Biology Ch 11</span></h1>
-      <p>একটি আদর্শ ফুলের পাঁচটি স্তবক পর্যবেক্ষণ, পরাগনালিকার বৃদ্ধি, আবৃতবীজী উদ্ভিদের দ্বিনিষেক ও বীজ-ফল রূপান্তর সিমুলেশন।</p>
-    </div>
-  </div>
-
-  <!-- Standardized Intro Box -->
-  <div class="intro-box">
-    <strong>🔬 ভার্চুয়াল ল্যাব পরিচিতি:</strong> উদ্ভিদের প্রজনন হলো পৃথিবীর সামগ্রিক খাদ্যশৃঙ্খল ও জীববৈচিত্র্য রক্ষার চালিকাশক্তি। এই সিমুলেটরে তোমরা একটি আদর্শ সপুষ্পক ফুলের স্তবকগুলো পৃথকভাবে ব্যবচ্ছেদ করতে পারবে, পরাগরেণু থেকে পরাগনালিকার গর্ভদণ্ডে বৃদ্ধি দেখতে পারবে, ৮ নিউক্লিয়াসবিশিষ্ট ভ্রূণথলিতে দ্বিনিষেক (জাইগোট ও ট্রিপ্লয়েড শস্য গঠন) পরিচালনা করতে পারবে এবং ফল-বীজের রূপান্তর সরাসরি যাচাই করতে পারবে।
-  </div>
-
-  <!-- Tab Navigation -->
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('anatomy')">১. ফুলের ব্যবচ্ছেদ এক্সপ্লোরার</button>
-    <button class="tab-btn" onclick="switchTab('germination')">২. পরাগনালিকা বৃদ্ধি অ্যানিমেশন</button>
-    <button class="tab-btn" onclick="switchTab('fertilization')">৩. দ্বিনিষেক ও ত্রিমিলন সিমুলেটর</button>
-    <button class="tab-btn" onclick="switchTab('transformation')">৪. ফল ও বীজ রূপান্তর ম্যাপিং</button>
-  </div>
-
-  <!-- TAB 1: FLOWER ANATOMY -->
-  <div id="tab-anatomy" class="tab-panel active">
-    <div class="main-grid">
-      <div class="viewport-card">
-        <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="font-size:12px;font-weight:700;color:var(--pori-muted);">ইন্টারেক্টিভ ফুলের চিত্র (অংশে ক্লিক করো)</span>
-          <div style="display:flex;gap:4px;">
-            <button class="ctrl-btn" onclick="filterWhorls('all')" style="padding:4px 8px;font-size:11px;">সব অংশ</button>
-            <button class="ctrl-btn" onclick="filterWhorls('accessory')" style="padding:4px 8px;font-size:11px;">সাহায্যকারী</button>
-            <button class="ctrl-btn" onclick="filterWhorls('essential')" style="padding:4px 8px;font-size:11px;">অত্যাবশ্যকীয়</button>
-          </div>
-        </div>
-
-        <div class="svg-container">
-          <svg viewBox="0 0 500 400" id="flower-svg">
-            <!-- Background Stalk & Thalamus -->
-            <path id="part-pedicel" class="flower-part" d="M245,390 L245,330 Q245,310 235,300 L265,300 Q255,310 255,390 Z" fill="#4ade80" stroke="#16a34a" stroke-width="2" onclick="selectPart('pedicel')" />
-            <ellipse id="part-thalamus" class="flower-part" cx="250" cy="300" rx="36" ry="16" fill="#86efac" stroke="#16a34a" stroke-width="2" onclick="selectPart('thalamus')" />
-
-            <!-- Calyx / Sepals -->
-            <path id="part-calyx" class="flower-part" d="M214,300 C160,290 140,250 130,220 C155,250 190,285 220,295 Z M286,300 C340,290 360,250 370,220 C345,250 310,285 280,295 Z" fill="#22c55e" stroke="#15803d" stroke-width="2" onclick="selectPart('calyx')" />
-
-            <!-- Corolla / Petals -->
-            <path id="part-corolla" class="flower-part" d="M220,290 C120,270 50,150 70,80 C130,70 180,180 230,260 Z M280,290 C380,270 450,150 430,80 C370,70 320,180 270,260 Z M230,260 C200,120 180,40 250,30 C320,40 300,120 270,260 Z" fill="#f43f5e" opacity="0.88" stroke="#be123c" stroke-width="2" onclick="selectPart('corolla')" />
-
-            <!-- Stamens (Androecium) -->
-            <!-- Left Stamen -->
-            <path id="part-stamen-l" class="flower-part" d="M236,285 Q180,210 170,120" fill="none" stroke="#eab308" stroke-width="3" onclick="selectPart('stamen')" />
-            <ellipse cx="168" cy="115" rx="10" ry="6" fill="#ca8a04" stroke="#854d0e" stroke-width="1.5" onclick="selectPart('stamen')" />
-            <!-- Right Stamen -->
-            <path id="part-stamen-r" class="flower-part" d="M264,285 Q320,210 330,120" fill="none" stroke="#eab308" stroke-width="3" onclick="selectPart('stamen')" />
-            <ellipse cx="332" cy="115" rx="10" ry="6" fill="#ca8a04" stroke="#854d0e" stroke-width="1.5" onclick="selectPart('stamen')" />
-
-            <!-- Carpel / Gynoecium (Center) -->
-            <!-- Ovary -->
-            <ellipse id="part-ovary" class="flower-part" cx="250" cy="270" rx="26" ry="22" fill="#a7f3d0" stroke="#059669" stroke-width="2" onclick="selectPart('carpel')" />
-            <!-- Style -->
-            <line id="part-style" class="flower-part" x1="250" y1="248" x2="250" y2="105" stroke="#10b981" stroke-width="5" onclick="selectPart('carpel')" />
-            <!-- Stigma -->
-            <ellipse id="part-stigma" class="flower-part" cx="250" cy="100" rx="14" ry="7" fill="#047857" stroke="#064e3b" stroke-width="2" onclick="selectPart('carpel')" />
-
-            <!-- Ovules inside Ovary (cutaway) -->
-            <circle cx="243" cy="270" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" onclick="selectPart('ovule')" />
-            <circle cx="257" cy="270" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1" onclick="selectPart('ovule')" />
-          </svg>
-        </div>
-        <div style="font-size:11.5px;color:var(--pori-muted);margin-top:6px;">টিপস: যেকোনো অংশে ক্লিক করে তার কাজ ও বৈজ্ঞানিক বিবরণ জানো।</div>
-      </div>
-
-      <div class="inspector-card">
-        <div>
-          <span id="part-tag" class="prop-pill prop-essential">অত্যাবশ্যকীয় স্তবক</span>
-          <h2 id="part-title" class="inspector-title">স্ত্রীস্তবক (গর্ভপত্র)</h2>
-          <span id="part-en" class="inspector-en">Gynoecium / Carpel</span>
-          <div id="part-desc" class="inspector-desc">
-            ফুলের কেন্দ্রস্থলে অবস্থিত সবচেয়ে গুরুত্বপূর্ণ স্তবক। এটি তিনটি অংশে বিভক্ত: নিচের স্ফীত গর্ভাশয় (Ovary), মাঝের সরু গর্ভদণ্ড (Style) এবং শীর্ষের আঠালো গর্ভমুণ্ড (Stigma)। এর গর্ভাশয়ে ডিম্বক সংরক্ষিত থাকে।
-          </div>
-          <div style="background:#f8fafc;border-left:3px solid var(--pori-accent);padding:8px 12px;border-radius:4px;font-size:12.5px;color:#334155;margin-top:10px;">
-            <strong>নিষেকের পর রূপান্তর:</strong> <span id="part-dest">গর্ভাশয় ফলে পরিণত হয় এবং এর ভেতরের ডিম্বকগুলো বীজে রূপান্তরিত হয়।</span>
-          </div>
-        </div>
-
-        <div class="meter-box">
-          <div class="meter-label">ফুলের মোট স্তবক সংখ্যা</div>
-          <div class="meter-val">৫টি প্রধান অংশ</div>
-          <div style="font-size:11px;color:var(--pori-muted);">পুষ্পাক্ষ, বৃতি, দলমণ্ডল, পুংস্তবক, স্ত্রীস্তবক</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 2: POLLEN GERMINATION -->
-  <div id="tab-germination" class="tab-panel">
-    <div class="main-grid">
-      <div class="viewport-card">
-        <canvas id="germinationCanvas" width="500" height="380" style="width:100%;max-width:500px;background:#fff;border-radius:10px;border:1px solid #e2e8f0;"></canvas>
-        <div class="controls-row">
-          <button class="ctrl-btn primary" id="playBtn" onclick="toggleGermination()">▶ অ্যানিমেশন শুরু করো</button>
-          <button class="ctrl-btn" onclick="resetGermination()">⟲ রিসেট</button>
-        </div>
-      </div>
-
-      <div class="inspector-card">
-        <div>
-          <h2 class="inspector-title">পরাগনালিকার বৃদ্ধি প্রক্রিয়া</h2>
-          <span class="inspector-en">Pollen Germination & Pollen Tube Growth</span>
-          <p class="inspector-desc">
-            পরাগায়নের পর হ্যাপ্লয়েড পরাগরেণু গর্ভমুণ্ডের মিষ্টি রস শোষণ করে স্ফীত হয়। এর ভেতরের অন্তঃত্বক বা ইনটাইন জননছিদ্র ভেদ করে নালিকা আকারে বাইরে বের হয়—একে <b>পরাগনালিকা (Pollen tube)</b> বলে।
-          </p>
-          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:#475569;line-height:1.6;">
-            <li>সামনে থাকে <b>নালিকা নিউক্লিয়াস</b> যা নালির পথপ্রদর্শক।</li>
-            <li>পেছনে থাকে <b>জনন নিউক্লিয়াস</b>, যা মাইটোসিস বিভাজনে <b>২টি পুং গ্যামেট বা শুক্রাণু</b> তৈরি করে।</li>
-            <li>পরাগনালিকা গর্ভদণ্ড ভেদ করে ডিম্বকরন্ধ্র (Micropyle) দিয়ে ভ্রূণথলিতে প্রবেশ করে।</li>
-          </ul>
-        </div>
-        <div class="meter-box">
-          <div class="meter-label">নালিকার দৈর্ঘ্য বৃদ্ধি</div>
-          <div class="meter-val" id="tubeLengthVal">০% সম্পন্ন</div>
-          <div style="font-size:11px;color:var(--pori-muted);">গর্ভমুণ্ড থেকে ডিম্বকরন্ধ্র অভিমুখে যাত্রা</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: DOUBLE FERTILIZATION -->
-  <div id="tab-fertilization" class="tab-panel">
-    <div class="main-grid">
-      <div class="viewport-card">
-        <canvas id="fertCanvas" width="500" height="380" style="width:100%;max-width:500px;background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;"></canvas>
-        <div class="controls-row">
-          <button class="ctrl-btn primary" onclick="runFertStep(1)">১. পুং গ্যামেট ১ ⟶ ডিম্বাণু (Syngamy)</button>
-          <button class="ctrl-btn" onclick="runFertStep(2)">২. পুং গ্যামেট ২ ⟶ গৌণ নিউক্লিয়াস (Triple Fusion)</button>
-          <button class="ctrl-btn" onclick="resetFert()">⟲ রিসেট</button>
-        </div>
-      </div>
-
-      <div class="inspector-card">
-        <div>
-          <h2 class="inspector-title">দ্বিনিষেক ও ত্রিমিলন</h2>
-          <span class="inspector-en">Double Fertilization & Triple Fusion</span>
-          <p class="inspector-desc">
-            আবৃতবীজী (Angiosperm) উদ্ভিদের একটি অনন্য বৈশিষ্ট্য হলো একই সাথে দুটি পুং জননকোষের পৃথক মিলন:
-          </p>
-          <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px;border-radius:8px;font-size:13px;color:#064e3b;margin:8px 0;">
-            <b>(১) প্রকৃত নিষেক:</b> পুং গ্যামেট (n) + ডিম্বাণু (n) = <b>জাইগোট (2n)</b> ⟶ ভ্রূণ।<br><br>
-            <b>(২) ত্রিমিলন:</b> অপর পুং গ্যামেট (n) + গৌণ নিউক্লিয়াস (2n) = <b>ট্রিপ্লয়েড শস্য (3n Endosperm)</b>।
-          </div>
-        </div>
-
-        <div class="meter-box">
-          <div class="meter-label">বর্তমান ক্রোমোজোম অবস্থা</div>
-          <div class="meter-val" id="fertStateVal">হ্যাপ্লয়েড গ্যামেট (n)</div>
-          <div style="font-size:11.5px;color:var(--pori-muted);" id="fertStateDesc">বোতাম চেপে ১ম ও ২য় নিষেক পরিচালনা করো</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 4: TRANSFORMATION -->
-  <div id="tab-transformation" class="tab-panel">
-    <div style="margin-bottom:12px;">
-      <h3 style="margin:0 0 6px;color:#0f766e;">নিষেকের পর ফুলের বিভিন্ন অংশের চূড়ান্ত রূপান্তর</h3>
-      <p style="margin:0;font-size:13.5px;color:#64748b;">নিষেক সম্পন্ন হওয়ার সাথে সাথে পুষ্পাক্ষ বাদে ফুলের অধিকাংশ স্তবক ঝরে পড়ে এবং গর্ভাশয় ও ডিম্বক অভাবনীয় রূপান্তর ঘটায়:</p>
-    </div>
-
-    <div class="transform-grid">
-      <div class="trans-card">
-        <div class="trans-pre">গর্ভাশয় (Ovary)</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">ফল (Fruit)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">গর্ভাশয় প্রাচীর</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">ফলত্বক (Pericarp)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">ডিম্বক (Ovule)</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">বীজ (Seed)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">ডিম্বকত্বক (Integuments)</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">বীজত্বক (Testa & Tegmen)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">ডিম্বাণু (Egg / Ovum)</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">ভ্রূণ (Embryo)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">গৌণ নিউক্লিয়াস (2n)</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">শস্য কলা (3n Endosperm)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">ডিম্বকরন্ধ্র (Micropyle)</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">বীজরন্ধ্র (Pore)</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-pre">সহকারী ও প্রতিপাদ কোষ</div>
-        <div class="trans-arrow">↓</div>
-        <div class="trans-post">নষ্ট / অবলুপ্ত হয়</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Standardized Explainer Box -->
-  <div class="explainer-box">
-    <strong>💡 শিক্ষামূলক অন্তর্দৃষ্টি (Pedagogical Insight):</strong> প্রকৃতিতে সপুষ্পক উদ্ভিদের এই দ্বিনিষেক প্রক্রিয়াটি অত্যন্ত সুনির্দিষ্ট ও স্বয়ংসম্পূর্ণ। পুং গ্যামেট ও ডিম্বাণুর মিলনে গঠিত ২n জাইগোট পরবর্তীতে অঙ্কুরিত হয়ে নতুন চারা তৈরি করে, আর ত্রিমিলনের ফলে সৃষ্ট ৩n শস্য ভ্রূণটির পুষ্টির সংস্থান নিশ্চিত করে। চাল, গম, ভুট্টার খাদ্য সঞ্চয়ই মূলত এই ট্রিপ্লয়েড শস্য কলা!
-  </div>
-
+<section class="panel" id="tab-flower">
+<div class="seg" id="fl-seg"><button type="button" data-v="whole" aria-pressed="true">ফুলের লম্বচ্ছেদ</button><button type="button" data-v="anther" aria-pressed="false">পরাগধানীর ছেদ</button><button type="button" data-v="ovule" aria-pressed="false">ডিম্বকের ছেদ</button></div>
+<div class="view on" data-view="fl-whole">
+<div class="fig"><svg id="fl-svg" viewBox="0 0 360 400" role="img" aria-label="একটি ফুলের লম্বচ্ছেদ"></svg><div class="cap" id="fl-info" aria-live="polite"></div></div>
+<div class="legend" id="fl-leg"></div>
+<div class="card"><h3>স্তবক সরিয়ে দেখো</h3><p>ফুলটি থেকে স্তবক খুলে নাও। কোন স্তবক গেলে ফুলটি কী নামে পরিচিত হয়?</p><div class="row" id="fl-wh"></div><div class="info" id="fl-type" aria-live="polite"></div></div>
 </div>
+<div class="view" data-view="fl-anther"><div class="fig"><svg id="an-svg" viewBox="0 0 360 340" role="img" aria-label="পরাগধানীর প্রস্থচ্ছেদ"></svg><div class="cap" id="an-info" aria-live="polite"></div></div><div class="legend" id="an-leg"></div></div>
+<div class="view" data-view="fl-ovule"><div class="fig"><svg id="ov-svg" viewBox="0 0 360 400" role="img" aria-label="ডিম্বকের লম্বচ্ছেদ"></svg><div class="cap" id="ov-info" aria-live="polite"></div></div><div class="legend" id="ov-leg"></div></div>
+</section>
 
-<script>
-  /* TAB SWITCHER */
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    
-    event.target.classList.add('active');
-    document.getElementById('tab-' + tabId).classList.add('active');
+<section class="panel" id="tab-pollination">
+<div class="seg" id="po-seg"><button type="button" data-v="insect" aria-pressed="true">পতঙ্গ</button><button type="button" data-v="wind" aria-pressed="false">বায়ু</button><button type="button" data-v="water" aria-pressed="false">পানি</button><button type="button" data-v="animal" aria-pressed="false">প্রাণী</button></div>
+<div class="fig"><svg id="po-svg" viewBox="0 0 360 340" role="img" aria-label="পরাগায়নের দৃশ্য"></svg><div class="cap" id="po-info" aria-live="polite"></div></div>
+<div id="po-ctl"></div>
+<div class="legend" id="po-leg"></div>
+<div class="card"><h3>স্ব নাকি পর?</h3><p>মৌমাছিটি পরাগ নিয়ে কোথায় যাবে বেছে নাও।</p><div class="opts one" id="po-to"><button type="button" data-v="0">একই ফুলের গর্ভমুণ্ডে</button><button type="button" data-v="1">একই গাছের অন্য ফুলে</button><button type="button" data-v="2">একই প্রজাতির অন্য গাছের ফুলে</button></div><div class="info" id="po-type" aria-live="polite">একটি পথ বেছে নাও।</div></div>
+<div class="card" id="po-pred"></div>
+</section>
 
-    if (tabId === 'germination' && !germinationTimer) {
-      drawGermination();
-    } else if (tabId === 'fertilization') {
-      drawFert();
-    }
-  }
+<section class="panel" id="tab-fertilization">
+<div class="seg" id="fe-seg"><button type="button" data-v="main" aria-pressed="true">দ্বিনিষেক</button><button type="button" data-v="sac" aria-pressed="false">ভ্রূণথলি তৈরি</button><button type="button" data-v="fruit" aria-pressed="false">ফল ও বীজ</button></div>
+<div class="view on" data-view="fe-main"><div class="fig"><svg id="fe-svg" viewBox="0 0 360 410" role="img" aria-label="পরাগনালি ও দ্বিনিষেক"></svg><div class="cap" id="fe-cap" aria-live="polite"></div></div><div class="row" id="fe-ctl"></div><div class="legend" id="fe-leg"></div><div class="info" id="fe-info"></div><div class="card" id="fe-pred"></div></div>
+<div class="view" data-view="fe-sac"><div class="fig"><svg id="sa-svg" viewBox="0 0 360 380" role="img" aria-label="ভ্রূণথলি তৈরির ধাপ"></svg><div class="cap" id="sa-cap" aria-live="polite"></div></div><div class="row" id="sa-ctl"></div><div class="legend" id="sa-leg"></div><div class="info" id="sa-info"></div></div>
+<div class="view" data-view="fe-fruit"><div class="fig"><svg id="fr-svg" viewBox="0 0 360 380" role="img" aria-label="ফুল থেকে ফল"></svg><div class="cap" id="fr-cap" aria-live="polite"></div></div><div class="row" id="fr-ctl"></div><div class="legend" id="fr-leg"></div><div class="info" id="fr-info"></div>
+<div class="card"><table><tr><th>নিষেকের আগে</th><th>নিষেকের পরে</th></tr><tr><td>গর্ভাশয়</td><td>ফল</td></tr><tr><td>ডিম্বক</td><td>বীজ</td></tr><tr><td>ডিম্বকের ত্বক</td><td>বীজত্বক</td></tr><tr><td>ডিম্বাণু (n)</td><td>জাইগোট (2n), পরে ভ্রূণ</td></tr><tr><td>গৌণ নিউক্লিয়াস (2n)</td><td>সস্য (3n)</td></tr></table></div></div>
+</section>
 
-  /* FLOWER ANATOMY DATA */
-  const flowerPartsData = {
-    thalamus: {
-      title: "পুষ্পাক্ষ (Thalamus)",
-      en: "Receptacle / Thalamus",
-      type: "সাহায্যকারী স্তবক",
-      typeClass: "prop-accessory",
-      desc: "ফুলের বোঁটার শীর্ষে অবস্থিত স্ফীত অক্ষ যার ওপর ফুলের চারটি স্তবক সুসজ্জিত থাকে।",
-      dest: "সাধারণত ফলের নিচে শুকিয়ে থাকে (তবে চালতা ও আপেলে এটি রসালো ফলে পরিণত হয়)।"
-    },
-    calyx: {
-      title: "বৃতি (Calyx)",
-      en: "Sepals / Calyx",
-      type: "সাহায্যকারী স্তবক",
-      typeClass: "prop-accessory",
-      desc: "ফুলের সবচেয়ে বাইরের স্তবক। এর প্রতিটি অংশকে বৃত্যংশ (Sepal) বলে। কুঁড়ি অবস্থায় ফুলের ভেতরের অংশকে রোদ-বৃষ্টি ও কীট থেকে রক্ষা করে এবং সবুজ হওয়ায় খাদ্য তৈরি করে।",
-      dest: "অধিকাংশ ফুলে ঝরে পড়ে (বেগুন ও মরিচে চিরস্থায়ী থাকে)।"
-    },
-    corolla: {
-      title: "দলমণ্ডল বা পাপড়ি (Corolla)",
-      en: "Petals / Corolla",
-      type: "সাহায্যকারী স্তবক",
-      typeClass: "prop-accessory",
-      desc: "ফুলের দ্বিতীয় স্তবক। এর প্রতিটি খণ্ডকে পাপড়ি (Petal) বলে। উজ্জ্বল রঙের কারণে পতঙ্গ ও প্রাণীকে পরাগায়নের জন্য আকৃষ্ট করে এবং ভেতরের স্তবক রক্ষা করে।",
-      dest: "নিষেকের পর শুকিয়ে ঝরে পড়ে।"
-    },
-    stamen: {
-      title: "পুংস্তবক (পুংকেশর)",
-      en: "Androecium / Stamen",
-      type: "অত্যাবশ্যকীয় স্তবক",
-      typeClass: "prop-essential",
-      desc: "ফুলের তৃতীয় ও প্রথম প্রজনন স্তবক। প্রতিটি পুংকেশরে পুংদণ্ড ও শীর্ষে পরাগধানী থাকে। পরাগধানীর ভেতর হ্যাপ্লয়েড পরাগরেণু তৈরি হয়।",
-      dest: "পরাগায়ন শেষ হলে এটি ঝরে যায়।"
-    },
-    carpel: {
-      title: "স্ত্রীস্তবক (গর্ভপত্র)",
-      en: "Gynoecium / Carpel",
-      type: "অত্যাবশ্যকীয় স্তবক",
-      typeClass: "prop-essential",
-      desc: "ফুলের কেন্দ্রীয় অত্যাবশ্যকীয় স্তবক। নিচে স্ফীত গর্ভাশয় (Ovary), মাঝে সরু গর্ভদণ্ড (Style) এবং শীর্ষে আঠালো গর্ভমুণ্ড (Stigma) থাকে।",
-      dest: "গর্ভাশয় সম্পূর্ণ ফলে এবং গর্ভমুণ্ড-গর্ভদণ্ড শুকিয়ে পড়ে যায়।"
-    },
-    ovule: {
-      title: "ডিম্বক (Ovule)",
-      en: "Ovule inside Ovary",
-      type: "অত্যাবশ্যকীয় প্রজনন অংশ",
-      typeClass: "prop-essential",
-      desc: "গর্ভাশয়ের ভেতরে অবস্থিত ডিম্বকটি স্ত্রী গ্যামেটোফাইট বা ৮ নিউক্লিয়াসবিশিষ্ট ভ্রূণথলি ধারণ করে। এর ভেতরে প্রধান ডিম্বাণু অবস্থান করে।",
-      dest: "নিষেকের পর সম্পূর্ণ ডিম্বকটি 'বীজে' রূপান্তরিত হয়।"
-    },
-    pedicel: {
-      title: "পুষ্পবৃন্ত (Pedicel)",
-      en: "Flower Stalk",
-      type: "সংযুক্তকারী অংশ",
-      typeClass: "prop-accessory",
-      desc: "ফুলের বোঁটা যা ফুলকে কাণ্ড বা শাখার সাথে ধরে রাখে।",
-      dest: "ফলের বোঁটায় রূপান্তরিত হয়।"
-    }
-  };
+<section class="panel" id="tab-embryo">
+<div class="seg" id="em-seg"><button type="button" data-v="stage" aria-pressed="true">ভ্রূণের বৃদ্ধি</button><button type="button" data-v="plac" aria-pressed="false">অমরা</button><button type="button" data-v="horm" aria-pressed="false">হরমোন</button></div>
+<div class="view on" data-view="em-stage"><div class="fig"><svg id="em-svg" viewBox="0 0 360 340" role="img" aria-label="ভ্রূণের বৃদ্ধির ধাপ"></svg><div class="cap" id="em-cap" aria-live="polite"></div></div><div class="row" id="em-ctl"></div><div class="legend" id="em-leg"></div><div class="info" id="em-info"></div></div>
+<div class="view" data-view="em-plac"><div class="fig"><svg id="pl-svg" viewBox="0 0 360 350" role="img" aria-label="অমরায় পদার্থ বিনিময়"></svg><div class="cap" id="pl-cap" aria-live="polite"></div></div><div id="pl-ctl"></div>
+<div class="card"><h3>কোনটি অমরা পার হয়?</h3><p>আগে মনে মনে অনুমান করো, তারপর চাপ দিয়ে দেখো।</p><div class="opts" id="pl-opt"></div></div><div class="legend" id="pl-leg"></div><div class="info" id="pl-info"></div></div>
+<div class="view" data-view="em-horm"><div class="fig"><svg id="ho-svg" viewBox="0 0 360 390" role="img" aria-label="প্রজননে ভূমিকা রাখা গ্রন্থি"></svg><div class="cap" id="ho-info" aria-live="polite"></div></div><div class="legend" id="ho-leg"></div></div>
+</section>
 
-  function selectPart(partId) {
-    document.querySelectorAll('.flower-part').forEach(p => p.classList.remove('active'));
-    const el = document.getElementById('part-' + partId);
-    if (el) el.classList.add('active');
+<section class="panel" id="tab-health">
+<div class="seg" id="he-seg"><button type="button" data-v="virus" aria-pressed="true">HIV-এর গঠন</button><button type="button" data-v="route" aria-pressed="false">ছড়ায়, না ছড়ায় না</button><button type="button" data-v="pub" aria-pressed="false">বয়ঃসন্ধি</button></div>
+<div class="view on" data-view="he-virus"><div class="fig"><svg id="hi-svg" viewBox="0 0 360 350" role="img" aria-label="HIV ভাইরাসের গঠন"></svg><div class="cap" id="hi-info" aria-live="polite"></div></div><div class="legend" id="hi-leg"></div>
+<div class="card"><h3>রোগ প্রতিরোধ কীভাবে কমে</h3><p class="note">চিকিৎসা না হলে কী ঘটে, তার ধারণামূলক চিত্র।</p><div class="fig"><svg id="cd-svg" viewBox="0 0 360 170" role="img" aria-label="শ্বেত রক্তকোষ কমার চিত্র"></svg></div><div id="cd-ctl"></div><div class="info" id="cd-info" aria-live="polite"></div></div></div>
+<div class="view" data-view="he-route"><div class="card"><h3>HIV কি এভাবে ছড়ায়?</h3><div id="ro-box"></div></div></div>
+<div class="view" data-view="he-pub"><div class="card"><h3>তথ্য, নাকি ভুল ধারণা?</h3><div id="pu-box"></div></div></div>
+</section>
 
-    const data = flowerPartsData[partId];
-    if (!data) return;
+<section class="panel" id="tab-quiz"><h2>নিজেকে যাচাই করো</h2><div id="qz"></div></section>
 
-    document.getElementById('part-title').textContent = data.title;
-    document.getElementById('part-en').textContent = data.en;
-    document.getElementById('part-desc').textContent = data.desc;
-    document.getElementById('part-dest').textContent = data.dest;
+</main><script>const el=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const ramp=(v,a,b)=>clamp((v-a)/(b-a));
+const smooth=(v,a,b)=>{const t=ramp(v,a,b);return t*t*(3-2*t)};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const f1=n=>Math.round(n*10)/10;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+/* ট্যাব */
+const onShow={};let current='';
+function openTab(id){
+  const bs=[...document.querySelectorAll('[data-lab-tab]')];
+  if(!bs.some(b=>b.dataset.labTab===id))id=bs[0].dataset.labTab;
+  current=id;
+  bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
+  Object.values(players).forEach(p=>p.stop());
+  if(onShow[id])onShow[id]();
+}
+const players={};
+const fromHash=()=>openTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+function boot(){
+  document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{openTab(b.dataset.labTab);try{history.replaceState(null,'','#tab='+b.dataset.labTab)}catch(e){}}));
+  addEventListener('hashchange',fromHash);fromHash();
+}
+/* একবারের নড়াচড়া */
+function tween(ms,draw,done){
+  if(calm){draw(1);done&&done();return()=>{}}
+  let on=true,t0=null;
+  const step=t=>{if(!on)return;t0??=t;const k=clamp((t-t0)/ms);draw(ease(k));k<1?requestAnimationFrame(step):done&&done()};
+  requestAnimationFrame(step);return()=>{on=false};
+}
+/* ধাপে ধাপে চলা দৃশ্য */
+function stepper(key,o){
+  let at=o.start||0,playing=false,cancel=()=>{},timer;
+  const paint=(v,rest)=>o.draw(v,rest);
+  const ui=()=>o.ui(Math.round(at),playing);
+  function go(to,done){cancel();clearTimeout(timer);to=clamp(to,0,o.max);const a=at;
+    if(a===to){paint(at,true);ui();done&&done();return}
+    const n=Math.abs(to-a);
+    o.ui(to,playing);
+    cancel=tween(Math.min(n*(o.ms||1900),3600),k=>{at=lerp(a,to,k);paint(at,k===1)},()=>{at=to;ui();done&&done()});}
+  function next(){if(!playing)return;if(at>=o.max){playing=false;ui();return}go(Math.floor(at)+1,()=>{timer=setTimeout(next,calm?1800:1100)})}
+  const api={go:i=>{playing=false;go(i)},stop(){playing=false;cancel();clearTimeout(timer);at=Math.round(at);paint(at,true);ui()},
+    toggle(){if(playing){api.stop();return}if(at>=o.max)at=0;playing=true;ui();next()},redraw(){paint(at,Number.isInteger(at))},get at(){return Math.round(at)},get playing(){return playing}};
+  return players[key]=api;
+}
+/* চিহ্নিত ছবি: অংশে বা নম্বরে চাপলে নাম ও কাজ */
+function Figure(svgId,legId,infoId,names,hint){
+  const svg=el(svgId),leg=el(legId),info=el(infoId);let focus='',marks=[],again=()=>{};
+  const pick=id=>{focus=focus===id||!names[id]?'':id;again();show()};
+  function show(){info.innerHTML=focus?'<b>'+names[focus][0]+'</b>: '+names[focus][1]:hint}
+  svg.addEventListener('click',e=>{const m=e.target.closest('[data-mark]')||e.target.closest('[data-p]');if(m)pick(m.dataset.mark||m.dataset.p)});
+  leg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+  const F={
+    G:(id,s,op=1)=>s?`<g data-p="${id}" opacity="${f1((focus&&focus!==id?.18:1)*op*100)/100}">${s}</g>`:'',
+    bg:(s)=>`<g opacity="${focus?.4:1}">${s}</g>`,
+    set(body,ms,rest,redo){again=redo||again;marks=ms;
+      if(focus&&!ms.some(m=>m[0]===focus)){focus='';show()}
+      svg.innerHTML=body+(rest?lay(ms):'');
+      if(rest){leg.innerHTML=ms.map((m,i)=>`<button type="button" data-id="${m[0]}" aria-pressed="${focus===m[0]}"><i>${bn(i+1)}</i>${names[m[0]][0]}</button>`).join('')}},
+    clear(){focus='';show()},get focus(){return focus}};
+  function lay(ms){
+    const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;
+    const it=ms.map((m,i)=>({id:m[0],x:m[1],y:m[2],b:m[4],s:m[3]||(m[1]<W/2?'l':'r'),i}));
+    for(const s of 'lr'){const a=it.filter(m=>m.s===s).sort((p,q)=>(p.b??p.y)-(q.b??q.y));let y=-99;
+      a.forEach(m=>{m.by=Math.max(clamp(m.b??m.y,18,H-18),y+42);y=m.by});
+      let lim=H-18;for(let k=a.length-1;k>=0;k--){a[k].by=Math.min(a[k].by,lim);lim=a[k].by-42}}
+    return it.map(m=>{const bx=m.s==='l'?17:W-17,on=focus===m.id,dim=focus&&!on?.3:1;
+      return `<g class="mk" data-mark="${m.id}" opacity="${dim}"><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#24433f" stroke-width="1.2"/><circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="2.8" fill="#24433f" stroke="#fff"/><circle cx="${bx}" cy="${m.by}" r="12.5" fill="${on?'#f59e0b':'#115e59'}"/><text x="${bx}" y="${m.by+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${bn(m.i+1)}</text><circle cx="${bx}" cy="${m.by}" r="21" fill="transparent"/></g>`}).join('')}
+  show();return F;
+}
+/* অনুমান → কাজ → ফল */
+function predict(box,q,opts,good,why,after){
+  const b=el(box);b.innerHTML=`<h3>আগে অনুমান করো</h3><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div>`;
+  b.querySelector('.opts').onclick=e=>{const c=e.target.closest('button');if(!c||c.disabled)return;const i=+c.dataset.i;
+    b.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(j===good)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    b.lastElementChild.innerHTML=`<div class="fb ${i===good?'':'no'}"><b>${i===good?'ঠিক ধরেছ।':'আরেকবার ভাবো।'}</b> ${why}</div>`;after&&after(i===good)};
+}
+function quiz(box,qs){
+  const b=el(box);let done=0,right=0;
+  b.innerHTML=qs.map((q,n)=>`<div class="card"><p><b>${bn(n+1)}।</b> ${q[0]}</p><div class="opts one" data-n="${n}">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div></div>`).join('')+`<div class="card"><b id="${box}-s">উত্তর দিতে শুরু করো।</b><div class="row"><button type="button" class="btn" id="${box}-r">আবার শুরু</button></div></div>`;
+  b.onclick=e=>{const c=e.target.closest('.opts button');if(e.target.id===box+'-r'){quiz(box,qs);return}if(!c||c.disabled)return;
+    const w=c.parentElement,q=qs[+w.dataset.n],i=+c.dataset.i;done++;if(i===q[2])right++;
+    w.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    w.nextElementSibling.innerHTML=`<div class="fb ${i===q[2]?'':'no'}"><b>${i===q[2]?'সঠিক।':'ভুল হয়েছে।'}</b> ${q[3]}</div>`;
+    el(box+'-s').textContent=`${bn(done)}টির মধ্যে ${bn(right)}টি সঠিক`+(done===qs.length?(right===qs.length?'। চমৎকার!':'। ভুলগুলোর ব্যাখ্যা আবার পড়ো।'):'')};
+}
+function segs(id,fn){el(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+/* ---------- আঁকার সহায়ক ---------- */
+const q=f1;let uid=0;const gradKeys={};
+function grad(kind,...c){const k=kind+c.join();if(gradKeys[k])return gradKeys[k];const id='gr'+(++uid),n=c.length-1;
+  const st=c.map((x,i)=>`<stop offset="${q(i/n*100)}%" stop-color="${x}"/>`).join('');
+  el('defs').insertAdjacentHTML('beforeend',kind==='r'?`<radialGradient id="${id}" cx=".34" cy=".28" r=".85">${st}</radialGradient>`:`<linearGradient id="${id}" ${kind==='v'?'x1="0" y1="0" x2="0" y2="1"':kind==='h'?'x1="0" y1="0" x2="1" y2="0"':'x1="0" y1="0" x2="1" y2="1"'}>${st}</linearGradient>`);
+  return gradKeys[k]=`url(#${id})`}
+const R=(...c)=>grad('r',...c),V=(...c)=>grad('v',...c),H=(...c)=>grad('h',...c),D=(...c)=>grad('d',...c);
+function sm(p,closed){const n=p.length,g=i=>closed?p[(i+n)%n]:p[clamp(i,0,n-1)];let d='M'+q(p[0][0])+' '+q(p[0][1]);
+  for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);
+    d+=`C${q(b[0]+(c[0]-a[0])/6)} ${q(b[1]+(c[1]-a[1])/6)} ${q(c[0]-(e[0]-b[0])/6)} ${q(c[1]-(e[1]-b[1])/6)} ${q(c[0])} ${q(c[1])}`}
+  return d+(closed?'Z':'')}
+/* বিন্দুর ভেতর দিয়ে যাওয়া বক্ররেখা; f(t) → [x,y,nx,ny] */
+function curve(p){const s=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];
+    for(let k=0;k<12;k++){const t=k/12,u=t*t,w=u*t;s.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-e[j])*u+(3*b[j]-a[j]-3*c[j]+e[j])*w)))}}
+  s.push(p[p.length-1]);const L=[0];for(let i=1;i<s.length;i++)L.push(L[i-1]+Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]));const T=L[L.length-1];
+  const f=t=>{const d=clamp(t)*T;let i=1;while(i<L.length-1&&L[i]<d)i++;const a=s[i-1],b=s[i],k=(d-L[i-1])/((L[i]-L[i-1])||1),m=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),(b[1]-a[1])/m,-(b[0]-a[0])/m]};
+  f.len=T;return f}
+const lineOf=(f,a=0,b=1,n=16)=>sm([...Array(n+1)].map((_,i)=>f(lerp(a,b,i/n))));
+/* f বরাবর w(t) আধা-প্রস্থের ফিতা; +n ডান, −n বাঁ */
+function ribbon(f,w,n=16,a=0,b=1){const A=[],B=[];for(let i=0;i<=n;i++){const t=lerp(a,b,i/n),[x,y,nx,ny]=f(t),k=w(t),l=k.length?k[0]:k,r=k.length?k[1]:k;A.push([x+nx*l,y+ny*l]);B.push([x-nx*r,y-ny*r])}
+  return{d:sm([...A,...B.reverse()],true),A,B:B.reverse()}}
+const blob=(x,y,rx,ry,j=.06,seed=7,n=10)=>{const r=rng(seed*97+3);r();return sm([...Array(n)].map((_,i)=>{const a=i/n*6.283,k=1+(r()-.5)*2*j;return[x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k]}),true)};
+const pth=(d,fill,st,sw=1.8,x='')=>`<path d="${d}" fill="${fill||'none'}"${st?` stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"`:''} ${x}/>`;
+const dot=(x,y,r,f,s,sw=1,x2='')=>`<circle cx="${q(x)}" cy="${q(y)}" r="${q(r)}" fill="${f}"${s?` stroke="${s}" stroke-width="${sw}"`:''} ${x2}/>`;
+const tx=(x,y,s,sz=13,c='#17312e',a='middle',w=600)=>`<text x="${q(x)}" y="${q(y)}" font-size="${sz}" fill="${c}" text-anchor="${a}" font-weight="${w}">${s}</text>`;
+const tr=(x,y,s,h,r=0)=>`<g transform="translate(${q(x)} ${q(y)}) rotate(${q(r)}) scale(${Math.round(s*1000)/1000})">${h}</g>`;
+/* অনিয়মিত কোষের জাল */
+function cells(x0,y0,x1,y1,s,seed=5){const hh=(i,j,k)=>{const v=Math.sin(i*127.1+j*311.7+k*74.7+seed)*43758.5;return(v-Math.floor(v)-.5)*s*.42};
+  let d='';const rh=s*.86,J=Math.ceil((y1-y0)/rh)+1,I=Math.ceil((x1-x0)/s)+1;
+  const v=(i,j,k)=>[x0+(i+(j%2?.5:0))*s+hh(i,j,k),y0+j*rh+(k?s*.29:-s*.29)+hh(j,i,k+3)];
+  for(let j=0;j<J;j++)for(let i=0;i<I;i++){const t=v(i,j,0),b=v(i,j,1),o=j%2?1:0,n1=v(i-1+o,j+1,0),n2=v(i+o,j+1,0);
+    d+=`M${q(t[0])} ${q(t[1])}L${q(b[0])} ${q(b[1])}M${q(n1[0])} ${q(n1[1])}L${q(b[0])} ${q(b[1])}L${q(n2[0])} ${q(n2[1])}`}return d}
+const nuc=(x,y,r,c=['#c9b2e6','#7a5aa6','#4d3576'])=>dot(x,y,r,R(...c),c[2],1.1)+dot(x+r*.2,y+r*.15,r*.32,c[2]);
+/* পাতা: গোড়া থেকে আগা */
+function leaf(p,W,c=['#9ccb6d','#5f9e4a','#3a7332'],n=5){const f=curve(p),w=t=>Math.max(.6,W*Math.pow(Math.sin(Math.PI*Math.pow(t,.72)),.9)),r=ribbon(f,w,14);
+  let v='';for(let i=1;i<=n;i++){const t=i/(n+1.6);for(const s of[1,-1]){const a=f(t),b=f(Math.min(.98,t+.14)),k=w(Math.min(.98,t+.14))*.8*s;v+=`M${q(a[0])} ${q(a[1])}Q${q((a[0]+b[0])/2+a[2]*k*.35)} ${q((a[1]+b[1])/2+a[3]*k*.35)} ${q(b[0]+b[2]*k)} ${q(b[1]+b[3]*k)}`}}
+  return pth(r.d,D(...c),c[2],1.4)+pth(sm([...r.A.slice(0,15),...[...Array(15)].map((_,i)=>f(1-i/14))],true),'#17401f',0,0,'opacity=".13"')+pth(lineOf(f,0,.97),0,'#d8ebb8',1.3)+pth(v,0,'#d8ebb8',.7,'opacity=".8"')}
+/* পাপড়ি */
+function petal(p,W,o={}){const c=o.c||['#fbd9de','#ee9bb0','#c9607f'],f=curve(p),ru=o.ru??.05,sd=o.s||1;
+  const w=t=>{const pk=o.pk||.64,b=t<pk?W*(.13+.87*Math.pow(Math.sin(t/pk*1.5708),1.35)):W*Math.pow(Math.max(0,1-Math.pow((t-pk)/(1.002-pk),2.6)),.55),z=t>.45?ru*W:0;return[Math.max(.3,b+z*Math.sin(t*23+sd)),Math.max(.3,b+z*Math.sin(t*26+sd*2.3))]};
+  const r=ribbon(f,w,30),a=f(0),b=f(1),id='gr'+(++uid);let v='';
+  for(let k=-4;k<=4;k++){if(!k)continue;const u=k/5,pts=[];for(let i=0;i<=9;i++){const t=.05+i/9*(.9-Math.abs(u)*.14),z=f(t),h=w(t)[k>0?0:1]*u;pts.push([z[0]+z[2]*h,z[1]+z[3]*h])}v+=sm(pts);
+    const m=pts[6],z=f(.86-Math.abs(u)*.1),h=w(.86)[k>0?0:1]*(u+(k>0?.12:-.12));v+=`M${q(m[0])} ${q(m[1])}L${q(z[0]+z[2]*h)} ${q(z[1]+z[3]*h)}`}
+  const av=z=>z.reduce((m,p)=>m+p[0]+p[1],0)/z.length,side=av(r.A)>av(r.B)?r.A:r.B;
+  return`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${q(a[0])}" y1="${q(a[1])}" x2="${q(b[0])}" y2="${q(b[1])}"><stop offset="0" stop-color="${o.base||'#f6e3a4'}"/><stop offset=".25" stop-color="${c[1]}"/><stop offset=".75" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`
+    +pth(r.d,`url(#${id})`,c[2],1.6)+pth(sm([...side,...[...Array(20)].map((_,i)=>f(.985-i/19))],true),c[2],0,0,'opacity=".2"')+pth(v,0,c[2],.7,'opacity=".5"')+pth(lineOf(f,.03,.93),0,c[2],1.1,'opacity=".55"')}
+function anther(x,y,a,s=1,burst=1){const L='M-.6-12C-3-15-9-13-10-4C-11 5-8 13-3.5 13C-1 13-.4 9-.6 5Z';let p='';const r=rng(Math.round(x*7+y));r();if(burst)for(let i=0;i<11;i++)p+=dot((i%2?1:-1)*(5+r()*2.4),-9+i*1.9,1.35,'#fff0b0','#b57a1a',.5);
+  return tr(x,y,s,`<path d="${L}" transform="scale(-1 1)" fill="${R('#f8dc86','#dca032','#a8701a')}" stroke="#8d5c14" stroke-width="1.3"/><path d="${L}" fill="${R('#fbe6a0','#e2aa3c','#b27a20')}" stroke="#8d5c14" stroke-width="1.3"/><path d="M-6-9C-7.5-3-7 5-5 10M6-9C7.5-3 7 5 5 10" fill="none" stroke="#8d5c14" stroke-width="1"/>${p}`,a)}
+const pollenG=(x,y,r)=>{let s='';for(let i=0;i<14;i++){const a=i/14*6.283;s+=`M${q(x+Math.cos(a)*r*.96)} ${q(y+Math.sin(a)*r*.96)}l${q(Math.cos(a)*r*.2)} ${q(Math.sin(a)*r*.2)}`}return pth(s,0,'#a8701a',Math.max(1,r*.14))+dot(x,y,r,R('#ffe9a8','#e9b242','#b57a1a'),'#8d5c14',Math.max(.8,r*.12))};
+/* নিয়ন্ত্রণ: চালাও/থামাও + টানার রেখা, মান ০–১ */
+function scrub(key,box,o){const b=el(box);b.className='ctl';b.innerHTML=`<button type="button" class="btn p" aria-label="চালাও বা থামাও">চালাও</button><input type="range" min="0" max="1000" value="${(o.start||0)*1000}" aria-label="${o.label||'সময়'}">`;
+  const bt=b.children[0],rg=b.children[1];let v=o.start||0,on=false,last=0,raf;
+  const paint=()=>{rg.value=v*1000;o.draw(v)};
+  const step=t=>{if(!on)return;const dt=last?Math.min(60,t-last):0;last=t;v+=dt/o.ms;if(v>=1){if(o.loop)v%=1;else{v=1;stop()}}paint();if(on)raf=requestAnimationFrame(step)};
+  function stop(){on=false;last=0;cancelAnimationFrame(raf);bt.textContent='চালাও'}
+  const api={play(){if(calm&&!o.force){}if(v>=1)v=0;on=true;last=0;bt.textContent='থামাও';raf=requestAnimationFrame(step)},stop,set(x){v=x;paint()},redraw(){o.draw(v)},get v(){return v},get playing(){return on}};
+  bt.onclick=()=>on?stop():api.play();rg.oninput=()=>{stop();v=rg.value/1000;o.draw(v)};
+  return players[key]=api}
+/* এক ট্যাবের ভেতরে একাধিক দৃশ্য */
+function views(seg,pre,show){segs(seg,v=>{document.querySelectorAll('[data-view^="'+pre+'-"]').forEach(e=>e.classList.toggle('on',e.dataset.view===pre+'-'+v));Object.values(players).forEach(p=>p.stop());show[v]&&show[v]()})}
+const btns=(box,key,labels)=>{el(box).innerHTML=`<button type="button" class="btn" data-a="p">আগের</button><button type="button" class="btn p grow" data-a="t">চালাও</button><button type="button" class="btn" data-a="n">পরের</button>`;
+  el(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=players[key];b.dataset.a==='t'?s.toggle():s.go(s.at+(b.dataset.a==='n'?1:-1))}};
+const stepUI=(box,cap,T)=>(i,pl)=>{const b=el(box).children;b[0].disabled=i===0;b[2].disabled=i===T.length-1;b[1].textContent=pl?'থামাও':'চালাও';el(cap).innerHTML=`<span class="tag">ধাপ ${bn(i+1)}/${bn(T.length)}</span> <b>${T[i][0]}</b> ${T[i][1]}`};
+function mix(a,b,t){const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=h(a),B=h(b);t=Math.round(t*8)/8;return'#'+A.map((x,i)=>Math.round(lerp(x,B[i],t)).toString(16).padStart(2,'0')).join('')}
+function myna(x,y,s,flap,dir,pol){const w=flap*58;return`<g transform="translate(${q(x)} ${q(y)}) scale(${q(s*dir*100)/100} ${s})">`
+  +pth('M-30 8C-44 14-58 22-68 26L-64 32C-52 32-38 26-26 18Z','#3a2a22','#1f1510',1.2)+pth('M-60 30L-66 30M-56 31L-60 33',0,'#fff',2)
+  +(flap?'':pth('M0 24L2 36M-8 24L-8 36M-4 38H6M-14 38H-4',0,'#e0a32a',2.2))
+  +pth('M-34 10C-34-8-14-20 6-18C20-18 28-8 24 4C20 18 6 28-10 27C-24 26-34 20-34 10Z',R('#b98a66','#80573d','#4d3122'),'#321e14',1.6)+pth('M-20 20C-10 28 8 27 18 12C8 20-8 23-20 20Z','#e6d3bd',0,0,'opacity=".7"')
+  +pth('M6-16C6-30 18-38 30-34C40-31 42-20 36-13C30-6 16-4 8-8Z',R('#4c4644','#26211f','#0f0c0b'),'#0f0c0b',1.4)+pth('M38-27L54-21L38-17C36-20 36-24 38-27Z',D('#ffd65e','#e09a1c'),'#8a5a0c',1.1)+pth('M24-27C30-31 37-27 36-22C32-20 26-21 24-27Z','#f3b92c')+dot(30,-25,2.7,'#1a0f08')+dot(30.8,-26,.9,'#fff')
+  +(pol?[[34,-34],[27,-37],[40,-14],[20,-6],[14,2],[36,-10]].map(p=>dot(p[0],p[1],2,'#ffd34d','#a8701a',.6)).join(''):'')
+  +`<g transform="rotate(${q(w)} 2 -8)">${pth('M8-10C-6-14-26-6-40 12C-30 16-10 16 4 8C12 4 14-4 8-10Z',D('#8f6347','#5a3a28','#35211a'),'#241510',1.5)}${pth('M-22 10C-12 10-2 7 6 0M-30 12C-18 13-6 11 2 6',0,'#c69a78',1)}${pth('M-34 13C-28 9-20 7-14 8L-18 14Z','#f5efe6')}</g></g>`}
+const sperm=(x,y,a,s,w=0)=>tr(x,y,s,pth(`M-9 0C-18 ${6+w} -26 ${-6-w} -36 0S-54 ${6+w} -62 ${-2-w}`,0,'#5f7fae',2.2)+pth('M-10-2.6L-3-3.2L-3 3.2L-10 2.6Z','#e3b23c','#8a6414',.9)+pth('M-4-5C4-8 13-4 14 0C13 4 4 8-4 5C-6 2-6-2-4-5Z',R('#e8f1fb','#8fb0dc','#46689c'),'#2f4b78',1.3),a);
+function sorter(box,L,items){let i=0,ok=0;const b=el(box);(function show(){if(i>=items.length){b.innerHTML=`<p><b>${bn(items.length)}টির মধ্যে ${bn(ok)}টি ঠিক।</b></p><div class="row"><button type="button" class="btn">আবার শুরু</button></div>`;b.querySelector('button').onclick=()=>{i=ok=0;show()};return}
+  const t=items[i];b.innerHTML=`<p class="note">${bn(i+1)}/${bn(items.length)}</p><p style="font-size:17px;font-weight:600;min-height:56px">${t[0]}</p><div class="opts"><button type="button" data-v="1">${L[0]}</button><button type="button" data-v="0">${L[1]}</button></div><div aria-live="polite"></div>`;
+  b.querySelector('.opts').onclick=e=>{const c=e.target.closest('button');if(!c||c.disabled)return;const g=+c.dataset.v===t[1];if(g)ok++;b.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.v===t[1])x.classList.add('ok');else if(x===c)x.classList.add('no')});b.lastElementChild.innerHTML=`<div class="fb ${g?'':'no'}"><b>${g?'ঠিক।':'ভুল।'}</b> ${t[2]}</div><div class="row"><button type="button" class="btn p grow">পরেরটি</button></div>`;b.lastElementChild.querySelector('button').onclick=()=>{i++;show()}}})()}
+const bloom=(x,y,r,n,c,o={})=>{let s='';for(let i=0;i<n;i++){const a=i/n*360+(o.r||0);s+=`<g transform="rotate(${q(a)})"><path d="M0 0C${q(-r*.62)} ${q(-r*.3)} ${q(-r*.56)} ${q(-r*1.02)} ${q(-r*.08)} ${-r}Q0 ${q(-r*.9)} ${q(r*.08)} ${-r}C${q(r*.56)} ${q(-r*1.02)} ${q(r*.62)} ${q(-r*.3)} 0 0Z" fill="${R(...c)}" stroke="${c[2]}" stroke-width="${o.sw||1.1}"/><path d="M0 ${q(-r*.25)}V${q(-r*.82)}M${q(-r*.06)} ${q(-r*.25)}Q${q(-r*.24)} ${q(-r*.5)} ${q(-r*.22)} ${q(-r*.8)}M${q(r*.06)} ${q(-r*.25)}Q${q(r*.24)} ${q(-r*.5)} ${q(r*.22)} ${q(-r*.8)}" stroke="${c[2]}" stroke-width=".7" fill="none" opacity=".55"/></g>`}
+  return`<g transform="translate(${q(x)} ${q(y)}) scale(1 ${o.sq||.82})">${s}</g>`+(o.plain?'':dot(x,y,r*.24,R('#fff2b0','#e5b13c','#9c6a17'),'#8d5c14',.9)+[0,1,2,3,4].map(i=>dot(x+Math.cos(i*1.257)*r*.15,y+Math.sin(i*1.257)*r*.12,r*.05,'#8d5c14')).join(''))};
+/* ================= ফুলের লম্বচ্ছেদ ================= */
+const PINK=['#fce0e3','#efa0b3','#c4597a'],GRN=['#b9d98a','#77ad52','#3f7a35'],CREAM=['#f6f1cf','#dfe3a4','#93a45a'];
+const FLN={petal:['পাপড়ি','দলমণ্ডলের একটি অংশ। রঙিন পাপড়ি পতঙ্গ ও পাখিকে আকর্ষণ করে, ভেতরের অংশকেও রক্ষা করে।'],sepal:['বৃত্যাংশ','বৃতির একটি অংশ, সাধারণত সবুজ। কুঁড়ি অবস্থায় ফুলকে রোদ, বৃষ্টি ও পোকা থেকে রক্ষা করে।'],anther:['পরাগধানী','পুংকেশরের মাথার থলি। এর ভেতরে পরাগরেণু তৈরি হয়।'],fil:['পুংদণ্ড','পুংকেশরের দণ্ড। এটি পরাগধানীকে উঁচুতে ধরে রাখে।'],stigma:['গর্ভমুণ্ড','গর্ভপত্রের আঠালো মাথা। এখানেই পরাগরেণু এসে পড়ে।'],style:['গর্ভদণ্ড','গর্ভমুণ্ড ও গর্ভাশয়ের মাঝের দণ্ড। এর ভেতর দিয়ে পরাগনালি নামে।'],ovary:['গর্ভাশয়','স্ত্রীস্তবকের গোড়ার স্ফীত অংশ। নিষেকের পর এটি ফলে পরিণত হয়।'],ovule:['ডিম্বক','গর্ভাশয়ের ভেতরে থাকে; এর ভেতরে ডিম্বাণু তৈরি হয়। নিষেকের পর এটি বীজ হয়।'],thal:['পুষ্পাক্ষ','বৃন্তের স্ফীত মাথা। এর ওপর বাকি চারটি স্তবক সাজানো থাকে।'],ped:['পুষ্পবৃন্ত','ফুলের বোঁটা। ফুলকে শাখার সঙ্গে যুক্ত করে।']};
+/* ডিম্বক, কেন্দ্র (0,0), উচ্চতা প্রায় ২০০; রন্ধ্র নিচে */
+function ovuleArt(g,o={}){
+  const fun=curve([[-58,150],[-60,96],[-72,40],[-66,-28],[-40,-74],[-8,-92]]);
+  let h=g('funi',pth(ribbon(fun,t=>13-3*t,18).d,D('#e9d3ea','#cfa3cf','#9a6a9d'),'#7d4d80',1.6)+pth(lineOf(fun,.02,.92),0,'#e4cf6a',4)+pth(lineOf(fun,.02,.92),0,'#9d8427',.9,'stroke-dasharray="1 3"'));
+  h+=g('outer',pth('M-9 104C-16 88-38 84-50 62C-66 34-68-22-52-60C-38-94-10-108 14-103C50-96 70-54 68-6C67 38 52 72 32 88C24 95 14 96 10 104C6 101 6 92 7 84L-6 84C-5 92-6 101-9 104Z',R('#f7e6f3','#e2b9da','#b07db0'),'#7d4d80',2));
+  h+=g('inner',pth('M-6 88C-10 76-34 74-43 52C-56 22-54-28-38-58C-24-82 2-88 20-80C48-68 58-34 55 4C53 38 42 62 26 74C16 80 8 80 7 88Z',R('#fdf3f8','#efd2e6','#c597c0'),'#96639a',1.4));
+  h+=g('nuce',`<clipPath id="nc${++uid}"><path d="M0 70C-18 70-34 50-40 24C-46-8-40-40-24-60C-10-76 16-78 30-60C46-40 50-8 44 24C38 50 20 70 0 70Z"/></clipPath>`+pth('M0 70C-18 70-34 50-40 24C-46-8-40-40-24-60C-10-76 16-78 30-60C46-40 50-8 44 24C38 50 20 70 0 70Z',R('#fbf3b8','#eddc7d','#c6a83f'),'#8f7624',1.5)+`<g clip-path="url(#nc${uid})">${pth(cells(-48,-80,52,74,o.small?14:10),0,'#a68c33',.9,'opacity=".75"')}</g>`);
+  h+=g('mpyle',pth('M-4 104C-3 92-3 82-2 70L4 70C4 82 5 92 6 104Z','#fffdf4','#96639a',1));
+  return h}
+/* ভ্রূণথলি: s=০..৬ ধাপ */
+const SACD='M2 60C-12 60-24 42-27 18C-30-8-26-34-14-46C-6-53 10-53 18-46C30-34 34-8 31 18C28 42 16 60 2 60Z';
+const cellN=(x,y,rx,ry,c,rn,nc,rot=0,op=1)=>`<g transform="translate(${q(x)} ${q(y)}) rotate(${rot})" opacity="${q(op)}">${pth(`M0 ${-ry}C${rx} ${-ry} ${rx*1.15} ${ry*.35} ${rx*.45} ${ry*.92}Q0 ${ry*1.1} ${-rx*.45} ${ry*.92}C${-rx*1.15} ${ry*.35} ${-rx} ${-ry} 0 ${-ry}Z`,R(...c),c[2],1.2)}${rn?nuc(0,-ry*.15,rn,nc):''}</g>`;
+const EGGC=['#ffe3c4','#f2a968','#b8652c'],SYNC=['#fdeed0','#f0cd8f','#b98d3f'],ANTC=['#f8d9cd','#e39c84','#a8573f'],NB=['#cfe3f4','#6fa0cf','#33618f'];
+function matureSac(g,f={}){const st=f.stage||0;
+  let h=g('sac',pth(SACD,R('#ffffff','#eef6f8','#c9dfe2'),'#6d9298',1.6)+pth('M-20-10C-8-2 14-2 26-12M-22 14C-10 20 16 20 28 10',0,'#c4dadd',1));
+  h+=g('anti',[[-10,-37,-18],[14,-37,18],[2,-33,0]].map(a=>cellN(a[0],a[1],8.5,9.5,ANTC,3.6,['#f5c0ae','#b9543a','#7c2e1b'],a[2],1-.75*st)).join(''));
+  h+=g('syn',cellN(-11,37,9,16,SYNC,3.6,['#e9d4a0','#a87d2c','#6d4e14'],12,1-(f.burst||0)*.85)+cellN(16,37,9,16,SYNC,3.6,['#e9d4a0','#a87d2c','#6d4e14'],-12,1-.6*st));
+  h+=g('egg',cellN(2,33,11,17,EGGC,6,f.zyg?['#e0b8f0','#8b3fae','#4f1c69']:['#ffd3b4','#c9542b','#7b2b0f']));
+  h+=g('sec',f.endo?dot(2,-6,9.5,R('#ffe5b0','#e08a2c','#8f4a0c'),'#7b3f0a',1.3)+dot(-1,-8,2.4,'#7b3f0a')+dot(5,-7,2.4,'#7b3f0a')+dot(2,-2,2.4,'#7b3f0a'):dot(-1.4,-6,6.4,R(...NB),NB[2],1.2)+dot(5,-5,6.4,R(...NB),NB[2],1.2)+dot(-2,-5,2,NB[2])+dot(6,-4,2,NB[2]));
+  return h}
+const noG=(id,s)=>s;
+function flowerLS(g,on){let h='';const P=(p,W,o)=>petal(p,W,{c:PINK,...o});
+  if(on.cor)h+=g('petal',P([[172,286],[148,200],[132,120],[118,60]],33,{s:2})+P([[188,286],[212,200],[232,126],[250,70]],33,{s:4})+P([[180,286],[178,190],[186,110],[184,36]],37,{s:1})
+    +P([[168,290],[118,240],[82,190],[52,166]],34,{s:3,ru:.07})+P([[192,290],[242,238],[276,192],[308,172]],34,{s:5,ru:.07}));
+  if(on.cal)h+=g('sepal',leaf([[172,298],[142,304],[112,318],[92,344]],13,GRN,4)+leaf([[188,298],[218,304],[248,316],[270,342]],13,GRN,4)+leaf([[176,300],[160,316],[146,338],[140,362]],10,['#a5cb78','#639a45','#356b2d'],3));
+  h+=g('ped',pth(ribbon(curve([[181,304],[184,340],[196,372],[214,396]]),t=>9-1.5*t).d,H('#b6d785','#79ae53','#3f7a35'),'#35682d',1.8)+pth('M178 322C181 345 192 372 206 392',0,'#d6eaae',2,'opacity=".8"'));
+  if(on.and){const S=[[[166,292],[140,240],[128,200],[122,158],-14],[[170,290],[152,230],[150,180],[151,128],-6],[[164,294],[126,258],[104,226],[92,196],-28],[[194,292],[220,240],[232,200],[238,158],14],[[190,290],[208,230],[211,182],[212,130],6],[[196,294],[234,258],[256,226],[268,196],28]];
+    h+=g('fil',S.map(s=>pth(ribbon(curve(s.slice(0,4)),t=>3-1.1*t).d,H('#fffbe2','#e6dfa0','#a9a158'),'#8b8440',1.1)).join(''));
+    h+=g('anther',S.map(s=>anther(s[3][0],s[3][1]-7,s[4],1.05)).join(''))}
+  h+=g('thal',pth('M156 290C160 282 200 282 205 290C208 300 198 312 190 318L172 318C164 312 153 300 156 290Z',R('#cfe39c','#8dbb5c','#4b8439'),'#35682d',1.8));
+  if(on.gyn){
+    h+=g('style',pth('M174 232C176 200 175 150 174 104L187 104C186 150 185 200 187 232Z',H('#eef3c4','#c3d587','#7f9c4c'),'#5f7d36',1.6)+pth('M180.5 108L180.5 228',0,'#f6f8dc',2.4));
+    h+=g('stigma',pth('M180 108C170 108 158 104 160 95C161 88 170 87 173 90C172 82 178 77 184 80C189 82 190 87 188 90C193 86 202 89 201 96C200 104 190 108 180 108Z',R('#f4f0a8','#cfc65a','#8f8a2e'),'#6f6b20',1.6)+[164,170,176,182,188,194].map((x,i)=>dot(x+1,92-(i%3)*3,1.7,'#fbf8cf','#8f8a2e',.6)).join(''));
+    h+=g('ovary',pth('M173 226C172 236 150 244 149 268C148 288 164 300 180 300C197 300 213 288 212 268C211 244 189 236 188 226Z',R('#d3e6a0','#97c164','#4e8a3b'),'#35682d',2)+pth('M179 238C172 244 159 252 159 268C159 283 168 291 180 291C193 291 202 283 202 268C202 252 190 244 183 238Z',R('#f8fbe6','#e3eec0','#b3cd83'),'#5f8f40',1.3));
+    h+=g('ovule',tr(182,265,.2,ovuleArt(noG,{small:1})+matureSac(noG)))}
+  return h}
+const FLM={stigma:[164,95,'l'],style:[177,160,'l'],ovary:[154,262,'l'],ovule:[176,268,'l'],ped:[190,355,'l'],petal:[288,176,'r'],anther:[238,150,'r'],fil:[214,222,'r'],sepal:[250,322,'r'],thal:[196,304,'r']};
+const WH=[['cal','বৃতি'],['cor','দলমণ্ডল'],['and','পুংস্তবক'],['gyn','স্ত্রীস্তবক']],won={cal:1,cor:1,and:1,gyn:1};
+const flF=Figure('fl-svg','fl-leg','fl-info',FLN,'ছবির নম্বরে বা নিচের নামে চাপ দাও। প্রতিটি অংশের কাজ দেখতে পাবে।');
+const need={petal:'cor',sepal:'cal',anther:'and',fil:'and',stigma:'gyn',style:'gyn',ovary:'gyn',ovule:'gyn'};
+function drawFl(){flF.set(flowerLS(flF.G,won),Object.entries(FLM).filter(([k])=>!need[k]||won[need[k]]).map(([k,v])=>[k,...v]),true,drawFl);
+  el('fl-wh').innerHTML=WH.map(w=>`<button type="button" class="btn grow" data-w="${w[0]}" aria-pressed="${!!won[w[0]]}">${w[1]} ${won[w[0]]?'আছে':'নেই'}</button>`).join('');
+  const all=WH.every(w=>won[w[0]]),a=won.and,b=won.gyn;
+  el('fl-type').innerHTML='<b>'+(all?'সম্পূর্ণ ও উভলিঙ্গ ফুল।':(a&&b?'অসম্পূর্ণ, তবে উভলিঙ্গ ফুল।':a||b?`অসম্পূর্ণ ও একলিঙ্গ (${a?'পুং':'স্ত্রী'}) ফুল।`:'ক্লীব ফুল।'))+'</b> '+(all?'পাঁচটি স্তবকই আছে (পুষ্পাক্ষসহ)। যেমন জবা, ধুতুরা।':a&&b?'জনন স্তবক দুটিই আছে, তাই নিষেক সম্ভব।':a||b?'একটি জনন স্তবক নেই। লাউ ও কুমড়ার ফুল এমন একলিঙ্গ।':'দুটি অত্যাবশ্যকীয় স্তবকই নেই, তাই এ ফুল থেকে বীজ হবে না।')}
+el('fl-wh').onclick=e=>{const b=e.target.closest('button');if(!b)return;won[b.dataset.w]^=1;drawFl()};
 
-    const tag = document.getElementById('part-tag');
-    tag.textContent = data.type;
-    tag.className = 'prop-pill ' + data.typeClass;
-  }
+/* পরাগধানীর প্রস্থচ্ছেদ */
+const anF=Figure('an-svg','an-leg','an-info',{wall:['প্রাচীর','কয়েক স্তর কোষে গঠিত। পরিণত হলে ফেটে পরাগরেণু বের করে দেয়।'],sac:['পরাগথলি','প্রতিটি পরাগধানীতে সাধারণত চারটি থলি থাকে। এর ভেতরের পরাগ মাতৃকোষ (2n) মিয়োসিসে ভাগ হয়।'],pollen:['পরাগরেণু','হ্যাপ্লয়েড (n)। এটি পুং-গ্যামেটোফাইটের প্রথম কোষ।'],conn:['যোজনী','পরাগধানীর দুই পাশকে যুক্ত রাখে।'],vasc:['পরিবহন কলা','পুংদণ্ড থেকে পানি ও খাদ্য আনে।']},'পরাগধানীকে আড়াআড়ি কাটলে এমন দেখায়। অংশে চাপ দাও।');
+function drawAn(){const g=anF.G,C=[[112,122],[112,218],[248,122],[248,218]];
+  const out='M180 92C166 70 136 56 104 64C66 74 52 112 62 146C66 160 66 178 62 194C54 228 70 266 106 276C138 284 166 270 180 246C194 270 222 284 254 276C290 266 306 228 298 194C294 178 294 160 298 146C308 112 294 74 256 64C224 56 194 70 180 92Z';
+  let h=g('wall',pth(out,R('#fbe3b4','#eab765','#b57b2a'),'#7f5215',2.2)+`<clipPath id="anc"><path d="${out}"/></clipPath><g clip-path="url(#anc)">${pth(cells(46,50,314,290,15,9),0,'#a9712a',1,'opacity=".55"')}</g>`);
+  h+=g('conn',pth('M160 128C168 118 192 118 200 128C206 150 206 190 200 212C192 222 168 222 160 212C154 190 154 150 160 128Z',R('#fff3d6','#f3d8a0','#d2a556'),'#a9712a',1.2));
+  h+=g('vasc',pth(blob(180,170,15,19,.05,4),R('#e2efc0','#9dc46b','#5c8c3c'),'#3f6d2c',1.6)+[[176,161],[184,163],[180,170],[174,173],[186,174],[180,180]].map(p=>dot(p[0],p[1],3.6,'#f4f8df','#3f6d2c',1)).join(''));
+  C.forEach((c,i)=>{h+=g('sac',pth(blob(c[0],c[1],41,38,.05,i+2),R('#c98a3a','#d99c49','#a86c22'),'#7f5215',1.6)+pth(blob(c[0],c[1],36,33,.05,i+2),R('#fff8e2','#fbe9bd','#e4c077'),'#8d5c14',1.6)+pth(cells(c[0]-44,c[1]-42,c[0]+44,c[1]+42,99),0,0,0));
+    const r=rng(31+i*13);r();let s='';[[0,0],[17,3],[-17,-3],[8,17],[-9,16],[9,-16],[-8,-17],[23,-12],[-23,12],[24,14],[-24,-15]].forEach(p=>{s+=pollenG(c[0]+p[0]*.98+(r()-.5)*3,c[1]+p[1]*1.05+(r()-.5)*3,6.4)});h+=g('pollen',s)});
+  anF.set(h,[['pollen',112,122,'l'],['sac',84,240,'l'],['wall',285,100,'r'],['vasc',190,170,'r'],['conn',196,212,'r']],true,drawAn)}
 
-  function filterWhorls(mode) {
-    const corolla = document.getElementById('part-corolla');
-    const calyx = document.getElementById('part-calyx');
-    const stamenL = document.getElementById('part-stamen-l');
-    const stamenR = document.getElementById('part-stamen-r');
-    const ovary = document.getElementById('part-ovary');
-    const style = document.getElementById('part-style');
-    const stigma = document.getElementById('part-stigma');
+/* ডিম্বকের ছেদ */
+const OVN={outer:['বহিঃত্বক','ডিম্বকের বাইরের আবরণ। পরে বীজত্বকের অংশ হয়।'],inner:['অন্তঃত্বক','ডিম্বকের ভেতরের আবরণ।'],nuce:['ভ্রূণপোষক কলা','ভ্রূণথলিকে ঘিরে থাকা কোষের স্তর, পুষ্টি জোগায়।'],funi:['ডিম্বকনাড়ি','ডিম্বককে গর্ভাশয়ের গায়ে যুক্ত রাখে।'],mpyle:['ডিম্বকরন্ধ্র','ত্বকের ছোট ছিদ্র। এ পথে পরাগনালি ভেতরে ঢোকে।'],sac:['ভ্রূণথলি','স্ত্রী-গ্যামেটোফাইট। এতে আটটি নিউক্লিয়াস তৈরি হয়, পরে দুটি মিলে গৌণ নিউক্লিয়াস হয়।'],anti:['প্রতিপাদ কোষ','রন্ধ্রের বিপরীত দিকের তিনটি কোষ (n)।'],sec:['গৌণ নিউক্লিয়াস','দুই মেরুর দুটি নিউক্লিয়াসের মিলনে তৈরি (2n)।'],egg:['ডিম্বাণু','গর্ভযন্ত্রের মাঝের বড় কোষ (n)। নিষেকের পর জাইগোট হয়।'],syn:['সহকারী কোষ','ডিম্বাণুর দুই পাশের দুটি কোষ (n)।']};
+const ovF=Figure('ov-svg','ov-leg','ov-info',OVN,'এটি একটি পরিণত ডিম্বক। নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+function drawOv(){const k=1.42,X=184,Y=172,m=(id,x,y,s)=>[id,X+x*k,Y+y*k,s];
+  ovF.set(tr(X,Y,k,ovuleArt(ovF.G)+matureSac(ovF.G)),[m('funi',-68,10,'l'),m('nuce',-35,-20,'l'),m('sac',-22,8,'l'),m('syn',-13,42,'l'),m('mpyle',1,98,'l'),m('anti',16,-38,'r'),m('sec',6,-5,'r'),m('egg',5,28,'r'),m('inner',49,30,'r'),m('outer',46,68,'r')],true,drawOv)}
+onShow.flower=()=>{drawFl();drawAn();drawOv()};
+views('fl-seg','fl',{whole:drawFl,anther:drawAn,ovule:drawOv});
 
-    if (mode === 'all') {
-      [corolla, calyx, stamenL, stamenR, ovary, style, stigma].forEach(el => el.style.opacity = '1');
-    } else if (mode === 'accessory') {
-      [corolla, calyx].forEach(el => el.style.opacity = '1');
-      [stamenL, stamenR, ovary, style, stigma].forEach(el => el.style.opacity = '0.2');
-    } else if (mode === 'essential') {
-      [corolla, calyx].forEach(el => el.style.opacity = '0.15');
-      [stamenL, stamenR, ovary, style, stigma].forEach(el => el.style.opacity = '1');
-    }
-  }
+/* ================= নিষেক ================= */
+const FET=[['পরাগায়ন।','পরাগরেণু গর্ভমুণ্ডের আঠালো তলে এসে পড়ল।'],['পরাগনালি গজায়।','পরাগ অঙ্কুরিত হয়ে নালি গর্ভদণ্ড ভেদ করে নামছে। ভেতরে দুটি পুং জননকোষ (n) তৈরি হয়েছে।'],['ডিম্বকে পৌঁছানো।','নালিটি ডিম্বকের পাশ দিয়ে নেমে ডিম্বকরন্ধ্র দিয়ে ঢুকল।'],['নালির মাথা ফাটে।','স্ফীত মাথা ফেটে দুটি পুং জননকোষ ভ্রূণথলিতে মুক্ত হলো।'],['দ্বিনিষেক।','একটি জননকোষ ডিম্বাণুর সঙ্গে, অন্যটি গৌণ নিউক্লিয়াসের সঙ্গে প্রায় একই সময়ে মিলছে।'],['ফলাফল।','ডিম্বাণু হলো জাইগোট (2n), আর গৌণ নিউক্লিয়াস হলো সস্যের প্রথম কোষ (3n)।']];
+const FEN={...OVN,pollen:['পরাগরেণু','গর্ভমুণ্ডে পড়া পরাগ (n), এখান থেকেই নালি গজায়।'],tube:['পরাগনালি','দুটি পুং জননকোষকে ডিম্বক পর্যন্ত বয়ে আনে।'],male:['পুং জননকোষ','দুটি, প্রতিটি হ্যাপ্লয়েড (n)।'],ovary:FLN.ovary,stigma:FLN.stigma,style:FLN.style,zyg:['জাইগোট','n + n = 2n। এটি নতুন স্পোরোফাইটের প্রথম কোষ, পরে ভ্রূণ হয়।'],endo:['সস্য নিউক্লিয়াস','n + 2n = 3n। এ থেকে তৈরি সস্য ভ্রূণকে খাদ্য দেয়।']};
+const feF=Figure('fe-svg','fe-leg','fe-info',FEN,'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+const OX=186,OY=286,OK=.8,tube=curve([[176,44],[176,90],[174,140],[180,172],[222,190],[258,226],[264,290],[248,350],[214,388],[190,384],[187,366],[187.4,334]]);
+function drawFe(v,rest){const z=smooth(v,2.25,3),k=lerp(1,2.35,z),tX=lerp(0,180-OX*k,z),tY=lerp(0,206-(OY+4)*k,z),g=feF.G;
+  const gr=smooth(v,.12,2),burst=smooth(v,2.35,2.95),mg=smooth(v,3.85,4),st=smooth(v,4,5);
+  const ov='M166 158C166 176 118 188 102 236C88 286 104 360 140 392C152 402 160 406 166 410L214 410C222 406 238 398 250 388C286 354 296 288 280 238C264 190 200 176 200 158Z',inn='M176 176C160 192 122 202 114 246C106 294 120 348 148 378C168 394 214 396 236 376C266 346 280 296 268 246C256 204 206 190 190 176Z';
+  let h=g('ovary',pth(ov,R('#dbeaae','#9cc569','#548f40'),'#35682d',2.2)+pth(inn,R('#fbfdf0','#eaf3cf','#c3d99a'),'#6c9a48',1.4));
+  h+=g('style',pth('M166 160C168 120 166 84 160 54L206 54C200 84 198 120 200 160Z',H('#f0f5cd','#cbdc92','#86a352'),'#5f7d36',2)+pth('M177 58C179 100 178 140 180 176L188 176C188 140 187 100 189 58Z','#f9fbe6','#c5d392',1)+pth('M170 70C171 100 171 130 170 154M196 70C195 100 195 130 196 154',0,'#a8bf72',.9));
+  h+=g('stigma',pth('M160 58C146 56 134 46 140 38C145 32 154 34 158 36C164 30 174 31 180 35C187 30 200 30 206 36C212 33 223 33 226 40C230 48 218 56 206 58C192 62 172 62 160 58Z',R('#f6f2ae','#d3ca60','#938e30'),'#6f6b20',1.8)+[...Array(13)].map((_,i)=>dot(144+i*6.4,37+(i%3)*4,2.2,'#fcf9d4','#938e30',.7)).join(''));
+  const G2=(id,s)=>g(id==='egg'&&v>=4.5?'zyg':id==='sec'&&v>=4.5?'endo':id,s);
+  h+=tr(OX,OY,OK,ovuleArt(g)+matureSac(G2,{stage:st,burst,zyg:mg>=1,endo:mg>=1}));
+  /* পরাগ */
+  const fall=smooth(v,0,.05),py=30;
+  h+=g('pollen',pollenG(150,27,7)+pollenG(214,28,7));
+  if(gr>0){const tw=t=>{const e=gr-t;return 3.4*Math.min(1,.55+e*9)+(burst>0&&t>gr-.05?1.6*(1-burst):0)};
+    const rb=ribbon(tube,tw,44,0,gr);h+=g('tube',`<g opacity="${q(1-.55*st)}">`+pth(rb.d,H('#fbe6a6','#ecbf5c','#c48f2c'),'#8d5c14',1.5)+(burst<1?(()=>{const p=tube(Math.max(0,gr-.01));return dot(p[0],p[1],3.6+1.6*smooth(v,1.8,2.3),R('#fff2c4','#f0c661','#c48f2c'),'#8d5c14',1.2)})():'')+pth(lineOf(tube,.005,Math.max(.01,gr-.02),30),0,'#fff4cd',1.3,'opacity=".8"')+'</g>')}
+  h+=g('pollen',pollenG(176,py,9.5));
+  const rel=smooth(v,2.55,3),go=smooth(v,3,4),L2=(p,t,k)=>[lerp(p[0],t[0],k),lerp(p[1],t[1],k)],at2=(x,y)=>[OX+x*OK,OY+y*OK];
+  const m1=L2(L2(tube(gr-.035),at2(-13,33),rel),at2(-1,-6),go),m2=L2(L2(tube(gr-.075),at2(-9,47),rel),at2(2,31),go);
+  if(gr>.1&&mg<1)h+=g('male',[m1,m2].map(p=>dot(p[0],p[1],lerp(2.5,3,z),R('#ffd0d0','#d23c3c','#7f1717'),'#6d1212',.9)).join(''));
+  const M=(id,x,y,s)=>[id,x*k+tX,y*k+tY,s],O=(id,x,y,s)=>M(id,OX+x*OK,OY+y*OK,s),i=Math.round(v);
+  const p1=m1;
+  const ms=i<3?[M('stigma',146,44,'l'),M('style',168,110,'l'),M('ovary',110,250,'l'),O('sec',-4,-5,'l'),O('mpyle',0,100,'l'),M('pollen',182,30,'r'),...(gr>.1?[[...M('tube',...tube(gr*.6).slice(0,2)),'r'],[...M('male',p1[0],p1[1]),'r']]:[]),O('outer',62,10,'r'),O('egg',6,30,'r')]
+    :i<5?[O('nuce',-34,-24,'l'),O('sac',-24,6,'l'),O('syn',-13,42,'l'),O('mpyle',-1,88,'l'),O('anti',15,-38,'r'),O('sec',8,-5,'r'),...(i===3?[M('male',p1[0]-1,p1[1],'l')]:[]),O('egg',7,28,'r'),M('tube',190,366,'r')]
+    :[O('nuce',-34,-24,'l'),O('sac',-24,6,'l'),O('mpyle',-1,88,'l'),O('anti',15,-38,'r'),O('endo',9,-5,'r'),O('zyg',8,28,'r')];
+  feF.set(`<g transform="matrix(${q(k*100)/100} 0 0 ${q(k*100)/100} ${q(tX)} ${q(tY)})">${h}</g>`,ms,rest,()=>drawFe(players.fe.at,true))}
+btns('fe-ctl','fe');stepper('fe',{max:5,ms:2600,draw:drawFe,ui:stepUI('fe-ctl','fe-cap',FET)});
+predict('fe-pred','একটি উদ্ভিদের দেহকোষে ক্রোমোজোম ২৪টি (2n)। তার সস্য কোষে কয়টি থাকবে?',['১২টি','২৪টি','৩৬টি','৪৮টি'],2,'n = ১২। সস্য = পুং জননকোষ (n = ১২) + গৌণ নিউক্লিয়াস (2n = ২৪) = 3n = ৩৬টি।');
 
-  /* TAB 2: GERMINATION ANIMATION */
-  let tubeProgress = 0;
-  let germinationTimer = null;
-  const germCanvas = document.getElementById('germinationCanvas');
-  const germCtx = germCanvas.getContext('2d');
+/* ভ্রূণথলি তৈরি */
+const SAT=[['স্ত্রী রেণু মাতৃকোষ (2n)।','ডিম্বকরন্ধ্রের কাছে ভ্রূণপোষক কলার একটি কোষ বড় হয়।'],['মিয়োসিস।','মাতৃকোষ ভাগ হয়ে চারটি হ্যাপ্লয়েড (n) কোষ হয়।'],['তিনটি নষ্ট হয়।','রন্ধ্রের দিকের সবচেয়ে নিচের কোষটি টিকে থাকে ও বড় হয়।'],['দুটি নিউক্লিয়াস।','নিউক্লিয়াসটি মাইটোসিসে ভাগ হয়ে দুই মেরুতে যায়।'],['আটটি নিউক্লিয়াস।','প্রতিটি আরও দুবার ভাগ হয়। এখন প্রতি মেরুতে চারটি।'],['পরিণত ভ্রূণথলি।','দুই মেরুর একটি করে নিউক্লিয়াস মাঝে এসে মিলে গৌণ নিউক্লিয়াস (2n) হয়। নিচে গর্ভযন্ত্র, ওপরে তিনটি প্রতিপাদ কোষ।']];
+const SAN={...OVN,mmc:['স্ত্রী রেণু মাতৃকোষ','ডিপ্লয়েড (2n)। এটি মিয়োসিসে ভাগ হয়।'],meg:['স্ত্রী রেণু','চারটি হ্যাপ্লয়েড (n) কোষ, এক সারিতে।'],dead:['নষ্টপ্রায় রেণু','তিনটি কোষ শুকিয়ে যায়।'],live:['কার্যকর স্ত্রী রেণু','এটি বড় হয়ে ভ্রূণথলি হয়।'],n8:['নিউক্লিয়াস','সবগুলো হ্যাপ্লয়েড (n)।']};
+const saF=Figure('sa-svg','sa-leg','sa-info',SAN,'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+function drawSa(v,rest){const g=saF.G,k=1.55,X=184,Y=170;let h=ovuleArt(g);const a=smooth(v,0,1),b=smooth(v,1,2),c=smooth(v,2,3),d=smooth(v,3,4),e=smooth(v,4,5),i=Math.round(v);
+  const grown=smooth(v,1.4,2.8);
+  if(v<2.8){/* সারি */
+    const ys=[-24,-6,12,32];
+    if(a<.5)h+=g('mmc',pth(blob(2,lerp(18,4,a*2),lerp(17,13,a*2),lerp(24,36,a*2),.05,3),R('#ffe9d2','#f4b98a','#c4703c'),'#8d4319',1.6)+nuc(2,18,8.5,['#ffcfb5','#c9542b','#7b2b0f']));
+    else ys.forEach((y,j)=>{const dead=j<3,sh=dead?1-.6*b:1,s=dead?'dead':'live';h+=g(i<2?'meg':s,`<g opacity="${q(dead?1-.95*smooth(v,2.1,2.8):1-c)}">`+pth(blob(2+(dead?b*3*(j-1):0),y-(dead?b*(10+j*5):0),13-(dead?b*1:0)+(dead?0:grown*5),9*sh+(dead?0:grown*11),dead?.05+.14*b:.05,j+4),dead&&b>.4?R('#e9c9ad','#b98a68','#7c5236'):R('#ffe9d2','#f4b98a','#c4703c'),'#8d4319',1.4)+(b<.5||!dead?nuc(2,y-(dead?b*8:0)-(dead?0:grown*4),4.4,['#ffcfb5','#c9542b','#7b2b0f']):'')+'</g>')})}
+  if(c>0){const op=smooth(v,2.1,2.7);h+=g('sac',`<g opacity="${q(op)}">`+pth(SACD,R('#ffffff','#fbf1e3','#ecd5b4'),'#a8713a',1.6)+pth('M-16-4C-6 6 12 6 22-6C16 14-8 14-16-4Z','#fff','#ecd5b4',1)+'</g>');
+    const two=[[2,lerp(16,-34,c)],[2,lerp(16,40,c)]],T=[[-9,-40],[13,-40],[-3,-26],[9,-25]],B=[[-11,34],[15,34],[-2,24],[2,44]];
+    const nc=['#ffcfb5','#c9542b','#7b2b0f'];
+    if(e<1)h+=g('n8',`<g opacity="${q(1-smooth(e,.75,1))}">`+(d<=0?two.map(p=>nuc(p[0],p[1],6,nc)).join(''):[[T,0],[B,1]].map(([S,w])=>S.map((p,j)=>{const polar=j===2,x=lerp(two[w][0],p[0],d),y=lerp(two[w][1],p[1],d);return nuc(lerp(x,polar?(w?5:-2):p[0],e),lerp(y,polar?-5:p[1],e),lerp(6,4.6,d),nc)}).join('')).join(''))+'</g>');
+    if(e>.7)h+=`<g opacity="${q(smooth(e,.7,1))}">${matureSac(g)}</g>`}
+  const O=(id,x,y,s)=>[id,X+x*k,Y+y*k,s],ms=[O('nuce',-34,-30,'l'),O('mpyle',0,96,'l'),O('outer',60,30,'r'),...[[O('mmc',10,16,'r')],[O('meg',10,-6,'r')],[O('dead',8,-34,'r'),O('live',9,30,'r')],[O('sac',-20,4,'l'),O('n8',6,-34,'r')],[O('sac',-20,4,'l'),O('n8',14,34,'r')],[O('sac',-22,4,'l'),O('anti',15,-38,'r'),O('sec',7,-5,'r'),O('egg',7,30,'r'),O('syn',-13,42,'l')]][i]];
+  saF.set(tr(X,Y,k,h),ms,rest,()=>drawSa(players.sa.at,true))}
+btns('sa-ctl','sa');stepper('sa',{max:5,ms:2000,draw:drawSa,ui:stepUI('sa-ctl','sa-cap',SAT)});
 
-  function drawGermination() {
-    germCtx.clearRect(0, 0, germCanvas.width, germCanvas.height);
+/* ফল ও বীজ */
+const FRT=[['নিষেকের ঠিক পরে।','ফুলটির কাজ প্রায় শেষ। গর্ভাশয়ে নিষিক্ত ডিম্বক আছে।'],['পাপড়ি ঝরে।','পাপড়ি, পুংকেশর ও গর্ভদণ্ড শুকিয়ে যায়; গর্ভাশয় বাড়তে থাকে।'],['ফল গড়ে ওঠে।','গর্ভাশয়ের প্রাচীর পুরু হয়ে ফলত্বক হয়, ডিম্বক হয় বীজ।'],['পাকা ফল (ছেদ)।','ভেতরে বীজ, বীজের ভেতরে ভ্রূণ ও সস্য। শুধু গর্ভাশয় থেকে হলে তাকে প্রকৃত ফল বলে।']];
+const frF=Figure('fr-svg','fr-leg','fr-info',{wall:['ফলত্বক','গর্ভাশয়ের প্রাচীর থেকে তৈরি; আমের খোসা, শাঁস ও আঁটির শক্ত অংশ এরই স্তর।'],seed:['বীজ','নিষিক্ত ডিম্বক থেকে তৈরি।'],coat:['বীজত্বক','ডিম্বকের ত্বক থেকে তৈরি।'],endo:['সস্য','3n কোষের খাদ্যভান্ডার।'],emb:['ভ্রূণ','জাইগোট থেকে তৈরি; এতে বীজপত্র, ভ্রূণমূল ও ভ্রূণকাণ্ড থাকে।'],ped:FLN.ped,petal:FLN.petal,ovary:FLN.ovary,ovule:FLN.ovule},'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+const lerpP=(a,b,t)=>a.map((p,i)=>[lerp(p[0],b[i][0],t),lerp(p[1],b[i][1],t)]);
+const OVP=[[180,118],[196,138],[212,164],[216,194],[204,222],[180,234],[156,222],[144,194],[148,164],[164,138]],FRP=[[182,44],[234,62],[272,108],[290,180],[262,260],[190,308],[118,276],[76,204],[88,122],[126,66]];
+const shr=(p,k,c=[184,190])=>p.map(a=>[c[0]+(a[0]-c[0])*k,c[1]+(a[1]-c[1])*k]);
+function drawFr(v,rest){const g=frF.G,w=smooth(v,0,1),s=smooth(v,.6,2.4),rp=smooth(v,2,3),sh=lerpP(OVP,FRP,s),i=Math.round(v),cy=lerp(182,186,s);let h='';
+  h+=g('ped',pth(ribbon(curve([[182,lerp(228,300,s)],[184,lerp(290,338,s)],[190,374]]),t=>7-1.5*t).d,H('#b6d785','#79ae53','#3f7a35'),'#35682d',1.8));
+  if(w<1){const dr=w*150,P=(p,W,sd,rot)=>`<g opacity="${q(1-w)}" transform="translate(${q(rot*w*40)} ${q(dr*(.6+Math.abs(rot)*.3))}) rotate(${q(rot*w*40)} 180 230)">${petal(p,W,{c:w>.4?['#ecd3c0','#cda58f','#8f6a55']:PINK,s:sd})}</g>`;
+    h+=g('petal',P([[170,236],[120,180],[86,120],[60,84]],32,2,-1)+P([[190,236],[240,180],[272,122],[300,88]],32,4,1)+P([[176,234],[152,160],[138,90],[130,30]],30,1,-.5)+P([[186,234],[208,160],[222,92],[232,32]],30,3,.5))}
+  if(s<.55)h+=g('ovary',`<g opacity="${q(1-s*1.8)}">`+pth(ribbon(curve([[180,lerp(122,110,s)],[180,80],[lerp(180,194,w),lerp(40,58,w)]]),t=>5.5-2.5*w*t).d,w>.5?H('#e2cfa0','#b59b63','#7c6638'):H('#eef3c4','#c3d587','#7f9c4c'),'#5f7d36',1.5)+dot(lerp(180,194,w),lerp(38,56,w),8-3*w,w>.5?'#a78a52':R('#f4f0a8','#cfc65a','#8f8a2e'),'#6f6b20',1.5)+'</g>');
+  const skin=[['#d3e6a0','#97c164','#4e8a3b'],['#ffe28a','#eeae35','#b5641a']],col=skin[0].map((c,j)=>mix(c,skin[1][j],rp)),id=i<2?'ovary':'wall';
+  h+=g(id,pth(sm(sh,true),R(...col),mix('#35682d','#8c4a12',rp),2.2)+pth(sm(shr(sh,lerp(.8,.93,s)),true),R(mix('#f8fbe6','#fff0b4',s),mix('#e3eec0','#fbcf57',s),mix('#b3cd83','#e39a2a',s)),0,0));
+  if(s>.6){const f=[...Array(16)].map((_,j)=>{const a=j/16*6.283,c=[Math.cos(a),Math.sin(a)];return`M${q(186+c[0]*62)} ${q(188+c[1]*80)}l${q(c[0]*16)} ${q(c[1]*18)}`}).join('');h+=g(id,pth(f,0,'#d98d22',1.2,`opacity="${q((s-.6)*1.6)}"`))}
+  const sk=lerp(.36,1,s),S=(k)=>shr([[186,104],[220,124],[238,168],[232,220],[208,256],[180,262],[152,242],[138,200],[140,152],[158,118]],k*sk,[186,184]);
+  const sid=i<2?'ovule':'coat';
+  if(s>.3)h+=g('wall',pth(sm(S(1.08),true),D('#e9cf9c','#b98c4e','#7a5526'),'#5d3f1a',1.8,`opacity="${q(smooth(s,.3,.7))}"`));
+  h+=g(sid,pth(sm(S(.98),true),i<2?R('#f7e6f3','#e2b9da','#b07db0'):R('#dba26b','#a8642f','#6d3a15'),i<2?'#7d4d80':'#4d270c',1.6));
+  h+=g(i<2?'ovule':'endo',pth(sm(S(.88),true),R('#fffbe2','#f7e7ae','#dcbb66'),'#b08d3a',1.2)+(s>.5?`<g opacity=".35">${pth([...Array(26)].map((_,j)=>{const a=j*2.4,r=6+j*2.1;return`M${q(186+Math.cos(a)*r)} ${q(182+Math.sin(a)*r*1.25)}h.1`}).join(''),0,'#a8842f',3)}</g>`:''));
+  if(i<2)h+=g('ovule',tr(186,lerp(184,190,s),lerp(.36,.6,s),dot(0,22,11,R('#e0b8f0','#8b3fae','#4f1c69'),'#4f1c69',1.6)+dot(0,-14,9,R('#ffe5b0','#e08a2c','#8f4a0c'),'#7b3f0a',1.5)));
+  else{const e=smooth(v,1.5,2.6),E=pth('M0-2C-7-14-26-30-34-22C-40-14-30 4-12 12C-9 22-7 32 0 40C7 32 9 22 12 12C30 4 40-14 34-22C26-30 7-14 0-2Z',R('#d9efae','#8dbf55','#4a8232'),'#35682d',1.8)+pth('M-28-18C-20-8-8 0-3 6M28-18C20-8 8 0 3 6M0 6L0 34',0,'#e8f5cd',1.3);h+=g('emb',tr(186,lerp(206,196,e),lerp(.5,1.15,e),E))}
+  const ms=i===0?[['petal',88,112,'l'],['ovary',150,186,'l'],['ovule',192,186,'r'],['ped',186,300,'r']]:i===1?[['ovary',sh[8][0]+5,sh[8][1],'l'],['ovule',190,190,'r'],['ped',186,lerp(300,350,s),'r']]:[['wall',104,150,'l'],['endo',164,150,'l'],['ped',186,346,'r'],['coat',226,150,'r'],['emb',194,214,'r']];
+  frF.set(h,ms,rest,()=>drawFr(players.fr.at,true))}
+btns('fr-ctl','fr');stepper('fr',{max:3,ms:2200,draw:drawFr,ui:stepUI('fr-ctl','fr-cap',FRT)});
+onShow.fertilization=()=>['fe','sa','fr'].forEach(k=>players[k].stop());
+views('fe-seg','fe',{});
+/* ================= অযৌন ও যৌন ================= */
+const RC=[['#fce0e3','#ee93ab','#b9486b'],['#ece2fb','#b295dd','#6e4ca3'],['#fbe3f3','#d98fcb','#93478a'],['#ffffff','#f3dbe8','#b98aa5']];
+function plant(x,y,t,sick,k=1){const h=t.h*k,c=sick?['#d9c3a0','#a98a5c','#6d5431']:GRN,dr=sick?14*k:0,top=[x+(sick?16*k:3*k),y-h+dr];
+  const st=curve([[x,y],[x-3*k,y-h*.4],[x+2*k,y-h*.78+dr*.3],top]);let s=pth(`M${q(x-13*k)} ${y+1}Q${x} ${q(y-5*k)} ${q(x+13*k)} ${y+1}Z`,'#7a5636');
+  const lf=(u,d,L)=>{const p=st(u),w=t.leaf?5.2:9;return leaf([[p[0],p[1]],[p[0]+d*L*.5*k,p[1]-(sick?-4:8)*k],[p[0]+d*L*k,p[1]-(sick?-17:6)*k]],w*k,c,3)};
+  s+=lf(.2,-1,26)+lf(.34,1,27)+pth(ribbon(st,u=>(2.6-1*u)*k,10).d,H(...c),c[2],1)+lf(.56,-1,20)+lf(.68,1,18);
+  return s+`<g opacity="${sick?.85:1}">${bloom(top[0],top[1],(sick?10:14)*k,5,sick?['#e2cdb4','#b7977a','#7c5c43']:RC[t.col],{sw:.9,sq:sick?.55:.82,r:sick?30:0})}</g>`}
+let rpM='a',kids=[],dis=null,rs=rng(41);
+const PA={h:92,col:0,leaf:0,res:0},PB={h:66,col:1,leaf:1,res:1};
+function rpNew(){dis=null;kids=[...Array(6)].map(()=>rpM==='a'?{...PA}:{h:rs()<.5?64+rs()*12:80+rs()*14,col:Math.floor(rs()*4)%4,leaf:rs()<.5?1:0,res:0});
+  if(rpM==='s'){const n=2+Math.floor(rs()*3);[...kids].sort(()=>rs()-.5).slice(0,n).forEach(k=>k.res=1)}drawRp()}
+function drawRp(){const soil=y=>pth(`M8 ${y}C60 ${y-6} 120 ${y+4} 180 ${y-2}C240 ${y-7} 300 ${y+4} 352 ${y-1}L352 ${y+15}C300 ${y+21} 60 ${y+20} 8 ${y+15}Z`,V('#a97b4c','#7a5636'),'#5d3f24',1.2)+[...Array(24)].map((_,i)=>dot(18+i*14,y+7+(i*7%5),1.2,'#c79c6a')).join('');
+  let s=soil(146);if(rpM==='a')s+=plant(180,145,PA,false,1.15);else s+=plant(98,145,PA,false,1.12)+plant(262,145,PB,false,1.12)+tx(180,112,'×',26,'#115e59');
+  const X=i=>34+i*58.5;for(let i=0;i<6;i++){const x=X(i),o=rpM==='a'?[[180,168]]:[[98,168],[262,168]];s+=o.map((p,j)=>pth(`M${p[0]} ${p[1]}C${p[0]} 196 ${x} 184 ${x} 212`,0,j?'#8a6cc0':'#c4597a',1.3,'stroke-dasharray="3 4" opacity=".8"')).join('')+pth(`M${x-4} 208L${x} 215L${x+4} 208`,0,'#24433f',1.6)}
+  s+=soil(350);kids.forEach((k,i)=>s+=`<g>${plant(X(i),349,k,dis!==null&&!live(k))}</g>`+(dis!==null&&live(k)?`<g>${dot(X(i)+18,336,8,'#15803d','#fff',1.5)}<path d="M${X(i)+14} 336l3 3l5-6" stroke="#fff" stroke-width="2" fill="none"/></g>`:''));
+  s+=tx(12,20,rpM==='a'?'জনক: একটি':'জনক: দুটি',14,'#115e59','start',700)+(rpM==='a'?tx(12,38,'দেহের অংশ থেকে',13,'#4b635f','start',500):'');
+  el('rp-svg').innerHTML=s;const n=kids.filter(live).length;
+  el('rp-cap').innerHTML=dis===null?(rpM==='a'?'<b>অযৌন প্রজনন:</b> ছয়টি বংশধরই জনকের মতো। জননকোষ বা নিষেক লাগেনি।':'<b>যৌন প্রজনন:</b> দুই জনকের বৈশিষ্ট্য মিশে ফুলের রং, উচ্চতা ও পাতায় বৈচিত্র্য এসেছে।'):`<b>৬টির মধ্যে ${bn(n)}টি বেঁচে আছে।</b> `+(rpM==='a'?'সবাই প্রায় একই রকম, তাই রোগটি একজনকে কাবু করলে সবাইকে করে।':'বৈচিত্র্যের কারণে কিছু গাছের প্রতিরোধক্ষমতা ছিল, তাই প্রজাতিটি টিকে গেল।')}
+const live=k=>rpM==='a'?dis===null:!!k.res||dis===null;
+el('rp-new').onclick=rpNew;el('rp-dis').onclick=()=>{dis=1;drawRp()};
+segs('rp-seg',v=>{rpM=v;rpNew()});onShow.repro=()=>{if(!kids.length)rpNew();else drawRp()};
+predict('rp-pred','নতুন একটি রোগ এল, যা জনক গাছটিকে কাবু করতে পারে। কোন দলের কিছু গাছ বাঁচার সম্ভাবনা বেশি?',['অযৌন বংশধর','যৌন বংশধর','দুই দলই সমান'],1,'যৌন প্রজননে বৈচিত্র্য আসে, তাই কারও কারও প্রতিরোধক্ষমতা থাকতে পারে। ওপরে দুটি দলেই রোগ দিয়ে মিলিয়ে দেখো। তবে স্থিতিশীল পরিবেশে অযৌন প্রজনন দ্রুত ও কার্যকর।');
 
-    // Stigma & Style outline
-    germCtx.fillStyle = "#ecfdf5";
-    germCtx.strokeStyle = "#059669";
-    germCtx.lineWidth = 3;
+/* ================= পরাগায়ন ================= */
+const YEL=['#fff6b8','#f3d23c','#b58a12'];
+function bee(x,y,s,wing,load,dir=1){const w=Math.sin(wing)*22;
+  return`<g transform="translate(${q(x)} ${q(y)}) scale(${q(s*dir*100)/100} ${s})">`+pth('M-2-9C-14-30-30-28-24-14C-20-7-8-6-2-9Z','#e9f4fa','#7d95a3',1,`opacity=".85" transform="rotate(${q(w)} -2 -9)"`)
+  +pth('M-6 3C-10 12-14 14-15 20M0 5C-2 13-4 16-3 21M6 4C8 11 11 13 13 18',0,'#3b2a18',1.7)+(load?dot(-13,15,4.2,'#f3b72c','#a8701a',1)+dot(-3,17,3,'#f3b72c','#a8701a',.8):'')
+  +pth('M-4-6C-14-12-30-8-34 3C-30 12-14 13-4 8Z',R('#ffd76a','#e3a021','#9a6410'),'#4a3010',1.4)+pth('M-11-8.5C-14-2-14 5-11 10L-15 10.6C-18 4-18-3-15-9ZM-20-7.6C-23-2-23 5-20 10.2L-24 9.2C-27 4-27-1-24-6Z','#3b2614')
+  +pth(blob(2,0,10,9.5,.08,5,14),R('#d8a45c','#9a6a2c','#5d3c14'),'#4a3010',1.2)+pth('M-5-5l-2-3M0-8l-1-3M6-8l1-3M-4 6l-2 3M3 8l0 3',0,'#8a5c24',1.1)
+  +pth('M10-6C18-8 21-2 19 3C17 8 11 7 9 4Z',R('#6b4a26','#3f2a14','#22150a'),'#22150a',1)+dot(16,-1,2.7,'#0f0a05')+dot(16.7,-2,.8,'#fff')+pth('M15-6C18-12 21-13 24-12M12-7C13-13 16-16 19-16',0,'#22150a',1.2)
+  +pth('M0-9C-6-32 12-34 10-18C9-11 4-8 0-9Z','#f4fafd','#7d95a3',1,`opacity=".9" transform="rotate(${q(-w)} 0 -9)"`)+'</g>'}
+const must=(g,x,y,r,rot=10)=>g('petal',bloom(x,y,r,4,YEL,{r:rot,plain:1,sw:1.3}))+g('anther',[0,60,120,180,240,300].map(a=>{const c=Math.cos((a+20)*.01745),s=Math.sin((a+20)*.01745);return pth(`M${q(x)} ${q(y)}L${q(x+c*r*.36)} ${q(y+s*r*.3)}`,0,'#c9b94a',1.8)+tr(x+c*r*.4,y+s*r*.33,r/95,`<path d="M-6-9C-9 0-6 9 0 9C6 9 9 0 6-9C3-12-3-12-6-9Z" fill="${R('#ffe08a','#d9962a','#93600f')}" stroke="#7f5215" stroke-width="2"/>`,a+110)}).join(''))+g('stigma',dot(x,y,r*.13,R('#e3f2b0','#9cc45c','#5f8c30'),'#46701f',1.3)+dot(x-1,y-1,r*.05,'#f6fbdc'));
+const sky=(a='#eaf6fb',b='#f7fbef')=>`<rect width="360" height="340" fill="${V(a,b)}"/>`;
+const PO={insect:{n:{petal:['পাপড়ি','উজ্জ্বল হলুদ রং ও মধু মৌমাছিকে ডাকে।'],anther:['পরাগধানী','পরাগ আঠালো, তাই মৌমাছির গায়ে লেগে যায়।'],stigma:['গর্ভমুণ্ড','আঠালো, তাই মৌমাছির গা থেকে পরাগ আটকে রাখে।']},t:'<b>পতঙ্গপরাগী (সরিষা):</b> রঙিন, সুগন্ধি, মধুযুক্ত ফুল; পরাগ ও গর্ভমুণ্ড আঠালো। জবা ও কুমড়াও এমন।'},
+wind:{n:{pan:['ধানের মঞ্জরি','ফুলগুলো ছোট, রংহীন, গন্ধ ও মধু নেই।'],anther:['ঝুলন্ত পরাগধানী','বাইরে ঝুলে থাকে, তাই সামান্য বাতাসেই পরাগ ঝরে।'],stigma:['পালকের মতো গর্ভমুণ্ড','বড় তল দিয়ে বাতাসে ভাসা পরাগ ধরে।'],pollen:['হালকা পরাগরেণু','প্রচুর, হালকা ও শুকনা, তাই দূরে ভেসে যায়।']},t:'<b>বায়ুপরাগী (ধান):</b> ফুল ছোট ও গন্ধহীন, পরাগ হালকা ও প্রচুর, গর্ভমুণ্ড পালকের মতো।'},
+water:{n:{fem:['স্ত্রীপুষ্প','পানির ওপরে ফোটে, ছোট ও হালকা।'],stalk:['লম্বা বৃন্ত','স্ত্রীপুষ্পকে পানির ওপর পর্যন্ত তুলে ধরে।'],mal:['পুংপুষ্পের গুচ্ছ','বৃন্ত ছোট; পরিণত ফুল আলাদা হয়ে পানিতে ভেসে ওঠে।'],flo:['ভাসমান পুংপুষ্প','স্রোতে ভেসে স্ত্রীপুষ্পের কাছে পৌঁছায়।'],leaf:['ফিতার মতো পাতা','পানির নিচে স্রোতের সঙ্গে দোলে।']},t:'<b>পানিপরাগী (পাতাশেওলা):</b> পুংপুষ্প ছিঁড়ে ভেসে উঠে স্রোতে স্ত্রীপুষ্পের কাছে যায়।'},
+animal:{n:{petal:['বড় লাল পাপড়ি','দূর থেকে পাখির চোখে পড়ে।'],anther:['পুংকেশরের গুচ্ছ','পাখির মাথা ও বুকে পরাগ মাখিয়ে দেয়।'],stigma:['গর্ভমুণ্ড','অন্য ফুল থেকে আনা পরাগ গ্রহণ করে।'],twig:['শাখা','পাখি এখানে বসে।']},t:'<b>প্রাণিপরাগী (শিমুল):</b> ফুল বড় ও রঙিন, অথবা ছোট হলে মঞ্জরিতে সাজানো। কদম ও কচুও এমন।'}};
+const PF={};let poM='insect',poTo=2;const poF=Figure('po-svg','po-leg','po-info',new Proxy({},{get:(_,k)=>PO[poM].n[k]}),'');
+const BP=[[84,112],[136,216],[276,128]];
+const paddy=(g,x,d,sd)=>{const f=curve([[x,338],[x+d*4,220],[x+d*16,120],[x+d*44,86],[x+d*78,104],[x+d*92,140]]);let s=g('pan',leaf([[x,330],[x-d*20,230],[x-d*40,170],[x-d*66,150]],7,GRN,0)+leaf([[x+d*2,300],[x+d*24,230],[x+d*40,214],[x+d*66,220]],6,GRN,0)+pth(ribbon(f,t=>3.4-2.4*t).d,H(...GRN),GRN[2],1));
+  let sp='',an='';for(let i=0;i<17;i++){const t=.5+i*.03,p=f(t),sd2=i%2?1:-1,ln=10+(i%4)*4,ex=p[0]+p[2]*sd2*ln*.6+d*4,ey=p[1]+p[3]*sd2*ln*.4+ln*.9;sp+=pth(`M${q(p[0])} ${q(p[1])}Q${q(p[0]+p[2]*sd2*6)} ${q(p[1])} ${q(ex)} ${q(ey)}`,0,'#7f9c4c',1)+tr(ex,ey+5,1,`<path d="M0-8C5-4 5 4 0 9C-5 4-5-4 0-8Z" fill="${R('#f0f2ae','#c3c964','#86933a')}" stroke="#66752a" stroke-width="1"/><path d="M0-7V8" stroke="#66752a" stroke-width=".7"/>`,d*sd2*14);if(i%3===0)an+=pth(`M${q(ex)} ${q(ey+6)}l${sd2*4} 6`,0,'#d8d38a',.9)+pth(blob(ex+sd2*4.6,ey+15,1.8,4,.05,i),'#f0c04a','#a8701a',.7)}
+  return s+g('pan',sp)+g('anther',an)};
+const semul=(g,x,y,r,rot)=>{const c=['#ff9b82','#d8382c','#8c1717'];let s='';[-74,-38,0,38,74].forEach((a,i)=>{const b=(a+rot)*.01745,dx=Math.sin(b),dy=-Math.cos(b);s+=petal([[x,y],[x+dx*r*.55,y+dy*r*.55],[x+dx*r+Math.sign(a)*r*.12,y+dy*r+Math.abs(a)/74*r*.24]],r*.3,{c,s:i,ru:.04,base:'#f7b79b'})});
+  let an='';for(let i=-4;i<=4;i++){const b=(i*8+rot)*.01745,ex=x+Math.sin(b)*r*.72,ey=y-Math.cos(b)*r*.72;an+=pth(`M${x} ${y}Q${q(x+Math.sin(b)*r*.3)} ${q(y-Math.cos(b)*r*.45)} ${q(ex)} ${q(ey)}`,0,'#f9cdb8',1.7)+pth(blob(ex,ey,2.6,3.8,.05,i+6),'#5c3520','#2e180c',.7)}
+  const b=rot*.01745,sx=x+Math.sin(b)*r*.86,sy=y-Math.cos(b)*r*.86;
+  return g('petal',s)+g('anther',an)+g('stigma',pth(`M${x} ${y}L${q(sx)} ${q(sy)}`,0,'#fbe3d2',2.4)+dot(sx,sy,4,R('#fff','#f3c9d4','#b06a80'),'#8c3a55',1))+g('petal',pth(`M${x-r*.2} ${y-r*.06}C${x-r*.24} ${y+r*.16} ${x+r*.24} ${y+r*.16} ${x+r*.2} ${y-r*.06}C${x+r*.1} ${y-r*.16} ${x-r*.1} ${y-r*.16} ${x-r*.2} ${y-r*.06}Z`,R('#9aa35c','#5f6b32','#3a4420'),'#2c3518',1.4))};
+const POS={insect:g=>sky()+leaf([[84,330],[50,290],[22,286],[4,300]],16)+leaf([[150,336],[186,300],[204,300],[222,316]],14)+leaf([[276,336],[316,300],[336,300],[356,316]],15)
+  +pth(ribbon(curve([[104,342],[100,260],[88,190],[84,116]]),t=>4.5-1.5*t).d,H(...GRN),GRN[2],1.3)+pth(ribbon(curve([[101,280],[118,250],[132,236],[136,220]]),t=>3).d,H(...GRN),GRN[2],1.2)+pth(ribbon(curve([[270,342],[272,260],[280,190],[276,130]]),t=>4.5-1.5*t).d,H(...GRN),GRN[2],1.3)+leaf([[96,240],[70,228],[50,232],[34,246]],9)+leaf([[275,236],[300,222],[318,226],[332,240]],9)
+  +pth(blob(110,150,6,9,.05,3),R(...GRN),GRN[2],1)+pth('M88 180Q100 172 108 158',0,GRN[2],2)+must(g,84,112,44,12)+must(g,136,216,36,40)+must(g,276,128,44,28)+tx(84,334,'গাছ ১',13,'#24433f','middle',700).replace('<text','<text stroke="#fff" stroke-width="3" paint-order="stroke"')+tx(276,334,'গাছ ২',13,'#24433f','middle',700).replace('<text','<text stroke="#fff" stroke-width="3" paint-order="stroke"'),
+ wind:g=>sky('#e3f1fa','#fbf7e2')+[60,110,170].map((y,i)=>pth(`M${20+i*30} ${y}C${90+i*20} ${y-14} ${160+i*20} ${y+12} ${250+i*20} ${y-4}q18-4 14-14`,0,'#b9d6e6',2)).join('')+paddy(g,66,1,3)+paddy(g,196,1,8)+pth('M0 322C80 312 200 328 360 316V340H0Z',V('#a7c47a','#7da34f'))
+  +(()=>{const cx=296,cy=262,s=v=>pth(v,0,0);let f='';for(const d of[-1,1]){let b='';for(let i=0;i<9;i++){const t=i/9,x=cx+d*(4+t*20),y=cy+6-t*22;b+=`M${q(x)} ${q(y)}l${q(d*8-3)} ${q(-7+t*3)}M${q(x)} ${q(y)}l${q(d*7)} ${q(5-t*2)}`}f+=pth(`M${cx} ${cy+16}Q${cx+d*6} ${cy+2} ${cx+d*24} ${cy-16}`,0,'#8a5fa8',2)+pth(b,0,'#a986c4',1.2)}
+    let a='';[-30,-17,-6,7,18,31].forEach((x,i)=>{a+=pth(`M${cx+x*.25} ${cy+16}Q${cx+x*.8} ${cy+4} ${cx+x} ${cy+22}`,0,'#d8d38a',1.4)+pth(blob(cx+x,cy+30,3.6,8.5,.04,i+2),R('#ffe48f','#ecb53a','#a8701a'),'#8d5c14',1)});
+    return dot(cx,cy,54,'#fffef6','#0f766e',2)+pth(`M${cx} ${cy+32}C${cx-30} ${cy+20} ${cx-42} ${cy-14} ${cx-34} ${cy-42}C${cx-18} ${cy-24} ${cx-8} ${cy} ${cx} ${cy+20}C${cx+8} ${cy} ${cx+18} ${cy-24} ${cx+34} ${cy-42}C${cx+42} ${cy-14} ${cx+30} ${cy+20} ${cx} ${cy+32}Z`,R('#eaf0b4','#b9c565','#7f8d38'),'#5f6d24',1.5)+g('stigma',f)+g('anther',a)})(),
+ water:g=>`<rect width="360" height="74" fill="${V('#eaf6fb','#d9eef6')}"/><rect y="70" width="360" height="270" fill="${V('#b9e0ea','#6fb2c4','#3f8296')}"/>`+pth('M0 312C60 300 150 318 220 308C280 300 330 314 360 306V340H0Z',V('#d9c08c','#a8874f'),'#8a6c3a',1.2)
+  +g('leaf',[[60,-26,150],[66,-8,120],[76,14,140],[84,30,170],[262,-24,140],[270,-6,118],[282,14,128],[290,34,160]].map((a,i)=>pth(ribbon(curve([[a[0],314],[a[0]+a[1]*.3,250],[a[0]+a[1]*1.3,200],[a[0]+a[1],a[2]]]),t=>Math.max(.8,5.5*(1-Math.pow(t,5)))).d,H('#9bcf7a','#5f9e4a','#39763a'),'#2c5f2e',1.2)+pth(lineOf(curve([[a[0],312],[a[0]+a[1]*.3,250],[a[0]+a[1]*1.3,200],[a[0]+a[1],a[2]+5]])),0,'#cfeab0',.8)).join(''))
+  +g('stalk',pth(lineOf(curve([[276,312],[266,270],[254,230],[266,190],[252,150],[256,110],[250,76]]),0,1,40),0,'#2c5f2e',5)+pth(lineOf(curve([[276,312],[266,270],[254,230],[266,190],[252,150],[256,110],[250,76]]),0,1,40),0,'#c5df8c',2.6))
+  +g('mal',pth('M72 314C74 300 76 292 78 284',0,'#2c5f2e',4)+pth('M78 288C62 282 58 258 70 244C74 238 84 238 88 244C100 258 96 282 78 288Z',R('#e6f2bd','#a9c96c','#648d38'),'#3f6d2c',1.6)+[...Array(16)].map((_,i)=>dot(69+(i%4)*6+(Math.floor(i/4)%2)*2,250+Math.floor(i/4)*8,3,'#fffbe8','#a8a14a',.8)).join(''))
+  +pth('M0 72C30 66 60 78 90 72S150 66 180 72S240 78 270 72S330 66 360 72',0,'#eefafd',3)+g('fem',tr(250,64,1,pth('M-7 14C-8 4-6-2 0-4C6-2 8 4 7 14Z',R(...GRN),GRN[2],1.3)+[-58,0,58].map(a=>`<g transform="rotate(${a})">${pth('M0 0C-9-6-9-18 0-22C9-18 9-6 0 0Z',R('#ffffff','#f3ecf7','#c9b2d8'),'#8f76a6',1.2)}</g>`).join('')+dot(-4,-4,2.6,'#e8c9ef','#8f5f9e',.8)+dot(4,-4,2.6,'#e8c9ef','#8f5f9e',.8)+dot(0,-8,2.6,'#e8c9ef','#8f5f9e',.8))),
+ animal:g=>sky('#e6f3fb','#fdf6ea')+g('twig',pth(ribbon(curve([[-10,300],[90,276],[190,288],[280,262],[372,270]]),t=>13-5*t).d,V('#c9b49a','#96795a','#5f4833'),'#463321',2)+pth(ribbon(curve([[96,276],[92,250],[88,232],[86,216]]),t=>6-1*t).d,H('#c9b49a','#96795a','#5f4833'),'#463321',1.5)+pth(ribbon(curve([[266,266],[276,236],[280,216],[280,198]]),t=>6-1*t).d,H('#c9b49a','#96795a','#5f4833'),'#463321',1.5)+[30,60,130,170,220,310,340].map((x,i)=>pth(`M${x-4} ${i<4?282:272}l4-9l4 9Z`,'#7d6349','#463321',1)).join('')+pth('M20 292C80 278 140 284 190 288M200 290C250 276 300 266 350 268',0,'#e2d2bb',1.2))+semul(g,92,216,70,-8)+semul(g,272,198,70,8)};
+const POM={insect:[['petal',50,92,'l'],['anther',68,120,'l'],['stigma',276,128,'r']],wind:[['pan',78,157,'l'],['anther',282,298,'r'],['stigma',314,248,'r']],water:[['mal',70,262,'l'],['leaf',52,176,'l'],['fem',252,48,'r'],['stalk',262,190,'r']],animal:[['petal',44,190,'l'],['twig',60,284,'l'],['stigma',280,139,'r'],['anther',290,154,'r']]};
+const bz=(a,b,h,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)-Math.sin(Math.PI*t)*h];
+function poDyn(v){const n=v*1000;if(poM==='insect'){const a=BP[0],b=BP[poTo],t=smooth(v,.3,.72);let p,wing=v<.3||v>.72?n*.05:n*.35,load=v>.2;
+    if(poTo===0){const k=smooth(v,.35,.65);p=[a[0]+lerp(20,2,k),a[1]-24-Math.sin(k*Math.PI)*26]}else p=bz([a[0]+20,a[1]-22],[b[0]+2,b[1]-24],50,t);
+    p[1]+=Math.sin(n*.03)*1.6;const end=v>.72?[...Array(6)].map((_,i)=>dot(b[0]-5+(i%3)*5,b[1]-3+Math.floor(i/3)*5,2.4,'#f3a51c','#7f5215',.7)).join(''):'';
+    const o=v>.28&&poTo?[...Array(12)].map((_,i)=>{const z=bz([a[0]+20,a[1]-22],[b[0]+2,b[1]-24],50,i/11);return i/11<t?dot(z[0],z[1],1.5,'#0f766e',0,0,'opacity=".5"'):''}).join(''):'';return o+end+bee(p[0],p[1],1.15,wing,load,poTo===0?-1:1)}
+  if(poM==='wind'){let s='';for(let i=0;i<46;i++){const t=(v*2.2+i/46)%1,x=140+t*210+Math.sin(i*5)*6,y=118+Math.sin(i*2.7)*32+Math.sin(t*9+i)*9+t*20;s+=dot(x,y,1.9,'#eab83a','#a8701a',.5,`opacity="${q(Math.sin(Math.PI*t))}"`)}return s}
+  if(poM==='water'){let s='';for(let i=0;i<9;i++){const t=clamp(v*1.55-i*.06),up=smooth(t,0,.45),dr=smooth(t,.42,1),end=236-(i%5)*6-Math.floor(i/5)*8;if(t<=0)continue;const x=78+Math.sin(up*7+i)*7*(1-dr)+(i-4)*3*up*(1-dr)+dr*(end-78),y=lerp(262,69,up)+Math.sin(v*40+i)*1.2*up;s+=pth(blob(x,y,3.8,3.2,.1,i+2,7),'#fffdf0','#97913f',.9)+dot(x-1,y-3,1.5,'#f2c445','#a8701a',.5)+dot(x+2,y-3,1.5,'#f2c445','#a8701a',.5)}return s}
+  const a=[142,122],b=[218,104],t=smooth(v,.35,.7),fl=v>.33&&v<.72,p=v<.35?[a[0],a[1]+Math.sin(v*50)*2]:bz(a,b,44,t);return fl||v>.72||v<=.35?`<g>${myna(p[0],p[1],.95,fl?Math.sin(n*.12)*.8+.5:0,v>.33?1:-1,v>.15)}</g>`:''}
+function drawPo(){const s=POS[poM](poF.G);poF.set(s+'<g id="po-dyn"></g>',POM[poM],true,()=>{drawPo()});if(!poF.focus)el('po-info').innerHTML=PO[poM].t;el('po-dyn').innerHTML=poDyn(players.po?players.po.v:0)}
+scrub('po','po-ctl',{ms:7000,loop:true,start:.12,label:'দৃশ্যের সময়',draw:v=>{const d=el('po-dyn');if(d)d.innerHTML=poDyn(v)}});
+const poGo=()=>{if(!calm)players.po.play()};
+segs('po-seg',v=>{players.po.stop();poM=v;poF.clear();drawPo();players.po.set(calm?.6:0);poGo()});
+el('po-to').onclick=e=>{const b=e.target.closest('button');if(!b)return;poTo=+b.dataset.v;el('po-to').querySelectorAll('button').forEach(x=>x.classList.toggle('ok',x===b));if(poM!=='insect')el('po-seg').children[0].click();players.po.set(calm?.85:.1);poGo();
+  el('po-type').innerHTML=['<b>স্ব-পরাগায়ন।</b> একই ফুলের পরাগ একই ফুলে।','<b>এটিও স্ব-পরাগায়ন।</b> ফুল আলাদা হলেও গাছ একটিই, তাই জিনগত উপাদান একই উৎসের।','<b>পর-পরাগায়ন।</b> দুটি আলাদা গাছ, তাই বংশধরে নতুন বৈশিষ্ট্যের সম্ভাবনা বেশি।'][poTo]};
+onShow.pollination=()=>{drawPo();poGo()};
+predict('po-pred','একটি ফুল ছোট, গন্ধহীন, মধু নেই, গর্ভমুণ্ড পালকের মতো। এর বাহক কে?',['মৌমাছি','বায়ু','পাখি','পানি'],1,'আকর্ষণ করার কিছু নেই, অর্থাৎ প্রাণীর দরকার পড়ে না। পালকের মতো গর্ভমুণ্ড বাতাসে ভাসা পরাগ ধরে। যেমন ধান।');
+/* ================= মানব ভ্রূণ ================= */
+const SKN=['#fde3cf','#f0b794','#c27f5d'];
+function fetus(x,y,s,rot,o={}){const L=SKN[2],f=R(...SKN),far=R('#f3cbb0','#dc9f7c','#ad6d4d');
+  const limb=(p,w,c)=>pth(ribbon(curve(p),w,20).d,c,L,1.5);const T='rgba(240,183,148,0)';
+  let h='';
+  if(o.cord!==0)h+=pth(ribbon(curve([[24,16],[40,4],[54,18],[66,2],[62,-24],[78,-40]]),t=>4.2).d,D('#e7c9d9','#c58aa8','#8c4f74'),'#7a4163',1.3)+pth(lineOf(curve([[24,16],[40,4],[54,18],[66,2],[62,-24],[78,-40]]),0,1,24),0,'#c8372d',1.4,'stroke-dasharray="5 4"');
+  h+=limb([[2,42],[28,30],[42,24],[38,38],[24,56]],t=>12-6*t,far)+pth('M14 54C14 62 22 66 34 66C40 66 41 61 35 59C28 57 26 54 24 50Z',far,L,1.4);
+  h+=limb([[4,-12],[22,0],[36,-10]],t=>6.5-2*t,far);
+  h+=pth('M-14-26C-34-22-48-2-47 20C-46 42-32 58-12 58C4 58 18 50 23 34C28 18 24-4 14-22Z',f,L,1.8)+pth('M-14-24C-32-20-45-2-44 18C-43 36-34 48-22 54C-34 36-36 2-14-24Z','#8d4b2f',0,0,'opacity=".13"');
+  h+=pth('M39 13C47 22 43 41 33 53C27 60 18 64 13 60C9 56 13 50 18 44C24 36 27 28 29 20Z',f,L,1.5)+pth('M7 55C5 62 10 68 22 70C30 71 34 67 30 64C24 61 20 58 18 53Z',f,L,1.5)+pth('M27 70v-3M24 70v-3M21 70v-3',0,L,.9)+pth('M-22 32C-4 24 20 13 35 10C45 9 49 18 43 25C33 38 10 52-10 56C-22 52-26 42-22 32Z',H(T,T,'#f7cdb0','#e2a27e'))+pth('M-2 25C12 19 26 12 35 10C45 9 49 18 43 25C33 38 12 51-6 56',0,L,1.6);
+  /* মাথা */
+  h+=pth('M-2-88C18-89 32-78 34-64C35-60 34-57 36-54C38-50 42-48 40-45C38-43 36-43 37-41C40-39 39-36 37-35C39-33 38-31 36-30C36-24 30-20 22-20C16-19 12-20 8-17L-16-18C-22-24-26-28-31-36C-41-56-32-87-2-88Z',f,L,1.8)
+   +pth('M-2-86C-30-85-38-56-29-37C-24-28-20-24-15-20C-24-44-20-70-2-86Z','#8d4b2f',0,0,'opacity=".11"')+pth('M20-54C23-51 28-51 31-54M18-61C22-65 28-65 31-62M33-36C35-35 36-35 37-35',0,'#8d4b2f',1.5)
+   +pth('M-8-54C-15-58-20-50-16-43C-14-37-9-35-7-39C-6-43-3-48-8-54Z',f,L,1.4)+pth('M-9-50C-13-52-15-47-13-43C-12-41-10-41-10-44',0,L,1)+pth('M24-44C26-42 29-43 30-45',0,'#e58f7a',3,'opacity=".35"');
+  h+=pth('M12 17C23 17 31 4 32-11C32-17 24-18 22-12C20-4 15 3 7 8Z',f,L,1.4)+pth('M-14-14C-14 2 0 19 13 17.5C23 15 22 6 14 2C8-2 4-8 2-18C-4-22-12-20-14-14Z',V(T,'#f8d2b6','#e2a27e'))+pth('M-12-2C-7 9 3 19 13 17.5C23 15 22 6 14 2C9-1 6-5 4-11',0,L,1.5)+pth('M22-16C20-24 24-30 28-31C30-32 32-30 31-27C34-28 35-25 33-22C32-17 29-13 25-13Z',f,L,1.3)+pth('M27-29l0 5M31-26l-1 4',0,L,.8);
+  return tr(x,y,s,h,rot)}
+/* ৪–৫ সপ্তাহের ভ্রূণ */
+const embryoC=(x,y,s,rot,bud)=>tr(x,y,s,pth('M-4-40C16-44 28-30 25-14C24-8 20-6 15-7C12-2 14 4 18 8C24 14 18 22 8 20C10 28 18 34 28 32C32 31 33 36 28 39C10 47-14 38-23 18C-32-4-28-36-4-40Z',R('#fde3cf','#f1b493','#c07a5c'),'#9c5a40',1.8)
+  +pth([...Array(9)].map((_,i)=>{const a=2.75+i*-.2-.1,r=26;return`M${q(-1+Math.cos(a+.4)*(r-5)*.95)} ${q(2+Math.sin(a+.4)*(r+3))}l${q(Math.cos(a+.4)*5)} ${q(Math.sin(a+.4)*5)}`}).join(''),0,'#9c5a40',1.6)
+  +dot(13,-24,3.6,'#4d3a52','#2c1f30',1)+pth('M10-13C14-12 18-11 20-9M8-8C12-7 15-6 16-5',0,'#9c5a40',1.4)+pth(blob(11,5,8.5,8,.06,4),R('#f7a48e','#c8372d','#86201a'),'#86201a',1.2)
+  +(bud?pth('M-10 0C-2-4 6 2 4 8C2 13-8 12-12 7Z',R('#fde3cf','#efab88','#c07a5c'),'#9c5a40',1.5)+pth('M-8 24C-2 18 8 22 6 29C4 34-6 34-10 30Z',R('#fde3cf','#efab88','#c07a5c'),'#9c5a40',1.5):''),rot);
+/* জরায়ু: k = গহ্বরের মাপ */
+function uterus(g,big){const out=big?'M176 14C262 10 326 70 322 160C318 226 272 262 236 284C222 294 214 308 214 332L150 332C150 308 142 294 126 282C86 254 38 220 38 150C38 70 98 16 176 14Z':'M180 26C250 24 298 70 294 136C290 192 246 222 224 254C214 270 212 300 212 332L148 332C148 300 146 270 136 254C114 222 70 192 66 136C62 70 112 28 180 26Z';
+  const cav=big?'M178 40C244 38 296 84 294 156C292 212 250 240 222 260C204 272 194 284 184 296C170 284 158 272 140 258C106 236 66 206 66 150C66 86 112 42 178 40Z':'M180 62C226 62 256 92 254 134C252 174 222 198 204 226C194 244 190 268 188 300L174 300C172 268 168 244 158 226C138 198 108 174 106 134C104 92 134 62 180 62Z';
+  return g('uter',pth(out,R('#fbd0c6','#e08d80','#a84c44'),'#7f322c',2.4)+pth(big?'M60 100C44 160 70 222 120 256M304 110C314 170 284 220 240 252M110 44C150 24 210 24 250 46':'M84 96C70 150 100 200 134 232M280 104C286 154 256 200 226 232M130 48C160 38 204 38 234 50',0,'#b9584e',2,'opacity=".55"')+pth(big?'M182 296L180 332':'M181 298L181 332',0,'#7f322c',3))+g('fluid',pth(cav,R('#f2fafd','#c3e3ee','#86b8cc'),'#a5453d',2)+pth(cav,0,'#f6d7cf',5,'opacity=".6"'))}
+const plac=(g,big)=>{const p=big?curve([[246,58],[282,96],[292,146],[284,196]]):curve([[222,74],[244,98],[250,130],[242,160]]);let v='';for(let i=0;i<9;i++){const a=p(.08+i*.105);const X=(u,w)=>`${q(a[0]+a[2]*u-a[3]*w)} ${q(a[1]+a[3]*u+a[2]*w)}`;v+=pth(`M${X(9,0)}L${X(1,0)}L${X(-6,-3)}M${X(1,0)}L${X(-6,3)}M${X(5,0)}L${X(0,4)}`,0,i%2?'#f0a196':'#93a9e0',1.4)}
+  return g('plac',pth(ribbon(p,t=>(big?17:12)*Math.pow(Math.sin(Math.PI*(t*.94+.03)),.5),16).d,R('#d97a72','#a83f3f','#6b2026'),'#561720',1.8)+v)};
+const EM=[['নিষেক।','ডিম্বনালিতে অনেক শুক্রাণু ডিম্বাণুকে ঘিরে ধরে, কিন্তু সাধারণত একটিই ভেতরে ঢোকে। তৈরি হয় জাইগোট (2n)।'],['প্রায় ৩৬ ঘণ্টা।','জাইগোট মাইটোসিসে ভাগ হয়ে দুটি কোষ হয়।'],['প্রায় ৭২ ঘণ্টা।','১৬ কোষের গোল পিণ্ড: মরুলা। এটি ডিম্বনালি দিয়ে জরায়ুর দিকে চলে।'],['৪ সপ্তাহ।','ভ্রূণ তরলের মধ্যে ভাসে। হৃৎস্পন্দন ও মস্তিষ্ক গঠন শুরু হয়।'],['৫ সপ্তাহ।','হাত ও পায়ের কুঁড়ি দেখা যায়।'],['৮ সপ্তাহ।','এখন থেকে নাম ফিটাস। অঙ্গগুলো তৈরি, তবে ছোট।'],['২৮ সপ্তাহ।','অঙ্গগুলো পূর্ণতার দিকে; দেহ দ্রুত বাড়ে।'],['৩৮ সপ্তাহ।','মাথা জরায়ুর নিচের দিকে ঘুরে যায়; প্রসবের প্রস্তুতি চলে।']];
+const emF=Figure('em-svg','em-leg','em-info',{sperm:['শুক্রাণু','হ্যাপ্লয়েড (n); লেজের সাহায্যে সাঁতরে আসে।'],egg:['ডিম্বাণু','হ্যাপ্লয়েড (n); খাদ্যসহ বড় কোষ।'],nucl:['নিউক্লিয়াস','শুক্রাণুর নিউক্লিয়াস এর সঙ্গে মেলে।'],zona:['বাইরের আবরণ','ভ্রূণকে প্রথম কয়েক দিন ঘিরে রাখে।'],cell:['কোষ','মাইটোসিসে তৈরি, প্রতিটি 2n।'],villi:['আঙুলের মতো অভিক্ষেপ','জরায়ুর প্রাচীরে গেঁথে অমরা তৈরি শুরু করে।'],fluid:['অ্যামনিয়নের তরল','ভ্রূণকে আঘাত ও শুকিয়ে যাওয়া থেকে বাঁচায়।'],emb:['ভ্রূণ','মাথা বড়, দেহ C-এর মতো বাঁকা। লাল অংশটি গঠিত হতে থাকা হৃৎপিণ্ড।'],yolk:['কুসুমথলি','শুরুর দিকের একটি অস্থায়ী থলি।'],uter:['জরায়ু','পেশিবহুল অঙ্গ; ভ্রূণ বাড়ার সঙ্গে এটিও বড় হয়।'],plac:['অমরা','মা ও ভ্রূণের মধ্যে পদার্থ বিনিময় করে।'],cord:['আম্বিলিকাল কর্ড','ভ্রূণের নাভিকে অমরার সঙ্গে যুক্ত রাখে।'],fet:['ফিটাস','৮ সপ্তাহের পর ভ্রূণের নাম।']},'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+const ring=(x,y,r)=>dot(x,y,r,R('#fffaf0','#f6e4c4','#dfbf8a'),'#b98f4c',2);
+const cel=(x,y,rx,ry,i,n=9)=>pth(blob(x,y,rx,ry,.05,i),R('#fff0e4','#f6c3a8','#d58b6b'),'#a55f42',1.6)+nuc(x,y,n);
+function emStage(i,g){let h='',m=[];
+  if(i===0){const r=rng(17);r();for(let k=0;k<30;k++){const a=k/30*6.283;h+=tr(180+Math.cos(a)*104,170+Math.sin(a)*104,1,pth('M-12-7C-4-10 8-8 13-3C15 1 13 5 8 7C0 10-9 8-13 4C-15 0-15-4-12-7Z',R('#fbe3ef','#e5b3cf','#ad6f94'),'#8d4f75',1.1)+dot(0,0,2.8,'#8d4f75'),k*12)}
+    h=g('zona',h+ring(180,170,92))+g('egg',pth(blob(180,170,80,80,.015,3,14),R('#fff3e2','#f8cfa4','#d9935f'),'#a7622f',1.8)+[...Array(40)].map(()=>{const a=r()*6.28,d=Math.sqrt(r())*70;return dot(180+Math.cos(a)*d,170+Math.sin(a)*d,1.6,'#d98f58',0,0,'opacity=".6"')}).join(''))+g('nucl',nuc(196,164,21))
+     +g('sperm',sperm(92,120,28,1.05)+sperm(272,70,132,1,2)+sperm(290,250,-140,1,1)+sperm(108,274,-52,1,3)+sperm(100,196,-10,1,2));m=[['sperm',84,117,'l'],['zona',76,180,'l'],['egg',210,218,'r'],['nucl',204,158,'r']]}
+  if(i===1){h=g('zona',ring(180,170,112))+g('cell',cel(136,170,44,84,3,14)+cel(224,170,44,84,8,14)+pth('M180 92C176 140 184 200 180 248',0,'#a55f42',2));m=[['zona',72,150,'l'],['cell',126,196,'l'],['nucl',224,170,'r']]}
+  if(i===2){const P=[[180,170],[180,112],[232,140],[232,200],[180,228],[128,200],[128,140],[148,92],[212,92],[256,170],[212,248],[148,248],[104,170],[154,150],[208,156],[172,196]];h=g('zona',ring(180,170,118))+g('cell',P.map((p,j)=>cel(lerp(180,p[0],1.02),lerp(170,p[1],1.02),31,30,j+2,8)).join(''));m=[['zona',66,140,'l'],['cell',118,216,'l'],['nucl',256,170,'r']]}
+  if(i===3){let v='';for(let k=0;k<34;k++){const a=k/34*6.283,c=Math.cos(a),s=Math.sin(a);v+=pth(ribbon(curve([[180+c*112,170+s*112],[180+c*122+s*3,170+s*122],[180+c*(134+k%3*5),170+s*(134+k%3*5)]]),t=>7-2.5*t,6).d,R('#f9b9ad','#df7d72','#a8453f'),'#8c3430',1.2)}
+    h=g('villi',v+pth(blob(180,170,117,116,.02,4,16),R('#f8b8ab','#df7b70','#a8453f'),'#8c3430',2))+g('fluid',pth(blob(180,170,102,101,.015,6,16),R('#eef9fd','#a9d6e8','#5f9fbd'),'#3f7f9c',1.6)+pth('M104 150C116 104 158 80 204 86',0,'#fff',5,'opacity=".6"'))
+     +g('yolk',pth('M200 196C214 196 222 204 226 210',0,'#c78f33',7)+pth(blob(238,224,24,22,.05,3),R('#fff0b8','#f0c75c','#b98526'),'#8f6414',1.6))+g('emb',embryoC(166,168,1.5,-14,false));m=[['villi',60,120,'l'],['emb',142,190,'l'],['fluid',196,92,'r'],['yolk',246,220,'r']]}
+  if(i===4||i===5){h=uterus(g,false)+plac(g,false)+g('cord',pth(lineOf(curve(i===4?[[188,136],[206,146],[220,132],[238,122]]:[[194,140],[210,152],[222,136],[240,122]])),0,'#8c4f74',i===4?6:7)+pth(lineOf(curve(i===4?[[188,136],[206,146],[220,132],[238,122]]:[[194,140],[210,152],[222,136],[240,122]])),0,'#e7b9cf',3));
+    h+=i===4?g('emb',embryoC(172,130,.95,-8,true)):g('fet',fetus(172,134,.64,-6,{cord:0}));m=[['uter',84,150,'l'],['fluid',134,176,'l'],['plac',250,112,'r'],['cord',214,143,'r'],[i===4?'emb':'fet',i===4?170:190,i===4?160:166,'r']]}
+  if(i>5){const up=i===6;h=uterus(g,true)+plac(g,true)+g('cord',pth(ribbon(curve(up?[[190,170],[214,196],[238,176],[246,146],[282,136]]:[[210,138],[230,120],[246,150],[264,132],[284,140]]),t=>5).d,D('#f0d3e0','#cf94b2','#8c4f74'),'#7a4163',1.4)+pth(lineOf(curve(up?[[190,170],[214,196],[238,176],[246,146],[282,136]]:[[210,138],[230,120],[246,150],[264,132],[284,140]]),0,1,26),0,'#c8372d',1.6,'stroke-dasharray="6 5"'));
+    h+=g('fet',up?fetus(166,170,1.2,-8,{cord:0}):`<g transform="translate(186 156) scale(1 -1)">${fetus(0,0,1.22,-10,{cord:0})}</g>`);m=[['uter',50,170,'l'],['fluid',up?84:92,up?140:200,'l'],['plac',288,112,'r'],['cord',up?240:248,up?170:148,'r'],['fet',up?206:192,up?224:238,'r']]}
+  return[h,m]}
+function drawEm(v,rest){const i=Math.floor(v),f=v-i;let h,m=[];if(f<.001||i>=7){[h,m]=emStage(Math.min(7,Math.round(v)),emF.G)}else{const a=emStage(i,noG)[0],b=emStage(i+1,noG)[0],z=(k,o,s)=>`<g opacity="${q(o)}" transform="translate(180 170) scale(${Math.round(k*1000)/1000}) translate(-180 -170)">${s}</g>`;h=z(1+.12*f,clamp(1.6-1.6*f),a)+z(.88+.12*f,clamp(f*1.6-.3),b)}
+  emF.set(h,m,rest,()=>drawEm(players.em.at,true))}
+btns('em-ctl','em');stepper('em',{max:7,ms:1300,draw:drawEm,ui:stepUI('em-ctl','em-cap',EM)});
 
-    // Stigma Head
-    germCtx.beginPath();
-    germCtx.ellipse(250, 60, 90, 30, 0, 0, Math.PI * 2);
-    germCtx.fill();
-    germCtx.stroke();
+/* অমরা */
+const plF=Figure('pl-svg','pl-leg','pl-info',{wall:['জরায়ুর প্রাচীর','এর মধ্য দিয়ে মায়ের ধমনি ও শিরা আসে।'],mart:['মায়ের ধমনি','অক্সিজেন ও খাদ্যসমৃদ্ধ রক্ত আনে।'],mvein:['মায়ের শিরা','CO₂ ও বর্জ্য নিয়ে ফিরে যায়।'],pool:['মায়ের রক্তপূর্ণ প্রকোষ্ঠ','ভ্রূণের ভিলাইগুলো এই রক্তে ডুবে থাকে।'],vil:['ভিলাই','ভ্রূণের রক্তনালি এর ভেতরে থাকে। পাতলা প্রাচীরে দুই রক্ত আলাদা থাকে।'],cord:['আম্বিলিকাল কর্ড','অমরাকে ভ্রূণের নাভির সঙ্গে যুক্ত রাখে।']},'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+const VT=[{x:112,b:[[[112,252],[112,200],[112,150]],[[112,214],[92,196],[74,190]],[[112,206],[134,190],[148,184]],[[112,176],[90,160],[78,142]],[[112,168],[132,152],[142,134]],[[112,150],[108,132],[104,118]]]},{x:248,b:[[[248,252],[248,200],[248,150]],[[248,214],[228,196],[212,190]],[[248,206],[270,190],[284,184]],[[248,176],[226,160],[218,140]],[[248,168],[270,152],[282,136]],[[248,150],[252,132],[256,116]]]}];
+function drawPl(){const g=plF.G;let h=g('wall',pth('M0 0H360V74C330 66 306 84 280 74C240 62 210 84 180 72C150 62 120 84 84 74C50 64 24 80 0 74Z',V('#f6b7ab','#e08f82','#bd6257'),'#8c3a33',1.6)+pth('M0 16C80 26 200 8 360 20M0 34C100 44 220 26 360 40',0,'#c26a5f',1.3,'opacity=".6"'))
+  +g('pool',pth('M0 74C24 80 50 64 84 74C120 84 150 62 180 72C210 84 240 62 280 74C306 84 330 66 360 74V262H0Z',R('#f7b4a8','#dc6a5f','#a93a34'),'#8c3a33',1.4));
+  h+=g('mart',pth(ribbon(curve([[0,28],[70,30],[150,24],[176,40],[170,56],[182,66],[176,86]]),t=>6).d,V('#e8695d','#c8372d','#8c1f18'),'#74170f',1.4)+pth('M176 86C166 100 156 104 150 112M176 86C182 102 196 106 204 112',0,'#f3d2cb',2));
+  h+=g('mvein',[[62,1],[298,-1]].map(a=>pth(ribbon(curve([[a[0],104],[a[0]+a[1]*4,80],[a[0]-a[1]*4,58],[a[0]-a[1]*6,46],[a[0]-a[1]*72,44]]),t=>6).d,V('#7f9ad8','#3f5fa8','#26407c'),'#1d3268',1.4)).join(''));
+  let o='',i='',r='',b='';VT.forEach(T=>T.b.forEach((c,k)=>{const f=curve(c),e=c[c.length-1];const w=k?9:12;o+=pth(ribbon(f,t=>w,10).d,'#f8e7c4','#a88142',2.6)+dot(e[0],e[1],w+2.4,'#f8e7c4','#a88142',2.6);i+=pth(ribbon(f,t=>w-1.2,10).d,'#fbf1da')+dot(e[0],e[1],w+1.2,'#fbf1da');const nx=f(.5);
+    r+=pth(lineOf(curve(c.map(p=>[p[0]-3.6,p[1]]))),0,'#c8372d',k?2.6:4);b+=pth(lineOf(curve(c.map(p=>[p[0]+3.6,p[1]]))),0,'#3f5fa8',k?2.6:4)+(k?pth(`M${e[0]-3.6} ${e[1]}q-5-7 0-9q8 0 3.6 9`,0,'#8a4a78',2.4):'')}));
+  h+=g('vil',pth('M0 250C60 244 120 254 180 250S300 244 360 250V272C300 268 236 270 206 280L154 280C124 270 60 268 0 272Z',V('#fbf1da','#efd9ac','#cba869'),'#a88142',2)+o+i+r+b+pth('M108 252C112 264 150 262 166 282M244 252C240 268 208 262 178 284',0,'#c8372d',4)+pth('M116 252C124 262 170 262 184 284M252 252C250 272 214 268 194 286',0,'#3f5fa8',4));
+  h+=g('cord',pth('M150 276C160 296 156 326 154 352H206C204 326 200 296 210 276Z',H('#fbeedd','#eccba7','#c08f63'),'#96683c',2)+[0,1].map(k=>pth([...Array(4)].map((_,j)=>`M${k?192:168} ${280+j*19}C${k?192:168} ${290+j*19} ${k?168:192} ${288+j*19} ${k?168:192} ${299+j*19}`).join(''),0,k?'#3f5fa8':'#c8372d',5.5)).join(''));
+  plF.set(h+'<g id="pl-dyn"></g>',[['mart',100,28,'l'],['pool',50,220,'l'],['cord',160,320,'l'],['wall',250,56,'r'],['mvein',298,88,'r'],['vil',284,184,'r']],true,drawPl);el('pl-dyn').innerHTML=plDyn(players.pl?players.pl.v:0)}
+const PT=[['অক্সিজেন','in','#d9271c','অক্সিজেন <b>পার হয়</b>, মা থেকে ভ্রূণে। অমরা এখানে ফুসফুসের মতো কাজ করে।'],['শর্করা, আমিষ ও খনিজ লবণ','in','#f2b52b','খাদ্য উপাদান <b>পার হয়</b>, মা থেকে ভ্রূণে।'],['CO₂','out','#3b63b8','CO₂ <b>পার হয়</b>, তবে উল্টো দিকে: ভ্রূণ থেকে মায়ের রক্তে।'],['নাইট্রোজেনঘটিত বর্জ্য','out','#7b5b2a','বর্জ্য <b>পার হয়</b>, ভ্রূণ থেকে মায়ের রক্তে। অমরা এখানে বৃক্কের মতো কাজ করে।'],['মায়ের রক্তকোষ','no','#b51f1f','রক্তকোষ সাধারণত <b>পার হয় না</b>। দুই রক্ত সরাসরি মেশে না।'],['HIV','some','#5b2a86','HIV কখনো কখনো <b>পার হতে পারে</b>। তাই আক্রান্ত মায়ের চিকিৎসকের তত্ত্বাবধান জরুরি।']];let pt=0;
+const plIn=[...VT].flatMap((T,a)=>T.b.slice(1).map((c,k)=>{const e=c[c.length-1],j=c[0],side=e[0]<T.x?-1:1;return curve([[176,84],[lerp(176,e[0]+side*14,.5),98+k*3],[e[0]+side*22,e[1]-8],[e[0],e[1]],[j[0],j[1]],[T.x,250],[180,284],[180,350]])}));
+const plNo=plIn.map((f,i)=>{const e=VT[Math.floor(i/5)].b[i%5+1][2],s=e[0]<VT[Math.floor(i/5)].x?-1:1;return curve([[176,84],[e[0]+s*20,e[1]-24],[e[0]+s*17,e[1]+2],[e[0]+s*24,e[1]+22],[i<5?40:320,140],[i<5?62:298,70]])});
+function plDyn(v){const T=PT[pt];let s='';for(let i=0;i<20;i++){const t=(v+i/20)%1,k=i%10,no=T[1]==='no'||(T[1]==='some'&&i%5),f=no?plNo[k]:plIn[k],p=f(T[1]==='out'&&!no?1-t:t),o=clamp(Math.min(t,1-t)*14);
+    s+=pt===4?`<g opacity="${q(o)}">${pth(blob(p[0],p[1],7,5.6,.04,i),R('#ef8a7e',T[2],'#7c1212'),'#5f0d0d',1)}${pth(blob(p[0],p[1],3,2.2,.05,i),'#8f1717',0,0,'opacity=".6"')}</g>`:pt===5?`<g opacity="${q(o)}">${pth([0,1,2,3,4,5].map(a=>`M${q(p[0])} ${q(p[1])}l${q(Math.cos(a*1.047)*7)} ${q(Math.sin(a*1.047)*7)}`).join(''),0,T[2],1.5)}${dot(p[0],p[1],4.4,'#a67ccb',T[2],1.2)}</g>`:dot(p[0],p[1],4.6,T[2],'#fff',1.3,`opacity="${q(o)}"`)}return s}
+scrub('pl','pl-ctl',{ms:8000,loop:true,start:.04,label:'সময়',draw:v=>{const d=el('pl-dyn');if(d)d.innerHTML=plDyn(v)}});
+el('pl-opt').innerHTML=PT.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+el('pl-opt').onclick=e=>{const b=e.target.closest('button');if(b)plSet(+b.dataset.i)};
+function plSet(i){pt=i;el('pl-opt').querySelectorAll('button').forEach((x,j)=>x.classList.toggle('ok',j===i));el('pl-cap').innerHTML=PT[i][3];players.pl.set(.04);if(!calm)players.pl.play()}
 
-    // Style Tube
-    germCtx.beginPath();
-    germCtx.moveTo(210, 85);
-    germCtx.lineTo(210, 270);
-    germCtx.quadraticCurveTo(210, 340, 160, 350);
-    germCtx.lineTo(340, 350);
-    germCtx.quadraticCurveTo(290, 340, 290, 270);
-    germCtx.lineTo(290, 85);
-    germCtx.fill();
-    germCtx.stroke();
+/* হরমোন */
+let hoS='f';const HON={pit:['পিটুইটারি','মস্তিষ্কের নিচে। এর হরমোন অন্য জনন গ্রন্থির বৃদ্ধি ও ক্ষরণ, দুধ ক্ষরণ এবং প্রসবে জরায়ুর সংকোচন নিয়ন্ত্রণ করে।'],thy:['থাইরয়েড','গলায়। থাইরক্সিন দৈহিক ও মানসিক বৃদ্ধি, বিপাক এবং যৌনলক্ষণ প্রকাশে সাহায্য করে।'],adr:['অ্যাড্রেনাল','দুই বৃক্কের ওপরে। যৌনাঙ্গের বৃদ্ধি ও যৌনলক্ষণ প্রকাশে সাহায্য করে।'],ova:['ডিম্বাশয়','ইস্ট্রোজেন ও প্রোজেস্টেরন ক্ষরণ করে: বয়ঃসন্ধির পরিবর্তন, ঋতুচক্র ও গর্ভাবস্থা নিয়ন্ত্রণ।'],tes:['শুক্রাশয়','টেস্টোস্টেরন ও অ্যান্ড্রোজেন ক্ষরণ করে: শুক্রাণু তৈরি, দাড়ি-গোঁফ ও গলার স্বর পরিবর্তন।'],kid:['বৃক্ক','অ্যাড্রেনাল গ্রন্থির অবস্থান চেনার জন্য দেখানো।'],ut:['জরায়ু','গর্ভাবস্থায় এখানে অমরা তৈরি হয়। অমরা থেকেও গোনাডোট্রপিন ও প্রোজেস্টেরন ক্ষরিত হয়।']};
+const hoF=Figure('ho-svg','ho-leg','ho-info',HON,'গ্রন্থিতে চাপ দাও। কোন হরমোন কী কাজ করে দেখো।');
+function drawHo(){const g=hoF.G,f=hoS==='f',W=f?70:82,hp=f?68:58,ws=f?48:55;const Y=[[14,96],[20,112],[30,124],[W-14,134],[W,150],[W+6,184],[W+10,236],[W+14,286],[W+16,330]];
+  const side=s=>`${s>0?'':''}`;const X=(s,x)=>180+s*x;
+  const body=`M${X(-1,14)} 92C${X(-1,15)} 112 ${X(-1,24)} 122 ${X(-1,42)} 128C${X(-1,W-6)} 134 ${X(-1,W+4)} 146 ${X(-1,W+6)} 170C${X(-1,W+10)} 210 ${X(-1,W+16)} 260 ${X(-1,W+18)} 312C${X(-1,W+20)} 326 ${X(-1,W+4)} 328 ${X(-1,W+2)} 314C${X(-1,W-2)} 270 ${X(-1,W-10)} 226 ${X(-1,W-14)} 190C${X(-1,W-18)} 220 ${X(-1,ws)} 236 ${X(-1,ws)} 256C${X(-1,ws+2)} 280 ${X(-1,hp-2)} 296 ${X(-1,hp)} 324C${X(-1,hp+1)} 350 ${X(-1,hp-4)} 370 ${X(-1,hp-6)} 394L${X(-1,6)} 394C${X(-1,5)} 380 ${X(-1,4)} 372 180 366C${X(1,4)} 372 ${X(1,5)} 380 ${X(1,6)} 394L${X(1,hp-6)} 394C${X(1,hp-4)} 370 ${X(1,hp+1)} 350 ${X(1,hp)} 324C${X(1,hp-2)} 296 ${X(1,ws+2)} 280 ${X(1,ws)} 256C${X(1,ws)} 236 ${X(1,W-18)} 220 ${X(1,W-14)} 190C${X(1,W-10)} 226 ${X(1,W-2)} 270 ${X(1,W+2)} 314C${X(1,W+4)} 328 ${X(1,W+20)} 326 ${X(1,W+18)} 312C${X(1,W+16)} 260 ${X(1,W+10)} 210 ${X(1,W+6)} 170C${X(1,W+4)} 146 ${X(1,W-6)} 134 ${X(1,42)} 128C${X(1,24)} 122 ${X(1,15)} 112 ${X(1,14)} 92Z`;
+  const SI=R('#eef4f3','#d5e3e0','#b3c9c5'),SO='#7f9c97';
+  let h=(f?pth('M180 8C140 8 134 44 138 74C140 96 134 112 128 122C146 130 214 130 232 122C226 112 220 96 222 74C226 44 220 8 180 8Z',R('#c3d6d2','#a3bdb8','#86a49e'),SO,1.6):'')+pth(body,SI,SO,2)
+   +pth('M180 14C156 14 148 34 150 56C151 78 164 98 180 100C196 98 209 78 210 56C212 34 204 14 180 14Z',SI,SO,1.8);
+  h+=g('pit',`<g>${pth('M156 52C156 32 170 26 182 27C198 28 206 40 204 52C202 60 190 62 184 60L180 68L176 60C166 62 157 60 156 52Z',R('#fbe0dc','#e8aaa4','#bd6e6b'),'#94504e',1.2,'opacity=".92"')}${pth('M160 48q6-8 12-2t12-4t14 6M164 56q10-6 18-2t18-3',0,'#a8605c',1)}${dot(180,68,5.4,R('#ffe58a','#e59a1c','#94590a'),'#7a4706',1.3)}</g>`)
+   +g('thy',pth('M178 116C172 106 164 108 165 118C166 126 173 128 177 122L183 122C187 128 194 126 195 118C196 108 188 106 182 116Z',R('#f7a894','#cf5140','#8a261b'),'#74190f',1.4))
+   +g('kid',[-1,1].map(s=>pth(`M${X(s,32)} 218C${X(s,46)} 216 ${X(s,48)} 252 ${X(s,34)} 256C${X(s,24)} 258 ${X(s,24)} 246 ${X(s,26)} 238C${X(s,22)} 230 ${X(s,22)} 220 ${X(s,32)} 218Z`,R('#d9857a','#a8463d','#6b1f1a'),'#561510',1.5)).join(''))
+   +g('adr',[-1,1].map(s=>pth(`M${X(s,20)} 220C${X(s,24)} 206 ${X(s,34)} 202 ${X(s,42)} 218C${X(s,34)} 214 ${X(s,28)} 214 ${X(s,20)} 220Z`,R('#ffe58a','#e9a426','#94590a'),'#7a4706',1.4)).join(''));
+  if(f)h+=g('ut',pth('M180 304C196 302 206 308 204 318C202 328 190 332 187 340L186 354L174 354L173 340C170 332 158 328 156 318C154 308 164 302 180 304Z',R('#fbc9c0','#de8478','#a34a42'),'#7f322c',1.5)+[-1,1].map(s=>pth(`M${X(s,22)} 312C${X(s,34)} 302 ${X(s,46)} 306 ${X(s,46)} 318`,0,'#a34a42',4)+pth(`M${X(s,22)} 312C${X(s,34)} 302 ${X(s,46)} 306 ${X(s,46)} 318`,0,'#f0a89d',2)).join(''))+g('ova',[-1,1].map(s=>pth(blob(X(s,38),326,9,7,.05,3),R('#ffeec0','#efb95a','#a8701f'),'#7f5215',1.4)+dot(X(s,36),325,1.8,'#a8701f')+dot(X(s,40),328,1.5,'#a8701f')).join(''));
+  else h+=g('tes',[-1,1].map(s=>pth(blob(X(s,9),356,7,9,.04,3),R('#ffeec0','#efb95a','#a8701f'),'#7f5215',1.4)).join(''));
+  h+=`<g id="ho-tg" style="cursor:pointer"><rect x="8" y="8" width="92" height="42" rx="10" fill="#fff" stroke="#0f766e" stroke-width="1.4"/>${tx(54,34,f?'নারী ⇄':'পুরুষ ⇄',14,'#115e59')}</g>`;
+  hoF.set(h,[['adr',150,210,'l'],['kid',143,240,'l'],...(f?[['ova',142,326,'l']]:[]),['pit',182,68,'r'],['thy',192,117,'r'],...(f?[['ut',190,322,'r']]:[['tes',190,357,'r']])],true,drawHo);
+  el('ho-tg').onclick=e=>{e.stopPropagation();hoS=f?'m':'f';hoF.clear();drawHo()}}
+views('em-seg','em',{stage:()=>players.em.stop(),plac:()=>{drawPl();plSet(pt)},horm:drawHo});
+onShow.embryo=()=>{players.em.stop();drawPl();drawHo();el('pl-cap').innerHTML=PT[pt][3]};
 
-    // Ovule at bottom
-    germCtx.fillStyle = "#fef3c7";
-    germCtx.strokeStyle = "#d97706";
-    germCtx.beginPath();
-    germCtx.ellipse(250, 300, 35, 45, 0, 0, Math.PI * 2);
-    germCtx.fill();
-    germCtx.stroke();
+/* ================= HIV ও স্বাস্থ্য ================= */
+const hiF=Figure('hi-svg','hi-leg','hi-info',{lip:['ফসফোলিপিড লেয়ার','ভাইরাসের বাইরের আবরণ।'],g120:['GP120','বাইরের গোল গ্লাইকোপ্রোটিন। এটি দিয়ে ভাইরাস শ্বেত রক্তকোষে আটকায়।'],g41:['GP41','আবরণ ভেদ করে থাকা গ্লাইকোপ্রোটিন; GP120-কে ধরে রাখে।'],cap:['ক্যাপসিড','প্রোটিনের খোলস; ভেতরে RNA থাকে।'],rna:['RNA','ভাইরাসের বংশগতির বস্তু। এতে DNA নেই।'],rt:['রিভার্স ট্রান্সক্রিপ্টেজ','এনজাইম; RNA থেকে DNA তৈরি করে।']},'HIV-এর ছেদচিত্র। অংশে চাপ দিয়ে কাজ জেনে নাও।');
+function drawHi(){const g=hiF.G,cx=180,cy=175;let kn='',st='',l='',t='';const P=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r];
+  for(let i=0;i<14;i++){const a=i/14*6.283+.2,d=a*57.3+90,p=P(a,134),s=P(a,112);kn+=tr(p[0],p[1],1,pth('M-13 3C-17-6-9-14-2-12C3-16 14-12 14-3C16 5 7 9 0 8C-6 10-11 8-13 3Z',R('#fbd0d6','#e98a9a','#a94a5e'),'#8c3549',1.4)+pth('M-7-4Q-2-8 3-4M2 1Q7-3 10 0',0,'#b85a6e',1),d);st+=tr(s[0],s[1],1,pth('M-4-16C-5-6-6 6-5 15L5 15C6 6 5-6 4-16Z',H('#fff0b8','#ecc75a','#a8811f'),'#87661a',1.3),d)}
+  for(let i=0;i<84;i++){const a=i/84*6.283,o=P(a,118),n=P(a,100),m1=P(a+.012,111),m2=P(a-.012,107);t+=`M${q(o[0])} ${q(o[1])}L${q(m1[0])} ${q(m1[1])}M${q(n[0])} ${q(n[1])}L${q(m2[0])} ${q(m2[1])}`;l+=`M${q(o[0])} ${q(o[1])}h.1M${q(n[0])} ${q(n[1])}h.1`}
+  let mt='';for(let i=0;i<60;i++){const p=P(i/60*6.283,91);mt+=`M${q(p[0])} ${q(p[1])}h.1`}
+  let h=g('g120',kn)+g('lip',dot(cx,cy,121,R('#e9f3fb','#bcd7ec','#7fa8cb'),'#4d7ba3',1.2)+pth(t,0,'#7fa3bf',1.3)+pth(l,0,'#3f6f9c',6.6))+dot(cx,cy,95,R('#f3f8fd','#cfe1f3','#9dbbdc'))+pth(mt,0,'#5a86b5',7)+g('g41',st);
+  const cp='M170 98C196 92 220 104 226 134C232 168 226 214 206 246C196 262 172 262 162 246C140 212 130 170 138 132C142 112 154 101 170 98Z',ci='M174 114C194 110 208 120 212 142C216 172 210 206 196 232C190 242 178 242 172 232C156 206 148 170 153 140C156 124 163 117 174 114Z';
+  h+=g('cap',pth(cp,R('#fff0a8','#eec84a','#ad8218'),'#7f5e10',2)+`<clipPath id="hic"><path d="${cp}"/></clipPath><g clip-path="url(#hic)">${pth(cells(130,90,236,266,11,3),0,'#96700f',1,'opacity=".7"')}</g>`+pth(ci,R('#ffffff','#fdf3e4','#ecd0a8'),'#96700f',1.4));
+  const rn=(x,s)=>{const f=curve([...Array(9)].map((_,i)=>[x+(i%2?6:-6)*s,132+i*11]));let u='';for(let i=1;i<20;i++){const p=f(i/20);u+=`M${q(p[0])} ${q(p[1])}l${q(p[2]*6*(i%2?1:-1))} ${q(p[3]*6*(i%2?1:-1))}`}return pth(u,0,'#e58b5a',1.5)+pth(lineOf(f,0,1,40),0,'#8c2f12',4.4)+pth(lineOf(f,0,1,40),0,'#dd5a2c',2.4)};
+  h+=g('rna',rn(171,1)+rn(194,-1))+g('rt',[[183,130],[184,220]].map(p=>pth(blob(p[0],p[1],8.5,7.5,.09,p[1]),R('#d6f0dc','#5fb07a','#256b3e'),'#1c5530',1.4)).join(''));
+  hiF.set(h,[['lip',72,130,'l'],['g41',72,202,'l'],['cap',146,196,'l'],['g120',311,141,'r'],['rna',198,174,'r'],['rt',186,221,'r']],true,drawHi)}
+/* CD4 */
+const cdP=(()=>{const r=rng(77);r();return[...Array(22)].map((_,i)=>[24+(i%11)*31+r()*10,34+Math.floor(i/11)*60+r()*34,r()])})(),hvP=(()=>{const r=rng(5);r();return[...Array(34)].map(()=>[12+r()*336,18+r()*134,r()])})();
+function drawCd(v){const a=v<.12?1-v*2.2:v<.7?lerp(.76,.5,(v-.12)/.58):lerp(.5,.1,(v-.7)/.3),b=v<.12?v*3:v<.2?lerp(.36,.14,(v-.12)/.08):v<.7?lerp(.14,.3,(v-.2)/.5):lerp(.3,1,(v-.7)/.3);const nc=Math.round(a*22),nv=Math.round(b*34);
+  let s=`<rect width="360" height="170" fill="${D('#fff7ee','#fbe3d2')}"/>`;cdP.forEach((p,i)=>{const on=(i*7%22)<nc;s+=on?pth(blob(p[0],p[1],13,12.5,.06,i),R('#ffffff','#dfe6f6','#a9b7dc'),'#6d7fb0',1.3)+pth(blob(p[0]-1,p[1]+1,7.5,6.6,.12,i+3),R('#c9b2e6','#7a5aa6','#4d3576'),'#4d3576',.8):pth(blob(p[0],p[1],10,9,.3,i),'none','#b9bccb',1.2,'stroke-dasharray="3 4" opacity=".7"')});
+  hvP.forEach((p,i)=>{if((i*11%34)<nv)s+=pth([0,1,2,3,4,5].map(k=>`M${q(p[0])} ${q(p[1])}l${q(Math.cos(k*1.047+i)*6)} ${q(Math.sin(k*1.047+i)*6)}`).join(''),0,'#a94a5e',1.4)+dot(p[0],p[1],3.4,'#e98a9a','#8c3549',1)});
+  el('cd-svg').innerHTML=s;el('cd-info').innerHTML=v<.12?'<b>সংক্রমণের শুরু:</b> ভাইরাস শ্বেত রক্তকোষে (CD4) ঢুকে সংখ্যা বাড়ায়।':v<.7?'<b>সুপ্ত অবস্থা:</b> অনেক দিন লক্ষণ নাও থাকতে পারে, কিন্তু শ্বেত রক্তকোষ ধীরে কমে। এ সময়েও অন্যকে ভাইরাস ছড়াতে পারে।':'<b>এইডস:</b> শ্বেত রক্তকোষ খুব কমে যায়, তাই সাধারণ সংক্রমণও মারাত্মক হয়। চিকিৎসায় ভাইরাস নিয়ন্ত্রণে রাখা যায়।'}
+scrub('cd','cd-ctl',{ms:9000,start:0,label:'সংক্রমণের পর সময়',draw:drawCd});
+sorter('ro-box',['ছড়ায়','ছড়ায় না'],[['পরীক্ষা না করা রক্ত শরীরে নেওয়া',1,'সংক্রমিত রক্ত সরাসরি রক্তে মেশে। তাই রক্ত নেওয়ার আগে HIV পরীক্ষা জরুরি।'],['আক্রান্ত ব্যক্তির সঙ্গে হাত মেলানো',0,'অক্ষত ত্বক ভেদ করে ভাইরাস ঢুকতে পারে না।'],['একই সিরিঞ্জ বা ব্লেড একাধিক জন ব্যবহার করা',1,'সুচ বা ব্লেডে লেগে থাকা রক্তে ভাইরাস থাকতে পারে।'],['মশার কামড়',0,'মশার দেহে HIV বংশবৃদ্ধি করে না, কামড়েও ছড়ায় না।'],['একই থালায় খাওয়া',0,'খাবার বা লালার মাধ্যমে HIV ছড়ায় না।'],['আক্রান্ত মা থেকে গর্ভের সন্তানে, বা বুকের দুধে',1,'গর্ভাবস্থায়, প্রসবের সময় বা বুকের দুধে ছড়াতে পারে। চিকিৎসায় এই ঝুঁকি অনেক কমে।'],['অনিরাপদ যৌনমিলন',1,'আক্রান্ত ব্যক্তির দেহরসের মাধ্যমে ভাইরাস ছড়ায়।'],['হাঁচি, কাশি বা একই ঘরে থাকা',0,'HIV বাতাসে ছড়ায় না। আক্রান্ত ব্যক্তির প্রতি সহানুভূতি দেখানো উচিত।']]);
+sorter('pu-box',['তথ্য','ভুল ধারণা'],[['বয়ঃসন্ধির শারীরিক ও মানসিক পরিবর্তনের মূল কারণ হরমোন।',1,'মেয়েদের ইস্ট্রোজেন ও প্রোজেস্টেরন এবং ছেলেদের টেস্টোস্টেরন ও অ্যান্ড্রোজেন এর জন্য দায়ী।'],['ঋতুস্রাব একটি অসুখ।',0,'এটি স্বাভাবিক শারীরিক প্রক্রিয়া। এ সময় পরিচ্ছন্নতা ও পুষ্টিকর খাবার দরকার।'],['ছেলেদের গলার স্বর বদলানো বয়ঃসন্ধির স্বাভাবিক লক্ষণ।',1,'টেস্টোস্টেরনের প্রভাবে স্বর ভারী হয়, গোঁফ-দাড়ি গজায়।'],['২০ বছরের আগে গর্ভধারণে মা ও শিশুর বাড়তি ঝুঁকি নেই।',0,'দেহ পুরোপুরি প্রস্তুত না থাকায় মা ও শিশু দুজনেরই ঝুঁকি বাড়ে।'],['মেনোপজ মানে ঋতুস্রাব স্থায়ীভাবে বন্ধ হওয়া।',1,'সাধারণত ৪০–৫০ বছর বয়সে এটি ঘটে।']]);
+views('he-seg','he',{virus:()=>{drawHi();players.cd.redraw()}});onShow.health=()=>{drawHi();players.cd.redraw()};
 
-    germCtx.fillStyle = "#78350f";
-    germCtx.font = "11px system-ui";
-    germCtx.fillText("ডিম্বক (Ovule)", 218, 305);
+quiz('qz',[['একই কুমড়া গাছের পুরুষ ফুল থেকে স্ত্রী ফুলে পরাগ গেল। এটি কোন পরাগায়ন?',['স্ব-পরাগায়ন','পর-পরাগায়ন','পরাগায়ন নয়'],0,'ফুল দুটি হলেও গাছ একটিই। তাই এটি স্ব-পরাগায়ন।'],
+['ভ্রূণথলিতে দুটি পুং জননকোষ কীসের সঙ্গে মেলে?',['দুটিই ডিম্বাণুর সঙ্গে','একটি ডিম্বাণু, অন্যটি গৌণ নিউক্লিয়াসের সঙ্গে','একটি প্রতিপাদ, অন্যটি সহকারী কোষের সঙ্গে'],1,'প্রথমটি থেকে জাইগোট (2n), দ্বিতীয়টি থেকে সস্য (3n) হয়। একে দ্বিনিষেক বলে।'],
+['নিষেকের পর ডিম্বক কীসে পরিণত হয়?',['ফল','বীজ','বীজপত্র'],1,'ডিম্বক থেকে বীজ, আর গর্ভাশয় থেকে ফল হয়।'],
+['মানবদেহে নিষেক সাধারণত কোথায় ঘটে?',['ডিম্বাশয়ে','ডিম্বনালিতে','জরায়ুতে'],1,'ডিম্বনালিতে নিষেক হয়, পরে ভ্রূণ জরায়ুর প্রাচীরে সংস্থাপিত হয়।'],
+['মায়ের রক্ত ও ভ্রূণের রক্ত কীভাবে পদার্থ বিনিময় করে?',['দুই রক্ত মিশে যায়','অমরার পাতলা প্রাচীর দিয়ে, রক্ত না মিশে','অ্যামনিয়নের তরল দিয়ে'],1,'ভিলাইয়ের প্রাচীর দিয়ে অক্সিজেন, খাদ্য, CO₂ ও বর্জ্য আদান-প্রদান হয়।'],
+['HIV দেহের কোন কোষের ক্ষতি করে?',['লোহিত রক্তকোষ','অণুচক্রিকা','শ্বেত রক্তকোষ'],2,'বিশেষ করে CD4 জাতীয় শ্বেত রক্তকোষ কমে যায়, তাই রোগ প্রতিরোধক্ষমতা নষ্ট হয়।']]);
 
-    // Pollen Grain on Stigma
-    germCtx.fillStyle = "#facc15";
-    germCtx.strokeStyle = "#ca8a04";
-    germCtx.lineWidth = 2;
-    germCtx.beginPath();
-    germCtx.arc(250, 45, 14, 0, Math.PI * 2);
-    germCtx.fill();
-    germCtx.stroke();
-
-    // Growing Pollen Tube
-    if (tubeProgress > 0) {
-      germCtx.strokeStyle = "#f59e0b";
-      germCtx.lineWidth = 8;
-      germCtx.lineCap = "round";
-      germCtx.beginPath();
-      germCtx.moveTo(250, 58);
-
-      const targetY = 58 + (240 * (tubeProgress / 100));
-      germCtx.lineTo(250, targetY);
-      germCtx.stroke();
-
-      // Tube Nucleus and 2 Male Gametes inside tube
-      if (tubeProgress > 15) {
-        // Tube Nucleus
-        germCtx.fillStyle = "#3b82f6";
-        germCtx.beginPath();
-        germCtx.arc(250, targetY - 4, 4, 0, Math.PI * 2);
-        germCtx.fill();
-
-        // 2 Male Gametes (Sperm cells)
-        germCtx.fillStyle = "#ef4444";
-        germCtx.beginPath();
-        germCtx.arc(250, Math.max(70, targetY - 26), 3.5, 0, Math.PI * 2);
-        germCtx.arc(250, Math.max(80, targetY - 42), 3.5, 0, Math.PI * 2);
-        germCtx.fill();
-      }
-    }
-
-    // Legend
-    germCtx.fillStyle = "#0f172a";
-    germCtx.font = "12px system-ui";
-    germCtx.fillText("🔴 ২ পুং গ্যামেট (শুক্রাণু)", 20, 30);
-    germCtx.fillText("🔵 নালিকা নিউক্লিয়াস", 20, 50);
-  }
-
-  function toggleGermination() {
-    const btn = document.getElementById('playBtn');
-    if (germinationTimer) {
-      clearInterval(germinationTimer);
-      germinationTimer = null;
-      btn.textContent = "▶ চালু রাখো";
-    } else {
-      btn.textContent = "⏸ থামাও";
-      germinationTimer = setInterval(() => {
-        tubeProgress += 1.5;
-        if (tubeProgress >= 100) {
-          tubeProgress = 100;
-          clearInterval(germinationTimer);
-          germinationTimer = null;
-          btn.textContent = "✔ সম্পন্ন!";
-        }
-        document.getElementById('tubeLengthVal').textContent = Math.round(tubeProgress) + "% সম্পন্ন";
-        drawGermination();
-      }, 50);
-    }
-  }
-
-  function resetGermination() {
-    if (germinationTimer) {
-      clearInterval(germinationTimer);
-      germinationTimer = null;
-    }
-    tubeProgress = 0;
-    document.getElementById('playBtn').textContent = "▶ অ্যানিমেশন শুরু করো";
-    document.getElementById('tubeLengthVal').textContent = "০% সম্পন্ন";
-    drawGermination();
-  }
-
-  /* TAB 3: DOUBLE FERTILIZATION SIMULATOR */
-  let fertStep = 0;
-  const fertCanvas = document.getElementById('fertCanvas');
-  const fertCtx = fertCanvas.getContext('2d');
-
-  function drawFert() {
-    fertCtx.clearRect(0, 0, fertCanvas.width, fertCanvas.height);
-
-    // Embryo sac oval
-    fertCtx.fillStyle = "#ffffff";
-    fertCtx.strokeStyle = "#059669";
-    fertCtx.lineWidth = 3;
-    fertCtx.beginPath();
-    fertCtx.ellipse(250, 190, 140, 170, 0, 0, Math.PI * 2);
-    fertCtx.fill();
-    fertCtx.stroke();
-
-    // Micropylar end (Bottom) - Egg apparatus
-    // Synergid 1
-    fertCtx.fillStyle = "#bfdbfe";
-    fertCtx.beginPath();
-    fertCtx.arc(215, 300, 18, 0, Math.PI * 2);
-    fertCtx.fill();
-    fertCtx.stroke();
-
-    // Synergid 2
-    fertCtx.beginPath();
-    fertCtx.arc(285, 300, 18, 0, Math.PI * 2);
-    fertCtx.fill();
-    fertCtx.stroke();
-
-    // Egg cell (Center)
-    fertCtx.fillStyle = (fertStep >= 1) ? "#fbbf24" : "#f472b6";
-    fertCtx.beginPath();
-    fertCtx.arc(250, 280, 24, 0, Math.PI * 2);
-    fertCtx.fill();
-    fertCtx.stroke();
-
-    fertCtx.fillStyle = "#831843";
-    fertCtx.font = "bold 12px system-ui";
-    fertCtx.textAlign = "center";
-    fertCtx.fillText((fertStep >= 1) ? "জাইগোট (2n)" : "ডিম্বাণু (n)", 250, 285);
-
-    // Antipodal cells (Top / Chalazal end)
-    fertCtx.fillStyle = "#e2e8f0";
-    [195, 250, 305].forEach(x => {
-      fertCtx.beginPath();
-      fertCtx.arc(x, 80, 16, 0, Math.PI * 2);
-      fertCtx.fill();
-      fertCtx.stroke();
-    });
-    fertCtx.fillStyle = "#475569";
-    fertCtx.font = "11px system-ui";
-    fertCtx.fillText("প্রতিপাদ কোষ (৩টি)", 250, 50);
-
-    // Secondary Nucleus (Center)
-    fertCtx.fillStyle = (fertStep >= 2) ? "#34d399" : "#fed7aa";
-    fertCtx.beginPath();
-    fertCtx.arc(250, 175, 30, 0, Math.PI * 2);
-    fertCtx.fill();
-    fertCtx.stroke();
-
-    fertCtx.fillStyle = "#7c2d12";
-    fertCtx.font = "bold 12px system-ui";
-    fertCtx.fillText((fertStep >= 2) ? "শস্য নিউক্লিয়াস (3n)" : "গৌণ নিউক্লিয়াস (2n)", 250, 180);
-  }
-
-  function runFertStep(step) {
-    fertStep = step;
-    const val = document.getElementById('fertStateVal');
-    const desc = document.getElementById('fertStateDesc');
-
-    if (step === 1) {
-      val.textContent = "জাইগোট গঠিত (2n)";
-      val.style.color = "#d97706";
-      desc.textContent = "১ম পুং গ্যামেট (n) + ডিম্বাণু (n) = ডিপ্লয়েড জাইগোট (2n) যা পরবর্তীতে ভ্রূণ হবে।";
-    } else if (step === 2) {
-      val.textContent = "দ্বিনিষেক সম্পন্ন (2n + 3n)";
-      val.style.color = "#059669";
-      desc.textContent = "২য় পুং গ্যামেট (n) + গৌণ নিউক্লিয়াস (2n) = ট্রিপ্লয়েড শস্য (3n Endosperm) গঠিত হলো!";
-    }
-    drawFert();
-  }
-
-  function resetFert() {
-    fertStep = 0;
-    document.getElementById('fertStateVal').textContent = "হ্যাপ্লয়েড গ্যামেট (n)";
-    document.getElementById('fertStateVal').style.color = "#134e4a";
-    document.getElementById('fertStateDesc').textContent = "বোতাম চেপে ১ম ও ২য় নিষেক পরিচালনা করো";
-    drawFert();
-  }
-
-  // Initialize
-  window.addEventListener('load', () => {
-    drawGermination();
-    drawFert();
-    selectPart('carpel');
-  });
-</script>
-</body>
-</html>
+boot();
+</script></body></html>

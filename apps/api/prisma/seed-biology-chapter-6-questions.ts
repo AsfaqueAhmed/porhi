@@ -30,21 +30,21 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ইমবাইবিশন।",
-      "coreConcept": "সেলুলোজ, স্টার্চ ও জিলাটিনের মতো হাইড্রোফিলিক কলয়েডীয় পদার্থ পানি চুষে নেয়, যাকে ইমবাইবিশন বলে।",
+      "directAnswer": "সঠিক উত্তর: ইমবাইবিশন।",
+      "coreConcept": "সেলুলোজ, স্টার্চ ও জিলাটিন হাইড্রোফিলিক বা পানিপ্রিয় কলয়েড। শুকনা অবস্থায় এরা তরলের সংস্পর্শে এলে তা শুষে স্ফীত হয়; কোষপ্রাচীর ও প্রোটোপ্লাজমও এভাবে পানি নেয়।",
       "distractorAnalysis": {
-        "opt_bio_6_01_b": "ব্যাপন হলো উচ্চ ঘনত্ব থেকে নিম্ন ঘনত্বে অণুর স্বতঃস্ফূর্ত ব্যাপন।",
+        "opt_bio_6_01_b": "ব্যাপনে অণু বেশি ঘনত্বের এলাকা থেকে কম ঘনত্বের এলাকায় ছড়ায়; কলয়েডের শোষণ এর শর্ত নয়।",
         "opt_bio_6_01_c": "অভিস্রবণের জন্য বৈষম্যভেদ্য পর্দা ও দুটি ভিন্ন ঘনত্বের দ্রবণ প্রয়োজন।",
         "opt_bio_6_01_d": "প্রস্বেদন হলো উদ্ভিদের বায়বীয় অঙ্গ দিয়ে বাষ্পাকারে পানি বের হওয়া।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 125
+        "pageNumber": 127
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -62,12 +62,12 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       },
       {
         "id": "opt_bio_6_02_b",
-        "text": "ভূগর্ভস্থ গভীর পানি",
+        "text": "ভূগর্ভের গভীর পানি",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_02_c",
-        "text": "মহাকর্ষীয় নিষ্কাশিত পানি",
+        "text": "নিষ্কাশিত মহাকর্ষীয় পানি",
         "isCorrect": false
       },
       {
@@ -77,8 +77,8 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: কৈশিক পানি।",
-      "coreConcept": "মাটির কণাগুলোর মধ্যবর্তী সূক্ষ্ম রন্ধ্রে আটকে থাকা কৈশিক পানিই (Capillary water) মূলরোম দ্বারা শোষিত হয়।",
+      "directAnswer": "সঠিক উত্তর: কৈশিক পানি।",
+      "coreConcept": "মাটির কণার ফাঁকে আটকে থাকা কৈশিক পানিই (capillary water) মূলরোম শোষণ করে।",
       "distractorAnalysis": {
         "opt_bio_6_02_b": "ভূগর্ভস্থ গভীর পানি সাধারণ মূলের নাগালের বাইরে থাকে।",
         "opt_bio_6_02_c": "মহাকর্ষীয় পানি মাটির নিচে চুইয়ে চলে যায়, উদ্ভিদ তা পায় না।",
@@ -87,11 +87,11 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 127
+        "pageNumber": 129
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "রাজশাহী বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -104,41 +104,41 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_03_a",
-        "text": "প্লাজমামেমব্রেন বা কোষঝিল্লি",
+        "text": "কোষঝিল্লি",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_03_b",
-        "text": "সেলুলোজ নির্মিত কোষপ্রাচীর",
+        "text": "কোষপ্রাচীর",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_03_c",
-        "text": "কিউটিকল স্তর",
+        "text": "কিউটিকল",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_03_d",
-        "text": "নিউক্লিওলাস",
+        "text": "কোষরস",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: প্লাজমামেমব্রেন বা কোষঝিল্লি।",
-      "coreConcept": "প্লাজমামেমব্রেন কেবল দ্রাবক অণুকে প্রবেশ করতে দেয় কিন্তু দ্রাব অণু প্রবেশে বাধা দেয়।",
+      "directAnswer": "সঠিক উত্তর: কোষঝিল্লি।",
+      "coreConcept": "কোষঝিল্লি বৈষম্যভেদ্য: দ্রাবক পার হয়, কিন্তু সব দ্রাব অবাধে পার হতে পারে না। তাই কোষে অভিস্রবণ ঘটে।",
       "distractorAnalysis": {
-        "opt_bio_6_03_b": "সেলুলোজ কোষপ্রাচীর সম্পূর্ণ ভেদ্য পর্দা।",
-        "opt_bio_6_03_c": "কিউটিকল স্তর পানি ও গ্যাসের জন্য অভেদ্য।",
-        "opt_bio_6_03_d": "নিউক্লিওলাস নিউক্লিয়াসের ভেতরে অবস্থিত অঙ্গাণু।"
+        "opt_bio_6_03_b": "সেলুলোজের কোষপ্রাচীর ভেদ্য; দ্রাব ও দ্রাবক দুটিই পার হতে পারে।",
+        "opt_bio_6_03_c": "কিউটিকল পাতার বাইরের আবরণ; এটি পানি বের হওয়া কমায়।",
+        "opt_bio_6_03_d": "কোষরস হলো পানি ও দ্রবীভূত লবণ, কোনো পর্দা নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 126
+        "pageNumber": 128
       }
     },
     "difficulty": "EASY",
-    "boardSource": "চট্টগ্রাম বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -147,16 +147,16 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_04",
     "topicId": "top_ssc_biology_ch6_1",
     "type": "MCQ",
-    "stem": "উদ্ভিদ কোষে পানি প্রবেশের পর কোষপ্রাচীরে সৃষ্ট বিপরীত চাপকে কী বলা হয়?",
+    "stem": "পাতার মেসোফিল টিস্যুর পানির ঘাটতিযুক্ত কোষ পাশের কোষ থেকে পানি টেনে নেয় কিসের ফলে?",
     "options": [
       {
         "id": "opt_bio_6_04_a",
-        "text": "প্রাচীর চাপ (Wall pressure)",
+        "text": "ব্যাপন চাপ ঘাটতি",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_04_b",
-        "text": "ব্যাপন চাপ ঘাটতি",
+        "text": "আপেক্ষিক আর্দ্রতা",
         "isCorrect": false
       },
       {
@@ -166,26 +166,26 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       },
       {
         "id": "opt_bio_6_04_d",
-        "text": "ইমবাইবিশন চাপ",
+        "text": "ক্যালোজ জমা হওয়া",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: প্রাচীর চাপ।",
-      "coreConcept": "অন্তঃঅভিস্রবণে কোষ স্ফীত হলে প্রোটোপ্লাজম প্রাচীরে রসস্ফীতি চাপ দেয় এবং প্রাচীর ভেতরের দিকে প্রাচীর চাপ সৃষ্টি করে।",
+      "directAnswer": "সঠিক উত্তর: ব্যাপন চাপ ঘাটতি।",
+      "coreConcept": "একই বায়ুচাপে দ্রবণ ও দ্রাবকের ব্যাপন চাপের পার্থক্যই ব্যাপন চাপ ঘাটতি। প্রস্বেদনে পানি হারানো কোষে এই ঘাটতি তৈরি হয় বলে সে পাশের কোষ থেকে পানি টানে। পানি কম → ঘাটতি বেশি → টান বেশি।",
       "distractorAnalysis": {
-        "opt_bio_6_04_b": "ব্যাপন চাপ ঘাটতি হলো বিশুদ্ধ দ্রাবক ও দ্রবণের ব্যাপন চাপের পার্থক্য।",
-        "opt_bio_6_04_c": "বায়ুমণ্ডলীয় চাপ বহিঃপরিবেশের বায়ুর ওজনজনিত চাপ।",
-        "opt_bio_6_04_d": "ইমবাইবিশন চাপ কলয়েড কর্তৃক পানি শোষণে সৃষ্ট চাপ।"
+        "opt_bio_6_04_b": "আপেক্ষিক আর্দ্রতা বায়ুর জলীয়বাষ্পের অনুপাত; এটি প্রস্বেদনের বাহ্যিক প্রভাবক।",
+        "opt_bio_6_04_c": "বায়ুমণ্ডলীয় চাপ দুই পাশের কোষে একই থাকে, তাই পানি টানার কারণ হয় না।",
+        "opt_bio_6_04_d": "ক্যালোজ শীতকালে সিভনলের রন্ধ্রে জমে খাদ্য চলাচল কমায়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 127
+        "pageNumber": 128
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "কুমিল্লা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -194,45 +194,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_05",
     "topicId": "top_ssc_biology_ch6_1",
     "type": "MCQ",
-    "stem": "উদ্ভিদে খনিজ লবণ সক্রিয় শোষণের (Active absorption) ক্ষেত্রে কোন মতবাদটি সুপরিচিত?",
+    "stem": "উদ্ভিদের সক্রিয় শোষণকে (Active absorption) নিষ্ক্রিয় শোষণ থেকে কোন বৈশিষ্ট্য আলাদা করে?",
     "options": [
       {
         "id": "opt_bio_6_05_a",
-        "text": "সাইটোক্রোম পাম্প বা লুন্ডেগড় মতবাদ",
+        "text": "বিপাকীয় শক্তির প্রয়োজন হয়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_05_b",
-        "text": "ডিক্সন ও জলির মতবাদ",
+        "text": "কেবল পানি শোষিত হয়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_05_c",
-        "text": "মুঞ্চের চাপ-প্রবাহ মতবাদ",
+        "text": "মূলের কোনো ভূমিকা থাকে না",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_05_d",
-        "text": "ডারউইনের প্রাকৃতিক নির্বাচন মতবাদ",
+        "text": "কেবল রাতের বেলায় ঘটে",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: সাইটোক্রোম পাম্প বা লুন্ডেগড় মতবাদ।",
-      "coreConcept": "বিজ্ঞানী লুন্ডেগড় ও বার্স্ট্রম অ্যানায়ন সক্রিয় শোষণে সাইটোক্রোম পাম্প মতবাদ প্রস্তাব করেন।",
+      "directAnswer": "সঠিক উত্তর: বিপাকীয় শক্তির প্রয়োজন হয়।",
+      "coreConcept": "সক্রিয় শোষণে খনিজ লবণ পরিবহনের জন্য কোষে উৎপন্ন বিপাকীয় শক্তি লাগে। নিষ্ক্রিয় শোষণে ইমবাইবিশন ও অভিস্রবণে লবণ ঢোকে, শক্তি লাগে না। সক্রিয় = শক্তি লাগে।",
       "distractorAnalysis": {
-        "opt_bio_6_05_b": "ডিক্সন ও জলির মতবাদ রসের উৎস্রোত সম্পর্কিত।",
-        "opt_bio_6_05_c": "মুঞ্চের মতবাদ ফ্লোয়েমে খাদ্য পরিবহন সম্পর্কিত।",
-        "opt_bio_6_05_d": "ডারউইনের মতবাদ জৈব অভিব্যক্তির তত্ত্ব।"
+        "opt_bio_6_05_b": "সক্রিয় শোষণে খনিজ লবণ আয়নরূপে শোষিত হয়, শুধু পানি নয়।",
+        "opt_bio_6_05_c": "দুই ধরনের শোষণই মূলের মাধ্যমে ঘটে।",
+        "opt_bio_6_05_d": "দিন-রাতের কোনো শর্ত সক্রিয় শোষণের সংজ্ঞায় নেই।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 129
+        "pageNumber": 130
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "যশোর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -241,45 +241,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_06",
     "topicId": "top_ssc_biology_ch6_1",
     "type": "MCQ",
-    "stem": "উদ্ভিদ কোন রূপে মাটি থেকে নাইট্রোজেন সবচেয়ে বেশি শোষণ করে?",
+    "stem": "উদ্ভিদ মাটি থেকে খনিজ লবণ কোন রূপে শোষণ করে?",
     "options": [
       {
         "id": "opt_bio_6_06_a",
-        "text": "নাইট্রেট আয়ন ($NO_3^-$)",
+        "text": "আয়ন হিসেবে",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_06_b",
-        "text": "আণবিক নাইট্রোজেন গ্যাস ($N_2$)",
+        "text": "কঠিন লবণের দানা হিসেবে",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_06_c",
-        "text": "নাইট্রাইট আয়ন ($NO_2^-$)",
+        "text": "গ্যাসীয় অণু হিসেবে",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_06_d",
-        "text": "ইউরিয়া যৌগ",
+        "text": "জৈব যৌগ হিসেবে",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: নাইট্রেট আয়ন।",
-      "coreConcept": "উদ্ভিদ মাটি থেকে প্রধানত নাইট্রেট ($NO_3^-$) এবং কিছু ক্ষেত্রে অ্যামোনিয়াম ($NH_4^+$) আয়ন শোষণ করে।",
+      "directAnswer": "সঠিক উত্তর: আয়ন হিসেবে।",
+      "coreConcept": "মাটির পানিতে দ্রবীভূত লবণ আয়নে বিভক্ত থাকে, যেমন K⁺, NO₃⁻ ও Ca²⁺। মূলের অগ্রভাগের কোষ বিভাজন অঞ্চল প্রধানত এসব আয়ন শোষণ করে।",
       "distractorAnalysis": {
-        "opt_bio_6_06_b": "উদ্ভিদ সরাসরি বাতাস থেকে $N_2$ গ্যাস গ্রহণ করতে পারে না।",
-        "opt_bio_6_06_c": "নাইট্রাইট আয়ন উদ্ভিদের জন্য বিষাক্ত ও কম স্থিতিশীল।",
-        "opt_bio_6_06_d": "ইউরিয়া সরাসরি মূলরোম দ্বারা খুব কম শোষিত হয়, মাটিতে ভেঙে আয়ন হয়।"
+        "opt_bio_6_06_b": "কঠিন দানা মূলের কোষে ঢুকতে পারে না; আগে মাটির পানিতে দ্রবীভূত হতে হয়।",
+        "opt_bio_6_06_c": "খনিজ লবণ মাটির পানিতে দ্রবীভূত থাকে, গ্যাস হিসেবে নয়।",
+        "opt_bio_6_06_d": "উদ্ভিদ জৈব যৌগ নিজে তৈরি করে; মাটি থেকে নেয় অজৈব আয়ন।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 129
+        "pageNumber": 130
       }
     },
     "difficulty": "HARD",
-    "boardSource": "দিনাজপুর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -292,41 +292,41 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_07_a",
-        "text": "অ্যাপোপ্লাস্ট পথ (Apoplast pathway)",
+        "text": "অ্যাপোপ্লাস্ট পথ",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_07_b",
-        "text": "সিমপ্লাস্ট পথ (Symplast pathway)",
+        "text": "সিমপ্লাস্ট পথ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_07_c",
-        "text": "ভ্যাকুওলার পথ",
+        "text": "ফ্লোয়েম পথ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_07_d",
-        "text": "প্লাজমোডেসমাটা পথ",
+        "text": "সিভনল পথ",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: অ্যাপোপ্লাস্ট পথ।",
+      "directAnswer": "সঠিক উত্তর: অ্যাপোপ্লাস্ট পথ।",
       "coreConcept": "নির্জীব কোষপ্রাচীর ও আন্তঃকোষীয় ফাঁক দিয়ে পানির অবাধ চলাচলকে অ্যাপোপ্লাস্ট বলে।",
       "distractorAnalysis": {
-        "opt_bio_6_07_b": "সিমপ্লাস্ট পথ সজীব প্রোটোপ্লাজমের মধ্য দিয়ে ঘটে।",
-        "opt_bio_6_07_c": "ভ্যাকুওলার পথে পানি সরাসরি কোষগহ্বরে প্রবেশ করে।",
-        "opt_bio_6_07_d": "প্লাজমোডেসমাটা সিমপ্লাস্ট পথের সাইটোপ্লাজমীয় সংযোগ।"
+        "opt_bio_6_07_b": "সিমপ্লাস্ট পথে পানি কোষঝিল্লি পেরিয়ে সজীব কোষের ভেতর দিয়ে চলে।",
+        "opt_bio_6_07_c": "ফ্লোয়েম পাতায় তৈরি খাদ্য পরিবহন করে, মূলরোম থেকে পানি নয়।",
+        "opt_bio_6_07_d": "সিভনল ফ্লোয়েমের অংশ; এতে খাদ্য চলে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 128
+        "pageNumber": 129
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সিলেট বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -335,45 +335,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_08",
     "topicId": "top_ssc_biology_ch6_1",
     "type": "MCQ",
-    "stem": "কোন অঙ্গাণুর মাধ্যমে পাশাপাশি দুটি উদ্ভিদ কোষের সাইটোপ্লাজম সরাসরি যুক্ত থাকে?",
+    "stem": "মূলরোম থেকে পানি এক কোষ থেকে পাশের কোষে যেতে যেতে কর্টেক্সে পৌঁছানোর পদ্ধতিকে কী বলে?",
     "options": [
       {
         "id": "opt_bio_6_08_a",
-        "text": "প্লাজমোডেসমাটা (Plasmodesmata)",
+        "text": "কোষান্তর অভিস্রবণ",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_08_b",
-        "text": "মাইটোকন্ড্রিয়া",
+        "text": "কিউটিকুলার প্রস্বেদন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_08_c",
-        "text": "লাইসোজোম",
+        "text": "ফ্যাগোসাইটোসিস",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_08_d",
-        "text": "টোনোপ্লাস্ট",
+        "text": "সালোকসংশ্লেষণ",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: প্লাজমোডেসমাটা।",
-      "coreConcept": "দুটি সংলগ্ন উদ্ভিদ কোষের কোষপ্রাচীরের সূক্ষ্ম ছিদ্র দিয়ে সাইটোপ্লাজমীয় সংযোগকে প্লাজমোডেসমাটা বলে।",
+      "directAnswer": "সঠিক উত্তর: কোষান্তর অভিস্রবণ।",
+      "coreConcept": "মূলরোমে ঢোকা পানি কোষ থেকে কোষে অভিস্রবণ (cell to cell osmosis) পদ্ধতিতে কর্টেক্স, অন্তঃত্বক ও পরিচক্র পেরিয়ে পরিবহন কলাগুচ্ছে পৌঁছায়।",
       "distractorAnalysis": {
-        "opt_bio_6_08_b": "মাইটোকন্ড্রিয়া কোষের শ্বসন ও শক্তি উৎপাদন অঙ্গাণু।",
-        "opt_bio_6_08_c": "লাইসোজোম হাইড্রোলাইটিক এনজাইম ধারণকারী অঙ্গাণু।",
-        "opt_bio_6_08_d": "টোনোপ্লাস্ট হলো কোষগহ্বরকে আবৃতকারী পর্দা।"
+        "opt_bio_6_08_b": "কিউটিকুলার প্রস্বেদনে কিউটিকল ভেদ করে পানি বাষ্পাকারে বের হয়।",
+        "opt_bio_6_08_c": "ফ্যাগোসাইটোসিসে শ্বেত রক্তকোষ জীবাণু ভক্ষণ করে।",
+        "opt_bio_6_08_d": "সালোকসংশ্লেষণে খাদ্য তৈরি হয়; এটি পানি চলার পদ্ধতি নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 128
+        "pageNumber": 129
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "ময়মনসিংহ বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -406,21 +406,21 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ৯০% থেকে ৯৫%।",
-      "coreConcept": "উদ্ভিদের অধিকাংশ বাষ্পমোচন পাতার পত্ররন্ধ্রের মাধ্যমেই নিয়ন্ত্রিত ও সম্পন্ন হয়।",
+      "directAnswer": "সঠিক উত্তর: ৯০% থেকে ৯৫%।",
+      "coreConcept": "মোট প্রস্বেদনের ৯০-৯৫% ঘটে পত্ররন্ধ্র দিয়ে। বাকি সামান্য অংশ কিউটিকল ও লেন্টিসেল দিয়ে ঘটে।",
       "distractorAnalysis": {
         "opt_bio_6_09_b": "৫০-৬০% অনেক কম মান, পত্ররন্ধ্রীয় প্রস্বেদন এর চেয়ে অনেক বেশি।",
-        "opt_bio_6_09_c": "১০-২০% ত্বকীয় বা কিউটিকুলার প্রস্বেদনের চেয়ে বেশি কিন্তু পত্ররন্ধ্রের নয়।",
-        "opt_bio_6_09_d": "১-৩% লেন্টিকুলার ও কিউটিকুলার প্রস্বেদনের পরিসীমা।"
+        "opt_bio_6_09_c": "১০-২০% হলে পত্ররন্ধ্র প্রধান পথ হতো না; বাস্তবে এটিই প্রধান পথ।",
+        "opt_bio_6_09_d": "অতি অল্প প্রস্বেদন হয় কিউটিকল ও লেন্টিসেল দিয়ে, পত্ররন্ধ্র দিয়ে নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 132
+        "pageNumber": 133
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -433,7 +433,7 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_10_a",
-        "text": "প্রয়োজনীয় অমঙ্গল (A Necessary Evil)",
+        "text": "প্রয়োজনীয় ক্ষতি (Necessary Evil)",
         "isCorrect": true
       },
       {
@@ -443,31 +443,31 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       },
       {
         "id": "opt_bio_6_10_c",
-        "text": "শারীরবৃত্তীয় আশীর্বাদ",
+        "text": "অপ্রয়োজনীয় ক্ষতি (Useless Loss)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_10_d",
-        "text": "জৈব রাসায়নিক দুর্ঘটনা",
+        "text": "শারীরবৃত্তীয় দুর্ঘটনা",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: প্রয়োজনীয় অমঙ্গল।",
-      "coreConcept": "কার্টিস ১৯২৬ সালে প্রস্বেদনকে প্রয়োজনীয় অথচ ক্ষতিকর বিবেচনা করে 'Necessary Evil' বলেন।",
+      "directAnswer": "সঠিক উত্তর: প্রয়োজনীয় ক্ষতি (Necessary Evil)।",
+      "coreConcept": "প্রস্বেদনে পানি হারালেও এর টানে পানি ও লবণ পাতায় ওঠে এবং পাতা ঠান্ডা থাকে। এই বিপরীতমুখী বৈশিষ্ট্যের জন্য কার্টিস একে প্রয়োজনীয় ক্ষতি বা অমঙ্গল বলেন।",
       "distractorAnalysis": {
         "opt_bio_6_10_b": "'জীবনের তরল' পানিকে বলা হয়।",
-        "opt_bio_6_10_c": "শারীরবৃত্তীয় আশীর্বাদ প্রস্বেদনের প্রচলিত বৈজ্ঞানিক নাম নয়।",
-        "opt_bio_6_10_d": "প্রস্বেদন কোনো দুর্ঘটনা নয়, নিয়ন্ত্রিত প্রক্রিয়া।"
+        "opt_bio_6_10_c": "কার্টিস প্রস্বেদনকে ক্ষতিকর বললেও অপ্রয়োজনীয় বলেননি।",
+        "opt_bio_6_10_d": "প্রস্বেদন নিয়ন্ত্রিত ও স্বাভাবিক শারীরবৃত্তীয় প্রক্রিয়া, দুর্ঘটনা নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 135
+        "pageNumber": 136
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "বরিশাল বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -476,45 +476,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_11",
     "topicId": "top_ssc_biology_ch6_2",
     "type": "MCQ",
-    "stem": "দিনের বেলা পত্ররন্ধ্র উন্মুক্ত হওয়ার মূল শারীরবৃত্তীয় কারণ কোনটি?",
+    "stem": "আলোর উপস্থিতিতে প্রস্বেদনের হার বেড়ে যাওয়ার প্রধান কারণ কোনটি?",
     "options": [
       {
         "id": "opt_bio_6_11_a",
-        "text": "রক্ষীকোষে $K^+$ আয়ন প্রবেশ ও রসস্ফীতি চাপ বৃদ্ধি",
+        "text": "পত্ররন্ধ্র খুলে যায়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_11_b",
-        "text": "রক্ষীকোষ থেকে পানি বাইরে বের হয়ে যাওয়া",
+        "text": "পাতার কিউটিকল গলে যায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_11_c",
-        "text": "পাতার কিউটিকল গলে যাওয়া",
+        "text": "মূলরোম শোষণ বন্ধ করে",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_11_d",
-        "text": "ক্লোরোফিল বিনষ্ট হওয়া",
+        "text": "বায়ুর আর্দ্রতা বেড়ে যায়",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: রক্ষীকোষে $K^+$ আয়ন প্রবেশ ও রসস্ফীতি চাপ বৃদ্ধি।",
-      "coreConcept": "আলোর উপস্থিতিতে সক্রিয় $K^+$ পাম্প চালু হয়ে অভিস্রবণিক ঘনত্ব বাড়ায়, পানি রক্ষীকোষে ঢুকে রন্ধ্র খোলে।",
+      "directAnswer": "সঠিক উত্তর: পত্ররন্ধ্র খুলে যায়।",
+      "coreConcept": "আলোয় পত্ররন্ধ্র খোলে এবং পাতার তাপমাত্রাও বাড়ে, তাই প্রস্বেদন বাড়ে। অন্ধকারে পত্ররন্ধ্র বন্ধ থাকে।",
       "distractorAnalysis": {
-        "opt_bio_6_11_b": "পানি বের হয়ে গেলে রক্ষীকোষ শিথিল হয় ও রন্ধ্র বন্ধ হয়ে যায়।",
-        "opt_bio_6_11_c": "কিউটিকল গলে যাওয়া কোনো জৈবিক প্রক্রিয়া নয়।",
-        "opt_bio_6_11_d": "ক্লোরোফিল বিনষ্ট হলে পাতা খাদ্য তৈরি করতে পারে না।"
+        "opt_bio_6_11_b": "কিউটিকল আলোয় গলে না।",
+        "opt_bio_6_11_c": "মূলের শোষণ বন্ধ হলে প্রস্বেদন বাড়ার বদলে কমত।",
+        "opt_bio_6_11_d": "আর্দ্রতা বাড়লে প্রস্বেদন কমে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 133
+        "pageNumber": 134
       }
     },
     "difficulty": "EASY",
-    "boardSource": "চট্টগ্রাম বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -527,27 +527,27 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_12_a",
-        "text": "প্রস্বেদনের হার হ্রাস পায়",
+        "text": "হার কমে যায়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_12_b",
-        "text": "প্রস্বেদনের হার বৃদ্ধি পায়",
+        "text": "হার বেড়ে যায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_12_c",
-        "text": "প্রস্বেদন পুরোপুরি বন্ধ হয়",
+        "text": "সম্পূর্ণ বন্ধ হয়ে যায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_12_d",
-        "text": "কোনো প্রভাব পড়ে না",
+        "text": "কোনো পরিবর্তন হয় না",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: প্রস্বেদনের হার হ্রাস পায়।",
+      "directAnswer": "সঠিক উত্তর: হার কমে যায়।",
       "coreConcept": "বাতাসে জলীয় বাষ্প বেশি থাকলে পাতার মেসোফিল ও বায়ুমণ্ডলের ব্যাপন চাপ ঘাটতি কমে যায়, ফলে প্রস্বেদন হ্রাস পায়।",
       "distractorAnalysis": {
         "opt_bio_6_12_b": "শুষ্ক বাতাসেই প্রস্বেদন বাড়ে, আর্দ্র বাতাসে নয়।",
@@ -561,7 +561,7 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "রাজশাহী বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -594,21 +594,21 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: লেন্টিসেল।",
-      "coreConcept": "গৌণ বৃদ্ধির সময় কাণ্ডের কর্ক টিস্যু ফেটে যে রন্ধ্র তৈরি হয় তাকে লেন্টিসেল বলে, যা দিয়ে ১% প্রস্বেদন ঘটে।",
+      "directAnswer": "সঠিক উত্তর: লেন্টিসেল।",
+      "coreConcept": "গৌণ বৃদ্ধি হলে কাণ্ডের বাকল ফেটে লেন্টিসেল নামক ছিদ্র হয়। এর ভেতর দিয়ে অল্প পানি বের হওয়াই লেন্টিকুলার প্রস্বেদন।",
       "distractorAnalysis": {
         "opt_bio_6_13_b": "স্টোমাটা প্রধানত কচি পাতা ও কচি কান্ডে থাকে।",
-        "opt_bio_6_13_c": "হাইড্যাথোড পানি মোচন বা গুটেশন অঙ্গ।",
-        "opt_bio_6_13_d": "ভেসেল হলো জাইলেমের সংবহন নালী।"
+        "opt_bio_6_13_c": "হাইড্যাথোড পাতার কিনারায় থাকে এবং পানি তরল আকারে বের করে।",
+        "opt_bio_6_13_d": "ভেসেল জাইলেমের পানি পরিবাহী নালি, বাকলের ছিদ্র নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 132
+        "pageNumber": 133
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "যশোর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -617,45 +617,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_14",
     "topicId": "top_ssc_biology_ch6_2",
     "type": "MCQ",
-    "stem": "পানি শোষণের তুলনায় প্রস্বেদনের হার বেশি হলে উদ্ভিদের যে ঢলে পড়া অবস্থা হয় তাকে কী বলে?",
+    "stem": "মাটিতে পানির ঘাটতির সময়ে পানি হারানো ঠেকাতে শীত মৌসুমে বহু উদ্ভিদে কী ঘটে?",
     "options": [
       {
         "id": "opt_bio_6_14_a",
-        "text": "উইল্টিং বা নেতিয়ে পড়া (Wilting)",
+        "text": "পাতা ঝরে যায়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_14_b",
-        "text": "গুটেশন (Guttation)",
+        "text": "নতুন পাতা গজায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_14_c",
-        "text": "ইটিঅলেশন (Etiolation)",
+        "text": "পত্ররন্ধ্র সংখ্যায় বাড়ে",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_14_d",
-        "text": "ক্লোরোসিস (Chlorosis)",
+        "text": "মূল ঝরে যায়",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: উইল্টিং বা নেতিয়ে পড়া।",
-      "coreConcept": "কোষের রসস্ফীতি নষ্ট হয়ে গাছ হেলে বা নেতিয়ে পড়াকে উইল্টিং বলে, যা দীর্ঘস্থায়ী হলে গাছ মারা যায়।",
+      "directAnswer": "সঠিক উত্তর: পাতা ঝরে যায়।",
+      "coreConcept": "মাটিতে পানি কম থাকলে শোষণ কমে, কিন্তু প্রস্বেদন চলতে থাকে। পাতা ঝরে গেলে প্রস্বেদনের তল কমে, তাই পানির ঘাটতি কমে।",
       "distractorAnalysis": {
-        "opt_bio_6_14_b": "গুটেশন হলো তরল আকারে পানি বের হওয়া।",
-        "opt_bio_6_14_c": "ইটিঅলেশন হলো আলোর অভাবে উদ্ভিদের ফ্যাকাশে হওয়া।",
-        "opt_bio_6_14_d": "ক্লোরোসিস হলো খনিজের অভাবে পাতা হলুদ হওয়া।"
+        "opt_bio_6_14_b": "নতুন পাতা প্রস্বেদনের তল বাড়াত।",
+        "opt_bio_6_14_c": "পত্ররন্ধ্র বাড়লে পানি হারানো আরও বাড়ত।",
+        "opt_bio_6_14_d": "মূল না থাকলে উদ্ভিদ পানি শোষণই করতে পারত না।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 135
+        "pageNumber": 136
       }
     },
     "difficulty": "HARD",
-    "boardSource": "দিনাজপুর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -664,45 +664,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_15",
     "topicId": "top_ssc_biology_ch6_2",
     "type": "MCQ",
-    "stem": "মরুজ উদ্ভিদে (Xerophytes) প্রস্বেদন রোধে পাতার পৃষ্ঠে কিসের পুরু আবরণ থাকে?",
+    "stem": "পাতার বহিঃত্বকের উপরে ও নিচে যে কিউটিকল থাকে, তা কোন পদার্থে তৈরি?",
     "options": [
       {
         "id": "opt_bio_6_15_a",
-        "text": "কিউটিকল ও মোমের স্তর",
+        "text": "কিউটিন",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_15_b",
-        "text": "স্টার্চ স্তর",
+        "text": "স্টার্চ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_15_c",
-        "text": "পেপটিন স্তর",
+        "text": "ক্যালোজ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_15_d",
-        "text": "হিমোগ্লোবিন স্তর",
+        "text": "জিলাটিন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: কিউটিকল ও মোমের স্তর।",
-      "coreConcept": "মরুজ উদ্ভিদের কিউটিকুলার স্তর অত্যন্ত পুরু হওয়ায় পানি বাষ্পীভবনে বাধা সৃষ্টি করে।",
+      "directAnswer": "সঠিক উত্তর: কিউটিন।",
+      "coreConcept": "কিউটিনের আবরণকেই কিউটিকল বলে। এটি ভেদ করে সামান্য পানি বাষ্পাকারে বের হয়; একে কিউটিকুলার প্রস্বেদন বলে।",
       "distractorAnalysis": {
-        "opt_bio_6_15_b": "স্টার্চ কোষাভ্যন্তরে সঞ্চিত খাদ্য।",
-        "opt_bio_6_15_c": "পেপটিন মধ্যপর্দায় থাকে।",
-        "opt_bio_6_15_d": "হিমোগ্লোবিন প্রাণীর রক্তে থাকে, উদ্ভিদে নয়।"
+        "opt_bio_6_15_b": "স্টার্চ কোষের ভেতরের সঞ্চিত খাদ্য।",
+        "opt_bio_6_15_c": "ক্যালোজ শীতকালে সিভনলের রন্ধ্রে জমে।",
+        "opt_bio_6_15_d": "জিলাটিন একটি হাইড্রোফিলিক কলয়েড; পাতার আবরণে থাকে না।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 134
+        "pageNumber": 133
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "কুমিল্লা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -711,36 +711,36 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_16",
     "topicId": "top_ssc_biology_ch6_2",
     "type": "MCQ",
-    "stem": "কোন রঙের আলোতে পত্ররন্ধ্র সবচেয়ে দ্রুত ও সক্রিয়ভাবে উন্মুক্ত হয়?",
+    "stem": "বায়ুপ্রবাহ বাড়লে সাধারণত প্রস্বেদনের হার বাড়ে কেন?",
     "options": [
       {
         "id": "opt_bio_6_16_a",
-        "text": "নীল ও লাল আলো",
+        "text": "পাতার চারপাশের আর্দ্র বায়ু সরে যায়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_16_b",
-        "text": "সবুজ আলো",
+        "text": "বায়ু পাতার কিউটিকল পুরু করে দেয়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_16_c",
-        "text": "অবলোহিত আলো",
+        "text": "বায়ুর আপেক্ষিক আর্দ্রতা বেড়ে যায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_16_d",
-        "text": "হলুদ আলো",
+        "text": "বায়ু মূলরোমে সরাসরি পানি ঢোকায়",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: নীল ও লাল আলো।",
-      "coreConcept": "নীল আলো ফোটোট্রপিন রিসেপ্টর উদ্দীপিত করে এবং লাল আলো সালোকসংশ্লেষণ বাড়িয়ে পত্ররন্ধ্র খোলে।",
+      "directAnswer": "সঠিক উত্তর: পাতার চারপাশের আর্দ্র বায়ু সরে যায়।",
+      "coreConcept": "প্রস্বেদনে পাতার চারপাশের বায়ু জলীয়বাষ্পে সম্পৃক্ত হলে হার কমে। বায়ুপ্রবাহ সেই বায়ু সরিয়ে শুষ্ক বায়ু আনে, তাই হার আবার বাড়ে।",
       "distractorAnalysis": {
-        "opt_bio_6_16_b": "সবুজ আলো ক্লোরোফিল প্রতিফলিত করে, কার্যকর নয়।",
-        "opt_bio_6_16_c": "অবলোহিত আলো উত্তাপ দেয় কিন্তু ফোটোরিসেপ্টর জাগায় না।",
-        "opt_bio_6_16_d": "হলুদ আলোর কার্যকারিতা তুলনামূলক কম।"
+        "opt_bio_6_16_b": "কিউটিকলের পুরুত্ব বায়ুপ্রবাহে সাথে সাথে বদলায় না।",
+        "opt_bio_6_16_c": "আর্দ্রতা বাড়লে প্রস্বেদন কমে, বাড়ে না।",
+        "opt_bio_6_16_d": "মূলরোম মাটির কৈশিক পানি শোষণ করে; বায়ু তা ঢোকায় না।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -749,7 +749,7 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সিলেট বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -762,41 +762,41 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_17_a",
-        "text": "রসের উৎস্রোত (Ascent of sap)",
+        "text": "কোষরসের আরোহণ (Ascent of sap)",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_17_b",
-        "text": "খাদ্য পরিবহন",
+        "text": "ফ্লোয়েম পরিবহন (Translocation)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_17_c",
-        "text": "ইমবাইবিশন",
+        "text": "ইমবাইবিশন (Imbibition)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_17_d",
-        "text": "বহিঃঅভিস্রবণ",
+        "text": "লেন্টিকুলার প্রস্বেদন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: রসের উৎস্রোত।",
-      "coreConcept": "জাইলেম বাহিকা দিয়ে মাটি থেকে পাতায় কোষরসের অভিকর্ষের বিপরীতে ওঠাকে রসের উৎস্রোত বলে।",
+      "directAnswer": "সঠিক উত্তর: কোষরসের আরোহণ (Ascent of sap)।",
+      "coreConcept": "মূলের শোষিত পানি ও খনিজ লবণ (কোষরস) জাইলেম দিয়ে পাতা পর্যন্ত ওঠাকে কোষরসের আরোহণ বলে; একে রসের উৎস্রোতও বলা হয়।",
       "distractorAnalysis": {
-        "opt_bio_6_17_b": "খাদ্য পরিবহন ফ্লোয়েম দিয়ে ঘটে এবং তা বহুমুখী।",
-        "opt_bio_6_17_c": "ইমবাইবিশন কেবল তরল শোষণ প্রক্রিয়া।",
-        "opt_bio_6_17_d": "বহিঃঅভিস্রবণে কোষ থেকে পানি বের হয়ে যায়।"
+        "opt_bio_6_17_b": "ফ্লোয়েমে পাতায় তৈরি খাদ্য উপরে বা নিচে চলাচল করে।",
+        "opt_bio_6_17_c": "ইমবাইবিশনে কলয়েড পদার্থ তরল শুষে নেয়।",
+        "opt_bio_6_17_d": "লেন্টিকুলার প্রস্বেদনে বাকলের ছিদ্র দিয়ে পানি বাষ্প হয়ে বের হয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 136
+        "pageNumber": 131
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -805,45 +805,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_18",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "MCQ",
-    "stem": "১৮৯৪ সালে রসের উৎস্রোতের জন্য 'সংসক্তি-টান মতবাদ' (Cohesion-Tension theory) কে প্রস্তাব করেন?",
+    "stem": "কোষের ভেতরের পানি ও তাতে দ্রবীভূত খনিজ লবণকে একত্রে কী বলে?",
     "options": [
       {
         "id": "opt_bio_6_18_a",
-        "text": "ডিক্সন ও জলি",
+        "text": "কোষরস (Cell sap)",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_18_b",
-        "text": "আর্নস্ট মুঞ্চ",
+        "text": "রক্তরস (Plasma)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_18_c",
-        "text": "রবার্ট হুক",
+        "text": "লসিকা (Lymph)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_18_d",
-        "text": "জগদীশ চন্দ্র বসু",
+        "text": "কিউটিন (Cutin)",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ডিক্সন ও জলি।",
-      "coreConcept": "বিজ্ঞানী এইচ. এইচ. ডিক্সন এবং জে. জলি ১৮৯৪ সালে পানির অণুর সংসক্তি ও প্রস্বেদন টান তত্ত্ব দেন।",
+      "directAnswer": "সঠিক উত্তর: কোষরস (Cell sap)।",
+      "coreConcept": "কোষের পানি ও দ্রবীভূত খনিজ লবণ মিলে কোষরস। এই কোষরসই মূল থেকে জাইলেম দিয়ে পাতায় ওঠে।",
       "distractorAnalysis": {
-        "opt_bio_6_18_b": "আর্নস্ট মুঞ্চ ফ্লোয়েমে খাদ্য পরিবহনের প্রেশার-ফ্লো হাইপোথিসিস দেন।",
-        "opt_bio_6_18_c": "রবার্ট হুক কোষ আবিষ্কার করেন।",
-        "opt_bio_6_18_d": "জগদীশ চন্দ্র বসু উদ্ভিদের সংবেদনশীলতা ও পালসেশন মতবাদ দেন।"
+        "opt_bio_6_18_b": "রক্তরস প্রাণীর রক্তের তরল অংশ।",
+        "opt_bio_6_18_c": "লসিকা প্রাণিদেহের লসিকাতন্ত্রের তরল।",
+        "opt_bio_6_18_d": "কিউটিন পাতার কিউটিকলের উপাদান।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 137
+        "pageNumber": 131
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "রাজশাহী বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -852,45 +852,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_19",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "MCQ",
-    "stem": "পানির অণুগুলোর পরস্পরের সাথে হাইড্রোজেন বন্ধন দ্বারা সংযুক্ত থাকার আকর্ষণকে কী বলে?",
+    "stem": "শীতকালে সিভনলের রন্ধ্র ছোট হয়ে খাদ্য চলাচলে বিঘ্ন ঘটে কোন পদার্থ জমার কারণে?",
     "options": [
       {
         "id": "opt_bio_6_19_a",
-        "text": "সংসক্তি বল (Cohesion)",
+        "text": "ক্যালোজ",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_19_b",
-        "text": "আসক্তি বল (Adhesion)",
+        "text": "কিউটিন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_19_c",
-        "text": "মহাকর্ষ বল",
+        "text": "লিগনিন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_19_d",
-        "text": "ঘর্ষণ বল",
+        "text": "হেপারিন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: সংসক্তি বল।",
-      "coreConcept": "একই পদার্থের অণুগুলোর পারস্পরিক আকর্ষণ হলো সংসক্তি (Cohesion), যা পানির অবিচ্ছিন্ন স্তম্ভ টিকিয়ে রাখে।",
+      "directAnswer": "সঠিক উত্তর: ক্যালোজ।",
+      "coreConcept": "শীতে সিভনলের চালুনির মতো রন্ধ্রে ক্যালোজ জমে, গ্রীষ্মে তা গলে যায়। তাই গ্রীষ্মে খাদ্য চলাচল বাড়ে।",
       "distractorAnalysis": {
-        "opt_bio_6_19_b": "ভিন্ন পদার্থের (পানি ও জাইলেম প্রাচীর) আকর্ষণ হলো আসক্তি (Adhesion)।",
-        "opt_bio_6_19_c": "মহাকর্ষ বল পানিকে নিচের দিকে টানে।",
-        "opt_bio_6_19_d": "ঘর্ষণ বল নালীতে প্রবাহে মৃদু বাধা দেয়।"
+        "opt_bio_6_19_b": "কিউটিন পাতার বাইরের কিউটিকলে থাকে।",
+        "opt_bio_6_19_c": "লিগনিন জাইলেমের মতো শক্ত কোষের প্রাচীরে থাকে।",
+        "opt_bio_6_19_d": "হেপারিন বেসোফিল থেকে নিঃসৃত হয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 137
+        "pageNumber": 132
       }
     },
     "difficulty": "EASY",
-    "boardSource": "চট্টগ্রাম বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -923,8 +923,8 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: সিভনল।",
-      "coreConcept": "ফ্লোয়েমের সিভনলের প্রান্তপ্রাচীরে সিভপ্লেট থাকে যা দিয়ে দ্রবীভূত জৈব খাদ্য বিভিন্ন অঙ্গে পরিবাহিত হয়।",
+      "directAnswer": "সঠিক উত্তর: সিভনল।",
+      "coreConcept": "সিভনলের প্রান্তপ্রাচীর স্থানে স্থানে বিলুপ্ত হয়ে চালুনির মতো হয়। এই রন্ধ্র দিয়ে তৈরি খাদ্য এক কোষ থেকে অন্য কোষে যায়।",
       "distractorAnalysis": {
         "opt_bio_6_20_b": "ভেসেল জাইলেমের মৃত পানি পরিবাহী কোষ।",
         "opt_bio_6_20_c": "ট্রাকিড জাইলেমের উপাদান।",
@@ -933,11 +933,11 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 138
+        "pageNumber": 132
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "বরিশাল বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -946,45 +946,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_21",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "MCQ",
-    "stem": "মুঞ্চের খাদ্য পরিবহন তত্ত্বে খাদ্য গ্রহণকারী বা সঞ্চয়কারী মূল ও কন্দকে কী বলা হয়?",
+    "stem": "সালোকসংশ্লেষণে তৈরি খাদ্যের বাড়তি অংশ কোন উদ্ভিদের মূলে জমা থাকে?",
     "options": [
       {
         "id": "opt_bio_6_21_a",
-        "text": "সিংক বা গন্তব্য (Sink)",
+        "text": "মিষ্টি আলু",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_21_b",
-        "text": "উৎস (Source)",
+        "text": "গোল আলু",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_21_c",
-        "text": "চ্যানেল",
+        "text": "ঘৃতকুমারী",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_21_d",
-        "text": "পাম্প",
+        "text": "পেপেরোমিয়া",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: সিংক বা গন্তব্য।",
-      "coreConcept": "পাতা হলো খাদ্য উৎপাদনের উৎস (Source) এবং খাদ্য ব্যবহারকারী অঙ্গ হলো সিংক (Sink)।",
+      "directAnswer": "সঠিক উত্তর: মিষ্টি আলু।",
+      "coreConcept": "শ্বসনের পর অবশিষ্ট খাদ্য ফল ও বীজ ছাড়াও মূল (মিষ্টি আলু), কাণ্ড (গোল আলু) বা পাতায় (ঘৃতকুমারী) সঞ্চিত হয়।",
       "distractorAnalysis": {
-        "opt_bio_6_21_b": "পাতা হলো উৎস (Source)।",
-        "opt_bio_6_21_c": "চ্যানেল হলো ফ্লোয়েম নালিপথ।",
-        "opt_bio_6_21_d": "পাম্প হলো বিপাকীয় লোডিং মেকানিজম।"
+        "opt_bio_6_21_b": "গোল আলুতে খাদ্য জমা থাকে কাণ্ডে।",
+        "opt_bio_6_21_c": "ঘৃতকুমারীতে খাদ্য জমা থাকে পাতায়।",
+        "opt_bio_6_21_d": "পেপেরোমিয়া রস উত্তোলনের পরীক্ষায় ব্যবহার করা হয়; মূলে খাদ্য জমানোর উদাহরণ নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 138
+        "pageNumber": 132
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "যশোর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -993,45 +993,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_22",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "MCQ",
-    "stem": "ফ্লোয়েমে দ্রবীভূত খাদ্য পরিবাহিত হওয়ার সময় কোন প্রধান রাসায়নিক অণুরূপে পরিবাহিত হয়?",
+    "stem": "পরিণত সিভনলের কোষ সম্পর্কে কোনটি সঠিক?",
     "options": [
       {
         "id": "opt_bio_6_22_a",
-        "text": "সুক্রোজ (Sucrose)",
+        "text": "সজীব, কিন্তু কেন্দ্রিকাবিহীন",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_22_b",
-        "text": "অদ্রবণীয় স্টার্চ",
+        "text": "মৃত ও পুরু প্রাচীরযুক্ত",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_22_c",
-        "text": "সেলুলোজ",
+        "text": "সজীব ও বড় কেন্দ্রিকাযুক্ত",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_22_d",
-        "text": "গ্লাইকোজেন",
+        "text": "মৃত ও চালুনির মতো রন্ধ্রহীন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: সুক্রোজ।",
-      "coreConcept": "সালোকসংশ্লেষণে গ্লুকোজ তৈরি হলেও পরিবহনের জন্য তা স্থিতিশীল ডাইস্যাকারাইড সুক্রোজে রূপান্তরিত হয়।",
+      "directAnswer": "সঠিক উত্তর: সজীব, কিন্তু কেন্দ্রিকাবিহীন।",
+      "coreConcept": "সিভনল পাতলা প্রাচীরযুক্ত সজীব কোষ, কিন্তু কেন্দ্রিকা নেই। একটির সাথে আরেকটি লম্বালম্বি যুক্ত হয়ে খাদ্য চলাচলের নালি গঠন করে।",
       "distractorAnalysis": {
-        "opt_bio_6_22_b": "স্টার্চ অদ্রবণীয়, তাই সরাসরি ফ্লোয়েমে পরিবাহিত হতে পারে না।",
-        "opt_bio_6_22_c": "সেলুলোজ কোষপ্রাচীরের প্রধান উপাদান।",
-        "opt_bio_6_22_d": "গ্লাইকোজেন প্রাণিদেহের সঞ্চিত খাদ্য।"
+        "opt_bio_6_22_b": "মৃত, পুরু প্রাচীরের নালি জাইলেমের ভেসেল।",
+        "opt_bio_6_22_c": "সিভনলে কেন্দ্রিকা থাকে না।",
+        "opt_bio_6_22_d": "সিভনল সজীব এবং এর অনুপ্রস্থ প্রাচীরে চালুনির মতো রন্ধ্র থাকে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 138
+        "pageNumber": 132
       }
     },
     "difficulty": "HARD",
-    "boardSource": "দিনাজপুর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1040,7 +1040,7 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_23",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "MCQ",
-    "stem": "পেপেরোমিয়া উদ্ভিদের কান্ড রঙিন পানিতে ডুবিয়ে রাখলে কাণ্ডের কোন টিস্যুটি রঞ্জিত হয়?",
+    "stem": "লাল কালি মেশানো পানিতে মূলসহ পেপেরোমিয়া উদ্ভিদ কয়েক ঘণ্টা রাখলে কাণ্ডের কোন টিস্যু রঙিন দেখায়?",
     "options": [
       {
         "id": "opt_bio_6_23_a",
@@ -1064,21 +1064,21 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: জাইলেম টিস্যু।",
-      "coreConcept": "রঙিন দ্রবণ পরীক্ষা প্রমাণ করে যে পানি ও দ্রবীভূত উপাদান কেবল জাইলেম নালী দিয়েই পাতায় ওঠে।",
+      "directAnswer": "সঠিক উত্তর: জাইলেম টিস্যু।",
+      "coreConcept": "স্বচ্ছ কাণ্ডের ভেতর দিয়ে রঙিন পানি জাইলেম বেয়ে উঠতে দেখা যায়। এতে বোঝা যায়, পানি ও দ্রবীভূত লবণ জাইলেম দিয়ে ওঠে।",
       "distractorAnalysis": {
         "opt_bio_6_23_b": "ফ্লোয়েম খাদ্য পরিবহন করে, পানি পরিবহন নয়।",
-        "opt_bio_6_23_c": "কর্টেক্স প্রাথমিক স্তরে থাকে, প্রধান সংবহনকারী নয়।",
-        "opt_bio_6_23_d": "এপিডার্মিস বহিরাবরণ তৈরি করে।"
+        "opt_bio_6_23_c": "কর্টেক্স মূলরোম ও পরিবহন কলার মাঝের স্তর; কাণ্ড বেয়ে পানি তোলে না।",
+        "opt_bio_6_23_d": "এপিডার্মিস বাইরের আবরণ; পানি উপরে তোলার নালি নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 139
+        "pageNumber": 131
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "কুমিল্লা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1087,45 +1087,45 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_24",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "MCQ",
-    "stem": "উদ্ভিদে রসের উৎস্রোত নিরবচ্ছিন্ন থাকার জন্য নিচের কোন বলত্রয় যৌথভাবে কার্যকর থাকে?",
+    "stem": "পাঠ্যবই অনুযায়ী কোন তিনটির সম্মিলিত ফলে কোষরস জাইলেম দিয়ে পাতায় পৌঁছায়?",
     "options": [
       {
         "id": "opt_bio_6_24_a",
-        "text": "সংসক্তি বল, আসক্তি বল ও প্রস্বেদন টান",
+        "text": "প্রস্বেদন টান, কৈশিক শক্তি ও মূলজ চাপ",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_24_b",
-        "text": "অভিকর্ষ বল, চৌম্বক বল ও ঘর্ষণ বল",
+        "text": "অভিকর্ষ বল, ঘর্ষণ বল ও বায়ুর চাপ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_24_c",
-        "text": "স্থির তড়িৎ বল, পৃষ্ঠটান ও নিউক্লীয় বল",
+        "text": "নাড়িঘাত চাপ, রক্তচাপ ও কৈশিক শক্তি",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_24_d",
-        "text": "প্লবতা বল, সান্দ্রতা বল ও কেন্দ্রাতিগ বল",
+        "text": "ক্যালোজ জমা, সিভনল ও মূলজ চাপ",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: সংসক্তি বল, আসক্তি বল ও প্রস্বেদন টান।",
-      "coreConcept": "ডিক্সন-জলির মতে এই তিনটি বলের পারস্পরিক ক্রিয়ায় জাইলেম নালীতে অবিচ্ছিন্ন জলস্তম্ভ অক্ষুণ্ণ থাকে।",
+      "directAnswer": "সঠিক উত্তর: প্রস্বেদন টান, কৈশিক শক্তি ও মূলজ চাপ।",
+      "coreConcept": "প্রস্বেদনে পাতায় টান সৃষ্টি হয়, সরু জাইলেম নালিতে কৈশিক শক্তি কাজ করে এবং মূল নিচ থেকে চাপ দেয়। এগুলোর ফলে কোষরস পাতায় পৌঁছায়।",
       "distractorAnalysis": {
-        "opt_bio_6_24_b": "চৌম্বক বল উদ্ভিদের পানির পরিবহনে কার্যকর নয়।",
-        "opt_bio_6_24_c": "নিউক্লীয় বল পরমাণুর অভ্যন্তরে কাজ করে।",
-        "opt_bio_6_24_d": "কেন্দ্রাতিগ বল ঘূর্ণনশীল সিস্টেমে কাজ করে।"
+        "opt_bio_6_24_b": "অভিকর্ষ ও ঘর্ষণ উপরে ওঠার বিপরীতে কাজ করে।",
+        "opt_bio_6_24_c": "নাড়িঘাত চাপ ও রক্তচাপ প্রাণীর রক্তনালির বিষয়।",
+        "opt_bio_6_24_d": "ক্যালোজ ও সিভনল ফ্লোয়েমের খাদ্য পরিবহনের সাথে যুক্ত।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 137
+        "pageNumber": 130
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "ময়মনসিংহ বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1134,37 +1134,37 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_25",
     "topicId": "top_ssc_biology_ch6_1",
     "type": "CQ_CREATIVE",
-    "stem": "রাকিব পরীক্ষাগারে শুকনো কিসমিস পানিতে রেখে দেখল সেগুলো ফুলে উঠেছে। শিক্ষক বললেন, “উদ্ভিদও একইভাবে মাটির কণার ফাঁক থেকে বিশেষ ভৌত প্রক্রিয়ায় পানি ও আয়ন শোষণ করে জীবিত থাকে।”",
+    "stem": "রাকিব শুকনো কিশমিশ পানিতে ভিজিয়ে রেখে কিছুক্ষণ পর দেখল, সেগুলো ফুলে টসটসে হয়েছে। এরপর সে ফোলা কিশমিশগুলো ঘন চিনির দ্রবণে রাখল। কিছুক্ষণ পর সেগুলো আবার চুপসে গেল। শিক্ষক বললেন, “উদ্ভিদ মাটি থেকে পানি নেওয়ার সময়ও এই প্রক্রিয়াটি কাজে লাগায়।”",
     "options": null,
     "explanation": {
-      "directAnswer": "কিসমিসের স্ফীতি অভিস্রবণের চমৎকার উদাহরণ এবং উদ্ভিদের শোষণ পদ্ধতি এতে সুস্পষ্ট হয়।",
-      "coreConcept": "ইমবাইবিশন ও অন্তঃঅভিস্রবণের মাধ্যমে কোষের পানি গ্রহণ।",
+      "directAnswer": "কিশমিশ ফোলা ও চুপসানো দুটিই অভিস্রবণ; বাইরের দ্রবণের ঘনত্ব বদলানোয় পানির দিক উল্টে গেছে। এই প্রক্রিয়াতেই মাটির পানি মূলরোম হয়ে জাইলেমে পৌঁছায়।",
+      "coreConcept": "অভিস্রবণে দ্রাবক কম ঘনত্বের দ্রবণ থেকে বেশি ঘনত্বের দ্রবণের দিকে যায়।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 126
+        "pageNumber": 128
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক সংজ্ঞা ও জ্ঞানমূলক উত্তর: ইমবাইবিশন কী?"
+        "criteria": "কলয়েড পদার্থের তরল শোষণের সংজ্ঞা দিলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: উদ্ভিদের ক্ষেত্রে পানিকে 'জীবনের তরল' বলা হয় কেন?"
+        "criteria": "প্রোটোপ্লাজমের ৯০ ভাগ পানি হওয়ার কথায় ১; পানির অভাবে প্রোটোপ্লাজম ও বিপাকের ক্ষতিতে ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে কিসমিস ফুলে ওঠার পেছনের প্রক্রিয়াটি বৈজ্ঞানিক যুক্তিসহ ব্যাখ্যা করো।"
+        "criteria": "প্রক্রিয়াটি অভিস্রবণ শনাক্ত করলে ১; পানিতে ফোলার কারণে ১; চিনির দ্রবণে চুপসানোর কারণে ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: উদ্ভিদদেহের সজীবতা রক্ষায় খনিজ লবণ শোষণে সক্রিয় শোষণের ভূমিকা বিশ্লেষণ করো।"
+        "criteria": "মূলরোমে কৈশিক পানি প্রবেশে ১; কোষান্তর অভিস্রবণে কর্টেক্স থেকে জাইলেমে যাওয়ায় ১; পাতায় পৌঁছানো ও ব্যবহারে ১; অভিস্রবণ না হলে কী হতো দেখিয়ে সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1173,37 +1173,37 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_26",
     "topicId": "top_ssc_biology_ch6_1",
     "type": "CQ_CREATIVE",
-    "stem": "সালমা একটি টেস্টটিউবে লবণাক্ত পানি নিয়ে তাতে তাজা রোদেলা পাতা রাখল। কিছুক্ষণ পর দেখা গেল পাতাটির কোষগুলো সংকুচিত হয়ে গেছে। শিক্ষক বললেন, “কোষের ভেতরের রস ও বাইরের পরিবেশের ঘনত্বের পার্থক্যের কারণেই এমনটি ঘটেছে।”",
+    "stem": "সালমা দুটি পেট্রিডিশে সমান আকারের আলুর টুকরা রাখল। প্রথমটিতে দিল বিশুদ্ধ পানি, দ্বিতীয়টিতে ঘন লবণ-পানি। এক ঘণ্টা পর প্রথম পাত্রের টুকরা শক্ত ও টানটান, দ্বিতীয় পাত্রের টুকরা নরম ও ছোট হয়ে গেল। তার বাবা বললেন, “এ কারণেই লোনা পানি ঢোকা জমিতে ধানের চারা শুকিয়ে যায়।”",
     "options": null,
     "explanation": {
-      "directAnswer": "লবণাক্ত দ্রবণে বহিঃঅভিস্রবণের ফলে উদ্ভিদ কোষে প্লাজমোলাইসিস ঘটে।",
-      "coreConcept": "হাইপারটনিক দ্রবণে প্লাজমোলাইসিস ও বৈষম্যভেদ্য পর্দার ভূমিকা।",
+      "directAnswer": "প্রথম পাত্রে পানি কোষে ঢুকেছে, দ্বিতীয় পাত্রে কোষ থেকে বেরিয়ে গেছে। লোনা মাটিতেও একই কারণে চারা পানি হারায়, তাই বাবার মন্তব্য সঠিক।",
+      "coreConcept": "কোষঝিল্লির দুই পাশের ঘনত্বের পার্থক্য অনুযায়ী পানি কোষে ঢোকে বা কোষ থেকে বের হয়।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 127
+        "pageNumber": 128
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক সংজ্ঞা ও জ্ঞানমূলক উত্তর: বৈষম্যভেদ্য পর্দা কী?"
+        "criteria": "দ্রাবক পার হতে দেয়, দ্রাবকে অবাধে নয়: এ কথা লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: কৈশিক পানি বলতে কী বোঝায়?"
+        "criteria": "মাটির কণার ফাঁকের পানি হওয়ায় ১; মূলরোমের শোষণের উৎস হওয়ায় ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে পাতাটির সংকুচিত হওয়ার পেছনের জৈবিক প্রক্রিয়াটি ব্যাখ্যা করো।"
+        "criteria": "প্রথম পাত্রে পানি ঢোকার ব্যাখ্যায় ১; দ্বিতীয় পাত্রে পানি বের হওয়ার ব্যাখ্যায় ১; ঘনত্বের তুলনায় ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: উদ্ভিদের জীবনে অভিস্রবণ ও প্লাজমোলাইসিসের তাৎপর্য মূল্যায়ন করো।"
+        "criteria": "লোনা মাটির পানির ঘনত্ব বেশি হওয়ায় ১; মূলরোমে পানি না ঢোকায় ১; পানির অভাবের প্রভাবে ১; মন্তব্যের যথার্থতার সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1212,37 +1212,37 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_27",
     "topicId": "top_ssc_biology_ch6_2",
     "type": "CQ_CREATIVE",
-    "stem": "একটি টবে লাগানো সতেজ চারা গাছের কয়েকটি পাতাসহ ডাল পলিথিন ব্যাগ দিয়ে বেঁধে রোদে রাখা হলো। দুই ঘণ্টা পর পলিথিনের ভেতরে ক্ষুদ্র ক্ষুদ্র পানির বিন্দু জমা হতে দেখা গেল। শিক্ষক বললেন, “এটি উদ্ভিদের একটি গুরুত্বপূর্ণ শারীরবৃত্তীয় প্রক্রিয়া।”",
+    "stem": "টবে লাগানো একটি সতেজ চারার কয়েকটি পাতাসহ একটি ডাল স্বচ্ছ সেলোফেন ব্যাগে ঢুকিয়ে মুখ বায়ুরোধী করে বেঁধে রোদে রাখা হলো। এক ঘণ্টা পর ব্যাগের ভেতরের গায়ে পানির ফোঁটা জমতে দেখা গেল। শিক্ষক বললেন, “এই প্রক্রিয়া না থাকলে উঁচু গাছের পাতায় পানি পৌঁছানো কঠিন হতো।”",
     "options": null,
     "explanation": {
-      "directAnswer": "পলিথিন ব্যাগ বেলজার পরীক্ষার মাধ্যমে উদ্ভিদের প্রস্বেদন বা বাষ্পমোচন প্রমাণিত হয়।",
-      "coreConcept": "পত্ররন্ধ্রীয় প্রস্বেদন ও বায়ুমণ্ডলে জলীয় বাষ্প নির্গমন।",
+      "directAnswer": "ব্যাগের পানি পাতার প্রস্বেদন থেকে এসেছে। প্রস্বেদন টানে পানি ও লবণ পাতায় ওঠে এবং পাতা ঠান্ডা থাকে, তাই প্রক্রিয়াটি উদ্ভিদের জন্য অত্যাবশ্যক।",
+      "coreConcept": "পাতার পত্ররন্ধ্র দিয়ে বের হওয়া জলীয়বাষ্প ব্যাগের গায়ে ঘনীভূত হয়; এটি প্রস্বেদনের প্রমাণ।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 132
+        "pageNumber": 133
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক সংজ্ঞা ও জ্ঞানমূলক উত্তর: প্রস্বেদন কাকে বলে?"
+        "criteria": "বায়বীয় অঙ্গ দিয়ে বাষ্পাকারে পানি বের হওয়ার কথা লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: লেন্টিসেল ও স্টোমাটার মধ্যে দুটি সুস্পষ্ট পার্থক্য লেখো।"
+        "criteria": "অবস্থান বা উৎপত্তির পার্থক্যে ১; গঠন বা পানি বের হওয়ার পরিমাণের পার্থক্যে ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকের পরীক্ষায় পলিথিনের গায়ে পানির বিন্দু জমার প্রক্রিয়াটি ব্যাখ্যা করো।"
+        "criteria": "প্রস্বেদন শনাক্ত করলে ১; পত্ররন্ধ্র দিয়ে বাষ্প বের হওয়ায় ১; ব্যাগে ঘনীভবন ও বায়ুরোধী রাখার যুক্তিতে ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: উক্ত শারীরবৃত্তীয় প্রক্রিয়াটি উদ্ভিদের বেঁচে থাকার জন্য কেন অত্যাবশ্যক তা বিশ্লেষণ করো।"
+        "criteria": "প্রস্বেদন টানে পানি পরিবহনে ১; খনিজ ও খাদ্য তৈরিতে ১; পাতা ঠান্ডা রাখায় ১; ক্ষতির দিক বিবেচনা করে সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1251,37 +1251,37 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_28",
     "topicId": "top_ssc_biology_ch6_2",
     "type": "CQ_CREATIVE",
-    "stem": "গ্রীষ্মের এক তপ্ত দুপুরে দেখা গেল বাগানের চারা গাছগুলো নুয়ে পড়েছে। কিন্তু বিকেলে রোদের তীব্রতা কমার সাথে সাথে সেগুলো আবার সতেজ ও খাড়া হয়ে উঠল। শিক্ষক বললেন, “একটি বিশেষ শারীরবৃত্তীয় প্রক্রিয়াকে বিজ্ঞানী কার্টিস 'প্রয়োজনীয় অমঙ্গল' বলেছিলেন।”",
+    "stem": "গ্রীষ্মের এক শুষ্ক, বাতাসভরা দুপুরে দেখা গেল বাগানের চারাগুলো নেতিয়ে পড়েছে। বিকেলে রোদ ও বাতাস কমলে সেগুলো আবার সতেজ হয়ে উঠল। শিক্ষক বললেন, “যে প্রক্রিয়ায় চারাগুলো নেতিয়ে পড়েছে, তাকেই বিজ্ঞানী কার্টিস প্রয়োজনীয় ক্ষতি বলেছেন।”",
     "options": null,
     "explanation": {
-      "directAnswer": "অতিরিক্ত বাষ্পমোচনে রসস্ফীতি হারিয়ে গাছ নেতিয়ে পড়ে (উইল্টিং), যা বিকেলে আবার পুনরুদ্ধার হয়।",
-      "coreConcept": "প্রস্বেদনের হার বনাম পানি শোষণ হারের ভারসাম্য ও উইল্টিং।",
+      "directAnswer": "দুপুরে প্রস্বেদন শোষণের চেয়ে বেশি হওয়ায় চারা নেতিয়েছে, বিকেলে ভারসাম্য ফেরায় সতেজ হয়েছে। প্রক্রিয়াটি ক্ষতিকর হলেও উদ্ভিদের জন্য অপরিহার্য।",
+      "coreConcept": "পানি শোষণের চেয়ে প্রস্বেদন বেশি হলে উদ্ভিদ নেতিয়ে পড়ে।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 135
+        "pageNumber": 134
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক সংজ্ঞা ও জ্ঞানমূলক উত্তর: উইল্টিং (Wilting) কী?"
+        "criteria": "বায়ুর জলীয়বাষ্প ও ধারণক্ষমতার আনুপাতিক হার লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: আপেক্ষিক আর্দ্রতা বাড়লে প্রস্বেদন হ্রাস পায় কেন?"
+        "criteria": "বায়ু সম্পৃক্ত হওয়ার কথায় ১; বাষ্প গ্রহণের ক্ষমতা কমায় প্রস্বেদন কমার কথায় ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকের গাছটি দুপুরে নুয়ে পড়া এবং বিকেলে খাড়া হওয়ার কারণ ব্যাখ্যা করো।"
+        "criteria": "দুপুরে তাপ, আলো ও বায়ুপ্রবাহের প্রভাবে ১; শোষণ-প্রস্বেদনের ভারসাম্যহীনতায় ১; বিকেলে ভারসাম্য ফেরায় ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: কার্টিস প্রস্বেদনকে 'প্রয়োজনীয় অমঙ্গল' কেন বলেছিলেন—উদ্দীপকের আলোকে বিশ্লেষণ করো।"
+        "criteria": "উপকারিতার দুটি যুক্তিতে ২; অপকারিতার যুক্তিতে ১; কার্টিসের নামকরণের যথার্থতার সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1290,37 +1290,37 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_29",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "CQ_CREATIVE",
-    "stem": "উঁচু বৃক্ষের চূড়ায় কীভাবে পানি পৌঁছায় তা বোঝাতে শিক্ষক ব্ল্যাকবোর্ডে ডিক্সন ও জলির মতবাদের চিত্র আঁকলেন। তিনি বললেন, “পানির অণুগুলোর নিজস্ব বল এবং পাতার বাষ্পমোচন টান মিলে শত ফুট উঁচুতে পানি তুলে দেয়।”",
+    "stem": "তানিয়া মূলসহ একটি পেপেরোমিয়া উদ্ভিদ লাল কালি মেশানো পানির বোতলে রাখল। কয়েক ঘণ্টা পর সে দেখল, স্বচ্ছ কাণ্ডের ভেতর দিয়ে লাল রঙের সরু রেখা পাতার শিরা পর্যন্ত উঠে গেছে। বোতলটি বাতাস ও আলোযুক্ত জায়গায় রাখলে রং আরও তাড়াতাড়ি ওঠে।",
     "options": null,
     "explanation": {
-      "directAnswer": "রসের উৎস্রোত ব্যাখ্যায় ডিক্সন-জলির সংসক্তি-টান মতবাদ সর্বজনস্বীকৃত।",
-      "coreConcept": "জাইলেম নালী, প্রস্বেদন টান ও সংসক্তি বলের যৌথ ভূমিকা।",
+      "directAnswer": "লাল পানি জাইলেম দিয়ে উঠেছে। আলো ও বাতাসে প্রস্বেদন বাড়ায় টান বেড়েছে, তাই রং দ্রুত উঠেছে।",
+      "coreConcept": "প্রস্বেদন টান, কৈশিক শক্তি ও মূলজ চাপে কোষরস জাইলেম দিয়ে উপরে ওঠে।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 137
+        "pageNumber": 131
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক সংজ্ঞা ও জ্ঞানমূলক উত্তর: রসের উৎস্রোত কী?"
+        "criteria": "কোষের পানি ও দ্রবীভূত লবণের কথা লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: সংসক্তি বল ও আসক্তি বলের মধ্যে পার্থক্য লেখো।"
+        "criteria": "মূল ও পাতার দূরত্বের কথায় ১; বিক্রিয়াস্থলে পানি ও খাদ্য পৌঁছানোর প্রয়োজনে ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে উল্লিখিত তত্ত্বে কীভাবে অবিচ্ছিন্ন জলস্তম্ভ তৈরি হয় তা ব্যাখ্যা করো।"
+        "criteria": "টিস্যুটি জাইলেম শনাক্ত করলে ১; মূলরোম থেকে জাইলেমে পৌঁছানোর পথে ১; কাণ্ড হয়ে পাতায় পৌঁছানোয় ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: উদ্ভিদের পরিবহন ব্যবস্থার মূল পথ হিসেবে জাইলেম টিস্যুর গুরুত্ব মূল্যায়ন করো।"
+        "criteria": "আলোর প্রভাবে ১; বায়ুপ্রবাহের প্রভাবে ১; প্রস্বেদন টান বাড়ার সাথে সম্পর্কে ১; অন্ধকার বা আর্দ্র পরিবেশের তুলনাসহ সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1329,37 +1329,37 @@ export const biologyChapter6QuestionsBatch1: QuestionData[] = [
     "id": "q_bio_6_30",
     "topicId": "top_ssc_biology_ch6_3",
     "type": "CQ_CREATIVE",
-    "stem": "একটি পেপেরোমিয়া গাছের ডাল লাল কালির দ্রবণে এবং একটি কাণ্ডের বাকল রিং আকারে কেটে রেখে দেখা গেল বিশেষ একটি টিস্যু দিয়ে খাদ্য নিচে নামছে কিন্তু অন্যটি দিয়ে পানি উপরে উঠছে। শিক্ষক বললেন, “উদ্ভিদে দ্বিমুখী পরিবহন পৃথক টিস্যুর মাধ্যমে নিয়ন্ত্রিত হয়।”",
+    "stem": "মালি একটি আমের চারার কাণ্ডের বাকল (ফ্লোয়েমসহ) গোল করে তুলে ফেললেন, কিন্তু ভেতরের কাঠ অক্ষত রইল। কয়েক সপ্তাহ পর দেখা গেল পাতা সবুজ আছে, কিন্তু কাটা অংশের উপরের দিক ফুলে উঠেছে। আরও কয়েক মাস পর চারাটি মরে গেল।",
     "options": null,
     "explanation": {
-      "directAnswer": "জাইলেম দিয়ে পানি ঊর্ধ্বমুখী এবং ফ্লোয়েম দিয়ে দ্রবীভূত খাদ্য নিম্নে ও পার্শ্বে পরিবাহিত হয়।",
-      "coreConcept": "জাইলেম বনাম ফ্লোয়েম পরিবহন এবং মুঞ্চের চাপ-প্রবাহ মতবাদ।",
+      "directAnswer": "কাঠের জাইলেম অক্ষত থাকায় পাতা প্রথমে সতেজ ছিল। ফ্লোয়েম না থাকায় খাদ্য মূলে পৌঁছায়নি, তাই মূল শক্তি না পেয়ে শেষে চারাটি মরে গেছে।",
+      "coreConcept": "জাইলেম পানি ও লবণ উপরে তোলে, ফ্লোয়েমের সিভনল পাতায় তৈরি খাদ্য সব অঙ্গে পৌঁছায়।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 138
+        "pageNumber": 130
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক সংজ্ঞা ও জ্ঞানমূলক উত্তর: সিভপ্লেট কী?"
+        "criteria": "ফ্লোয়েমের খাদ্য পরিবহনকারী নালির মতো কোষ হওয়ার কথা লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: ফ্লোয়েমে খাদ্য মূলত সুক্রোজ হিসেবে পরিবাহিত হয় কেন?"
+        "criteria": "শীতে রন্ধ্রে ক্যালোজ জমায় ১; গ্রীষ্মে ক্যালোজ গলে চলাচল বাড়ায় ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে বাকল কাটার পরও গাছটির খাদ্য পরিবহন কীভাবে প্রভাবিত হয় তা ব্যাখ্যা করো।"
+        "criteria": "পাতা সবুজ থাকার কারণ হিসেবে জাইলেম অক্ষত থাকায় ১; ফ্লোয়েম না থাকায় খাদ্য আটকে যাওয়ায় ১; কাটা অংশের উপরে ফোলায় ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: মুঞ্চের চাপ-প্রবাহ মতবাদের আলোকে পাতায় তৈরি খাদ্যের বিভিন্ন অঙ্গে বণ্টন বিশ্লেষণ করো।"
+        "criteria": "মূলে খাদ্য না পৌঁছানোয় ১; মূলের শক্তি ও শোষণ কমায় ১; পানি-লবণের অভাবে পাতা ও গাছের ক্ষতিতে ১; দুই টিস্যুর পারস্পরিক নির্ভরতার সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1

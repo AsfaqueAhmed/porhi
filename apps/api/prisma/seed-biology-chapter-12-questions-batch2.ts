@@ -6,31 +6,31 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_31",
     topicId: "top_ssc_biology_ch12_1",
     type: "MCQ",
-    stem: "কোন ভাইরাসে DNA অনুপস্থিত এবং কেবল RNA-ই বংশগতির ধারক ও বাহক হিসেবে কাজ করে?",
+    stem: "কোন ভাইরাসে DNA নেই, RNA-ই বংশগতির বস্তু?",
     options: [
       {
         id: "opt_bio_12_31_a",
-        text: "TMV (Tobacco Mosaic Virus)",
-        isCorrect: true
+        text: "টোবাকো মোজাইক ভাইরাস (TMV)",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_31_b",
         text: "T2 ব্যাকটেরিওফাজ",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_31_c",
         text: "হেপাটাইটিস বি ভাইরাস",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_31_d",
         text: "ভ্যাক্সিনিয়া ভাইরাস",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: TMV (Tobacco Mosaic Virus)।",
+      directAnswer: "সঠিক উত্তর: টোবাকো মোজাইক ভাইরাস (TMV)।",
       coreConcept: "অধিকাংশ জীবে DNA বংশগতি বস্তু হলেও কিছু উদ্ভিজ্জ ভাইরাস যেমন TMV-তে DNA থাকে না; কেবল RNA বংশগতির তথ্য স্থানান্তর করে।",
       distractorAnalysis: {
         "opt_bio_12_31_b": "T2 ব্যাকটেরিওফাজে দ্বি-সূত্রক DNA থাকে।",
@@ -40,12 +40,12 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 261
+        pageNumber: 261,
       },
-      proTipShortcut: "TMV = তামাকের মোজাইক ভাইরাস = RNA বংশগতি বস্তু।"
+      proTipShortcut: "TMV = তামাকের মোজাইক ভাইরাস = RNA বংশগতি বস্তু।",
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -54,31 +54,31 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_32",
     topicId: "top_ssc_biology_ch12_1",
     type: "MCQ",
-    stem: "RNA অণুর নাইট্রোজেনঘটিত ক্ষারকে DNA-এর কোন ক্ষারকটির পরিবর্তে ইউরাসিল (U) থাকে?",
+    stem: "RNA-তে DNA-এর কোন বেসটির বদলে ইউরাসিল থাকে?",
     options: [
       {
         id: "opt_bio_12_32_a",
-        text: "থাইমিন (T)",
-        isCorrect: true
+        text: "থাইমিন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_32_b",
-        text: "অ্যাডেনিন (A)",
-        isCorrect: false
+        text: "অ্যাডেনিন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_32_c",
-        text: "গুয়ানিন (G)",
-        isCorrect: false
+        text: "গুয়ানিন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_32_d",
-        text: "সাইটোসিন (C)",
-        isCorrect: false
+        text: "সাইটোসিন",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: থাইমিন (T)।",
+      directAnswer: "সঠিক উত্তর: থাইমিন।",
       coreConcept: "RNA-তে অ্যাডেনিন, গুয়ানিন ও সাইটোসিন থাকে, কিন্তু পাইরিমিডিন ক্ষারক থাইমিনের (T) স্থলে ইউরাসিল (U) উপস্থিত থাকে।",
       distractorAnalysis: {
         "opt_bio_12_32_b": "অ্যাডেনিন DNA ও RNA উভয়তেই বিদ্যমান।",
@@ -88,12 +88,12 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 261
+        pageNumber: 261,
       },
-      proTipShortcut: "RNA-তে T নেই, আছে U!"
+      proTipShortcut: "RNA-তে T নেই, আছে U!",
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -102,46 +102,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_33",
     topicId: "top_ssc_biology_ch12_2",
     type: "MCQ",
-    stem: "DNA অণুর একটি নিউক্লিওটাইডের তিনটি মৌলিক গঠন উপাদান কী কী?",
+    stem: "একটি DNA নিউক্লিওটাইডে কী কী থাকে?",
     options: [
       {
         id: "opt_bio_12_33_a",
-        text: "৫-কার্বন ডিঅক্সিরাইবোজ শর্করা, অজৈব ফসফেট ও নাইট্রোজেন ক্ষারক",
-        isCorrect: true
+        text: "শর্করা, ফসফেট ও নাইট্রোজেন বেস",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_33_b",
-        text: "৬-কার্বন গ্লুকোজ, ফ্যাটি এসিড ও অ্যামাইনো এসিড",
-        isCorrect: false
+        text: "গ্লুকোজ, ফ্যাটি এসিড ও অ্যামাইনো এসিড",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_33_c",
-        text: "রাইবোজ শর্করা, সালফার ও নাইট্রোজেন ক্ষারক",
-        isCorrect: false
+        text: "রাইবোজ, সালফার ও নাইট্রোজেন বেস",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_33_d",
-        text: "লিপিড, গ্লিসারল ও ফসফরিক এসিড",
-        isCorrect: false
+        text: "গ্লিসারল, লিপিড ও ফসফরিক এসিড",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ৫-কার্বন ডিঅক্সিরাইবোজ শর্করা, অজৈব ফসফেট ও নাইট্রোজেন ক্ষারক।",
+      directAnswer: "সঠিক উত্তর: শর্করা, ফসফেট ও নাইট্রোজেন বেস।",
       coreConcept: "একটি পেন্টোজ শর্করা, একটি ফসফেট অণু এবং একটি নাইট্রোজেনঘটিত ক্ষারক (পিউরিন বা পাইরিমিডিন) মিলে একটি পূর্ণাঙ্গ নিউক্লিওটাইড একক গঠিত হয়।",
       distractorAnalysis: {
-        "opt_bio_12_33_b": "গ্লুকোজ ও ফ্যাটি এসিড কার্বোহাইড্রেট ও লিপিডের একক, নিউক্লিক এসিডের নয়।",
-        "opt_bio_12_33_c": "রাইবোজ শর্করা RNA-তে থাকে এবং DNA-তে সালফার থাকে না।",
-        "opt_bio_12_33_d": "লিপিড ও গ্লিসারল স্নেহজাতীয় পদার্থের উপাদান।",
+        "opt_bio_12_33_b": "এগুলো যথাক্রমে শর্করা, স্নেহ ও আমিষের একক, নিউক্লিওটাইডের নয়।",
+        "opt_bio_12_33_c": "রাইবোজ RNA-তে থাকে এবং নিউক্লিওটাইডে সালফার নেই।",
+        "opt_bio_12_33_d": "এগুলো স্নেহজাতীয় পদার্থের উপাদান।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 258
+        pageNumber: 258,
       },
-      proTipShortcut: "নিউক্লিওটাইড = সুগার + ফসফেট + বেস।"
+      proTipShortcut: "নিউক্লিওটাইড = সুগার + ফসফেট + বেস।",
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -154,42 +154,42 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     options: [
       {
         id: "opt_bio_12_34_a",
-        text: "অ্যাডেনিন (A) ও গুয়ানিন (G)",
-        isCorrect: true
+        text: "অ্যাডেনিন ও গুয়ানিন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_34_b",
-        text: "সাইটোসিন (C) ও থাইমিন (T)",
-        isCorrect: false
+        text: "সাইটোসিন ও থাইমিন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_34_c",
-        text: "থাইমিন (T) ও ইউরাসিল (U)",
-        isCorrect: false
+        text: "থাইমিন ও ইউরাসিল",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_34_d",
-        text: "অ্যাডেনিন (A) ও সাইটোসিন (C)",
-        isCorrect: false
+        text: "অ্যাডেনিন ও সাইটোসিন",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: অ্যাডেনিন (A) ও গুয়ানিন (G)।",
+      directAnswer: "সঠিক উত্তর: অ্যাডেনিন ও গুয়ানিন।",
       coreConcept: "দ্বি-বলয়বিশিষ্ট বৃহৎ নাইট্রোজেন ক্ষারকদের পিউরিন বলে; DNA-তে এরা হলো অ্যাডেনিন ও গুয়ানিন (A ও G)।",
       distractorAnalysis: {
-        "opt_bio_12_34_b": "সাইটোসিন ও থাইমিন হলো একক-বলয়বিশিষ্ট পাইরিমিডিন।",
+        "opt_bio_12_34_b": "সাইটোসিন ও থাইমিন পাইরিমিডিন।",
         "opt_bio_12_34_c": "থাইমিন ও ইউরাসিল উভয়ই পাইরিমিডিন।",
         "opt_bio_12_34_d": "সাইটোসিন পাইরিমিডিন, পিউরিন নয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 258
+        pageNumber: 258,
       },
-      proTipShortcut: "পিউরিন = AG (Pure As Gold)!"
+      proTipShortcut: "পিউরিন = A ও G; পাইরিমিডিন = C, T ও U।",
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -198,46 +198,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_35",
     topicId: "top_ssc_biology_ch12_2",
     type: "MCQ",
-    stem: "DNA ডাবল হেলিক্সের বাইরের দিকের মূল অক্ষ বা ব্যাকবোন কোন দুটি উপাদান দিয়ে তৈরি?",
+    stem: "DNA ডাবল হেলিক্সের বাইরের দুই দণ্ড কী দিয়ে তৈরি?",
     options: [
       {
         id: "opt_bio_12_35_a",
-        text: "পর পর সুগার এবং ফসফেট",
-        isCorrect: true
+        text: "শর্করা ও ফসফেট",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_35_b",
         text: "কেবল নাইট্রোজেন বেস",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_35_c",
         text: "লিপিড ও প্রোটিন",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_35_d",
         text: "সেলুলোজ ও কাইটিন",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: পর পর সুগার এবং ফসফেট।",
+      directAnswer: "সঠিক উত্তর: শর্করা ও ফসফেট।",
       coreConcept: "DNA অণুর বাইরের দিকের দণ্ড দুটি পর পর সুগার এবং ফসফেট দিয়ে গঠিত এবং ভিতরের দিকে নাইট্রোজেন ক্ষারকগুলো শায়িতভাবে অবস্থান করে সিঁড়ির ধাপ গঠন করে।",
       distractorAnalysis: {
-        "opt_bio_12_35_b": "নাইট্রোজেন বেসগুলো হেলিক্সের ভেতরের দিকে থাকে।",
+        "opt_bio_12_35_b": "নাইট্রোজেন বেস ভেতরের দিকে সিঁড়ির ধাপের মতো থাকে।",
         "opt_bio_12_35_c": "লিপিড ও প্রোটিন কোষঝিল্লির উপাদান।",
         "opt_bio_12_35_d": "সেলুলোজ উদ্ভিদ কোষপ্রাচীরের উপাদান।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 258
+        pageNumber: 258,
       },
-      proTipShortcut: "রেলিং = সুগার-ফসফেট; সিঁড়ির ধাপ = বেস পেয়ার।"
+      proTipShortcut: "রেলিং = সুগার-ফসফেট; সিঁড়ির ধাপ = বেস পেয়ার।",
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -246,46 +246,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_36",
     topicId: "top_ssc_biology_ch12_2",
     type: "MCQ",
-    stem: "এক্স-রে ক্রিস্টালোগ্রাফির মাধ্যমে DNA অণুর অত্যন্ত নিখুঁত ছায়াচিত্র তুলে ডাবল হেলিক্স মডেল আবিষ্কারে পথ প্রদর্শক ছিলেন কোন বিজ্ঞানী?",
+    stem: "কার এক্স-রে ছবি DNA-এর গঠন আবিষ্কারে সাহায্য করেছিল?",
     options: [
       {
         id: "opt_bio_12_36_a",
-        text: "রোজালিন্ড ফ্র্যাঙ্কলিন (Rosalind Franklin)",
-        isCorrect: true
+        text: "রোজালিন্ড ফ্রাঙ্কলিন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_36_b",
         text: "রবার্ট ব্রাউন",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_36_c",
-        text: "মারগুলিস",
-        isCorrect: false
+        text: "স্ট্রাসবার্গার",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_36_d",
-        text: "অ্যান্টনি ভন লিউয়েনহুক",
-        isCorrect: false
+        text: "হার্বার্ট স্পেনসার",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: রোজালিন্ড ফ্র্যাঙ্কলিন (Rosalind Franklin)।",
-      coreConcept: "ব্রিটিশ রসায়নবিদ রোজালিন্ড ফ্র্যাঙ্কলিন এক্স-রে অপবর্তন ছবি 'Photo 51' তুলেছিলেন, যা বিশ্লেষণ করে ওয়াটসন ও ক্রিক DNA-এর সর্পিলাকার গঠন আবিষ্কার করেন।",
+      directAnswer: "সঠিক উত্তর: রোজালিন্ড ফ্রাঙ্কলিন।",
+      coreConcept: "রোজালিন্ড ফ্রাঙ্কলিনের এক্স-রে ছবি DNA-এর সর্পিল গঠন বুঝতে সাহায্য করেছিল। ওয়াটসন ও ক্রিকের ডাবল হেলিক্স মডেল তৈরিতে তা কাজে লাগে।",
       distractorAnalysis: {
         "opt_bio_12_36_b": "রবার্ট ব্রাউন ১৮৩১ সালে নিউক্লিয়াস আবিষ্কার করেন।",
-        "opt_bio_12_36_c": "মারগুলিস ১৯৭৪ সালে জীবজগতের ৫ রাজ্য শ্রেণিবিন্যাস পরিমার্জন করেন।",
-        "opt_bio_12_36_d": "লিউয়েনহুক প্রথম সজীব কোষ ও ব্যাকটেরিয়া প্রত্যক্ষ করেন।",
+        "opt_bio_12_36_c": "স্ট্রাসবার্গার ১৮৭৫ সালে ক্রোমোজোম আবিষ্কার করেন।",
+        "opt_bio_12_36_d": "হার্বার্ট স্পেনসার প্রথম Evolution শব্দটি ব্যবহার করেন।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 261
+        pageNumber: 260,
       },
-      proTipShortcut: "DNA এক্স-রে ছবি = রোজালিন্ড ফ্র্যাঙ্কলিন।"
+      proTipShortcut: "ফ্রাঙ্কলিন = DNA-এর এক্স-রে ছবি।",
     },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -294,46 +294,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_37",
     topicId: "top_ssc_biology_ch12_3",
     type: "MCQ",
-    stem: "জেনেটিক বার্তা অনুযায়ী পলিপেপটাইড শৃঙ্খল গঠনে তিনটি নাইট্রোজেন ক্ষারকের সমাবেশকে কী বলা হয়?",
+    stem: "DNA থেকে বৈশিষ্ট্য প্রকাশের সঠিক ক্রম কোনটি?",
     options: [
       {
         id: "opt_bio_12_37_a",
-        text: "ট্রিপলেট কোডন (Triplet Codon)",
-        isCorrect: true
+        text: "DNA → RNA → প্রোটিন → বৈশিষ্ট্য",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_37_b",
-        text: "অ্যান্টিকোয়ার্ক",
-        isCorrect: false
+        text: "RNA → DNA → বৈশিষ্ট্য → প্রোটিন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_37_c",
-        text: "প্লাজমিড",
-        isCorrect: false
+        text: "প্রোটিন → RNA → DNA → বৈশিষ্ট্য",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_37_d",
-        text: "সেন্ট্রোসোম",
-        isCorrect: false
+        text: "DNA → প্রোটিন → RNA → বৈশিষ্ট্য",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ট্রিপলেট কোডন (Triplet Codon)।",
-      coreConcept: "mRNA-তে অবস্থিত পরপর ৩টি নাইট্রোজেন বেসকে একত্রে একটি ট্রিপলেট কোডন বলে, যা প্রোটিন সংশ্লেষণের সময় একটি নির্দিষ্ট অ্যামাইনো এসিডকে নির্দেশ করে।",
+      directAnswer: "সঠিক উত্তর: DNA → RNA → প্রোটিন → বৈশিষ্ট্য।",
+      coreConcept: "DNA-এর তথ্য প্রথমে RNA-তে অনুলিপি হয়। RNA-এর তথ্য দেখে রাইবোজোমে প্রোটিন তৈরি হয়। প্রোটিনের কাজের মাধ্যমে জীবের বৈশিষ্ট্য প্রকাশ পায়, তাতে পরিবেশেরও প্রভাব থাকে।",
       distractorAnalysis: {
-        "opt_bio_12_37_b": "অ্যান্টিকোয়ার্ক পদার্থবিজ্ঞানের কণা।",
-        "opt_bio_12_37_c": "প্লাজমিড ব্যাকটেরিয়ার স্ব-বিভাজনক্ষম অতিরিক্ত DNA।",
-        "opt_bio_12_37_d": "সেন্ট্রোসোম কোষ বিভাজনের অঙ্গাণু।",
+        "opt_bio_12_37_b": "সাধারণ কোষে তথ্য DNA থেকে RNA-তে যায় এবং প্রোটিনের পর বৈশিষ্ট্য প্রকাশ পায়।",
+        "opt_bio_12_37_c": "প্রোটিন থেকে RNA বা DNA-তে তথ্য ফেরত যায় না।",
+        "opt_bio_12_37_d": "প্রোটিন তৈরির আগে RNA তৈরি হতে হয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 262
+        pageNumber: 262,
       },
-      proTipShortcut: "৩টি ক্ষারক = ১টি ট্রিপলেট কোডন = ১টি অ্যামাইনো এসিড।"
+      proTipShortcut: "তথ্য DNA-তে, বার্তাবাহক RNA, কাজের অণু প্রোটিন।",
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -342,46 +342,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_38",
     topicId: "top_ssc_biology_ch12_3",
     type: "MCQ",
-    stem: "ডিএনএ টেস্টে বিভিন্ন দৈর্ঘ্যের DNA খণ্ডগুলোকে আলাদা করতে ব্যবহৃত জেলটির নাম কী?",
+    stem: "ইলেকট্রোফোরেসিসে DNA খণ্ড আলাদা করতে কোনটি ব্যবহৃত হয়?",
     options: [
       {
         id: "opt_bio_12_38_a",
-        text: "এগারোজ বা পলিঅ্যাক্রিলামাইড জেল",
-        isCorrect: true
+        text: "এগারোজ জেল",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_38_b",
         text: "সিলিকা জেল",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_38_c",
         text: "পেট্রোলিয়াম জেলি",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_38_d",
-        text: "অ্যালুমিনিয়াম হাইড্রক্সাইড জেল",
-        isCorrect: false
+        text: "অ্যান্টাসিড জেল",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: এগারোজ বা পলিঅ্যাক্রিলামাইড জেল।",
-      coreConcept: "ইলেক্ট্রোফোরেসিস পদ্ধতিতে এগারোজ বা পলিঅ্যাক্রিলামাইড জেলের সূক্ষ্ম ছাঁকনির ভেতর দিয়ে বৈদ্যুতিক চার্জের প্রভাবে DNA খণ্ডগুলো তাদের আণবিক দৈর্ঘ্য অনুযায়ী পৃথক ব্যান্ড তৈরি করে।",
+      directAnswer: "সঠিক উত্তর: এগারোজ জেল।",
+      coreConcept: "এগারোজ বা পলিএক্রিলামাইড জেলের মধ্যে বিদ্যুৎ চালালে ছোট DNA খণ্ড বেশি দূরে এবং বড় খণ্ড কম দূরে যায়। এভাবে খণ্ডগুলো দৈর্ঘ্য অনুযায়ী আলাদা হয়।",
       distractorAnalysis: {
         "opt_bio_12_38_b": "সিলিকা জেল আর্দ্রতা শোষণকারী রাসায়নিক।",
         "opt_bio_12_38_c": "পেট্রোলিয়াম জেলি প্রসাধন সামগ্রী।",
-        "opt_bio_12_38_d": "অ্যালুমিনিয়াম হাইড্রক্সাইড অ্যান্টাসিড জাতীয় ঔষধ।",
+        "opt_bio_12_38_d": "অ্যান্টাসিড জেল পাকস্থলীর অম্ল কমানোর ওষুধ।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 264
+        pageNumber: 264,
       },
-      proTipShortcut: "DNA জেল ইলেক্ট্রোফোরেসিস = এগারোজ জেল।"
+      proTipShortcut: "DNA জেল ইলেক্ট্রোফোরেসিস = এগারোজ জেল।",
     },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -390,46 +390,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_39",
     topicId: "top_ssc_biology_ch12_4",
     type: "MCQ",
-    stem: "গ্রেগর জোহান মেন্ডেল তাঁর বংশগতি গবেষণায় মটরশুঁটি উদ্ভিদের কয় জোড়া বিপরীতধর্মী বৈশিষ্ট্য নিয়ে কাজ করেছিলেন?",
+    stem: "মেন্ডেল মটরশুঁটির কয় জোড়া বিপরীত বৈশিষ্ট্য নিয়ে কাজ করেছিলেন?",
     options: [
       {
         id: "opt_bio_12_39_a",
         text: "৭ জোড়া",
-        isCorrect: true
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_39_b",
         text: "১৪ জোড়া",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_39_c",
         text: "৩ জোড়া",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_39_d",
         text: "২৩ জোড়া",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ৭ জোড়া।",
+      directAnswer: "সঠিক উত্তর: ৭ জোড়া।",
       coreConcept: "মেন্ডেল মটরশুঁটি উদ্ভিদের কাণ্ডের দৈর্ঘ্য, বীজের আকার, বীজের বর্ণ, ফুলের বর্ণ ইত্যাদি ৭ জোড়া (মোট ১৪টি) বিপরীত বৈশিষ্ট্য বেছে নিয়েছিলেন।",
       distractorAnalysis: {
         "opt_bio_12_39_b": "মোট বৈশিষ্ট্য ১৪টি, কিন্তু জোড় হিসেবে ৭ জোড়া।",
-        "opt_bio_12_39_c": "৩ জোড়া ভুল সংখ্যা।",
+        "opt_bio_12_39_c": "এক বা দুই জোড়া নিয়ে তিনি আলাদা ক্রস করলেও মোট বেছে নিয়েছিলেন ৭ জোড়া।",
         "opt_bio_12_39_d": "২৩ জোড়া মানুষের ক্রোমোজোম সংখ্যা।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 262
+        pageNumber: 262,
       },
-      proTipShortcut: "মেন্ডেলের লাকি সেভেন = ৭ জোড়া বিপরীত লক্ষণ।"
+      proTipShortcut: "মেন্ডেলের লাকি সেভেন = ৭ জোড়া বিপরীত লক্ষণ।",
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -438,46 +438,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_40",
     topicId: "top_ssc_biology_ch12_4",
     type: "MCQ",
-    stem: "একটি সংকর লম্বা (Tt) মটর গাছের সাথে বিশুদ্ধ খাটো (tt) মটর গাছের সংকরায়ণে অপত্য উদ্ভিদের ফিনোটাইপ অনুপাত কী হবে?",
+    stem: "সংকর লম্বা (Tt) ও বিশুদ্ধ খাটো (tt) মটর গাছের ক্রসে লম্বা ও খাটোর অনুপাত কত?",
     options: [
       {
         id: "opt_bio_12_40_a",
-        text: "১ : ১ (৫০% লম্বা ও ৫০% খাটো)",
-        isCorrect: true
+        text: "১ : ১",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_40_b",
         text: "৩ : ১",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_40_c",
-        text: "১০০% লম্বা",
-        isCorrect: false
+        text: "১ : ৩",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_40_d",
-        text: "১০০% খাটো",
-        isCorrect: false
+        text: "৪ : ০",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ১ : ১ (৫০% লম্বা ও ৫০% খাটো)।",
-      coreConcept: "Tt × tt ক্রসে গ্যামেট টি ও টি এর মিলনে ৫০% Tt (লম্বা) এবং ৫০% tt (খাটো) উৎপন্ন হয়। একে টেস্ট ক্রস অনুপাত (১:১) বলে।",
+      directAnswer: "সঠিক উত্তর: ১ : ১।",
+      coreConcept: "Tt গাছ সমান সংখ্যক T ও t জননকোষ দেয়, আর tt গাছ শুধু t দেয়। তাই অর্ধেক অপত্য Tt (লম্বা) এবং অর্ধেক tt (খাটো) হয়।",
       distractorAnalysis: {
-        "opt_bio_12_40_b": "৩:১ অনুপাত কেবল Tt × Tt স্ব-পরাগায়নে পাওয়া যায়।",
-        "opt_bio_12_40_c": "১০০% লম্বা পাওয়া যায় TT × tt ক্রসে।",
-        "opt_bio_12_40_d": "১০০% খাটো পাওয়া যায় কেবল tt × tt ক্রসে।",
+        "opt_bio_12_40_b": "৩ : ১ পাওয়া যায় Tt × Tt ক্রসে।",
+        "opt_bio_12_40_c": "খাটো গাছ তিন গুণ হয় না; Tt জনকের অর্ধেক জননকোষে T থাকে।",
+        "opt_bio_12_40_d": "সব গাছ লম্বা হয় TT × tt ক্রসে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 263
+        pageNumber: 263,
       },
-      proTipShortcut: "হেটারোজাইগাস × হোমোজাইগাস রিসেসিভ = ১ : ১ টেস্ট ক্রস।"
+      proTipShortcut: "Tt × tt → ১ : ১।",
     },
     difficulty: "HARD",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -486,46 +486,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_41",
     topicId: "top_ssc_biology_ch12_5",
     type: "MCQ",
-    stem: "মানবদেহে পুরুষের শুক্রাণু সৃষ্টির সময় মিয়োসিস বিভাজনে Y ক্রোমোজোমবাহী শুক্রাণুর অনুপাত কত থাকে?",
+    stem: "পুরুষের মোট শুক্রাণুর কত ভাগ Y ক্রোমোজোম বহন করে?",
     options: [
       {
         id: "opt_bio_12_41_a",
-        text: "৫০% (বা মোট শুক্রাণুর অর্ধেক)",
-        isCorrect: true
+        text: "৫০%",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_41_b",
         text: "১০০%",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_41_c",
         text: "২৫%",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_41_d",
-        text: "০%",
-        isCorrect: false
+        text: "৭৫%",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ৫০% (বা মোট শুক্রাণুর অর্ধেক)।",
+      directAnswer: "সঠিক উত্তর: ৫০%।",
       coreConcept: "পুরুষের জনন মাতৃকোষে XY ক্রোমোজোম থাকে। মিয়োসিস বিভাজনে ক্রোমোজোম জোড়া পৃথক হয়ে ঠিক অর্ধেক (৫০%) শুক্রাণুতে X এবং বাকি অর্ধেক (৫০%) শুক্রাণুতে Y ক্রোমোজোম স্থানান্তরিত হয়।",
       distractorAnalysis: {
         "opt_bio_12_41_b": "১০০% শুক্রাণুতে Y থাকলে কখনোই কন্যা সন্তান হতো না।",
         "opt_bio_12_41_c": "মিয়োসিসে দুটি ক্রোমোজোম সমান অনুপাতে বণ্টিত হয়, ২৫% নয়।",
-        "opt_bio_12_41_d": "পুরুষ অবশ্যই Y ক্রোমোজোম তৈরি করে।",
+        "opt_bio_12_41_d": "X ও Y সমানভাবে ভাগ হয়, তাই ৭৫% হতে পারে না।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.২",
-        pageNumber: 265
+        pageNumber: 265,
       },
-      proTipShortcut: "শুক্রাণু অনুপাত: X শুক্রাণু : Y শুক্রাণু = ৫০% : ৫০%।"
+      proTipShortcut: "শুক্রাণু অনুপাত: X শুক্রাণু : Y শুক্রাণু = ৫০% : ৫০%।",
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -534,32 +534,32 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_42",
     topicId: "top_ssc_biology_ch12_5",
     type: "MCQ",
-    stem: "নারীর ডিম্বাশয়ে উৎপন্ন ডিম্বাণুর ক্রোমোজোম রূপ কোনটি?",
+    stem: "মানুষের ডিম্বাণুতে কোন কোন ক্রোমোজোম থাকে?",
     options: [
       {
         id: "opt_bio_12_42_a",
         text: "২২টি অটোজোম + ১টি X ক্রোমোজোম",
-        isCorrect: true
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_42_b",
         text: "২২টি অটোজোম + ১টি Y ক্রোমোজোম",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_42_c",
         text: "৪৪টি অটোজোম + ২টি X ক্রোমোজোম",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_42_d",
         text: "২৩টি অটোজোম + ১টি X ক্রোমোজোম",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ২২টি অটোজোম + ১টি X ক্রোমোজোম।",
-      coreConcept: "ডিম্বাণু হলো একটি হ্যাপ্লয়েড ($n$) কোষ। নারীর দেহকোষে থাকা ৪৪টি অটোজোম ও ২টি X ক্রোমোজোম মায়োসিস বিভাজনে হ্রাস পেয়ে প্রতি ডিম্বাণুতে ২২টি অটোজোম ও ১টি X ক্রোমোজোম যুক্ত হয়।",
+      directAnswer: "সঠিক উত্তর: ২২টি অটোজোম + ১টি X ক্রোমোজোম।",
+      coreConcept: "দেহকোষের ৪৪টি অটোজোম ও দুটি X ক্রোমোজোম মিয়োসিসে অর্ধেক হয়। তাই ডিম্বাণুতে ২২টি অটোজোম ও ১টি X থাকে, মোট ২৩টি।",
       distractorAnalysis: {
         "opt_bio_12_42_b": "নারীদের দেহে কোনো Y ক্রোমোজোম নেই।",
         "opt_bio_12_42_c": "এটি ডিপ্লয়েড দেহকোষের গঠন, জননকোষের নয়।",
@@ -568,12 +568,12 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.২",
-        pageNumber: 265
+        pageNumber: 265,
       },
-      proTipShortcut: "ডিম্বাণু = ২২ অটোজোম + ১টি X ক্রোমোজোম = ২৩টি।"
+      proTipShortcut: "ডিম্বাণু = ২২ অটোজোম + ১টি X ক্রোমোজোম = ২৩টি।",
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -582,46 +582,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_43",
     topicId: "top_ssc_biology_ch12_6",
     type: "MCQ",
-    stem: "সেক্স-লিংকড বর্ণান্ধতার জন্য দায়ী মিউট্যান্ট জিনটি মানবদেহের কোন ক্রোমোজোমে অবস্থিত?",
+    stem: "বর্ণান্ধতার জিন কোন ক্রোমোজোমে থাকে?",
     options: [
       {
         id: "opt_bio_12_43_a",
         text: "X ক্রোমোজোমে",
-        isCorrect: true
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_43_b",
         text: "Y ক্রোমোজোমে",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_43_c",
-        text: "২১ নং অটোজোমে",
-        isCorrect: false
+        text: "২১ নম্বর অটোজোমে",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_43_d",
-        text: "মাইটোকন্ড্রিয়াল প্লাজমিডে",
-        isCorrect: false
+        text: "সব ক্রোমোজোমে",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: X ক্রোমোজোমে।",
-      coreConcept: "বর্ণান্ধতা হলো একটি X-লিংকড প্রচ্ছন্ন রোগ। এই জিনটি X ক্রোমোজোমের নন-হোমোলোগাস অঞ্চলে অবস্থিত।",
+      directAnswer: "সঠিক উত্তর: X ক্রোমোজোমে।",
+      coreConcept: "বর্ণান্ধতার প্রচ্ছন্ন জিন X ক্রোমোজোমে থাকে। পুরুষের একটি X বলে তাঁদের মধ্যে এ রোগ বেশি দেখা যায়।",
       distractorAnalysis: {
         "opt_bio_12_43_b": "Y ক্রোমোজোম আকারে খুব ছোট এবং এতে এই জিন থাকে না।",
-        "opt_bio_12_43_c": "২১ নং ক্রোমোজোমের ট্রাইসোমিতে ডাউন সিনড্রোম হয়।",
-        "opt_bio_12_43_d": "মানব কোষে প্লাজমিড থাকে না।",
+        "opt_bio_12_43_c": "বর্ণান্ধতা সেক্স-লিংকড, অটোজোমে এর জিন থাকে না।",
+        "opt_bio_12_43_d": "একটি জিনের অবস্থান নির্দিষ্ট; এটি সব ক্রোমোজোমে থাকে না।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 267
+        pageNumber: 267,
       },
-      proTipShortcut: "বর্ণান্ধতা জিন থাকে X ক্রোমোজোমে।"
+      proTipShortcut: "বর্ণান্ধতা জিন থাকে X ক্রোমোজোমে।",
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -630,32 +630,32 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_44",
     topicId: "top_ssc_biology_ch12_6",
     type: "MCQ",
-    stem: "বিটা থ্যালাসেমিয়া রোগটি মানবদেহের কোন প্রোটিনের উৎপাদন ত্রুটির কারণে ঘটে?",
+    stem: "বিটা (β) থ্যালাসেমিয়ায় কোন প্রোটিনের গঠনে ত্রুটি থাকে?",
     options: [
       {
         id: "opt_bio_12_44_a",
-        text: "হিমোগ্লোবিনের বিটা-গ্লোবুলিন প্রোটিন",
-        isCorrect: true
+        text: "হিমোগ্লোবিন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_44_b",
-        text: "পেশির মায়োসিন প্রোটিন",
-        isCorrect: false
+        text: "মায়োসিন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_44_c",
-        text: "চুলের কেরাটিন প্রোটিন",
-        isCorrect: false
+        text: "কেরাটিন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_44_d",
-        text: "রক্তরসের অ্যালবুমিন",
-        isCorrect: false
+        text: "অ্যালবুমিন",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: হিমোগ্লোবিনের বিটা-গ্লোবুলিন প্রোটিন।",
-      coreConcept: "লোহিত রক্তকণিকার হিমোগ্লোবিন আলফা ও বিটা গ্লোবুলিন দিয়ে তৈরি। বিটা-গ্লোবুলিন তৈরির জিন নষ্ট বা ব্যাহত হলে বিটা থ্যালাসেমিয়া বা কুলির থ্যালাসেমিয়া দেখা দেয়।",
+      directAnswer: "সঠিক উত্তর: হিমোগ্লোবিন।",
+      coreConcept: "হিমোগ্লোবিনে আলফা ও বিটা গ্লোবিন শিকল থাকে। বিটা শিকল তৈরির জিনে ত্রুটি হলে বিটা বা কুলির থ্যালাসেমিয়া হয়।",
       distractorAnalysis: {
         "opt_bio_12_44_b": "মায়োসিন পেশি সংকোচনের প্রোটিন।",
         "opt_bio_12_44_c": "কেরাটিন চুল ও নখের গাঠনিক প্রোটিন।",
@@ -664,12 +664,12 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 269
+        pageNumber: 269,
       },
-      proTipShortcut: "বিটা থ্যালাসেমিয়া = $\\beta$-গ্লোবুলিন চেইন নষ্ট।"
+      proTipShortcut: "আলফা শিকলে ত্রুটি = α; বিটা শিকলে ত্রুটি = β থ্যালাসেমিয়া।",
     },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -678,46 +678,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_45",
     topicId: "top_ssc_biology_ch12_6",
     type: "MCQ",
-    stem: "থ্যালাসেমিয়া রোগীদের নিয়মিত রক্ত গ্রহণজনিত কারণে শরীরে অতিরিক্ত আয়রন জমলে কোন গুরুত্বপূর্ণ অঙ্গটি অকেজো হয়ে যেতে পারে?",
+    stem: "থ্যালাসেমিয়া রোগীর দেহে অতিরিক্ত লৌহ জমে কোন অঙ্গগুলোর ক্ষতি হতে পারে?",
     options: [
       {
         id: "opt_bio_12_45_a",
-        text: "যকৃৎ (Liver) এবং অগ্ন্যাশয়",
-        isCorrect: true
+        text: "যকৃৎ ও অগ্ন্যাশয়",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_45_b",
-        text: "ফুসফুসের অ্যালভিওলাই",
-        isCorrect: false
+        text: "ফুসফুস ও শ্বাসনালি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_45_c",
-        text: "চোখের কর্নিয়া",
-        isCorrect: false
+        text: "ত্বক ও চুল",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_45_d",
-        text: "মধ্যকর্ণের অস্থি",
-        isCorrect: false
+        text: "চোখ ও কান",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: যকৃৎ (Liver) এবং অগ্ন্যাশয়।",
+      directAnswer: "সঠিক উত্তর: যকৃৎ ও অগ্ন্যাশয়।",
       coreConcept: "বারবার রক্ত সঞ্চালনের ফলে শরীরে অতিরিক্ত আয়রন জমে যকৃৎ নষ্ট হয়ে জন্ডিস এবং অগ্ন্যাশয় ক্ষতিগ্রস্ত হয়ে ডায়াবেটিসের মতো মারাত্মক জটিলতা দেখা দেয়।",
       distractorAnalysis: {
-        "opt_bio_12_45_b": "ফুসফুস সরাসরি আয়রন জমার প্রধান স্থান নয়।",
-        "opt_bio_12_45_c": "চোখের কর্নিয়া রক্তবাহিকাহীন স্বচ্ছ কলা।",
-        "opt_bio_12_45_d": "মধ্যকর্ণে আয়রন জমে ক্ষতি হয় না।",
+        "opt_bio_12_45_b": "পাঠ্যপুস্তকে লৌহ জমার জটিলতা হিসেবে এগুলোর কথা নেই।",
+        "opt_bio_12_45_c": "লৌহ জমার প্রধান জটিলতা ত্বক বা চুলে নয়।",
+        "opt_bio_12_45_d": "জন্ডিসে চোখ হলুদ দেখায়, তবে ক্ষতির মূল স্থান যকৃৎ।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 270
+        pageNumber: 270,
       },
-      proTipShortcut: "অতিরিক্ত আয়রন জমে = লিভার জন্ডিস + অগ্ন্যাশয় ডায়াবেটিস।"
+      proTipShortcut: "অতিরিক্ত আয়রন জমে = লিভার জন্ডিস + অগ্ন্যাশয় ডায়াবেটিস।",
     },
     difficulty: "HARD",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -726,46 +726,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_46",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "বিজ্ঞানীদের ধারণা অনুযায়ী আদিম পৃথিবীতে প্রাণের প্রথম সূচনা হয়েছিল কোথায়?",
+    stem: "পৃথিবীতে জীবনের সূচনা কোথায় হয়েছিল বলে ধারণা করা হয়?",
     options: [
       {
         id: "opt_bio_12_46_a",
-        text: "সমুদ্রের উষ্ণ পানিতে",
-        isCorrect: true
+        text: "সমুদ্রের পানিতে",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_46_b",
-        text: "উচ্চ পর্বতের চূড়ায়",
-        isCorrect: false
+        text: "পাহাড়ের চূড়ায়",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_46_c",
-        text: "মরুভূমির বালুকাবেলায়",
-        isCorrect: false
+        text: "মরুভূমির বালিতে",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_46_d",
-        text: "গাছের ডালে",
-        isCorrect: false
+        text: "বনের মাটিতে",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: সমুদ্রের উষ্ণ পানিতে।",
-      coreConcept: "পৃথিবী শীতল হওয়ার পর মেঘ থেকে বৃষ্টির পানিতে সৃষ্টি হওয়া আদিম সমুদ্রের পানিতে রাসায়নিক বিবর্তনের মাধ্যমে প্রথম নিউক্লিওপ্রোটিন ও আদি সজীব কোষের সূচনা ঘটে।",
+      directAnswer: "সঠিক উত্তর: সমুদ্রের পানিতে।",
+      coreConcept: "ধারণা করা হয়, আদিম সমুদ্রের পানিতে রাসায়নিক পরিবর্তনের মাধ্যমে জৈব অণু এবং পরে প্রথম জীবের সূচনা হয়।",
       distractorAnalysis: {
         "opt_bio_12_46_b": "পর্বতের চূড়ায় অতিবেগুনি বিকিরণ অত্যন্ত ক্ষতিকর ছিল।",
         "opt_bio_12_46_c": "মরুভূমিতে পানির অভাবে জৈব দ্রবণ গঠিত হতে পারেনি।",
-        "opt_bio_12_46_d": "তখন স্থলজ গাছপালার কোনো অস্তিত্বই ছিল না।",
+        "opt_bio_12_46_d": "তখন স্থলে গাছ বা বন ছিল না।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 270
+        pageNumber: 270,
       },
-      proTipShortcut: "জীবনের আদি সূতিকাগার = সমুদ্রের পানি।"
+      proTipShortcut: "জীবনের আদি সূতিকাগার = সমুদ্রের পানি।",
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -774,46 +774,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_47",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "একটি স্ত্রী স্যামন মাছ প্রজনন ঋতুতে প্রায় কত কোটি ডিম পাড়ে?",
+    stem: "একটি স্ত্রী স্যামন মাছ এক প্রজনন ঋতুতে প্রায় কত ডিম পাড়ে?",
     options: [
       {
         id: "opt_bio_12_47_a",
         text: "প্রায় ৩ কোটি",
-        isCorrect: true
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_47_b",
         text: "প্রায় ১ লাখ",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_47_c",
         text: "প্রায় ১০ হাজার",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_47_d",
         text: "প্রায় ৫০ কোটি",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: প্রায় ৩ কোটি।",
+      directAnswer: "সঠিক উত্তর: প্রায় ৩ কোটি।",
       coreConcept: "ডারউইন তাঁর অত্যধিক হারে বংশবৃদ্ধির উদাহরণ হিসেবে উল্লেখ করেন যে একটি স্ত্রী স্যামন মাছ প্রজনন ঋতুতে প্রায় ৩ কোটি ডিম পাড়ে।",
       distractorAnalysis: {
-        "opt_bio_12_47_b": "১ লাখ সাধারণ মাছের ডিমের সংখ্যা।",
-        "opt_bio_12_47_c": "১০ হাজার কম সংখ্যা।",
-        "opt_bio_12_47_d": "৫০ কোটি অবাস্তব অতিরঞ্জন।",
+        "opt_bio_12_47_b": "সংখ্যাটি অনেক কম; ডারউইনের উদাহরণে সংখ্যাটি ৩ কোটি।",
+        "opt_bio_12_47_c": "এটি আরও কম; উদাহরণটি অত্যধিক বংশবৃদ্ধি বোঝাতে দেওয়া।",
+        "opt_bio_12_47_d": "সংখ্যাটি পাঠ্যপুস্তকের উদাহরণের চেয়ে অনেক বেশি।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 274
+        pageNumber: 274,
       },
-      proTipShortcut: "স্যামন মাছ = ৩ কোটি ডিম।"
+      proTipShortcut: "স্যামন মাছ = ৩ কোটি ডিম।",
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -822,46 +822,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_48",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "একই প্রজাতির সদস্যদের মধ্যে সীমিত খাদ্য ও বাসস্থানের জন্য যে লড়াই হয়, ডারউইনের মতে তাকে কী বলে?",
+    stem: "একই প্রজাতির সদস্যদের মধ্যে খাদ্য ও বাসস্থানের প্রতিযোগিতাকে কী বলে?",
     options: [
       {
         id: "opt_bio_12_48_a",
-        text: "অন্তঃপ্রজাতিক সংগ্রাম (Intraspecific struggle)",
-        isCorrect: true
+        text: "অন্তঃপ্রজাতিক সংগ্রাম",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_48_b",
-        text: "আন্তঃপ্রজাতিক সংগ্রাম (Interspecific struggle)",
-        isCorrect: false
+        text: "আন্তঃপ্রজাতিক সংগ্রাম",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_48_c",
-        text: "পরিবেশের সাথে সংগ্রাম",
-        isCorrect: false
+        text: "পরিবেশের সঙ্গে সংগ্রাম",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_48_d",
-        text: "রাসায়নিক সংগ্রাম",
-        isCorrect: false
+        text: "সহাবস্থান",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: অন্তঃপ্রজাতিক সংগ্রাম (Intraspecific struggle)।",
+      directAnswer: "সঠিক উত্তর: অন্তঃপ্রজাতিক সংগ্রাম।",
       coreConcept: "একই প্রজাতির সদস্যদের খাদ্য ও বাসস্থানের চাহিদা হুবহু এক হওয়ায় তাদের নিজেদের মধ্যকার প্রতিযোগিতা অত্যন্ত তীব্র হয়; একে অন্তঃপ্রজাতিক সংগ্রাম বলে।",
       distractorAnalysis: {
         "opt_bio_12_48_b": "ভিন্ন ভিন্ন প্রজাতির মধ্যে লড়াই হলো আন্তঃপ্রজাতিক (যেমন ব্যাঙ ও সাপ)।",
         "opt_bio_12_48_c": "খরা, বন্যা, ঝড় ইত্যাদি প্রতিকূলতার বিরুদ্ধে লড়াই হলো পরিবেশীয় সংগ্রাম।",
-        "opt_bio_12_48_d": "এটি জীববিজ্ঞানের কোনো স্বীকৃত সংগ্রাম নয়।",
+        "opt_bio_12_48_d": "সহাবস্থানে প্রতিযোগিতা মুখ্য নয়; এখানে সদস্যরা সম্পদের জন্য প্রতিযোগিতা করছে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 274
+        pageNumber: 274,
       },
-      proTipShortcut: "একই প্রজাতি = অন্তঃপ্রজাতিক; ভিন্ন প্রজাতি = আন্তঃপ্রজাতিক।"
+      proTipShortcut: "একই প্রজাতি = অন্তঃপ্রজাতিক; ভিন্ন প্রজাতি = আন্তঃপ্রজাতিক।",
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -870,46 +870,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_49",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "পতঙ্গের ডানা এবং বাদুড়ের ডানা—এদেরকে সমবৃত্তীয় অঙ্গ (Analogous organs) বলা হয় কেন?",
+    stem: "পতঙ্গ ও বাদুড়ের ডানাকে সমবৃত্তি অঙ্গ বলা হয় কেন?",
     options: [
       {
         id: "opt_bio_12_49_a",
-        text: "উভয়ের কাজ একই (উড়া) কিন্তু গঠন ও ভ্রূণীয় উৎপত্তি সম্পূর্ণ ভিন্ন",
-        isCorrect: true
+        text: "কাজ এক, কিন্তু উৎপত্তি ভিন্ন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_49_b",
-        text: "উভয়ের অস্থির বিন্যাস হুবহু একরকম",
-        isCorrect: false
+        text: "কাজ ভিন্ন, কিন্তু উৎপত্তি এক",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_49_c",
-        text: "উভয়ই নিষ্ক্রিয় অঙ্গ হিসেবে অবস্থান করে",
-        isCorrect: false
+        text: "কাজ ও উৎপত্তি দুটিই এক",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_49_d",
-        text: "উভয়ই মেরুদণ্ডী প্রাণীর অঙ্গ",
-        isCorrect: false
+        text: "দুটিই এখন কর্মক্ষমতা হারিয়েছে",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: উভয়ের কাজ একই (উড়া) কিন্তু গঠন ও ভ্রূণীয় উৎপত্তি সম্পূর্ণ ভিন্ন।",
+      directAnswer: "সঠিক উত্তর: কাজ এক, কিন্তু উৎপত্তি ভিন্ন।",
       coreConcept: "পতঙ্গের ডানা কাইটিনময় উপাঙ্গ যা ত্বকীয় স্ফীতি থেকে তৈরি এবং এতে কোনো হাড় নেই; কিন্তু বাদুড়ের ডানায় হিউমেরাস, রেডিয়াস ও আঙ্গুলের হাড় থাকে। কাজ এক হলেও উৎপত্তি আলাদা হওয়ায় এরা সমবৃত্তীয়।",
       distractorAnalysis: {
-        "opt_bio_12_49_b": "অস্থির বিন্যাস সমসংস্থ অঙ্গে এক থাকে, সমবৃত্তীয়তে নয়।",
-        "opt_bio_12_49_c": "উভয় ডানা সক্রিয়ভাবে উড়তে ব্যবহৃত হয়।",
-        "opt_bio_12_49_d": "পতঙ্গ অমেরুদণ্ডী এবং বাদুড় মেরুদণ্ডী স্তন্যপায়ী প্রাণী।",
+        "opt_bio_12_49_b": "এটি সমসংস্থ অঙ্গের বৈশিষ্ট্য।",
+        "opt_bio_12_49_c": "ডানা দুটির গঠন ও উৎপত্তি আলাদা; পতঙ্গের ডানায় অস্থি নেই।",
+        "opt_bio_12_49_d": "দুটি ডানাই ওড়ার কাজে সক্রিয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
-      proTipShortcut: "সমবৃত্তীয় = বৃত্ত বা কাজ এক, উৎস ভিন্ন।"
+      proTipShortcut: "সমবৃত্তি = একই কাজ; সমসংস্থ = একই উৎপত্তি।",
     },
     difficulty: "MEDIUM",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -918,46 +918,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_50",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "প্রাণিজগতে কোটি কোটি বছর ধরে রূপান্তরহীনভাবে টিকে থাকা একটি বিখ্যাত 'জীবিত জীবাশ্ম' (Living Fossil) কোনটি?",
+    stem: "কোন প্রাণীকে জীবন্ত জীবাশ্ম বলা হয়?",
     options: [
       {
         id: "opt_bio_12_50_a",
-        text: "লিমুলাস বা রাজকাঁকড়া (Limulus)",
-        isCorrect: true
+        text: "রাজকাঁকড়া",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_50_b",
         text: "রয়েল বেঙ্গল টাইগার",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_50_c",
-        text: "আর্কিওপটেরিক্স",
-        isCorrect: false
+        text: "ডাইনোসর",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_50_d",
-        text: "ডাইনোসর",
-        isCorrect: false
+        text: "কোয়েল",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: লিমুলাস বা রাজকাঁকড়া (Limulus)।",
-      coreConcept: "লিমুলাস বা রাজকাঁকড়া প্রায় ৩০ কোটি বছর আগে ট্রাইলোবাইটের সমসাময়িক হলেও তাদের সহচর সকল প্রজাতি বিলুপ্ত হয়ে গেছে, কিন্তু লিমুলাস আজও অপরিবর্তিত রূপ নিয়ে বেঁচে আছে।",
+      directAnswer: "সঠিক উত্তর: রাজকাঁকড়া।",
+      coreConcept: "রাজকাঁকড়া বা লিমুলাস বহু কোটি বছর আগে উদ্ভূত হয়েও গঠনে খুব বেশি বদলায়নি। তার সমসাময়িক অনেক প্রাণী বিলুপ্ত, কিন্তু সে জীবিত।",
       distractorAnalysis: {
-        "opt_bio_12_50_b": "বাঘ আধুনিক স্তন্যপায়ী প্রাণী।",
-        "opt_bio_12_50_c": "আর্কিওপটেরিক্স সম্পূর্ণ বিলুপ্ত ফসিল সংযোগকারী জীব।",
-        "opt_bio_12_50_d": "ডাইনোসর কোটি বছর আগেই বিলুপ্ত হয়ে গেছে।",
+        "opt_bio_12_50_b": "বাঘ তুলনামূলকভাবে সাম্প্রতিক কালের স্তন্যপায়ী।",
+        "opt_bio_12_50_c": "ডাইনোসর বিলুপ্ত; এর জীবাশ্ম মেলে, জীবিত প্রাণী নেই।",
+        "opt_bio_12_50_d": "কোয়েল পাঠ্যপুস্তকে প্রতিকূল পরিবেশে বিলুপ্তির উদাহরণ।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
-      proTipShortcut: "জীবিত জীবাশ্ম প্রাণী = লিমুলাস (রাজকাঁকড়া)।"
+      proTipShortcut: "প্রাণী: লিমুলাস; উদ্ভিদ: গিঙ্কো বাইলোবা।",
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -966,46 +966,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_51",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "জৈব অভিব্যক্তি সংক্রান্ত ধারণাকে কাজে লাগিয়ে মশা দমনে বিজ্ঞানীরা কোন আধুনিক পরিবেশবান্ধব প্রযুক্তি ব্যবহার করছেন?",
+    stem: "রাসায়নিক ছাড়া মশা কমাতে জিনপ্রযুক্তির কোন কৌশল কাজে লাগানো হয়?",
     options: [
       {
         id: "opt_bio_12_51_a",
-        text: "জেনেটিক্যালি পরিবর্তিত বন্ধ্যা পুরুষ মশা উন্মুক্তকরণ",
-        isCorrect: true
+        text: "বংশধর জন্মায় না এমন পুরুষ মশা ছাড়া",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_51_b",
-        text: "পানিতে বিষাক্ত রাসায়নিক কীটনাশক ছিটানো",
-        isCorrect: false
+        text: "বেশি মাত্রার কীটনাশক ছিটানো",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_51_c",
-        text: "সকল স্ত্রী মশার ডানা কেটে ফেলা",
-        isCorrect: false
+        text: "কীটনাশক প্রতিরোধী মশা ছাড়া",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_51_d",
-        text: "মশার ডিম ফুটিয়ে মেরে ফেলা",
-        isCorrect: false
+        text: "দ্রুত ডিম পাড়া স্ত্রী মশা ছাড়া",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: জেনেটিক্যালি পরিবর্তিত বন্ধ্যা পুরুষ মশা উন্মুক্তকরণ।",
-      coreConcept: "জেনেটিক ইঞ্জিনিয়ারিং-এর মাধ্যমে বন্ধ্যা পুরুষ মশা তৈরি করে প্রকৃতিতে ছেড়ে দিলে স্ত্রী মশার সাথে তাদের মিলনে কোনো কার্যকর ডিম ফোটে না, ফলে কোনো বিষাক্ত কীটনাশক প্রয়োগ ছাড়াই পরবর্তী প্রজন্মে মশার সংখ্যা শূন্যের কোঠায় নেমে আসে।",
+      directAnswer: "সঠিক উত্তর: বংশধর জন্মায় না এমন পুরুষ মশা ছাড়া।",
+      coreConcept: "জিনগতভাবে পরিবর্তিত পুরুষ মশার সঙ্গে প্রকৃতির স্ত্রী মশার মিলনে টেকসই বংশধর হয় না। তাই পরের প্রজন্মে মশা কমে যায়।",
       distractorAnalysis: {
-        "opt_bio_12_51_b": "রাসায়নিক কীটনাশক প্রয়োগে মশা দ্রুত কীটনাশক-প্রতিরোধী হয়ে ওঠে এবং পরিবেশ দূষিত হয়।",
-        "opt_bio_12_51_c": "প্রকৃতিতে কোটি কোটি মশার ডানা কাটা অসম্ভব।",
-        "opt_bio_12_51_d": "এটি অবৈজ্ঞানিক ও অকার্যকর।",
+        "opt_bio_12_51_b": "কীটনাশক রাসায়নিক পদার্থ; এতে প্রতিরোধী মশা টিকে গিয়ে সংখ্যায় বাড়ে।",
+        "opt_bio_12_51_c": "এতে মশা দমন আরও কঠিন হতো।",
+        "opt_bio_12_51_d": "এতে মশার সংখ্যা উল্টো বাড়ত।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 278
+        pageNumber: 278,
       },
-      proTipShortcut: "মশা দমন জেনেটিক্স = বন্ধ্যা পুরুষ মশা প্রযুক্তি।"
+      proTipShortcut: "কীটনাশকে প্রতিরোধী মশা নির্বাচিত হয়, এটাও প্রাকৃতিক নির্বাচন।",
     },
     difficulty: "HARD",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1014,46 +1014,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_52",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "জৈব অভিব্যক্তির আধুনিক সংজ্ঞা অনুযায়ী কার্টিস ও বার্নস (১৯৮৯) বিবর্তনকে কীভাবে সংজ্ঞায়িত করেছেন?",
+    stem: "কার্টিস ও বার্নসের মতে জৈব অভিব্যক্তি কীসের পরিবর্তন?",
     options: [
       {
         id: "opt_bio_12_52_a",
-        text: "প্রজন্ম থেকে প্রজন্মে নির্দিষ্ট এলাকার পপুলেশনে অ্যালিল ফ্রিকোয়েন্সির ধারাবাহিক পরিবর্তন",
-        isCorrect: true
+        text: "প্রজন্মান্তরে অ্যালিলের হারের",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_52_b",
-        text: "একক জীবের তাৎক্ষণিক আকৃতি বদলানো",
-        isCorrect: false
+        text: "এক জীবের জীবনকালে দেহের আকারের",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_52_c",
-        text: "সব জীবের একসাথে রূপান্তর",
-        isCorrect: false
+        text: "ঋতু অনুযায়ী প্রাণীর বাসস্থানের",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_52_d",
-        text: "কেবল প্রাণীদের স্থান ত্যাগ করে অন্য দেশে যাওয়া",
-        isCorrect: false
+        text: "বয়সের সঙ্গে কোষের সংখ্যার",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: প্রজন্ম থেকে প্রজন্মে নির্দিষ্ট এলাকার পপুলেশনে অ্যালিল ফ্রিকোয়েন্সির ধারাবাহিক পরিবর্তন।",
-      coreConcept: "১৯৮৯ সালে বিজ্ঞানী কার্টিস ও বার্নস আধুনিক পপুলেশন জেনেটিক্সের আলোকে স্পষ্ট করেন যে বিবর্তন একক ব্যক্তিতে নয়, বরং প্রজন্মান্তরে পপুলেশনে অ্যালিল ফ্রিকোয়েন্সির পরিবর্তনের মাধ্যমে ঘটে।",
+      directAnswer: "সঠিক উত্তর: প্রজন্মান্তরে অ্যালিলের হারের।",
+      coreConcept: "কার্টিস ও বার্নস (১৯৮৯) বলেছেন, নির্দিষ্ট এলাকায় একটি বা কাছাকাছি প্রজাতির মধ্যে প্রজন্ম থেকে প্রজন্মে অ্যালিলের হারের পরিবর্তনই অভিব্যক্তি।",
       distractorAnalysis: {
-        "opt_bio_12_52_b": "একক জীবের ব্যক্তিগত পরিবর্তন বিবর্তন নয়।",
-        "opt_bio_12_52_c": "বিবর্তন মন্থর ও দীর্ঘমেয়াদি প্রক্রিয়া, একসাথে সব জীব রূপান্তর হয় না।",
-        "opt_bio_12_52_d": "স্থান ত্যাগ হলো মাইগ্রেশন, বিবর্তন নয়।",
+        "opt_bio_12_52_b": "একটি জীবের ব্যক্তিগত পরিবর্তন অভিব্যক্তি নয়।",
+        "opt_bio_12_52_c": "ঋতুভিত্তিক স্থান বদল পরিযান, নিজে অভিব্যক্তি নয়।",
+        "opt_bio_12_52_d": "বয়সের সঙ্গে কোষ বাড়া হলো দৈহিক বৃদ্ধি।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 271
+        pageNumber: 271,
       },
-      proTipShortcut: "আধুনিক অভিব্যক্তি = অ্যালিল ফ্রিকোয়েন্সির পরিবর্তন।"
+      proTipShortcut: "অভিব্যক্তি ঘটে জনগোষ্ঠীতে, একক জীবে নয়।",
     },
     difficulty: "HARD",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1062,46 +1062,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_53",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "চার্লস ডারউইনের সমসাময়িক কোন ব্রিটিশ প্রকৃতিবিজ্ঞানী স্বাধীনভাবে প্রাকৃতিক নির্বাচনের অনুরূপ তত্ত্বে উপনীত হন?",
+    stem: "ডারউইনের সমসাময়িক কে স্বাধীনভাবে প্রাকৃতিক নির্বাচনের ধারণায় পৌঁছান?",
     options: [
       {
         id: "opt_bio_12_53_a",
-        text: "আলফ্রেড রাসেল ওয়ালেস (Alfred Russel Wallace)",
-        isCorrect: true
+        text: "আলফ্রেড ওয়ালেস",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_53_b",
-        text: "জঁ ব্যাপটিস্ট ল্যামার্ক",
-        isCorrect: false
+        text: "জঁ ল্যামার্ক",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_53_c",
         text: "লুই পাস্তুর",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_53_d",
-        text: "টমাস ম্যালথাস",
-        isCorrect: false
+        text: "হার্বার্ট স্পেনসার",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: আলফ্রেড রাসেল ওয়ালেস (Alfred Russel Wallace)।",
+      directAnswer: "সঠিক উত্তর: আলফ্রেড ওয়ালেস।",
       coreConcept: "ব্রিটিশ বিজ্ঞানী আলফ্রেড রাসেল ওয়ালেস মালয় দ্বীপপুঞ্জে গবেষণা চালিয়ে ডারউইনের স্বাধীন সমসাময়িক হিসেবে হুবহু একই প্রাকৃতিক নির্বাচন মতবাদ প্রণয়ন করেছিলেন।",
       distractorAnalysis: {
         "opt_bio_12_53_b": "ল্যামার্ক ১৮০৯ সালে অঙ্গের ব্যবহার ও অর্জিত বৈশিষ্ট্যের তত্ত্ব দেন।",
-        "opt_bio_12_53_c": "লুই পাস্তুর অণুজীববিজ্ঞান ও পাস্তুরায়ন আবিষ্কার করেন।",
-        "opt_bio_12_53_d": "ম্যালথাস জনসংখ্যার জ্যামিতিক বৃদ্ধির অর্থনীতিবিদ ছিলেন।",
+        "opt_bio_12_53_c": "লুই পাস্তুর অণুজীব নিয়ে কাজ করেন।",
+        "opt_bio_12_53_d": "স্পেনসার Evolution শব্দটি প্রথম ব্যবহার করেন।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 273
+        pageNumber: 273,
       },
-      proTipShortcut: "ডারউইন + ওয়ালেস = প্রাকৃতিক নির্বাচন যুগল।"
+      proTipShortcut: "ডারউইন + ওয়ালেস = প্রাকৃতিক নির্বাচন যুগল।",
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1110,46 +1110,46 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_54",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "আদিম পৃথিবীর বায়ুমণ্ডলে প্রচুর পরিমাণে মিথেন ও অ্যামোনিয়ার উপস্থিতি থেকে কীভাবে জটিল জৈব অণু উৎপন্ন হয়েছিল?",
+    stem: "আদিম পৃথিবীতে সরল গ্যাস থেকে জৈব অণু তৈরির শক্তি এসেছিল কোথা থেকে?",
     options: [
       {
         id: "opt_bio_12_54_a",
-        text: "বজ্রপাত ও অতিবেগুনি রশ্মির উচ্চ শক্তির প্রভাবে",
-        isCorrect: true
+        text: "বজ্রপাত ও অতিবেগুনি রশ্মি থেকে",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_54_b",
-        text: "মাইটোকন্ড্রিয়ার ক্রেবস চক্র দ্বারা",
-        isCorrect: false
+        text: "মাইটোকন্ড্রিয়ার শ্বসন থেকে",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_54_c",
-        text: "সবুজ পাতার সালোকসংশ্লেষণ দ্বারা",
-        isCorrect: false
+        text: "সবুজ পাতার সালোকসংশ্লেষণ থেকে",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_54_d",
-        text: "চৌম্বক ক্ষেত্রের আকর্ষণে",
-        isCorrect: false
+        text: "চাঁদের আলো ও জোয়ার থেকে",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: বজ্রপাত ও অতিবেগুনি রশ্মির উচ্চ শক্তির প্রভাবে।",
+      directAnswer: "সঠিক উত্তর: বজ্রপাত ও অতিবেগুনি রশ্মি থেকে।",
       coreConcept: "আদিম পৃথিবীতে ওজোন স্তর না থাকায় সরাসরি আসা অতিবেগুনি রশ্মি এবং অগ্ন্যুৎপাত ও বিদ্যুৎপাতের তীব্র তাপে সরল গ্যাসগুলো বিক্রিয়া করে অ্যামাইনো এসিড ও নিউক্লিক এসিড তৈরি করে।",
       distractorAnalysis: {
-        "opt_bio_12_54_b": "তখন কোনো মাইটোকন্ড্রিয়া বা কোষই ছিল না।",
+        "opt_bio_12_54_b": "তখন কোষই ছিল না, তাই মাইটোকন্ড্রিয়াও ছিল না।",
         "opt_bio_12_54_c": "ক্লোরোফিলযুক্ত সবুজ উদ্ভিদ তখনো সৃষ্টি হয়নি।",
-        "opt_bio_12_54_d": "চৌম্বক ক্ষেত্র রাসায়নিক বন্ধন তৈরি করে না।",
+        "opt_bio_12_54_d": "পাঠ্যপুস্তকে শক্তির উৎস হিসেবে আগ্নেয়গিরির তাপ, বজ্রপাত ও অতিবেগুনি রশ্মির কথা আছে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 271
+        pageNumber: 271,
       },
-      proTipShortcut: "আদি শক্তি = বজ্রপাত + অতিবেগুনি (UV) রশ্মি।"
+      proTipShortcut: "আদি শক্তি = বজ্রপাত + অতিবেগুনি (UV) রশ্মি।",
     },
     difficulty: "HARD",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1161,34 +1161,34 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     stem: "ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার মেডিকেল টেস্টে সুমাইয়া ও তার ভাই সোহান অংশ নিল। টেস্টে চিকিৎসক একটি রঙিন বিন্দুযুক্ত চার্ট দেখিয়ে সংখ্যা পড়তে বললেন। সুমাইয়া সহজে '৭৪' পড়লেও সোহান সেখানে '২১' পড়ল। চিকিৎসক জানালেন, সোহান লাল-সবুজ বর্ণান্ধতায় আক্রান্ত। তবে তাদের মা-বাবা দুজনের কেউই চোখে দেখার সমস্যায় ভোগেন না।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে সেক্স-লিংকড রিসেসিভ বর্ণান্ধতার সঞ্চারণ এবং ইশিহারা চার্টের প্রয়োগ তুলে ধরা হয়েছে।",
-      coreConcept: "মা স্বাভাবিক দৃষ্টিসম্পন্ন কিন্তু বর্ণান্ধতার জিন বহনকারী বাহক (X'X) হওয়ায় সোহানের আক্রান্ত হওয়া এবং সুমাইয়ার বাহক বা সুস্থ থাকার সম্ভাবনা।",
+      directAnswer: "গ: মা বাহক XX′, বাবা স্বাভাবিক XY; পুত্রদের অর্ধেক বর্ণান্ধ, কন্যাদের অর্ধেক বাহক হতে পারে। ঘ: সুমাইয়ার বাহক হওয়ার সম্ভাবনা ১/২; স্বামী স্বাভাবিক হলে তার কোনো পুত্রের বর্ণান্ধ হওয়ার মোট সম্ভাবনা ১/৪।",
+      coreConcept: "বর্ণান্ধতার জিন X ক্রোমোজোমে থাকে। তাই বাহক মা (XX′) ও স্বাভাবিক বাবা (XY) দুজনেই স্বাভাবিক দেখলেও পুত্র আক্রান্ত হতে পারে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 267
+        pageNumber: 267,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "ইশিহারা চার্ট (Ishihara chart) কী তা লেখা।"
+        criteria: "১ নম্বর: বর্ণান্ধতা পরীক্ষার রঙিন বিন্দুর চার্ট কথাটি লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "পুরুষদের তুলনায় নারীরা বর্ণান্ধতায় কম আক্রান্ত হয় কেন তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: জিনটি X ক্রোমোজোমে থাকে ও পুরুষের X একটি, তা বললে। ১ নম্বর: নারীর দুটি X-এই ত্রুটি না থাকলে রোগ হয় না, তা বোঝালে।",
       },
       ga: {
         mark: 3,
-        criteria: "পানেট স্কয়ারের সাহায্যে সোহানের পিতা ও মাতার সম্ভাব্য জিনোটাইপ এবং সন্তানদের মধ্যে বর্ণান্ধতার সঞ্চারণ ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: সোহান X′Y থেকে মা XX′ ও বাবা XY যুক্তিসহ নির্ণয় করলে। ১ নম্বর: ছক সঠিক পূরণ করলে। ১ নম্বর: পুত্র ও কন্যাদের সম্ভাবনা লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "সুমাইয়ার ভবিষ্যৎ পুত্র সন্তানের বর্ণান্ধ হওয়ার ঝুঁকি বিশ্লেষণ করা।"
+        criteria: "১ নম্বর: সুমাইয়ার সম্ভাব্য দুই জিনোটাইপ লিখলে। ১ নম্বর: বাহক হলে পুত্রদের ঝুঁকি ১/২ দেখালে। ১ নম্বর: মোট ঝুঁকি ১/৪ হিসাব করলে। ১ নম্বর: সম্ভাবনা ও নিশ্চয়তার পার্থক্যসহ সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
-    boardSource: "সৃজনশীল নমুনা · ঢাকা বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1197,37 +1197,37 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_56",
     topicId: "top_ssc_biology_ch12_7",
     type: "CQ_CREATIVE",
-    stem: "প্রকৃতিবিদ চার্লস ডারউইন লক্ষ্য করলেন, একটি স্যামন মাছ প্রজনন ঋতুতে প্রায় তিন কোটি ডিম পাড়ে। যদি সব ডিম ফুটে পোনা হতো এবং সবাই বেঁচে থাকত, তবে অল্প দিনেই পুরো সমুদ্র স্যামন মাছে ভরে যেত। কিন্তু বাস্তবে তা ঘটে না। প্রকৃতিতে বিভিন্ন প্রতিকূলতার কারণে মাত্র গুটিকয়েক স্যামন পূর্ণাঙ্গ বয়সে পৌঁছাতে পারে।",
+    stem: "চার্লস ডারউইন উল্লেখ করেছিলেন, একটি স্ত্রী স্যামন মাছ এক প্রজনন ঋতুতে প্রায় তিন কোটি ডিম পাড়ে। সব ডিম ফুটে পোনা হলে এবং সবাই বেঁচে থাকলে অল্প দিনেই সমুদ্র স্যামনে ভরে যেত। কিন্তু বাস্তবে তা ঘটে না। নানা প্রতিকূলতার কারণে অল্প কিছু স্যামনই পূর্ণাঙ্গ বয়সে পৌঁছাতে পারে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে ডারউইনের প্রাকৃতিক নির্বাচন তত্ত্বের 'অত্যধিক হারে বংশবৃদ্ধি' এবং 'অস্তিত্বের জন্য সংগ্রাম' আলোচিত হয়েছে।",
+      directAnswer: "গ: স্যামনের মধ্যে আন্তঃপ্রজাতিক, অন্তঃপ্রজাতিক ও পরিবেশের সঙ্গে সংগ্রাম চলে। ঘ: অনুকূল প্রকরণ বাছাই হয়ে জমতে থাকলে নতুন প্রজাতি আসতে পারে; উক্তিটি যথার্থ, তবে বিচ্ছিন্নতা, মিউটেশনও ভূমিকা রাখে।",
       coreConcept: "সীমিত বাসস্থান ও খাদ্যের কারণে আন্তঃপ্রজাতিক, অন্তঃপ্রজাতিক ও পরিবেশীয় সংগ্রাম পপুলেশনের সংখ্যা নিয়ন্ত্রণে রাখে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 274
+        pageNumber: 274,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "জৈব অভিব্যক্তি (Evolution) কাকে বলে তা লেখা।"
+        criteria: "১ নম্বর: সময়ের সঙ্গে ধীর পরিবর্তনের মাধ্যমে নতুন জীবের উদ্ভবের কথা লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "ডারউইনের মতে 'অন্তঃপ্রজাতিক সংগ্রাম' কেন সবচেয়ে তীব্র হয় তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: একই প্রজাতির সদস্যদের চাহিদা একই, তা বললে। ১ নম্বর: তাই সীমিত খাদ্য ও স্থানের জন্য প্রতিযোগিতা তীব্র, তা বোঝালে।",
       },
       ga: {
         mark: 3,
-        criteria: "উদ্দীপকে উল্লিখিত স্যামন মাছের জীবনসংগ্রামের তিনটি পর্যায় ডারউইনবাদের আলোকে ব্যাখ্যা করা।"
+        criteria: "প্রতিটি সংগ্রামের নাম ও স্যামনের উপযুক্ত উদাহরণের জন্য ১ নম্বর করে মোট ৩ নম্বর।",
       },
       gha: {
         mark: 4,
-        criteria: "“অনুকূল প্রকরণ ও প্রাকৃতিক নির্বাচনই নতুন প্রজাতির উৎপত্তির মূল চালিকাশক্তি”—ডারউইনের তত্ত্বের আলোকে উক্তিটির যথার্থতা মূল্যায়ন করা।"
+        criteria: "১ নম্বর: প্রকরণের ভূমিকা লিখলে। ১ নম্বর: নির্বাচন ও বংশগতির ভূমিকা লিখলে। ১ নম্বর: নতুন প্রজাতি সৃষ্টির ধাপ দেখালে। ১ নম্বর: অন্য কারণ বিবেচনা করে সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "MEDIUM",
-    boardSource: "সৃজনশীল নমুনা · চট্টগ্রাম বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1239,34 +1239,34 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     stem: "জীববিজ্ঞান ল্যাবরেটরিতে শিক্ষক শিক্ষার্থীদের দুটি নমুনা দেখালেন—নমুনা-A হলো মানুষের হাত, পাখির ডানা ও তিমির ফ্লিপারের কঙ্কাল; নমুনা-B হলো পাখির ডানা ও প্রজাপতির ডানা। শিক্ষক বললেন, “এই অঙ্গগুলোর গঠন ও কাজ পর্যালোচনা করলে জৈব অভিব্যক্তির চমৎকার প্রমাণ পাওয়া যায়।”",
     options: null,
     explanation: {
-      directAnswer: "নমুনা-A হলো সমসংস্থ অঙ্গ (Homologous organs) এবং নমুনা-B হলো সমবৃত্তীয় অঙ্গ (Analogous organs)।",
+      directAnswer: "গ: মানুষের হাত, পাখির ডানা ও তিমির ফ্লিপারে একই ধরনের অস্থি আছে, কিন্তু কাজ আলাদা; এরা সমসংস্থ অঙ্গ। ঘ: নমুনা-A সাধারণ পূর্বপুরুষের প্রমাণ দেয়; নমুনা-B একই পরিবেশে একই কাজের অভিযোজন দেখায়।",
       coreConcept: "অভ্যন্তরীণ কঙ্কাল ও ভ্রূণীয় উৎপত্তির সাদৃশ্য বিবর্তনিক সাধারণ পূর্বপুরুষকে সমর্থন করে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "সমসংস্থ অঙ্গের সংজ্ঞা লেখা।"
+        criteria: "১ নম্বর: গঠন ও উৎপত্তিতে মিল কিন্তু কাজে ভিন্নতার কথা লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "লিমুলাসকে কেন 'জীবিত জীবাশ্ম' বলা হয় তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: বহু কোটি বছর আগে উদ্ভব হলেও তেমন বদলায়নি, তা বললে। ১ নম্বর: সমসাময়িক জীবেরা বিলুপ্ত হলেও এটি জীবিত আছে, তা বোঝালে।",
       },
       ga: {
         mark: 3,
-        criteria: "উদ্দীপকের নমুনা-A এর অঙ্গগুলোর অস্থির বিন্যাসের মিল ও কাজের ভিন্নতা ছক আকারে ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: নমুনা-A কে সমসংস্থ অঙ্গ শনাক্ত করলে। ১ নম্বর: অস্থির মিল লিখলে। ১ নম্বর: তিনটি অঙ্গের আলাদা কাজ লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "জৈব অভিব্যক্তি ও সাধারণ পূর্বপুরুষের উপস্থিতির সপক্ষে নমুনা-A ও নমুনা-B এর ভূমিকা তুলনামূলকভাবে বিশ্লেষণ করা।"
+        criteria: "১ নম্বর: নমুনা-A থেকে সাধারণ পূর্বপুরুষের যুক্তি দিলে। ১ নম্বর: নমুনা-B সমবৃত্তি অঙ্গ, উৎপত্তি আলাদা, তা বললে। ১ নম্বর: দুটির প্রমাণের ধরন তুলনা করলে। ১ নম্বর: কোনটি শক্ত প্রমাণ, সেই সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
-    boardSource: "সৃজনশীল নমুনা · রাজশাহী বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1275,37 +1275,37 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_58",
     topicId: "top_ssc_biology_ch12_7",
     type: "CQ_CREATIVE",
-    stem: "বিজ্ঞানীগণ গবেষণা করে দেখেছেন, প্রায় ২৬০ কোটি বছর পূর্বে পৃথিবীর আদিম উত্তপ্ত বায়ুমণ্ডলে মিথেন, অ্যামোনিয়া, হাইড্রোজেন ও জলীয় বাষ্পের প্রাচুর্য থাকলেও কোনো মুক্ত অক্সিজেন গ্যাস ছিল না। তীব্র বজ্রপাত ও অতিবেগুনি রশ্মির প্রভাবে অজৈব পদার্থ থেকে জটিল প্রোটিন অণু তৈরি হয় এবং ক্রমান্বয়ে জীবনের উদ্ভব ঘটে।",
+    stem: "বিজ্ঞানীদের ধারণা, প্রায় ২৬০ কোটি বছর আগে পৃথিবীর উত্তপ্ত আদিম বায়ুমণ্ডলে মিথেন, অ্যামোনিয়া, হাইড্রোজেন সালফাইড, জলীয় বাষ্প, নাইট্রোজেন ও কার্বন ডাই-অক্সাইড ছিল, কিন্তু মুক্ত অক্সিজেন ছিল না। আগ্নেয়গিরির তাপ, বজ্রপাত ও অতিবেগুনি রশ্মির প্রভাবে এসব গ্যাস থেকে অ্যামাইনো এসিড ও নিউক্লিক এসিড তৈরি হয় এবং ধীরে ধীরে জীবনের সূচনা ঘটে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে জীবনের রাসায়নিক বিবর্তন (Chemical Evolution) এবং আদিম পৃথিবীতে প্রাণের সূচনার ইতিহাস আলোচিত হয়েছে।",
-      coreConcept: "মুক্ত অক্সিজেনবিহীন বিজারক বায়ুমণ্ডলে সরল গ্যাস থেকে জৈব অণু ও নিউক্লিওপ্রোটিনের স্বতঃস্ফূর্ত গঠন।",
+      directAnswer: "গ: আদিম গ্যাস → অ্যামাইনো ও নিউক্লিক এসিড → নিউক্লিওপ্রোটিন → প্রোটোভাইরাস → ভাইরাস → ব্যাকটেরিয়া → প্রোটোজোয়া → বহুকোষী জীব। ঘ: সালোকসংশ্লেষণে O₂ জমায় সবাত শ্বসন সম্ভব হয়, যা থেকে বেশি শক্তি মেলে; তাই উক্তিটি যথার্থ।",
+      coreConcept: "মুক্ত অক্সিজেনবিহীন আদিম পৃথিবীতে সরল গ্যাস থেকে জৈব অণু ও নিউক্লিওপ্রোটিন গঠনের ধারাকে রাসায়নিক অভিব্যক্তি বলে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 271
+        pageNumber: 271,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "জীবাশ্ম (Fossil) সর্বপ্রথম কোন শতাব্দীতে কে আবিষ্কার করেন তা লেখা।"
+        criteria: "১ নম্বর: ভূস্তরে সংরক্ষিত প্রাচীন জীবের দেহ বা ছাপের কথা লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "আদিম বায়ুমণ্ডলে কেন মুক্ত অক্সিজেন গ্যাস ছিল না তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: তখন সালোকসংশ্লেষণকারী জীব ছিল না, তা বললে। ১ নম্বর: তাই মুক্ত অক্সিজেন তৈরির প্রধান উৎস ছিল না, তা বোঝালে।",
       },
       ga: {
         mark: 3,
-        criteria: "আদিম গ্যাসগুলো থেকে ধাপে ধাপে বহুকোষী সজীব সত্তা সৃষ্টির রাসায়নিক পর্যায়ক্রমিক প্রবাহচিত্র উপস্থাপন করা।"
+        criteria: "১ নম্বর: গ্যাস থেকে অ্যামাইনো ও নিউক্লিক এসিড লিখলে। ১ নম্বর: নিউক্লিওপ্রোটিন থেকে কোষ পর্যন্ত ধাপ লিখলে। ১ নম্বর: এককোষী থেকে বহুকোষী পর্যন্ত ক্রম ঠিক লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "“সালোকসংশ্লেষণকারী এককোষী শৈবালের আবির্ভাবই সবাত শ্বসনকারী উন্নত বহুকোষী প্রাণিকুল সৃষ্টির পথ উন্মোচন করেছিল”—উক্তিটির যথার্থতা বিশ্লেষণ করা।"
+        criteria: "১ নম্বর: সালোকসংশ্লেষণে O₂ বাড়ার কথা লিখলে। ১ নম্বর: সবাত শ্বসনে বেশি শক্তির যুক্তি দিলে। ১ নম্বর: বহুকোষী দেহের শক্তির চাহিদার সঙ্গে মেলালে। ১ নম্বর: অন্য শর্ত বিবেচনাসহ সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
-    boardSource: "সৃজনশীল নমুনা · কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1314,37 +1314,37 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     id: "q_bio_12_59",
     topicId: "top_ssc_biology_ch12_3",
     type: "CQ_CREATIVE",
-    stem: "কোষের মাস্টার অণু হিসেবে পরিচিত DNA-এর মধ্যে নির্দিষ্ট নাইট্রোজেন ক্ষারক অনুক্রমে জীবের সকল তথ্য সংরক্ষিত থাকে। কোষের কার্যসম্পাদনের জন্য এই বার্তাটি প্রথমে আরএনএ অনুলিপির মাধ্যমে সাইটোপ্লাজমে আসে এবং পরবর্তীতে রাইবোজোমের সহায়তায় নির্দিষ্ট প্রোটিন হিসেবে রূপ লাভ করে বৈশিষ্ট্য প্রকাশ করে।",
+    stem: "DNA-এর নাইট্রোজেন বেসের নির্দিষ্ট অনুক্রমে জীবের বৈশিষ্ট্যের তথ্য সংরক্ষিত থাকে। কোষের কাজের জন্য এই তথ্য প্রথমে RNA-তে অনুলিপি হয়ে সাইটোপ্লাজমে আসে। পরে রাইবোজোমের সহায়তায় সেই তথ্য অনুযায়ী নির্দিষ্ট প্রোটিন তৈরি হয় এবং জীবের বৈশিষ্ট্য প্রকাশ পায়।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে আণবিক জীববিজ্ঞানের কেন্দ্রীয় প্রত্যয় বা সেন্ট্রাল ডগমা (Central Dogma: DNA -> RNA -> Protein) তুলে ধরা হয়েছে।",
-      coreConcept: "ট্রান্সক্রিপশনের মাধ্যমে mRNA তৈরি এবং ট্রান্সলেশনের মাধ্যমে ট্রিপলেট কোডন অনুযায়ী প্রোটিন সংশ্লেষণ।",
+      directAnswer: "গ: তথ্যের প্রবাহ DNA → RNA → প্রোটিন → বৈশিষ্ট্য। ঘ: DNA প্রোটিনের মাধ্যমে গঠন ও অনেক কাজ নিয়ন্ত্রণ করে; তবে সব বৈশিষ্ট্যে, বিশেষ করে আচরণে, পরিবেশের প্রভাবও থাকে, তাই উক্তিটি আংশিক যথার্থ।",
+      coreConcept: "DNA-এর তথ্য থেকে RNA এবং RNA-এর তথ্য থেকে প্রোটিন তৈরি হয়। প্রোটিনের কাজ ও পরিবেশের প্রভাব মিলে বৈশিষ্ট্য প্রকাশ পায়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 262
+        pageNumber: 262,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "ট্রিপলেট কোডন কাকে বলে তা লেখা।"
+        criteria: "১ নম্বর: ক্রোমোজোমে জিনের নির্দিষ্ট স্থান কথাটি লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "সুকেন্দ্রিক কোষে প্রোটিন সংশ্লেষণের পর এন্ডোপ্লাজমিক রেটিকুলাম ও গলজি বডির ভূমিকা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: ER-এ প্রোটিন প্রবেশ ও পরিবর্তনের কথা বললে। ১ নম্বর: গলজি বডি বা ভেসিকলের মাধ্যমে গন্তব্যে পাঠানোর কথা বললে।",
       },
       ga: {
         mark: 3,
-        criteria: "উদ্দীপকে নির্দেশিত জৈবিক তথ্য প্রবাহের মূল ধাপগুলো ছকের মাধ্যমে ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: DNA → RNA ধাপ স্থানসহ লিখলে। ১ নম্বর: RNA → প্রোটিন ধাপ রাইবোজোমসহ লিখলে। ১ নম্বর: প্রোটিন থেকে বৈশিষ্ট্য প্রকাশ উদাহরণসহ লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "“DNA সরাসরি কাজ না করে প্রোটিন তৈরির মাধ্যমেই জীবের গঠন থেকে আচরণ পর্যন্ত সবকিছু নিয়ন্ত্রণ করে”—বিশ্লেষণমূলক মূল্যায়ন করা।"
+        criteria: "১ নম্বর: গঠনে প্রোটিনের ভূমিকা দেখালে। ১ নম্বর: এনজাইম বা হরমোন হিসেবে কাজের নিয়ন্ত্রণ দেখালে। ১ নম্বর: পরিবেশের প্রভাব উদাহরণসহ লিখলে। ১ নম্বর: উক্তির সীমাসহ সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "MEDIUM",
-    boardSource: "সৃজনশীল নমুনা · দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1356,34 +1356,34 @@ export const biologyChapter12QuestionsBatch2: QuestionData[] = [
     stem: "একটি খামারে কৃষক রহিম মিয়া দুটি কালো রঙের সংকর গিনিপিগের (Bb) মধ্যে ক্রস ঘটিয়ে ৪টি বাচ্চা পেলেন। আশ্চর্যের বিষয় হলো বাচ্চার মধ্যে ৩টি কালো হলেও ১টি বাচ্চা সম্পূর্ণ সাদা রঙের জন্মাল। তিনি বুঝতে পারলেন না পিতা-মাতা কালো হওয়া সত্ত্বেও সাদা বাচ্চা কীভাবে এলো।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে হেটারোজাইগাস মনোহাইব্রিড ক্রসের ৩:১ ফিনোটাইপিক অনুপাতের বাস্তব দৃষ্টান্ত দেখানো হয়েছে।",
-      coreConcept: "কালো বর্ণ (B) প্রকট এবং সাদা বর্ণ (b) প্রচ্ছন্ন হওয়ায় সংকর কালো পিতামাতা (Bb) থেকে হোমোজাইগাস রিসেসিভ সাদা সন্তান (bb) জন্ম লাভ করেছে।",
+      directAnswer: "গ: Bb × Bb থেকে জিনোটাইপ ১BB : ২Bb : ১bb এবং ফিনোটাইপ ৩ কালো : ১ সাদা। ঘ: বাবা-মা দুজনেই লুকানো b বহন করছিল; বাচ্চাটি দুজনের কাছ থেকে b পেয়ে bb হওয়ায় সাদা হয়েছে।",
+      coreConcept: "কালো (B) প্রকট ও সাদা (b) প্রচ্ছন্ন। দুই সংকর কালো (Bb) জনকের কাছ থেকে একটি করে b পেলে সাদা (bb) বাচ্চা জন্মায়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 263
+        pageNumber: 263,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "অ্যালিল (Allele) কাকে বলে তা লেখা।"
+        criteria: "১ নম্বর: একই লোকাসে থাকা জিনের বিকল্প রূপ কথাটি লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "হোমোজাইগাস ও হেটারোজাইগাস অবস্থার মধ্যে পার্থক্য ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: হোমোজাইগাসে দুটি একই অ্যালিল (BB, bb) থাকার কথা লিখলে। ১ নম্বর: হেটারোজাইগাসে দুটি ভিন্ন অ্যালিল (Bb) থাকার কথা লিখলে।",
       },
       ga: {
         mark: 3,
-        criteria: "পানেট স্কয়ারের সাহায্যে রহিম মিয়ার গিনিপিগের ক্রসের ফিনোটাইপিক ও জিনোটাইপিক বিশ্লেষণ প্রদর্শন করা।"
+        criteria: "১ নম্বর: জননকোষ B ও b সঠিক লিখলে। ১ নম্বর: ছক সঠিক পূরণ করলে। ১ নম্বর: দুটি অনুপাত লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "রহিম মিয়ার বিস্ময়ের বৈজ্ঞানিক কারণ মেন্ডেলের পৃথকীকরণ সূত্রের আলোকে ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: বাবা-মা Bb ও b প্রচ্ছন্ন, তা বললে। ১ নম্বর: জননকোষে B ও b আলাদা হওয়ার কথা লিখলে। ১ নম্বর: bb হওয়ার পথ ও সম্ভাবনা ১/৪ দেখালে। ১ নম্বর: ৩ : ১ যে গড় সম্ভাবনা, তা বলে সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "MEDIUM",
-    boardSource: "সৃজনশীল নমুনা · যশোর বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,

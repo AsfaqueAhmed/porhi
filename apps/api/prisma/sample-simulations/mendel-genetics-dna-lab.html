@@ -1,736 +1,556 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>মেন্ডেলীয় জিনতত্ত্ব ও DNA ডাবল হেলিক্স ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #eff6ff;
-      --pori-blue-border: #bfdbfe;
-      --pori-blue-ink: #1e40af;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .head h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pori-accent-ink);
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .head p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--pori-muted);
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 8px;
-      overflow-x: auto;
-    }
-    .tab-btn {
-      background: #f1f5f9;
-      border: 1px solid var(--pori-border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pori-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .tab-btn:hover { background: #e2e8f0; color: var(--pori-ink); }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>বংশগতি, DNA ও অভিব্যক্তি ল্যাব</title>
+<style>*{box-sizing:border-box;margin:0}
+:root{--t:#0f766e;--td:#115e59;--tl:#ccfbf1;--ink:#17312e;--mut:#4b635f;--line:#cfe3df;--bg:#f3faf8}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hind Siliguri","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:10px 12px 40px}
+h1{font-size:18px;line-height:1.35;color:var(--td);margin:2px 0 8px}
+h2{font-size:17px;line-height:1.4;color:var(--td)}
+h3{font-size:15px;color:var(--td);margin-bottom:4px}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tabs button{min-height:42px;padding:4px 2px;font-size:13.5px;font-weight:600;line-height:1.2;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--td)}
+.tabs button[aria-selected=true]{background:var(--t);border-color:var(--t);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.fig svg{display:block;width:100%;height:auto;max-height:560px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fig text{font-family:inherit}
+.cap{padding:8px 12px 10px;border-top:1px solid var(--line);min-height:62px}
+.cap b{color:var(--td)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--t);color:#fff}
+.btn[aria-pressed=true]{background:var(--tl);border-width:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.grow{flex:1 1 0;min-width:0}
+.seg{display:flex;border:1px solid var(--t);border-radius:10px;overflow:hidden}
+.seg button{flex:1 1 0;min-width:0;min-height:42px;padding:4px 6px;border:0;border-right:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14px;line-height:1.25}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend button{min-height:40px;padding:4px 11px 4px 6px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;display:flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--td);color:#fff;display:grid;place-items:center;flex:none}
+.legend button[aria-pressed=true]{background:var(--tl);border-color:var(--t)}
+.info{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--tl);min-height:44px}
+label.sl{display:block;margin-top:10px;font-weight:600}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--t);display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.opts button{min-height:44px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font-size:14.5px;line-height:1.4}
+.opts.one{grid-template-columns:1fr}
+.opts button.ok{background:#dcfce7;border-color:#15803d}
+.opts button.no{background:#fee2e2;border-color:#b91c1c}
+.opts button:disabled{color:var(--ink);cursor:default}
+.fb{margin-top:8px;padding:9px 12px;border-radius:10px;background:#f0fdf4;border-left:4px solid #15803d}
+.fb.no{background:#fef2f2;border-left-color:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:7px 6px;text-align:center;font-size:13px;line-height:1.35}
+.stats b{display:block;font-size:18px;color:var(--td);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{background:var(--bg);color:var(--td)}
+.mk{cursor:pointer}
+[data-p]{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(min-width:620px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:21px}}
+.view{display:none}.view.on{display:block}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:8px}.ctl input{flex:1}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.tag{display:inline-block;padding:1px 8px;border-radius:9px;background:var(--tl);color:var(--td);font-size:13px;font-weight:700}
+.note{font-size:13.5px;color:var(--mut)}
+[data-p]{-webkit-tap-highlight-color:transparent}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg><main>
+<h1>বংশগতি, DNA ও অভিব্যক্তি ল্যাব</h1>
+<nav class="tabs" role="tablist" aria-label="ল্যাবের অংশ">
+<button type="button" role="tab" data-lab-tab="chromosome">ক্রোমোজোম</button>
+<button type="button" role="tab" data-lab-tab="dna">DNA</button>
+<button type="button" role="tab" data-lab-tab="gene">জিন ও টেস্ট</button>
+<button type="button" role="tab" data-lab-tab="mendel">মেন্ডেল</button>
+<button type="button" role="tab" data-lab-tab="sex">লিঙ্গ নির্ধারণ</button>
+<button type="button" role="tab" data-lab-tab="disorder">বংশগত রোগ</button>
+<button type="button" role="tab" data-lab-tab="evolution">অভিব্যক্তি</button>
+<button type="button" role="tab" data-lab-tab="quiz">যাচাই</button>
+</nav>
+<section class="panel" id="tab-chromosome">
+<div class="fig"><svg id="ch-svg" viewBox="0 0 360 400" role="img" aria-label="ক্রোমোজোম থেকে DNA"></svg><div class="cap" id="ch-cap" aria-live="polite"></div></div>
+<div class="row" id="ch-ctl"></div><div class="legend" id="ch-leg"></div><div class="info" id="ch-info"></div>
+<div class="card" id="ch-pred"></div>
+</section>
+<section class="panel" id="tab-dna">
+<div class="seg" id="dn-seg"><button type="button" data-v="helix" aria-pressed="true">ডবল হেলিক্স</button><button type="button" data-v="pair" aria-pressed="false">জোড়া মেলাও</button><button type="button" data-v="rep" aria-pressed="false">অনুলিপন</button></div>
+<div class="view on" data-view="dn-helix"><div class="fig"><svg id="hx-svg" viewBox="0 0 360 390" role="img" aria-label="ঘুরন্ত DNA অণু" style="touch-action:pan-y;cursor:grab"></svg><div class="cap" id="hx-cap">DNA-টি আঙুল দিয়ে পাশে টেনে ঘোরাও, অথবা চালাও। নিচের বোতামে চাপলে সেই অংশ উজ্জ্বল হবে।</div></div><div id="hx-ctl"></div><div class="legend" id="hx-leg"></div></div>
+<div class="view" data-view="dn-pair"><div class="fig"><svg id="pr-svg" viewBox="0 0 360 370" role="img" aria-label="ক্ষারক জোড়া মেলানো"></svg><div class="cap" id="pr-cap" aria-live="polite"></div></div><div class="opts" id="pr-opt" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div><div class="row"><button type="button" class="btn grow" id="pr-new">নতুন সূত্র</button></div></div>
+<div class="view" data-view="dn-rep"><div class="fig"><svg id="re-svg" viewBox="0 0 360 390" role="img" aria-label="DNA অনুলিপন"></svg><div class="cap" id="re-cap" aria-live="polite"></div></div><div id="re-ctl"></div><div class="card" id="re-pred"></div></div>
+</section>
+<section class="panel" id="tab-gene">
+<div class="seg" id="ge-seg"><button type="button" data-v="prot" aria-pressed="true">DNA থেকে প্রোটিন</button><button type="button" data-v="test" aria-pressed="false">DNA টেস্ট</button></div>
+<div class="view on" data-view="ge-prot"><div class="fig"><svg id="ge-svg" viewBox="0 0 360 390" role="img" aria-label="DNA থেকে প্রোটিন তৈরি"></svg><div class="cap" id="ge-cap" aria-live="polite"></div></div><div class="row" id="ge-ctl"></div><div class="legend" id="ge-leg"></div><div class="info" id="ge-info"></div></div>
+<div class="view" data-view="ge-test"><div class="fig"><svg id="gl-svg" viewBox="0 0 360 370" role="img" aria-label="জেল ইলেকট্রোফোরেসিস"></svg><div class="cap" id="gl-cap" aria-live="polite"></div></div><div id="gl-ctl"></div><div class="card"><h3>রক্তের দাগটি কার?</h3><div class="opts" id="gl-opt" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div id="gl-fb" aria-live="polite"></div><div class="row"><button type="button" class="btn" id="gl-new">নতুন ঘটনা</button></div></div>
+<div class="card"><h3>পরীক্ষার ধাপ</h3><p>নমুনা সংগ্রহ → DNA আলাদা করা → এনজাইম দিয়ে খণ্ড করা → জেলে দৈর্ঘ্য অনুযায়ী আলাদা করা → নাইট্রোসেলুলোজ কাগজে তোলা → প্রোব যোগ করা → ব্যান্ড মিলিয়ে দেখা।</p></div></div>
+</section>
+<section class="panel" id="tab-mendel">
+<div class="seg" id="me-seg"><button type="button" data-v="f1" aria-pressed="true">বিশুদ্ধ TT × tt</button><button type="button" data-v="f2" aria-pressed="false">F₁ এর Tt × Tt</button><button type="button" data-v="bc" aria-pressed="false">Tt × tt</button></div>
+<div class="fig"><svg id="me-svg" viewBox="0 0 360 396" role="img" aria-label="মটরশুঁটির সংকরায়ণ ছক"></svg><div class="cap" id="me-cap" aria-live="polite"></div></div>
+<div class="card" id="me-pred"></div>
+<div class="card"><h3>বীজ বোনো</h3><p>ছকের অনুপাত একটি গড় সম্ভাবনা। বেশি বীজ বুনে মিলিয়ে দেখো।</p><div class="row"><button type="button" class="btn grow" data-n="4">৪টি</button><button type="button" class="btn grow" data-n="40">৪০টি</button><button type="button" class="btn grow" data-n="400">৪০০টি</button></div><div class="fig"><svg id="mf-svg" viewBox="0 0 360 150" role="img" aria-label="বোনা বীজের গাছ"></svg></div><div class="info" id="mf-info" aria-live="polite">কয়টি বীজ বুনবে বেছে নাও।</div></div>
+</section>
+<section class="panel" id="tab-sex">
+<div class="seg" id="sx-seg"><button type="button" data-v="fert" aria-pressed="true">নিষেক</button><button type="button" data-v="kary" aria-pressed="false">২৩ জোড়া ক্রোমোজোম</button></div>
+<div class="view on" data-view="sx-fert"><div class="fig"><svg id="sx-svg" viewBox="0 0 360 330" role="img" aria-label="লিঙ্গ নির্ধারণ"></svg><div class="cap" id="sx-cap" aria-live="polite"></div></div><div class="row"><button type="button" class="btn p grow" id="sx-go">একটি নিষেক ঘটাও</button><button type="button" class="btn" id="sx-100">একসঙ্গে ১০০টি</button></div><div class="stats"><div><b id="sx-n">০</b>মোট নিষেক</div><div><b id="sx-g">০</b>কন্যা (XX)</div><div><b id="sx-b">০</b>পুত্র (XY)</div></div><div class="card" id="sx-pred"></div></div>
+<div class="view" data-view="sx-kary"><div class="fig"><svg id="ka-svg" viewBox="0 0 360 392" role="img" aria-label="মানুষের ২৩ জোড়া ক্রোমোজোম"></svg><div class="cap" id="ka-cap" aria-live="polite"></div></div><div class="row"><button type="button" class="btn grow" id="ka-s">পুরুষের ক্রোমোজোম দেখাও</button></div></div>
+</section>
+<section class="panel" id="tab-disorder">
+<div class="seg" id="di-seg"><button type="button" data-v="cb" aria-pressed="true">বর্ণান্ধতা</button><button type="button" data-v="plate" aria-pressed="false">রঙের ছক</button><button type="button" data-v="thal" aria-pressed="false">থ্যালাসেমিয়া</button></div>
+<div class="view on" data-view="di-cb"><div class="fig"><svg id="cb-svg" viewBox="0 0 360 372" role="img" aria-label="বর্ণান্ধতার বংশগতি"></svg><div class="cap" id="cb-cap" aria-live="polite"></div></div><p><b>মা</b></p><div class="seg" id="cb-m"><button type="button" data-v="0" aria-pressed="false">স্বাভাবিক XX</button><button type="button" data-v="1" aria-pressed="true">বাহক XX′</button><button type="button" data-v="2" aria-pressed="false">বর্ণান্ধ X′X′</button></div><p><b>বাবা</b></p><div class="seg" id="cb-f"><button type="button" data-v="0" aria-pressed="true">স্বাভাবিক XY</button><button type="button" data-v="1" aria-pressed="false">বর্ণান্ধ X′Y</button></div><div class="card" id="cb-pred"></div></div>
+<div class="view" data-view="di-plate"><div class="fig"><svg id="is-svg" viewBox="0 0 360 340" role="img" aria-label="রঙিন বিন্দুর ছক"></svg><div class="cap" id="is-cap" aria-live="polite"></div></div><div class="row"><button type="button" class="btn p grow" id="is-t">লাল-সবুজ বর্ণান্ধের চোখে দেখাও</button></div><p class="note">এটি শুধু ধারণা দেওয়ার ছবি। চোখ পরীক্ষার জন্য চিকিৎসকের কাছে যেতে হয়।</p></div>
+<div class="view" data-view="di-thal"><div class="fig"><svg id="th-svg" viewBox="0 0 360 372" role="img" aria-label="থ্যালাসেমিয়ার বংশগতি"></svg><div class="cap" id="th-cap" aria-live="polite"></div></div><p><b>মা</b></p><div class="seg" id="th-m"><button type="button" data-v="0" aria-pressed="false">RR</button><button type="button" data-v="1" aria-pressed="true">Rr (বাহক)</button><button type="button" data-v="2" aria-pressed="false">rr (রোগী)</button></div><p><b>বাবা</b></p><div class="seg" id="th-f"><button type="button" data-v="0" aria-pressed="false">RR</button><button type="button" data-v="1" aria-pressed="true">Rr (বাহক)</button><button type="button" data-v="2" aria-pressed="false">rr (রোগী)</button></div><div class="card" id="th-pred"></div></div>
+</section>
+<section class="panel" id="tab-evolution">
+<div class="seg" id="ev-seg"><button type="button" data-v="sel" aria-pressed="true">প্রাকৃতিক নির্বাচন</button><button type="button" data-v="limb" aria-pressed="false">সমসংস্থ অঙ্গ</button></div>
+<div class="view on" data-view="ev-sel"><div class="fig"><svg id="ev-svg" viewBox="0 0 360 330" role="img" aria-label="গুবরে পোকার জনগোষ্ঠী ও পাখি"></svg><div class="cap" id="ev-cap" aria-live="polite"></div></div><div class="row"><button type="button" class="btn p grow" id="ev-go">এক প্রজন্ম এগোও</button><button type="button" class="btn" id="ev-re">আবার শুরু</button></div><p><b>পরিবেশ</b></p><div class="seg" id="ev-env"><button type="button" data-v="b" aria-pressed="true">বাদামি গাছের বাকল</button><button type="button" data-v="g" aria-pressed="false">সবুজ পাতা</button></div><div class="card"><h3>প্রজন্ম ধরে বাদামি পোকার হার</h3><div class="fig"><svg id="eg-svg" viewBox="0 0 360 170" role="img" aria-label="বাদামি পোকার হারের লেখচিত্র"></svg></div></div><div class="card" id="ev-pred"></div></div>
+<div class="view" data-view="ev-limb"><div class="fig"><svg id="li-svg" viewBox="0 0 360 372" role="img" aria-label="পাঁচ প্রাণীর অগ্রপদের হাড়"></svg><div class="cap" id="li-cap" aria-live="polite"></div></div><div class="legend" id="li-leg"></div><div class="card"><h3>সমসংস্থ, নাকি সমবৃত্তি?</h3><div id="li-sort"></div></div></div>
+</section>
+<section class="panel" id="tab-quiz"><h2>নিজেকে যাচাই করো</h2><div id="qz"></div></section>
 
-    /* Controls & Layout */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .card h3 {
-      margin: 0 0 10px;
-      font-size: 15px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pori-muted);
-      display: block;
-      margin-bottom: 4px;
-    }
-    select, button, input {
-      font-family: inherit;
-      font-size: 13px;
-    }
-    select {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--pori-border);
-      border-radius: 8px;
-      background: #f8fafc;
-      margin-bottom: 10px;
-    }
-    .btn {
-      background: var(--pori-accent);
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .btn:hover { background: #0d625b; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--pori-border);
-      color: var(--pori-ink);
-    }
-    .btn-outline:hover { background: #f1f5f9; }
+</main><script>const el=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const ramp=(v,a,b)=>clamp((v-a)/(b-a));
+const smooth=(v,a,b)=>{const t=ramp(v,a,b);return t*t*(3-2*t)};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const f1=n=>Math.round(n*10)/10;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+/* ট্যাব */
+const onShow={};let current='';
+function openTab(id){
+  const bs=[...document.querySelectorAll('[data-lab-tab]')];
+  if(!bs.some(b=>b.dataset.labTab===id))id=bs[0].dataset.labTab;
+  current=id;
+  bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
+  Object.values(players).forEach(p=>p.stop());
+  if(onShow[id])onShow[id]();
+}
+const players={};
+const fromHash=()=>openTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+function boot(){
+  document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{openTab(b.dataset.labTab);try{history.replaceState(null,'','#tab='+b.dataset.labTab)}catch(e){}}));
+  addEventListener('hashchange',fromHash);fromHash();
+}
+/* একবারের নড়াচড়া */
+function tween(ms,draw,done){
+  if(calm){draw(1);done&&done();return()=>{}}
+  let on=true,t0=null;
+  const step=t=>{if(!on)return;t0??=t;const k=clamp((t-t0)/ms);draw(ease(k));k<1?requestAnimationFrame(step):done&&done()};
+  requestAnimationFrame(step);return()=>{on=false};
+}
+/* ধাপে ধাপে চলা দৃশ্য */
+function stepper(key,o){
+  let at=o.start||0,playing=false,cancel=()=>{},timer;
+  const paint=(v,rest)=>o.draw(v,rest);
+  const ui=()=>o.ui(Math.round(at),playing);
+  function go(to,done){cancel();clearTimeout(timer);to=clamp(to,0,o.max);const a=at;
+    if(a===to){paint(at,true);ui();done&&done();return}
+    const n=Math.abs(to-a);
+    o.ui(to,playing);
+    cancel=tween(Math.min(n*(o.ms||1900),3600),k=>{at=lerp(a,to,k);paint(at,k===1)},()=>{at=to;ui();done&&done()});}
+  function next(){if(!playing)return;if(at>=o.max){playing=false;ui();return}go(Math.floor(at)+1,()=>{timer=setTimeout(next,calm?1800:1100)})}
+  const api={go:i=>{playing=false;go(i)},stop(){playing=false;cancel();clearTimeout(timer);at=Math.round(at);paint(at,true);ui()},
+    toggle(){if(playing){api.stop();return}if(at>=o.max)at=0;playing=true;ui();next()},redraw(){paint(at,Number.isInteger(at))},get at(){return Math.round(at)},get playing(){return playing}};
+  return players[key]=api;
+}
+/* চিহ্নিত ছবি: অংশে বা নম্বরে চাপলে নাম ও কাজ */
+function Figure(svgId,legId,infoId,names,hint){
+  const svg=el(svgId),leg=el(legId),info=el(infoId);let focus='',marks=[],again=()=>{};
+  const pick=id=>{focus=focus===id||!names[id]?'':id;again();show()};
+  function show(){info.innerHTML=focus?'<b>'+names[focus][0]+'</b>: '+names[focus][1]:hint}
+  svg.addEventListener('click',e=>{const m=e.target.closest('[data-mark]')||e.target.closest('[data-p]');if(m)pick(m.dataset.mark||m.dataset.p)});
+  leg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+  const F={
+    G:(id,s,op=1)=>s?`<g data-p="${id}" opacity="${f1((focus&&focus!==id?.18:1)*op*100)/100}">${s}</g>`:'',
+    bg:(s)=>`<g opacity="${focus?.4:1}">${s}</g>`,
+    set(body,ms,rest,redo){again=redo||again;marks=ms;
+      if(focus&&!ms.some(m=>m[0]===focus)){focus='';show()}
+      svg.innerHTML=body+(rest?lay(ms):'');
+      if(rest){leg.innerHTML=ms.map((m,i)=>`<button type="button" data-id="${m[0]}" aria-pressed="${focus===m[0]}"><i>${bn(i+1)}</i>${names[m[0]][0]}</button>`).join('')}},
+    clear(){focus='';show()},get focus(){return focus}};
+  function lay(ms){
+    const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;
+    const it=ms.map((m,i)=>({id:m[0],x:m[1],y:m[2],b:m[4],s:m[3]||(m[1]<W/2?'l':'r'),i}));
+    for(const s of 'lr'){const a=it.filter(m=>m.s===s).sort((p,q)=>(p.b??p.y)-(q.b??q.y));let y=-99;
+      a.forEach(m=>{m.by=Math.max(clamp(m.b??m.y,18,H-18),y+42);y=m.by});
+      let lim=H-18;for(let k=a.length-1;k>=0;k--){a[k].by=Math.min(a[k].by,lim);lim=a[k].by-42}}
+    return it.map(m=>{const bx=m.s==='l'?17:W-17,on=focus===m.id,dim=focus&&!on?.3:1;
+      return `<g class="mk" data-mark="${m.id}" opacity="${dim}"><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#24433f" stroke-width="1.2"/><circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="2.8" fill="#24433f" stroke="#fff"/><circle cx="${bx}" cy="${m.by}" r="12.5" fill="${on?'#f59e0b':'#115e59'}"/><text x="${bx}" y="${m.by+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${bn(m.i+1)}</text><circle cx="${bx}" cy="${m.by}" r="21" fill="transparent"/></g>`}).join('')}
+  show();return F;
+}
+/* অনুমান → কাজ → ফল */
+function predict(box,q,opts,good,why,after){
+  const b=el(box);b.innerHTML=`<h3>আগে অনুমান করো</h3><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div>`;
+  b.querySelector('.opts').onclick=e=>{const c=e.target.closest('button');if(!c||c.disabled)return;const i=+c.dataset.i;
+    b.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(j===good)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    b.lastElementChild.innerHTML=`<div class="fb ${i===good?'':'no'}"><b>${i===good?'ঠিক ধরেছ।':'আরেকবার ভাবো।'}</b> ${why}</div>`;after&&after(i===good)};
+}
+function quiz(box,qs){
+  const b=el(box);let done=0,right=0;
+  b.innerHTML=qs.map((q,n)=>`<div class="card"><p><b>${bn(n+1)}।</b> ${q[0]}</p><div class="opts one" data-n="${n}">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div></div>`).join('')+`<div class="card"><b id="${box}-s">উত্তর দিতে শুরু করো।</b><div class="row"><button type="button" class="btn" id="${box}-r">আবার শুরু</button></div></div>`;
+  b.onclick=e=>{const c=e.target.closest('.opts button');if(e.target.id===box+'-r'){quiz(box,qs);return}if(!c||c.disabled)return;
+    const w=c.parentElement,q=qs[+w.dataset.n],i=+c.dataset.i;done++;if(i===q[2])right++;
+    w.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    w.nextElementSibling.innerHTML=`<div class="fb ${i===q[2]?'':'no'}"><b>${i===q[2]?'সঠিক।':'ভুল হয়েছে।'}</b> ${q[3]}</div>`;
+    el(box+'-s').textContent=`${bn(done)}টির মধ্যে ${bn(right)}টি সঠিক`+(done===qs.length?(right===qs.length?'। চমৎকার!':'। ভুলগুলোর ব্যাখ্যা আবার পড়ো।'):'')};
+}
+function segs(id,fn){el(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+/* ---------- আঁকার সহায়ক ---------- */
+const q=f1;let uid=0;const gradKeys={};
+function grad(kind,...c){const k=kind+c.join();if(gradKeys[k])return gradKeys[k];const id='gr'+(++uid),n=c.length-1;
+  const st=c.map((x,i)=>`<stop offset="${q(i/n*100)}%" stop-color="${x}"/>`).join('');
+  el('defs').insertAdjacentHTML('beforeend',kind==='r'?`<radialGradient id="${id}" cx=".34" cy=".28" r=".85">${st}</radialGradient>`:`<linearGradient id="${id}" ${kind==='v'?'x1="0" y1="0" x2="0" y2="1"':kind==='h'?'x1="0" y1="0" x2="1" y2="0"':'x1="0" y1="0" x2="1" y2="1"'}>${st}</linearGradient>`);
+  return gradKeys[k]=`url(#${id})`}
+const R=(...c)=>grad('r',...c),V=(...c)=>grad('v',...c),H=(...c)=>grad('h',...c),D=(...c)=>grad('d',...c);
+function sm(p,closed){const n=p.length,g=i=>closed?p[(i+n)%n]:p[clamp(i,0,n-1)];let d='M'+q(p[0][0])+' '+q(p[0][1]);
+  for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);
+    d+=`C${q(b[0]+(c[0]-a[0])/6)} ${q(b[1]+(c[1]-a[1])/6)} ${q(c[0]-(e[0]-b[0])/6)} ${q(c[1]-(e[1]-b[1])/6)} ${q(c[0])} ${q(c[1])}`}
+  return d+(closed?'Z':'')}
+/* বিন্দুর ভেতর দিয়ে যাওয়া বক্ররেখা; f(t) → [x,y,nx,ny] */
+function curve(p){const s=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];
+    for(let k=0;k<12;k++){const t=k/12,u=t*t,w=u*t;s.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-e[j])*u+(3*b[j]-a[j]-3*c[j]+e[j])*w)))}}
+  s.push(p[p.length-1]);const L=[0];for(let i=1;i<s.length;i++)L.push(L[i-1]+Math.hypot(s[i][0]-s[i-1][0],s[i][1]-s[i-1][1]));const T=L[L.length-1];
+  const f=t=>{const d=clamp(t)*T;let i=1;while(i<L.length-1&&L[i]<d)i++;const a=s[i-1],b=s[i],k=(d-L[i-1])/((L[i]-L[i-1])||1),m=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[lerp(a[0],b[0],k),lerp(a[1],b[1],k),(b[1]-a[1])/m,-(b[0]-a[0])/m]};
+  f.len=T;return f}
+const lineOf=(f,a=0,b=1,n=16)=>sm([...Array(n+1)].map((_,i)=>f(lerp(a,b,i/n))));
+/* f বরাবর w(t) আধা-প্রস্থের ফিতা; +n ডান, −n বাঁ */
+function ribbon(f,w,n=16,a=0,b=1){const A=[],B=[];for(let i=0;i<=n;i++){const t=lerp(a,b,i/n),[x,y,nx,ny]=f(t),k=w(t),l=k.length?k[0]:k,r=k.length?k[1]:k;A.push([x+nx*l,y+ny*l]);B.push([x-nx*r,y-ny*r])}
+  return{d:sm([...A,...B.reverse()],true),A,B:B.reverse()}}
+const blob=(x,y,rx,ry,j=.06,seed=7,n=10)=>{const r=rng(seed*97+3);r();return sm([...Array(n)].map((_,i)=>{const a=i/n*6.283,k=1+(r()-.5)*2*j;return[x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k]}),true)};
+const pth=(d,fill,st,sw=1.8,x='')=>`<path d="${d}" fill="${fill||'none'}"${st?` stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"`:''} ${x}/>`;
+const dot=(x,y,r,f,s,sw=1,x2='')=>`<circle cx="${q(x)}" cy="${q(y)}" r="${q(r)}" fill="${f}"${s?` stroke="${s}" stroke-width="${sw}"`:''} ${x2}/>`;
+const tx=(x,y,s,sz=13,c='#17312e',a='middle',w=600)=>`<text x="${q(x)}" y="${q(y)}" font-size="${sz}" fill="${c}" text-anchor="${a}" font-weight="${w}">${s}</text>`;
+const tr=(x,y,s,h,r=0)=>`<g transform="translate(${q(x)} ${q(y)}) rotate(${q(r)}) scale(${Math.round(s*1000)/1000})">${h}</g>`;
+/* অনিয়মিত কোষের জাল */
+function cells(x0,y0,x1,y1,s,seed=5){const hh=(i,j,k)=>{const v=Math.sin(i*127.1+j*311.7+k*74.7+seed)*43758.5;return(v-Math.floor(v)-.5)*s*.42};
+  let d='';const rh=s*.86,J=Math.ceil((y1-y0)/rh)+1,I=Math.ceil((x1-x0)/s)+1;
+  const v=(i,j,k)=>[x0+(i+(j%2?.5:0))*s+hh(i,j,k),y0+j*rh+(k?s*.29:-s*.29)+hh(j,i,k+3)];
+  for(let j=0;j<J;j++)for(let i=0;i<I;i++){const t=v(i,j,0),b=v(i,j,1),o=j%2?1:0,n1=v(i-1+o,j+1,0),n2=v(i+o,j+1,0);
+    d+=`M${q(t[0])} ${q(t[1])}L${q(b[0])} ${q(b[1])}M${q(n1[0])} ${q(n1[1])}L${q(b[0])} ${q(b[1])}L${q(n2[0])} ${q(n2[1])}`}return d}
+const nuc=(x,y,r,c=['#c9b2e6','#7a5aa6','#4d3576'])=>dot(x,y,r,R(...c),c[2],1.1)+dot(x+r*.2,y+r*.15,r*.32,c[2]);
+/* পাতা: গোড়া থেকে আগা */
+function leaf(p,W,c=['#9ccb6d','#5f9e4a','#3a7332'],n=5){const f=curve(p),w=t=>Math.max(.6,W*Math.pow(Math.sin(Math.PI*Math.pow(t,.72)),.9)),r=ribbon(f,w,14);
+  let v='';for(let i=1;i<=n;i++){const t=i/(n+1.6);for(const s of[1,-1]){const a=f(t),b=f(Math.min(.98,t+.14)),k=w(Math.min(.98,t+.14))*.8*s;v+=`M${q(a[0])} ${q(a[1])}Q${q((a[0]+b[0])/2+a[2]*k*.35)} ${q((a[1]+b[1])/2+a[3]*k*.35)} ${q(b[0]+b[2]*k)} ${q(b[1]+b[3]*k)}`}}
+  return pth(r.d,D(...c),c[2],1.4)+pth(sm([...r.A.slice(0,15),...[...Array(15)].map((_,i)=>f(1-i/14))],true),'#17401f',0,0,'opacity=".13"')+pth(lineOf(f,0,.97),0,'#d8ebb8',1.3)+pth(v,0,'#d8ebb8',.7,'opacity=".8"')}
+/* পাপড়ি */
+function petal(p,W,o={}){const c=o.c||['#fbd9de','#ee9bb0','#c9607f'],f=curve(p),ru=o.ru??.05,sd=o.s||1;
+  const w=t=>{const pk=o.pk||.64,b=t<pk?W*(.13+.87*Math.pow(Math.sin(t/pk*1.5708),1.35)):W*Math.pow(Math.max(0,1-Math.pow((t-pk)/(1.002-pk),2.6)),.55),z=t>.45?ru*W:0;return[Math.max(.3,b+z*Math.sin(t*23+sd)),Math.max(.3,b+z*Math.sin(t*26+sd*2.3))]};
+  const r=ribbon(f,w,30),a=f(0),b=f(1),id='gr'+(++uid);let v='';
+  for(let k=-4;k<=4;k++){if(!k)continue;const u=k/5,pts=[];for(let i=0;i<=9;i++){const t=.05+i/9*(.9-Math.abs(u)*.14),z=f(t),h=w(t)[k>0?0:1]*u;pts.push([z[0]+z[2]*h,z[1]+z[3]*h])}v+=sm(pts);
+    const m=pts[6],z=f(.86-Math.abs(u)*.1),h=w(.86)[k>0?0:1]*(u+(k>0?.12:-.12));v+=`M${q(m[0])} ${q(m[1])}L${q(z[0]+z[2]*h)} ${q(z[1]+z[3]*h)}`}
+  const av=z=>z.reduce((m,p)=>m+p[0]+p[1],0)/z.length,side=av(r.A)>av(r.B)?r.A:r.B;
+  return`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${q(a[0])}" y1="${q(a[1])}" x2="${q(b[0])}" y2="${q(b[1])}"><stop offset="0" stop-color="${o.base||'#f6e3a4'}"/><stop offset=".25" stop-color="${c[1]}"/><stop offset=".75" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`
+    +pth(r.d,`url(#${id})`,c[2],1.6)+pth(sm([...side,...[...Array(20)].map((_,i)=>f(.985-i/19))],true),c[2],0,0,'opacity=".2"')+pth(v,0,c[2],.7,'opacity=".5"')+pth(lineOf(f,.03,.93),0,c[2],1.1,'opacity=".55"')}
+function anther(x,y,a,s=1,burst=1){const L='M-.6-12C-3-15-9-13-10-4C-11 5-8 13-3.5 13C-1 13-.4 9-.6 5Z';let p='';const r=rng(Math.round(x*7+y));r();if(burst)for(let i=0;i<11;i++)p+=dot((i%2?1:-1)*(5+r()*2.4),-9+i*1.9,1.35,'#fff0b0','#b57a1a',.5);
+  return tr(x,y,s,`<path d="${L}" transform="scale(-1 1)" fill="${R('#f8dc86','#dca032','#a8701a')}" stroke="#8d5c14" stroke-width="1.3"/><path d="${L}" fill="${R('#fbe6a0','#e2aa3c','#b27a20')}" stroke="#8d5c14" stroke-width="1.3"/><path d="M-6-9C-7.5-3-7 5-5 10M6-9C7.5-3 7 5 5 10" fill="none" stroke="#8d5c14" stroke-width="1"/>${p}`,a)}
+const pollenG=(x,y,r)=>{let s='';for(let i=0;i<14;i++){const a=i/14*6.283;s+=`M${q(x+Math.cos(a)*r*.96)} ${q(y+Math.sin(a)*r*.96)}l${q(Math.cos(a)*r*.2)} ${q(Math.sin(a)*r*.2)}`}return pth(s,0,'#a8701a',Math.max(1,r*.14))+dot(x,y,r,R('#ffe9a8','#e9b242','#b57a1a'),'#8d5c14',Math.max(.8,r*.12))};
+/* নিয়ন্ত্রণ: চালাও/থামাও + টানার রেখা, মান ০–১ */
+function scrub(key,box,o){const b=el(box);b.className='ctl';b.innerHTML=`<button type="button" class="btn p" aria-label="চালাও বা থামাও">চালাও</button><input type="range" min="0" max="1000" value="${(o.start||0)*1000}" aria-label="${o.label||'সময়'}">`;
+  const bt=b.children[0],rg=b.children[1];let v=o.start||0,on=false,last=0,raf;
+  const paint=()=>{rg.value=v*1000;o.draw(v)};
+  const step=t=>{if(!on)return;const dt=last?Math.min(60,t-last):0;last=t;v+=dt/o.ms;if(v>=1){if(o.loop)v%=1;else{v=1;stop()}}paint();if(on)raf=requestAnimationFrame(step)};
+  function stop(){on=false;last=0;cancelAnimationFrame(raf);bt.textContent='চালাও'}
+  const api={play(){if(calm&&!o.force){}if(v>=1)v=0;on=true;last=0;bt.textContent='থামাও';raf=requestAnimationFrame(step)},stop,set(x){v=x;paint()},redraw(){o.draw(v)},get v(){return v},get playing(){return on}};
+  bt.onclick=()=>on?stop():api.play();rg.oninput=()=>{stop();v=rg.value/1000;o.draw(v)};
+  return players[key]=api}
+/* এক ট্যাবের ভেতরে একাধিক দৃশ্য */
+function views(seg,pre,show){segs(seg,v=>{document.querySelectorAll('[data-view^="'+pre+'-"]').forEach(e=>e.classList.toggle('on',e.dataset.view===pre+'-'+v));Object.values(players).forEach(p=>p.stop());show[v]&&show[v]()})}
+const btns=(box,key,labels)=>{el(box).innerHTML=`<button type="button" class="btn" data-a="p">আগের</button><button type="button" class="btn p grow" data-a="t">চালাও</button><button type="button" class="btn" data-a="n">পরের</button>`;
+  el(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=players[key];b.dataset.a==='t'?s.toggle():s.go(s.at+(b.dataset.a==='n'?1:-1))}};
+const stepUI=(box,cap,T)=>(i,pl)=>{const b=el(box).children;b[0].disabled=i===0;b[2].disabled=i===T.length-1;b[1].textContent=pl?'থামাও':'চালাও';el(cap).innerHTML=`<span class="tag">ধাপ ${bn(i+1)}/${bn(T.length)}</span> <b>${T[i][0]}</b> ${T[i][1]}`};
+function mix(a,b,t){const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=h(a),B=h(b);t=Math.round(t*8)/8;return'#'+A.map((x,i)=>Math.round(lerp(x,B[i],t)).toString(16).padStart(2,'0')).join('')}
+function myna(x,y,s,flap,dir,pol){const w=flap*58;return`<g transform="translate(${q(x)} ${q(y)}) scale(${q(s*dir*100)/100} ${s})">`
+  +pth('M-30 8C-44 14-58 22-68 26L-64 32C-52 32-38 26-26 18Z','#3a2a22','#1f1510',1.2)+pth('M-60 30L-66 30M-56 31L-60 33',0,'#fff',2)
+  +(flap?'':pth('M0 24L2 36M-8 24L-8 36M-4 38H6M-14 38H-4',0,'#e0a32a',2.2))
+  +pth('M-34 10C-34-8-14-20 6-18C20-18 28-8 24 4C20 18 6 28-10 27C-24 26-34 20-34 10Z',R('#b98a66','#80573d','#4d3122'),'#321e14',1.6)+pth('M-20 20C-10 28 8 27 18 12C8 20-8 23-20 20Z','#e6d3bd',0,0,'opacity=".7"')
+  +pth('M6-16C6-30 18-38 30-34C40-31 42-20 36-13C30-6 16-4 8-8Z',R('#4c4644','#26211f','#0f0c0b'),'#0f0c0b',1.4)+pth('M38-27L54-21L38-17C36-20 36-24 38-27Z',D('#ffd65e','#e09a1c'),'#8a5a0c',1.1)+pth('M24-27C30-31 37-27 36-22C32-20 26-21 24-27Z','#f3b92c')+dot(30,-25,2.7,'#1a0f08')+dot(30.8,-26,.9,'#fff')
+  +(pol?[[34,-34],[27,-37],[40,-14],[20,-6],[14,2],[36,-10]].map(p=>dot(p[0],p[1],2,'#ffd34d','#a8701a',.6)).join(''):'')
+  +`<g transform="rotate(${q(w)} 2 -8)">${pth('M8-10C-6-14-26-6-40 12C-30 16-10 16 4 8C12 4 14-4 8-10Z',D('#8f6347','#5a3a28','#35211a'),'#241510',1.5)}${pth('M-22 10C-12 10-2 7 6 0M-30 12C-18 13-6 11 2 6',0,'#c69a78',1)}${pth('M-34 13C-28 9-20 7-14 8L-18 14Z','#f5efe6')}</g></g>`}
+const sperm=(x,y,a,s,w=0)=>tr(x,y,s,pth(`M-9 0C-18 ${6+w} -26 ${-6-w} -36 0S-54 ${6+w} -62 ${-2-w}`,0,'#5f7fae',2.2)+pth('M-10-2.6L-3-3.2L-3 3.2L-10 2.6Z','#e3b23c','#8a6414',.9)+pth('M-4-5C4-8 13-4 14 0C13 4 4 8-4 5C-6 2-6-2-4-5Z',R('#e8f1fb','#8fb0dc','#46689c'),'#2f4b78',1.3),a);
+function sorter(box,L,items){let i=0,ok=0;const b=el(box);(function show(){if(i>=items.length){b.innerHTML=`<p><b>${bn(items.length)}টির মধ্যে ${bn(ok)}টি ঠিক।</b></p><div class="row"><button type="button" class="btn">আবার শুরু</button></div>`;b.querySelector('button').onclick=()=>{i=ok=0;show()};return}
+  const t=items[i];b.innerHTML=`<p class="note">${bn(i+1)}/${bn(items.length)}</p><p style="font-size:17px;font-weight:600;min-height:56px">${t[0]}</p><div class="opts"><button type="button" data-v="1">${L[0]}</button><button type="button" data-v="0">${L[1]}</button></div><div aria-live="polite"></div>`;
+  b.querySelector('.opts').onclick=e=>{const c=e.target.closest('button');if(!c||c.disabled)return;const g=+c.dataset.v===t[1];if(g)ok++;b.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.v===t[1])x.classList.add('ok');else if(x===c)x.classList.add('no')});b.lastElementChild.innerHTML=`<div class="fb ${g?'':'no'}"><b>${g?'ঠিক।':'ভুল।'}</b> ${t[2]}</div><div class="row"><button type="button" class="btn p grow">পরেরটি</button></div>`;b.lastElementChild.querySelector('button').onclick=()=>{i++;show()}}})()}
+const bloom=(x,y,r,n,c,o={})=>{let s='';for(let i=0;i<n;i++){const a=i/n*360+(o.r||0);s+=`<g transform="rotate(${q(a)})"><path d="M0 0C${q(-r*.62)} ${q(-r*.3)} ${q(-r*.56)} ${q(-r*1.02)} ${q(-r*.08)} ${-r}Q0 ${q(-r*.9)} ${q(r*.08)} ${-r}C${q(r*.56)} ${q(-r*1.02)} ${q(r*.62)} ${q(-r*.3)} 0 0Z" fill="${R(...c)}" stroke="${c[2]}" stroke-width="${o.sw||1.1}"/><path d="M0 ${q(-r*.25)}V${q(-r*.82)}M${q(-r*.06)} ${q(-r*.25)}Q${q(-r*.24)} ${q(-r*.5)} ${q(-r*.22)} ${q(-r*.8)}M${q(r*.06)} ${q(-r*.25)}Q${q(r*.24)} ${q(-r*.5)} ${q(r*.22)} ${q(-r*.8)}" stroke="${c[2]}" stroke-width=".7" fill="none" opacity=".55"/></g>`}
+  return`<g transform="translate(${q(x)} ${q(y)}) scale(1 ${o.sq||.82})">${s}</g>`+(o.plain?'':dot(x,y,r*.24,R('#fff2b0','#e5b13c','#9c6a17'),'#8d5c14',.9)+[0,1,2,3,4].map(i=>dot(x+Math.cos(i*1.257)*r*.15,y+Math.sin(i*1.257)*r*.12,r*.05,'#8d5c14')).join(''))};
+/* ================= সাধারণ অঙ্কন ================= */
+const CB=['#a9bdf0','#4f69b8','#263a7c'],CR=['#f4a9a0','#c2483f','#7c211c'],CT=['#a7dcd3','#3b9a8b','#155e54'],CO=['#f8cf98','#d98b35','#874d10'];
+/* ক্রোমোজোম: h1 ওপরের বাহু, h2 নিচের বাহু, w আধা-প্রস্থ */
+function chromo(x,y,h1,h2,w,c,o={}){const one=s=>{const d=o.single?0:s*w*1.05,sp=o.single?0:s*w*(o.sp??.55),H=h1+h2,f=curve([[d+sp,-h1],[d+sp*.5,-h1*.55],[o.single?0:s*w*.62,0],[d+sp*.5,h2*.5],[d+sp,h2]]),c0=h1/H;
+    const W=t=>{const e=Math.min(t,1-t)*H/w,cap=e<1?Math.sqrt(Math.max(.02,1-(1-e)*(1-e))):1,n=Math.min(1,Math.abs(t-c0)*H/(w*1.5));return w*cap*(.58+.42*n*n*(3-2*n))};
+    let b='';const st=o.step||Math.max(4,w*.62);for(let u=st*.8;u<H-st*.6;u+=st){const t=u/H,p=f(t),k=W(t)*.86;b+=`M${q(p[0]+p[2]*k)} ${q(p[1]+p[3]*k)}q${q(-p[2]*k)} ${q(st*.55)} ${q(-p[2]*2*k)} ${q(-p[3]*2*k+st*.1)}`}
+    const hf=[0,1,2,3,4,5,6,7,8].map(i=>{const t=.05+i*.11,p=f(t),k=W(t)*.45;return[p[0]-Math.abs(p[2])*k,p[1]]});
+    let m='';if(o.mark!=null){const p=f(o.mark),p2=f(o.mark+.075),k=W(o.mark)-.4;m=pth(`M${q(p[0]-k)} ${q(p[1])}Q${q(p[0])} ${q(p[1]+2)} ${q(p[0]+k)} ${q(p[1])}L${q(p2[0]+k)} ${q(p2[1])}Q${q(p2[0])} ${q(p2[1]+2)} ${q(p2[0]-k)} ${q(p2[1])}Z`,'#ffdf4d','#7a1717',.9)}
+    return pth(ribbon(f,W,26).d,H2(c),c[2],Math.min(1.8,.7+w*.1))+pth(b,0,c[2],Math.max(.6,w*.085),'opacity=".5"')+pth(sm(hf),0,'#fff',Math.max(.8,w*.17),'opacity=".45"')+m};
+  const s=(o.single?one(0):one(-1)+one(1))+(o.single?'':pth(blob(0,0,w*.62,w*.5,.03,3),R(...(o.cen||['#fff0c4','#e2b85a','#8f6a1d'])),c[2],Math.max(.6,w*.1)));
+  return tr(x,y,1,s,o.r||0)}
+const H2=c=>H(c[0],c[1],c[2]);
+/* f বরাবর দ্বি-সূত্রক প্যাঁচ */
+function twist(f,o){const wl=o.wl,A=o.amp,L=f.len,a=o.a??0,b=o.b??1,n=Math.max(8,Math.round((b-a)*L/wl*20)),ph=o.ph||0,S=[[],[]];let rung='';
+  for(let i=0;i<=n;i++){const t=lerp(a,b,i/n),p=f(t),g=t*L/wl*6.283+ph;[0,2.5].forEach((d,k)=>S[k].push([p[0]+p[2]*A*Math.cos(g+d),p[1]+p[3]*A*Math.cos(g+d),Math.sin(g+d)]));if(i%2===0){const u=S[0][i],v=S[1][i],m=[(u[0]+v[0])/2,(u[1]+v[1])/2],c=o.rc?o.rc[(i/2)%o.rc.length]:['#d9a86a','#8fb4cf'];rung+=pth(`M${q(u[0])} ${q(u[1])}L${q(m[0])} ${q(m[1])}`,0,c[0],o.rw||2)+pth(`M${q(m[0])} ${q(m[1])}L${q(v[0])} ${q(v[1])}`,0,c[1],o.rw||2)}}
+  const run=(P,front)=>{const out=[];let cur=[];P.forEach((p,i)=>{if((p[2]>=0)===front)cur.push(p);else{if(cur.length){cur.push(p);out.push(cur)}cur=[]}});if(cur.length>1)out.push(cur);return out.map(r=>sm(r)).join('')};
+  const W=o.w||4,dr=(fr)=>[0,1].map(k=>{const d=run(S[k],fr),c=o.c[k];return d?pth(d,0,c[2],W+1.6)+pth(d,0,fr?c[1]:mix(c[1],c[2],.5),W)+(fr?pth(d,0,c[0],W*.3,'opacity=".9"'):''):''}).join('');
+  return dr(false)+rung+dr(true)}
+const BC={A:['#f3b08a','#d9693a','#8f3a18'],T:['#fbe08c','#dfae2c','#8f6a10'],G:['#a6dcb0','#4a9e62','#1f5e35'],C:['#a9c6ee','#4a7cc4','#1f467f']},CP={A:'T',T:'A',G:'C',C:'G'},BN={A:'অ্যাডেনিন',T:'থাইমিন',G:'গুয়ানিন',C:'সাইটোসিন',U:'ইউরাসিল'};
+const RC2=['AT','GC','TA','CG','AT','TA','GC'].map(s=>[BC[s[0]][1],BC[s[1]][1]]);
 
-    /* Punnett Square */
-    .punnett-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: center;
-      margin: 12px 0;
-    }
-    .punnett-table th, .punnett-table td {
-      border: 2px solid var(--pori-border);
-      padding: 12px 8px;
-      font-size: 14px;
-    }
-    .punnett-table th { background: #f1f5f9; color: var(--pori-muted); font-weight: 600; }
-    .cell-tall { background: #ecfdf5; color: #166534; font-weight: 700; }
-    .cell-dwarf { background: #fef2f2; color: #991b1b; font-weight: 700; }
-    .cell-carrier { background: #fffbeb; color: #92400e; font-weight: 700; }
-    .cell-normal { background: #eff6ff; color: #1e40af; font-weight: 700; }
-    .cell-affected { background: #fee2e2; color: #991b1b; font-weight: 700; }
+/* ================= ক্রোমোজোম থেকে DNA ================= */
+const CHT=[['পুরো ছবি।','একটি ক্রোমোজোম খুলতে খুলতে শেষে DNA পাওয়া যায়।'],['ক্রোমোজোম।','কোষ বিভাজনের মেটাফেজে সবচেয়ে স্পষ্ট দেখা যায়। দুটি ক্রোমাটিড সেন্ট্রোমিয়ারে যুক্ত।'],['ক্রোমাটিন তন্তু।','নিউক্লিওজোমগুলো গুটিয়ে মোটা তন্তু তৈরি করে।'],['নিউক্লিওজোম।','হিস্টোন প্রোটিনের চারপাশে DNA পেঁচিয়ে পুঁতির মতো গঠন তৈরি করে।'],['DNA।','বংশগতির রাসায়নিক ভিত্তি। এর একটি নির্দিষ্ট অংশই জিন।']];
+const chF=Figure('ch-svg','ch-leg','ch-info',{chr:['ক্রোমাটিড','একটি ক্রোমোজোমের দুই অর্ধাংশের একটি।'],cen:['সেন্ট্রোমিয়ার','দুটি ক্রোমাটিড যেখানে যুক্ত থাকে। বিভাজনের সময় স্পিন্ডল তন্তু এখানে লাগে।'],arm:['বাহু','সেন্ট্রোমিয়ারের দুই পাশের অংশ।'],fib:['ক্রোমাটিন তন্তু','DNA ও প্রোটিনের গুটানো রূপ।'],nuc:['নিউক্লিওজোম','হিস্টোন ও তাকে পেঁচিয়ে থাকা DNA।'],his:['হিস্টোন','ক্ষারীয় প্রোটিন; DNA-কে গুছিয়ে রাখে।'],dna:['DNA','দ্বি-সূত্রক প্যাঁচানো অণু।']},'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+const fibP=curve([[141,218],[150,244],[186,250],[214,222],[222,176],[250,140],[286,136]]),beadP=curve([[286,136],[318,148],[322,190],[300,226],[262,244],[230,268],[222,292]]),dnaP=curve([[222,292],[206,326],[164,336],[120,330],[82,346],[60,392]]);
+function drawCh(v,rest){const g=chF.G;const cam=[[1,180,200],[1.45,108,132],[2,214,192],[2.1,292,196],[1.9,140,330]],i=Math.floor(v),f=v-i,A=cam[i],B=cam[Math.min(4,i+1)],k=lerp(A[0],B[0],f),cx=lerp(A[1],B[1],f),cy=lerp(A[2],B[2],f),X=x=>180+(x-cx)*k,Yy=y=>200+(y-cy)*k;
+  let h='';const C=chromo(100,128,76,96,19,CB,{sp:.72,step:7});h+=g('chr',C);
+  let fb='';for(let j=0;j<=44;j++){const t=j/44,p=fibP(t),s=j%2?1:-1,z=lerp(9,7.6,t);fb+=dot(p[0]+p[2]*s*z*.75,p[1]+p[3]*s*z*.75,z*.82,R('#cdbcf0','#8468b8','#473073'),'#3d2866',.9)+pth(`M${q(p[0]+p[2]*s*z*1.4)} ${q(p[1]+p[3]*s*z*1.4)}Q${q(p[0]+p[2]*s*z*.7+3)} ${q(p[1]+p[3]*s*z*.7+3)} ${q(p[0])} ${q(p[1])}`,0,'#f0b35e',1.5)}h+=g('fib',fb);
+  const N=8;h+=g('dna',pth(lineOf(beadP,0,1,60),0,'#8a5312',4.4)+pth(lineOf(beadP,0,1,60),0,'#f0b35e',2.6));let nb='';for(let j=0;j<N;j++){const p=beadP(.07+j*.121),s=j%2?1:-1,x=p[0]+p[2]*s*4,y=p[1]+p[3]*s*4,a=Math.atan2(-p[2],p[3])*57.3;nb+=tr(x,y,1,pth('M-10-7C-10-12 10-12 10-7L10 7C10 12-10 12-10 7Z',R('#d9caf5','#8f74c4','#4d3576'),'#3d2866',1.3)+pth('M-10-7C-10-3 10-3 10-7',0,'#5f4590',1)+pth('M-11.5 1C-9 7 9 6 11.5-1M-11.5 6C-9 12 9 11 11.5 4',0,'#8a5312',3.8)+pth('M-11.5 1C-9 7 9 6 11.5-1M-11.5 6C-9 12 9 11 11.5 4',0,'#f5c077',2.2),a+(j*17%30)-15)}h+=g('nuc',nb);
+  h+=g('dna',twist(dnaP,{amp:12,wl:62,w:4,c:[['#fbd9a0','#e0963a','#8a5312'],['#a9d8d0','#3b9a8b','#155e54']],rc:RC2,rw:2.4}));
+  const M=(id,x,y,s)=>[id,X(x),Yy(y),s],S=Math.round(v),ms=[[M('chr',72,74,'l'),M('cen',96,128,'l'),M('nuc',318,186,'r'),M('fib',222,186,'r'),M('dna',140,331,'r')],[M('chr',72,80,'l'),M('cen',97,128,'l'),M('arm',74,190,'l'),M('arm',126,72,'r')].slice(0,3).concat([M('fib',152,246,'r')]),[M('chr',142,210,'l'),M('fib',226,176,'r')],[[...M('his',...beadP(.07+3*.121).slice(0,2)),'l'],M('nuc',326,190,'r'),[...M('dna',...beadP(.555).slice(0,2)),'l']],[M('dna',112,331,'l'),M('nuc',228,270,'r')]][S];
+  chF.set(`<g transform="translate(${q(180-cx*k)} ${q(200-cy*k)}) scale(${Math.round(k*100)/100})">${h}</g>`,ms,rest,()=>drawCh(players.ch.at,true))}
+btns('ch-ctl','ch');stepper('ch',{max:4,ms:1500,draw:drawCh,ui:stepUI('ch-ctl','ch-cap',CHT)});onShow.chromosome=()=>players.ch.stop();
+predict('ch-pred','মানুষের দেহকোষে ৪৬টি ক্রোমোজোম। শুক্রাণুতে কয়টি?',['৪৬','২৩','৯২','২২'],1,'শুক্রাণু হ্যাপ্লয়েড: ২২টি অটোজোম + ১টি সেক্স ক্রোমোজোম = ২৩টি।');
 
-    /* DNA Strand visualizer */
-    .dna-stage {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 16px;
-      color: #fff;
-      margin: 12px 0;
-    }
-    .dna-ladder {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .dna-rung {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #1e293b;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-    }
-    .base-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .base-A { background: #ef4444; color: #fff; }
-    .base-T { background: #3b82f6; color: #fff; }
-    .base-G { background: #10b981; color: #fff; }
-    .base-C { background: #f59e0b; color: #fff; }
-    .h-bonds {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex: 1;
-      padding: 0 16px;
-    }
-    .bond-line {
-      height: 2px;
-      background: #94a3b8;
-      border-radius: 1px;
-    }
+/* ================= ঘুরন্ত হেলিক্স ================= */
+const SQ='ATGCCATGATCAGTTAGCATG';let hxF='';const HXN={bb:['শর্করা-ফসফেট মেরুদণ্ড','ডিঅক্সিরাইবোজ শর্করা ও ফসফেট পরপর জুড়ে বাইরের দণ্ড দুটি তৈরি করে। দুটি সূত্র বিপরীত দিকে চলে (৫′→৩′ ও ৩′→৫′)।'],at:['A = T জোড়া','অ্যাডেনিন ও থাইমিনের মধ্যে ২টি হাইড্রোজেন বন্ধন।'],gc:['G ≡ C জোড়া','গুয়ানিন ও সাইটোসিনের মধ্যে ৩টি হাইড্রোজেন বন্ধন।'],dim:['মাপ','ব্যাস ২০ Å; এক পূর্ণ প্যাঁচ ৩৪ Å, তাতে ১০টি জোড়া; পাশাপাশি দুই জোড়ার দূরত্ব ৩.৪ Å।']};
+function drawHx(v){const ph=v*6.283,cx=152,R0=66,y0=30,dy=16.4,N=21,it=[];
+  const sh=(c,z)=>z>=0?mix(c[1],c[0],z*.45):mix(c[1],c[2],-z*.75),op=k=>hxF&&hxF!==k&&hxF!=='dim'?.18:1,W1=(k,h)=>op(k)===1?h:`<g opacity=".18">${h}</g>`;
+  const P=(u,d)=>{const a=ph+u*.6283+d;return[cx+R0*Math.cos(a),y0+u*dy+Math.sin(a)*5,Math.sin(a)]};
+  for(let i=0;i<N;i++){const a=P(i,0),b=P(i,2.45),s=SQ[i],t=CP[s],k=s==='A'||s==='T'?'at':'gc',pur=s==='A'||s==='G'?.56:.44,m=[lerp(a[0],b[0],pur),lerp(a[1],b[1],pur),lerp(a[2],b[2],pur)];
+    const seg=(p,c,z)=>pth(`M${q(p[0])} ${q(p[1])}L${q(m[0])} ${q(m[1])}`,0,c[2],8.6)+pth(`M${q(p[0])} ${q(p[1])}L${q(m[0])} ${q(m[1])}`,0,sh(c,z),6.6);
+    it.push([a[2]*.6+m[2]*.4-.02,W1(k,seg(a,BC[s],a[2]))]);it.push([b[2]*.6+m[2]*.4-.02,W1(k,seg(b,BC[t],b[2]))]);it.push([m[2]+.01,W1(k,pth(`M${q(m[0])} ${q(m[1]-4)}V${q(m[1]+4)}`,0,'#fff',2.2))])}
+  [0,2.45].forEach((d,k)=>{const c=k?CT:CO;for(let i=0;i<(N-1)*2+3;i++){const u=-.5+i/2,a=P(u,d),b=P(u+.52,d),z=(a[2]+b[2])/2,w=8+z*2.6;it.push([z-.02,W1('bb',pth(`M${q(a[0])} ${q(a[1])}L${q(b[0])} ${q(b[1])}`,0,c[2],w+2))]);it.push([z+.28,W1('bb',`${pth(`M${q(a[0])} ${q(a[1])}L${q(b[0])} ${q(b[1])}`,0,sh(c,z),w)}${i%2===1?dot(a[0],a[1],w*.62,sh(['#ffffff',c[0],c[1]],z),c[2],.9):''}`)])}});
+  it.sort((a,b)=>a[0]-b[0]);const dm=hxF==='dim'?'#b45309':'#24433f',w=hxF==='dim'?2.2:1.3,Y=u=>y0+u*dy;
+  const br=(x,a,b)=>pth(`M${x-5} ${a}H${x+5}M${x} ${a}V${b}M${x-5} ${b}H${x+5}`,0,dm,w);
+  el('hx-svg').innerHTML=it.map(x=>x[1]).join('')+br(258,Y(5),Y(15))+tx(268,Y(10)-4,'৩৪ Å',15,dm,'start',700)+tx(268,Y(10)+14,'(১০ জোড়া)',13,dm,'start',500)+br(258,Y(2),Y(3))+tx(268,Y(2.5)+5,'৩.৪ Å',15,dm,'start',700)+pth(`M${cx-R0} 376v-10M${cx-R0} 371H${cx+R0}M${cx+R0} 376v-10`,0,dm,w)+tx(cx+R0+10,377,'ব্যাস ২০ Å',14,dm,'start',700)}
+scrub('hx','hx-ctl',{ms:9000,loop:true,start:.06,label:'ঘূর্ণন',draw:drawHx});
+el('hx-leg').innerHTML=Object.entries(HXN).map(([k,v])=>`<button type="button" data-id="${k}" aria-pressed="false" style="padding-left:12px">${{at:`<i style="background:${BC.A[1]}">A</i><i style="background:${BC.T[1]}">T</i>`,gc:`<i style="background:${BC.G[1]}">G</i><i style="background:${BC.C[1]}">C</i>`}[k]||''}${v[0]}</button>`).join('');
+el('hx-leg').onclick=e=>{const b=e.target.closest('button');if(!b)return;hxF=hxF===b.dataset.id?'':b.dataset.id;el('hx-leg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===hxF));if(hxF)el('hx-cap').innerHTML=`<b>${HXN[hxF][0]}:</b> ${HXN[hxF][1]}`;players.hx.redraw()};
+(()=>{const s=el('hx-svg');let x0=null,v0;s.onpointerdown=e=>{x0=e.clientX;v0=players.hx.v;players.hx.stop();s.setPointerCapture(e.pointerId)};s.onpointermove=e=>{if(x0===null)return;let v=(v0-(e.clientX-x0)/420)%1;if(v<0)v+=1;players.hx.set(v)};s.onpointerup=s.onpointercancel=()=>{x0=null}})();
 
-    /* Ratio bar */
-    .ratio-bar {
-      display: flex;
-      height: 24px;
-      border-radius: 8px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-    .bar-seg {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      transition: width 0.3s;
-    }
+/* জোড়া মেলানো */
+let pr=[],prAt=0,prW='';const rp=rng(23);
+/* পিউরিন লম্বা (দুই বলয়), পাইরিমিডিন ছোট (এক বলয়) */
+function baseShape(b,x,y,dir){const pur=b==='A'||b==='G',L=pur?74:52,c=BC[b]||BC.T,two=b==='A'||b==='T'||b==='U',e=two?[[-9,1],[9,1]]:[[-12,1],[0,1],[12,1]];
+  let d=pur?`M0-9L10-17L34-17L42-12L${L-4}-18`:`M0-9L10-17L${L-4}-18`;const nk=pur?`L${L} -14L${L} 14L${L-4} 18L42 12L34 17L10 17L0 9Z`:`L${L} -14L${L} 14L${L-4} 18L10 17L0 9Z`;
+  return `<g transform="translate(${x} ${y}) scale(${dir} 1)">${pth(d+nk,D(...c),c[2],1.8)}${pur?pth('M38-13V13',0,c[2],1.2,'opacity=".6"'):''}${pth(`M8-13L${L-8}-14`,0,'#fff',2,'opacity=".5"')}</g>`+tx(x+dir*L/2,y+6,b,17,'#fff','middle',800).replace('<text',`<text stroke="${c[2]}" stroke-width="3" paint-order="stroke"`)}
+const sugar=(x,y,d)=>`<g transform="translate(${x} ${y}) scale(${d} ${d})">${pth('M-13-4L0-14L13-4L8 11L-8 11Z',R('#f8f1e0','#dccba4','#a38c58'),'#7c683c',1.5)}</g>`,phos=(x,y)=>dot(x,y,9,R('#ffe3b0','#e6a03c','#94590f'),'#7a4706',1.4)+tx(x,y+4.5,'P',12,'#fff','middle',800);
+function prNew(){pr=[...Array(6)].map(()=>'ATGC'[Math.floor(rp()*4)]);prAt=0;prW='';drawPr()}
+function drawPr(){let h='';const Y=i=>40+i*56;pr.forEach((b,i)=>{const y=Y(i),t=CP[b],done=i<prAt,L=b==='A'||b==='G'?74:52;
+    if(i<5){h+=pth(`M60 ${y+10}C48 ${y+20} 48 ${y+36} 60 ${y+46}`,0,'#8a6a2c',3.4)+phos(50,y+28);if(i<prAt-1)h+=pth(`M272 ${y+10}C284 ${y+20} 284 ${y+36} 272 ${y+46}`,0,'#8a6a2c',3.4)+phos(282,y+28)}
+    h+=pth(`M72 ${y}H86`,0,'#8a6a2c',3)+sugar(62,y,1)+baseShape(b,84,y,1);
+    if(done){h+=pth(`M260 ${y}H246`,0,'#8a6a2c',3)+sugar(270,y,-1)+baseShape(t,248,y,-1);const a=84+L,z=248-(126-L),n=b==='A'||b==='T'?[-7,7]:[-10,0,10];h+=n.map(o=>pth(`M${a+3} ${y+o}H${z-3}`,0,'#17312e',2,'stroke-dasharray="3 3"')).join('')}
+    else if(i===prAt){h+=`<rect x="${84+L+10}" y="${y-20}" width="${126-L}" height="40" rx="9" fill="#fff7e6" stroke="#d98b1c" stroke-width="2" stroke-dasharray="5 4"/>`+tx(84+L+10+(126-L)/2,y+6,'?',18,'#b45309');}});
+  h+=tx(62,16,'৫′',14)+tx(62,362,'৩′',14)+(prAt?tx(270,16,'৩′',14):'')+(prAt===6?tx(270,362,'৫′',14):'');el('pr-svg').innerHTML=`<g transform="translate(14 0)">${h}</g>`;
+  el('pr-opt').innerHTML='ATGC'.split('').map(b=>`<button type="button" data-b="${b}" style="text-align:center;font-weight:800;font-size:18px;border-color:${BC[b][1]};color:${BC[b][2]}" ${prAt>5?'disabled':''}>${b}</button>`).join('');
+  el('pr-cap').innerHTML=prW||(prAt>5?'<b>পরিপূরক সূত্র সম্পূর্ণ।</b> দুটি সূত্র এক রকম নয়, কিন্তু একটি জানলে অন্যটি লেখা যায়। খেয়াল করো, দিক দুটি বিপরীত।':`<b>${pr[prAt]}</b>-এর বিপরীতে কোন ক্ষারক বসবে? প্রতিটি জোড়ায় একটি লম্বা (পিউরিন) ও একটি ছোট (পাইরিমিডিন) ক্ষারক থাকে।`)}
+el('pr-opt').onclick=e=>{const b=e.target.closest('button');if(!b||prAt>5)return;const n=pr[prAt],c=b.dataset.b,pu=x=>x==='A'||x==='G';if(c===CP[n]){prAt++;prW=prAt>5?'':`<b>মিলেছে।</b> ${n}${n==='A'||n==='T'?'=':'≡'}${c}: ${n==='A'||n==='T'?'২':'৩'}টি হাইড্রোজেন বন্ধন। এবার <b>${pr[prAt]}</b>-এর জোড়া দাও।`}else prW=`<b>বসল না।</b> `+(pu(c)&&pu(n)?`${n} ও ${c} দুটিই পিউরিন; জায়গা হয় না।`:!pu(c)&&!pu(n)?`${n} ও ${c} দুটিই পাইরিমিডিন; মাঝে ফাঁক থাকে।`:`${n} ও ${c}-এর হাইড্রোজেন বন্ধনের সংখ্যা মেলে না।`);drawPr()};
+el('pr-new').onclick=prNew;
 
-    .info-callout {
-      border-left: 4px solid var(--pori-accent);
-      background: var(--pori-accent-soft);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      color: var(--pori-accent-ink);
-      margin: 10px 0;
-    }
-  </style>
-</head>
-<body>
+/* অনুলিপন */
+function drawRe(v){const fy=lerp(352,18,smooth(v,.04,.92)),O1=['#a9bdf0','#4f69b8','#263a7c'],O2=['#a7dcd3','#3b9a8b','#155e54'],NW=['#fbd3a0','#e58a2c','#8f4a0c'];let h='';const op=clamp((352-fy)/334);
+  const fin=smooth(v,.92,1),side=s=>{const L=[[180+s*78*fin,fy-14*fin],[180+s*lerp(22,78,fin),fy+26],[180+s*lerp(70*Math.min(1,.35+op),78,fin),fy+74],[180+s*78,fy+150],[180+s*78,390]].filter((p,i)=>i<2||p[1]<396||i===4);return curve(L.filter((p,i,a)=>!i||p[1]>a[i-1][1]))};
+  if(v>.05){for(const s of[-1,1])h+=twist(side(s),{amp:19,wl:92,w:6,c:s<0?[O1,NW]:[NW,O2],a:.0,b:1,rc:RC2,rw:3.2,ph:(390-fy)*.0})}
+  if(v<.92)h+=twist(curve([[180,-6],[180,fy*.5],[180,fy]]),{amp:21,wl:92,w:6.4,c:[O1,O2],rc:RC2,rw:3.4,ph:-fy*.02});
+  if(v>.05&&v<.92)h+=pth(blob(180,fy,25,17,.08,4),R('#f3dcf2','#b77fbd','#6d3f78'),'#53295e',1.8,'opacity=".93"')+tx(180,fy+5,'এনজাইম',12,'#fff','middle',700);
+  if(v>.4)h+=tx(180,352,'প্রতিটিতে',13)+tx(180,370,'পুরাতন + নতুন',13,'#17312e','middle',700);
+  const lx=v<.92?12:138;h+=[[O1,'পুরাতন ১'],[O2,'পুরাতন ২'],[NW,'নতুন']].map((c,i)=>pth(`M${lx} ${22+i*24}h20`,0,c[0][2],8)+pth(`M${lx} ${22+i*24}h20`,0,c[0][1],6)+tx(lx+28,27+i*24,c[1],13,'#17312e','start')).join('');
+  el('re-svg').innerHTML=h;el('re-cap').innerHTML=v<.05?'<b>শুরু:</b> একটি মাতৃ DNA অণু। দুটি সূত্রই পুরাতন।':v<.92?'<b>অনুলিপন চলছে:</b> এনজাইম হাইড্রোজেন বন্ধন ভেঙে সূত্র দুটি আলাদা করে। প্রতিটি পুরাতন সূত্রের ওপর পরিপূরক নতুন সূত্র বসে।':'<b>অর্ধ-রক্ষণশীল:</b> দুটি অণু হলো, প্রতিটিতে একটি পুরাতন ও একটি নতুন সূত্র।'}
+scrub('re','re-ctl',{ms:9000,start:.45,label:'অনুলিপনের অগ্রগতি',draw:drawRe});
+predict('re-pred','একটি DNA অণু পরপর দুবার অনুলিপিত হলো। মোট ৪টি অণুর কয়টিতে আদি পুরাতন সূত্র থাকবে?',['১টিতে','২টিতে','৪টিতে','একটিতেও না'],1,'আদি অণুতে পুরাতন সূত্র ছিল দুটি। দুটি আলাদা হয়ে দুটি ভিন্ন অণুতে থাকে, বাকি দুটির সব সূত্র নতুন।');
+views('dn-seg','dn',{helix:()=>{players.hx.redraw();if(!calm)players.hx.play()},pair:()=>drawPr(),rep:()=>players.re.redraw()});
+onShow.dna=()=>{if(!pr.length)prNew();players.hx.redraw();players.re.redraw();if(!calm&&document.querySelector('[data-view=dn-helix]').classList.contains('on'))players.hx.play()};
+/* ================= জিন থেকে প্রোটিন ================= */
+const GET=[['জিন।','নিউক্লিয়াসে DNA-এর একটি অংশ, অর্থাৎ একটি জিন, একটি প্রোটিনের বার্তা বহন করে।'],['ট্রান্সক্রিপশন।','জিনের জায়গায় DNA খুলে যায়। একটি সূত্রের ছাঁচে RNA তৈরি হয়; এতে T-এর বদলে U বসে।'],['RNA বেরিয়ে আসে।','RNA নিউক্লিয়াসের ছিদ্র দিয়ে সাইটোপ্লাজমে যায়।'],['ট্রান্সলেশন।','রাইবোজোম RNA-এর বার্তা পড়ে অ্যামাইনো এসিড জুড়ে প্রোটিনের শিকল বানায়।'],['বৈশিষ্ট্য।','শিকলটি ভাঁজ হয়ে কার্যকর প্রোটিন হয়। প্রোটিনের কাজেই জীবের বৈশিষ্ট্য প্রকাশ পায়।']];
+const geF=Figure('ge-svg','ge-leg','ge-info',{nucl:['নিউক্লিয়াস','সুকেন্দ্রিক কোষের DNA এখানে থাকে।'],pore:['নিউক্লিয়ার ছিদ্র','এ পথে RNA বাইরে যায়।'],dna:['DNA','কমলা অংশটি জিন।'],rna:['RNA','এক সূত্রক; বার্তা বহন করে।'],ribo:['রাইবোজোম','প্রোটিন তৈরির স্থান; বড় ও ছোট দুটি অংশ।'],prot:['প্রোটিন','অ্যামাইনো এসিডের শিকল।'],er:['এন্ডোপ্লাজমিক রেটিকুলাম','অনেক প্রোটিন এখান থেকে গলজি বডি হয়ে গন্তব্যে যায়।']},'নম্বরে চাপ দিয়ে অংশগুলো চেনো।');
+const AA=[['#f6b3a6','#d0563f','#83291a'],['#f8dd90','#dda52c','#8a6110'],['#a9d9b4','#4f9e66','#205f37'],['#b9cdf2','#5a80c8','#28498a'],['#d8c0ee','#8d66ba','#523478']];
+function drawGe(v,rest){const g=geF.G;const op=smooth(v,.1,.6)*(1-smooth(v,1.4,2)),tr1=smooth(v,.35,1),ex=smooth(v,1.1,2),tl=smooth(v,2.1,3),fo=smooth(v,3.1,4);let h=`<rect width="360" height="390" fill="${V('#fdf8ea','#f8edd2')}"/>`;
+  const ne=curve([[-12,176],[60,206],[180,214],[300,206],[372,176]]);
+  h+=g('nucl',pth('M-12-12H372V176C300 214 60 214-12 176Z',V('#efe8f8','#d9cbee','#bfa9df'),0,0));
+  for(const o of[-5,5]){const a=ribbon(ne,t=>1,30);for(const [s,e] of[[0,.41],[.59,1]])h+=g('nucl',pth(lineOf((t=>{const p=ne(t);return[p[0]+p[2]*o,p[1]+p[3]*o]}),s,e,14),0,'#4d3576',5.6)+pth(lineOf((t=>{const p=ne(t);return[p[0]+p[2]*o,p[1]+p[3]*o]}),s,e,14),0,'#9f83cc',3.4))}
+  h+=g('pore',[-1,1].map(s=>pth(`M${180+s*31} 203C${180+s*40} 200 ${180+s*41} 222 ${180+s*31} 224C${180+s*25} 222 ${180+s*25} 206 ${180+s*31} 203Z`,R('#d9caf5','#8f74c4','#4d3576'),'#3d2866',1.5)).join(''));
+  /* ER */
+  h+=g('er',[0,1,2].map(i=>pth(`M372 ${246+i*22}C330 ${238+i*22} 316 ${254+i*22} 296 ${250+i*22}C284 ${248+i*22} 284 ${262+i*22} 298 ${262+i*22}C322 ${264+i*22} 340 ${252+i*22} 372 ${258+i*22}Z`,D('#cfe6f3','#8fbcd6','#5e8fae'),'#3f6d8c',1.4)+[0,1,2,3].map(j=>dot(300+j*17,247+i*22+(j%2)*1.5,3,'#7a5230','#4a2f18',.6)).join('')).join(''));
+  /* DNA */
+  const L=[96,264],y=84,amp=16;const f1c=curve([[-14,y],[40,y],[L[0],y]]),f2c=curve([[L[1],y],[320,y],[374,y]]),Cc=[['#a9bdf0','#4f69b8','#263a7c'],['#a7dcd3','#3b9a8b','#155e54']];
+  let dn=twist(f1c,{amp,wl:70,w:5,c:Cc,rc:RC2,rw:3})+twist(f2c,{amp,wl:70,w:5,c:Cc,rc:RC2,rw:3});
+  const mid=(s,c)=>{const p=[];for(let i=0;i<=24;i++){const t=i/24,x=lerp(L[0],L[1],t),tw=Math.cos((x-L[0])/70*6.283+(s>0?2.5:0))*amp*-1,bu=s*34*Math.sin(Math.PI*t);p.push([x,y+lerp(tw,bu+s*4,op)])}return pth(sm(p),0,c[2],6.8)+pth(sm(p),0,c[1],5)+pth(sm(p),0,c[0],1.6)+pth(sm(p.slice(4,21)),0,'#e58a2c',2.4,'stroke-dasharray="7 4"')};
+  if(op<.05)dn+=twist(curve([[L[0],y],[180,y],[L[1],y]]),{amp,wl:70,w:5,c:[['#fbd3a0','#e58a2c','#8f4a0c'],Cc[1]],rc:RC2,rw:3});else{const rg=[...Array(15)].map((_,i)=>{const t=(i+1.5)/17,x=lerp(L[0],L[1],t),b=34*Math.sin(Math.PI*t)*op;return pth(`M${q(x)} ${q(y-b-2)}v${q(12)}`,0,RC2[i%7][0],3)+pth(`M${q(x)} ${q(y+b+2)}v${q(-12)}`,0,RC2[i%7][1],3)}).join('');dn+=rg+mid(-1,Cc[0])+mid(1,Cc[1])}
+  h+=g('dna',dn);
+  /* RNA */
+  if(tr1>.02){const n=22,P=[],A=i=>[lerp(112,248,i/n),y+18+Math.sin(i*.9)*2],B=i=>{const t=i/n;return[180+Math.sin(t*9)*8,lerp(250,140,t)]},C=i=>[lerp(26,268,i/n),318+Math.sin(i*.7)*3];const m=Math.max(1,Math.round(n*tr1));for(let i=0;i<=m;i++){const a=A(i),b=B(i),c=C(i),k=ex<.5?ex*2:(ex-.5)*2,z=k*k*(3-2*k);P.push(ex<.5?[lerp(a[0],b[0],z),lerp(a[1],b[1],z)]:[lerp(b[0],c[0],z),lerp(b[1],c[1],z)])}
+    const fr=1-.6*fo;let t='';const cu=curve(P.length>1?P:[P[0],P[0]]);for(let i=0;i<=m;i+=1){const p=cu(i/m);t+=pth(`M${q(p[0])} ${q(p[1])}l${q(p[2]*8)} ${q(p[3]*8)}`,0,[BC.A[1],'#c96aa8',BC.G[1],BC.C[1]][(i*7+3)%4],3.2)}
+    h+=g('rna',`<g opacity="${q(fr)}">${t}${pth(sm(P),0,'#7c211c',5.4)}${pth(sm(P),0,'#d8544a',3.6)}${pth(sm(P),0,'#f7b3aa',1.1)}</g>`)}
+  /* রাইবোজোম ও প্রোটিন */
+  const rx=lerp(52,232,tl),ro=smooth(v,1.8,2.1);
+  if(ro>0){const nA=Math.round(tl*13),ch=[];for(let i=0;i<nA;i++){const k=nA-1-i;ch.push(k<3?[rx-4-k*3,278-k*18]:[rx-10-(k-2)*11.5,238+(k%2?9:-6)])}
+    const G0=[[-26,-6],[-12,-20],[8,-24],[24,-12],[26,6],[12,16],[-2,4],[-14,10],[-22,22],[-4,28],[14,30],[4,-6],[-6,-12]],fin=[96,262];
+    const PP=ch.map((p,i)=>[lerp(p[0],fin[0]+G0[i][0]*1.15,fo),lerp(p[1],fin[1]+G0[i][1]*1.15,fo)]);
+    h+=g('ribo',`<g opacity="${q(ro*(1-fo))}">${pth(`M${rx-36} 316C${rx-42} 284 ${rx-16} 268 ${rx} 272C${rx+18} 266 ${rx+42} 284 ${rx+35} 316C${rx+14} 322 ${rx-14} 322 ${rx-36} 316Z`,R('#e9cfae','#b98a5c','#74502c'),'#54381c',1.8,'opacity=".95"')}${pth(`M${rx-30} 325C${rx-14} 330 ${rx+14} 330 ${rx+29} 325C${rx+34} 340 ${rx+18} 350 ${rx} 349C${rx-18} 350 ${rx-34} 340 ${rx-30} 325Z`,R('#dcb98f','#a3764a','#64431f'),'#54381c',1.8)}</g>`);
+    if(PP.length)h+=g('prot',pth(sm(PP),0,'#54381c',2.4)+PP.map((p,i)=>dot(p[0],p[1],7.4,R(...AA[i*3%5]),AA[i*3%5][2],1.1)).join(''))}
+  if(fo>.5)h+=`<g opacity="${q((fo-.5)*2)}">`+pth('M136 262H164M157 256l8 6l-8 6',0,'#0f766e',3)+pth(blob(222,262,44,36,.03,4),'#fffef8','#0f766e',2)+bloom(222,263,29,5,['#e3c6f0','#a565c4','#5b2a78'])+tx(222,346,'যেমন ফুলের রং',14,'#115e59')+'</g>';
+  const i=Math.round(v),ms=[[['nucl',40,140,'l'],['dna',122,74,'l'],['pore',212,214,'r'],['er',318,298,'r',336]],[['nucl',40,150,'l'],['dna',140,52,'l'],['rna',216,103,'r'],['pore',212,214,'r']],[['pore',146,214,'l'],['rna',96,318,'l'],['ribo',60,340,'l'],['er',318,298,'r',336]],[['prot',118,238,'l'],['rna',70,320,'l'],['er',318,298,'r',336],['ribo',252,340,'r',376]],[['prot',82,254,'l'],['rna',40,320,'l'],['er',318,298,'r',336]]][i];
+  geF.set(h,ms,rest,()=>drawGe(players.ge.at,true))}
+btns('ge-ctl','ge');stepper('ge',{max:4,ms:2600,draw:drawGe,ui:stepUI('ge-ctl','ge-cap',GET)});
 
-<div class="app">
-  <div class="head">
-    <div>
-      <h1>🧬 মেন্ডেলীয় জিনতত্ত্ব ও DNA ডাবল হেলিক্স ল্যাব</h1>
-      <p>NCTB জীববিজ্ঞান অধ্যায় ১২ · মনোহাইব্রিড ক্রস, পানেট স্কয়ার, DNA বেস পেয়ারিং ও লিঙ্গ নির্ধারণ সিমুলেটর</p>
-    </div>
-    <span class="badge">SSC BIOLOGY CH 12 INTERACTIVE LAB</span>
-  </div>
+/* DNA টেস্ট */
+let gl={},rg2=rng(61);const LN=['দাগ','ক','খ','গ'];
+function glNew(){const mk=()=>{const s=new Set();while(s.size<5)s.add(2+Math.floor(rg2()*11));return[...s].sort((a,b)=>a-b)};const S=[mk(),mk(),mk()],w=Math.floor(rg2()*3);if(S[0].join()===S[1].join()||S[1].join()===S[2].join()||S[0].join()===S[2].join())return glNew();gl={L:[S[w],...S],w,done:null};el('gl-fb').innerHTML='';players.gl.set(0);drawGlBtn();if(calm)players.gl.set(1)}
+function drawGlBtn(){el('gl-opt').innerHTML=[0,1,2].map(i=>`<button type="button" data-i="${i}" style="text-align:center" class="${gl.done!==null?(i===gl.w?'ok':i===gl.done?'no':''):''}" ${gl.done!==null?'disabled':''}>ব্যক্তি ${'কখগ'[i]}</button>`).join('')}
+function drawGl(v){if(!gl.L)return;const m=smooth(v,.02,.96),gl0=smooth(v,.86,1);let h=pth('M20 34C20 28 24 24 30 24H330C336 24 340 28 340 34V344C340 350 336 354 330 354H30C24 354 20 350 20 344Z',D('#e8f1f4','#c2d3da','#93aab4'),'#5f7a86',2)+pth('M44 46H316V332H44Z',V('#e9f0fb','#cfdcf3'),'#7f97b8',1.4)+pth('M48 50H312V60H48Z','#fff',0,0,'opacity=".5"');
+  h+=pth('M30 36H330',0,'#26407c',4)+pth('M30 342H330',0,'#a8312a',4)+dot(30,36,7,'#26407c')+dot(30,342,7,'#a8312a')+tx(30,41,'−',16,'#fff')+tx(30,347,'+',16,'#fff');
+  gl.L.forEach((B,i)=>{const x=82+i*66;h+=pth(`M${x-21} 64H${x+21}V74H${x-21}Z`,'#8ea3c4','#4f6688',1.3)+pth(`M${x-19} 66H${x+19}`,0,'#4f6688',2);
+    B.forEach((s,j)=>{const y=lerp(69,96+(s-2)*20.5,m),o=v<.02?.0:.95;h+=pth(`M${x-18} ${q(y)}Q${x} ${q(y+3.4)} ${x+18} ${q(y)}`,0,'#5b7fd0',11-j*.6,`opacity="${q(.22*o)}"`)+pth(`M${x-17} ${q(y)}Q${x} ${q(y+3.4)} ${x+17} ${q(y)}`,0,mix('#4f69b8','#1b2a5e',gl0),6-j*.4,`opacity="${o}"`)});
+    h+=tx(x,18,i?'ব্যক্তি '+LN[i]:'রক্তের দাগ',i?14:13,i?'#17312e':'#a8312a','middle',700)});
+  if(v>.02&&v<.98)h+=pth('M328 120V250M322 240l6 11l6-11',0,'#0f766e',2.6);
+  if(gl.done!==null)gl.L[0].forEach(s=>{const y=96+(s-2)*20.5;h+=pth(`M60 ${y-9}H${82+(gl.w+1)*66+22}`,0,'#d98b1c',1.2,'stroke-dasharray="4 4"')});
+  el('gl-svg').innerHTML=h;el('gl-cap').innerHTML=v<.03?'<b>শুরু:</b> কাটা DNA ওপরের খাঁজে রাখা আছে। DNA ঋণাত্মক, তাই বিদ্যুৎ দিলে ধনাত্মক (+) প্রান্তের দিকে যাবে। চালাও।':v<.97?'<b>বিদ্যুৎ চলছে:</b> ছোট খণ্ড জেলের ফাঁক দিয়ে সহজে চলে, তাই বেশি দূরে যায়।':'<b>তৈরি:</b> ওপরে বড় খণ্ড, নিচে ছোট খণ্ড। দাগের ব্যান্ড কার সঙ্গে হুবহু মেলে?'}
+scrub('gl','gl-ctl',{ms:4200,label:'ইলেকট্রোফোরেসিস',draw:drawGl});
+el('gl-new').onclick=()=>{glNew();if(!calm)players.gl.play()};
+el('gl-opt').onclick=e=>{const b=e.target.closest('button');if(!b||gl.done!==null)return;gl.done=+b.dataset.i;const ok=gl.done===gl.w;players.gl.stop();players.gl.set(1);drawGlBtn();el('gl-fb').innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?'ঠিক।':'না।'}</b> ব্যক্তি ${'কখগ'[gl.w]}-এর সব ব্যান্ড দাগের সঙ্গে একই উচ্চতায়। একটি ব্যান্ডও না মিললে দাগটি তার নয়। তবে রক্ত মেলা মানেই অপরাধ প্রমাণ নয়।</div>`};
+views('ge-seg','ge',{prot:()=>players.ge.stop(),test:()=>{if(!gl.L)glNew();else drawGl(players.gl.v)}});onShow.gene=()=>players.ge.stop();
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('mendel')">🌱 মেন্ডেলের মনোহাইব্রিড ক্রস</button>
-    <button class="tab-btn" onclick="switchTab('dna')">🔬 DNA ডাবল হেলিক্স ও ক্ষারক জোড়</button>
-    <button class="tab-btn" onclick="switchTab('sex_genetics')">👥 লিঙ্গ নির্ধারণ ও থ্যালাসেমিয়া</button>
-    <button class="tab-btn" onclick="switchTab('explainer')">📖 বৈজ্ঞানিক মূলনীতি ও চিটশিট</button>
-  </div>
+/* ================= মেন্ডেল ================= */
+function pea(x,y,H0,k=1,lite){const tall=H0>60,st=curve([[x,y],[x+4*k,y-H0*.25],[x-4*k,y-H0*.5],[x+3*k,y-H0*.75],[x,y-H0]]),n=tall?5:3;let h=pth(`M${x-14*k} ${y+1}Q${x} ${y-5*k} ${x+14*k} ${y+1}Z`,'#7a5636');
+  if(tall)h+=pth(ribbon(curve([[x+9*k,y+1],[x+9*k,y-H0-8*k]]),t=>1.5*k,2).d,H('#dcc096','#a98050','#77552e'),'#5d3f24',.7);
+  h+=pth(ribbon(st,t=>(2.2-1.1*t)*k,12).d,H(...GRN2),GRN2[2],.9);
+  const lf=(px,py,a,s)=>`<g transform="translate(${q(px)} ${q(py)}) rotate(${q(a)}) scale(${q(s*100)/100})"><path d="M0 0C-7-3-9-12 0-17C9-12 7-3 0 0Z" fill="${R(...GRN2)}" stroke="${GRN2[2]}" stroke-width="1"/><path d="M0-1V-14" stroke="#d8ebb8" stroke-width=".9"/></g>`;
+  for(let i=0;i<n;i++){const t=.16+i*(.8/n),p=st(t),d=i%2?1:-1,s=k*(tall?1:.95),ax=p[0]+d*22*s,ay=p[1]-9*s;h+=pth(`M${q(p[0])} ${q(p[1])}Q${q(p[0]+d*10*s)} ${q(p[1]-1)} ${q(ax)} ${q(ay)}`,0,GRN2[2],1.1*k)+lf(p[0]+d*9*s,p[1]-2*s,d*20,s*.86)+lf(p[0]+d*10*s,p[1]-2*s,d*150,s*.8)+lf(p[0]+d*18*s,p[1]-6*s,d*30,s*.74)+lf(p[0]+d*18*s,p[1]-5*s,d*140,s*.66)
+      +(tall&&i>1?pth(`M${q(ax)} ${q(ay)}q${q(d*5*s)} ${q(-7*s)} ${q(d*9*s)} ${q(-4*s)}q${q(d*3*s)} ${q(4*s)} ${q(-d*1*s)} ${q(4*s)}`,0,'#77ad52',.9*k):'')}
+  const fl=(px,py,s,d)=>`<g transform="translate(${q(px)} ${q(py)}) scale(${q(s*d*100)/100} ${q(s*100)/100})"><path d="M0 0C-9-2-12-12-5-15C1-17 9-13 8-6C7-2 4 0 0 0Z" fill="${R('#ffffff','#f6eef8','#cdb4d8')}" stroke="#9d7fae" stroke-width="1"/><path d="M0 0C2-6 8-8 11-4C10 1 4 3 0 0Z" fill="${R('#fff','#efe0f3','#b893c8')}" stroke="#9d7fae" stroke-width=".9"/></g>`;
+  const pod=(px,py,s,d)=>`<g transform="translate(${q(px)} ${q(py)}) scale(${q(s*d*100)/100} ${q(s*100)/100})"><path d="M0 0C6 2 9 10 8 20C7 25 4 26 2 22C-2 14-3 6 0 0Z" fill="${D('#c3df92','#7fb356','#437d35')}" stroke="#3a6d2c" stroke-width="1"/><circle cx="3.4" cy="8" r="1.8" fill="#b9d98a"/><circle cx="4.8" cy="13" r="1.8" fill="#b9d98a"/><circle cx="5" cy="18" r="1.6" fill="#b9d98a"/></g>`;
+  const a=st(tall?.9:.86),b=st(tall?.72:.6);h+=fl(a[0]+3*k,a[1],k*.95,1)+(tall?fl(st(.8)[0]-3*k,st(.8)[1],k*.85,-1)+pod(st(.55)[0]+3*k,st(.55)[1],k*.85,1):'')+pod(b[0]-2*k,b[1],k*.8,-1);return h}
+const GRN2=['#b9d98a','#77ad52','#3f7a35'];
+const seed=(x,y,r)=>dot(x,y,r,R('#f3f0b0','#c9cf62','#83903a'),'#66752a',1.1);
+const gam=(x,y,a)=>dot(x,y,17,a==='T'?R('#d9efae','#7fb356','#437d35'):R('#fde9b8','#e2b24c','#93671a'),a==='T'?'#35682d':'#7f5215',1.8)+tx(x,y+6,a,18,'#fff','middle',800).replace('<text',`<text stroke="${a==='T'?'#2c5526':'#6d4712'}" stroke-width="3" paint-order="stroke"`);
+const MX={f1:['TT','tt'],f2:['Tt','Tt'],bc:['Tt','tt']};let me='f1';
+function drawMe(){const [A,B]=MX[me];let h=tx(206,16,`জনক ২: ${B} (${B.includes('T')?'লম্বা':'খাটো'})`,14,'#115e59','middle',700)+`<g transform="translate(15 224) rotate(-90)">${tx(0,0,`জনক ১: ${A} (লম্বা)`,14,'#115e59','middle',700)}</g>`;const X=[70,212],Y=[62,228],W=138,Hh=160;const cnt={};
+  [0,1].forEach(j=>h+=gam(X[j]+W/2,38,B[j])+gam(44,Y[j]+Hh/2,A[j]));
+  [0,1].forEach(i=>[0,1].forEach(j=>{const g=[A[i],B[j]].sort().join(''),t=g.includes('T'),x=X[j],y=Y[i];cnt[g]=(cnt[g]||0)+1;h+=`<rect x="${x}" y="${y}" width="${W}" height="${Hh}" rx="12" fill="${t?V('#f1f9ec','#e1f1d8'):V('#fef8e8','#fbeecb')}" stroke="#b9d3c9" stroke-width="1.4"/>`+pth(`M${x+8} ${y+138}Q${x+W/2} ${y+131} ${x+W-8} ${y+138}V${y+142}H${x+8}Z`,'#a97b4c')+pea(x+W/2-8,y+136,t?112:40,t?.92:.92)+tx(x+12,y+24,g,19,'#17312e','start',800)+tx(x+W/2,y+155,t?'লম্বা':'খাটো',13)}));
+  el('me-svg').innerHTML=h;const T=(cnt.TT||0)+(cnt.Tt||0),t=cnt.tt||0;
+  el('me-cap').innerHTML={f1:'<b>F₁:</b> সবাই Tt, তাই সবাই লম্বা। t হারায়নি, শুধু T প্রকট বলে প্রকাশ পায়নি।',f2:'<b>F₂:</b> ফিনোটাইপ ৩ লম্বা : ১ খাটো; জিনোটাইপ ১ TT : ২ Tt : ১ tt। লুকানো t আবার প্রকাশ পেল।',bc:'<b>Tt × tt:</b> লম্বা ও খাটো সমান, ১ : ১। খাটো জনক থেকে আসে কেবল t।'}[me];
+  el('mf-svg').innerHTML='';el('mf-info').textContent='কয়টি বীজ বুনবে বেছে নাও।'}
+segs('me-seg',v=>{me=v;drawMe()});onShow.mendel=drawMe;const rm=rng(97);
+document.querySelectorAll('#tab-mendel [data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,[A,B]=MX[me];let t=0;const L=[...Array(n)].map(()=>{const g=A[rm()<.5?0:1]+B[rm()<.5?0:1],k=g.includes('T');if(!k)t++;return k});
+  let h='<defs>'+`<symbol id="pT" overflow="visible">${pea(0,0,112,1)}</symbol><symbol id="pS" overflow="visible">${pea(0,0,40,1)}</symbol></defs>`;
+  if(n<=40){const c=n===4?4:20,r=n/c,sc=n===4?1:.42;for(let i=0;i<n;i++){const x=n===4?48+i*88:14+(i%c)*17.4,y=n===4?138:66+Math.floor(i/c)*72;h+=`<use href="#${L[i]?'pT':'pS'}" transform="translate(${q(x)} ${y}) scale(${sc})"/>`}}
+  else{const w=t/n*320;h+=`<use href="#pT" transform="translate(70 92) scale(.72)"/><use href="#pS" transform="translate(290 92) scale(.72)"/>`+pth(`M20 104H${q(340-w)}V130H20Z`,H('#a5cb78','#5f9e4a'),'#3f7a35',1.2)+pth(`M${q(340-w)} 104H340V130H${q(340-w)}Z`,H('#f0cf86','#d9a13a'),'#8d5c14',1.2)}
+  el('mf-svg').innerHTML=h;el('mf-info').innerHTML=`<b>লম্বা ${bn(n-t)}, খাটো ${bn(t)}।</b> `+(t&&t<n?`অনুপাত প্রায় ${bn(f1((n-t)/t))} : ১। `:'')+(me==='f1'?'এ ক্ষেত্রে খাটো গাছ হওয়া সম্ভব নয়।':n===4?'অল্প বীজে ফল প্রায়ই তাত্ত্বিক অনুপাত থেকে সরে যায়।':'বীজ যত বেশি, ফল তত তাত্ত্বিক অনুপাতের কাছাকাছি।')});
+predict('me-pred','একটি লম্বা মটর গাছের সঙ্গে খাটো গাছের সংকরায়ণে কিছু বংশধর খাটো হলো। লম্বা জনকটির জিনোটাইপ কী?',['TT','Tt','tt'],1,'খাটো (tt) বংশধর দুই জনকের কাছ থেকে একটি করে t পেয়েছে। তাই লম্বা জনকেও একটি t আছে, অর্থাৎ Tt। তৃতীয় ছকে মিলিয়ে দেখো।');
 
-  <!-- TAB 1: MENDEL MONOHYBRID CROSS -->
-  <div id="panel-mendel" class="panel active">
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <h3>⚙️ প্যারেন্টাল জিনোটাইপ নির্ধারণ</h3>
-          <label>পিতা (Parent 1) মটর উদ্ভিদের জিনোটাইপ:</label>
-          <select id="p1-select" onchange="runMendelCross()">
-            <option value="TT">বিশুদ্ধ লম্বা (TT) - প্রকট হোমোজাইগাস</option>
-            <option value="Tt" selected>সংকর লম্বা (Tt) - হেটারোজাইগাস (F1)</option>
-            <option value="tt">বিশুদ্ধ খাটো (tt) - প্রচ্ছন্ন হোমোজাইগাস</option>
-          </select>
+/* ================= লিঙ্গ নির্ধারণ ================= */
+const Xc=(x,y,k=1,c=CR,o={})=>chromo(x,y,17*k,25*k,4.6*k,c,{sp:.7,...o}),Yc=(x,y,k=1)=>chromo(x,y,6*k,13*k,4.4*k,CB,{sp:.7});
+let sxS=null,sn=[0,0];const rsx=rng(151);
+function drawSx(k=0,w=null){const ov=[242,176],P=[[62,96],[62,250]];let h='';const r=rng(9);r();
+  for(let i=0;i<26;i++){const a=i/26*6.283;h+=tr(ov[0]+Math.cos(a)*92,ov[1]+Math.sin(a)*92,.82,pth('M-12-7C-4-10 8-8 13-3C15 1 13 5 8 7C0 10-9 8-13 4C-15 0-15-4-12-7Z',R('#fbe3ef','#e5b3cf','#ad6f94'),'#8d4f75',1.1)+dot(0,0,2.8,'#8d4f75'),a*57.3)}
+  h+=dot(ov[0],ov[1],82,R('#fffaf0','#f6e4c4','#dfbf8a'),'#b98f4c',2)+pth(blob(ov[0],ov[1],72,72,.012,3,14),R('#fff3e2','#fbd9b4','#e2a271'),'#a7622f',1.8)+dot(ov[0],ov[1],42,R('#f3ecfb','#d5c3ec','#a98fd0'),'#7a5aa6',1.6);
+  const z=w!==null&&k>=1,cr=smooth(k,.75,1);h+=Xc(ov[0]-14*cr,ov[1]-4,1.15);
+  const SP=(i,p,a,s)=>`<g transform="translate(${q(p[0])} ${q(p[1])}) rotate(${q(a)})">${pth(`M-24 0C-40 ${8+s} -54 ${-8-s} -70 0S-96 ${6+s} -108 0`,0,'#46689c',4)}${pth(`M-24 0C-40 ${8+s} -54 ${-8-s} -70 0S-96 ${6+s} -108 0`,0,'#8fb0dc',2)}${pth('M-30-5L-20-7V7L-30 5Z','#e3b23c','#8a6414',1.2)}${pth('M-22-17C-2-26 24-15 29 0C24 15-2 26-22 17C-27 8-27-8-22-17Z',R('#f1f6fd','#a9c3e6','#5b7db0'),'#2f4b78',1.8)}</g>`+(i?Yc(p[0]+1,p[1]-3,.88):Xc(p[0]+1,p[1]-3,.74,['#c9d3f4','#6d85cc','#33478c']));
+  [0,1].forEach(i=>{const me2=w===i,t=me2?k:0,p=me2?[lerp(P[i][0]+22,ov[0]-46,smooth(t,0,.75)),lerp(P[i][1],ov[1],smooth(t,0,.75))]:[P[i][0]+22,P[i][1]];if(me2&&t>=.75){h+=(i?Yc:((x,y,s)=>Xc(x,y,s,['#c9d3f4','#6d85cc','#33478c'])))(lerp(ov[0]-46,ov[0]+15,cr),ov[1]-4,i?1.15:1.15)}else h+=`<g opacity="${w!==null&&!me2?.35:1}">${SP(i,p,me2?lerp(0,i?-20:20,Math.sin(Math.PI*Math.min(1,t))):0,Math.sin(t*40)*5)}</g>`});
+  const halo=t=>t.replace('<text','<text stroke="#fff" stroke-width="4" paint-order="stroke"');
+  h+=halo(tx(70,58,'X শুক্রাণু',14,'#115e59'))+halo(tx(70,212,'Y শুক্রাণু',14,'#115e59'))+halo(tx(ov[0],58,z?'জাইগোট':'ডিম্বাণু (সব সময় X)',14,'#115e59'));
+  if(z)h+=`<rect x="152" y="284" width="180" height="36" rx="18" fill="#0f766e"/>`+tx(242,308,w?'XY: পুত্রসন্তান':'XX: কন্যাসন্তান',16,'#fff','middle',700);el('sx-svg').innerHTML=h}
+const sxU=()=>{const n=sn[0]+sn[1];el('sx-n').textContent=bn(n);el('sx-g').textContent=bn(sn[0])+(n?` (${bn(Math.round(sn[0]/n*100))}%)`:'');el('sx-b').textContent=bn(sn[1])+(n?` (${bn(Math.round(sn[1]/n*100))}%)`:'')};
+let sxB=false;el('sx-go').onclick=()=>{if(sxB)return;sxB=true;const w=rsx()<.5?0:1;el('sx-cap').innerHTML='শুক্রাণু ডিম্বাণুর দিকে যাচ্ছে।';tween(2200,k=>drawSx(k,w),()=>{sxB=false;sn[w]++;sxU();el('sx-cap').innerHTML=w?'<b>Y শুক্রাণু মিলেছে:</b> X + Y = XY, সন্তান পুত্র।':'<b>X শুক্রাণু মিলেছে:</b> X + X = XX, সন্তান কন্যা।'})};
+el('sx-100').onclick=()=>{for(let i=0;i<100;i++)sn[rsx()<.5?0:1]++;sxU();el('sx-cap').innerHTML='প্রতিবার সম্ভাবনা ৫০%। আগের ফল পরের ফলকে প্রভাবিত করে না।'};
+predict('sx-pred','এক দম্পতির পরপর তিনটি কন্যা। চতুর্থ সন্তান পুত্র হওয়ার সম্ভাবনা কত?',['১০০%','৭৫%','৫০%','২৫%'],2,'প্রতিটি নিষেক স্বাধীন ঘটনা। মা সব সময় X দেন; বাবার X বা Y শুক্রাণু মেলার সম্ভাবনা প্রতিবার সমান। তাই সন্তানের লিঙ্গের জন্য মাকে দায়ী করা ভুল।');
+/* ক্যারিওটাইপ */
+let kaM=false;const KL=[[30,33],[31,32],[25,27],[14,34],[14,33],[18,28],[18,25],[15,26],[14,25],[13,24],[17,22],[11,25],[4,27],[4,26],[4,25],[11,14],[8,17],[5,17],[9,11],[9,10],[3,11],[3,11]];
+function drawKa(){let h='';const pal=[CR,CT,CO,CB,['#d8c0ee','#8d66ba','#523478'],['#b7dca0','#5f9e4a','#2f6427']];const rows=[[0,1,2,3,4],[5,6,7,8,9,10],[11,12,13,14,15,16],[17,18,19,20,21,22]],yy=[62,160,246,330];
+  rows.forEach((R0,ri)=>{R0.forEach((n,i)=>{const w=344/R0.length,x=8+w*(i+.5),y=yy[ri];if(n<22){const [a,b]=KL[n],k=.92;[-1,1].forEach(s=>h+=chromo(x+s*10.5,y,a*k,b*k,3.9,pal[n%6],{sp:.28,step:4,r:s*1.5}))}else{h+=`<rect x="${x-w/2+1}" y="${y-38}" width="${w-2}" height="88" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.4"/>`+chromo(x-11,y,17,25,3.9,CR,{sp:.28,step:4})+(kaM?chromo(x+11,y,7,14,3.9,CB,{sp:.28,step:4}):chromo(x+11,y,17,25,3.9,CR,{sp:.28,step:4}))}
+      h+=tx(x,y+(ri?44:52),n<22?bn(n+1):(kaM?'XY':'XX'),13,n<22?'#4b635f':'#115e59','middle',700)})});el('ka-svg').innerHTML=h;
+  el('ka-s').textContent=kaM?'নারীর ক্রোমোজোম দেখাও':'পুরুষের ক্রোমোজোম দেখাও';el('ka-cap').innerHTML=`<b>${kaM?'পুরুষ: ৪৪ + XY':'নারী: ৪৪ + XX'}।</b> ১–২২ নম্বর জোড়া অটোজোম, দুজনেরই একই রকম। শুধু শেষ জোড়া, অর্থাৎ সেক্স ক্রোমোজোম আলাদা।`+(kaM?' Y ক্রোমোজোম X-এর চেয়ে অনেক ছোট।':'')}
+el('ka-s').onclick=()=>{kaM=!kaM;drawKa()};
+views('sx-seg','sx',{fert:()=>drawSx(),kary:drawKa});onShow.sex=()=>{sxB=false;drawSx();drawKa();el('sx-cap').innerHTML='বাবার শুক্রাণু দুই রকম: X-বাহী ও Y-বাহী। মায়ের ডিম্বাণুতে সব সময় X। বোতামে চাপ দিয়ে দেখো কে আগে মেলে।'};
+/* ================= বংশগত রোগ ================= */
+let cm=1,cf=0;const face=(x,y,k,girl,bad)=>tr(x,y,k,(girl?pth('M0-25C-22-25-25-6-24 12C-23 20-20 24-15 24L15 24C20 24 23 20 24 12C25-6 22-25 0-25Z',R('#6b5648','#40302a','#241a16'),'#1d1410',1.4):'')+pth('M0-20C-15-20-18-8-17 2C-16 14-7 21 0 21C7 21 16 14 17 2C18-8 15-20 0-20Z',R('#fdeee3','#f0cdb3','#cf9b7b'),'#a8765a',1.4)+pth(girl?'M-18 1C-18-20-6-24 0-24C8-24 18-20 18 1C14-6 8-11 2-13C-5-10-13-6-18 1Z':'M-18-2C-20-20-8-25 0-25C9-25 20-20 18-2C16-9 12-12 5-14C-4-13-14-11-18-2Z',R('#6b5648','#40302a','#241a16'),'#1d1410',1.2)+pth('M-10 1Q-6.5-3-3 1Q-6.5 4-10 1ZM3 1Q6.5-3 10 1Q6.5 4 3 1Z','#fff','#7a5340',.9)+(bad?dot(-6.5,.6,2,'#8a8a55')+dot(6.5,.6,2,'#8a8a55'):dot(-6.5,.6,2,'#3f2a1a')+dot(6.5,.6,2,'#3f2a1a'))+pth('M-5 12Q0 15 5 12',0,'#9c4a3a',1.4));
+const Xg=(x,y,bad,k=.9)=>chromo(x,y,17*k,25*k,4.8*k,CR,{sp:.6,mark:bad?.78:null});
+const pGrid=(cells,top,left,tt,lt)=>{let h=tx(212,16,tt,14,'#115e59','middle',700)+`<g transform="translate(15 212) rotate(-90)">${tx(0,0,lt,14,'#115e59','middle',700)}</g>`;const X=[76,216],Y=[78,226],W=136,Hh=142;[0,1].forEach(j=>h+=top(j,X[j]+W/2,48)+left(j,46,Y[j]+Hh/2));[0,1].forEach(i=>[0,1].forEach(j=>{const c=cells(i,j);h+=`<rect x="${X[j]}" y="${Y[i]}" width="${W}" height="${Hh}" rx="12" fill="${c.bg}" stroke="${c.st}" stroke-width="${c.st==='#cfe3df'?1.2:2}"/>`+c.art(X[j],Y[i],W,Hh)}));return h};
+const sup=s=>s.replace(/X'/g,'X′');
+function drawCb(){const M=[[0,0],[0,1],[1,1]][cm],Fb=!!cf,n={};const G=pGrid((i,j)=>{const mb=!!M[i],girl=j===0,fb=girl&&Fb,ill=girl?mb&&fb:mb,car=girl&&(mb!==fb);const nm=(girl?'কন্যা':'পুত্র')+': '+(ill?'বর্ণান্ধ':car?'বাহক':'স্বাভাবিক');n[nm]=(n[nm]||0)+1;
+      return{bg:ill?'#fdeaea':car?'#fff7e2':'#f3faf8',st:ill?'#b91c1c':car?'#d98b1c':'#cfe3df',art:(x,y,w,h)=>face(x+38,y+58,1.12,girl,ill)+Xg(x+86,y+56,mb)+(girl?Xg(x+114,y+56,fb):Yc(x+114,y+56,1))+tx(x+100,y+102,girl?'X'+(mb?'′':'')+'X'+(fb?'′':''):'X'+(mb?'′':'')+'Y',15,'#17312e','middle',700)+tx(x+w/2,y+130,nm,14,ill?'#991b1b':car?'#92400e':'#115e59','middle',700)}},
+    (j,x,y)=>j===0?Xg(x-4,y,Fb,.86)+tx(x+22,y+5,Fb?'X′':'X',15):Yc(x-4,y,1)+tx(x+22,y+5,'Y',15),(i,x,y)=>Xg(x,y-6,!!M[i],.86)+tx(x,y+32,M[i]?'X′':'X',15),'বাবার শুক্রাণু'+(Fb?' (বর্ণান্ধ)':' (স্বাভাবিক)'),'মায়ের ডিম্বাণু');
+  el('cb-svg').innerHTML=G;el('cb-cap').innerHTML='<b>হলুদ দাগ মানে ত্রুটিপূর্ণ জিন (X′)।</b> '+(cm===0&&!cf?'কারও ত্রুটি নেই, তাই সব সন্তান স্বাভাবিক।':cm===1&&!cf?'পুত্রদের অর্ধেক বর্ণান্ধ, কন্যাদের অর্ধেক বাহক হওয়ার সম্ভাবনা।':cm===1?'চার ধরনের সন্তানের সম্ভাবনা সমান: ১ : ১ : ১ : ১।':cm===0?'সব কন্যা বাহক, কিন্তু কোনো পুত্র বর্ণান্ধ নয়। পুত্র বাবার কাছ থেকে পায় Y।':cf?'সব সন্তানই বর্ণান্ধ।':'সব পুত্র বর্ণান্ধ, সব কন্যা বাহক।')}
+segs('cb-m',v=>{cm=+v;drawCb()});segs('cb-f',v=>{cf=+v;drawCb()});
+predict('cb-pred','বাবা বর্ণান্ধ, মা সম্পূর্ণ স্বাভাবিক (XX)। তাদের পুত্রের বর্ণান্ধ হওয়ার সম্ভাবনা কত?',['০%','২৫%','৫০%','১০০%'],0,'পুত্র বাবার কাছ থেকে Y পায়, X′ পায় না। মায়ের দুটি X-ই স্বাভাবিক। তবে সব কন্যা বাহক হবে। ওপরে বেছে দেখো।');
+/* রঙের ছক: দুটি অঙ্ক রেখা থেকে */
+let isB=false;const segD=(p,a,b)=>{const l=(b[0]-a[0])**2+(b[1]-a[1])**2,t=clamp(((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/l);return Math.hypot(p[0]-a[0]-t*(b[0]-a[0]),p[1]-a[1]-t*(b[1]-a[1]))};
+const isD=(()=>{const r=rng(1234);r();const P=[],L=[[[96,112],[164,112]],[[164,112],[122,228]],[[226,108],[186,186]],[[186,186],[262,186]],[[238,146],[238,232]]];for(let k=0;k<9000&&P.length<620;k++){const a=r()*6.283,d=Math.sqrt(r())*146,p=[180+Math.cos(a)*d,170+Math.sin(a)*d],R0=[8,6.4,5,3.8][Math.min(3,Math.floor(k/900))]*(.9+r()*.2);if(Math.hypot(p[0]-180,p[1]-170)+R0>150)continue;if(P.some(o=>Math.hypot(o[0]-p[0],o[1]-p[1])<o[2]+R0+.7))continue;P.push([p[0],p[1],R0,Math.min(...L.map(s=>segD(p,s[0],s[1])))<13.5,Math.floor(r()*4)])}return P})();
+function drawIs(){const A=['#e0703a','#d9552f','#ea8f4e','#c94a2c'],B=['#7fa650','#96b45e','#6a9448','#a9bf6c'],C=['#a9995a','#9a8a4c','#bbab6c','#8d7f45'];el('is-svg').innerHTML=dot(180,170,160,R('#fffdf6','#f5efdf','#dcd2b8'),'#b9ab86',1.6)+isD.map(p=>dot(p[0],p[1],p[2],isB?C[p[4]]:(p[3]?A:B)[p[4]])).join('');
+  el('is-t').textContent=isB?'স্বাভাবিক চোখে দেখাও':'লাল-সবুজ বর্ণান্ধের চোখে দেখাও';el('is-cap').innerHTML=isB?'<b>লাল-সবুজের পার্থক্য হারিয়ে গেলে</b> সংখ্যাটি পটভূমিতে মিশে যায়।':'<b>স্বাভাবিক দৃষ্টিতে:</b> লাল-কমলা বিন্দুতে 74 সংখ্যাটি দেখা যায়। লাল ও সবুজ চেনার রঞ্জক না থাকলে এটি পড়া কঠিন।'}
+el('is-t').onclick=()=>{isB=!isB;drawIs()};
+/* থ্যালাসেমিয়া */
+let tm=1,tf=1;const AL=[['R','R'],['R','r'],['r','r']];
+const smear=(x,y,r,t,sd)=>{const id='sm'+(++uid),q0=rng(sd*71+5);q0();let c='';const n=t===2?9:t===1?12:13;for(let i=0;i<n;i++){const a=i*2.399,d=Math.sqrt((i+.4)/n)*(r-8),cx=x+Math.cos(a)*d,cy=y+Math.sin(a)*d,k=t===2?5.4+q0()*4:t===1?7+q0()*1.4:8.2;
+    if(t===2&&i%4===1)c+=pth(`M${q(cx-6)} ${q(cy-6)}C${q(cx+1)} ${q(cy-6)} ${q(cx+7)} ${q(cy)} ${q(cx+7)} ${q(cy+7)}C${q(cx+2)} ${q(cy+4)} ${q(cx-4)} ${q(cy+1)} ${q(cx-6)} ${q(cy-6)}Z`,'#e2a59b','#b06a60',1);else c+=pth(blob(cx,cy,k,k*(t===2?.86:.96),t===2?.16:.03,i+sd,9),t===2?R('#f6d9d3','#e8b1a8','#c98278'):R('#ef8a7e','#d4483c','#a32a21'),t===2?'#b06a60':'#8c2019',.9)+dot(cx,cy,k*(t===2?.62:.38),t===2?'#fbeae6':'#f0a197',0,0,'opacity=".85"')+(t===2&&i%3===0?dot(cx,cy,k*.24,'#d98f85'):'')}
+  return `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>`+dot(x,y,r,'#fff6ee','#8fa8a4',2)+`<g clip-path="url(#${id})">${c}</g>`};
+const alB=(x,y,a)=>dot(x,y,16,a==='R'?R('#f6a89d','#c8372d','#7c1c15'):R('#eef0f4','#b7bfcc','#7a8596'),a==='R'?'#6d1712':'#5b6678',1.6)+tx(x,y+6,a,17,'#fff','middle',800).replace('<text',`<text stroke="${a==='R'?'#6d1712':'#4b5566'}" stroke-width="3" paint-order="stroke"`);
+function drawTh(){const M=AL[tm],Fz=AL[tf],c=[0,0,0];el('th-svg').innerHTML=pGrid((i,j)=>{const k=(M[i]==='r')+(Fz[j]==='r');c[k]++;return{bg:['#f3faf8','#fff7e2','#fdeaea'][k],st:['#cfe3df','#d98b1c','#b91c1c'][k],art:(x,y,w,h)=>smear(x+50,y+58,41,k,i*2+j+1)+tx(x+113,y+64,['RR','Rr','rr'][k],20,'#17312e','middle',800)+tx(x+w/2,y+130,['সুস্থ','সুস্থ, তবে বাহক','থ্যালাসেমিয়া'][k],14,['#115e59','#92400e','#991b1b'][k],'middle',700)}},(j,x,y)=>alB(x,y-2,Fz[j]),(i,x,y)=>alB(x,y,M[i]),'বাবার জনন কোষ ('+Fz.join('')+')','মায়ের জনন কোষ ('+M.join('')+')');
+  el('th-cap').innerHTML=`<b>সম্ভাবনা:</b> রোগী ${bn(c[2]*25)}%, বাহক ${bn(c[1]*25)}%, সম্পূর্ণ সুস্থ ${bn(c[0]*25)}%। `+(c[2]?'রোগীর লোহিত রক্তকোষ ছোট, ফ্যাকাশে ও দ্রুত ভাঙে।':'রোগী হতে হলে দুই জনকের কাছ থেকেই r পেতে হয়।')}
+segs('th-m',v=>{tm=+v;drawTh()});segs('th-f',v=>{tf=+v;drawTh()});
+predict('th-pred','দুজন বাহক (Rr) বিয়ে করলেন। প্রতিটি সন্তানের থ্যালাসেমিয়া হওয়ার সম্ভাবনা কত?',['০%','২৫%','৫০%','৭৫%'],1,'Rr × Rr থেকে RR : Rr : rr = ১ : ২ : ১। তাই ২৫% রোগী, ৫০% বাহক। বিয়ের আগে রক্ত পরীক্ষা করলে ঝুঁকি জানা যায়।');
+views('di-seg','di',{cb:drawCb,plate:drawIs,thal:drawTh});onShow.disorder=()=>{drawCb();drawIs();drawTh()};
 
-          <label>মাতা (Parent 2) মটর উদ্ভিদের জিনোটাইপ:</label>
-          <select id="p2-select" onchange="runMendelCross()">
-            <option value="TT">বিশুদ্ধ লম্বা (TT) - প্রকট হোমোজাইগাস</option>
-            <option value="Tt" selected>সংকর লম্বা (Tt) - হেটারোজাইগাস (F1)</option>
-            <option value="tt">বিশুদ্ধ খাটো (tt) - প্রচ্ছন্ন হোমোজাইগাস</option>
-          </select>
+/* ================= অভিব্যক্তি ================= */
+const bugC={b:['#b98a5c','#80552f','#47290f'],g:['#a9d670','#5fa53c','#2c6120']};
+const bug=c=>{const C=bugC[c];return pth('M-8-6L-17-12L-20-9M-10 1L-20 1L-23 5M-8 8L-16 14L-17 19M8-6L17-12L20-9M10 1L20 1L23 5M8 8L16 14L17 19M-3-16Q-6-23-11-24M3-16Q6-23 11-24',0,'#2a190c',1.8)+pth('M-6-11C-7-19 7-19 6-11Z','#3b2614','#1d1107',1.2)+pth('M-9-6C-9-13 9-13 9-6L9-3H-9Z',R(C[0],C[1],C[2]),C[2],1.3)+pth('M0-4C-9-5-13 1-12 9C-11 17-5 21 0 21C5 21 11 17 12 9C13 1 9-5 0-4Z',R(...C),C[2],1.5)+pth('M0-4V21M-6-2C-9 4-9 12-5 18M6-2C9 4 9 12 5 18',0,C[2],1)+pth('M-8 1C-10 6-9 10-8 13',0,'#fff',2,'opacity=".45"')};
+let ev={},evT=()=>{},evBusy=false;const rv=rng(311);
+function evNew(){evT();evBusy=false;const p=['g','g','g','g','g','g','g','g','b','b','b','b'].sort(()=>rv()-.5);ev={env:ev.env||'b',pop:place(p),hist:[33],gen:0};drawEv();drawEg();el('ev-cap').innerHTML='<b>শুরু:</b> ১২টি পোকা, ৮টি সবুজ ও ৪টি বাদামি। কোন পোকা পাখির চোখে বেশি পড়বে, আগে ভাবো।'}
+function place(cs){return cs.map((c,i)=>({c,x:50+(i%4)*86+(rv()-.5)*34+(Math.floor(i/4)%2)*8,y:80+Math.floor(i/4)*92+(rv()-.5)*28,a:(rv()-.5)*220,k:1}))}
+const evBg=e=>e==='b'?`<rect width="360" height="330" fill="${D('#a9825a','#8a6340','#6b4829')}"/>`+[...Array(15)].map((_,i)=>{const x=i*26-6,w=i%3*2;return pth(`M${x} -5C${x+10} 60 ${x-9} 110 ${x+6} 170S${x-6} 260 ${x+8} 335`,0,i%2?'#5a3a1e':'#4b2f17',2.2+w*.7,'opacity=".6"')+pth(`M${x+5} -5C${x+15} 60 ${x-4} 110 ${x+11} 170S${x-1} 260 ${x+13} 335`,0,'#c79f74',1.3,'opacity=".55"')+(i%4===1?pth(`M${x+10} ${60+i*13}C${x+18} ${52+i*13} ${x+26} ${64+i*13} ${x+20} ${78+i*13}C${x+14} ${84+i*13} ${x+6} ${74+i*13} ${x+10} ${60+i*13}Z`,'#5f3f22','#472c14',1.2,'opacity=".7"'):'')}).join('')
+  :`<rect width="360" height="330" fill="#3f7a35"/>`+[[-20,120,130,20,62],[120,-30,330,60,60],[-30,250,150,170,64],[380,130,190,160,66],[60,350,240,250,60],[390,330,240,300,54],[200,120,60,90,44],[400,230,250,210,50]].map((a,i)=>leaf([[a[0],a[1]],[(a[0]+a[2])/2,(a[1]+a[3])/2-14],[a[2],a[3]]],a[4],['#8cc25c','#5f9e42','#3f7a30'],7)).join('');
+function drawEv(t=0,targets=[]){let h=evBg(ev.env)+ev.pop.map((b,i)=>b.k>0?`<g transform="translate(${q(b.x)} ${q(b.y)}) rotate(${q(b.a)}) scale(${q(b.k*105)/100})"><path d="M-10 4C-12 24 14 25 13 6Z" fill="#000" opacity=".18"/>${bug(b.c)}</g>`:'').join('');
+  if(targets.length&&t<1){const n=targets.length,s=Math.min(n-1e-6,t*n),i=Math.floor(s),f=s-i,A=i?targets[i-1]:{x:-80,y:-40},B=targets[i],out=i===n-1&&f>.62;let p,dr=1;if(!out){const k=smooth(f,0,.62);p=[lerp(A.x,B.x,k),lerp(A.y,B.y,k)-Math.sin(Math.PI*k)*36];dr=B.x>=A.x?1:-1}else{const k=smooth(f,.62,1);p=[lerp(B.x,430,k),lerp(B.y,-70,k)]}
+    h+=`<g>${myna(p[0]-46*dr,p[1]-2+22,.95,Math.sin(t*n*22)*.8+.4,dr,false)}</g>`}
+  el('ev-svg').innerHTML=h}
+function evStep(){if(evBusy)return;evBusy=true;const vis=ev.env==='b'?'g':'b',L=ev.pop.map((b,i)=>({i,x:b.x,y:b.y,w:(b.c===vis?5:1)*(.35+rv())})).sort((a,b)=>b.w-a.w).slice(0,4),order=L.sort((a,b)=>a.y-b.y),ate=order.map(o=>ev.pop[o.i].c);
+  el('ev-cap').innerHTML='পাখি শিকার করছে। যে পোকা পরিবেশের সঙ্গে মিশে নেই, সেটিই আগে চোখে পড়ে।';
+  evT=tween(calm?1:4200,k=>{const s=k*order.length;order.forEach((o,j)=>{if(s>j+.62||k===1)ev.pop[o.i].k=0});drawEv(k,order)},()=>{const sv=ev.pop.filter(b=>b.k>0),kids=[...sv.map(b=>b.c)];while(kids.length<12)kids.push(sv[Math.floor(rv()*sv.length)].c);const nb=kids.filter(c=>c==='b').length,ae=ate.filter(c=>c===vis).length;
+    ev.gen++;ev.hist.push(Math.round(nb/12*100));ev.pop=place(kids.sort(()=>rv()-.5));drawEv();drawEg();evBusy=false;
+    el('ev-cap').innerHTML=`<b>প্রজন্ম ${bn(ev.gen)}:</b> পাখি খেল ${bn(ae)}টি ${vis==='g'?'সবুজ':'বাদামি'} ও ${bn(4-ae)}টি ${vis==='g'?'বাদামি':'সবুজ'} পোকা। বেঁচে থাকা পোকারা বংশ বাড়াল। এখন ${bn(nb)}টি বাদামি, ${bn(12-nb)}টি সবুজ।`+(nb%12?'':' একটি রং পুরো হারিয়ে গেছে; নতুন মিউটেশন বা বাইরে থেকে পোকা না এলে সেটি ফিরবে না।')})}
+function drawEg(){const n=Math.max(6,ev.hist.length-1),X=i=>48+i*(290/n),Yg=p=>134-p*1.12;let h=[0,50,100].map(p=>pth(`M48 ${Yg(p)}H344`,0,'#d5e5e1',1)+tx(42,Yg(p)+5,bn(p)+'%',13,'#4b635f','end',500)).join('');h+=pth('M'+ev.hist.map((p,i)=>q(X(i))+' '+q(Yg(p))).join('L'),0,'#80552f',3)+ev.hist.map((p,i)=>dot(X(i),Yg(p),5,'#80552f','#fff',1.6)).join('');for(let i=0;i<=n;i+=n>10?Math.ceil(n/6):1)h+=tx(X(i),154,bn(i),13,'#4b635f','middle',500);h+=tx(196,168,'প্রজন্ম',12,'#4b635f');el('eg-svg').innerHTML=h}
+el('ev-go').onclick=evStep;el('ev-re').onclick=evNew;segs('ev-env',v=>{ev.env=v;if(!evBusy){drawEv()}el('ev-cap').innerHTML=v==='b'?'<b>পরিবেশ বদলাল:</b> বাদামি বাকলে সবুজ পোকা সহজে চোখে পড়ে।':'<b>পরিবেশ বদলাল:</b> সবুজ পাতায় বাদামি পোকা সহজে চোখে পড়ে। কয়েক প্রজন্ম এগিয়ে লেখচিত্রটি দেখো।'});
+predict('ev-pred','বাদামি পোকার সংখ্যা বাড়ল কেন?',['সবুজ পোকারা রং বদলে বাদামি হয়েছে','বাদামি পোকা বেশি বেঁচে বেশি বংশধর রেখেছে','পাখি সবুজ পোকা অপছন্দ করে'],1,'কোনো একক পোকা রং বদলায়নি। বৈচিত্র্য আগে থেকেই ছিল। পরিবেশে উপযোগী পোকা বেশি টিকেছে এবং বংশগত রংটি পরের প্রজন্মে গেছে। এটিই প্রাকৃতিক নির্বাচন।');
+/* সমসংস্থ অঙ্গ */
+const BO={hu:['#f7cfae','#d98a55','#8a4c22'],ra:['#fbe7a2','#dcb23a','#8a6a10'],ul:['#d9f0c4','#8dbb62','#4b7a2c'],ca:['#e3cdf2','#a07ac6','#5a3a80'],di:['#cfe0f5','#7ba1d4','#3b5f93']};
+let liF='',liD=()=>{};const liN={hu:['ঊর্ধ্ববাহুর অস্থি','হিউমেরাস: সব প্রাণীতেই কাঁধের কাছে একটি হাড়।'],ra:['রেডিয়াস','নিম্নবাহুর দুটি হাড়ের একটি।'],ul:['আলনা','নিম্নবাহুর অন্য হাড়। ঘোড়া ও বাদুড়ে এটি ছোট ও রেডিয়াসের সঙ্গে যুক্ত।'],ca:['কবজির অস্থি','কারপাল: ছোট ছোট কয়েকটি হাড়।'],di:['করতল ও আঙুলের অস্থি','বাদুড়ে লম্বা হয়ে ডানা মেলে ধরে; ঘোড়ায় একটি আঙুলই প্রধান।']};
+const bone=(k,a,b,w)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),f=curve([a,[(a[0]+b[0])/2+(b[1]-a[1])*.02,(a[1]+b[1])/2-(b[0]-a[0])*.02],b]),W=t=>{const e=Math.min(t,1-t)*L/w,c=e<.9?Math.sqrt(Math.max(.05,1-(1-e/.9)**2)):1;return w*c*(.56+.44*Math.pow(Math.abs(2*t-1),2.4))};const C=BO[k];return pth(ribbon(f,W,14).d,R(...C),C[2],1.1)+pth(lineOf(curve([[a[0]-w*.18,a[1]],[b[0]-w*.18,b[1]]]),.2,.8,4),0,'#fff',Math.max(.7,w*.2),'opacity=".5"')};
+const carp=(P,r)=>P.map((p,i)=>pth(blob(p[0],p[1],r,r*.86,.1,i+3,8),R(...BO.ca),BO.ca[2],1)).join('');
+const chain=(P,w)=>P.slice(1).map((p,i)=>bone('di',P[i],p,w*(1-i*.14))).join('');
+const SKo=['#fbf3ea','#ecdccb','#cdb59e'],SKs='#b39a80';
+function drawLi(){const G=(k,s)=>`<g data-b="${k}" style="cursor:pointer" opacity="${liF&&liF!==k?.16:1}">${s}</g>`;let h='';
+  const sk=(d,c=SKo,s=SKs)=>pth(d,R(...c),s,1.4);
+  /* মানুষ */h+=sk('M18 34C14 60 22 100 22 130C18 150 18 184 24 204C16 220 14 240 20 262C24 278 28 306 34 308C38 308 38 298 38 288C42 304 46 316 49 314C53 312 51 300 50 290C55 302 60 306 62 302C64 296 60 280 58 268C64 272 70 280 73 276C76 270 66 254 58 240C54 226 50 214 50 204C58 180 58 150 52 130C56 100 60 60 52 34C44 24 26 24 18 34Z');
+  h+=G('hu',bone('hu',[35,40],[37,124],7.5))+G('ul',bone('ul',[31,126],[31,202],4.6))+G('ra',bone('ra',[43,130],[43,204],5))+G('ca',carp([[29,212],[37,210],[45,213],[31,220],[39,219],[46,222]],4.3))+G('di',chain([[29,228],[26,250],[28,264],[31,276]],3)+chain([[34,228],[33,254],[35,272],[36,286],[37,298]],3)+chain([[39,228],[41,256],[44,274],[46,290],[48,304]],3)+chain([[44,228],[48,252],[52,270],[56,284],[59,295]],3)+chain([[49,227],[58,244],[65,258],[71,270]],3.2));
+  /* বাদুড় */const bw='M86 40C90 34 100 34 103 42L106 94L138 152L146 156C160 170 172 186 178 206C182 246 180 288 175 324C168 306 158 298 147 312C142 290 130 282 118 293C112 268 102 256 90 250C90 214 88 170 90 120C84 100 84 60 86 40Z';
+  h+=sk(bw,['#e9d6d0','#c9a49a','#96685e'],'#7a4d44')+pth('M104 112C104 170 106 220 116 280M122 150C116 190 108 220 98 250',0,'#7a4d44',.8,'opacity=".5"');
+  h+=G('hu',bone('hu',[94,44],[98,98],5.6))+G('ra',bone('ra',[100,102],[133,157],4.4))+G('ul',bone('ul',[97,107],[117,140],2.4))+G('ca',carp([[136,163],[141,167]],3.6))+G('di',chain([[141,158],[149,150],[155,148]],2.4)+chain([[144,166],[161,186],[174,207]],2.4)+chain([[143,170],[161,214],[172,262],[174,316]],2.7)+chain([[140,172],[149,216],[153,262],[147,304]],2.7)+chain([[137,172],[136,206],[130,248],[119,286]],2.7));
+  /* পাখি */const fe=[...Array(9)].map((_,i)=>{const t=i/8,a=[lerp(222,240,t),lerp(120,212,t)],b=[lerp(196,240,t*t),lerp(176,322,Math.pow(t,.8))];return leaf([[a[0],a[1]],[(a[0]+b[0])/2-3,(a[1]+b[1])/2],b],6.5,['#e9eef2','#b9c6d0','#7f909d'],0)}).join('');
+  h+=fe+sk('M196 38C200 28 216 30 218 42L222 92C234 100 246 130 250 170C254 194 252 214 246 226C238 224 232 206 230 188C224 160 212 132 204 116C196 96 194 60 196 38Z');
+  h+=G('hu',bone('hu',[207,42],[211,102],5.8))+G('ul',bone('ul',[213,107],[234,170],4.8))+G('ra',bone('ra',[221,103],[241,168],3.2))+G('ca',carp([[238,176],[244,175]],3.6))+G('di',bone('di',[240,182],[244,206],3.8)+bone('di',[245,208],[247,222],2.6)+bone('di',[249,180],[253,190],2.2));
+  /* তিমি */h+=sk('M262 40C272 26 296 28 302 44C308 80 310 120 308 160C308 210 300 262 286 296C280 306 272 302 270 290C260 250 256 200 258 150C256 110 256 66 262 40Z',['#cfdbe6','#93a9bd','#5c7388'],'#465d72');
+  h+=G('hu',bone('hu',[281,48],[282,88],10))+G('ra',bone('ra',[290,94],[291,136],7.5))+G('ul',bone('ul',[274,94],[272,134],6.4))+G('ca',carp([[268,144],[278,143],[288,144],[297,147],[273,153],[284,153]],5))+G('di',chain([[265,160],[265,180],[268,198],[271,212]],3.4)+chain([[273,162],[273,186],[275,208],[277,228],[279,246],[280,262]],3.6)+chain([[282,162],[283,186],[284,208],[284,228],[284,246],[283,264],[281,280]],3.6)+chain([[291,160],[294,182],[295,202],[293,220],[291,234]],3.4)+chain([[299,156],[303,174],[304,190]],3));
+  /* ঘোড়া */h+=sk('M318 40C324 26 346 26 350 42C354 64 348 90 346 112C346 146 344 180 342 204C342 240 344 262 344 276C350 290 352 304 352 312L320 312C320 300 324 288 328 276C328 256 328 236 328 204C324 176 320 146 322 114C316 90 314 62 318 40Z',['#f0dcc4','#cfa883','#97704c'],'#7d5a38')+pth('M321 312H352L355 328H318Z',R('#7a6a5c','#4d3f34','#2b211a'),'#1f1712',1.3);
+  h+=G('hu',bone('hu',[333,46],[335,100],8))+G('ra',bone('ra',[334,106],[335,186],6.4))+G('ul',bone('ul',[326,104],[329,140],2.8))+G('ca',carp([[330,194],[339,194],[331,202],[339,202]],4.4))+G('di',bone('di',[335,210],[336,268],5.6)+bone('di',[336,272],[336,288],5.4)+bone('di',[336,291],[336,302],5.4)+bone('di',[336,306],[336,322],7.4));
+  h+=[['মানুষ',38],['বাদুড়',128],['পাখি',212],['তিমি',282],['ঘোড়া',335]].map(a=>tx(a[1],354,a[0],14,'#17312e','middle',700)).join('')+tx(38,18,'হাত',13)+tx(128,18,'ডানা',13)+tx(212,18,'ডানা',13)+tx(282,18,'ফ্লিপার',13)+tx(335,18,'অগ্রপদ',13);
+  el('li-svg').innerHTML=h;el('li-cap').innerHTML=liF?`<b>${liN[liF][0]}:</b> ${liN[liF][1]}`:'একই রঙে একই হাড়। কাজ আলাদা, কিন্তু সাজানোর ধরন এক। হাড়ে বা নিচের নামে চাপ দাও।';
+  el('li-leg').innerHTML=Object.entries(liN).map(([k,v])=>`<button type="button" data-b="${k}" aria-pressed="${liF===k}"><i style="background:${BO[k][1]}"></i>${v[0]}</button>`).join('')}
+const liP=e=>{const b=e.target.closest('[data-b]');if(!b)return;liF=liF===b.dataset.b?'':b.dataset.b;drawLi()};el('li-svg').addEventListener('click',liP);el('li-leg').addEventListener('click',liP);
+sorter('li-sort',['সমসংস্থ','সমবৃত্তি'],[['মানুষের হাত ও তিমির ফ্লিপার',1,'অস্থিবিন্যাস একই ধরনের, কাজ আলাদা। একই পূর্বপুরুষের ইঙ্গিত।'],['বাদুড়ের ডানা ও পতঙ্গের ডানা',0,'কাজ একই (ওড়া), কিন্তু গঠন ও উৎপত্তি আলাদা। পতঙ্গের ডানায় হাড় নেই।'],['পাখির ডানা ও ঘোড়ার অগ্রপদ',1,'দুটিই অগ্রপদ, হাড়ের মৌলিক বিন্যাস এক।'],['পাখির ডানা ও প্রজাপতির ডানা',0,'একই পরিবেশে একই কাজের জন্য আলাদা উপায়ে তৈরি।']]);
+views('ev-seg','ev',{sel:()=>{evNew()},limb:drawLi});onShow.evolution=()=>{evNew();drawLi()};
 
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button class="btn" onclick="setPreset('P1')">মেন্ডেল P1 ক্রস (TT × tt)</button>
-            <button class="btn" onclick="setPreset('F1')">মেন্ডেল F1 স্ব-পরাগায়ন (Tt × Tt)</button>
-          </div>
-        </div>
+quiz('qz',[['DNA-এর এক সূত্রে ATGC থাকলে পরিপূরক সূত্রে কী থাকবে?',['ATGC','TACG','UACG'],1,'A-এর সঙ্গে T, G-এর সঙ্গে C জোড়া বাঁধে। U থাকে RNA-তে।'],
+['একটি DNA খণ্ডে ১০০ জোড়া নিউক্লিওটাইড আছে। দৈর্ঘ্য কত?',['৩৪ Å','৩৪০ Å','৩৪০০ Å'],1,'১০০ × ৩.৪ Å = ৩৪০ Å, অর্থাৎ ১০টি পূর্ণ প্যাঁচ।'],
+['F₂ প্রজন্মে লম্বা গাছগুলোর মধ্যে বিশুদ্ধ (TT) কত অংশ?',['তিন ভাগের এক ভাগ','চার ভাগের এক ভাগ','অর্ধেক'],0,'মোট গাছের চার ভাগের এক ভাগ TT, কিন্তু প্রশ্নটি শুধু লম্বা গাছ নিয়ে। প্রতি ৩টি লম্বার ১টি TT, ২টি Tt।'],
+['সন্তানের লিঙ্গ নির্ধারণ করে কোনটি?',['ডিম্বাণুর ক্রোমোজোম','শুক্রাণুর X বা Y ক্রোমোজোম','মায়ের বয়স'],1,'সব ডিম্বাণুতে X থাকে। শুক্রাণু X দিলে কন্যা, Y দিলে পুত্র।'],
+['বর্ণান্ধতা পুরুষে বেশি দেখা যায় কেন?',['জিনটি Y-এ থাকে','পুরুষের X একটিই','পুরুষের চোখ দুর্বল'],1,'পুরুষের একটি X-এ ত্রুটি থাকলেই রোগ প্রকাশ পায়। নারীর অন্য X-টি সাধারণত তা ঢেকে রাখে।'],
+['প্রাকৃতিক নির্বাচনে কোন জীব বেশি টেকে?',['সবচেয়ে শক্তিশালী','সবচেয়ে বড়','ওই পরিবেশে সবচেয়ে উপযোগী'],2,'উপযোগী জীব বেশি বেঁচে বেশি বংশধর রাখে। পরিবেশ বদলালে উপযোগী বৈশিষ্ট্যও বদলে যেতে পারে।']]);
 
-        <div class="card">
-          <h3>📊 ফিনোটাইপ ও জিনোটাইপ বিশ্লেষণ</h3>
-          <div id="mendel-pheno-result" style="font-size:14px;line-height:1.7;"></div>
-          <div class="ratio-bar" id="pheno-bar"></div>
-          <div id="mendel-geno-result" style="font-size:13px;margin-top:8px;color:var(--pori-muted);"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h3>🎲 পানেট স্কয়ার (Punnett Square) গ্রিড</h3>
-          <table class="punnett-table" id="mendel-punnett"></table>
-          <div class="info-callout" id="mendel-insight"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 2: DNA DOUBLE HELIX & BASE PAIRING -->
-  <div id="panel-dna" class="panel">
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <h3>🧬 টেমপ্লেট স্ট্র্যান্ড (5' → 3') সিকোয়েন্স নিয়ন্ত্রক</h3>
-          <p style="font-size:13px;color:var(--pori-muted);">একটি DNA স্ট্র্যান্ডের ক্ষারক অনুক্রমের ওপর ভিত্তি করে অপর পরিপূরক স্ট্র্যান্ডে ওয়াটসন-ক্রিক নিয়মে বেস যুক্ত করুন:</p>
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <button class="btn" onclick="randomizeDNA()">নতুন এলোমেলো DNA সিকোয়েন্স</button>
-            <button class="btn btn-outline" onclick="resetDNA()">রিসেট</button>
-          </div>
-
-          <table class="punnett-table" style="font-size:12px;">
-            <thead>
-              <tr>
-                <th>ক্ষারক জোড়</th>
-                <th>হাইড্রোজেন বন্ধন</th>
-                <th>চার্জাফ অনুপাত</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>A = T</strong></td>
-                <td>২টি হাইড্রোজেন বন্ড</td>
-                <td>% A = % T</td>
-              </tr>
-              <tr>
-                <td><strong>G ≡ C</strong></td>
-                <td>৩টি হাইড্রোজেন বন্ড</td>
-                <td>% G = % C</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="info-callout">
-            <strong>📏 ওয়াটসন-ক্রিক মডেলের পরিমাপ:</strong><br>
-            • ব্যাস: <strong>২০ Å</strong> (সর্বত্র সমান)<br>
-            • একটি পূর্ণ ঘূর্ণনের দৈর্ঘ্য: <strong>৩৪ Å</strong> (১০টি বেস জোড়)<br>
-            • পাশাপাশি দুটি বেসের দূরত্ব: <strong>৩.৪ Å</strong> ($10^{-10}$ মিটার)<br>
-            • সূত্রের দিক: <strong>Antiparallel</strong> (5' $\rightarrow$ 3' বনাম 3' $\rightarrow$ 5')
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h3>🔬 DNA ডাবল হেলিক্স ভিজ্যুয়ালাইজার</h3>
-          <div class="dna-stage">
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:8px;">
-              <span>5' অগ্রগামী সূত্রক</span>
-              <span id="dna-h-count">মোট H-বন্ধন: ০</span>
-              <span>3' পরিপূরক সূত্রক</span>
-            </div>
-            <div class="dna-ladder" id="dna-ladder"></div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:8px;">
-              <span>3' প্রান্ত</span>
-              <span>পরিপূরক হেলিক্স</span>
-              <span>5' প্রান্ত</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: HUMAN SEX DETERMINATION & THALASSEMIA -->
-  <div id="panel-sex_genetics" class="panel">
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <h3>👥 মোড নির্বাচন করুন</h3>
-          <select id="mode-select" onchange="runGeneticsMode()">
-            <option value="sex">১. মানুষের লিঙ্গ নির্ধারণ (XX বনাম XY)</option>
-            <option value="thalassemia">২. থ্যালাসেমিয়া বংশগতি ঝুঁকি (Rr × Rr)</option>
-            <option value="colorblind">৩. সেক্স-লিংকড বর্ণান্ধতা (X'X × XY)</option>
-          </select>
-
-          <div id="mode-desc" class="info-callout"></div>
-          <div id="mode-stats" class="card" style="background:#f8fafc;border:1px solid #cbd5e1;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h3 id="mode-table-title">🎲 জাইগোট ফলাফল পানেট স্কয়ার</h3>
-          <table class="punnett-table" id="mode-punnett"></table>
-          <div id="mode-verdict" class="info-callout"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 4: EXPLAINER & SUMMARY -->
-  <div id="panel-explainer" class="panel">
-    <div class="card">
-      <h3>📚 অধ্যায় ১২: জীবের বংশগতি ও জৈব অভিব্যক্তি মাস্টার চিটশিট</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
-          <h4 style="margin:0 0 6px;color:#0f766e;">মেন্ডেলের সূত্র ও মনোহাইব্রিড ক্রস</h4>
-          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">
-            <li><strong>বংশগতিবিদ্যার জনক:</strong> গ্রেগর জোহান মেন্ডেল (১৮৬৬ সালে মটরশুঁটি <em>Pisum sativum</em> নিয়ে গবেষণা প্রকাশ)।</li>
-            <li><strong>F1 জনু:</strong> সকল সন্তান সংকর লম্বা ($Tt$) হয়, খাটো বৈশিষ্ট্য অপ্রকাশিত থাকে।</li>
-            <li><strong>F2 জনু ফিনোটাইপ অনুপাত:</strong> ৩ : ১ (৭৫% লম্বা : ২৫% খাটো)।</li>
-            <li><strong>F2 জনু জিনোটাইপ অনুপাত:</strong> ১ : ২ : ১ (১টি $TT$ : ২টি $Tt$ : ১টি $tt$)।</li>
-          </ul>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
-          <h4 style="margin:0 0 6px;color:#0f766e;">ওয়াটসন ও ক্রিক DNA মডেল (১৯৫৩)</h4>
-          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">
-            <li><strong>উপাদান:</strong> ৫-কার্বন ডিঅক্সিরাইবোজ + অজৈব ফসফেট + ৪ ক্ষারক (A, T, G, C)।</li>
-            <li><strong>ক্ষারক বন্ধন:</strong> অ্যাডেনিনের সাথে থাইমিন ($A = T$, ২ হাইড্রোজেন বন্ড); গুয়ানিনের সাথে সাইটোসিন ($G \equiv C$, ৩ হাইড্রোজেন বন্ড)।</li>
-            <li><strong>অনুলিপন:</strong> অর্ধ-রক্ষণশীল (Semi-conservative, ১৯৫৬); ৫০% মাতৃসূত্র অপরিবর্তিত থাকে।</li>
-          </ul>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
-          <h4 style="margin:0 0 6px;color:#0f766e;">লিঙ্গ নির্ধারণ ও রোগতত্ত্ব</h4>
-          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">
-            <li><strong>লিঙ্গ নির্ধারণ:</strong> পিতা সমহারে ৫০% X ও ৫০% Y শুক্রাণু বানান; মাতা কেবল X ডিম্বাণু দেন। লিঙ্গ নির্ধারণে পিতার ভূমিকাই একমাত্র নির্ধারক।</li>
-            <li><strong>থ্যালাসেমিয়া:</strong> অটোজোমাল রিসেসিভ রোগ; হিমোগ্লোবিনের গ্লোবুলিন চেইন ত্রুটি। বাহক পিতামাতার সন্তানে ২৫% ঝুঁকি।</li>
-            <li><strong>বর্ণান্ধতা:</strong> সেক্স-লিংকড রিসেসিভ রোগ; ইশিহারা চার্টে সুস্থ মানুষ ৭৪ দেখে, বর্ণান্ধ ব্যক্তি ২১ দেখে।</li>
-          </ul>
-        </div>
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
-          <h4 style="margin:0 0 6px;color:#0f766e;">ডারউইনের প্রাকৃতিক নির্বাচন (১৮৫৯)</h4>
-          <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">
-            <li><strong>বই:</strong> <em>On the Origin of Species by Means of Natural Selection</em>।</li>
-            <li><strong>ধারাবাহিক ধাপ:</strong> অত্যধিক বংশবৃদ্ধি $\rightarrow$ খাদ্য-বাসস্থান সীমাবদ্ধতা $\rightarrow$ জীবন সংগ্রাম $\rightarrow$ প্রকরণ $\rightarrow$ যোগ্যতমের জয় ও প্রাকৃতিক নির্বাচন $\rightarrow$ নতুন প্রজাতির উৎপত্তি।</li>
-            <li><strong>সমসংস্থ অঙ্গ:</strong> পাখির ডানা, বাদুড়ের ডানা, মানুষের হাত (উৎপত্তি এক, কাজ ভিন্ন)।</li>
-            <li><strong>জীবিত জীবাশ্ম:</strong> লিমুলাস (রাজকাঁকড়া)।</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<script>
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
-    document.getElementById('panel-' + tabId).classList.add('active');
-    event.currentTarget.classList.add('active');
-  }
-
-  // --- MENDEL LOGIC ---
-  function setPreset(type) {
-    if (type === 'P1') {
-      document.getElementById('p1-select').value = 'TT';
-      document.getElementById('p2-select').value = 'tt';
-    } else {
-      document.getElementById('p1-select').value = 'Tt';
-      document.getElementById('p2-select').value = 'Tt';
-    }
-    runMendelCross();
-  }
-
-  function runMendelCross() {
-    const p1 = document.getElementById('p1-select').value;
-    const p2 = document.getElementById('p2-select').value;
-    const g1 = [p1[0], p1[1]];
-    const g2 = [p2[0], p2[1]];
-
-    const combinations = [
-      g1[0] + g2[0],
-      g1[0] + g2[1],
-      g1[1] + g2[0],
-      g1[1] + g2[1]
-    ].map(sortAlleles);
-
-    let ttCount = 0, ttHybCount = 0, dwarfCount = 0;
-    combinations.forEach(geno => {
-      if (geno === 'TT') ttCount++;
-      else if (geno === 'Tt') ttHybCount++;
-      else if (geno === 'tt') dwarfCount++;
-    });
-
-    const tallTotal = ttCount + ttHybCount;
-    const dwarfTotal = dwarfCount;
-
-    // Build Punnett Table
-    let html = `
-      <thead>
-        <tr>
-          <th>গ্যামেট (মাতা ↓ \\ পিতা →)</th>
-          <th>${g1[0]}</th>
-          <th>${g1[1]}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th>${g2[0]}</th>
-          <td class="${combinations[0] === 'tt' ? 'cell-dwarf' : 'cell-tall'}">
-            <strong>${combinations[0]}</strong><br>
-            <small>${combinations[0] === 'tt' ? 'খাটো (Dwarf)' : 'লম্বা (Tall)'}</small>
-          </td>
-          <td class="${combinations[1] === 'tt' ? 'cell-dwarf' : 'cell-tall'}">
-            <strong>${combinations[1]}</strong><br>
-            <small>${combinations[1] === 'tt' ? 'খাটো (Dwarf)' : 'লম্বা (Tall)'}</small>
-          </td>
-        </tr>
-        <tr>
-          <th>${g2[1]}</th>
-          <td class="${combinations[2] === 'tt' ? 'cell-dwarf' : 'cell-tall'}">
-            <strong>${combinations[2]}</strong><br>
-            <small>${combinations[2] === 'tt' ? 'খাটো (Dwarf)' : 'লম্বা (Tall)'}</small>
-          </td>
-          <td class="${combinations[3] === 'tt' ? 'cell-dwarf' : 'cell-tall'}">
-            <strong>${combinations[3]}</strong><br>
-            <small>${combinations[3] === 'tt' ? 'খাটো (Dwarf)' : 'লম্বা (Tall)'}</small>
-          </td>
-        </tr>
-      </tbody>
-    `;
-    document.getElementById('mendel-punnett').innerHTML = html;
-
-    // Results
-    document.getElementById('mendel-pheno-result').innerHTML = `
-      <strong>দৃশ্যমান ফিনোটাইপ অনুপাত:</strong><br>
-      • লম্বা উদ্ভিদ: <strong>${tallTotal}টি (${(tallTotal/4*100).toFixed(0)}%)</strong><br>
-      • খাটো উদ্ভিদ: <strong>${dwarfTotal}টি (${(dwarfTotal/4*100).toFixed(0)}%)</strong>
-    `;
-
-    document.getElementById('pheno-bar').innerHTML = `
-      <div class="bar-seg" style="width:${tallTotal*25}%;background:#166534;">${tallTotal > 0 ? tallTotal*25 + '% লম্বা' : ''}</div>
-      <div class="bar-seg" style="width:${dwarfTotal*25}%;background:#991b1b;">${dwarfTotal > 0 ? dwarfTotal*25 + '% খাটো' : ''}</div>
-    `;
-
-    document.getElementById('mendel-geno-result').innerHTML = `
-      <strong>জিনোটাইপ অনুপাত:</strong> TT : Tt : tt = ${ttCount} : ${ttHybCount} : ${dwarfCount}
-    `;
-
-    let insight = '';
-    if (p1 === 'TT' && p2 === 'tt') {
-      insight = '💡 <strong>মেন্ডেল P1 ক্রস ইনসাইট:</strong> F1 প্রজন্মে সব গাছই সংকর লম্বা (Tt) হয়। খাটো বৈশিষ্ট্য সুপ্ত বা প্রচ্ছন্ন থাকে!';
-    } else if (p1 === 'Tt' && p2 === 'Tt') {
-      insight = '🎯 <strong>মেন্ডেলের বিখ্যাত F2 মনোহাইব্রিড ৩:১ অনুপাত:</strong> F1 গাছগুলোর মধ্যে স্ব-পরাগায়ন ঘটালে ফিনোটাইপ অনুপাত দাঁড়ায় ৩ ভাগ লম্বা ও ১ ভাগ খাটো!';
-    } else {
-      insight = `ক্রস সম্পন্নের ফলে জিনোটাইপ অনুপাত ${ttCount}:${ttHybCount}:${dwarfCount} প্রকাশিত হয়েছে।`;
-    }
-    document.getElementById('mendel-insight').innerHTML = insight;
-  }
-
-  function sortAlleles(str) {
-    return str.split('').sort().join('') === 'tT' ? 'Tt' : str.split('').sort().join('');
-  }
-
-  // --- DNA SIMULATOR ---
-  let templateBases = ['A', 'T', 'G', 'C', 'C', 'G', 'A', 'T'];
-
-  function randomizeDNA() {
-    const chars = ['A', 'T', 'G', 'C'];
-    templateBases = [];
-    for (let i = 0; i < 8; i++) {
-      templateBases.push(chars[Math.floor(Math.random() * chars.length)]);
-    }
-    renderDNA();
-  }
-
-  function resetDNA() {
-    templateBases = ['A', 'T', 'G', 'C', 'C', 'G', 'A', 'T'];
-    renderDNA();
-  }
-
-  function renderDNA() {
-    const compMap = { 'A': 'T', 'T': 'A', 'G': 'C', 'C': 'G' };
-    const hBondMap = { 'A': 2, 'T': 2, 'G': 3, 'C': 3 };
-    let totalHbonds = 0;
-    let html = '';
-
-    templateBases.forEach(base => {
-      const comp = compMap[base];
-      const bonds = hBondMap[base];
-      totalHbonds += bonds;
-
-      let bondLines = '';
-      for (let b = 0; b < bonds; b++) {
-        bondLines += '<div class="bond-line"></div>';
-      }
-
-      html += `
-        <div class="dna-rung">
-          <div class="base-box base-${base}">${base}</div>
-          <div class="h-bonds">${bondLines}</div>
-          <div class="base-box base-${comp}">${comp}</div>
-        </div>
-      `;
-    });
-
-    document.getElementById('dna-ladder').innerHTML = html;
-    document.getElementById('dna-h-count').innerText = `মোট H-বন্ধন: ${totalHbonds}টি (${templateBases.length} bp)`;
-  }
-
-  // --- SEX DETERMINATION & THALASSEMIA ---
-  function runGeneticsMode() {
-    const mode = document.getElementById('mode-select').value;
-    const table = document.getElementById('mode-punnett');
-    const desc = document.getElementById('mode-desc');
-    const stats = document.getElementById('mode-stats');
-    const verdict = document.getElementById('mode-verdict');
-    const title = document.getElementById('mode-table-title');
-
-    if (mode === 'sex') {
-      title.innerText = '🎲 মানুষের লিঙ্গ নির্ধারণ পানেট স্কয়ার';
-      desc.innerHTML = '<strong>মানুষের লিঙ্গ নির্ধারণ:</strong> মা (XX) কেবল X ডিম্বাণু দেন। বাবা (XY) ৫০% X এবং ৫০% Y শুক্রাণু দেন। নিষেকের সময় কোন শুক্রাণুটি ডিম্বাণুর সাথে মিলিত হচ্ছে তা-ই সন্তানের লিঙ্গ নির্ধারণ করে।';
-      table.innerHTML = `
-        <thead>
-          <tr>
-            <th>মাতা (XX) ↓ \\ পিতা (XY) →</th>
-            <th>X শুক্রাণু (৫০%)</th>
-            <th>Y শুক্রাণু (৫০%)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>X ডিম্বাণু</th>
-            <td class="cell-carrier"><strong>XX</strong><br><small>কন্যা সন্তান (মেয়ে)</small></td>
-            <td class="cell-normal"><strong>XY</strong><br><small>পুত্র সন্তান (ছেলে)</small></td>
-          </tr>
-          <tr>
-            <th>X ডিম্বাণু</th>
-            <td class="cell-carrier"><strong>XX</strong><br><small>কন্যা সন্তান (মেয়ে)</small></td>
-            <td class="cell-normal"><strong>XY</strong><br><small>পুত্র সন্তান (ছেলে)</small></td>
-          </tr>
-        </tbody>
-      `;
-      stats.innerHTML = `
-        <strong>সম্ভাবনা হিসাব:</strong><br>
-        • কন্যা সন্তান (XX): <strong>৫০% (১/২)</strong><br>
-        • পুত্র সন্তান (XY): <strong>৫০% (১/২)</strong><br>
-        • অনুপাত: <strong>১ : ১</strong>
-      `;
-      verdict.innerHTML = '✨ <strong>পরীক্ষার গুরুত্বপূর্ণ সত্য:</strong> সন্তানের লিঙ্গ নির্ধারণে মায়ের কোনো ভূমিকাই নেই; একমাত্র পিতার শুক্রাণুই নির্ধারণ করে সন্তান পুত্র হবে না কন্যা হবে!';
-    } else if (mode === 'thalassemia') {
-      title.innerText = '🎲 থ্যালাসেমিয়া বাহক পিতা-মাতার ক্রস পানেট স্কয়ার';
-      desc.innerHTML = '<strong>থ্যালাসেমিয়া অটোজোমাল রিসেসিভ রোগ:</strong> স্বাভাবিক অ্যালিল R (প্রকট) এবং ত্রুটিপূর্ণ অ্যালিল r (প্রচ্ছন্ন)। দুইজন সুস্থ কিন্তু বাহক (Rr × Rr) পিতামাতার সন্তানে রোগের ঝুঁকি হিসাব:';
-      table.innerHTML = `
-        <thead>
-          <tr>
-            <th>মা (Rr) ↓ \\ বাবা (Rr) →</th>
-            <th>R (স্বাভাবিক গ্যামেট)</th>
-            <th>r (থ্যালাসেমিয়া গ্যামেট)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>R</th>
-            <td class="cell-normal"><strong>RR</strong><br><small>সম্পূর্ণ সুস্থ (২৫%)</small></td>
-            <td class="cell-carrier"><strong>Rr</strong><br><small>লক্ষণহীন বাহক (২৫%)</small></td>
-          </tr>
-          <tr>
-            <th>r</th>
-            <td class="cell-carrier"><strong>Rr</strong><br><small>লক্ষণহীন বাহক (২৫%)</small></td>
-            <td class="cell-affected"><strong>rr</strong><br><small>থ্যালাসেমিয়া মেজর আক্রান্ত (২৫%)</small></td>
-          </tr>
-        </tbody>
-      `;
-      stats.innerHTML = `
-        <strong>বংশগতির ঝুঁকি:</strong><br>
-        • সম্পূর্ণ সুস্থ (RR): <strong>২৫% (১/৪)</strong><br>
-        • সুস্থ কিন্তু বাহক (Rr): <strong>৫০% (১/২)</strong><br>
-        • থ্যালাসেমিয়া মেজর আক্রান্ত (rr): <strong>২৫% (১/৪)</strong>
-      `;
-      verdict.innerHTML = '⚠️ <strong>চিকিৎসা সতর্কতা:</strong> পিতা-মাতা উভয়েই বাহক হলে প্রতি গর্ভাবস্থায় সন্তানের মারাত্মক থ্যালাসেমিয়া আক্রান্ত হওয়ার ঝুঁকি ২৫%। তাই বিবাহের পূর্বে থ্যালাসেমিয়া রক্ত পরীক্ষা অত্যন্ত জরুরি!';
-    } else {
-      title.innerText = '🎲 সেক্স-লিংকড বর্ণান্ধতা পানেট স্কয়ার';
-      desc.innerHTML = '<strong>বর্ণান্ধতা (Color Blindness):</strong> X-লিংকড প্রচ্ছন্ন রোগ। স্বাভাবিক জিন X, বর্ণান্ধ মিউট্যান্ট জিন X\'। বাহক মা (X\'X) এবং স্বাভাবিক বাবা (XY) এর ক্রস:';
-      table.innerHTML = `
-        <thead>
-          <tr>
-            <th>মা (X'X) ↓ \\ বাবা (XY) →</th>
-            <th>X শুক্রাণু</th>
-            <th>Y শুক্রাণু</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>X' (মিউট্যান্ট)</th>
-            <td class="cell-carrier"><strong>X'X</strong><br><small>বাহক কন্যা (স্বাভাবিক দৃষ্টি)</small></td>
-            <td class="cell-affected"><strong>X'Y</strong><br><small>বর্ণান্ধ পুত্র (আক্রান্ত)</small></td>
-          </tr>
-          <tr>
-            <th>X (স্বাভাবিক)</th>
-            <td class="cell-normal"><strong>XX</strong><br><small>স্বাভাবিক সুস্থ কন্যা</small></td>
-            <td class="cell-normal"><strong>XY</strong><br><small>স্বাভাবিক সুস্থ পুত্র</small></td>
-          </tr>
-        </tbody>
-      `;
-      stats.innerHTML = `
-        <strong>সন্তানদের বিশ্লেষণ:</strong><br>
-        • পুত্রদের মধ্যে: <strong>৫০% বর্ণান্ধ (X'Y) ও ৫০% সুস্থ (XY)</strong><br>
-        • কন্যাদের মধ্যে: <strong>৫০% বাহক (X'X) ও ৫০% সুস্থ (XX)</strong> (কোনো কন্যাই আক্রান্ত হবে না)
-      `;
-      verdict.innerHTML = '🔍 <strong>সেক্স-লিংকড সূত্র:</strong> ছেলেরা মায়ের কাছ থেকে X ক্রোমোজোম পায় বলে মা বাহক হলে ছেলেদের আক্রান্ত হওয়ার ৫০% ঝুঁকি থাকে, কিন্তু বাবা কখনোই তার পুত্রকে X ক্রোমোজোম দেন না!';
-    }
-  }
-
-  // Initial runs
-  runMendelCross();
-  renderDNA();
-  runGeneticsMode();
-</script>
-
-</body>
-</html>
+boot();
+</script></body></html>

@@ -9,30 +9,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_31",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "সবুজ উদ্ভিদ আপতিত মোট সূর্যালোকের কত শতাংশ সালোকসংশ্লেষণের মাধ্যমে রাসায়নিক শক্তিতে রূপান্তর করতে পারে?",
+    stem: "পৃথিবীতে পৌঁছানো সূর্যের আলো ও তাপশক্তির সর্বোচ্চ কত শতাংশ সবুজ উদ্ভিদ সালোকসংশ্লেষণে ব্যবহার করে?",
     options: [
-      { id: "opt_bio_13_31_a", text: "১-২%", isCorrect: true },
+      { id: "opt_bio_13_31_a", text: "২%", isCorrect: true },
       { id: "opt_bio_13_31_b", text: "১০%", isCorrect: false },
       { id: "opt_bio_13_31_c", text: "৫০%", isCorrect: false },
-      { id: "opt_bio_13_31_d", text: "৮০-৯০%", isCorrect: false }
+      { id: "opt_bio_13_31_d", text: "৯০%", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ১-২%।",
-      coreConcept: "পৃথিবীতে আপতিত মোট সৌরশক্তির মাত্র ১ থেকে ২ শতাংশ সবুজ উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় গ্লুকোজ বা শর্করা হিসেবে রাসায়নিক শক্তিতে আবদ্ধ করতে পারে।",
+      directAnswer: "সঠিক উত্তর: ২%।",
+      coreConcept: "সূর্য থেকে পৃথিবীতে আসা আলো ও তাপশক্তির বড়জোর ২% সবুজ উদ্ভিদ সালোকসংশ্লেষণে ব্যবহার করে এবং শর্করায় রাসায়নিক শক্তি হিসেবে জমা রাখে।",
       distractorAnalysis: {
-        opt_bio_13_31_b: "১০% হলো এক ট্রফিক স্তর থেকে পরবর্তী ট্রফিক স্তরে খাদ্যশক্তি স্থানান্তরের হার (লিন্ডেম্যানের ১০% সূত্র)।",
-        opt_bio_13_31_c: "৫০% সৌরশক্তি প্রতিফলিত ও শোষিত হয়।",
-        opt_bio_13_31_d: "৯০% শক্তি প্রতিটি ট্রফিক স্তরে বিপাকীয় তাপে অপচয় হয়।"
+        opt_bio_13_31_b: "১০% হলো এক ট্রফিক লেভেল থেকে পরের লেভেলে যাওয়া শক্তির আনুমানিক হার।",
+        opt_bio_13_31_c: "বইয়ে বলা হয়েছে বড়জোর ২%; অর্ধেক শক্তি উদ্ভিদ ব্যবহার করতে পারে না।",
+        opt_bio_13_31_d: "৯০% হলো প্রতি ট্রফিক ধাপে কমে যাওয়া শক্তির আনুমানিক হার।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 291
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 292
       },
-      proTipShortcut: "উদ্ভিদ আবদ্ধ করে ১-২%; ট্রফিকে স্থানান্তরিত হয় ১০%।"
+      proTipShortcut: "সূর্য → উদ্ভিদ: ২%; লেভেল → লেভেল: ১০%।"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -41,30 +41,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_32",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "বাস্তুতন্ত্রে শক্তি প্রবাহের অন্যতম অপরিবর্তনীয় নিয়ম কোনটি?",
+    stem: "বাস্তুতন্ত্রে শক্তিপ্রবাহের বৈশিষ্ট্য কোনটি?",
     options: [
-      { id: "opt_bio_13_32_a", text: "শক্তির প্রবাহ সর্বদা চক্রাকার", isCorrect: false },
-      { id: "opt_bio_13_32_b", text: "শক্তির প্রবাহ সর্বদা একমুখী (Unidirectional)", isCorrect: true },
-      { id: "opt_bio_13_32_c", text: "শীর্ষ খাদক থেকে উৎপাদকে শক্তি স্থানান্তরিত হয়", isCorrect: false },
-      { id: "opt_bio_13_32_d", text: "বিয়োজকরা পুনরায় শক্তিকে সূর্যে ফেরত পাঠায়", isCorrect: false }
+      { id: "opt_bio_13_32_a", text: "সব সময় চক্রাকার", isCorrect: false },
+      { id: "opt_bio_13_32_b", text: "সব সময় একমুখী", isCorrect: true },
+      { id: "opt_bio_13_32_c", text: "দিনে একমুখী, রাতে বিপরীতমুখী", isCorrect: false },
+      { id: "opt_bio_13_32_d", text: "উপরের স্তর থেকে নিচের স্তরে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: শক্তির প্রবাহ সর্বদা একমুখী (Unidirectional)।",
-      coreConcept: "শক্তি সূর্য থেকে উৎপাদক হয়ে ক্রমান্বয়ে খাদকে প্রবাহিত হয় এবং তাপ হিসেবে মহাশূন্যে বিকিরিত হয়; এই শক্তি কখনোই পুনরায় পূর্ববর্তী স্তরে বা সূর্যে ফেরে না।",
+      directAnswer: "সঠিক উত্তর: সব সময় একমুখী।",
+      coreConcept: "শক্তি উৎপাদক থেকে ক্রমে উপরের স্তরের খাদকে যায় এবং প্রতি ধাপে তাপ হিসেবে কিছু শক্তি বেরিয়ে যায়। এই প্রবাহ বিপরীতমুখী করা যায় না।",
       distractorAnalysis: {
-        opt_bio_13_32_a: "পুষ্টি উপাদান চক্রাকার, কিন্তু শক্তি প্রবাহ একমুখী।",
-        opt_bio_13_32_c: "খাদক থেকে উৎপাদকে শক্তি প্রবাহ কখনোই ঘটে না।",
-        opt_bio_13_32_d: "শক্তি কখনোই সূর্যে ফিরে যেতে পারে না।"
+        opt_bio_13_32_a: "চক্রাকারে প্রবাহিত হয় পুষ্টিদ্রব্য, শক্তি নয়।",
+        opt_bio_13_32_c: "শক্তিপ্রবাহকে কখনো বিপরীতমুখী করা যায় না।",
+        opt_bio_13_32_d: "শক্তি নিচের স্তর (উৎপাদক) থেকে উপরের স্তরে যায়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       },
       proTipShortcut: "পুষ্টি = চক্রাকার; শক্তি = একমুখী।"
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -73,7 +73,7 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_33",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "বাস্তুতন্ত্রের খাদ্য শৃঙ্খলে প্রতি ধাপে আনুমানিক কত শতাংশ শক্তি তাপ ও বিপাকীয় কাজে অপচয় হয়?",
+    stem: "এক ট্রফিক লেভেল থেকে পরের লেভেলে যাওয়ার সময় প্রায় কত শতাংশ শক্তি কমে যায় বা ব্যবহারযোগ্যতা হারায়?",
     options: [
       { id: "opt_bio_13_33_a", text: "১০%", isCorrect: false },
       { id: "opt_bio_13_33_b", text: "৫০%", isCorrect: false },
@@ -81,8 +81,8 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_13_33_d", text: "১০০%", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ৯০%।",
-      coreConcept: "প্রতিটি ট্রফিক স্তরের জীব তার গৃহীত শক্তির প্রায় ৯০% শ্বসন, চলন, তাপ উৎপাদন ও রেচনে ব্যয় করে ফেলে, ফলে পরবর্তী স্তরে সঞ্চিত হয় মাত্র ১০% শক্তি।",
+      directAnswer: "সঠিক উত্তর: ৯০%।",
+      coreConcept: "কোনো ট্রফিক লেভেলের শক্তির প্রায় ১০% ঠিক উপরের লেভেলে সঞ্চারিত হয়। বাকি প্রায় ৯০% তাপ হিসেবে বেরিয়ে যায় বা আংশিক অব্যবহৃত থেকে যায়।",
       distractorAnalysis: {
         opt_bio_13_33_a: "১০% হলো পরবর্তী পুষ্টি স্তরে স্থানান্তরিত শক্তির পরিমাণ।",
         opt_bio_13_33_b: "৫০% অপচয় হয় না, অপচয়ের পরিমাণ প্রায় ৯০%।",
@@ -90,13 +90,13 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       },
       proTipShortcut: "অপচয় ৯০% = সঞ্চিত ১০%।"
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -105,30 +105,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_34",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "যদি একটি খাদ্য শৃঙ্খলে উৎপাদকে ১,০০০ কিলোক্যালরি শক্তি থাকে, তবে ৩য় স্তরের খাদক (T4) কতটুকু শক্তি পাবে?",
+    stem: "একটি খাদ্যশিকলে উৎপাদকে ১,০০০ কিলোক্যালরি শক্তি আছে। তৃতীয় স্তরের খাদক প্রায় কত কিলোক্যালরি পাবে?",
     options: [
-      { id: "opt_bio_13_34_a", text: "১০০ কিলোক্যালরি", isCorrect: false },
-      { id: "opt_bio_13_34_b", text: "১০ কিলোক্যালরি", isCorrect: false },
-      { id: "opt_bio_13_34_c", text: "১ কিলোক্যালরি", isCorrect: true },
-      { id: "opt_bio_13_34_d", text: "০.১ কিলোক্যালরি", isCorrect: false }
+      { id: "opt_bio_13_34_a", text: "১০০", isCorrect: false },
+      { id: "opt_bio_13_34_b", text: "১০", isCorrect: false },
+      { id: "opt_bio_13_34_c", text: "১", isCorrect: true },
+      { id: "opt_bio_13_34_d", text: "০.১", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ১ কিলোক্যালরি।",
-      coreConcept: "উৎপাদক (T1) = ১০০০ kcal → ১ম স্তরের খাদক (T2) = ১০০ kcal → ২য় স্তরের খাদক (T3) = ১০ kcal → ৩য় স্তরের খাদক (T4) = ১ kcal।",
+      directAnswer: "সঠিক উত্তর: ১।",
+      coreConcept: "প্রতি ধাপে প্রায় ১০% যায়: উৎপাদক ১,০০০ → প্রথম স্তরের খাদক ১০০ → দ্বিতীয় স্তরের খাদক ১০ → তৃতীয় স্তরের খাদক ১ কিলোক্যালরি।",
       distractorAnalysis: {
-        opt_bio_13_34_a: "১০০ kcal পায় ১ম স্তরের তৃণভোজী খাদক (T2)।",
-        opt_bio_13_34_b: "১০ kcal পায় ২য় স্তরের খাদক (T3)।",
-        opt_bio_13_34_d: "০.১ kcal পেত যদি ৪র্থ স্তরের খাদক থাকত।"
+        opt_bio_13_34_a: "এটি প্রথম স্তরের খাদকের (২য় ট্রফিক লেভেল) শক্তি।",
+        opt_bio_13_34_b: "এটি দ্বিতীয় স্তরের খাদকের (৩য় ট্রফিক লেভেল) শক্তি।",
+        opt_bio_13_34_d: "এটি পঞ্চম ট্রফিক লেভেলের শক্তি; এক ধাপ বেশি ধরা হয়েছে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       },
-      proTipShortcut: "প্রতি ধাপে এক ঘর দশমিক বামে সরবে: ১০০০ → ১০০ → ১০ → ১।"
+      proTipShortcut: "উৎপাদক থেকে যত ধাপ উপরে, ততবার ১০ দিয়ে ভাগ।"
     },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -137,30 +137,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_35",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "শক্তির পিরামিড (Pyramid of Energy) সর্বদা খাড়া বা সোজা (Upright) হয় কেন?",
+    stem: "শক্তি পিরামিডের উপরের দিক ক্রমশ সরু হয় কেন?",
     options: [
-      { id: "opt_bio_13_35_a", text: "কারণ উচ্চতর পুষ্টি স্তরে শক্তির পরিমাণ ক্রমান্বয়ে বৃদ্ধি পায়", isCorrect: false },
-      { id: "opt_bio_13_35_b", text: "কারণ উৎপাদক স্তরে শক্তি সর্বোচ্চ থাকে এবং প্রতিটি পরবর্তী ধাপে শক্তি হ্রাস পায়", isCorrect: true },
-      { id: "opt_bio_13_35_c", text: "কারণ এটি কেবল স্থলজ বাস্তুতন্ত্রে প্রযোজ্য", isCorrect: false },
-      { id: "opt_bio_13_35_d", text: "কারণ বিয়োজক শক্তি শোষণ করে পিরামিড সোজা রাখে", isCorrect: false }
+      { id: "opt_bio_13_35_a", text: "প্রতিটি উপরের স্তরে শক্তি বেড়ে যায় বলে", isCorrect: false },
+      { id: "opt_bio_13_35_b", text: "প্রতিটি উপরের স্তরে শক্তি কমে যায় বলে", isCorrect: true },
+      { id: "opt_bio_13_35_c", text: "উপরের স্তরের জীব আকারে ছোট বলে", isCorrect: false },
+      { id: "opt_bio_13_35_d", text: "বিয়োজক কেবল উপরের স্তরে থাকে বলে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: কারণ উৎপাদক স্তরে শক্তি সর্বোচ্চ থাকে এবং প্রতিটি পরবর্তী ধাপে শক্তি হ্রাস পায়।",
-      coreConcept: "শক্তির স্থানান্তর প্রতি ধাপে ৯০% অপচয় হওয়ায় ভিত্তি (উৎপাদক) সর্বদা প্রশস্ত এবং চূড়া (শীর্ষ খাদক) সর্বদা সরু হয়; তাই শক্তির পিরামিড কখনোই উল্টানো হতে পারে না।",
+      directAnswer: "সঠিক উত্তর: প্রতিটি উপরের স্তরে শক্তি কমে যায় বলে।",
+      coreConcept: "উৎপাদক স্তরে শক্তি সবচেয়ে বেশি, তাই পিরামিডের ভূমি চওড়া। প্রতি ধাপে প্রায় ৯০% শক্তি কমে যাওয়ায় উপরের স্তরগুলো সরু হয় এবং চূড়ান্ত খাদক থাকে শীর্ষে।",
       distractorAnalysis: {
-        opt_bio_13_35_a: "উচ্চ স্তরে শক্তি কখনো বাড়ে না, বরং তীব্রভাবে কমে।",
-        opt_bio_13_35_c: "এটি জল ও স্থল সকল বাস্তুতন্ত্রেই খাড়া থাকে।",
-        opt_bio_13_35_d: "বিয়োজকের ভূমিকার কারণে নয়, ট্রফিক শক্তি হ্রাসের কারণে খাড়া থাকে।"
+        opt_bio_13_35_a: "শক্তি বাড়লে উপরের দিক চওড়া হতো।",
+        opt_bio_13_35_c: "পিরামিড শক্তির পরিমাণ দেখায়, জীবের আকার নয়।",
+        opt_bio_13_35_d: "বিয়োজক সব স্তরের মৃতদেহের উপর কাজ করে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
         pageNumber: 293
       },
       proTipShortcut: "শক্তির পিরামিড = সর্বদা সোজা (Always Upright)।"
     },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -169,30 +169,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_36",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "বাস্তুতন্ত্রের খাদ্য শৃঙ্খল সাধারণত ৪ বা ৫ টির বেশি ট্রফিক স্তরে বিস্তৃত হতে পারে না কেন?",
+    stem: "খাদ্যশিকলের আকার সাধারণত ৪ বা ৫টি ধাপের মধ্যে সীমাবদ্ধ থাকে কেন?",
     options: [
-      { id: "opt_bio_13_36_a", text: "কারণ চতুর্থ বা পঞ্চম স্তরের পর পরবর্তী জীবকে বাঁচিয়ে রাখার মতো পর্যাপ্ত শক্তি অবশিষ্ট থাকে না", isCorrect: true },
-      { id: "opt_bio_13_36_b", text: "কারণ শিকারী প্রাণীদের আয়ু অনেক কম", isCorrect: false },
-      { id: "opt_bio_13_36_c", text: "কারণ সূর্যালোক মাটিতে পৌঁছাতে পারে না", isCorrect: false },
-      { id: "opt_bio_13_36_d", text: "কারণ বিয়োজকরা শীর্ষ স্তরের খাদকদের আক্রমণ করে", isCorrect: false }
+      { id: "opt_bio_13_36_a", text: "প্রতি ধাপে শক্তি কমে শেষে প্রায় কিছুই থাকে না", isCorrect: true },
+      { id: "opt_bio_13_36_b", text: "উপরের স্তরের শিকারি প্রাণীদের আয়ু অনেক কম", isCorrect: false },
+      { id: "opt_bio_13_36_c", text: "বিয়োজক উপরের স্তরের খাদকদের ধ্বংস করে ফেলে", isCorrect: false },
+      { id: "opt_bio_13_36_d", text: "উৎপাদক পাঁচটির বেশি প্রাণীর জন্য খাদ্য বানায় না", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: কারণ চতুর্থ বা পঞ্চম স্তরের পর পরবর্তী জীবকে বাঁচিয়ে রাখার মতো পর্যাপ্ত শক্তি অবশিষ্ট থাকে না।",
-      coreConcept: "প্রতি ধাপে ৯০% শক্তি বিপাকে নষ্ট হওয়ায় ৪র্থ বা ৫ম স্তরে এসে শক্তির পরিমাণ এতই নগণ্য হয়ে পড়ে যে তা দিয়ে আরও একটি উচ্চতর পুষ্টি স্তর টিকিয়ে রাখা সম্ভব হয় না।",
+      directAnswer: "সঠিক উত্তর: প্রতি ধাপে শক্তি কমে শেষে প্রায় কিছুই থাকে না।",
+      coreConcept: "প্রতি ধাপে প্রায় ৯০% শক্তি কমে যায়। শিকল যত দীর্ঘ হয়, ঊর্ধ্বতম লেভেলে শক্তি তত কমে এবং একপর্যায়ে আর কোনো শক্তিই অবশিষ্ট থাকে না।",
       distractorAnalysis: {
-        opt_bio_13_36_b: "প্রাণীদের আয়ু খাদ্য শৃঙ্খলের দৈর্ঘ্যের কারণ নয়।",
-        opt_bio_13_36_c: "সূর্যালোক উদ্ভিদে এসে পড়ে, ওপরের স্তরে নয়।",
-        opt_bio_13_36_d: "বিয়োজক কেবল মৃতদেহের ওপর কাজ করে, জীবিত খাদককে আক্রমণ করে না।"
+        opt_bio_13_36_b: "আয়ু নয়, পাওয়া শক্তির পরিমাণই ধাপের সংখ্যা সীমিত করে।",
+        opt_bio_13_36_c: "বিয়োজক মৃতদেহ ভাঙে; এটি ধাপের সংখ্যা সীমিত করে না।",
+        opt_bio_13_36_d: "উৎপাদক কত প্রাণীর খাদ্য জোগাবে তার এমন কোনো নির্দিষ্ট সীমা নেই।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       },
-      proTipShortcut: "শক্তি ক্ষয় ৯৯.৯% হয়ে যায় বলেই শৃঙ্খল ছোট হয়।"
+      proTipShortcut: "ধাপ বাড়লে শক্তি কমে, তাই শিকল ছোট।"
     },
     difficulty: "HARD",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -201,30 +201,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_37",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "ট্রফিক স্তরে শক্তি স্থানান্তরের ১০% সূত্রটি (10% Law) কত সালে কে প্রস্তাব করেন?",
+    stem: "একটি শক্তি পিরামিডে প্রথম ট্রফিক লেভেলে শক্তি ১০০ একক হলে চতুর্থ ট্রফিক লেভেলে কত একক থাকবে?",
     options: [
-      { id: "opt_bio_13_37_a", text: "১৯৩৫ সালে এ. জি. ট্যান্সলে", isCorrect: false },
-      { id: "opt_bio_13_37_b", text: "১৯৪২ সালে রেমন্ড লিন্ডেম্যান", isCorrect: true },
-      { id: "opt_bio_13_37_c", text: "১৮৬৬ সালে আর্নস্ট হেকেল", isCorrect: false },
-      { id: "opt_bio_13_37_d", text: "১৯৬৯ সালে হুইটটেকার", isCorrect: false }
+      { id: "opt_bio_13_37_a", text: "১০", isCorrect: false },
+      { id: "opt_bio_13_37_b", text: "০.১", isCorrect: true },
+      { id: "opt_bio_13_37_c", text: "১", isCorrect: false },
+      { id: "opt_bio_13_37_d", text: "০.০১", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ১৯৪২ সালে রেমন্ড লিন্ডেম্যান।",
-      coreConcept: "আমেরিকান বাস্তুবিদ রেমন্ড লিন্ডেম্যান (Raymond Lindeman, 1942) ট্রফিক গতিবিদ্যায় ১০% শক্তি রূপান্তরের যুগান্তকারী সূত্র প্রদান করেন।",
+      directAnswer: "সঠিক উত্তর: ০.১।",
+      coreConcept: "চিত্র ১৩.০৬-এ শক্তির মান ১০০ → ১০ → ১ → ০.১। প্রতি ধাপে আগের স্তরের প্রায় ১০% শক্তি যায়।",
       distractorAnalysis: {
-        opt_bio_13_37_a: "১৯৩৫ সালে ট্যান্সলে বাস্তুতন্ত্র শব্দটি প্রস্তাব করেন।",
-        opt_bio_13_37_c: "হেকেল বাস্তুবিদ্যার সংজ্ঞা দেন।",
-        opt_bio_13_37_d: "হুইটটেকার ৫ রাজ্য শ্রেণিবিন্যাস প্রস্তাব করেন।"
+        opt_bio_13_37_a: "এটি দ্বিতীয় ট্রফিক লেভেলের শক্তি।",
+        opt_bio_13_37_c: "এটি তৃতীয় ট্রফিক লেভেলের শক্তি।",
+        opt_bio_13_37_d: "এটি পঞ্চম ট্রফিক লেভেলের শক্তি হতো।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 294
       },
-      proTipShortcut: "Lindeman (1942) = 10% Law।"
+      proTipShortcut: "১ম থেকে ৪র্থ লেভেলে যেতে তিন ধাপ, তাই তিনবার ১০ দিয়ে ভাগ।"
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -233,30 +233,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_38",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "বাস্তুতন্ত্রের কোন স্তরে জীবের মোট শুষ্ক ওজন বা বায়োমাস (Biomass) সাধারণত সবচেয়ে বেশি থাকে?",
+    stem: "কোন ক্ষেত্রে একটি খাদ্যশিকলে শক্তির অপচয় কম হবে?",
     options: [
-      { id: "opt_bio_13_38_a", text: "শীর্ষ মাংসাশী স্তরে", isCorrect: false },
-      { id: "opt_bio_13_38_b", text: "উৎপাদক স্তরে (T1)", isCorrect: true },
-      { id: "opt_bio_13_38_c", text: "২য় স্তরের খাদকে", isCorrect: false },
-      { id: "opt_bio_13_38_d", text: "কেবল বিয়োজক স্তরে", isCorrect: false }
+      { id: "opt_bio_13_38_a", text: "খাদ্যস্তরের সংখ্যা বেশি হলে", isCorrect: false },
+      { id: "opt_bio_13_38_b", text: "খাদ্যস্তরের সংখ্যা কম হলে", isCorrect: true },
+      { id: "opt_bio_13_38_c", text: "সর্বোচ্চ খাদক বেশি খেলে", isCorrect: false },
+      { id: "opt_bio_13_38_d", text: "বিয়োজকের সংখ্যা কম হলে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: উৎপাদক স্তরে (T1)।",
-      coreConcept: "স্থলজ বাস্তুতন্ত্রে উৎপাদক সবুজ উদ্ভিদের মোট জৈব ভর বা বায়োমাস অন্যান্য সকল স্তরের সম্মিলিত ভরের তুলনায় বহুগুণ বেশি থাকে।",
+      directAnswer: "সঠিক উত্তর: খাদ্যস্তরের সংখ্যা কম হলে।",
+      coreConcept: "এক জীব থেকে আরেক জীবে খাদ্যশক্তি যাওয়ার সময় প্রতিবার কিছু শক্তি অপচয় হয়। তাই খাদ্যস্তরের সংখ্যা কম হলে অপচয়ও কম হয়।",
       distractorAnalysis: {
-        opt_bio_13_38_a: "শীর্ষ মাংসাশী প্রাণীর সংখ্যা ও মোট ভর সবচেয়ে কম থাকে।",
-        opt_bio_13_38_c: "২য় স্তরের খাদকের ভর উৎপাদক অপেক্ষা অনেক কম।",
-        opt_bio_13_38_d: "বিয়োজকের ভর উৎপাদকের চেয়ে বেশি নয়।"
+        opt_bio_13_38_a: "স্তর যত বেশি, প্রতি স্থানান্তরে অপচয়ও তত বেশি।",
+        opt_bio_13_38_c: "খাদক বেশি খেলেও প্রতি ধাপের অপচয় থেকেই যায়।",
+        opt_bio_13_38_d: "বিয়োজক কমলে মৃতদেহ জমে, ধাপের অপচয় কমে না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
         pageNumber: 293
       },
-      proTipShortcut: "ভিত্তি বড় = উৎপাদক স্তরে শক্তি ও বায়োমাস সর্বোচ্চ।"
+      proTipShortcut: "কম স্তর = কম অপচয়।"
     },
     difficulty: "MEDIUM",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -265,30 +265,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_39",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "জীবদেহ থেকে শক্তির অপচয় মূলত কোন শারীরবৃত্তীয় প্রক্রিয়ায় তাপ হিসেবে ঘটে?",
+    stem: "চিত্র ১৩.০৫ অনুযায়ী জীবদেহ থেকে শক্তিক্ষয় ঘটে কোন প্রক্রিয়ায়?",
     options: [
-      { id: "opt_bio_13_39_a", text: "শ্বসন (Respiration)", isCorrect: true },
+      { id: "opt_bio_13_39_a", text: "শ্বসন", isCorrect: true },
       { id: "opt_bio_13_39_b", text: "সালোকসংশ্লেষণ", isCorrect: false },
-      { id: "opt_bio_13_39_c", text: "অ্যান্টিবায়োসিস", isCorrect: false },
-      { id: "opt_bio_13_39_d", text: "নাইট্রিফিকেশন", isCorrect: false }
+      { id: "opt_bio_13_39_c", text: "পরাগায়ন", isCorrect: false },
+      { id: "opt_bio_13_39_d", text: "বীজ বিতরণ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: শ্বসন (Respiration)।",
-      coreConcept: "সকল সজীব কোষে সংঘটিত শ্বসন প্রক্রিয়ায় গ্লুকোজ জারিত হয়ে এটিপি তৈরি করে এবং বড় একটি অংশ তাপশক্তি হিসেবে পরিবেশে নির্গত হয়।",
+      directAnswer: "সঠিক উত্তর: শ্বসন।",
+      coreConcept: "উৎপাদক, তৃণভোজী, মাংসাশী ও বিয়োজক—সবাই শ্বসনে সঞ্চিত শক্তির একাংশ ব্যবহার করে, যা তাপ হিসেবে পরিবেশে বেরিয়ে যায়।",
       distractorAnalysis: {
-        opt_bio_13_39_b: "সালোকসংশ্লেষণ শক্তি গ্রহণ করে, শক্তি অপচয় করে না।",
-        opt_bio_13_39_c: "অ্যান্টিবায়োসিস হলো জীবের রাসায়নিক মিথস্ক্রিয়া।",
-        opt_bio_13_39_d: "নাইট্রিফিকেশন হলো মাটিতে ব্যাকটেরিয়ার নাইট্রোজেন জারণ।"
+        opt_bio_13_39_b: "এতে শক্তি ক্ষয় নয়, সৌরশক্তি শর্করায় জমা হয়।",
+        opt_bio_13_39_c: "পরাগায়ন পরাগরেণু স্থানান্তরের ঘটনা, শক্তিক্ষয়ের পথ নয়।",
+        opt_bio_13_39_d: "বীজ বিতরণ উদ্ভিদের বিস্তার ঘটায়; শক্তিক্ষয়ের পথ হিসেবে দেখানো হয়নি।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
         pageNumber: 292
       },
-      proTipShortcut: "তাপ ক্ষয় = শ্বসন ক্রিয়া।"
+      proTipShortcut: "শ্বসন = শক্তির খরচ; সালোকসংশ্লেষণ = শক্তির সঞ্চয়।"
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -297,30 +297,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_40",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "বাস্তুতন্ত্রে শক্তি সংরক্ষণের সূত্র (Thermodynamics) অনুসারে কোনটি সত্য?",
+    stem: "বাস্তুতন্ত্রের কোন জীবগুলোর ক্ষেত্রে শ্বসনে শক্তিক্ষয় ঘটে?",
     options: [
-      { id: "opt_bio_13_40_a", text: "শক্তি সৃষ্টি বা ধ্বংস হতে পারে", isCorrect: false },
-      { id: "opt_bio_13_40_b", text: "শক্তি কেবল এক রূপ থেকে অন্য রূপে রূপান্তরিত হতে পারে", isCorrect: true },
-      { id: "opt_bio_13_40_c", text: "খাদকরা কোনো শক্তি ব্যয় ছাড়াই বৃদ্ধি পায়", isCorrect: false },
-      { id: "opt_bio_13_40_d", text: "উদ্ভিদ ১০০% সূর্যালোক শক্তিতে রূপান্তর করে", isCorrect: false }
+      { id: "opt_bio_13_40_a", text: "কেবল উৎপাদক ও তৃণভোজীর", isCorrect: false },
+      { id: "opt_bio_13_40_b", text: "উৎপাদক, খাদক ও বিয়োজক সবার", isCorrect: true },
+      { id: "opt_bio_13_40_c", text: "কেবল তৃণভোজী ও মাংসাশীর", isCorrect: false },
+      { id: "opt_bio_13_40_d", text: "কেবল মাংসাশী ও বিয়োজকের", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: শক্তি কেবল এক রূপ থেকে অন্য রূপে রূপান্তরিত হতে পারে।",
-      coreConcept: "তাপগতিবিদ্যার ১ম সূত্র অনুযায়ী শক্তি ধ্বংস হয় না, সৌর আলোকশক্তি উদ্ভিদে রাসায়নিক স্থিতিশক্তিতে এবং প্রাণীতে তাপ ও যান্ত্রিক শক্তিতে রূপান্তরিত হয়।",
+      directAnswer: "সঠিক উত্তর: উৎপাদক, খাদক ও বিয়োজক সবার।",
+      coreConcept: "চিত্র ১৩.০৫-এ উৎপাদক, তৃণভোজী, মাংসাশী ও বিয়োজক—চারটি থেকেই ‘শ্বসনে শক্তিক্ষয়’-এর দিকে তীর গেছে। সব সজীব কোষেই শ্বসন ঘটে।",
       distractorAnalysis: {
-        opt_bio_13_40_a: "শক্তি কখনো সৃষ্টি বা ধ্বংস হয় না।",
-        opt_bio_13_40_c: "খাদকরা বিপাকে বিপুল শক্তি ব্যয় করে।",
-        opt_bio_13_40_d: "উদ্ভিদ মাত্র ১-২% সৌরশক্তি আবদ্ধ করে।"
+        opt_bio_13_40_a: "মাংসাশী ও বিয়োজকও শ্বসন করে।",
+        opt_bio_13_40_c: "সবুজ উদ্ভিদ ও বিয়োজকও জীব; তাদেরও শ্বসন হয়।",
+        opt_bio_13_40_d: "উৎপাদক ও তৃণভোজীর শ্বসনেও শক্তিক্ষয় হয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 291
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 292
       },
-      proTipShortcut: "সৌরশক্তি → রাসায়নিক শক্তি → তাপশক্তি।"
+      proTipShortcut: "উদ্ভিদও শ্বসন করে, শুধু সালোকসংশ্লেষণ নয়।"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -329,7 +329,7 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_41",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "কোন পুষ্টি স্তরে শক্তির ঘনত্ব সবচেয়ে কম থাকে?",
+    stem: "কোন ট্রফিক লেভেলে সঞ্চিত শক্তির পরিমাণ সবচেয়ে কম?",
     options: [
       { id: "opt_bio_13_41_a", text: "উৎপাদক স্তরে", isCorrect: false },
       { id: "opt_bio_13_41_b", text: "তৃণভোজী স্তরে", isCorrect: false },
@@ -337,8 +337,8 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_13_41_d", text: "সকল স্তরে সমান", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: সর্বোচ্চ বা শীর্ষ খাদক স্তরে।",
-      coreConcept: "প্রতি ধাপে ৯০% শক্তি অপচয় হতে হতে শীর্ষ পুষ্টি স্তরে (T4) পৌঁছাতে মোট আদি সৌরশক্তির মাত্র ০.০০১% অবশিষ্ট থাকে, তাই এখানে সঞ্চিত শক্তি সর্বনিম্ন।",
+      directAnswer: "সঠিক উত্তর: সর্বোচ্চ বা শীর্ষ খাদক স্তরে।",
+      coreConcept: "প্রতি ধাপে প্রায় ৯০% শক্তি কমতে থাকে। চিত্র ১৩.০৬ অনুযায়ী প্রথম লেভেলে ১০০ একক থাকলে চতুর্থ লেভেলে থাকে ০.১ একক, অর্থাৎ উৎপাদকের শক্তির মাত্র ০.১%।",
       distractorAnalysis: {
         opt_bio_13_41_a: "উৎপাদকে সঞ্চিত শক্তি সবচেয়ে বেশি থাকে।",
         opt_bio_13_41_b: "তৃণভোজীতে মাংসাশীর চেয়ে অনেক বেশি শক্তি থাকে।",
@@ -346,13 +346,13 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
         pageNumber: 293
       },
-      proTipShortcut: "শীর্ষ খাদক = সর্বনিম্ন অবশিষ্ট শক্তি।"
+      proTipShortcut: "উপরে শক্তি সবচেয়ে কম, নিচে সবচেয়ে বেশি।"
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -361,7 +361,7 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_42",
     topicId: "top_ssc_biology_ch13_3",
     type: "MCQ",
-    stem: "“ঘাস (১০,০০০ J) → হরিণ (১,০০০ J) → বাঘ (X J)”—এখানে X এর মান কত?",
+    stem: "“ঘাস (১০,০০০ J) → হরিণ (১,০০০ J) → বাঘ (X J)”—এই শিকলে X-এর মান প্রায় কত?",
     options: [
       { id: "opt_bio_13_42_a", text: "১০০ J", isCorrect: true },
       { id: "opt_bio_13_42_b", text: "৫০০ J", isCorrect: false },
@@ -369,22 +369,22 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_13_42_d", text: "১ J", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ১০০ J।",
-      coreConcept: "লিন্ডেম্যানের ১০% নীতি অনুযায়ী হরিণের ১,০০০ জুলের মাত্র ১০% অর্থাৎ ১০০ জুল বাঘের দেহে সঞ্চিত হবে ($১,০০০ \\times ১০\\% = ১০০\\text{ J}$)।",
+      directAnswer: "সঠিক উত্তর: ১০০ J।",
+      coreConcept: "এক ট্রফিক লেভেলের প্রায় ১০% শক্তি পরের লেভেলে যায়। তাই X = ১,০০০ J × ১০% = ১০০ J।",
       distractorAnalysis: {
         opt_bio_13_42_b: "৫০% শক্তি স্থানান্তরিত হয় না, মাত্র ১০% হয়।",
-        opt_bio_13_42_c: "১০ জুল পেত যদি বাঘের পরে আরও কোনো খাদক থাকত।",
-        opt_bio_13_42_d: "১ জুল হলো তার পরবর্তী স্তরের হিসাব।"
+        opt_bio_13_42_c: "১০ J হলো আরও এক ধাপ পরের মান; বাঘ খাদ্য পায় সরাসরি হরিণ থেকে।",
+        opt_bio_13_42_d: "১ J হলো আরও দুই ধাপ পরের মান; এখানে হরিণ থেকে বাঘ মাত্র এক ধাপ।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       },
-      proTipShortcut: "১০০০ এর ১০% = ১০০ জুল।"
+      proTipShortcut: "১,০০০-এর ১০% = ১০০।"
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -397,30 +397,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_43",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "বায়ুমণ্ডলে মুক্ত নাইট্রোজেন ($N_2$) গ্যাসের শতকরা অনুপাত কত?",
+    stem: "বাস্তুতন্ত্রে পুষ্টিদ্রব্যের চক্রাকারে প্রবাহিত হওয়ার প্রক্রিয়াকে কী বলে?",
     options: [
-      { id: "opt_bio_13_43_a", text: "২০.৯%", isCorrect: false },
-      { id: "opt_bio_13_43_b", text: "৭৮.০৯%", isCorrect: true },
-      { id: "opt_bio_13_43_c", text: "০.০৩%", isCorrect: false },
-      { id: "opt_bio_13_43_d", text: "০.৯৩%", isCorrect: false }
+      { id: "opt_bio_13_43_a", text: "শক্তিপ্রবাহ", isCorrect: false },
+      { id: "opt_bio_13_43_b", text: "পুষ্টিপ্রবাহ", isCorrect: true },
+      { id: "opt_bio_13_43_c", text: "খাদ্যশিকল", isCorrect: false },
+      { id: "opt_bio_13_43_d", text: "সহাবস্থান", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ৭৮.০৯%।",
-      coreConcept: "বায়ুমণ্ডলে নাইট্রোজেন গ্যাস সবচেয়ে বেশি থাকে—প্রায় ৭৮.০৯%, তবে কোনো জীবই একে সরাসরি পত্ররন্ধ্র বা শ্বাস দিয়ে গ্রহণ করতে পারে না।",
+      directAnswer: "সঠিক উত্তর: পুষ্টিপ্রবাহ।",
+      coreConcept: "উদ্ভিদ অজৈব বস্তু নিয়ে খাদ্য তৈরি করে, তা প্রাণীতে যায়, আর মৃত্যুর পর বিয়োজক সেগুলো অজৈব বস্তুতে পরিণত করে ফিরিয়ে দেয়। পুষ্টিদ্রব্যের এই চক্রাকার প্রবাহই পুষ্টিপ্রবাহ।",
       distractorAnalysis: {
-        opt_bio_13_43_a: "২০.৯% হলো অক্সিজেনের শতকরা পরিমাণ।",
-        opt_bio_13_43_c: "০.০৩-০.০৪% হলো কার্বন ডাই-অক্সাইডের পরিমাণ।",
-        opt_bio_13_43_d: "০.৯৩% হলো নিষ্ক্রিয় আর্গন গ্যাসের পরিমাণ।"
+        opt_bio_13_43_a: "শক্তিপ্রবাহ একমুখী, চক্রাকার নয়।",
+        opt_bio_13_43_c: "খাদ্যশিকল হলো উৎপাদক থেকে খাদকে খাদ্যশক্তির ধারা; এটি পুষ্টিপ্রবাহের মাধ্যম, নিজে চক্র নয়।",
+        opt_bio_13_43_d: "সহাবস্থান হলো জীবদের মধ্যকার জৈবিক সম্পর্ক।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 291
       },
-      proTipShortcut: "N2 = ৭৮.০৯%, O2 = ২০.৯%, CO2 = ০.০৩-০.০৪%।"
+      proTipShortcut: "পুষ্টি = চক্র, শক্তি = একমুখী।"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -429,30 +429,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_44",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "শিম ও ডাল জাতীয় উদ্ভিদের মূলের নডিউলে নাইট্রোজেন সংবন্ধন করে কোন ব্যাকটেরিয়া?",
+    stem: "শিমজাতীয় উদ্ভিদের মূলের গুটিতে (Nodule) থেকে বায়বীয় নাইট্রোজেন সংবন্ধন করে কোনটি?",
     options: [
-      { id: "opt_bio_13_44_a", text: "Nitrosomonas", isCorrect: false },
+      { id: "opt_bio_13_44_a", text: "Penicillium", isCorrect: false },
       { id: "opt_bio_13_44_b", text: "Rhizobium", isCorrect: true },
-      { id: "opt_bio_13_44_c", text: "Pseudomonas", isCorrect: false },
-      { id: "opt_bio_13_44_d", text: "Nitrobacter", isCorrect: false }
+      { id: "opt_bio_13_44_c", text: "Escherichia coli", isCorrect: false },
+      { id: "opt_bio_13_44_d", text: "Pseudomonas", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: Rhizobium।",
-      coreConcept: "রাইজোবিয়াম (Rhizobium) ব্যাকটেরিয়া লেগুমিনাস (শিম জাতীয়) উদ্ভিদের মূলে বাস করে মিথোজীবী হিসেবে বায়ুমণ্ডলীয় নাইট্রোজেন আবদ্ধ করে গাছকে দেয়।",
+      directAnswer: "সঠিক উত্তর: Rhizobium।",
+      coreConcept: "রাইজোবিয়াম (Rhizobium) ব্যাকটেরিয়া শিমজাতীয় উদ্ভিদের শিকড়ে গুটি তৈরি করে বায়বীয় নাইট্রোজেন সংবন্ধন করে। উদ্ভিদ নাইট্রোজেন পায়, ব্যাকটেরিয়া পায় শর্করাজাতীয় খাদ্য।",
       distractorAnalysis: {
-        opt_bio_13_44_a: "Nitrosomonas অ্যামোনিয়াকে নাইট্রাইটে পরিণত করে।",
-        opt_bio_13_44_c: "Pseudomonas মাটির নাইট্রেট ভেঙে বায়ুতে N2 গ্যাস ফেরত পাঠায়।",
-        opt_bio_13_44_d: "Nitrobacter নাইট্রাইটকে নাইট্রেটে রূপান্তর করে।"
+        opt_bio_13_44_a: "এটি ছত্রাক; পেনিসিলিন আবিষ্কারের সাথে যুক্ত।",
+        opt_bio_13_44_c: "এটি মানুষের অন্ত্রে বাস করে; মূলের গুটি তৈরি করে না।",
+        opt_bio_13_44_d: "জিন প্রকৌশলে পাওয়া এর একটি জাত তেল নষ্ট করে; মূলে গুটি তৈরি করে না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৫.২",
+        pageNumber: 298
       },
-      proTipShortcut: "Rhizobium = মূলের নডিউল = N2 সংবন্ধন।"
+      proTipShortcut: "রাইজোবিয়াম = শিমজাতীয় উদ্ভিদের গুটি।"
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -461,30 +461,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_45",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "মাটিতে নাইট্রাইট ($NO_2^-$) লবণকে নাইট্রেটে ($NO_3^-$) জারিত করে কোন ব্যাকটেরিয়া?",
+    stem: "পুষ্টিদ্রব্য প্রবাহের চিত্রে বিয়োজক থেকে পুষ্টি উৎপাদকে পৌঁছানোর আগে কোথায় জমা হয়?",
     options: [
-      { id: "opt_bio_13_45_a", text: "Nitrosomonas", isCorrect: false },
-      { id: "opt_bio_13_45_b", text: "Nitrobacter", isCorrect: true },
-      { id: "opt_bio_13_45_c", text: "Pseudomonas", isCorrect: false },
-      { id: "opt_bio_13_45_d", text: "Clostridium", isCorrect: false }
+      { id: "opt_bio_13_45_a", text: "তৃণভোজী প্রাণীতে", isCorrect: false },
+      { id: "opt_bio_13_45_b", text: "পুষ্টি ভান্ডারে", isCorrect: true },
+      { id: "opt_bio_13_45_c", text: "মাংসাশী প্রাণীতে", isCorrect: false },
+      { id: "opt_bio_13_45_d", text: "সবুজ উদ্ভিদের ফলে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: Nitrobacter।",
-      coreConcept: "নাইট্রিফিকেশনের ২য় ধাপে নাইট্রোব্যাকটার (Nitrobacter) ব্যাকটেরিয়া নাইট্রাইটকে জারিত করে নাইট্রেট তৈরি করে, যা উদ্ভিদ সহজে শোষণ করতে পারে।",
+      directAnswer: "সঠিক উত্তর: পুষ্টি ভান্ডারে।",
+      coreConcept: "চিত্র ১৩.০৫-এ পথটি হলো বিয়োজক → পুষ্টি ভান্ডার → উৎপাদক। মাটি ও পানির এই ভান্ডার থেকে উদ্ভিদ আবার অজৈব বস্তু নেয়।",
       distractorAnalysis: {
-        opt_bio_13_45_a: "Nitrosomonas ১ম ধাপে অ্যামোনিয়াকে নাইট্রাইটে রূপান্তর করে।",
-        opt_bio_13_45_c: "Pseudomonas হলো ডিনাইট্রিফাইং ব্যাকটেরিয়া।",
-        opt_bio_13_45_d: "Clostridium হলো মাটিতে মুক্তজীবী নাইট্রোজেন সংবন্ধনকারী ব্যাকটেরিয়া।"
+        opt_bio_13_45_a: "তৃণভোজী পুষ্টি পায় উৎপাদক খেয়ে, বিয়োজক থেকে নয়।",
+        opt_bio_13_45_c: "মাংসাশী থেকে পুষ্টি বিয়োজকে যায়, উল্টোটা নয়।",
+        opt_bio_13_45_d: "ফল উৎপাদকেরই অংশ; বিয়োজকের পুষ্টি সরাসরি সেখানে জমা হয় না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 292
       },
-      proTipShortcut: "অ্যামোনিয়া → নাইট্রোসোমোনাস → নাইট্রাইট → নাইট্রোব্যাকটার → নাইট্রেট।"
+      proTipShortcut: "বিয়োজক → পুষ্টি ভান্ডার → উৎপাদক।"
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -493,30 +493,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_46",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "ডিনাইট্রিফিকেশন (Denitrification) প্রক্রিয়ার প্রধান কাজ কোনটি?",
+    stem: "পুষ্টিপ্রবাহে বিয়োজক মৃত উদ্ভিদ ও প্রাণীর দেহকে কীসে রূপান্তরিত করে পরিবেশে ফিরিয়ে দেয়?",
     options: [
-      { id: "opt_bio_13_46_a", text: "বায়ুর মুক্ত নাইট্রোজেনকে মাটিতে আবদ্ধ করা", isCorrect: false },
-      { id: "opt_bio_13_46_b", text: "মাটির নাইট্রেট ভেঙে মুক্ত নাইট্রোজেন গ্যাস হিসেবে বায়ুমণ্ডলে ফিরিয়ে দেওয়া", isCorrect: true },
-      { id: "opt_bio_13_46_c", text: "ইউরিয়া সার তৈরি করা", isCorrect: false },
-      { id: "opt_bio_13_46_d", text: "উদ্ভিদ কোষে প্রোটিন তৈরি করা", isCorrect: false }
+      { id: "opt_bio_13_46_a", text: "সৌরশক্তিতে", isCorrect: false },
+      { id: "opt_bio_13_46_b", text: "অজৈব বস্তুতে", isCorrect: true },
+      { id: "opt_bio_13_46_c", text: "সবুজ উদ্ভিদে", isCorrect: false },
+      { id: "opt_bio_13_46_d", text: "ফাইটোপ্ল্যাংকটনে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: মাটির নাইট্রেট ভেঙে মুক্ত নাইট্রোজেন গ্যাস হিসেবে বায়ুমণ্ডলে ফিরিয়ে দেওয়া।",
-      coreConcept: "Pseudomonas এবং Thiobacillus ব্যাকটেরিয়া মাটির অতিরিক্ত নাইট্রেট বিশ্লিষ্ট করে মুক্ত N2 গ্যাসে রূপান্তর করে বাতাসে পাঠিয়ে নাইট্রোজেন চক্র সম্পন্ন করে।",
+      directAnswer: "সঠিক উত্তর: অজৈব বস্তুতে।",
+      coreConcept: "মৃত্যুর পর বিয়োজক উদ্ভিদ ও প্রাণীর দেহ খাদ্য হিসেবে ব্যবহার করে অজৈব বস্তুতে রূপান্তরিত করে। সবুজ উদ্ভিদ এই অজৈব বস্তু নিয়ে আবার খাদ্য তৈরি করে।",
       distractorAnalysis: {
-        opt_bio_13_46_a: "এটি নাইট্রোজেন সংবন্ধনের কাজ।",
-        opt_bio_13_46_c: "ইউরিয়া শিল্পকারখানায় রাসায়নিকভাবে তৈরি হয়।",
-        opt_bio_13_46_d: "প্রোটিন তৈরি উদ্ভিদের আত্তীকরণ প্রক্রিয়া।"
+        opt_bio_13_46_a: "শক্তির মূল উৎস সূর্য; কোনো জীব সৌরশক্তি তৈরি করতে পারে না।",
+        opt_bio_13_46_c: "বিয়োজক উদ্ভিদ বানায় না, উদ্ভিদের পুষ্টির জোগান ফেরায়।",
+        opt_bio_13_46_d: "ফাইটোপ্ল্যাংকটন জীব; মৃতদেহ ভেঙে জীব তৈরি হয় না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 297
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 291
       },
-      proTipShortcut: "ডি-নাইট্রিফিকেশন = নাইট্রেট ভেঙে বাতাসে ফেরত।"
+      proTipShortcut: "মৃতদেহ (জৈব) → বিয়োজক → অজৈব বস্তু।"
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -525,30 +525,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_47",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "বজ্রপাতের সময় উচ্চ তাপে নাইট্রোজেন ও অক্সিজেন বিক্রিয়া করে কোন গ্যাস উৎপন্ন করে?",
+    stem: "বাস্তুতন্ত্রে পুষ্টি ও শক্তির প্রবাহের তুলনায় কোনটি সঠিক?",
     options: [
-      { id: "opt_bio_13_47_a", text: "অ্যামোনিয়া (NH3)", isCorrect: false },
-      { id: "opt_bio_13_47_b", text: "নাইট্রিক অক্সাইড (NO)", isCorrect: true },
-      { id: "opt_bio_13_47_c", text: "নাইট্রোজেন পেন্টক্সাইড", isCorrect: false },
-      { id: "opt_bio_13_47_d", text: "মিথেন", isCorrect: false }
+      { id: "opt_bio_13_47_a", text: "পুষ্টি একমুখী, শক্তি চক্রাকারে ঘোরে", isCorrect: false },
+      { id: "opt_bio_13_47_b", text: "পুষ্টি চক্রাকারে ঘোরে, শক্তি একমুখী", isCorrect: true },
+      { id: "opt_bio_13_47_c", text: "পুষ্টি ও শক্তি দুটিই চক্রাকারে ঘোরে", isCorrect: false },
+      { id: "opt_bio_13_47_d", text: "পুষ্টি ও শক্তি দুটিই একমুখী", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: নাইট্রিক অক্সাইড (NO)।",
-      coreConcept: "বিদ্যুৎ ক্ষরণের প্রায় ৩০০০°C তাপে N2 + O2 → 2NO বিক্রিয়া ঘটে, যা পরে জারিত হয়ে NO2 হয় এবং বৃষ্টির পানিতে মিশে এসিড বৃষ্টি হয়ে মাটিতে নাইট্রেট গঠন করে।",
+      directAnswer: "সঠিক উত্তর: পুষ্টি চক্রাকারে ঘোরে, শক্তি একমুখী।",
+      coreConcept: "পুষ্টিদ্রব্য বিয়োজকের মাধ্যমে পরিবেশে ফিরে আবার উদ্ভিদে যায় (চক্রাকার)। শক্তি প্রতি ধাপে তাপ হিসেবে বেরিয়ে যায় এবং একদিকেই চলে (একমুখী)।",
       distractorAnalysis: {
-        opt_bio_13_47_a: "অ্যামোনিয়া জীবদেহের পচনে গঠিত হয়।",
-        opt_bio_13_47_c: "পেন্টক্সাইড সরাসরি বিদ্যুৎ ক্ষরণে প্রধানত হয় না।",
-        opt_bio_13_47_d: "মিথেন একটি হাইড্রোকার্বন গ্যাস।"
+        opt_bio_13_47_a: "সম্পর্কটি উল্টো বলা হয়েছে।",
+        opt_bio_13_47_c: "শক্তিপ্রবাহ কখনো বিপরীতমুখী করা যায় না, তাই চক্র হয় না।",
+        opt_bio_13_47_d: "বিয়োজকের কাজে পুষ্টি আবার উৎপাদকে ফেরে, তাই এটি একমুখী নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       },
       proTipShortcut: "বজ্রপাত: N2 + O2 → 2NO।"
     },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -557,30 +557,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_48",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "কার্বন চক্রে পরিবেশের বায়ুমণ্ডল থেকে কার্বন ডাই-অক্সাইড গ্যাস অপসারণের একমাত্র প্রধান প্রক্রিয়া কোনটি?",
+    stem: "জীবকুল শ্বসনে যে CO₂ ত্যাগ করে, সবুজ উদ্ভিদ তা কোন কাজে ব্যবহার করে?",
     options: [
-      { id: "opt_bio_13_48_a", text: "সালোকসংশ্লেষণ (Photosynthesis)", isCorrect: true },
-      { id: "opt_bio_13_48_b", text: "শ্বসন (Respiration)", isCorrect: false },
-      { id: "opt_bio_13_48_c", text: "জীবাশ্ম জ্বালানি দহন", isCorrect: false },
-      { id: "opt_bio_13_48_d", text: "আগ্নেয়গিরির অগ্ন্যুৎপাত", isCorrect: false }
+      { id: "opt_bio_13_48_a", text: "সালোকসংশ্লেষণে", isCorrect: true },
+      { id: "opt_bio_13_48_b", text: "শ্বসনে", isCorrect: false },
+      { id: "opt_bio_13_48_c", text: "পর-পরাগায়নে", isCorrect: false },
+      { id: "opt_bio_13_48_d", text: "বীজ বিতরণে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: সালোকসংশ্লেষণ (Photosynthesis)।",
-      coreConcept: "একমাত্র সবুজ উদ্ভিদই সালোকসংশ্লেষণ প্রক্রিয়ায় বায়ুমণ্ডলের কার্বন ডাই-অক্সাইড গ্রহণ করে জৈব শর্করা হিসেবে আবদ্ধ করে; বাকি সকল প্রক্রিয়া CO2 বাতাসে ফেরত দেয়।",
+      directAnswer: "সঠিক উত্তর: সালোকসংশ্লেষণে।",
+      coreConcept: "জীবকুলের শ্বসনের CO₂ সবুজ উদ্ভিদ সালোকসংশ্লেষণে ব্যবহার করে এবং O₂ ত্যাগ করে, যা আবার জীবকুলের শ্বসনে লাগে। এভাবে উদ্ভিদ ও প্রাণী পরস্পর নির্ভরশীল।",
       distractorAnalysis: {
-        opt_bio_13_48_b: "শ্বসনে CO2 বাতাসে নির্গত হয়।",
-        opt_bio_13_48_c: "দহনে বিপুল পরিমাণ CO2 বাতাসে ছড়ায়।",
-        opt_bio_13_48_d: "অগ্ন্যুৎপাতে ভূগর্ভের CO2 বায়ুমণ্ডলে মুক্ত হয়।"
+        opt_bio_13_48_b: "শ্বসনে CO₂ তৈরি হয়; ব্যবহৃত হয় O₂।",
+        opt_bio_13_48_c: "পর-পরাগায়নে কীটপতঙ্গ সাহায্য করে; এতে CO₂ লাগে না।",
+        opt_bio_13_48_d: "বীজ বিতরণে পশুপাখি সাহায্য করে; এতে CO₂ লাগে না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 294
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৫.২",
+        pageNumber: 296
       },
-      proTipShortcut: "CO2 শোষণকারী = সালোকসংশ্লেষণ।"
+      proTipShortcut: "শ্বসনের CO₂ → সালোকসংশ্লেষণ; সালোকসংশ্লেষণের O₂ → শ্বসন।"
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -589,30 +589,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_49",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "বায়ুমণ্ডলে কার্বন ডাই-অক্সাইডের স্বাভাবিক শতকরা পরিমাণ কত?",
+    stem: "নিচের কোনটি গ্রিনহাউস গ্যাস নয়?",
     options: [
-      { id: "opt_bio_13_49_a", text: "০.০৩-০.০৪%", isCorrect: true },
-      { id: "opt_bio_13_49_b", text: "০.৩-০.৪%", isCorrect: false },
-      { id: "opt_bio_13_49_c", text: "৩.০%", isCorrect: false },
-      { id: "opt_bio_13_49_d", text: "২১.০%", isCorrect: false }
+      { id: "opt_bio_13_49_a", text: "অক্সিজেন (O₂)", isCorrect: true },
+      { id: "opt_bio_13_49_b", text: "মিথেন (CH₄)", isCorrect: false },
+      { id: "opt_bio_13_49_c", text: "নাইট্রাস অক্সাইড (N₂O)", isCorrect: false },
+      { id: "opt_bio_13_49_d", text: "কার্বন ডাই-অক্সাইড (CO₂)", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ০.০৩-০.০৪%।",
-      coreConcept: "বাতাসে কার্বন ডাই-অক্সাইডের ঘনত্ব প্রায় ০.০৩% থেকে ০.০৪% (৩০০-৪০০ পিপিএম); এটি গ্রিনহাউস গ্যাসের ভূমিকা পালন করে পৃথিবীর গড় তাপমাত্রা সহনীয় রাখে।",
+      directAnswer: "সঠিক উত্তর: অক্সিজেন (O₂)।",
+      coreConcept: "বইয়ে গ্রিনহাউস গ্যাস হিসেবে CO₂, CO, CH₄, N₂O ইত্যাদির নাম আছে। এগুলো বাড়লে বায়ুর তাপমাত্রা বাড়ে, যাকে গ্রিনহাউস ইফেক্ট বলে।",
       distractorAnalysis: {
-        opt_bio_13_49_b: "০.৩% হলে তীব্র গ্রিনহাউস উত্তাপ সৃষ্টি হতো।",
-        opt_bio_13_49_c: "৩% ঘনত্ব জীবের জন্য বিষাক্ত।",
-        opt_bio_13_49_d: "২১% হলো অক্সিজেনের মাত্রা।"
+        opt_bio_13_49_b: "মিথেন একটি গ্রিনহাউস গ্যাস; বইয়ে এর উৎপাদন কমাতে বলা হয়েছে।",
+        opt_bio_13_49_c: "এটিও গ্রিনহাউস গ্যাস।",
+        opt_bio_13_49_d: "এটি প্রধান পরিচিত গ্রিনহাউস গ্যাস।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 294
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৬",
+        pageNumber: 300
       },
-      proTipShortcut: "বাতাসে CO2 = ০.০৩-০.০৪%।"
+      proTipShortcut: "গ্রিনহাউস গ্যাস: CO₂, CO, CH₄, N₂O।"
     },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -621,30 +621,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_50",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "মৃত জীবদেহ থেকে অ্যামোনিয়া তৈরির প্রক্রিয়াকে কী বলা হয়?",
+    stem: "উদ্ভিদ নিজের তৈরি খাদ্যের কিছু অংশ নিজ প্রয়োজনে ব্যবহার করে। অবশিষ্ট অংশের কী হয়?",
     options: [
-      { id: "opt_bio_13_50_a", text: "অ্যামোনিফিকেশন (Ammonification)", isCorrect: true },
-      { id: "opt_bio_13_50_b", text: "নাইট্রিফিকেশন", isCorrect: false },
-      { id: "opt_bio_13_50_c", text: "ডিনাইট্রিফিকেশন", isCorrect: false },
-      { id: "opt_bio_13_50_d", text: "আত্তীকরণ", isCorrect: false }
+      { id: "opt_bio_13_50_a", text: "উদ্ভিদদেহে জমা থাকে", isCorrect: true },
+      { id: "opt_bio_13_50_b", text: "বায়ুতে মিশে যায়", isCorrect: false },
+      { id: "opt_bio_13_50_c", text: "মূল দিয়ে বেরিয়ে যায়", isCorrect: false },
+      { id: "opt_bio_13_50_d", text: "তখনই বিয়োজকে যায়", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: অ্যামোনিফিকেশন (Ammonification)।",
-      coreConcept: "বিয়োজক ব্যাকটেরিয়া ও ছত্রাক মৃতদেহের প্রোটিন ও নাইট্রোজেনঘটিত বর্জ্য ভেঙে অ্যামোনিয়া বা অ্যামোনিয়াম যৌগ তৈরি করার প্রক্রিয়াকে অ্যামোনিফিকেশন বলে।",
+      directAnswer: "সঠিক উত্তর: উদ্ভিদদেহে জমা থাকে।",
+      coreConcept: "উদ্ভিদদেহে জমা খাদ্যই তৃণভোজী প্রাণী খায় এবং পর্যায়ক্রমে মাংসাশী প্রাণীতে যায়। এভাবে খাদ্যশৃঙ্খলের মাধ্যমে পুষ্টি প্রবাহিত হয়।",
       distractorAnalysis: {
-        opt_bio_13_50_b: "অ্যামোনিয়া থেকে নাইট্রেট তৈরি হলো নাইট্রিফিকেশন।",
-        opt_bio_13_50_c: "নাইট্রেট থেকে N2 গ্যাস হওয়া হলো ডিনাইট্রিফিকেশন।",
-        opt_bio_13_50_d: "উদ্ভিদ দ্বারা পুষ্টি গ্রহণ হলো আত্তীকরণ।"
+        opt_bio_13_50_b: "খাদ্য (শর্করা) বায়ুতে মেশে না; উদ্ভিদ বায়ুতে ছাড়ে অক্সিজেন।",
+        opt_bio_13_50_c: "মূল পানি ও খনিজ শোষণ করে; সঞ্চিত খাদ্য বের করে দেয় না।",
+        opt_bio_13_50_d: "বিয়োজক কাজ করে উদ্ভিদের মৃত্যু বা বর্জ্যের পর।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 291
       },
-      proTipShortcut: "মৃত প্রোটিন → অ্যামোনিয়া = অ্যামোনিফিকেশন।"
+      proTipShortcut: "উদ্ভিদের সঞ্চয়ই তৃণভোজীর খাদ্য।"
     },
     difficulty: "MEDIUM",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -653,30 +653,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_51",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "উদ্ভিদ মূলরোমের মাধ্যমে মাটি থেকে নাইট্রোজেন প্রধানত কোন যৌগে শোষণ করে?",
+    stem: "উদ্ভিদ চাষে বেশি করে জৈব সার দিতে বলা হয় কেন?",
     options: [
-      { id: "opt_bio_13_51_a", text: "গ্যাসীয় নাইট্রোজেন (N2)", isCorrect: false },
-      { id: "opt_bio_13_51_b", text: "নাইট্রেট লবণ (NO3-)", isCorrect: true },
-      { id: "opt_bio_13_51_c", text: "নাইট্রোজেন ডাই-অক্সাইড গ্যাস", isCorrect: false },
-      { id: "opt_bio_13_51_d", text: "ইউরিয়া দ্রবণ", isCorrect: false }
+      { id: "opt_bio_13_51_a", text: "জৈব বস্তু মাটির অণুজীব ধ্বংস করে", isCorrect: false },
+      { id: "opt_bio_13_51_b", text: "জৈব বস্তু উদ্ভিদের জন্য বেশি পুষ্টিকর", isCorrect: true },
+      { id: "opt_bio_13_51_c", text: "জৈব বস্তু সৌরশক্তির বিকল্প উৎস", isCorrect: false },
+      { id: "opt_bio_13_51_d", text: "জৈব বস্তু জীবের আগেই পরিবেশে ছিল", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: নাইট্রেট লবণ (NO3-)।",
-      coreConcept: "উদ্ভিদ মূলরোমের মাধ্যমে পানির সাথে দ্রবীভূত নাইট্রেট আয়ন ($NO_3^-$) এবং কিছু ক্ষেত্রে অ্যামোনিয়াম আয়ন ($NH_4^+$) শোষণ করে প্রোটিন সংশ্লেষণ করে।",
+      directAnswer: "সঠিক উত্তর: জৈব বস্তু উদ্ভিদের জন্য বেশি পুষ্টিকর।",
+      coreConcept: "জৈব বস্তু বা হিউমাসে উদ্ভিদ ও প্রাণীর কোষ, টিস্যু ও অঙ্গ থাকে। এটি উদ্ভিদের জন্য বেশি পুষ্টিকর, তাই চাষে বেশি করে জৈব সার দিতে হয়।",
       distractorAnalysis: {
-        opt_bio_13_51_a: "গ্যাসীয় N2 উদ্ভিদ সরাসরি শোষণ করতে পারে না।",
-        opt_bio_13_51_c: "গ্যাসীয় NO2 মূল দ্বারা শোষিত হয় না।",
-        opt_bio_13_51_d: "ইউরিয়া মাটিতে ভেঙে অ্যামোনিয়াম ও নাইট্রেটে পরিণত হলে তা শোষিত হয়।"
+        opt_bio_13_51_a: "উল্টো; মাত্রাতিরিক্ত রাসায়নিক সার ও কীটনাশক উপকারী জীবাণু ধ্বংস করে।",
+        opt_bio_13_51_c: "সালোকসংশ্লেষণের শক্তি আসে সূর্য থেকে, সার থেকে নয়।",
+        opt_bio_13_51_d: "এটি অজৈব বস্তুর বৈশিষ্ট্য; জৈব বস্তু জীবদেহ থেকে আসে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.১",
+        pageNumber: 285
       },
-      proTipShortcut: "উদ্ভিদ শোষণ করে নাইট্রেট (NO3-)।"
+      proTipShortcut: "জৈব সার = বেশি পুষ্টি + মাটির জীবাণু নিরাপদ।"
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -685,30 +685,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_52",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "মাটিতে মুক্তজীবী (Free-living) নাইট্রোজেন সংবন্ধনকারী ব্যাকটেরিয়ার উদাহরণ কোনটি?",
+    stem: "পুষ্টিপ্রবাহের সঠিক ক্রম কোনটি?",
     options: [
-      { id: "opt_bio_13_52_a", text: "Azotobacter এবং Clostridium", isCorrect: true },
-      { id: "opt_bio_13_52_b", text: "Rhizobium", isCorrect: false },
-      { id: "opt_bio_13_52_c", text: "Pseudomonas", isCorrect: false },
-      { id: "opt_bio_13_52_d", text: "Penicillium", isCorrect: false }
+      { id: "opt_bio_13_52_a", text: "অজৈব বস্তু → উদ্ভিদ → তৃণভোজী → মাংসাশী → বিয়োজক → অজৈব বস্তু", isCorrect: true },
+      { id: "opt_bio_13_52_b", text: "অজৈব বস্তু → তৃণভোজী → উদ্ভিদ → মাংসাশী → বিয়োজক → অজৈব বস্তু", isCorrect: false },
+      { id: "opt_bio_13_52_c", text: "অজৈব বস্তু → বিয়োজক → উদ্ভিদ → মাংসাশী → তৃণভোজী → অজৈব বস্তু", isCorrect: false },
+      { id: "opt_bio_13_52_d", text: "উদ্ভিদ → অজৈব বস্তু → মাংসাশী → তৃণভোজী → বিয়োজক → উদ্ভিদ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: Azotobacter এবং Clostridium।",
-      coreConcept: "অ্যাজোটোব্যাকটার ও ক্লস্ট্রিডিয়াম কোনো উদ্ভিদের আশ্রয় ছাড়াই সরাসরি মাটির রন্ধ্রে মুক্তভাবে বাস করে নাইট্রোজেন সংবন্ধন করতে পারে।",
+      directAnswer: "সঠিক উত্তর: অজৈব বস্তু → উদ্ভিদ → তৃণভোজী → মাংসাশী → বিয়োজক → অজৈব বস্তু।",
+      coreConcept: "সবুজ উদ্ভিদ অজৈব বস্তু থেকে খাদ্য তৈরি করে, সেই খাদ্য তৃণভোজী হয়ে মাংসাশীতে যায়, শেষে বিয়োজক মৃতদেহকে অজৈব বস্তুতে ফেরায়। তাই প্রবাহটি যেখানে শুরু সেখানেই শেষ হয়।",
       distractorAnalysis: {
-        opt_bio_13_52_b: "Rhizobium হলো মিথোজীবী (Symbiotic), মুক্তজীবী নয়।",
-        opt_bio_13_52_c: "Pseudomonas ডিনাইট্রিফিকেশন ঘটায়।",
-        opt_bio_13_52_d: "Penicillium হলো একটি ছত্রাক যা অ্যান্টিবায়োটিক তৈরি করে।"
+        opt_bio_13_52_b: "কোনো প্রাণী অজৈব বস্তু থেকে খাদ্য তৈরি করতে পারে না; আগে উদ্ভিদ থাকতে হবে।",
+        opt_bio_13_52_c: "বিয়োজক কাজ করে মৃতদেহ ও বর্জ্যে, আর মাংসাশী তৃণভোজীকে খায়।",
+        opt_bio_13_52_d: "মাংসাশী অজৈব বস্তু খায় না এবং বিয়োজক প্রথমে অজৈব বস্তু ফেরায়, পরে উদ্ভিদ তা নেয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 291
       },
-      proTipShortcut: "মুক্তজীবী = Azotobacter; মিথোজীবী = Rhizobium।"
+      proTipShortcut: "চক্রে সবসময় উদ্ভিদ আগে, বিয়োজক শেষে।"
     },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -717,30 +717,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_53",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "জীবাশ্ম জ্বালানি (Fossil fuel) অতিরিক্ত দহনের ফলে পরিবেশে কোন গ্যাসীয় চক্রের স্বাভাবিক ভারসাম্য বিঘ্নিত হচ্ছে?",
+    stem: "পরিবেশ সংরক্ষণে জ্বালানি কাঠের পরিবর্তে কোন শক্তির ব্যবহার বাড়াতে হবে?",
     options: [
-      { id: "opt_bio_13_53_a", text: "কার্বন চক্র", isCorrect: true },
-      { id: "opt_bio_13_53_b", text: "ফসফরাস চক্র", isCorrect: false },
-      { id: "opt_bio_13_53_c", text: "পানি চক্র", isCorrect: false },
-      { id: "opt_bio_13_53_d", text: "ক্যালসিয়াম চক্র", isCorrect: false }
+      { id: "opt_bio_13_53_a", text: "সৌরশক্তি", isCorrect: true },
+      { id: "opt_bio_13_53_b", text: "কয়লা", isCorrect: false },
+      { id: "opt_bio_13_53_c", text: "ডিজেল", isCorrect: false },
+      { id: "opt_bio_13_53_d", text: "কাঠকয়লা", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: কার্বন চক্র।",
-      coreConcept: "ভূগর্ভে আবদ্ধ কয়লা, খনিজ তেল ও গ্যাস পুড়িয়ে বায়ুমণ্ডলে অতিরিক্ত CO2 নির্গমন করায় কার্বন চক্রের ভারসাম্য বিনষ্ট হয়ে বৈশ্বিক উষ্ণায়ন ও জলবায়ু বিপর্যয় ঘটছে।",
+      directAnswer: "সঠিক উত্তর: সৌরশক্তি।",
+      coreConcept: "কাঠ পোড়ালে গাছ কমে ও CO₂ বাড়ে। তাই বইয়ে জ্বালানি হিসেবে কাঠের পরিবর্তে সৌরশক্তির ব্যবহার বাড়াতে বলা হয়েছে।",
       distractorAnalysis: {
-        opt_bio_13_53_b: "ফসফরাস চক্র মূলত শিলা ও মাটিতে আবর্তিত হয়।",
-        opt_bio_13_53_c: "পানি চক্র বাষ্পীভবন ও বৃষ্টিপাতের ওপর নির্ভরশীল।",
-        opt_bio_13_53_d: "ক্যালসিয়াম একটি পাললিক চক্র।"
+        opt_bio_13_53_b: "কয়লা পোড়ালে CO₂ বাড়ে, যা গ্রিনহাউস ইফেক্ট বাড়ায়।",
+        opt_bio_13_53_c: "ডিজেল পোড়ালেও গ্রিনহাউস গ্যাস তৈরি হয়।",
+        opt_bio_13_53_d: "এটিও গাছ পুড়িয়ে তৈরি হয়, তাই বন ধ্বংস কমে না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 295
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৬",
+        pageNumber: 301
       },
-      proTipShortcut: "জীবাশ্ম জ্বালানি = হাইড্রোকার্বন = কার্বন চক্র।"
+      proTipShortcut: "কাঠ কম, সৌরশক্তি বেশি।"
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -749,30 +749,30 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_54",
     topicId: "top_ssc_biology_ch13_4",
     type: "MCQ",
-    stem: "ডিনাইট্রিফিকেশনের ফলে মাটিতে নাইট্রোজেনের পরিমাণের ওপর কী প্রভাব পড়ে?",
+    stem: "গ্রিনহাউস গ্যাস বেড়ে গেলে কোনটি ঘটবে?",
     options: [
-      { id: "opt_bio_13_54_a", text: "মাটিতে নাইট্রোজেনের পরিমাণ বেড়ে বিষাক্ত হয়", isCorrect: false },
-      { id: "opt_bio_13_54_b", text: "মাটি থেকে নাইট্রেট হ্রাস পায় এবং বায়ুমণ্ডলে N2 ফেরত যায়", isCorrect: true },
-      { id: "opt_bio_13_54_c", text: "মাটি স্থায়ীভাবে বন্ধ্যা হয়ে যায়", isCorrect: false },
-      { id: "opt_bio_13_54_d", text: "উদ্ভিদ দ্রুত নাইট্রোজেন শোষণ শুরু করে", isCorrect: false }
+      { id: "opt_bio_13_54_a", text: "উপকূল অঞ্চলের বিস্তার বাড়বে", isCorrect: false },
+      { id: "opt_bio_13_54_b", text: "সমুদ্রের পানির উচ্চতা বাড়বে", isCorrect: true },
+      { id: "opt_bio_13_54_c", text: "ঝড়-জলোচ্ছ্বাসের তীব্রতা কমবে", isCorrect: false },
+      { id: "opt_bio_13_54_d", text: "বায়ুর তাপমাত্রা কমতে থাকবে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: মাটি থেকে নাইট্রেট হ্রাস পায় এবং বায়ুমণ্ডলে N2 ফেরত যায়।",
-      coreConcept: "ডিনাইট্রিফিকেশনের মাধ্যমে মাটির অতিরিক্ত নাইট্রেট গ্যাসীয় নাইট্রোজেনে রূপান্তরিত হয়ে বায়ুমণ্ডলে ফিরে যায়, যা চক্রাকার সমতা বিধান করে।",
+      directAnswer: "সঠিক উত্তর: সমুদ্রের পানির উচ্চতা বাড়বে।",
+      coreConcept: "গ্রিনহাউস গ্যাস বাড়লে বায়ুর তাপমাত্রা বাড়ে। ফলে সমুদ্রের পানির উচ্চতা বাড়ে, উপকূল তলিয়ে যায়, আবহাওয়া বদলায়, রোগবালাইয়ে ফসলের ক্ষতি হয় এবং ঝড়-জলোচ্ছ্বাসের তীব্রতা বাড়ে।",
       distractorAnalysis: {
-        opt_bio_13_54_a: "নাইট্রোজেন বৃদ্ধি পায় না, বরং হ্রাস পায়।",
-        opt_bio_13_54_c: "এটি একটি স্বাভাবিক ভারসাম্য রক্ষাকারী প্রক্রিয়া, বন্ধ্যা করে না।",
-        opt_bio_13_54_d: "নাইট্রেট গ্যাস হয়ে উড়ে গেলে উদ্ভিদের গ্রহণযোগ্য নাইট্রেট কমে।"
+        opt_bio_13_54_a: "পানির উচ্চতা বাড়লে উপকূল তলিয়ে যায়, বিস্তার বাড়ে না।",
+        opt_bio_13_54_c: "বই অনুযায়ী তীব্রতা বাড়বে।",
+        opt_bio_13_54_d: "গ্রিনহাউস গ্যাস বাড়লে বায়ুর তাপমাত্রা বাড়ে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 297
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৬",
+        pageNumber: 300
       },
-      proTipShortcut: "ডিনাইট্রিফিকেশন = মাটি থেকে নাইট্রোজেন বায়ুতে মুক্তি।"
+      proTipShortcut: "গ্যাস বাড়ে → তাপ বাড়ে → সমুদ্রের পানি বাড়ে।"
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -785,25 +785,25 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_55",
     topicId: "top_ssc_biology_ch13_3",
     type: "CQ_CREATIVE",
-    stem: "একটি চার স্তরের খাদ্য শৃঙ্খলে সৌরশক্তি থেকে সবুজ উদ্ভিদ মোট ২০,০০০ জুল শক্তি শোষণ করে সঞ্চয় করল। এই শৃঙ্খলটি হলো:\nসবুজ ঘাস → ঘাসফড়িং → ব্যাঙ → সাপ।\nশিক্ষার্থী রবিন হিসাব করে দেখল যে সাপ পর্যন্ত পৌঁছাতে শক্তির পরিমাণ নাটকীয়ভাবে কমে গেছে। সে ভাবল, খাদ্য শৃঙ্খলটি যদি আরও লম্বা হতো তবে পঞ্চম স্তরের খাদক পর্যাপ্ত শক্তি পেত কি না।",
+    stem: "একটি খাদ্যশৃঙ্খলে সবুজ ঘাসে সঞ্চিত শক্তির পরিমাণ ২০,০০০ জুল। শৃঙ্খলটি হলো:\nসবুজ ঘাস → ঘাসফড়িং → ব্যাঙ → সাপ।\nরবিন হিসাব করে দেখল, সাপ পর্যন্ত পৌঁছাতে শক্তি অনেক কমে গেছে। সে ভাবল, শৃঙ্খলটি আরও লম্বা হলে উপরের খাদক পর্যাপ্ত শক্তি পেত কি না।",
     options: null,
     explanation: {
-      directAnswer: "খাদ্য শৃঙ্খলে লিন্ডেম্যানের ১০% নীতি অনুযায়ী প্রতি ট্রফিক স্তরে ৯০% শক্তি বিপাকীয় তাপে অপচয় ঘটে।",
-      coreConcept: "শক্তির একমুখী প্রবাহ এবং প্রতিটি স্তরে ৯০% শক্তি ক্ষয় হওয়ার কারণে উচ্চতর স্তরে শক্তির পরিমাণ অত্যন্ত কমে যায়।",
+      directAnswer: "গ) ঘাসফড়িং ২,০০০ J, ব্যাঙ ২০০ J, সাপ ২০ J। ঘ) প্রতি ধাপে প্রায় ৯০% শক্তি কমায় খাদ্যশিকল সাধারণত ৪ বা ৫ ধাপে সীমাবদ্ধ থাকে; আরও লম্বা হলে শক্তি প্রায় থাকে না।",
+      coreConcept: "এক ট্রফিক লেভেলের প্রায় ১০% শক্তি পরের লেভেলে যায়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "লিন্ডেম্যানের ১০% নীতিটি লিখলে ১ নম্বর।" },
-      kha: { mark: 2, criteria: "বাস্তুতন্ত্রে শক্তির প্রবাহকে কেন একমুখী বলা হয় তা ব্যাখ্যা করলে ২ নম্বর।" },
-      ga: { mark: 3, criteria: "উদ্দীপকের তথ্য অনুসারে ঘাসফড়িং, ব্যাঙ ও সাপের দেহে সঞ্চিত শক্তির পরিমাণ গাণিতিকভাবে নির্ণয় করলে ৩ নম্বর।" },
-      gha: { mark: 4, criteria: "রবিনের ভাবনানুযায়ী খাদ্য শৃঙ্খল ৪-৫ টির বেশি ট্রফিক স্তরে বিস্তৃত হওয়া কেন অসম্ভব তা শক্তির পিরামিডের আলোকে বিশ্লেষণ করলে ৪ নম্বর।" }
+      ka: { mark: 1, criteria: "সূর্যের নাম লিখলে ১।" },
+      kha: { mark: 2, criteria: "বিপরীতমুখী না হওয়ার কথা ১, তাপ হিসেবে হারানোর কারণ ১।" },
+      ga: { mark: 3, criteria: "তিনটি জীবের প্রতিটির সঠিক মানে ১ করে মোট ৩; শুধু ১০% নিয়ম লিখলে ১।" },
+      gha: { mark: 4, criteria: "আরও উপরের লেভেলের হিসাব ১, পিরামিডের আকারের ব্যাখ্যা ১, ৪-৫ ধাপের সীমা ১, স্পষ্ট সিদ্ধান্ত ১।" }
     },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -815,22 +815,22 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     stem: "শিক্ষক বোর্ডে একটি পিরামিডের চিত্র এঁকে দেখালেন যার ভিত্তিটি খুব চওড়া এবং চূড়াটি অত্যন্ত সূচালো। তিনি বললেন, “বাস্তুতন্ত্রে শক্তির প্রবাহ প্রকাশ করতে এই পিরামিড ব্যবহৃত হয়। সংখ্যা বা বায়োমাসের পিরামিড ক্ষেত্রবিশেষে উল্টানো হলেও শক্তির পিরামিড প্রকৃতিতে সর্বদা এমন খাড়াই থাকে।”",
     options: null,
     explanation: {
-      directAnswer: "শক্তির পিরামিড সর্বদা সোজা বা খাড়া (Upright) হওয়ার কারণ প্রতিটি ঊর্ধ্ব স্তরে শক্তির পরিমাণ অপরিহার্যভাবে হ্রাস পায়।",
-      coreConcept: "তাপগতিবিদ্যার সূত্র ও ট্রফিক শক্তি অপচয়ের কারণে উৎপাদক স্তরে শক্তি সর্বোচ্চ এবং শীর্ষ স্তরে শক্তি সর্বনিম্ন থাকে।",
+      directAnswer: "গ) ভূমি থেকে শীর্ষ পর্যন্ত শক্তি ১০০ → ১০ → ১ → ০.১ একক। ঘ) উপরের স্তর কেবল নিচের স্তরের অংশবিশেষ শক্তি পায়, তাই শক্তি পিরামিড কখনো উল্টাতে পারে না।",
+      coreConcept: "শক্তি পিরামিডের ভূমিতে উৎপাদক এবং শীর্ষে চূড়ান্ত খাদক থাকে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
         pageNumber: 293
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "শক্তির পিরামিড কাকে বলে তা লিখলে ১ নম্বর।" },
-      kha: { mark: 2, criteria: "উদ্ভিদ আপতিত সৌরশক্তির কতটুকু সালোকসংশ্লেষণে বাঁধে ব্যাখ্যা করলে ২ নম্বর।" },
-      ga: { mark: 3, criteria: "উদ্দীপকের চিত্রটির বিভিন্ন ট্রফিক স্তর চিহ্নিত করে শক্তির বণ্টন ছকে দেখালে ৩ নম্বর।" },
-      gha: { mark: 4, criteria: "“শক্তির পিরামিড কখনোই উল্টানো হতে পারে না”—শিক্ষকের এই মন্তব্যের যথার্থতা বৈজ্ঞানিক যুক্তিসহ মূল্যায়ন করলে ৪ নম্বর।" }
+      ka: { mark: 1, criteria: "প্রতিটি পুষ্টিস্তরের শক্তির বিন্যাস ছক হিসেবে সংজ্ঞা দিলে ১।" },
+      kha: { mark: 2, criteria: "বড়জোর ২% লিখলে ১, রাসায়নিক শক্তি হিসেবে জমার কথা ১।" },
+      ga: { mark: 3, criteria: "চারটি লেভেল ঠিক সাজালে ১, শক্তির মান ১, কমার কারণ ১।" },
+      gha: { mark: 4, criteria: "শক্তির উৎস কেবল নিচের স্তর ১, ১০% স্থানান্তর ও মান ১, সংখ্যার পিরামিডের সাথে তুলনা ১, সিদ্ধান্ত ১।" }
     },
     difficulty: "HARD",
-    boardSource: "চট্টগ্রাম বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -842,22 +842,22 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     stem: "একটি বন্যপ্রাণী অভয়ারণ্যে হরিণের তুলনায় বাঘের সংখ্যা খুবই কম। একদল দর্শনার্থী প্রশ্ন করল, “বনে যদি হরিণ হাজার হাজার থাকতে পারে, তবে বাঘের সংখ্যা কেন মাত্র গুটিকয়েক?” গাইড উত্তর দিলেন, “এটি কোনো আকস্মিক ঘটনা নয়, বরং প্রাকৃতিক খাদ্যশৃঙ্খল ও শক্তির রূপান্তরের কঠোর নিয়মের ফল।”",
     options: null,
     explanation: {
-      directAnswer: "ট্রফিক স্তরে শক্তি হ্রাসের ফলে শীর্ষ খাদকের জন্য প্রাপ্য শক্তির পরিমাণ খুব কম থাকে, তাই তাদের সংখ্যাও সীমিত হতে বাধ্য।",
-      coreConcept: "একটি শীর্ষ মাংসাশী প্রাণীকে বাঁচিয়ে রাখতে বিপুল পরিমাণ তৃণভোজী প্রাণী এবং তার জন্য সুবিশাল উৎপাদক বনভূমির প্রয়োজন হয়।",
+      directAnswer: "গ) উদ্ভিদ → হরিণ → বাঘ পথে প্রতি ধাপে প্রায় ১০% শক্তি যায়। ঘ) বাঘের স্তরে শক্তি কম ও চাহিদা বেশি, তাই বাঘের সংখ্যা স্বাভাবিকভাবেই কম; গাইডের বক্তব্য সঠিক।",
+      coreConcept: "উপরের ট্রফিক লেভেলে শক্তি কম বলে সেখানে কম সংখ্যক প্রাণী টিকে থাকতে পারে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৩",
-        pageNumber: 292
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 293
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "ট্রফিক লেভেল কী তা লিখলে ১ নম্বর।" },
-      kha: { mark: 2, criteria: "জীবদেহে শক্তির ৯০% অপচয় কীভাবে ঘটে তা ব্যাখ্যা করলে ২ নম্বর।" },
-      ga: { mark: 3, criteria: "হরিণ ও বাঘের মধ্যকার পুষ্টিশক্তি স্থানান্তরের প্রক্রিয়াটি উদ্দীপকের তথ্যানুযায়ী ব্যাখ্যা করলে ৩ নম্বর।" },
-      gha: { mark: 4, criteria: "গাইডের বক্তব্যের সত্যতা ট্রফিক স্তরের শক্তি রূপান্তর ও শিকারী-শিকার অনুপাতের আলোকে বিশ্লেষণ করলে ৪ নম্বর।" }
+      ka: { mark: 1, criteria: "শিকলের সবচেয়ে উপরের খাদক হিসেবে পরিচয় দিলে ১।" },
+      kha: { mark: 2, criteria: "শ্বসন ও কাজে তাপ হিসেবে খরচ ১, অব্যবহৃত অংশের কথা ১।" },
+      ga: { mark: 3, criteria: "সঠিক শৃঙ্খল ১, দুই ধাপে শক্তির স্থানান্তর ১, ১০% হিসাব বা উদাহরণ ১।" },
+      gha: { mark: 4, criteria: "স্তরভিত্তিক শক্তির তুলনা ১, বাঘের বেশি চাহিদা ১, সংখ্যা বেশি বা শূন্য হলে পরিণতি ১, মতামত ১।" }
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -869,22 +869,22 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     stem: "কৃষিবিদ ড. জামান লক্ষ্য করলেন তার পরীক্ষামূলক খামারের একটি জমিতে দীর্ঘদিন কোনো ডাল বা শিম জাতীয় ফসল চাষ না করায় এবং অতিরিক্ত রাসায়নিক প্রয়োগের ফলে মাটির স্বাভাবিক উর্বরতা কমে গেছে। তিনি জমিতে রাসায়নিক সার প্রয়োগ বন্ধ করে এক মৌসুম মসুর ও ছোলা চাষ করলেন। পরবর্তী মৌসুমে দেখা গেল জমিতে কোনো বাড়তি ইউরিয়া সার ছাড়াই ধানের বাম্পার ফলন হয়েছে।",
     options: null,
     explanation: {
-      directAnswer: "লেগুমিনাস উদ্ভিদের মূলের নডিউলে রাইজোবিয়াম ব্যাকটেরিয়ার নাইট্রোজেন সংবন্ধন মাটির উর্বরতা প্রাকৃতিকভাবে পুনরুদ্ধার করেছে।",
-      coreConcept: "জৈবিক নাইট্রোজেন সংবন্ধন কৃত্রিম রাসায়নিক সারের বিকল্প হিসেবে পরিবেশবান্ধব উপায়ে মাটিতে নাইট্রেটের জোগান দেয়।",
+      directAnswer: "গ) রাইজোবিয়াম মূলের গুটিতে বায়বীয় নাইট্রোজেন সংবন্ধন করেছে এবং ফসলের অবশেষ পচে তা মাটিতে মিশেছে। ঘ) উর্বরতা ধরে রাখতে শিমজাতীয় ফসল ও জৈব উপায় রাসায়নিক সারের চেয়ে টেকসই।",
+      coreConcept: "শিমজাতীয় উদ্ভিদ ও রাইজোবিয়ামের মিউচুয়ালিজম মাটিতে নাইট্রোজেনের জোগান বাড়ায়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৫.২",
+        pageNumber: 298
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "নাইট্রোজেন সংবন্ধন কাকে বলে তা লিখলে ১ নম্বর।" },
-      kha: { mark: 2, criteria: "উদ্ভিদ সরাসরি বায়ুমণ্ডলীয় N2 গ্রহণ করতে পারে না কেন তা ব্যাখ্যা করলে ২ নম্বর।" },
-      ga: { mark: 3, criteria: "ড. জামানের জমিতে মসুর ও ছোলা চাষ করায় কীভাবে মাটিতে নাইট্রেট যুক্ত হলো তা ব্যাকটেরিয়ার ভূমিকাসহ ব্যাখ্যা করলে ৩ নম্বর।" },
-      gha: { mark: 4, criteria: "টেকসই কৃষিব্যবস্থায় নাইট্রোজেন চক্রের জৈবিক ধাপ সংরক্ষণের গুরুত্ব মূল্যায়ন করলে ৪ নম্বর।" }
+      ka: { mark: 1, criteria: "চক্রাকার প্রবাহের কথা থাকলে ১।" },
+      kha: { mark: 2, criteria: "বেশি পুষ্টিকর ১, কারণ (জীবের অবশেষ, বিয়োজন বা জীবাণু) ১।" },
+      ga: { mark: 3, criteria: "রাইজোবিয়াম ও গুটি ১, নাইট্রোজেন সংবন্ধন ও আদান-প্রদান ১, মাটিতে যোগ হওয়া ও ধানের ফলন ১।" },
+      gha: { mark: 4, criteria: "জৈব পদ্ধতির সুবিধা ১, রাসায়নিকের ক্ষতির তুলনা ১, সীমাবদ্ধতা ১, মূল্যায়ন ১।" }
     },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -893,25 +893,25 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_59",
     topicId: "top_ssc_biology_ch13_4",
     type: "CQ_CREATIVE",
-    stem: "একটি গবেষণাগারে নাইট্রোজেন চক্রের বিভিন্ন ধাপে সক্রিয় ব্যাকটেরিয়া নিয়ে পরীক্ষা চালানো হচ্ছিল:\n(i) অণুজীব 'X' অ্যামোনিয়াকে নাইট্রাইটে রূপান্তর করে।\n(ii) অণুজীব 'Y' নাইট্রাইটকে নাইট্রেটে জারিত করে।\n(iii) অণুজীব 'Z' মাটির অতিরিক্ত নাইট্রেট ভেঙে বায়ুমণ্ডলে মুক্ত N2 হিসেবে ছেড়ে দেয়।",
+    stem: "একটি বাস্তুতন্ত্রের শক্তি ও পুষ্টির প্রবাহ নিচের মতো:\n(i) সূর্য → P → Q → R\n(ii) P, Q ও R-এর মৃতদেহ → S → পুষ্টি ভান্ডার → P\n(iii) P, Q, R ও S—প্রতিটি থেকেই শ্বসনে শক্তিক্ষয় ঘটে।",
     options: null,
     explanation: {
-      directAnswer: "X হলো Nitrosomonas, Y হলো Nitrobacter এবং Z হলো Pseudomonas ব্যাকটেরিয়া।",
-      coreConcept: "নাইট্রিফিকেশন ও ডিনাইট্রিফিকেশন প্রক্রিয়ায় ব্যাকটেরিয়া নাইট্রোজেন চক্রের গতি বজায় রাখে।",
+      directAnswer: "গ) P উৎপাদক, Q তৃণভোজী, R মাংসাশী, S বিয়োজক; S মৃতদেহকে অজৈব বস্তুতে পরিণত করে পুষ্টি ভান্ডারে ফেরায়। ঘ) P শক্তির প্রবেশপথ, S পুষ্টির ফেরার পথ; দুটির একটি ছাড়াও বাস্তুতন্ত্র টেকে না, তাই উক্তিটি যথার্থ।",
+      coreConcept: "শক্তি একমুখী চলে, আর পুষ্টি বিয়োজকের মাধ্যমে উৎপাদকে ফেরে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 296
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
+        pageNumber: 292
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "নাইট্রিফিকেশন কী তা লিখলে ১ নম্বর।" },
-      kha: { mark: 2, criteria: "বজ্রপাতের সময় নাইট্রোজেন সংবন্ধনের বিক্রিয়াগুলো ব্যাখ্যা করলে ২ নম্বর।" },
-      ga: { mark: 3, criteria: "উদ্দীপকের 'X' এবং 'Y' অণুজীবের পরিচয় ও এদের কার্যপদ্ধতি বিশ্লেষণ করলে ৩ নম্বর।" },
-      gha: { mark: 4, criteria: "বাস্তুতন্ত্রের স্বাভাবিক ভারসাম্য রক্ষায় 'Z' অণুজীবটির গুরুত্ব ও অনুপস্থিতির ফলাফল মূল্যায়ন করলে ৪ নম্বর।" }
+      ka: { mark: 1, criteria: "নিজের খাদ্য নিজে তৈরির কথা লিখলে ১।" },
+      kha: { mark: 2, criteria: "চক্রাকার বনাম একমুখী ১, কারণ ব্যাখ্যা ১।" },
+      ga: { mark: 3, criteria: "P, Q, R, S ঠিক শনাক্ত করলে দেড়, S-এর কাজ ধাপে ব্যাখ্যা করলে দেড়।" },
+      gha: { mark: 4, criteria: "S না থাকার প্রভাব ১, P না থাকার প্রভাব ১, দুটির তুলনা ১, উক্তি সম্পর্কে সিদ্ধান্ত ১।" }
     },
     difficulty: "HARD",
-    boardSource: "দিনাজপুর বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -920,25 +920,25 @@ export const biologyChapter13QuestionsBatch2: QuestionData[] = [
     id: "q_bio_13_60",
     topicId: "top_ssc_biology_ch13_4",
     type: "CQ_CREATIVE",
-    stem: "শিল্প বিপ্লবের পর থেকে পৃথিবীতে কয়লা, পেট্রোলিয়াম ও প্রাকৃতিক গ্যাসের ব্যবহার বহুগুণ বেড়ে গেছে। একই সাথে অপরিকল্পিত নগরায়ন ও শিল্পকারখানা তৈরির জন্য নির্বিচারে বনাঞ্চল উজাড় করা হচ্ছে। বিজ্ঞানীরা সতর্ক করেছেন যে বায়ুমণ্ডলে কার্বন ডাই-অক্সাইডের ঘনত্ব ০.০৩% থেকে আশঙ্কাজনক হারে বৃদ্ধি পাচ্ছে, যার ফলে মেরু অঞ্চলের বরফ গলে সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি পাচ্ছে।",
+    stem: "শিল্প বিপ্লবের পর থেকে কয়লা, পেট্রোলিয়াম ও প্রাকৃতিক গ্যাসের ব্যবহার বহুগুণ বেড়েছে। একই সাথে অপরিকল্পিত নগরায়ণ ও শিল্পকারখানার জন্য নির্বিচারে বন উজাড় হচ্ছে। বিজ্ঞানীরা সতর্ক করেছেন, বায়ুমণ্ডলে CO₂ বাড়তে থাকায় মেরু অঞ্চলের বরফ গলছে এবং সমুদ্রপৃষ্ঠের উচ্চতা বাড়ছে।",
     options: null,
     explanation: {
-      directAnswer: "জীবাশ্ম জ্বালানি দহন ও বন উজাড়ের কারণে কার্বন চক্রের ভারসাম্য ভেঙে গ্রিনহাউস প্রতিক্রিয়া ও বৈশ্বিক উষ্ণায়ন তীব্রতর হচ্ছে।",
-      coreConcept: "সালোকসংশ্লেষণের মাধ্যমে CO2 শোষণ হ্রাস এবং দহনের মাধ্যমে CO2 নির্গমন বৃদ্ধি বৈশ্বিক জলবায়ু সংকট সৃষ্টি করেছে।",
+      directAnswer: "গ) জ্বালানি দহনে CO₂ বেশি আসছে, আর বন উজাড়ে কম শোষিত হচ্ছে। ঘ) সৌরশক্তি, দ্বিগুণ বৃক্ষরোপণ, পরিকল্পিত নগরায়ণ, আইন মানা ও সচেতনতা একসাথে দরকার।",
+      coreConcept: "গ্রিনহাউস গ্যাস বাড়লে বায়ুর তাপমাত্রা বাড়ে; একে গ্রিনহাউস ইফেক্ট বলে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৪",
-        pageNumber: 295
+        chapterName: "ত্রয়োদশ অধ্যায়: জীবের পরিবেশ · ১৩.৬",
+        pageNumber: 300
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "জৈব-ভূ-রাসায়নিক চক্র কাকে বলে তা লিখলে ১ নম্বর।" },
-      kha: { mark: 2, criteria: "কার্বন ডাই-অক্সাইডকে গ্রিনহাউস গ্যাস বলা হয় কেন তা ব্যাখ্যা করলে ২ নম্বর।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে বর্ণিত মানবীয় কর্মকাণ্ড কীভাবে কার্বন চক্রের স্বাভাবিক প্রবাহ বিঘ্নিত করছে তা রেখাচিত্র বা বর্ণনায় দেখালে ৩ নম্বর।" },
-      gha: { mark: 4, criteria: "কার্বন চক্রের ভারসাম্য ফিরিয়ে এনে পৃথিবীর জীবমণ্ডলকে রক্ষার কার্যকর উপায় বিশ্লেষণ করলে ৪ নম্বর।" }
+      ka: { mark: 1, criteria: "গ্রিনহাউস গ্যাস বৃদ্ধি ও তাপমাত্রা বৃদ্ধি দুটিই উল্লেখ করলে ১।" },
+      kha: { mark: 2, criteria: "CO₂-এর আদান-প্রদান ১, O₂-এর আদান-প্রদান ১।" },
+      ga: { mark: 3, criteria: "জ্বালানি দহনের ভূমিকা ১, বন উজাড়ের ভূমিকা ১, তাপমাত্রা ও সমুদ্রপৃষ্ঠের সাথে সম্পর্ক ১।" },
+      gha: { mark: 4, criteria: "নির্গমন কমানোর উপায় ১, শোষণ বাড়ানোর উপায় ১, আইন ও সচেতনতা ১, তুলনামূলক সিদ্ধান্ত ১।" }
     },
     difficulty: "MEDIUM",
-    boardSource: "কুমিল্লা বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,

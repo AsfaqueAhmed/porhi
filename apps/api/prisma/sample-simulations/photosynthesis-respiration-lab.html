@@ -1,700 +1,463 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সালোকসংশ্লেষণ ও শ্বসন ভার্চুয়াল ল্যাব | poRi</title>
-  <style>
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-border: #fecdd3;
-      --pori-rose-ink: #9f1239;
-      --pori-blue-soft: #eff6ff;
-      --pori-blue-border: #bfdbfe;
-      --pori-blue-ink: #1e40af;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .head h1 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--pori-accent-ink);
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .head p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--pori-muted);
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--pori-border);
-      background: var(--pori-surface);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--pori-muted);
-      transition: all 0.2s;
-    }
-    .tab-btn:hover {
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-    }
-    .tab-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-    .viewport-card {
-      background: #fafbfc;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-    canvas {
-      background: linear-gradient(180deg, #f0fdfa 0%, #e0f2fe 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 580px;
-      height: 380px;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .ctrl-card {
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .ctrl-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .ctrl-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pori-heading);
-    }
-    .ctrl-val {
-      color: var(--pori-accent);
-      font-weight: 700;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--pori-accent);
-      cursor: pointer;
-    }
-    .btn-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .color-btn {
-      flex: 1;
-      padding: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 8px;
-      border: 1px solid var(--pori-border);
-      background: #fff;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-    .color-btn.active {
-      background: var(--pori-accent);
-      color: #fff;
-      border-color: var(--pori-accent);
-    }
-    .readout-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .readout-box {
-      background: var(--pori-accent-soft);
-      border: 1px solid var(--pori-accent-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-    .readout-box .title {
-      font-size: 11px;
-      color: var(--pori-accent-ink);
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .readout-box .number {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f766e;
-    }
-    .info-card {
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 16px;
-    }
-    .info-card h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      color: var(--pori-heading);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 10px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      border: 1px solid var(--pori-border-soft);
-      padding: 8px 10px;
-      text-align: left;
-    }
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--pori-heading);
-    }
-    .challenge-box {
-      background: var(--pori-amber-soft);
-      border: 1px solid var(--pori-amber-border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--pori-amber-ink);
-    }
-  </style>
-</head>
-<body>
-<div class="app">
-  <div class="head">
-    <div>
-      <h1>🌿 সালোকসংশ্লেষণ ও শ্বসন ভার্চুয়াল ল্যাব</h1>
-      <p>SSC জীববিজ্ঞান অধ্যায় ৪ (জীবনীশক্তি) · হাইড্রিলা পরীক্ষা, প্রভাবক বিশ্লেষণ ও ৩৮ ATP শক্তির হিসাব</p>
-    </div>
-    <span class="badge">NCTB কারিকুলাম ২০২৬</span>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('photo')">🌿 ১. সালোকসংশ্লেষণ ও অক্সিজেন ল্যাব</button>
-    <button class="tab-btn" onclick="switchTab('resp')">⚡ ২. শ্বসন ও ৩৮ ATP ব্যালেন্স শিট</button>
-    <button class="tab-btn" onclick="switchTab('quiz')">🧪 ৩. ল্যাব চ্যালেঞ্জ ও ব্যাখ্যা</button>
-  </div>
-
-  <!-- TAB 1: Photosynthesis Simulation -->
-  <div id="tab-photo">
-    <div class="main-grid">
-      <div class="viewport-card">
-        <canvas id="photoCanvas" width="560" height="380"></canvas>
-        <div style="font-size:12px;color:var(--pori-muted);margin-top:8px;">
-          💡 <b>বাস্তব পর্যবেক্ষণ:</b> আলোর তীব্রতা ও CO₂ বাড়ালে হাইড্রিলা থেকে নির্গত O₂ বুদবুদের বেগ দ্রুত বাড়ে।
-        </div>
-      </div>
-
-      <div class="ctrl-card">
-        <div class="ctrl-group">
-          <div class="ctrl-header">
-            <span>💡 আলোর তীব্রতা (Light Intensity)</span>
-            <span class="ctrl-val" id="val-light">৭০%</span>
-          </div>
-          <input type="range" id="rng-light" min="0" max="100" value="70" oninput="updateSim()">
-        </div>
-
-        <div class="ctrl-group">
-          <div class="ctrl-header">
-            <span>🎨 আলোর বর্ণ / ফিল্টার (Light Color)</span>
-          </div>
-          <div class="btn-group">
-            <button class="color-btn active" onclick="setColor('white', this)">সাদা</button>
-            <button class="color-btn" onclick="setColor('red', this)">লাল</button>
-            <button class="color-btn" onclick="setColor('blue', this)">নীল</button>
-            <button class="color-btn" onclick="setColor('green', this)">সবুজ</button>
-          </div>
-        </div>
-
-        <div class="ctrl-group">
-          <div class="ctrl-header">
-            <span>🫧 পানিতে CO₂ মাত্রা (Sodium Bicarbonate)</span>
-            <span class="ctrl-val" id="val-co2">০.০৫%</span>
-          </div>
-          <input type="range" id="rng-co2" min="0" max="15" value="5" oninput="updateSim()">
-        </div>
-
-        <div class="ctrl-group">
-          <div class="ctrl-header">
-            <span>🌡️ তাপমাত্রা (°C)</span>
-            <span class="ctrl-val" id="val-temp">২৮°C</span>
-          </div>
-          <input type="range" id="rng-temp" min="5" max="50" value="28" oninput="updateSim()">
-        </div>
-
-        <div class="readout-grid">
-          <div class="readout-box">
-            <div class="title">O₂ বুদবুদ / মিনিট</div>
-            <div class="number" id="meter-bubbles">৪২</div>
-          </div>
-          <div class="readout-box">
-            <div class="title">সালোকসংশ্লেষণ দক্ষতা</div>
-            <div class="number" id="meter-rate">৭৮%</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="info-card">
-      <h3>🔍 বৈজ্ঞানিক পর্যবেক্ষণ ও নীতি</h3>
-      <p style="margin:0;font-size:13px;line-height:1.7;">
-        <b>১. আলোর বর্ণ প্রভাব:</b> ক্লোরোফিল 'a' ও 'b' মূলত <b>লাল (৬৬০ nm)</b> ও <b>নীল (৪৩০ nm)</b> আলো সর্বাধিক শোষণ করে। সবুজ আলো প্রতিফলিত হয়ে যায়, তাই সবুজ আলোতে সালোকসংশ্লেষণের হার সর্বনিম্ন প্রায় শূন্যে নেমে আসে!<br>
-        <b>২. তাপমাত্রার প্রভাব:</b> ২২°C থেকে ৩৫°C এর মধ্যে এনজাইমগুলো (যেমন: RuBisCO) সর্বোচ্চ গতিতে কাজ করে। ৪০°C-এর বেশি তাপমাত্রায় প্রোটিন ও এনজাইম ডিনেচার্ড (Denatured) হয়ে যায়, ফলে বিক্রিয়া বন্ধ হয়ে যায়।<br>
-        <b>৩. সোডিয়াম বাইকার্বনেট ($NaHCO_3$):</b> পানিতে দ্রবীভূত হয়ে প্রচুর কার্বন ডাই-অক্সাইড মুক্ত করে যা সালোকসংশ্লেষণের কাঁচামাল হিসেবে কাজ করে।
-      </p>
-    </div>
-  </div>
-
-  <!-- TAB 2: Respiration 38 ATP Balance Sheet -->
-  <div id="tab-resp" style="display:none;">
-    <div class="main-grid">
-      <div class="viewport-card" style="justify-content:flex-start;">
-        <h3 style="margin:4px 0 12px;color:#0f766e;">⚡ সবাত ও অবাত শ্বসনের এটিপি ক্যালকুলেটর</h3>
-        
-        <div style="width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <label style="font-weight:700;font-size:14px;">গ্লুকোজের পরিমাণ (মোল):</label>
-            <input type="number" id="glucose-mol" min="1" max="100" value="1" style="width:70px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-weight:bold;text-align:center;" oninput="calcATP()">
-          </div>
-          <div style="display:flex;gap:10px;">
-            <label><input type="radio" name="resp-type" value="aerobic" checked onchange="calcATP()"> <b>সবাত শ্বসন (Aerobic)</b></label>
-            <label><input type="radio" name="resp-type" value="anaerobic" onchange="calcATP()"> <b>অবাত শ্বসন (Anaerobic)</b></label>
-          </div>
-        </div>
-
-        <div class="table-wrap" style="width:100%;">
-          <table>
-            <thead>
-              <tr>
-                <th>ধাপ / পর্যায়</th>
-                <th>সংঘটনস্থল</th>
-                <th>প্রাথমিক উৎপাদ</th>
-                <th>মোট ATP রূপান্তর</th>
-              </tr>
-            </thead>
-            <tbody id="atp-breakdown">
-              <!-- Dynamically populated -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="ctrl-card">
-        <h4 style="margin:0 0 10px;color:#0f766e;">📊 সর্বমোট শক্তির আউটপুট</h4>
-        
-        <div class="readout-box" style="padding:14px;">
-          <div class="title">মোট উৎপন্ন ATP</div>
-          <div class="number" id="total-atp" style="font-size:32px;">৩৮ টি</div>
-        </div>
-
-        <div class="readout-box" style="padding:14px;background:#fefce8;border-color:#fde047;">
-          <div class="title" style="color:#854d0e;">মোট শক্তি (Energy)</div>
-          <div class="number" id="total-energy" style="font-size:24px;color:#a16207;">৬৮৬ kcal</div>
-          <small style="color:#713f12;font-size:11px;">(বা প্রায় ২৮৭২ kJ)</small>
-        </div>
-
-        <div style="background:#f1f5f9;border-radius:10px;padding:12px;font-size:12px;line-height:1.7;">
-          <b>🔑 NCTB স্বর্ণসূত্র:</b><br>
-          • ১ NADH + H⁺ = ৩ ATP<br>
-          • ১ FADH₂ = ২ ATP<br>
-          • ১ GTP = ১ ATP<br>
-          • ১ মোল ATP ভেঙে মুক্ত হয় ৭.৩ kcal শক্তি।
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TAB 3: Quiz & Challenge -->
-  <div id="tab-quiz" style="display:none;">
-    <div class="challenge-box">
-      <h3 style="margin:0 0 6px;color:#92400e;">🎯 ল্যাব চ্যালেঞ্জ ১: সর্বোচ্চ বুদবুদ হার অর্জন করো!</h3>
-      <p style="margin:0;line-height:1.6;">
-        সালোকসংশ্লেষণ ল্যাবে যাও এবং স্লাইডারগুলো পরিবর্তন করে <b>৮০টির বেশি বুদবুদ/মিনিট</b> তৈরি করো। (ইঙ্গিত: আলোর বর্ণ সাদা বা লাল রাখো, তাপমাত্রা ২৫°–৩২°C করো এবং সোডিয়াম বাইকার্বনেট মাত্রা বাড়িয়ে দাও)।
-      </p>
-    </div>
-
-    <div class="info-card">
-      <h3>❓ সাধারণ ভাইভা ও বোর্ড প্রশ্নোত্তর</h3>
-      <ul style="margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.8;">
-        <li><b>প্রশ্ন: শীতকালে জলাশয়ে হাইড্রিলা উদ্ভিদে অক্সিজেন নির্গমন কমে যায় কেন?</b><br>
-        উত্তর: শীতকালে পানির তাপমাত্রা কম থাকে (১৫°C-এর নিচে), যা সালোকসংশ্লেষণের এনজাইমের গতি ধীর করে দেয়।</li>
-        <li><b>প্রশ্ন: সবুজ আলোতে গাছ ভালো বাড়ে না কেন?</b><br>
-        উত্তর: ক্লোরোফিল সবুজ আলো শোষণ করতে পারে না বরং অধিকাংশ প্রতিফলিত করে দেয়, ফলে আলোক বিক্রিয়া বন্ধের উপক্রম হয়।</li>
-        <li><b>প্রশ্ন: ১ অণু গ্লুকোজ থেকে অবাত শ্বসনে মাত্র ২টি ATP পাওয়া যায় কেন?</b><br>
-        উত্তর: অবাত শ্বসনে অক্সিজেন না থাকায় পাইরুভিক এসিড জারিত হতে পারে না; বরং গ্লাইকোলাইসিসে সৃষ্ট NADH খরচ হয়ে পাইরুভিক এসিডকে অ্যালকোহল বা ল্যাকটিক এসিডে পরিণত করে।</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<script>
-  let curTab = 'photo';
-  let curColor = 'white';
-
-  function switchTab(t) {
-    curTab = t;
-    document.querySelectorAll('.tab-btn').forEach((b, i) => {
-      b.classList.toggle('active', (t === 'photo' && i === 0) || (t === 'resp' && i === 1) || (t === 'quiz' && i === 2));
-    });
-    document.getElementById('tab-photo').style.display = t === 'photo' ? 'block' : 'none';
-    document.getElementById('tab-resp').style.display = t === 'resp' ? 'block' : 'none';
-    document.getElementById('tab-quiz').style.display = t === 'quiz' ? 'block' : 'none';
-    if (t === 'resp') calcATP();
-  }
-
-  function setColor(c, btn) {
-    curColor = c;
-    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    updateSim();
-  }
-
-  // Canvas Simulation
-  const canvas = document.getElementById('photoCanvas');
-  const ctx = canvas.getContext('2d');
-  let bubbles = [];
-
-  class Bubble {
-    constructor(x, y) {
-      this.x = x + (Math.random() - 0.5) * 12;
-      this.y = y;
-      this.r = 2 + Math.random() * 3.5;
-      this.vy = 1.2 + Math.random() * 1.5;
-      this.vx = (Math.random() - 0.5) * 0.4;
-    }
-    update() {
-      this.y -= this.vy;
-      this.x += this.vx;
-    }
-    draw(ctx) {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.strokeStyle = 'rgba(15, 118, 110, 0.6)';
-      ctx.lineWidth = 1;
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-
-  function getCalculatedRate() {
-    const light = parseFloat(document.getElementById('rng-light').value);
-    const co2 = parseFloat(document.getElementById('rng-co2').value);
-    const temp = parseFloat(document.getElementById('rng-temp').value);
-
-    // Color efficiency factor
-    let colorFactor = 1.0;
-    if (curColor === 'red') colorFactor = 1.15;
-    else if (curColor === 'blue') colorFactor = 1.05;
-    else if (curColor === 'green') colorFactor = 0.08;
-
-    // Light factor (0 to 1)
-    const lFac = light / 100;
-
-    // CO2 factor
-    const cFac = Math.min(1.2, co2 / 8);
-
-    // Temperature factor (Bell curve around 28C)
-    let tFac = 0;
-    if (temp >= 10 && temp <= 45) {
-      tFac = Math.exp(-Math.pow(temp - 30, 2) / 120);
-    }
-
-    const rawRate = lFac * cFac * tFac * colorFactor;
-    return Math.max(0, Math.min(1.0, rawRate));
-  }
-
-  function updateSim() {
-    const light = document.getElementById('rng-light').value;
-    const co2 = (document.getElementById('rng-co2').value / 100).toFixed(2);
-    const temp = document.getElementById('rng-temp').value;
-
-    document.getElementById('val-light').textContent = light + '%';
-    document.getElementById('val-co2').textContent = co2 + '%';
-    document.getElementById('val-temp').textContent = temp + '°C';
-
-    const rate = getCalculatedRate();
-    const bubbleRate = Math.round(rate * 85);
-    const effPct = Math.round(rate * 100);
-
-    document.getElementById('meter-bubbles').textContent = bubbleRate;
-    document.getElementById('meter-rate').textContent = effPct + '%';
-  }
-
-  function drawSim() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Draw Light Beam / Lamp
-    const lightVal = parseFloat(document.getElementById('rng-light').value);
-    let beamColor = 'rgba(254, 240, 138, 0.25)';
-    if (curColor === 'red') beamColor = 'rgba(248, 113, 113, 0.3)';
-    else if (curColor === 'blue') beamColor = 'rgba(96, 165, 250, 0.3)';
-    else if (curColor === 'green') beamColor = 'rgba(74, 222, 128, 0.3)';
-
-    if (lightVal > 5) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(40, 20);
-      ctx.lineTo(200, 360);
-      ctx.lineTo(360, 360);
-      ctx.lineTo(60, 20);
-      ctx.closePath();
-      ctx.fillStyle = beamColor;
-      ctx.globalAlpha = lightVal / 100;
-      ctx.fill();
-      ctx.restore();
-
-      // Lamp icon
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(25, 10, 30, 20);
-      ctx.beginPath();
-      ctx.arc(40, 30, 16, 0, Math.PI);
-      ctx.fillStyle = '#fef08a';
-      ctx.fill();
-    }
-
-    // Draw Beaker
-    const bx = 190, by = 130, bw = 180, bh = 220;
-    ctx.fillStyle = 'rgba(224, 242, 254, 0.6)';
-    ctx.fillRect(bx, by, bw, bh);
-
-    ctx.strokeStyle = '#0284c7';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(bx - 10, by);
-    ctx.lineTo(bx, by);
-    ctx.lineTo(bx, by + bh);
-    ctx.lineTo(bx + bw, by + bh);
-    ctx.lineTo(bx + bw, by);
-    ctx.lineTo(bx + bw + 10, by);
-    ctx.stroke();
-
-    // Water line
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
-    ctx.fillRect(bx + 2, by + 25, bw - 4, bh - 27);
-
-    // Glass Funnel
-    const fx = bx + bw / 2, fy = by + bh - 10;
-    ctx.strokeStyle = '#0369a1';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(fx - 55, fy);
-    ctx.lineTo(fx, fy - 65);
-    ctx.lineTo(fx + 55, fy);
-    ctx.stroke();
-
-    // Funnel Stem
-    ctx.beginPath();
-    ctx.moveTo(fx - 5, fy - 65);
-    ctx.lineTo(fx - 5, fy - 140);
-    ctx.moveTo(fx + 5, fy - 65);
-    ctx.lineTo(fx + 5, fy - 140);
-    ctx.stroke();
-
-    // Test tube over funnel
-    const ttw = 26, tth = 130, ttx = fx - 13, tty = fy - 160;
-    ctx.fillStyle = 'rgba(240, 249, 255, 0.7)';
-    ctx.fillRect(ttx, tty, ttw, tth);
-    ctx.strokeStyle = '#0369a1';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(ttx, tty, ttw, tth);
-
-    // Oxygen gas pocket at top of test tube
-    const gasHeight = Math.min(45, (bubbles.length % 50) + 10);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.fillRect(ttx + 2, tty + 2, ttw - 4, gasHeight);
-    ctx.fillStyle = '#0f766e';
-    ctx.font = '10px sans-serif';
-    ctx.fillText('O₂ গ্যাস', ttx - 2, tty - 6);
-
-    // Draw Hydrilla Plant (Leaves)
-    ctx.strokeStyle = '#15803d';
-    ctx.fillStyle = '#22c55e';
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 5; i++) {
-      const hx = fx - 35 + i * 18;
-      const hy = fy - 10 - (i % 2) * 12;
-      ctx.beginPath();
-      ctx.ellipse(hx, hy, 12, 5, (i - 2) * 0.4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    // Spawn and update bubbles
-    const rate = getCalculatedRate();
-    if (rate > 0.05 && Math.random() < rate * 0.4) {
-      bubbles.push(new Bubble(fx, fy - 140));
-    }
-
-    for (let i = bubbles.length - 1; i >= 0; i--) {
-      bubbles[i].update();
-      bubbles[i].draw(ctx);
-      if (bubbles[i].y < tty + gasHeight) {
-        bubbles.splice(i, 1);
-      }
-    }
-
-    requestAnimationFrame(drawSim);
-  }
-
-  // Respiration ATP Calculation
-  function calcATP() {
-    const mol = parseInt(document.getElementById('glucose-mol').value) || 1;
-    const type = document.querySelector('input[name="resp-type"]:checked').value;
-    const tbody = document.getElementById('atp-breakdown');
-    tbody.innerHTML = '';
-
-    if (type === 'aerobic') {
-      const gATP = 8 * mol;
-      const aATP = 6 * mol;
-      const kATP = 24 * mol;
-      const totATP = 38 * mol;
-      const totKcal = 686 * mol;
-
-      tbody.innerHTML = `
-        <tr>
-          <td><b>১. গ্লাইকোলাইসিস</b></td>
-          <td>সাইটোপ্লাজম</td>
-          <td>২ ATP (নিট) + ২ NADH (${2 * mol} অণু)</td>
-          <td><b>${gATP} ATP</b></td>
-        </tr>
-        <tr>
-          <td><b>২. অ্যাসিটাইল কো-এ</b></td>
-          <td>সাইটোপ্লাজম/মাইটোকন্ড্রিয়া</td>
-          <td>২ CO₂ + ২ NADH (${2 * mol} অণু)</td>
-          <td><b>${aATP} ATP</b></td>
-        </tr>
-        <tr>
-          <td><b>৩. ক্রেবস চক্র</b></td>
-          <td>মাইটোকন্ড্রিয়ার ম্যাট্রিক্স</td>
-          <td>৪ CO₂ + ৬ NADH + ২ FADH₂ + ২ GTP</td>
-          <td><b>${kATP} ATP</b></td>
-        </tr>
-      `;
-
-      document.getElementById('total-atp').textContent = totATP + ' টি';
-      document.getElementById('total-energy').textContent = totKcal + ' kcal';
-    } else {
-      const totATP = 2 * mol;
-      const totKcal = 50 * mol;
-
-      tbody.innerHTML = `
-        <tr>
-          <td><b>১. গ্লুকোজের অসম্পূর্ণ জারণ</b></td>
-          <td>সাইটোপ্লাজম</td>
-          <td>২ অণু পাইরুভিক এসিড + ২ ATP</td>
-          <td><b>${2 * mol} ATP</b></td>
-        </tr>
-        <tr>
-          <td><b>২. পাইরুভিক এসিড বিজারণ</b></td>
-          <td>সাইটোপ্লাজম</td>
-          <td>২ অণু ইথাইল অ্যালকোহল ও CO₂ (বা ল্যাকটিক এসিড)</td>
-          <td><b>০ ATP</b> (শক্তি খরচ হয়)</td>
-        </tr>
-      `;
-
-      document.getElementById('total-atp').textContent = totATP + ' টি';
-      document.getElementById('total-energy').textContent = totKcal + ' kcal';
-    }
-  }
-
-  // Initialize
-  updateSim();
-  drawSim();
-  calcATP();
-</script>
-</body>
-</html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>সালোকসংশ্লেষণ ও শ্বসন ল্যাব</title>
+<style>*{box-sizing:border-box;margin:0}
+:root{--t:#0f766e;--td:#115e59;--tl:#ccfbf1;--ink:#17312e;--mut:#4b635f;--line:#cfe3df;--bg:#f3faf8}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Hind Siliguri","Noto Sans Bengali","Bangla Sangam MN","Kohinoor Bangla",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:10px 12px 40px}
+h1{font-size:18px;line-height:1.35;color:var(--td);margin:2px 0 8px}
+h2{font-size:17px;line-height:1.4;color:var(--td)}
+h3{font-size:15px;color:var(--td);margin-bottom:4px}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tabs button{min-height:42px;padding:4px 2px;font-size:13.5px;font-weight:600;line-height:1.2;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--td)}
+.tabs button[aria-selected=true]{background:var(--t);border-color:var(--t);color:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.fig svg{display:block;width:100%;height:auto;max-height:560px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fig text{font-family:inherit}
+.cap{padding:8px 12px 10px;border-top:1px solid var(--line);min-height:62px}
+.cap b{color:var(--td)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14.5px}
+.btn.p{background:var(--t);color:#fff}
+.btn[aria-pressed=true]{background:var(--tl);border-width:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.grow{flex:1 1 0;min-width:0}
+.seg{display:flex;border:1px solid var(--t);border-radius:10px;overflow:hidden}
+.seg button{flex:1 1 0;min-width:0;min-height:42px;padding:4px 6px;border:0;border-right:1px solid var(--t);background:#fff;color:var(--td);font-weight:600;font-size:14px;line-height:1.25}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend button{min-height:40px;padding:4px 11px 4px 6px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;display:flex;align-items:center;gap:6px}
+.legend i{font-style:normal;font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--td);color:#fff;display:grid;place-items:center;flex:none}
+.legend button[aria-pressed=true]{background:var(--tl);border-color:var(--t)}
+.info{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--tl);min-height:44px}
+label.sl{display:block;margin-top:10px;font-weight:600}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--t);display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.opts button{min-height:44px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font-size:14.5px;line-height:1.4}
+.opts.one{grid-template-columns:1fr}
+.opts button.ok{background:#dcfce7;border-color:#15803d}
+.opts button.no{background:#fee2e2;border-color:#b91c1c}
+.opts button:disabled{color:var(--ink);cursor:default}
+.fb{margin-top:8px;padding:9px 12px;border-radius:10px;background:#f0fdf4;border-left:4px solid #15803d}
+.fb.no{background:#fef2f2;border-left-color:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:7px 6px;text-align:center;font-size:13px;line-height:1.35}
+.stats b{display:block;font-size:18px;color:var(--td);overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed;margin-top:6px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+th{background:var(--bg);color:var(--td)}
+.mk{cursor:pointer}
+[data-p]{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(min-width:620px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}h1{font-size:21px}}
+.opts.ctr button{text-align:center}#re-tb td{white-space:nowrap;padding-left:6px;padding-right:4px}
+</style></head><body><main>
+<h1>জীবনীশক্তি ল্যাব</h1>
+<nav class="tabs" role="tablist" aria-label="ল্যাবের অংশ">
+<button type="button" role="tab" data-lab-tab="atp">ATP</button>
+<button type="button" role="tab" data-lab-tab="light">দুই পর্যায়</button>
+<button type="button" role="tab" data-lab-tab="photo">প্রভাবক</button>
+<button type="button" role="tab" data-lab-tab="leaf">পাতা পরীক্ষা</button>
+<button type="button" role="tab" data-lab-tab="anaerobic">অবাত শ্বসন</button>
+<button type="button" role="tab" data-lab-tab="resp">সবাত শ্বসন</button>
+<button type="button" role="tab" data-lab-tab="quiz">যাচাই</button>
+</nav>
+<section class="panel" id="tab-atp">
+<div class="fig" style="margin-top:0"><svg id="sv-atp" viewBox="0 0 360 352" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ATP অণু ও পেশির সংকোচন"></svg><div class="cap" id="atp-cap" aria-live="polite"></div></div>
+<div class="row"><button type="button" class="btn p grow" id="atp-use">ভেঙে কাজে লাগাও</button><button type="button" class="btn grow" id="atp-add">শক্তি দাও, ফসফেট জোড়ো</button></div>
+<div class="info" id="in-atp" aria-live="polite"></div><div class="legend" id="lg-atp"></div>
+<div class="card" id="atp-pre"></div>
+</section>
+<section class="panel" id="tab-light">
+<div class="row" style="margin-top:0"><button type="button" class="btn grow" id="li-sun" aria-pressed="true">আলো</button><button type="button" class="btn grow" id="li-h2o" aria-pressed="true">পানি</button><button type="button" class="btn grow" id="li-co2" aria-pressed="true">CO₂</button><button type="button" class="btn p grow" id="li-pause">থামাও</button></div>
+<div class="fig"><svg id="sv-li" viewBox="0 0 360 384" preserveAspectRatio="xMidYMid meet" role="img" aria-label="ক্লোরোপ্লাস্টে সালোকসংশ্লেষণের দুই পর্যায়"></svg><div class="cap" id="li-cap" aria-live="polite"></div></div>
+<div class="stats"><div>অক্সিজেন<b id="li-o" style="font-size:15px"></b></div><div>জমা ATP, NADPH<b id="li-atp"></b></div><div>শর্করা<b id="li-s" style="font-size:15px"></b></div></div>
+<div class="info" id="in-li" aria-live="polite"></div><div class="legend" id="lg-li"></div>
+<div class="card" id="li-pre"></div>
+</section>
+<section class="panel" id="tab-photo">
+<div class="fig" style="margin-top:0"><svg id="sv-ph" viewBox="0 0 360 384" preserveAspectRatio="xMidYMid meet" role="img" aria-label="হাইড্রিলা দিয়ে অক্সিজেন নির্গমনের পরীক্ষা"></svg><div class="cap" id="ph-cap" aria-live="polite"></div></div>
+<div class="stats"><div>মিনিটে বুদবুদ<b id="ph-n"></b></div><div>জমা গ্যাস<b id="ph-g"></b></div><div style="padding:4px"><button type="button" class="btn" id="ph-pause" style="width:100%;padding:4px">থামাও</button></div></div>
+<label class="sl" for="ph-t">তাপমাত্রা: <span id="ph-tv"></span></label><input type="range" id="ph-t" min="0" max="50" value="28">
+<label class="sl" for="ph-c">CO₂: <span id="ph-cv"></span></label><input type="range" id="ph-c" min="0" max="300" value="60">
+<label class="sl" for="ph-l">আলোর তীব্রতা: <span id="ph-lv"></span></label><input type="range" id="ph-l" min="0" max="100" value="70">
+<div class="row" id="ph-col"></div><div class="row"><button type="button" class="btn" id="ph-r">টেস্টটিউব আবার পানিতে ভরো</button></div>
+<div class="info" id="in-ph" aria-live="polite"></div><div class="legend" id="lg-ph"></div>
+<div class="card" id="ph-pre"></div>
+<div class="card"><h3>C₃ না C₄? উদ্ভিদ বাছাই করো</h3><div id="c34"></div></div>
+</section>
+<section class="panel" id="tab-leaf">
+<div class="seg" id="lf-kind"><button type="button" data-v="l" aria-pressed="true">আলোর পরীক্ষা</button><button type="button" data-v="v" aria-pressed="false">ক্লোরোফিলের পরীক্ষা</button></div>
+<div class="fig"><svg id="sv-lf" viewBox="0 0 360 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="পাতায় শ্বেতসার পরীক্ষা"></svg><div class="cap" id="lf-cap" aria-live="polite"></div></div>
+<div class="row"><button type="button" class="btn grow" id="lf-prev">আগে</button><button type="button" class="btn p grow" id="lf-play">চালাও</button><button type="button" class="btn grow" id="lf-next">পরে</button></div>
+<div class="card" id="lf-pre"></div>
+<div class="card"><h3>সতর্কতা</h3><p>অ্যালকোহল সরাসরি আগুনে গরম করা যাবে না, এতে আগুন ধরে যায়। গরম পানির পাত্রে (ওয়াটার বাথ) রেখে গরম করতে হয়।</p></div>
+</section>
+<section class="panel" id="tab-anaerobic">
+<div class="seg" id="an-kind"><button type="button" data-v="y" aria-pressed="true">ইস্ট, O₂ ছাড়া</button><button type="button" data-v="l" aria-pressed="false">দই তৈরি</button><button type="button" data-v="a" aria-pressed="false">ইস্ট, O₂ সহ</button></div>
+<div class="fig"><svg id="sv-an" viewBox="0 0 360 372" preserveAspectRatio="xMidYMid meet" role="img" aria-label="অবাত ও সবাত শ্বসনের তুলনা"></svg><div class="cap" id="an-cap" aria-live="polite"></div></div>
+<label class="sl" for="an-sl">সময়</label><input type="range" id="an-sl" min="0" max="100" value="45">
+<div class="row"><button type="button" class="btn p" id="an-play">শুরু থেকে চালাও</button><button type="button" class="btn" id="an-pause">থামাও</button></div>
+<div class="info" id="in-an" aria-live="polite"></div><div class="legend" id="lg-an"></div>
+<div class="card"><h3>১ অণু গ্লুকোজ থেকে নিট ATP</h3><svg id="an-dots" viewBox="0 0 344 44" style="width:100%;display:block" role="img" aria-label="ATP-র সংখ্যা"></svg><div class="stats"><div>ATP<b id="an-atp"></b></div><div>উৎপাদ<b id="an-pr" style="font-size:13.5px;line-height:1.4"></b></div><div>শক্তি (প্রতি মোল)<b id="an-k" style="font-size:15px"></b></div></div></div>
+<div class="card" id="an-pre"></div>
+</section>
+<section class="panel" id="tab-resp">
+<div class="fig" style="margin-top:0"><svg id="sv-re" viewBox="0 0 360 384" preserveAspectRatio="xMidYMid meet" role="img" aria-label="মাইটোকন্ড্রিয়া ও সবাত শ্বসনের চার ধাপ"></svg><div class="cap" id="re-cap" aria-live="polite"></div></div>
+<div class="row"><button type="button" class="btn grow" id="re-prev">আগে</button><button type="button" class="btn p grow" id="re-play">চালাও</button><button type="button" class="btn grow" id="re-next">পরে</button></div>
+<div class="stats"><div>হাতে ATP<b id="re-a"></b></div><div>জমা NADH<b id="re-n"></b></div><div>জমা FADH₂<b id="re-f"></b></div></div>
+<div class="info" id="in-re" aria-live="polite"></div><div class="legend" id="lg-re"></div>
+<div class="card"><h3>৩৮টি ATP-র হিসাব</h3><table id="re-tb"><tr><th>ধাপ</th><th>হিসাব</th><th style="width:20%">ATP</th></tr><tr data-r="1"><td>গ্লাইকোলাইসিস</td><td>২ + (২ × ৩)</td><td>৮</td></tr><tr data-r="2"><td>অ্যাসিটাইল কো-এ</td><td>২ × ৩</td><td>৬</td></tr><tr data-r="3"><td>ক্রেবস চক্র</td><td>২ + (৬ × ৩) + (২ × ২)</td><td>২৪</td></tr><tr data-r="4"><td><b>মোট</b></td><td>৮ + ৬ + ২৪</td><td><b>৩৮</b></td></tr></table><p>১ NADH = ৩ ATP, ১ FADH₂ = ২ ATP, ১ GTP = ১ ATP।</p>
+<p><label for="re-in"><b>নিজে করো:</b> ২ অণু গ্লুকোজ থেকে কয়টি ATP?</label></p><div class="row"><input id="re-in" inputmode="numeric" autocomplete="off" style="width:96px;min-height:42px;font:inherit;padding:4px 10px;border:1px solid var(--t);border-radius:10px"><button type="button" class="btn p" id="re-chk">মেলাও</button></div><div id="re-fb" aria-live="polite"></div></div>
+<div class="card"><h3>পরীক্ষা: শ্বসনে তাপ নির্গমন</h3><svg id="sv-th" viewBox="0 0 360 350" style="display:block;width:100%;border-radius:10px" role="img" aria-label="দুটি থার্মোফ্লাস্কে ছোলা"></svg><label class="sl" for="th-sl">সময়</label><input type="range" id="th-sl" min="0" max="100" value="40"><p id="th-cap" aria-live="polite"></p></div>
+</section>
+<section class="panel" id="tab-quiz"><h2>নিজেকে যাচাই করো</h2><div id="qz"></div></section>
+</main><script>const el=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const ramp=(v,a,b)=>clamp((v-a)/(b-a));
+const smooth=(v,a,b)=>{const t=ramp(v,a,b);return t*t*(3-2*t)};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const f1=n=>Math.round(n*10)/10;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+/* ট্যাব */
+const onShow={};let current='';
+function openTab(id){
+  const bs=[...document.querySelectorAll('[data-lab-tab]')];
+  if(!bs.some(b=>b.dataset.labTab===id))id=bs[0].dataset.labTab;
+  current=id;halt();
+  bs.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+id));
+  Object.values(players).forEach(p=>p.stop());
+  if(onShow[id])onShow[id]();
+}
+const players={};
+const fromHash=()=>openTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+function boot(){
+  document.querySelectorAll('[data-lab-tab]').forEach(b=>b.addEventListener('click',()=>{openTab(b.dataset.labTab);try{history.replaceState(null,'','#tab='+b.dataset.labTab)}catch(e){}}));
+  addEventListener('hashchange',fromHash);fromHash();
+}
+/* একবারের নড়াচড়া */
+function tween(ms,draw,done){
+  if(calm){draw(1);done&&done();return()=>{}}
+  let on=true,t0=null;
+  const step=t=>{if(!on)return;t0??=t;const k=clamp((t-t0)/ms);draw(ease(k));k<1?requestAnimationFrame(step):done&&done()};
+  requestAnimationFrame(step);return()=>{on=false};
+}
+let halt=()=>{};const run=(ms,draw)=>{halt();halt=tween(ms,draw)};
+addEventListener('input',e=>{if(e.target.type==='range')halt()},true);
+/* ধাপে ধাপে চলা দৃশ্য */
+function stepper(key,o){
+  let at=o.start||0,playing=false,cancel=()=>{},timer;
+  const paint=(v,rest)=>o.draw(v,rest);
+  const ui=()=>o.ui(Math.round(at),playing);
+  function go(to,done){cancel();clearTimeout(timer);to=clamp(to,0,o.max);const a=at;
+    if(a===to){paint(at,true);ui();done&&done();return}
+    const n=Math.abs(to-a);
+    o.ui(to,playing);
+    cancel=tween(Math.min(n*(o.ms||1900),3600),k=>{at=lerp(a,to,k);paint(at,k===1)},()=>{at=to;ui();done&&done()});}
+  function next(){if(!playing)return;if(at>=o.max){playing=false;ui();return}go(Math.floor(at)+1,()=>{timer=setTimeout(next,calm?1800:1100)})}
+  const api={go:i=>{playing=false;go(i)},stop(){playing=false;cancel();clearTimeout(timer);at=Math.round(at);paint(at,true);ui()},
+    toggle(){if(playing){api.stop();return}if(at>=o.max)at=0;playing=true;ui();next()},redraw(){paint(at,Number.isInteger(at))},get at(){return Math.round(at)},get playing(){return playing}};
+  return players[key]=api;
+}
+/* চিহ্নিত ছবি: অংশে বা নম্বরে চাপলে নাম ও কাজ */
+function Figure(svgId,legId,infoId,names,hint){
+  const svg=el(svgId),leg=el(legId),info=el(infoId);let focus='',marks=[],again=()=>{};
+  const pick=id=>{focus=focus===id||!names[id]?'':id;again();show()};
+  function show(){info.innerHTML=focus?'<b>'+names[focus][0]+'</b>: '+names[focus][1]:hint}
+  svg.addEventListener('click',e=>{const m=e.target.closest('[data-mark]')||e.target.closest('[data-p]');if(m)pick(m.dataset.mark||m.dataset.p)});
+  leg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)});
+  const F={
+    G:(id,s,op=1)=>s?`<g data-p="${id}" opacity="${f1((focus&&focus!==id?.18:1)*op*100)/100}">${s}</g>`:'',
+    bg:(s)=>`<g opacity="${focus?.4:1}">${s}</g>`,
+    set(body,ms,rest,redo){again=redo||again;marks=ms;
+      if(focus&&!ms.some(m=>m[0]===focus)){focus='';show()}
+      svg.innerHTML=body+(rest?lay(ms):'');
+      if(rest){leg.innerHTML=ms.map((m,i)=>`<button type="button" data-id="${m[0]}" aria-pressed="${focus===m[0]}"><i>${bn(i+1)}</i>${names[m[0]][0]}</button>`).join('')}},
+    clear(){focus='';show()},get focus(){return focus}};
+  function lay(ms){
+    const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;
+    const it=ms.map((m,i)=>({id:m[0],x:m[1],y:m[2],s:m[3]||(m[1]<W/2?'l':'r'),i}));
+    for(const s of 'lr'){const a=it.filter(m=>m.s===s).sort((p,q)=>p.y-q.y);let y=-99;
+      a.forEach(m=>{m.by=Math.max(clamp(m.y,18,H-18),y+42);y=m.by});
+      let lim=H-18;for(let k=a.length-1;k>=0;k--){a[k].by=Math.min(a[k].by,lim);lim=a[k].by-42}}
+    return it.map(m=>{const bx=m.s==='l'?17:W-17,on=focus===m.id,dim=focus&&!on?.3:1;
+      return `<g class="mk" data-mark="${m.id}" opacity="${dim}"><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M${bx+(m.s==='l'?12:-12)} ${m.by}L${f1(m.x)} ${f1(m.y)}" stroke="#24433f" stroke-width="1.2"/><circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="2.8" fill="#24433f" stroke="#fff"/><circle cx="${bx}" cy="${m.by}" r="12.5" fill="${on?'#f59e0b':'#115e59'}"/><text x="${bx}" y="${m.by+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${bn(m.i+1)}</text><circle cx="${bx}" cy="${m.by}" r="21" fill="transparent"/></g>`}).join('')}
+  show();return F;
+}
+/* অনুমান → কাজ → ফল */
+function predict(box,q,opts,good,why,after){
+  const b=el(box);b.innerHTML=`<h3>আগে অনুমান করো</h3><p>${q}</p><div class="opts">${opts.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div>`;
+  b.querySelector('.opts').onclick=e=>{const c=e.target.closest('button');if(!c||c.disabled)return;const i=+c.dataset.i;
+    b.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(j===good)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    b.lastElementChild.innerHTML=`<div class="fb ${i===good?'':'no'}"><b>${i===good?'ঠিক ধরেছ।':'আরেকবার ভাবো।'}</b> ${why}</div>`;after&&after(i===good)};
+}
+function quiz(box,qs){
+  const b=el(box);let done=0,right=0;
+  b.innerHTML=qs.map((q,n)=>`<div class="card"><p><b>${bn(n+1)}।</b> ${q[0]}</p><div class="opts one" data-n="${n}">${q[1].map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div><div aria-live="polite"></div></div>`).join('')+`<div class="card"><b id="${box}-s">উত্তর দিতে শুরু করো।</b><div class="row"><button type="button" class="btn" id="${box}-r">আবার শুরু</button></div></div>`;
+  b.onclick=e=>{const c=e.target.closest('.opts button');if(e.target.id===box+'-r'){quiz(box,qs);return}if(!c||c.disabled)return;
+    const w=c.parentElement,q=qs[+w.dataset.n],i=+c.dataset.i;done++;if(i===q[2])right++;
+    w.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok');else if(j===i)x.classList.add('no')});
+    w.nextElementSibling.innerHTML=`<div class="fb ${i===q[2]?'':'no'}"><b>${i===q[2]?'সঠিক।':'ভুল হয়েছে।'}</b> ${q[3]}</div>`;
+    el(box+'-s').textContent=`${bn(done)}টির মধ্যে ${bn(right)}টি সঠিক`+(done===qs.length?(right===qs.length?'। চমৎকার!':'। ভুলগুলোর ব্যাখ্যা আবার পড়ো।'):'')};
+}
+function segs(id,fn){el(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+${[['sP','#ffe9a8','#e0a52a'],['sC','#8b949c','#3b444c'],['sO','#f3948b','#b9281e'],['sH','#ffffff','#b9c6cf'],['sL','#ffffff','#a9cfe4'],['sY','#fdf3d2','#d8b36a'],['sB','#e9d6f0','#a57fb8']].map(g=>`<radialGradient id="${g[0]}" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></radialGradient>`).join('')}
+<linearGradient id="lA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a0dd"/><stop offset="1" stop-color="#6a4b9c"/></linearGradient>
+<linearGradient id="lR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9d6a0"/><stop offset="1" stop-color="#4f8f48"/></linearGradient>
+<linearGradient id="lM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a197"/><stop offset=".45" stop-color="#f3c4bb"/><stop offset="1" stop-color="#b8483f"/></linearGradient>
+<radialGradient id="cS" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#eef7d3"/><stop offset=".6" stop-color="#cfe6a4"/><stop offset="1" stop-color="#97c26b"/></radialGradient>
+<linearGradient id="cR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dbb66"/><stop offset="1" stop-color="#2f6f2c"/></linearGradient>
+<linearGradient id="cG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc463"/><stop offset=".45" stop-color="#4b9c3f"/><stop offset="1" stop-color="#256325"/></linearGradient>
+<radialGradient id="sun" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c4"/><stop offset="1" stop-color="#f2b92c"/></radialGradient>
+<linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eef8" stop-opacity=".75"/><stop offset="1" stop-color="#a9d3e8" stop-opacity=".85"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#e6f1f5" stop-opacity=".25"/><stop offset=".8" stop-color="#e6f1f5" stop-opacity=".2"/><stop offset="1" stop-color="#b4cdd6" stop-opacity=".6"/></linearGradient>
+<linearGradient id="l1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fc25f"/><stop offset="1" stop-color="#3f8f3a"/></linearGradient>
+<linearGradient id="l2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f9a45"/><stop offset="1" stop-color="#256325"/></linearGradient>
+<radialGradient id="mX" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fde9d2"/><stop offset=".6" stop-color="#f4c79a"/><stop offset="1" stop-color="#d98f55"/></radialGradient>
+<linearGradient id="mO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0ab78"/><stop offset="1" stop-color="#b05f2c"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f8f9c"/><stop offset=".2" stop-color="#c9dbe2"/><stop offset=".7" stop-color="#8fabb7"/><stop offset="1" stop-color="#4f6d79"/></linearGradient>
+<linearGradient id="ck" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3b98a"/><stop offset="1" stop-color="#a8733f"/></linearGradient>
+<radialGradient id="bal" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#ffd3c9"/><stop offset=".5" stop-color="#ea7b69"/><stop offset="1" stop-color="#b43d2e"/></radialGradient>
+<marker id="aw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8a5a1c"/></marker>
+</defs></svg>`);
+/* ---------- অণু ---------- */
+const at=(x,y,r,g,s)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="url(#${g})" stroke="${s}" stroke-width=".9"/>`;
+const C=(x,y,r=6.5)=>at(x,y,r,'sC','#20272d'),O=(x,y,r=6.5)=>at(x,y,r,'sO','#7e1710');
+const o2=(x,y)=>O(x-4.5,y)+O(x+4.5,y),co2=(x,y)=>O(x-9,y,5.6)+O(x+9,y,5.6)+C(x,y,6.2),h2o=(x,y)=>at(x-6,y+4.5,4,'sH','#7d8d97')+at(x+6,y+4.5,4,'sH','#7d8d97')+O(x,y,6.5);
+const PIL={ATP:['#f6c445','#8a5a0c',36],ADP:['#e4e7e3','#6d7a75',36],NADPH:['#9cc7ee','#23558a',54],NADP:['#e4e7e3','#6d7a75',52],NADH:['#9cc7ee','#23558a',46],FADH2:['#b9d9a8','#3f6f2c',50],CoA:['#d9c7ec','#5b3d8c',36]};
+const pill=(x,y,k,op=1)=>{const p=PIL[k],t={NADP:'NADP⁺',FADH2:'FADH₂',CoA:'CoA'}[k]||k;return `<g opacity="${f1(op*100)/100}"><rect x="${f1(x-p[2]/2)}" y="${f1(y-9)}" width="${p[2]}" height="18" rx="9" fill="${p[0]}" stroke="${p[1]}" stroke-width="1.3"/><text x="${f1(x)}" y="${f1(y+4.4)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d2b28">${t}</text></g>`};
+const hex=(x,y,r,f,s,a0=-90)=>{let d='';for(let i=0;i<6;i++){const a=(a0+i*60)*Math.PI/180;d+=(i?'L':'M')+f1(x+Math.cos(a)*r)+' '+f1(y+Math.sin(a)*r)}return `<path d="${d}Z" fill="${f}" stroke="${s}" stroke-width="2" stroke-linejoin="round"/>`};
+const bez=(p,t)=>{const u=1-t;return[u*u*p[0]+2*u*t*p[2]+t*t*p[4],u*u*p[1]+2*u*t*p[3]+t*t*p[5]]};
+/* চলমান দৃশ্য */
+const loops={},paused={};let lastT=0;
+function tick(t){const dt=Math.min(.05,(t-lastT)/1000||0);lastT=t;const L=loops[current];if(L&&!paused[current]&&!document.hidden)L(dt);if(!calm)requestAnimationFrame(tick)}
+function pauser(btn,key){const b=el(btn);b.onclick=()=>{if(calm){loops[key](.35);return}paused[key]=!paused[key];halt();b.textContent=paused[key]?'চালাও':'থামাও'};if(calm)b.textContent='এক ধাপ চালাও'}
+/* ---------- ৪.১ ATP ---------- */
+const NA={aden:['অ্যাডেনিন','নাইট্রোজেনঘটিত ক্ষারক।'],rib:['রাইবোজ','৫ কার্বনবিশিষ্ট সুগার। অ্যাডেনিনের সাথে যুক্ত হয়ে অ্যাডিনোসিন গঠন করে।'],phos:['ফসফেট গ্রুপ','একটি থাকলে AMP, দুটি থাকলে ADP, তিনটি থাকলে ATP।'],bond:['উচ্চশক্তির বন্ধন','প্রান্তীয় ফসফেট বিচ্ছিন্ন হলে প্রতি মোলে প্রায় ৭.৩ kcal শক্তি পাওয়া যায়।'],actin:['সরু তন্তু','পেশির সরু প্রোটিন তন্তু। ATP-র শক্তিতে এগুলো মাঝের দিকে সরে আসে।'],myo:['মোটা তন্তু','এর মাথাগুলো ATP ভেঙে সরু তন্তুকে টানে, তাই পেশি ছোট হয়।']};
+const FA=Figure('sv-atp','lg-atp','in-atp',NA,'অণুর অংশ বা নম্বরে চাপো; নাম ও কাজ দেখা যাবে।');
+function drawAtp(v,rest){const G=FA.G,c=1-smooth(v,2,3);let h='<rect width="360" height="352" fill="#f8fcfb"/>';
+  const rx=122,ry=104,px=i=>184+i*56;
+  h+=FA.bg(`<path d="M76 84L${rx-14} ${ry-6}M${rx+19} ${ry}H${v>0?px(0)-16:rx+19}" stroke="#3b4a47" stroke-width="4" stroke-linecap="round"/>`);
+  let ad=hex(48,72,21,'url(#lA)','#432a6b',-60);ad+=`<path d="M64 54L84 60L88 80L72 92L62 86Z" fill="url(#lA)" stroke="#432a6b" stroke-width="2" stroke-linejoin="round"/><path d="M34 66L42 54H54" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/>`+[[37,53],[37,91],[76,56],[72,92]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#dfe6fb" stroke="#3f55a5" stroke-width="1.6"/>`).join('');h+=G('aden',ad);
+  h+=G('rib',`<path d="M${rx} ${ry-23}L${rx+21} ${ry-6}L${rx+13} ${ry+19}H${rx-13}L${rx-21} ${ry-6}Z" fill="url(#lR)" stroke="#2f6b2c" stroke-width="2" stroke-linejoin="round"/><circle cx="${rx}" cy="${ry-23}" r="6" fill="url(#sO)" stroke="#7e1710"/><path d="M${rx-15} ${ry-5}L${rx-4} ${ry-14}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`);
+  let ph='',bd='';for(let i=0;i<3;i++){const k=clamp(v-i);if(k<=.01&&rest&&v<i)continue;const e=ease(k),x=lerp([184,292,326][i],px(i),e),y=lerp(196,ry,e)-Math.sin(e*Math.PI)*10,o=k<.02?.0:.25+.75*k;
+    if(i&&k>.9)bd+=`<path d="M${px(i-1)+16} ${ry}q6-9 12 0t12 0" fill="none" stroke="#e2571e" stroke-width="3.4" stroke-linecap="round"/>`;
+    ph+=`<g opacity="${f1(o*100)/100}">${[[0,-19],[0,19]].map(q=>O(x+q[0],y+q[1],5.6)).join('')}<circle cx="${f1(x)}" cy="${f1(y)}" r="16" fill="url(#sP)" stroke="#8a5a0c" stroke-width="1.8"/><text x="${f1(x)}" y="${f1(y+5)}" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3005">P</text></g>`}
+  h+=G('bond',bd)+G('phos',ph);
+  const z=clamp(1-Math.abs(v-2.5)*2);if(z>.05){let s='';for(let i=0;i<10;i++){const a=i*Math.PI/5;s+=`M${f1(300+Math.cos(a)*12)} ${f1(150+Math.sin(a)*12)}L${f1(300+Math.cos(a)*(20+8*z))} ${f1(150+Math.sin(a)*(20+8*z))}`}h+=`<g opacity="${f1(z*100)/100}"><path d="${s}" stroke="#f0a11f" stroke-width="3" stroke-linecap="round"/><circle cx="300" cy="150" r="8" fill="#ffd866" stroke="#c77d12"/></g>`}
+  h+=`<text x="180" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59">${v>2.5?'ATP':v>1.5?'ADP + Pi':v>.5?'AMP + ২Pi':'অ্যাডিনোসিন + ৩Pi'}</text>`;
+  /* পেশিতন্তুর একক */
+  const w=lerp(138,96,c),y0=206,y1=308;h+=FA.bg(`<path d="M${180-w-20} ${y0-4+c*-6}Q180 ${y0-10-c*16} ${180+w+20} ${y0-4-c*6}V${y1+4+c*6}Q180 ${y1+10+c*16} ${180-w-20} ${y1+4+c*6}Z" fill="url(#lM)" stroke="#8f322a" stroke-width="2"/>`);
+  let ac='',my='';for(let r=0;r<4;r++){const y=y0+12+r*27;for(const s of[-1,1])for(let i=0;i<15;i++){ac+=`<circle cx="${f1(180+s*(w-4-i*6))}" cy="${f1(y+(i%2?1.6:-1.6))}" r="3.6" fill="${i%2?'#f2c14e':'#dba02e'}" stroke="#8a5a0c" stroke-width=".7"/>`}}
+  for(let r=0;r<3;r++){const y=y0+25.5+r*27;my+=`<path d="M112 ${y}H248" stroke="#5e1d1a" stroke-width="8.5" stroke-linecap="round"/><path d="M112 ${y}H248" stroke="#93332c" stroke-width="6" stroke-linecap="round"/><path d="M114 ${y-1.6}H246" stroke="#d98a80" stroke-width="1.6" stroke-linecap="round"/>`;for(let i=0;i<5;i++)for(const s of[-1,1])for(const u of[-1,1]){const x=180+s*(16+i*12),tl=s*lerp(5,-5,c);my+=`<path d="M${x} ${y+u*3}l${f1(tl)} ${u*5}" stroke="#5e1d1a" stroke-width="2"/><ellipse cx="${f1(x+tl)}" cy="${f1(y+u*8.4)}" rx="3" ry="2.3" fill="#c25a50" stroke="#5e1d1a" stroke-width=".9"/>`}}
+  h+=G('actin',ac+[-1,1].map(s=>`<path d="M${f1(180+s*w)} ${y0+2}l${s*5} 8l${-s*5} 8l${s*5} 8l${-s*5} 8l${s*5} 8l${-s*5} 8l${s*5} 8l${-s*5} 8l${s*5} 8l${-s*5} 8l${s*5} 8l${-s*5} 8" fill="none" stroke="#3b2a57" stroke-width="3.6" stroke-linejoin="round"/>`).join(''))+G('myo',my);
+  h+=`<text x="180" y="346" text-anchor="middle" font-size="14" fill="#17312e">${c>.5?'পেশি সংকুচিত':'পেশি প্রসারিত, ATP প্রস্তুত'}</text>`;
+  const m=[['aden',30,72,'l'],['rib',122,122,'l'],['actin',180-w+22,y0+38,'l'],['myo',240,y0+78,'r']];if(v>=1)m.push(['phos',px(Math.round(v)-1)+6,ry+12,'r']);if(v>=2)m.push(['bond',px(Math.round(v)-1)-28,ry-4,'r']);
+  FA.set(h,m,rest,()=>atp.redraw())}
+const AC=['<b>অ্যাডিনোসিন</b><br>অ্যাডেনিন ও রাইবোজ মিলে তৈরি। এতে ফসফেট নেই, তাই শক্তি জোগাতে পারে না।','<b>AMP: একটি ফসফেট</b><br>আরও ফসফেট যুক্ত করতে শক্তি লাগবে।','<b>ADP: দুটি ফসফেট</b><br>ATP থেকে একটি ফসফেট বিচ্ছিন্ন হয়ে শক্তি বের হয়েছে (ডিফসফোরাইলেশন)। সেই শক্তিতে পেশি ছোট হয়েছে।','<b>ATP: তিনটি ফসফেট</b><br>খাদ্য জারণ বা সূর্যালোকের শক্তিতে ADP-র সাথে ফসফেট যুক্ত হয়েছে (ফসফোরাইলেশন)। শক্তি জমা আছে।'];
+const atp=stepper('atp',{max:3,start:3,ms:1600,draw:drawAtp,ui(i){el('atp-cap').innerHTML=AC[i];el('atp-use').disabled=i<=0;el('atp-add').disabled=i>=3}});
+el('atp-use').onclick=()=>atp.go(atp.at-1);el('atp-add').onclick=()=>atp.go(atp.at+1);onShow.atp=()=>atp.redraw();
+predict('atp-pre','ATP ভেঙে ADP হওয়ার পর কী ঘটে?',['ADP আবার ATP হতে পারে','ADP চিরতরে নষ্ট হয়','ADP গ্লুকোজ হয়ে যায়','কোষ মরে যায়'],0,'ADP আবার শক্তি ও ফসফেট নিয়ে ATP হয়। তাই ATP-কে রিচার্জেবল ব্যাটারির সাথে তুলনা করা হয়। “শক্তি দাও” বোতামে চেপে দেখো।');
+/* ---------- ৪.২ ক্লোরোপ্লাস্ট ---------- */
+const NL={mem:['দ্বিস্তরী ঝিল্লি','ক্লোরোপ্লাস্টকে ঘিরে রাখা দুটি পর্দা।'],gran:['গ্রানাম (থাইলাকয়েডের স্তূপ)','এখানে আলোকনির্ভর পর্যায় ঘটে: পানি ভাঙে, ATP ও NADPH তৈরি হয়, অক্সিজেন বের হয়।'],lam:['স্ট্রোমা ল্যামেলা','এক গ্রানামের সাথে অন্যটির সংযোগকারী পাতলা ঝিল্লি।'],str:['স্ট্রোমা','ক্লোরোপ্লাস্টের তরল অংশ। এখানে আলোক নিরপেক্ষ পর্যায় ঘটে।'],cal:['ক্যালভিন চক্র','ATP ও NADPH ব্যবহার করে CO₂ থেকে শর্করা তৈরি করে।'],starch:['শ্বেতসার দানা','অতিরিক্ত শর্করা এখানে শ্বেতসার হয়ে জমে।']};
+const FL=Figure('sv-li','lg-li','in-li',NL,'ক্লোরোপ্লাস্টের অংশ বা নম্বরে চাপো।');
+const li={sun:true,h2o:true,co2:true,atp:.5,ang:0,ox:0,sg:0,t:0};
+const granum=(x,y,n)=>{let s=`<ellipse cx="${x+3}" cy="${y+n*4.6+6}" rx="27" ry="6" fill="#2c4d1c" opacity=".22"/>`;for(let i=n-1;i>=0;i--){const yy=y+(i-n/2)*9.2;s+=`<path d="M${x-25} ${yy}v5.5a25 6.5 0 0 0 50 0v-5.5Z" fill="url(#cG)" stroke="#1f5320" stroke-width="1.1"/><ellipse cx="${x}" cy="${yy}" rx="25" ry="6.5" fill="${i?'#5aa84a':'#8ccf72'}" stroke="#1f5320" stroke-width="1.1"/>`}return s+`<path d="M${x-17} ${y-n*4.6-1}q9-4 19-3.4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/>`};
+function stLight(){const G=FL.G;let h='<rect width="360" height="384" fill="#f6fbf1"/>';
+  h+=`<ellipse cx="184" cy="332" rx="140" ry="9" fill="#29451c" opacity=".14"/>`;
+  h+=G('mem',`<path d="M16 214C12 150 72 106 160 100C250 94 340 128 346 200C351 272 280 322 186 324C92 326 20 286 16 214Z" fill="url(#cR)" stroke="#24561f" stroke-width="2.4"/><path d="M24 214C21 156 78 114 162 108C246 102 332 134 338 201C342 266 274 314 186 316C98 318 28 280 24 214Z" fill="#dcefb4" stroke="#4d8a3b" stroke-width="1.6"/>`);
+  h+=G('str',`<path d="M31 214C29 162 84 121 163 115C243 109 325 139 331 202C334 261 269 307 186 309C104 311 34 275 31 214Z" fill="url(#cS)" stroke="#5f9e4a" stroke-width="1.8"/>`+(()=>{const r=rng(12);let s='';for(let i=0;i<70;i++){const a=r()*6.28,q=Math.sqrt(r());s+=`<circle cx="${f1(182+Math.cos(a)*q*138)}" cy="${f1(212+Math.sin(a)*q*86)}" r="${f1(.8+r())}" fill="#4e7f35" opacity=".35"/>`}return s})());
+  h+=G('lam',[[176,'M64 190H198'],[0,'M70 226C100 220 150 234 198 226'],[0,'M80 254C110 262 140 250 190 256']].map(q=>`<path d="${q[1]}" stroke="#1f5320" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${q[1]}" stroke="#6cb457" stroke-width="4" fill="none" stroke-linecap="round"/>`).join(''));
+  h+=G('gran',granum(78,212,8)+granum(138,196,7)+granum(134,268,5)+granum(196,222,8));
+  h+=G('starch',`<path d="M214 284c10-10 32-9 36 0c3 9-10 15-22 13c-9-1-18-6-14-13Z" fill="#fbf6e4" stroke="#b9a56a" stroke-width="1.6"/><path d="M220 285c8-5 18-5 23 0M224 290c6-3 11-3 15 0" stroke="#cdbb85" fill="none" stroke-width="1.2"/>`);
+  h+=G('cal',`<circle cx="276" cy="212" r="33" fill="#f7fbe9" opacity=".75"/><circle cx="276" cy="212" r="33" fill="none" stroke="#8a5a1c" stroke-width="8" opacity=".25"/>`+[0,1,2].map(i=>{const a=i*2.094+.2,b=a+1.6;return `<path d="M${f1(276+33*Math.cos(a))} ${f1(212+33*Math.sin(a))}A33 33 0 0 1 ${f1(276+33*Math.cos(b))} ${f1(212+33*Math.sin(b))}" fill="none" stroke="#8a5a1c" stroke-width="3.6" marker-end="url(#aw)"/>`}).join(''));
+  h+='<g id="li-mol" pointer-events="none"></g>';
+  FL.set(h,[['mem',44,152,'l'],['gran',58,196,'l'],['str',300,166,'r'],['cal',305,228,'r'],['starch',244,288,'r'],['lam',104,257,'l']],true,()=>{stLight();molLight()})}
+function molLight(){const s=li,on=s.sun&&s.h2o,run=s.atp>.03&&s.co2;let h='';
+  const fl=(p,n,ph,f,op=1)=>{for(let i=0;i<n;i++){const t=((s.t*.22+ph+i/n)%1+1)%1,q=bez(p,t),o=Math.min(1,t*6,(1-t)*6)*op;if(o>.03)h+=`<g opacity="${f1(o*100)/100}">${f(q[0],q[1])}</g>`}};
+  /* সূর্য */
+  h+=`<g opacity="${s.sun?1:.25}"><g transform="rotate(${f1(s.t*8%360)} 46 42)">${[...Array(12)].map((_,i)=>`<path d="M46 14l-4-9h8Z" transform="rotate(${i*30} 46 42)" fill="#f2b92c"/>`).join('')}</g><circle cx="46" cy="42" r="21" fill="url(#sun)" stroke="#c98a12" stroke-width="1.5"/></g>`;
+  if(s.sun)for(let i=0;i<4;i++){const x=70+i*22,y=62-i*4,o=.5+.35*Math.sin(s.t*3+i);h+=`<path d="M${x} ${y}q8 6 3 14t3 14t3 14t3 14t3 14" fill="none" stroke="#f0ae1c" stroke-width="3" stroke-linecap="round" opacity="${f1(o*100)/100}"/>`}
+  const lb=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="14" font-weight="600" fill="#17312e">${t}</text>`;
+  if(s.h2o)fl([176,40,176,90,150,166],3,0,h2o,on?1:.7);h+=lb(182,24,s.h2o?'পানি':'পানি নেই');
+  if(s.co2)fl([300,44,306,110,288,180],3,.2,co2,1);h+=lb(300,24,s.co2?'CO₂':'CO₂ নেই');
+  if(on)fl([140,220,120,300,96,352],3,.4,o2,Math.min(1,.25+s.rate));h+=lb(96,378,on&&s.rate>.05?'O₂ বের হচ্ছে':'O₂ বন্ধ');
+  if(on&&run){fl([206,196,228,150,252,184],1,0,(x,y)=>pill(x,y,'ATP'));fl([208,206,234,168,262,186],1,.5,(x,y)=>pill(x,y,'NADPH'))}
+  if(run)fl([256,238,234,262,208,244],1,.5,(x,y)=>pill(x,y,on?'ADP':'ADP'),.9);
+  if(run)fl([276,246,280,300,268,350],2,.1,(x,y)=>hex(x,y,9,'#fbe3a1','#a8781c'));h+=lb(268,378,run?'শর্করা':'শর্করা বন্ধ');
+  for(let i=0;i<6;i++){const a=s.ang+i*1.047;h+=C(276+33*Math.cos(a),212+33*Math.sin(a),4.6)}
+  el('li-mol').innerHTML=h;
+  el('li-atp').textContent=bn(Math.round(s.atp*100))+'%';el('li-o').textContent=on&&s.rate>.05?'তৈরি হচ্ছে':'বন্ধ';el('li-s').textContent=run?'তৈরি হচ্ছে':'বন্ধ'}
+function liCap(){const s=li;el('li-cap').innerHTML=!s.sun?'<b>আলো নেই</b><br>ফটোলাইসিস বন্ধ, তাই O₂, ATP ও NADPH তৈরি হচ্ছে না। জমা ATP ও NADPH ফুরালে শর্করা তৈরিও থেমে যায়।':!s.h2o?'<b>পানি নেই</b><br>পানি না ভাঙলে ইলেকট্রন ও H⁺ পাওয়া যায় না। O₂ তৈরি বন্ধ, পরে শর্করাও বন্ধ।':!s.co2?'<b>CO₂ নেই</b><br>স্ট্রোমায় শর্করা তৈরি বন্ধ। ATP ও NADPH খরচ না হয়ে জমে, তাই আলোকনির্ভর পর্যায়ও ধীর হয়ে যায়।':'<b>দুই পর্যায়ই চলছে</b><br>গ্রানায় পানি ভেঙে O₂ বের হয় এবং ATP ও NADPH তৈরি হয়। স্ট্রোমায় সেগুলো দিয়ে CO₂ থেকে শর্করা হয়।'}
+loops.light=dt=>{const s=li;s.t+=dt;const on=s.sun&&s.h2o;s.rate=on?(s.co2?1:1-s.atp):0;const run=s.atp>.03&&s.co2;s.atp=clamp(s.atp+dt*(on?.16*s.rate*(s.co2?1:1.3):0)-dt*(run?.11:0),0,on&&s.co2?.62:1);if(run)s.ang+=dt*.9;molLight()};
+for(const[k,i]of[['sun','li-sun'],['h2o','li-h2o'],['co2','li-co2']])el(i).onclick=e=>{li[k]=!li[k];e.target.setAttribute('aria-pressed',li[k]);liCap();if(calm)for(let n=0;n<40;n++)loops.light(.3);if(paused.light)molLight()};
+pauser('li-pause','light');onShow.light=()=>{li.rate=1;stLight();molLight();liCap()};
+predict('li-pre','হঠাৎ আলো বন্ধ করলে সবার আগে কোনটি থামবে?',['অক্সিজেন তৈরি','শর্করা তৈরি'],0,'O₂ আসে পানির ফটোলাইসিস থেকে, যাতে সরাসরি আলো লাগে। জমা ATP ও NADPH দিয়ে শর্করা তৈরি আরও কিছুক্ষণ চলে। উপরে আলো বন্ধ করে মিলিয়ে দেখো।');
+/* ---------- ৪.৩ হাইড্রিলা ও প্রভাবক ---------- */
+const NP={hyd:['হাইড্রিলা','জলজ উদ্ভিদ। আলোয় সালোকসংশ্লেষণ করে অক্সিজেনের বুদবুদ ছাড়ে।'],fun:['ফানেল','উল্টো করে রাখা। বুদবুদ একদিকে জড়ো করে টেস্টটিউবে পাঠায়।'],tub:['টেস্টটিউব','পানিভর্তি করে উল্টে বসানো। গ্যাস জমলে ভেতরের পানি নিচে নামে।'],bk:['বিকার','পানি থাকে; ফানেলের নল পানির নিচে ডুবে থাকে।'],th:['থার্মোমিটার','পানির তাপমাত্রা দেখায়।']};
+const FP=Figure('sv-ph','lg-ph','in-ph',NP,'যন্ত্রের অংশ বা নম্বরে চাপো।');
+const CL={w:['সাদা','#fff3bf',1],r:['লাল','#f0574a',1],b:['নীল','#4a78e0',.95],o:['কমলা','#f2913d',.8],v:['বেগুনি','#8d5bd0',.8],y:['হলুদ','#f2dc3d',.35],g:['সবুজ','#58b957',.18]};
+const ph={c:'w',gas:0,b:[],t:0,rate:0};
+function rate(){const T=+el('ph-t').value,c=+el('ph-c').value/100,l=+el('ph-l').value;
+  const f={'তাপমাত্রা':T<=2||T>=45?0:T<22?(T-2)/20:T<=35?1:(45-T)/10,'কার্বন ডাই-অক্সাইড':c<=1?Math.min(1,.12+c*.88/1):clamp(1-(c-1)*.45,.1,1),'আলোর তীব্রতা':l<=70?l/70:1-(l-70)/30*.35,'আলোর রং':CL[ph.c][2]};
+  if(c<.005)f['কার্বন ডাই-অক্সাইড']=0;let m='',v=9;for(const k in f)if(f[k]<v){v=f[k];m=k}return{v,m,T,c,l,f}}
+function whorl(x,y,s,a,k){let h='';for(const[g,q]of[[0,-104],[0,104],[1,-76],[1,76],[0,-48],[0,48],[1,-16],[1,18]]){const L=25*s*(1-Math.abs(q)/300);h+=`<path d="M0 0C${f1(-3.6*s)} ${f1(-L*.35)} ${f1(-2.6*s)} ${f1(-L*.8)} 0 ${f1(-L)}C${f1(3*s)} ${f1(-L*.8)} ${f1(3.6*s)} ${f1(-L*.35)} 0 0Z" transform="rotate(${q})" fill="url(#${g?'l2':'l1'})" stroke="#24561f" stroke-width=".8"/>`}return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})">${h}</g>`}
+function hydrilla(){let s='';for(const[p,n]of[[[146,336,132,292,156,246],4],[[212,336,232,296,204,252],4],[[180,338,172,284,181,230],6]]){s+=`<path d="M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}" stroke="#2f6b2c" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M${p[0]} ${p[1]}Q${p[2]} ${p[3]} ${p[4]} ${p[5]}" stroke="#86b85f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;for(let i=0;i<=n;i++){const t=.06+i/n*.94,q=bez(p,t),q2=bez(p,Math.min(1.02,t+.02));s+=whorl(q[0],q[1],1.05-t*.42,Math.atan2(q2[0]-q[0],-(q2[1]-q[1]))*57.3)}}return s}
+function stPhoto(){const G=FP.G;let h='<rect width="360" height="384" fill="#f4f9fa"/><path d="M0 356H360V384H0Z" fill="#d9c4a2"/><path d="M0 356H360" stroke="#a8895a" stroke-width="2"/><g id="ph-beam"></g><ellipse cx="184" cy="362" rx="126" ry="7" fill="#5a4526" opacity=".25"/>';
+  h+=G('bk',`<path d="M72 176H288V340Q288 358 270 358H90Q72 358 72 340Z" fill="url(#wt)"/><ellipse cx="180" cy="176" rx="108" ry="9" fill="#e6f5fb" stroke="#8fbdd0" stroke-width="1.3"/>`);
+  h+=G('hyd',hydrilla());
+  h+=G('fun',`<path d="M108 334C110 296 168 252 171 226V166H189V226C192 252 250 296 252 334Z" fill="url(#gl)" stroke="#6f8f9c" stroke-width="2"/><ellipse cx="180" cy="334" rx="72" ry="9" fill="none" stroke="#6f8f9c" stroke-width="2"/><path d="M120 322C126 298 162 266 172 246" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>`);
+  h+=G('tub',`<path d="M160 214V52Q160 30 180 30Q200 30 200 52V214Z" fill="#cfe8f4" opacity=".8"/><g id="ph-gas"></g><path d="M160 214V52Q160 30 180 30Q200 30 200 52V214" fill="url(#gl)" stroke="#6f8f9c" stroke-width="2.2"/><path d="M156 214h8M196 214h8" stroke="#6f8f9c" stroke-width="3" stroke-linecap="round"/><path d="M166 60V190" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>`);
+  h+='<g id="ph-bub" pointer-events="none"></g>';
+  h+=G('bk',`<path d="M66 128Q72 130 72 140V340Q72 358 90 358H270Q288 358 288 340V140Q288 130 294 128" fill="none" stroke="#6f8f9c" stroke-width="2.6"/><ellipse cx="180" cy="130" rx="112" ry="10" fill="none" stroke="#6f8f9c" stroke-width="2"/><path d="M82 160V326" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/>${[210,250,290].map(y=>`<path d="M278 ${y}h9" stroke="#6f8f9c" stroke-width="1.6"/>`).join('')}`);
+  h+=G('th',`<g id="ph-th"></g>`);
+  FP.set(h,[['tub',198,96,'r'],['bk',73,300,'l'],['hyd',150,302,'l'],['fun',240,306,'r'],['th',262,196,'r']],true,()=>{stPhoto();dynP()})}
+function dynP(){const r=rate();ph.rate=r.v;const c=CL[ph.c],a=r.l/100;
+  el('ph-beam').innerHTML=`<path d="M62 74L287 182V346H76Z" fill="${c[1]}" opacity="${f1(a*.5*100)/100}"/><path d="M14 106L40 58" stroke="#55656b" stroke-width="7" stroke-linecap="round"/><path d="M34 40L76 62L58 92L22 66Z" fill="#7b8d94" stroke="#46555b" stroke-width="2" stroke-linejoin="round"/><ellipse cx="67" cy="77" rx="7" ry="18" transform="rotate(31 67 77)" fill="${c[1]}" stroke="#46555b" stroke-width="1.6" opacity="${f1((.35+.65*a)*100)/100}"/>`;
+  const ty=lerp(300,150,clamp(r.T/50));el('ph-th').innerHTML=`<rect x="256" y="132" width="12" height="182" rx="6" fill="#fbfdfd" stroke="#6f8f9c" stroke-width="1.6"/><rect x="260" y="${f1(ty)}" width="4" height="${f1(312-ty)}" fill="#c8372d"/><circle cx="262" cy="316" r="8.5" fill="#c8372d" stroke="#8a1f18" stroke-width="1.5"/>${[0,1,2,3,4,5].map(i=>`<path d="M264 ${300-i*30}h4" stroke="#46555b" stroke-width="1.2"/>`).join('')}`;
+  el('ph-tv').textContent=bn(r.T)+'° সেলসিয়াস';el('ph-cv').textContent=bn(r.c.toFixed(2))+'%';el('ph-lv').textContent=bn(r.l)+'%';
+  el('ph-n').textContent=bn(Math.round(r.v*60));
+  el('ph-cap').innerHTML=r.v>.93?'<b>প্রায় সর্বোচ্চ হার</b><br>তাপমাত্রা, CO₂, আলোর তীব্রতা ও রং সবই অনুকূল।':r.v<.02?`<b>সালোকসংশ্লেষণ বন্ধ</b><br>কারণ: ${r.m}। ${r.m==='তাপমাত্রা'?(r.T>=45?'৪৫° সেলসিয়াসের উপরে এনজাইম কাজ করতে পারে না।':'শূন্য ডিগ্রির কাছে এনজাইম প্রায় নিষ্ক্রিয়।'):'এটি ছাড়া প্রক্রিয়া চলে না।'}`:`<b>এখন হার আটকে রেখেছে: ${r.m}</b><br>${{'তাপমাত্রা':r.T<22?'তাপমাত্রা ২২° থেকে ৩৫° সেলসিয়াসে আনো।':'তাপমাত্রা বেশি হয়ে গেছে, এনজাইম কার্যকারিতা হারাচ্ছে।','কার্বন ডাই-অক্সাইড':r.c<=1?'CO₂ ১% পর্যন্ত বাড়ালে হার বাড়বে।':'CO₂ খুব বেশি: অম্লতা বাড়ে ও পত্ররন্ধ্র বন্ধ হয়, তাই হার কমছে।','আলোর তীব্রতা':r.l<=70?'আলো বাড়াও।':'আলো অতিরিক্ত, এনজাইম ক্ষতিগ্রস্ত হচ্ছে।','আলোর রং':'সবুজ ও হলুদ আলো পাতা কম কাজে লাগায়। লাল বা নীল বেছে নাও।'}[r.m]}`;gasP()}
+function gasP(){const y=lerp(40,150,ph.gas);el('ph-gas').innerHTML=ph.gas>.01?`<path d="M161.5 ${f1(y)}V52Q161.5 31.5 180 31.5Q198.5 31.5 198.5 52V${f1(y)}Z" fill="#fbfdfd"/><ellipse cx="180" cy="${f1(y)}" rx="18.5" ry="3.6" fill="#e6f5fb" stroke="#8fbdd0" stroke-width="1.2"/>`:'';el('ph-g').textContent=ph.gas>.95?'ভরে গেছে':bn(Math.round(ph.gas*100))+'%'}
+let em=0;loops.photo=dt=>{ph.t+=dt;ph.gas=Math.min(1,ph.gas+dt*ph.rate*.035);em+=dt*ph.rate*7;while(em>1){em--;const s=[[156,246],[204,252],[181,230],[146,284],[216,290]][Math.floor(Math.random()*5)];ph.b.push({x:s[0],y:s[1],r:1.8+Math.random()*2,w:Math.random()*6})}
+  const top=lerp(40,150,ph.gas);ph.b=ph.b.filter(b=>{b.y-=dt*62;const lim=b.y>226?lerp(8,60,(b.y-226)/108):6;const sx=180+clamp(b.x-180,-lim,lim);b.x=lerp(b.x,sx,.25);return b.y>top+4});
+  el('ph-bub').innerHTML=ph.b.map(b=>`<circle cx="${f1(b.x+Math.sin(ph.t*5+b.w)*1.3)}" cy="${f1(b.y)}" r="${f1(b.r)}" fill="url(#sL)" stroke="#5b9cbd" stroke-width=".9"/>`).join('');gasP()};
+['ph-t','ph-c','ph-l'].forEach(i=>el(i).oninput=dynP);
+el('ph-col').onclick=e=>{const b=e.target.closest('button');if(!b)return;ph.c=b.dataset.v;el('ph-col').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dynP()};
+el('ph-col').innerHTML=Object.entries(CL).map(([k,c])=>`<button type="button" class="btn" data-v="${k}" aria-pressed="${k==='w'}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c[1]};border:1px solid #46555b;vertical-align:-2px"></span> ${c[0]}</button>`).join('');
+el('ph-r').onclick=()=>{ph.gas=0;ph.b=[];gasP()};pauser('ph-pause','photo');onShow.photo=()=>{stPhoto();dynP()};
+predict('ph-pre','টেস্টটিউবে জমা গ্যাসে শিখাহীন জ্বলন্ত কাঠি ধরলে কী হবে?',['দপ করে জ্বলে উঠবে','নিভে যাবে'],0,'গ্যাসটি অক্সিজেন। এটি নিজে জ্বলে না, অন্যকে জ্বলতে সাহায্য করে।');
+const PL=[['ধান',3],['ভুট্টা',4],['আখ',4],['আম',3],['মুথা ঘাস',4],['গম',3],['নটে গাছ',4],['পাট',3]];let pi=0,ps=0;
+function sorter(){if(pi>=PL.length){el('c34').innerHTML=`<b>শেষ! ${bn(PL.length)}টির মধ্যে ${bn(ps)}টি সঠিক।</b><div class="row"><button type="button" class="btn" data-again>আবার</button></div>`;return}
+  el('c34').innerHTML=`<p>উদ্ভিদ ${bn(pi+1)}/${bn(PL.length)}: <b>${PL[pi][0]}</b></p><div class="opts"><button type="button" data-k="3">C₃ উদ্ভিদ</button><button type="button" data-k="4">C₄ উদ্ভিদ</button></div><div aria-live="polite"></div>`}
+el('c34').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('again'in b.dataset){pi=ps=0;sorter();return}if('next'in b.dataset){pi++;sorter();return}if(b.disabled)return;const ok=+b.dataset.k===PL[pi][1];ps+=ok;el('c34').querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.k===PL[pi][1])x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  el('c34').lastElementChild.innerHTML=`<div class="fb ${ok?'':'no'}"><b>${ok?'সঠিক।':'ভুল হয়েছে।'}</b> ${PL[pi][0]} ${PL[pi][1]===3?'C₃ উদ্ভিদ: প্রথম স্থায়ী পদার্থ ৩-কার্বনের ফসফোগ্লিসারিক এসিড।':'C₄ উদ্ভিদ: প্রথম স্থায়ী পদার্থ ৪-কার্বনের অক্সালো এসিটিক এসিড।'}</div><div class="row"><button type="button" class="btn p" data-next>পরের উদ্ভিদ</button></div>`};sorter();
+/* ---------- পাতার পরীক্ষা ---------- */
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t)).toString(16).padStart(2,'0')).join('');
+const LF='M180 300C150 292 104 246 100 190C96 128 140 74 186 26C222 72 262 128 258 188C254 246 212 292 180 300Z';
+const VG='M178 296C162 262 128 252 126 214C124 186 150 190 146 160C143 132 160 108 182 74C196 112 222 128 214 162C208 188 236 196 230 226C224 254 194 262 178 296Z';
+let vr=false;
+function drawLeaf(v,rest){const g=k=>v<2?mix('#4f9a45','#4f9a45',0):v<=2?'#efe6bd':'';
+  const pale=smooth(v,1.15,1.95),io=smooth(v,2.15,2.95);
+  const starch=mix(mix('#4f9a45','#efe6bd',pale),'#20244f',io),none=mix(mix(vr?'#f4f1dc':'#4f9a45','#efe6bd',pale),'#c98a35',io*.75);
+  const dark=v<.5?1-v*2:0,sun=clamp(1-Math.abs(v-1)*1.4);
+  let h=`<defs><clipPath id="lc"><path d="${LF}"/></clipPath><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><rect width="360" height="340" fill="${mix('#f4f9fa','#33424d',dark)}"/>`;
+  if(sun>.05)h+=`<g opacity="${f1(sun*100)/100}">${[...Array(12)].map((_,i)=>`<path d="M44 14l-4-9h8Z" transform="rotate(${i*30} 44 42)" fill="#f2b92c"/>`).join('')}<circle cx="44" cy="42" r="21" fill="url(#sun)" stroke="#c98a12" stroke-width="1.5"/><path d="M70 62L112 100M78 48L134 74M60 76L94 132" stroke="#f0ae1c" stroke-width="3.4" stroke-linecap="round"/></g>`;
+  if(v>1.05){const o=smooth(v,1.1,1.5);h+=`<g opacity="${f1(o*100)/100}"><circle cx="184" cy="180" r="158" fill="#5a4526" opacity=".16"/><circle cx="180" cy="174" r="158" fill="#fdfefe" stroke="#8ea8b0" stroke-width="2.4"/><path d="M42 128A146 146 0 0 1 130 37" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="180" cy="174" r="146" fill="${io>.05?mix('#f3f3e4','#eab868',io):'#e6f2f1'}" stroke="#b9ccd1"/></g>`}
+  h+=`<path d="M180 298C182 312 186 322 194 334" stroke="#3c7233" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M180 298C182 312 186 322 194 334" stroke="${mix('#8cbf6c','#d9cf9c',pale)}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+  h+=`<path d="${LF}" fill="${vr?none:starch}"/><g clip-path="url(#lc)">`;
+  if(vr)h+=`<path d="${LF}" fill="${starch}"/><path d="${VG}" fill="${none}"/><path d="M112 176C122 168 128 182 120 192C112 198 106 186 112 176ZM236 112C244 118 240 134 232 130C226 124 230 112 236 112ZM222 250c8-8 18-2 12 8c-6 6-16 2-12-8Z" fill="${none}"/>`;
+  else h+=`<rect x="80" y="138" width="200" height="64" fill="${none}"/>`;
+  const vc=mix(mix('#bfe0a0','#fbf6dc',pale),'#7d83b8',io);let vn='';for(let i=0;i<8;i++){const y=268-i*28,l=[52,74,82,82,74,60,42,24][i];vn+=`M180 ${y}Q${180-l*.6} ${y-12} ${180-l} ${y-34}M180 ${y}Q${180+l*.6} ${y-12} ${180+l} ${y-34}`}
+  h+=`<path d="${vn}" stroke="${vc}" stroke-width="1.8" fill="none" opacity=".85"/><path d="M180 300C178 200 182 110 186 30" stroke="${vc}" stroke-width="4" fill="none"/><path d="${LF}" fill="url(#lsh)"/></g><path d="${LF}" fill="none" stroke="${mix(mix('#2a5f27','#a89a5a',pale),'#14172f',io*.8)}" stroke-width="2.2"/>`;
+  if(!vr){const po=smooth(v,.15,.8)*(1-smooth(v,1.05,1.35));if(po>.02)h+=`<g opacity="${f1(po*100)/100}" transform="translate(0 ${f1((1-smooth(v,.15,.8))*-40)})"><path d="M86 134L276 130L278 206L84 208Z" fill="#1c2023" stroke="#000" stroke-width="1.5"/><path d="M92 140L270 136" stroke="#5a6267" stroke-width="2"/><path d="M266 150h26v12h-26M266 180h26v12h-26" fill="#b9c4c9" stroke="#59666c" stroke-width="1.6"/></g>`}
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="14" font-weight="600" fill="#17312e">${t}</text>`;
+  if(v>2.9){h+=vr?T(4,20,'সবুজ অংশ:','start')+T(4,38,'নীল-কালো','start')+`<path d="M44 44L122 132" stroke="#24433f" stroke-width="1.3"/><circle cx="122" cy="132" r="3" fill="#fff" stroke="#24433f"/>`+T(356,20,'সাদা অংশ:','end')+T(356,38,'নীল নয়','end')+`<path d="M326 44L198 152" stroke="#24433f" stroke-width="1.3"/><circle cx="198" cy="152" r="3" fill="#fff" stroke="#24433f"/>`:
+    T(4,20,'খোলা অংশ:','start')+T(4,38,'নীল-কালো','start')+`<path d="M44 44L136 116" stroke="#24433f" stroke-width="1.3"/><circle cx="136" cy="116" r="3" fill="#fff" stroke="#24433f"/>`+T(356,20,'ঢাকা অংশ:','end')+T(356,38,'নীল নয়','end')+`<path d="M326 44L228 160" stroke="#24433f" stroke-width="1.3"/><circle cx="228" cy="160" r="3" fill="#fff" stroke="#24433f"/>`}
+  el('sv-lf').innerHTML=h}
+const LS=()=>vr?[['গাছটি ৪৮ ঘণ্টা অন্ধকারে','পাতার আগের শ্বেতসার শেষ হয়ে যায়।'],['কয়েক ঘণ্টা সূর্যালোকে','শুধু সবুজ অংশে ক্লোরোফিল আছে।'],['পানিতে সিদ্ধ, তারপর অ্যালকোহলে','৯৫% ইথাইল অ্যালকোহল ওয়াটার বাথে গরম করলে ক্লোরোফিল সরে যায়, পাতা ফ্যাকাশে হয়।'],['১% আয়োডিন দ্রবণে','সবুজ ছিল এমন অংশ নীল-কালো, সাদা অংশ নয়। তাই সালোকসংশ্লেষণে ক্লোরোফিল অপরিহার্য।']]:
+ [['গাছটি ৪৮ ঘণ্টা অন্ধকারে','পাতার আগের শ্বেতসার শেষ হয়ে যায়। এটি না করলে ফল ভুল আসবে।'],['কালো কাগজে ঢেকে ৬-৭ ঘণ্টা সূর্যালোকে','ঢাকা অংশে আলো পৌঁছায় না। পানি, CO₂ ও ক্লোরোফিল দুই অংশেই আছে।'],['পানিতে সিদ্ধ, তারপর অ্যালকোহলে','৯৫% ইথাইল অ্যালকোহল ওয়াটার বাথে গরম করলে ক্লোরোফিল সরে যায়, পাতা ফ্যাকাশে হয়।'],['১% আয়োডিন দ্রবণে','খোলা অংশে শ্বেতসার আছে, তাই নীল-কালো। ঢাকা অংশ নীল হয়নি। তাই সালোকসংশ্লেষণে আলো অপরিহার্য।']];
+const leaf=stepper('leaf',{max:3,ms:1800,draw:drawLeaf,ui(i,p){const s=LS()[i];el('lf-cap').innerHTML=`<b>ধাপ ${bn(i+1)}: ${s[0]}</b><br>${s[1]}`;el('lf-play').textContent=p?'থামাও':'চালাও';el('lf-prev').disabled=i<=0;el('lf-next').disabled=i>=3}});
+el('lf-play').onclick=()=>leaf.toggle();el('lf-prev').onclick=()=>leaf.go(leaf.at-1);el('lf-next').onclick=()=>leaf.go(leaf.at+1);
+function lfPre(){vr?predict('lf-pre','সাদা-সবুজ পাতার কোন অংশ আয়োডিনে নীল-কালো হবে?',['শুধু সবুজ অংশ','শুধু সাদা অংশ','পুরো পাতা','কোনো অংশই নয়'],0,'সাদা অংশে ক্লোরোফিল নেই, তাই শ্বেতসার তৈরি হয় না।',()=>leaf.go(3)):predict('lf-pre','আয়োডিন দিলে পাতার কোন অংশ নীল-কালো হবে?',['কাগজে ঢাকা অংশ','খোলা অংশ','পুরো পাতা','কোনো অংশই নয়'],1,'আলো পাওয়া অংশেই শ্বেতসার তৈরি হয়েছে; আয়োডিন শ্বেতসারকে নীল-কালো করে।',()=>leaf.go(3))}
+segs('lf-kind',v=>{vr=v==='v';leaf.stop();leaf.go(0);leaf.redraw();lfPre()});lfPre();onShow.leaf=()=>leaf.redraw();
+/* ---------- ৪.৪ অবাত শ্বসন ---------- */
+const NN={},NNs={y:{sol:['ইস্ট ও চিনির দ্রবণ','ইস্ট এখানে গ্লুকোজ ভেঙে শক্তি নেয়। বুদবুদগুলো CO₂।'],top:['বেলুন','মুখ বন্ধ থাকায় বাতাসের O₂ ঢোকে না। CO₂ জমে বেলুন ফোলে।'],cell:['ইস্ট কোষ','এককোষী ছত্রাক। মুকুল তৈরি করে সংখ্যা বাড়ায়।']},l:{sol:['দুধ','ল্যাকটিক এসিডে দুধের প্রোটিন জমাট বাঁধে, দই হয়।'],top:['ছিপি','বাতাস ঢোকা কমায়।'],cell:['ল্যাকটিক এসিড ব্যাকটেরিয়া','দুধের শর্করা থেকে ল্যাকটিক এসিড তৈরি করে।']},a:{sol:['ইস্ট ও চিনির দ্রবণ','অক্সিজেন থাকায় গ্লুকোজ পুরোপুরি ভাঙে।'],top:['বাতাসের নল','বাতাস থেকে অক্সিজেন দ্রবণে পৌঁছে দেয়।'],cell:['ইস্ট কোষ','সবাত শ্বসনে বেশি শক্তি পেয়ে দ্রুত মুকুল তৈরি করে।']}};
+const FN=Figure('sv-an','lg-an','in-an',NN,'ছবির অংশ বা নম্বরে চাপো।');let org='y';const an={t:.45,ph:0};
+const yeast=(x,y,r,b,a)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${a})">${b>.05?`<ellipse cx="${f1(r*.95)}" cy="${f1(-r*.5)}" rx="${f1(r*.55*b)}" ry="${f1(r*.48*b)}" fill="url(#sY)" stroke="#94682a" stroke-width="1.6"/>`:''}<ellipse rx="${f1(r*1.1)}" ry="${f1(r*.9)}" fill="url(#sY)" stroke="#94682a" stroke-width="1.8"/><circle cx="${f1(-r*.3)}" cy="${f1(r*.12)}" r="${f1(r*.42)}" fill="#e3f0f6" stroke="#8fb2c4" stroke-width="1.1"/><circle cx="${f1(r*.38)}" cy="${f1(-r*.12)}" r="${f1(r*.27)}" fill="url(#lA)" stroke="#432a6b" stroke-width="1"/><path d="M${f1(-r*.7)} ${f1(-r*.42)}q${f1(r*.25)} ${f1(-r*.25)} ${f1(r*.6)} ${f1(-r*.25)}" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+const rod=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-17" y="-7" width="34" height="14" rx="7" fill="url(#sB)" stroke="#6b4580" stroke-width="1.6"/><path d="M-10-2.6H8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M-7 2q4-4 8 0t7 0" stroke="#3f55a5" stroke-width="1.6" fill="none"/></g>`;
+function drawAn(){Object.assign(NN,NNs[org]);const G=FN.G,t=an.t,bal=org==='y'?t:0,aero=org==='a';let h='<rect width="360" height="372" fill="#f4f9fa"/><path d="M0 344H360V372H0Z" fill="#d9c4a2"/><path d="M0 344H360" stroke="#a8895a" stroke-width="2"/><ellipse cx="112" cy="348" rx="84" ry="7" fill="#5a4526" opacity=".25"/>';
+  const liq=org==='l'?mix('#fdfcf6','#fbf5df',t):'#efdca4';
+  let P=`<path d="M${org==='l'?'58 252':'66 240'}H${org==='l'?'166':'158'}L190 326Q194 344 176 344H48Q30 344 34 326Z" fill="${liq}" stroke="none"/><ellipse cx="112" cy="${org==='l'?252:240}" rx="${org==='l'?54:46}" ry="6" fill="${org==='l'?'#fff':'#f8eac2'}" stroke="#c9ad66" stroke-width="1"/>`;
+  if(org==='l'&&t>.5){const o=smooth(t,.5,.9);P+=`<g opacity="${f1(o*100)/100}"><path d="M44 290q14-8 28 0t28 0t28 0t28 0t24 0M40 316q14-8 28 0t28 0t28 0t28 0t30 0" stroke="#d8cda4" stroke-width="2.4" fill="none"/></g>`}
+  h+=G('sol',P+`<g id="an-bub"></g>`);P='';
+  /* কাচ */
+  h+=`<path d="M92 128V188L32 322Q24 346 50 346H174Q200 346 192 322L132 188V128" fill="url(#gl)" stroke="#6f8f9c" stroke-width="2.6"/><path d="M88 128H136" stroke="#6f8f9c" stroke-width="5" stroke-linecap="round"/><path d="M84 218L50 300" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  if(org==='y'){const r=lerp(12,44,Math.sqrt(bal)),cy=118-r*1.08;P+=bal<.06?`<path d="M94 128C92 112 96 98 90 90C84 82 74 86 70 96C66 106 60 104 58 98" fill="none" stroke="#b43d2e" stroke-width="13" stroke-linecap="round"/><path d="M94 120C92 108 95 98 89 91" fill="none" stroke="#f3a294" stroke-width="3" stroke-linecap="round"/><path d="M92 132H132V116H94Z" fill="#c74c3b" stroke="#8f2b1f" stroke-width="1.6"/>`:`<path d="M100 122C94 112 ${f1(112-r*1.02)} ${f1(cy+r*.9)} ${f1(112-r)} ${f1(cy)}C${f1(112-r)} ${f1(cy-r*1.25)} ${f1(112+r)} ${f1(cy-r*1.25)} ${f1(112+r)} ${f1(cy)}C${f1(112+r*1.02)} ${f1(cy+r*.9)} 130 112 124 122Z" fill="url(#bal)" stroke="#8f2b1f" stroke-width="1.8"/><path d="M${f1(112-r*.62)} ${f1(cy-r*.1)}Q${f1(112-r*.6)} ${f1(cy-r*.62)} ${f1(112-r*.18)} ${f1(cy-r*.74)}" stroke="#fff" stroke-width="${f1(r*.12)}" fill="none" stroke-linecap="round" opacity=".7"/><path d="M90 134H134L130 118H94Z" fill="#c74c3b" stroke="#8f2b1f" stroke-width="1.6"/>`}
+  else if(org==='l')P+=`<path d="M90 130L94 108H130L134 130Z" fill="url(#ck)" stroke="#7c4f22" stroke-width="1.8"/>`;
+  else P+=`<path d="M112 40V300" stroke="#5d7a86" stroke-width="9" stroke-linecap="round"/><path d="M112 40V300" stroke="#dcebf0" stroke-width="5.5" stroke-linecap="round"/><path d="M112 40H66" stroke="#5d7a86" stroke-width="9" stroke-linecap="round"/><path d="M112 40H66" stroke="#dcebf0" stroke-width="5.5" stroke-linecap="round"/><text x="14" y="26" font-size="14" font-weight="600" fill="#17312e">বাতাস (O₂)</text>`;
+  h+=G('top',P);P=`<path d="M150 292L196 236" stroke="#46605a" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="150" cy="292" r="7" fill="none" stroke="#46605a" stroke-width="2"/><circle cx="262" cy="196" r="84" fill="${org==='l'?'#fdfbf2':'#fbf3d9'}" stroke="#46605a" stroke-width="5"/><circle cx="262" cy="196" r="80" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  P+=org==='l'?rod(226,162,20)+rod(292,152,-30)+rod(238,206,-55)+rod(300,206,10)+rod(262,244,5)+(t>.3?rod(262,176,70)+rod(214,190,85)+rod(290,236,-40):''):yeast(232,176,24,clamp(t*1.6),-8)+yeast(292,164,20,clamp(t*2-.4),60)+yeast(262,232,25,clamp(t*1.8-.2),150)+(aero?yeast(304,216,17,t,0)+(t>.4?yeast(214,232,15,0,0)+yeast(262,140,14,0,0):''):'');
+  h+=G('cell',P)+'<g id="an-mol" pointer-events="none"></g>'+`<text x="274" y="304" text-anchor="middle" font-size="14" font-weight="600" fill="#17312e">${org==='l'?'ব্যাকটেরিয়া (বিবর্ধিত)':'ইস্ট (বিবর্ধিত)'}</text>`;
+  if(org==='l')h+=`<text x="112" y="88" text-anchor="middle" font-size="14" font-weight="600" fill="#17312e">${t<.5?'দুধ + টক দই':'দুধ জমে দই'}</text>`;
+  FN.set(h,[['sol',64,310,'l'],['top',org==='a'?110:org==='l'?104:100,org==='a'?70:org==='l'?118:lerp(124,92,t),'l'],['cell',306,176,'r']],true,drawAn);molAn();
+  const A={y:['অবাত শ্বসন: ইস্ট','C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + শক্তি<br>CO₂ জমে বেলুন ফোলে। পাউরুটি ফোলার কারণও এটি।','২','ইথাইল অ্যালকোহল, CO₂'],l:['অবাত শ্বসন: ল্যাকটিক এসিড','C₆H₁₂O₆ → 2C₃H₆O₃ + শক্তি<br>কোনো CO₂ বের হয় না। এসিডে দুধ জমে দই হয়।','২','ল্যাকটিক এসিড'],a:['সবাত শ্বসন: ইস্ট, অক্সিজেনসহ','C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + শক্তি<br>গ্লুকোজ সম্পূর্ণ জারিত হয়, তাই শক্তি অনেক বেশি এবং ইস্ট দ্রুত বাড়ে।','৩৮','CO₂, পানি']}[org];
+  el('an-cap').innerHTML=`<b>${A[0]}</b><br>${A[1]}`;el('an-atp').textContent=A[2]+'টি';el('an-pr').textContent=A[3];el('an-k').textContent={y:'৫৬ kcal',l:'খুব কম',a:'৬৮৬ kcal'}[org];
+  el('an-dots').innerHTML=[...Array(38)].map((_,i)=>`<circle cx="${10+i%19*18}" cy="${12+Math.floor(i/19)*20}" r="7" fill="${i<(org==='a'?38:2)?'url(#sP)':'#e4ebe9'}" stroke="${i<(org==='a'?38:2)?'#8a5a0c':'#b9c8c4'}"/>`).join('')}
+function molAn(){const s=an.ph;let b='',m='';if(org!=='l')for(let i=0;i<12;i++){const k=((s*.3+i*.083)%1),x0=52+i*37%118,yy=lerp(332,242,k);b+=`<circle cx="${f1(clamp(x0,46+(332-yy)*.33,178-(332-yy)*.33)+Math.sin(s*3+i)*2)}" cy="${f1(yy)}" r="${f1(1.8+k*2.4)}" fill="#fffdf2" stroke="#b9964a" stroke-width="1"/>`}
+  const fl=(p,n,f0,f)=>{for(let i=0;i<n;i++){const k=(s*.16+f0+i/n)%1,q=bez(p,k),o=Math.min(1,k*5,(1-k)*5);m+=`<g opacity="${f1(o*100)/100}">${f(q[0],q[1])}</g>`}};
+  fl([330,118,300,130,272,150],2,0,(x,y)=>hex(x,y,9,'#fbe3a1','#a8781c'));if(org!=='l')fl([246,184,268,196,300,268],2,.3,co2);else fl([240,190,262,206,286,268],2,.3,(x,y)=>C(x-8,y,5)+C(x,y,5)+C(x+8,y,5));if(org==='a')fl([196,150,214,150,236,172],2,.6,o2);
+  el('an-bub').innerHTML=b;el('an-mol').innerHTML=m}
+loops.anaerobic=dt=>{an.ph+=dt;molAn()};el('an-sl').oninput=e=>{an.t=+e.target.value/100;drawAn()};segs('an-kind',v=>{org=v;drawAn()});pauser('an-pause','anaerobic');onShow.anaerobic=drawAn;
+el('an-play').onclick=()=>run(4200,k=>{an.t=k;el('an-sl').value=k*100;drawAn()});
+predict('an-pre','দুধ থেকে দই হওয়ার সময় বোতলের মুখে বেলুন লাগালে কি তা ফুলবে?',['ফুলবে না','অনেক ফুলবে'],0,'ল্যাকটিক এসিড তৈরির সময় CO₂ বের হয় না। বেলুন ফোলে ইস্টের অ্যালকোহল তৈরির সময়। তিনটি অবস্থা পাল্টে তুলনা করো।');
+/* ---------- ৪.৫ মাইটোকন্ড্রিয়া ---------- */
+const NR={cyt:['সাইটোপ্লাজম','এখানে গ্লাইকোলাইসিস ঘটে। অক্সিজেন লাগে না।'],outm:['বহিঃঝিল্লি','মাইটোকন্ড্রিয়ার বাইরের মসৃণ পর্দা।'],crist:['ক্রিস্টি','ভেতরের ঝিল্লির ভাঁজ। এখানে ইলেকট্রন প্রবাহতন্ত্র কাজ করে।'],mat:['ম্যাট্রিক্স','ভেতরের তরল অংশ। অ্যাসিটাইল কো-এ সৃষ্টি ও ক্রেবস চক্র এখানে ঘটে।'],knob:['ATP তৈরির দানা','ভেতরের ঝিল্লির গায়ে থাকে; এখানে ADP থেকে ATP তৈরি হয়।']};
+const FR=Figure('sv-re','lg-re','in-re',NR,'মাইটোকন্ড্রিয়ার অংশ বা নম্বরে চাপো।');
+const CR=[[84,1,58],[118,-1,66],[232,1,66],[266,-1,62],[298,1,46]];
+function drawRe(p,rest){const G=FR.G;let h=G('cyt',`<rect width="360" height="384" fill="#eef6f7"/>`+(()=>{const r=rng(3);let s='';for(let i=0;i<60;i++)s+=`<circle cx="${f1(r()*360)}" cy="${f1(r()*384)}" r="${f1(.8+r()*1.2)}" fill="#7fa3ad" opacity=".35"/>`;return s})());
+  h+=`<ellipse cx="184" cy="368" rx="140" ry="8" fill="#5b2f12" opacity=".14"/>`;
+  h+=G('outm',`<path d="M16 246C10 186 60 144 140 138C226 132 330 150 344 226C356 300 296 354 196 358C98 362 24 324 16 246Z" fill="url(#mO)" stroke="#7d3c16" stroke-width="2.4"/><path d="M40 196C62 166 104 152 150 149" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>`);
+  const top=x=>248-97*Math.sqrt(Math.max(0,1-((x-180)/157)**2)),bot=x=>248+97*Math.sqrt(Math.max(0,1-((x-180)/157)**2));
+  let cr='',kn='';const fold=(x,s,l,rev)=>{const f=s>0?top:bot,y1=f(x)+s*l*1.55,e=rev?-1:1,a=x-e*13,b=x+e*13,ya=f(a),yb=f(b);return{a,ya,d:`C${f1(x-e*7)} ${f1(ya+s*5)} ${f1(x-e*9)} ${f1(ya+s*18)} ${f1(x-e*8)} ${f1(ya+s*30)}C${f1(x-e*6)} ${f1(lerp(ya,y1,.55))} ${f1(x-e*12)} ${f1(lerp(ya,y1,.75))} ${f1(x-e*10)} ${f1(y1-s*8)}C${f1(x-e*9)} ${f1(y1+s*3)} ${f1(x+e*9)} ${f1(y1+s*3)} ${f1(x+e*10)} ${f1(y1-s*8)}C${f1(x+e*12)} ${f1(lerp(yb,y1,.75))} ${f1(x+e*6)} ${f1(lerp(yb,y1,.55))} ${f1(x+e*8)} ${f1(yb+s*30)}C${f1(x+e*9)} ${f1(yb+s*18)} ${f1(x+e*7)} ${f1(yb+s*5)} ${f1(b)} ${f1(yb)}`}};
+  let md='M23 248';const arc=(q,e)=>`A157 97 0 0 1 ${f1(q)} ${f1(e)}`;
+  CR.filter(c=>c[1]>0).forEach(([x,s,l])=>{const f=fold(x,s,l,false);md+=arc(f.a,f.ya)+f.d});md+=arc(337,248);
+  CR.filter(c=>c[1]<0).reverse().forEach(([x,s,l])=>{const f=fold(x,s,l,true);md+=arc(f.a,f.ya)+f.d});md+=arc(23,248)+'Z';
+  h+=G('mat',`<path d="${md}" fill="url(#mX)" stroke="#7d3c16" stroke-width="5.5" stroke-linejoin="round"/><path d="${md}" fill="none" stroke="#e39a62" stroke-width="2.6" stroke-linejoin="round"/>`+(()=>{const r=rng(21);let s='';for(let i=0;i<46;i++){const a=r()*6.28,q=Math.sqrt(r()),x=180+Math.cos(a)*q*138;if(CR.some(c=>Math.abs(c[0]-x)<22))continue;s+=`<circle cx="${f1(x)}" cy="${f1(248+Math.sin(a)*q*82)}" r="1.5" fill="#9a5325" opacity=".45"/>`}return s})());
+  CR.forEach(([x,s,l])=>{const f=fold(x,s,l,false),y0=(s>0?top:bot)(x),y1=y0+s*l*1.55;cr+=`<path d="M${f1(f.a)} ${f1(f.ya)}${f.d}" fill="#c9763f" stroke="#7d3c16" stroke-width="2"/><path d="M${x} ${f1(y0+s*8)}V${f1(y1-s*9)}" stroke="#f0b98d" stroke-width="4.5" stroke-linecap="round" opacity=".75"/>`;
+    for(let k=.36;k<.95;k+=.19)for(const u of[-1,1]){const yy=y0+(y1-y0)*k;kn+=`<path d="M${x+u*9} ${f1(yy)}h${u*4}" stroke="#7d3c16" stroke-width="1.6"/><circle cx="${x+u*15.5}" cy="${f1(yy)}" r="3" fill="#f6c445" stroke="#8a5a0c" stroke-width="1"/>`}});
+  h+=G('crist',cr)+G('knob',kn);
+  /* কার্বনের যাত্রা */
+  let m='';const a=smooth(p,0,1),b=smooth(p,1,2),c=smooth(p,2,3),d=smooth(p,3,4),T=(x,y,t,o=1)=>o>.03?`<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-size="14" font-weight="600" fill="#17312e" opacity="${f1(o*100)/100}">${t}</text>`:'';
+  if(c<.98)for(let i=0;i<6;i++){const g=(i*60-90)*Math.PI/180,s=i<3?0:1,k=i%3;const p0=[180+Math.cos(g)*21,56+Math.sin(g)*21],p1=[(s?244:88)+k*15,58],lost=k===(s?2:0);let q=[lerp(p0[0],p1[0],a),lerp(p0[1],p1[1],a)];
+    const p2=lost?[s?318:42,112]:[(s?192:154)+(k-(s?0:1))*15,248+(s?20:-22)];q=[lerp(q[0],p2[0],b),lerp(q[1],p2[1],b)];
+    if(!lost)q=[lerp(q[0],180,c),lerp(q[1],248,c)];const o=lost?1-smooth(p,2.1,2.5):1-smooth(p,2.6,3);
+    if(o>.02)m+=`<g opacity="${f1(o*100)/100}">${lost&&b>.5?O(q[0]-10,q[1],5.6)+O(q[0]+10,q[1],5.6):''}${C(q[0],q[1],7)}</g>`}
+  if(a<.4)m=hex(180,56,21,'none','#59666c')+m;
+  m+=T(180,18,'১ অণু গ্লুকোজ (৬ কার্বন)',1-a*2)+T(103,34,'পাইরুভিক এসিড',Math.min(a*2-1,1-b*2))+T(259,34,'পাইরুভিক এসিড',Math.min(a*2-1,1-b*2));
+  if(a>.5&&b<.5)m+=pill(180,60,'ATP')+pill(180,84,'NADH')+T(217,65,'×২')+T(222,89,'×২');
+  if(b>.5&&c<.5)m+=pill(202-60-22,226,'CoA')+pill(242,268,'CoA')+T(180,34,'২ অণু অ্যাসিটাইল কো-এ তৈরি হলো')+T(42,136,'CO₂')+T(318,136,'CO₂')+pill(180,298,'NADH')+T(222,303,'×২');
+  if(c>.3){const o=Math.min(1,(c-.3)*2),R=26;m+=`<g opacity="${f1(o*(1-d*.55)*100)/100}"><circle cx="176" cy="248" r="${R}" fill="#fff8ec" opacity=".85"/>${[0,1,2].map(i=>{const g=i*2.094+.3+p*2,e=g+1.55;return `<path d="M${f1(176+R*Math.cos(g))} ${f1(248+R*Math.sin(g))}A${R} ${R} 0 0 1 ${f1(176+R*Math.cos(e))} ${f1(248+R*Math.sin(e))}" fill="none" stroke="#8a5a1c" stroke-width="4" marker-end="url(#aw)"/>`}).join('')}</g>`;
+    if(d<.5)m+=T(180,34,'ক্রেবস চক্র')+[[60,70],[132,58],[228,58],[300,70]].map((q,i)=>`<g opacity="${f1(o*100)/100}">${co2(lerp(176,q[0],c),lerp(248,q[1],c))}</g>`).join('')+T(180,96,'৪ অণু CO₂')+pill(176,298,'NADH',o)+pill(176,320,'FADH2',o)+T(216,303,'×৬')+T(218,325,'×২')+pill(176,206,'ATP',o)+T(212,211,'×২')}
+  if(d>.4){const o=(d-.4)/.6;let e='';CR.forEach(([x,s,l],i)=>{const y0=s>0?top(x):bot(x);for(let k=0;k<3;k++){const yy=y0+s*(22+(l*1.55-30)*((k/3+p*.7)%1));e+=`<circle cx="${x+(k%2?8.5:-8.5)}" cy="${f1(yy)}" r="3.4" fill="#ffe45c" stroke="#8a6a00" stroke-width="1"/>`}});
+    m+=`<g opacity="${f1(o*100)/100}">${e}${pill(152,224,'ATP')+pill(196,234,'ATP')+pill(160,262,'ATP')+pill(200,276,'ATP')+pill(176,302,'ATP')}${o2(70,62)}${T(70,92,'O₂ ঢোকে')}${h2o(290,58)}${T(290,92,'পানি তৈরি হয়')}</g>`+T(180,34,'ইলেকট্রন প্রবাহতন্ত্র',o)}
+  h+=`<g pointer-events="none">${m}</g>`;
+  FR.set(h,[['cyt',50,152,'l'],['outm',55,318,'l'],['mat',60,276,'l'],['crist',232,214,'r'],['knob',281,288,'r']],rest,()=>re.redraw())}
+const RS=[['শুরু: ১ অণু গ্লুকোজ','চাপো “চালাও”, অথবা ধাপে ধাপে এগোও।',0,0,0],['গ্লাইকোলাইসিস (সাইটোপ্লাজম)','গ্লুকোজ ভেঙে ২ অণু পাইরুভিক এসিড। ৪টি ATP তৈরি, ২টি খরচ; নিট ২টি। সাথে ২ NADH।',2,2,0],['অ্যাসিটাইল কো-এ সৃষ্টি (ম্যাট্রিক্স)','প্রতি পাইরুভিক এসিড থেকে ১টি কার্বন CO₂ হয়ে বের হয়। ২ CO₂ ও ২ NADH।',2,4,0],['ক্রেবস চক্র (ম্যাট্রিক্স)','২ অণু অ্যাসিটাইল কো-এ থেকে ৪ CO₂, ৬ NADH, ২ FADH₂ এবং ২ GTP (উদ্ভিদে ATP)।',4,10,2],['ইলেকট্রন প্রবাহতন্ত্র (ক্রিস্টি)','NADH ও FADH₂ জারিত হয়ে ৩৪টি ATP দেয়। শেষে O₂ ইলেকট্রন ও H⁺ নিয়ে পানি তৈরি করে।',38,0,0]];
+const re=stepper('re',{max:4,start:0,ms:2600,draw:drawRe,ui(i,pl){const s=RS[i];el('re-cap').innerHTML=`<b>${i?'ধাপ '+bn(i)+': ':''}${s[0]}</b><br>${s[1]}`;el('re-a').textContent=bn(s[2]);el('re-n').textContent=bn(s[3]);el('re-f').textContent=bn(s[4]);el('re-play').textContent=pl?'থামাও':'চালাও';el('re-prev').disabled=i<=0;el('re-next').disabled=i>=4;document.querySelectorAll('#re-tb tr[data-r]').forEach(r=>r.style.background=+r.dataset.r===i?'#ccfbf1':'')}});
+el('re-play').onclick=()=>re.toggle();el('re-prev').onclick=()=>re.go(re.at-1);el('re-next').onclick=()=>re.go(re.at+1);
+el('re-chk').onclick=()=>{const v=el('re-in').value.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).trim();const ok=v==='76';el('re-fb').innerHTML=v===''?'আগে সংখ্যাটি লেখো।':`<div class="fb ${ok?'':'no'}"><b>${ok?'সঠিক।':'মিলল না।'}</b> ১ অণু থেকে ৩৮টি, তাই ২ অণু থেকে ২ × ৩৮ = ৭৬টি ATP।</div>`};
+/* থার্মোফ্লাস্ক */
+const pea=(x,y,a,live)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${a})">${`<path d="M6 3C12 4 13 10 9 14" fill="none" stroke="#b9ab7a" stroke-width="4" stroke-linecap="round"/><path d="M6 3C12 4 13 10 9 14" fill="none" stroke="${live?'#fdfaf0':'#d8ccaa'}" stroke-width="2.4" stroke-linecap="round"/>`}<path d="M-8 0C-8-6-3-8 2-7C5-9 8-6 7-3C9 2 5 7 0 7C-5 7-8 4-8 0Z" fill="${live?'#e3bd74':'#b99f78'}" stroke="${live?'#8d6426':'#75603f'}" stroke-width="1.3"/><path d="M-4-3q2-2 5-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".65"/></g>`;
+function drawTh(){const t=+el('th-sl').value/100;let h='<rect width="360" height="350" fill="#f4f9fa"/><path d="M0 322H360V350H0Z" fill="#d9c4a2"/><path d="M0 322H360" stroke="#a8895a" stroke-width="2"/>';
+  [[96,1],[264,0]].forEach(([x,live])=>{const r=rng(live?41:43);h+=`<ellipse cx="${x}" cy="325" rx="62" ry="6" fill="#5a4526" opacity=".28"/><path d="M${x-22} 104C${x-22} 130 ${x-54} 128 ${x-54} 158V306Q${x-54} 322 ${x-38} 322H${x+38}Q${x+54} 322 ${x+54} 306V158C${x+54} 128 ${x+22} 130 ${x+22} 104Z" fill="url(#fl)" stroke="#3f5a65" stroke-width="2.2"/><path d="M${x-15} 106C${x-15} 138 ${x-43} 138 ${x-43} 164V300Q${x-43} 311 ${x-32} 311H${x+32}Q${x+43} 311 ${x+43} 300V164C${x+43} 138 ${x+15} 138 ${x+15} 106Z" fill="#fbfdfd" stroke="#7d98a3" stroke-width="2"/>`;
+    if(live)h+=`<path d="M${x-41} 296H${x+41}V300Q${x+41} 309 ${x+32} 309H${x-32}Q${x-41} 309 ${x-41} 300Z" fill="#bfe0ee"/>`;
+    const P=[];for(let row=0;row<6;row++)for(let c=0;c<5;c++)P.push([x-26+c*13+(row%2?3:-3)+(r()-.5)*3,300-row*14+(r()-.5)*3,r()*360]);P.reverse();
+    const bulb=250;P.slice(0,14).forEach(q=>h+=pea(q[0],q[1],q[2],live));
+    const ty=lerp(186,live?104:186,live?smooth(t,.05,1):0);h+=`<rect x="${x-5}" y="34" width="10" height="${bulb-34}" rx="5" fill="#fff" stroke="#59757f" stroke-width="1.6"/><rect x="${x-1.8}" y="${f1(ty)}" width="3.6" height="${f1(bulb-ty)}" fill="#c8372d"/><circle cx="${x}" cy="${bulb+2}" r="7.5" fill="#c8372d" stroke="#8a1f18" stroke-width="1.4"/>${[...Array(5)].map((_,i)=>`<path d="M${x+1.8} ${44+i*11}h3" stroke="#46555b" stroke-width="1"/>`).join('')}`;
+    h+=`<path d="M${x-24} 112L${x-20} 78H${x+20}L${x+24} 112Z" fill="url(#ck)" stroke="#7c4f22" stroke-width="1.8" opacity=".93"/><path d="M${x-15} 86q6 5 12 0M${x+4} 98q6 4 11-1" stroke="#7c4f22" stroke-width="1.2" fill="none" opacity=".6"/>`;
+    if(ty<112)h+=`<rect x="${x-1.8}" y="${f1(ty)}" width="3.6" height="${f1(112-ty)}" fill="#c8372d"/>`;
+    P.slice(14).forEach(q=>h+=pea(q[0],q[1],q[2],live));h+=`<path d="M${x-48} 170V296" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".7"/>`;
+    if(live&&t>.15)for(let i=-1;i<=1;i++)h+=`<path d="M${x+i*22} ${206}q5-7 0-14t0-14" stroke="#e2571e" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="${f1(t*70)/100}"/>`;
+    h+=`<text x="${x}" y="343" text-anchor="middle" font-size="14" font-weight="700" fill="#3a2a12">${live?'ক: সজীব ছোলা':'খ: মৃত ছোলা'}</text><text x="${x}" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#8a1f18">${bn((25+(live?smooth(t,.05,1)*9:0)).toFixed(1))}°</text>`});
+  el('sv-th').innerHTML=h;el('th-cap').innerHTML=t<.1?'<b>শুরুতে দুই ফ্লাস্কের তাপমাত্রা সমান</b><br>সময়ের স্লাইডার টানো।':t<.7?'<b>ক-এর তাপমাত্রা বাড়ছে</b><br>সজীব বীজের শ্বসনে তাপ বের হচ্ছে।':'<b>সিদ্ধান্ত: শ্বসনে তাপ উৎপন্ন হয়</b><br>খ-এর বীজ ১০% ফুটন্ত মারকিউরিক ক্লোরাইডে ১০ মিনিট রেখে মেরে ফেলা, তাই শ্বসন নেই। (তাপমাত্রার মান প্রতীকী)'}
+el('th-sl').oninput=drawTh;onShow.resp=()=>{re.redraw();drawTh()};
+quiz('qz',[
+['ATP থেকে শক্তি পাওয়ার সময় কী ঘটে?',['একটি ফসফেট যুক্ত হয়','একটি ফসফেট বিচ্ছিন্ন হয়','রাইবোজ ভেঙে যায়','অ্যাডেনিন তৈরি হয়'],1,'প্রান্তীয় ফসফেট বিচ্ছিন্ন হলে ADP হয় এবং শক্তি বের হয়। একে ডিফসফোরাইলেশন বলে।'],
+['সালোকসংশ্লেষণে নির্গত অক্সিজেন আসে কোথা থেকে?',['CO₂','গ্লুকোজ','পানি','ক্লোরোফিল'],2,'আলোকনির্ভর পর্যায়ে পানির ফটোলাইসিসে অক্সিজেন তৈরি হয়।'],
+['গ্রিনহাউসে তাপমাত্রা ও আলো অনুকূল, CO₂ ০.০৩%। ফলন বাড়াতে কোনটি সবচেয়ে কাজে লাগবে?',['তাপমাত্রা ৫০° সেলসিয়াস করা','CO₂ একটু বাড়ানো','সবুজ বাতি লাগানো','আলো কমানো'],1,'উদ্ভিদ ১% পর্যন্ত CO₂ ব্যবহার করতে পারে। এখানে CO₂-ই হার আটকে রেখেছে।'],
+['কোন ধাপটি মাইটোকন্ড্রিয়ায় ঘটে না?',['ক্রেবস চক্র','গ্লাইকোলাইসিস','ইলেকট্রন প্রবাহতন্ত্র','অ্যাসিটাইল কো-এ সৃষ্টি'],1,'গ্লাইকোলাইসিস ঘটে সাইটোপ্লাজমে এবং এতে অক্সিজেন লাগে না।'],
+['ইস্টের অবাত শ্বসনে কোন দুটি পদার্থ তৈরি হয়?',['ল্যাকটিক এসিড ও পানি','ইথাইল অ্যালকোহল ও CO₂','অক্সিজেন ও গ্লুকোজ','পানি ও CO₂'],1,'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + শক্তি। CO₂-এর চাপে পাউরুটি ফোলে।'],
+['পাতার পরীক্ষায় অ্যালকোহল ব্যবহার করা হয় কেন?',['শ্বেতসার তৈরি করতে','ক্লোরোফিল সরাতে','পাতা শক্ত করতে','আয়োডিন তৈরি করতে'],1,'সবুজ রং থাকলে নীল-কালো বর্ণ বোঝা যায় না, তাই ক্লোরোফিল সরিয়ে পাতা ফ্যাকাশে করা হয়।']]);
+boot();if(calm)Object.keys(loops).forEach(k=>{});else requestAnimationFrame(tick);
+</script></body></html>

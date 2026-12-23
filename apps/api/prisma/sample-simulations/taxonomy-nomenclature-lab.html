@@ -1,512 +1,201 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>নেস্টেড হায়ারার্কি ও দ্বিপদ নামকরণ ল্যাব | poRi</title>
-  <style>
-    /* PORI UNIFIED SIMULATOR THEME */
-    :root {
-      --pori-bg: #f8fafc;
-      --pori-surface: #ffffff;
-      --pori-ink: #0f172a;
-      --pori-heading: #1e293b;
-      --pori-muted: #475569;
-      --pori-border: #cbd5e1;
-      --pori-border-soft: #e2e8f0;
-      --pori-accent: #0f766e;
-      --pori-accent-soft: #ecfdf5;
-      --pori-accent-border: #99f6e4;
-      --pori-accent-ink: #134e4a;
-      --pori-amber-soft: #fffbeb;
-      --pori-amber-border: #fcd34d;
-      --pori-amber-ink: #92400e;
-      --pori-rose-soft: #fff1f2;
-      --pori-rose-ink: #9f1239;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--pori-bg);
-      color: var(--pori-ink);
-      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-    }
-    .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      background: var(--pori-surface);
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-    }
-    .badge {
-      display: inline-block;
-      background: var(--pori-accent-soft);
-      color: var(--pori-accent-ink);
-      border: 1px solid var(--pori-accent-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    h1 { margin: 6px 0 2px; font-size: 20px; color: var(--pori-heading); }
-    .sub { margin: 0 0 12px; font-size: 13px; color: var(--pori-muted); }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--pori-border-soft);
-      padding-bottom: 10px;
-    }
-    .tab-btn {
-      border: 1px solid var(--pori-border);
-      background: #fff;
-      color: var(--pori-heading);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .tab-btn.active { background: var(--pori-accent); color: #fff; border-color: var(--pori-accent); }
-    .pane { display: none; }
-    .pane.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
-    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
-    .stage {
-      background: linear-gradient(180deg, #f0fdfa 0%, #f8fafc 100%);
-      border: 1px solid var(--pori-accent-border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-    .stage svg { width: 100%; height: auto; display: block; }
-    .slider-wrap {
-      margin-top: 10px;
-      background: #fff;
-      border: 1px solid var(--pori-border-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .slider-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .pori-range-row { display: flex; align-items: center; gap: 8px; }
-    .pori-step-btn {
-      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--pori-border);
-      background: #fff; color: var(--pori-heading); font-size: 16px; font-weight: 800; cursor: pointer;
-      display: grid; place-items: center; flex: 0 0 auto;
-    }
-    input[type="range"] {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px;
-      background: linear-gradient(90deg, var(--pori-accent) var(--fill, 50%), #e2e8f0 var(--fill, 50%)); outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
-      background: #fff; border: 3px solid var(--pori-accent); cursor: pointer;
-    }
-    .card {
-      background: #f8fafc; border: 1px solid var(--pori-border-soft); border-radius: 14px; padding: 14px;
-    }
-    .meter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-    .meter {
-      background: #fff; border: 1px solid var(--pori-border-soft); border-radius: 10px; padding: 8px 10px;
-    }
-    .meter small { display: block; font-size: 11px; color: var(--pori-muted); font-weight: 700; }
-    .bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
-    .bar i { display: block; height: 100%; background: var(--pori-accent); transition: width 0.25s; }
-    .bar.amber i { background: #d97706; }
-    .rank-list { display: grid; gap: 6px; margin-top: 10px; }
-    .rank-item {
-      padding: 7px 10px; border-radius: 10px; border: 1px solid var(--pori-border-soft); background: #fff;
-      font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    }
-    .rank-item.active { border-color: var(--pori-accent); background: var(--pori-accent-soft); font-weight: 800; color: var(--pori-accent-ink); }
-    .memory-strip {
-      margin-top: 10px; background: var(--pori-amber-soft); border: 1px solid var(--pori-amber-border);
-      color: var(--pori-amber-ink); border-radius: 10px; padding: 9px 12px; font-size: 13px;
-    }
-    .input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
-    .text-in {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--pori-border); border-radius: 10px;
-      font-size: 15px; font-family: Georgia, serif;
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-    .chip-btn {
-      border: 1px solid var(--pori-border); background: #fff; color: var(--pori-heading);
-      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .chip-btn.active { background: var(--pori-accent); color: #fff; border-color: var(--pori-accent); }
-    .preview-box {
-      background: #ecfdf5; border: 1px solid #99f6e4; border-radius: 14px; padding: 16px;
-      text-align: center; font-family: Georgia, serif; font-size: 26px; color: #042f2e; margin: 12px 0;
-    }
-    .preview-box u { text-decoration-thickness: 2px; text-underline-offset: 5px; }
-    .rule-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
-    .rule-list li { padding: 7px 10px; border-radius: 9px; font-size: 13px; font-weight: 600; }
-    .rule-list li.ok { background: #d1fae5; color: #064e3b; }
-    .rule-list li.bad { background: var(--pori-rose-soft); color: var(--pori-rose-ink); }
-    .name-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
-    .ncard {
-      background: #fff; border: 1px solid var(--pori-border-soft); border-radius: 12px; padding: 11px 12px;
-      cursor: pointer; transition: all 0.15s;
-    }
-    .ncard:hover { border-color: var(--pori-accent); background: #f0fdfa; }
-    .ncard .bn { font-weight: 800; font-size: 14px; color: var(--pori-heading); }
-    .ncard .sci { font-family: Georgia, serif; font-style: italic; font-size: 14px; color: var(--pori-accent-ink); margin-top: 4px; }
-    .ncard .cue { font-size: 11.5px; color: var(--pori-muted); margin-top: 4px; }
-    .ncard.hidden .sci, .ncard.hidden .cue { filter: blur(6px); user-select: none; }
-    .action-btn {
-      background: var(--pori-accent); color: #fff; border: none; border-radius: 10px;
-      padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
-    }
-    .action-btn.secondary { background: #fff; color: var(--pori-heading); border: 1px solid var(--pori-border); }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <span class="badge">SSC জীববিজ্ঞান · অধ্যায় ১ (১.৪ ও ১.৫) · ইন্টারেক্টিভ ল্যাব</span>
-    <h1>নেস্টেড হায়ারার্কি, দ্বিপদ নামকরণ ও ২০টি বৈজ্ঞানিক নাম ল্যাব</h1>
-    <p class="sub">৭টি ধাপের সেট-উপসেট সম্পর্ক দেখো, বৈজ্ঞানিক নাম লেখার নিয়ম যাচাই করো এবং পাঠ্যবইয়ের ২০টি নাম মুখস্থ করো।</p>
+<html lang="bn"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>শ্রেণিবিন্যাস ও নামকরণ ল্যাব | poRi</title><style>*{box-sizing:border-box}
+:root{--ink:#0f172a;--head:#1e293b;--mut:#475569;--bd:#cbd5e1;--bds:#e2e8f0;--ac:#0f766e;--acs:#ecfdf5;--acb:#99f6e4;--aci:#134e4a}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding:14px;background:#f8fafc;color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:15px}
+.app{max-width:1040px;margin:0 auto;background:#fff;border:1px solid var(--bds);border-radius:18px;padding:16px;box-shadow:0 8px 28px rgba(15,23,42,.06)}
+h1{margin:0 0 2px;font-size:20px;color:var(--head);line-height:1.35}
+h2{margin:0;font-size:18px;color:var(--head);line-height:1.35}
+h3{margin:0 0 6px;font-size:15px;color:var(--head)}
+.sub{margin:0 0 10px;font-size:13px;color:var(--mut)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab-btn{min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--bd);background:#fff;font-size:14px;font-weight:600;color:var(--mut)}
+.tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pane{display:none}.pane.active{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.stage{position:relative;border:1px solid var(--bds);border-radius:14px;background:radial-gradient(circle at 35% 25%,#fff,#f1f6f5);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.card{border:1px solid var(--bds);border-radius:14px;padding:12px;background:#fff}
+.lead{font-size:13px;color:var(--mut);margin:0 0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{min-height:42px;padding:6px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;font-size:14px;font-weight:600;color:var(--head)}
+.btn.on{background:var(--acs);border-color:var(--ac);color:var(--aci)}
+.btn.main{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.play{position:absolute;right:6px;bottom:6px;width:42px;height:42px;border-radius:21px;border:1px solid var(--bd);background:rgba(255,255,255,.94);font-size:13px;font-weight:700;color:var(--aci);padding:0}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.leg{display:flex;align-items:center;gap:5px;min-height:42px;padding:3px 4px;border:1px solid var(--bds);border-radius:9px;background:#fff;font-size:12px;line-height:1.25;font-weight:600;text-align:left;color:var(--head);}
+.leg b{flex:none;width:21px;height:21px;border-radius:50%;background:#334155;color:#fff;font-size:12px;display:grid;place-items:center}
+.leg.on{background:var(--acs);border-color:var(--ac)}.leg.on b{background:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;margin:8px 0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.note{background:var(--acs);border:1px solid var(--acb);border-radius:10px;padding:9px 11px;font-size:13.5px;color:var(--aci);margin-top:8px}
+.warn{background:#fffbeb;border-color:#fcd34d;color:#854d0e}
+.bad{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.opt{display:block;width:100%;min-height:44px;margin-top:6px;padding:8px 12px;text-align:left;border:1px solid var(--bd);border-radius:10px;background:#fff;font-size:14px;font-weight:600}
+.opt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}.opt.no{background:#fff1f2;border-color:#fb7185;color:#9f1239}
+.bar{height:6px;border-radius:3px;background:var(--bds);overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--ac)}
+.item{font-size:18px;font-weight:700;color:var(--head);text-align:center;padding:12px 8px;border:1px dashed var(--bd);border-radius:12px;margin:8px 0;background:#f8fafc}
+.bins{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.placed{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:10px;font-size:12.5px}
+.placed>div{border:1px solid var(--bds);border-radius:10px;padding:6px 8px;min-width:0}.placed b{color:var(--ac)}.placed p{margin:3px 0;overflow-wrap:anywhere}
+.lt{font-size:14.5px;fill:#1e293b;font-weight:600}
+.ll{stroke:#475569;stroke-width:1;fill:none}.ld{fill:#1e293b}
+.part{cursor:pointer;transition:opacity .25s}
+.sel-on .part{opacity:.28}.sel-on .part.sel{opacity:1}
+.bn-badge circle{fill:#334155}.bn-badge text{fill:#fff;font-size:13.5px;font-weight:700;text-anchor:middle}
+.bn-badge{cursor:pointer}.bn-badge.sel circle{fill:#0f766e}
+@media(max-width:760px){
+ body{padding:6px}.app{padding:9px;border-radius:14px}h1{font-size:17px}.sub{display:none}
+ .two{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:8px}
+ .tabs{display:grid;grid-template-columns:repeat(var(--tc,3),minmax(0,1fr))}.tab-btn{padding:4px 4px;font-size:13px;line-height:1.25}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="nest">🪜 ১. নেস্টেড হায়ারার্কি (৭ ধাপ)</button>
-      <button type="button" class="tab-btn" data-tab="rule">✍️ ২. দ্বিপদ নামকরণ যাচাইকারী</button>
-      <button type="button" class="tab-btn" data-tab="names">🃏 ৩. ২০টি বৈজ্ঞানিক নাম ড্রিল</button>
-    </div>
+.app{--tc:5}#nBox{max-width:460px;margin:auto}
+#sci{width:100%;height:46px;font-size:18px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;color:var(--ink);background:#fff}
+#fmB,#jobs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#fmB .btn,#jobs .btn{font-size:13.5px;line-height:1.3}
+#paper{margin-top:8px;padding:20px 12px;text-align:center;font-size:27px;min-height:78px;border:1px solid var(--bds);border-radius:10px;color:#1e293b;overflow-wrap:anywhere}
+#paper.print{background:#fffdf8;font-family:Georgia,"Times New Roman",serif}#paper.hand{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:#1e3a8a;background:repeating-linear-gradient(#fff 0 25px,#c7dcef 25px 26px)}#paper u{text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-skip-ink:none}
+#chk{list-style:none;margin:0;padding:0}#chk li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--bds);font-size:14px;font-weight:600}#chk li>b{flex:none;width:38px;height:24px;border-radius:7px;font-size:13px;text-align:center;color:#fff;background:#15803d}#chk li.n>b{background:#be123c}#chk small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+#nmG{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;margin-top:8px}.nm{min-height:86px;text-align:left;border:1px solid var(--bd);border-radius:12px;background:#fff;padding:9px 10px;font-size:14px}.nm b{display:block}.nm i{display:block;color:#0f766e;font-weight:700;font-size:15px;overflow-wrap:anywhere}.nm span{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}
+#brR{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#brR details{border-top:1px solid var(--bds)}#brR summary{min-height:42px;padding:10px 0;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}#brR p{margin:0 0 8px;font-size:13px}
+#brS .bins .btn{min-height:52px}
+</style></head><body><div class="app">
+<h1>শ্রেণিবিন্যাস ও নামকরণ ল্যাব</h1><p class="sub">ধাপে ধাপে মানুষের জায়গা খোঁজো, বৈজ্ঞানিক নাম শুদ্ধ করে লেখো। (অধ্যায় ১, পৃষ্ঠা ৪–৬ ও ১০–১৩)</p>
+<div class="tabs" role="tablist"><button class="tab-btn" data-lab-tab="nest">সাত ধাপ</button><button class="tab-btn" data-lab-tab="rule">নাম লেখা</button><button class="tab-btn" data-lab-tab="names">২১টি নাম</button><button class="tab-btn" data-lab-tab="branch">শাখা</button><button class="tab-btn" data-lab-tab="quiz">যাচাই</button></div>
+<section class="pane" id="pane-nest"><div class="two"><div class="stage"><div id="nBox"></div></div><div class="card" id="nCard" aria-live="polite"></div></div></section>
+<section class="pane" id="pane-rule"><div class="two"><div class="card"><label for="sci" class="lead">নামটি ঠিক করে লেখো</label><input id="sci" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"/><div id="fmB"></div><div id="paper" lang="la"></div><p class="note" id="verd" aria-live="polite"></p><h3 style="margin-top:12px">কাজ বেছে নাও</h3><div id="jobs"></div></div><div class="card"><h3>নিয়ম যাচাই</h3><ul id="chk"></ul><p class="note">উদ্ভিদের কোড ICBN, প্রাণীর কোড ICZN। ১৭৫৩ সালে লিনিয়াস <i>Species plantarum</i> বইয়ে দ্বিপদ নামকরণ চালু করেন।</p></div></div></section>
+<section class="pane" id="pane-names"><div class="btns" id="nmB"></div><div id="nmG"></div></section>
+<section class="pane" id="pane-branch"><p class="lead">শাখাটির মূল লক্ষ্য তত্ত্ব জানা, নাকি জ্ঞান কাজে লাগানো?</p><div class="btns" id="brT" style="margin-bottom:8px"></div><div class="card" id="brS"></div><div class="card" id="brR"></div></section>
+<section class="pane" id="pane-quiz"><div class="card" id="quiz"></div></section>
+</div><script>
+/* ---- shared helpers: geometry, tabs, quiz, sorter ---- */
+const qs=(s,r)=>(r||document).querySelector(s),qa=(s,r)=>[...(r||document).querySelectorAll(s)];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const F=n=>+(+n).toFixed(1);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function smooth(p,closed=true,k=6){const n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];let d=`M${F(p[0][0])} ${F(p[0][1])}`;
+ for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${F(b[0]+(c[0]-a[0])/k)} ${F(b[1]+(c[1]-a[1])/k)} ${F(c[0]-(e[0]-b[0])/k)} ${F(c[1]-(e[1]-b[1])/k)} ${F(c[0])} ${F(c[1])}`}
+ return d+(closed?'Z':'')}
+function dense(p,m=6){const o=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];
+ for(let j=0;j<m;j++){const t=j/m,u=t*t,v=u*t;o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-e[q])*u+(3*b[q]-a[q]-3*c[q]+e[q])*v)))}}o.push(p[p.length-1]);return o}
+/* variable-width organic ribbon with rounded ends; returns {d,edge} */
+function ribbon(p,w,m=5){const q=dense(p,m),n=q.length,W=typeof w==='function'?w:()=>w,L=[],R=[];
+ for(let i=0;i<n;i++){const a=q[Math.max(0,i-1)],b=q[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,h=W(i/(n-1))/2;L.push([q[i][0]-dy/l*h,q[i][1]+dx/l*h]);R.push([q[i][0]+dy/l*h,q[i][1]-dx/l*h])}
+ const cap=(i,j,t)=>{const dx=q[i][0]-q[j][0],dy=q[i][1]-q[j][1],l=Math.hypot(dx,dy)||1,h=W(t)/2;return[q[i][0]+dx/l*h,q[i][1]+dy/l*h]};
+ return{d:smooth([...L,cap(n-1,n-2,1),...R.slice().reverse(),cap(0,1,0)]),edge:[...L,...R]}}
+/* superellipse outline with gentle noise */
+function shape(cx,cy,rx,ry,o={}){const{n=26,p=2.4,noise=0,seed=1,rot=0,warp}=o,r=rng(seed),ph=[r()*6,r()*6,r()*6],P=[],c=Math.cos(rot),s=Math.sin(rot);
+ for(let i=0;i<n;i++){const t=i/n*Math.PI*2,C=Math.cos(t),S=Math.sin(t),k=1+noise*(Math.sin(2*t+ph[0])+.6*Math.sin(3*t+ph[1])+.4*Math.sin(5*t+ph[2]));
+  let x=Math.sign(C)*Math.abs(C)**(2/p)*rx*k,y=Math.sign(S)*Math.abs(S)**(2/p)*ry*k;if(warp)[x,y]=warp(x,y);P.push([cx+x*c-y*s,cy+x*s+y*c])}return P}
+function inset(P,d){const n=P.length;return P.map((q,i)=>{const a=P[(i-1+n)%n],b=P[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[q[0]-dy/l*d,q[1]+dx/l*d]})}
+const grad=(id,c,o={})=>{const st=c.map((x,i)=>{const[a,b]=Array.isArray(x)?x:[x,1];return`<stop offset="${F((o.at?o.at[i]:i/(c.length-1))*100)}%" stop-color="${a}" stop-opacity="${b}"/>`}).join('');
+ return o.l?`<linearGradient id="${id}" x1="${o.l[0]}" y1="${o.l[1]}" x2="${o.l[2]}" y2="${o.l[3]}">${st}</linearGradient>`:`<radialGradient id="${id}" cx="${o.cx??.5}" cy="${o.cy??.5}" r="${o.r??.6}" fx="${o.fx??.33}" fy="${o.fy??.27}">${st}</radialGradient>`};
+function defs(s){document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${s}</defs></svg>`)}
+const P=(d,a)=>`<path d="${d}" ${a||''}/>`,C=(x,y,r,a)=>`<circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" ${a||''}/>`,E=(x,y,a,b,t)=>`<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(a)}" ry="${F(b)}" ${t||''}/>`;
+const G=(x,y,r,s,a)=>`<g transform="translate(${F(x)} ${F(y)})${r?` rotate(${r})`:''}" ${a||''}>${s}</g>`;
+/* label outside the art: text at x,y; leader to tx,ty. anchor s|e|m */
+const _mc=document.createElement('canvas').getContext('2d');function tw_(t){_mc.font='600 14px "Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif';return _mc.measureText(t).width}
+function lab(x,y,t,tx,ty,a='s'){const L=t.split('|'),hw=Math.max(...L.map(tw_));
+ const sx=a==='s'?x+hw+7:a==='e'?x-hw-7:x,sy=a==='m'?(ty>y?y+7:y-15-(L.length-1)*16):y-5+(L.length-1)*8;
+ return`<path class="ll" d="M${F(sx)} ${F(sy)}L${F(tx)} ${F(ty)}"/>${C(tx,ty,2.4,'class="ld"')}`+L.map((z,i)=>`<text class="lt" x="${x}" y="${y+i*16}" text-anchor="${{s:'start',e:'end',m:'middle'}[a]}">${z}</text>`).join('')}
+/* numbered badge in the margin */
+function badge(n,x,y,tx,ty,id){return`<path class="ll" d="M${x} ${y}L${tx} ${ty}" style="stroke:#fff;stroke-width:3;opacity:.7"/><path class="ll" d="M${x} ${y}L${tx} ${ty}"/>${C(tx,ty,2.6,'class="ld" stroke="#fff"')}<g class="bn-badge" data-p="${id}"><circle cx="${x}" cy="${y}" r="22" style="fill:transparent"/><circle cx="${x}" cy="${y}" r="11.5"/><text x="${x}" y="${y+4.6}">${bn(n)}</text></g>`}
+const svg=(w,h,s,l)=>`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${l||''}">${s}</svg>`;
+const move=(path,dur,begin=0)=>`<animateMotion path="${path}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1"/>`;
+const fade=(dur,begin=0,v='0;1;1;0',k='0;.12;.85;1')=>`<animate attributeName="opacity" values="${v}" keyTimes="${k}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>`;
+/* play / pause for the animations inside a stage */
+function player(stage,host){let on=!REDUCED;const b=document.createElement('button');b.className='play';if(host)b.style.position='static';(host||stage).appendChild(b);
+ const ap=()=>{qa('svg',stage).forEach(s=>{if(!s.pauseAnimations)return;if(on)s.unpauseAnimations();else{if(REDUCED&&s.getCurrentTime()<1.5)s.setCurrentTime(1.6);s.pauseAnimations()}});b.textContent=on?'❚❚':'▶';b.setAttribute('aria-label',on?'নড়াচড়া থামাও':'নড়াচড়া চালাও');b.title=on?'থামাও':'চালাও'};
+ b.onclick=()=>{on=!on;ap()};ap();return ap}
+function tabs(onshow){const B=qa('[data-lab-tab]'),ids=B.map(b=>b.dataset.labTab);
+ const go=(id,push)=>{if(!ids.includes(id))id=ids[0];B.forEach(b=>{const a=b.dataset.labTab===id;b.classList.toggle('active',a);b.setAttribute('aria-selected',a)});
+  const has=qs('#pane-'+id);qa('.pane').forEach(p=>p.classList.toggle('active',!!(p===has||(!has&&(p.dataset.shared||'').split(' ').includes(id)))));
+  if(push)try{history.replaceState(null,'','#tab='+id)}catch(e){}onshow&&onshow(id)};
+ B.forEach(b=>b.onclick=()=>go(b.dataset.labTab,true));const h=()=>go((location.hash.match(/tab=([\w-]+)/)||[])[1]);addEventListener('hashchange',h);h();return go}
+function quiz(el,Q){let i=0,sc=0;const draw=()=>{if(i>=Q.length){el.innerHTML=`<h2>${bn(Q.length)}টির মধ্যে ${bn(sc)}টি ঠিক</h2><p class="lead">${sc===Q.length?'চমৎকার! পুরো অংশটি তোমার আয়ত্তে।':'যেগুলো ভুল হয়েছে, সেই ট্যাবে ফিরে মডেলটি আবার দেখো।'}</p><button class="btn main">আবার শুরু করো</button>`;qs('button',el).onclick=()=>{i=sc=0;draw()};return}
+  const q=Q[i],o=q.o.map((t,k)=>({t,k})),r=rng(i*97+11);o.sort((a,b)=>0);for(let z=o.length-1;z>0;z--){const y=Math.floor(r()*(z+1));[o[z],o[y]]=[o[y],o[z]]}
+  el.innerHTML=`<p class="lead">প্রশ্ন ${bn(i+1)}/${bn(Q.length)} · ঠিক ${bn(sc)}</p><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2 style="font-size:16px">${q.q}</h2>${o.map(x=>`<button class="opt" data-k="${x.k}">${x.t}</button>`).join('')}<div aria-live="polite"></div>`;
+  qa('.opt',el).forEach(b=>b.onclick=()=>{if(b.disabled)return;const ok=+b.dataset.k===0;if(ok)sc++;qa('.opt',el).forEach(z=>{z.disabled=true;if(+z.dataset.k===0)z.classList.add('ok')});if(!ok)b.classList.add('no');
+   qs('[aria-live]',el).innerHTML=`<div class="note ${ok?'':'bad'}"><b>${ok?'ঠিক হয়েছে।':'ভুল হয়েছে।'}</b> ${q.w}</div><button class="btn main" style="margin-top:8px">${i+1<Q.length?'পরের প্রশ্ন':'ফল দেখো'}</button>`;qs('[aria-live] button',el).onclick=()=>{i++;draw()}})};draw()}
+/* sort one item at a time into bins; first guess counts */
+function sorter(el,bins,items){let i=0,sc=0;const done=bins.map(()=>[]);const draw=fb=>{const end=i>=items.length;
+  el.innerHTML=(end?`<h2>${bn(items.length)}টির মধ্যে ${bn(sc)}টি প্রথমবারেই ঠিক</h2><button class="btn main" style="margin-top:8px">আবার করো</button>`:`<p class="lead">${bn(i+1)}/${bn(items.length)} · ঠিক ${bn(sc)}</p><div class="item">${items[i].t}</div><div class="bins">${bins.map((b,k)=>`<button class="btn" data-k="${k}">${b}</button>`).join('')}</div>`)+`<div aria-live="polite">${fb||''}</div><div class="placed">${bins.map((b,k)=>`<div><b>${b}</b>${done[k].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`;
+  if(end){qs('button',el).onclick=()=>{i=sc=0;done.forEach(d=>d.length=0);draw()};return}
+  qa('.bins button',el).forEach(b=>b.onclick=()=>{const it=items[i],ok=+b.dataset.k===it.b;if(ok)sc++;done[it.b].push(it.t);i++;draw(`<div class="note ${ok?'':'bad'}"><b>${ok?'ঠিক।':'ঠিক নয়।'} ${it.t}: ${bins[it.b]}।</b> ${it.w}</div>`)})};draw()}
 
-    <!-- TAB 1: NESTED HIERARCHY -->
-    <section class="pane active" id="pane-nest">
-      <div class="grid-2">
-        <div>
-          <div class="stage">
-            <svg id="nestSvg" viewBox="0 0 460 320" role="img" aria-label="নেস্টেড হায়ারার্কি চিত্র"></svg>
-          </div>
-          <div class="slider-wrap">
-            <div class="slider-label">
-              <span>ধাপ নির্বাচন করো (রাজ্য → প্রজাতি)</span>
-              <span id="rankRangeLabel">ধাপ ১: রাজ্য (Kingdom)</span>
-            </div>
-            <input id="rankRange" type="range" min="1" max="7" step="1" value="1" />
-          </div>
-        </div>
-        <div class="card">
-          <div style="font-size:12px;font-weight:800;color:#0f766e;" id="rankTag"></div>
-          <h2 id="rankTitle" style="margin:4px 0 6px;font-size:18px;"></h2>
-          <p id="rankWhy" style="margin:0 0 10px;font-size:13.5px;background:#fff;border-left:4px solid #0f766e;padding:9px 11px;border-radius:0 10px 10px 0;"></p>
-          <div class="meter-row">
-            <div class="meter">
-              <small>অন্তর্ভুক্ত জীবের সংখ্যা</small>
-              <strong id="orgText" style="font-size:13px;">সর্বাধিক</strong>
-              <div class="bar amber"><i id="orgBar" style="width:100%"></i></div>
-            </div>
-            <div class="meter">
-              <small>নির্দিষ্ট বৈশিষ্ট্যের সংখ্যা</small>
-              <strong id="traitText" style="font-size:13px;">সর্বনিম্ন</strong>
-              <div class="bar"><i id="traitBar" style="width:16%"></i></div>
-            </div>
-          </div>
-          <div class="rank-list" id="rankList"></div>
-          <div class="memory-strip">
-            🧠 <b>৭ ধাপ মুখস্থ ছন্দ:</b> <b>রা</b>জ্য → <b>প</b>র্ব → <b>শ্রে</b>ণি → <b>ব</b>র্গ → <b>গো</b>ত্র → <b>গ</b>ণ → <b>প্র</b>জাতি<br>
-            (ইংরেজি: <b>K</b>ing <b>P</b>hilip <b>C</b>ame <b>O</b>ver <b>F</b>or <b>G</b>ood <b>S</b>oup)
-          </div>
-        </div>
-      </div>
-    </section>
+/* small animal portraits, each about 100 x 80, centred on (0,0) */
+defs([grad('bTig',['#fbb45a','#e98a26','#b95f12'],{r:.7}),grad('bFur',['#c99a68','#8f6238','#5c3b1d'],{r:.7}),grad('bChi',['#5b4a42','#33261f','#1a120e'],{r:.7}),grad('bFace',['#f3cfa8','#d9a577','#b27a4c'],{r:.7}),grad('bErF',['#cf9a6c','#a8713f','#7c4c25'],{r:.7}),grad('bHum',['#edbd93','#cf9465','#a96c41'],{r:.7}),grad('bFis',['#5f7f96','#dfe9ee','#a9bcc6'],{l:[0,0,0,1],at:[0,.45,1]}),grad('bBee',['#ffd978','#eda92c','#b06f0e'],{r:.7})].join(''));
+const eye=(x,y,r,c='#3b2413')=>C(x,y,r,'fill="#fff" stroke="#2b1a0e" stroke-width=".8"')+C(x,y,r*.68,`fill="${c}"`)+C(x-r*.25,y-r*.28,r*.24,'fill="#fff"');
+const mir=s=>s+`<g transform="scale(-1 1)">${s}</g>`;
+const B={};
+B.bee=()=>{const w=P('M-4 -8C-20 -38 -44 -38 -42 -22C-40 -10 -18 -6 -4 -8Z','fill="#dcebf3" stroke="#6d8796" stroke-width="1.2" opacity=".92"')+P('M4 -8C8 -40 34 -44 34 -26C34 -12 16 -6 4 -8Z','fill="#e8f3f8" stroke="#6d8796" stroke-width="1.2" opacity=".92"')+P('M-6 -10Q-24 -26 -36 -26M6 -10Q18 -28 28 -30','fill="none" stroke="#8ea6b3" stroke-width=".9"');
+ return`<g stroke="#3a2a14" stroke-width="2" fill="none" stroke-linecap="round">${P('M-2 10L-10 24L-16 26M6 11L6 26L2 30M14 9L22 22L20 28')}</g>`+P('M-2 -10C-22 -16 -46 -6 -50 6C-46 18 -20 18 -2 10Z','fill="url(#bBee)" stroke="#5a3a0a" stroke-width="1.5"')+`<g fill="#3a2612">${P('M-13 -12.6Q-8 0 -13 12.7L-20 13.6Q-15 0 -20 -12.6ZM-27 -10.8Q-22 0 -27 13.6L-33 12.7Q-29 0 -33 -8.5ZM-39 -5.4Q-36 2 -39 11L-44 9Q-42 2 -44 -1.5Z')}</g>`+E(8,0,15,13,'fill="#b98a3a" stroke="#5a3a0a" stroke-width="1.4"')+`<g stroke="#e6c47a" stroke-width="1.3">${[0,1,2,3,4,5,6,7].map(i=>P(`M${F(8+Math.cos(i*.8)*9)} ${F(Math.sin(i*.8)*8)}l${F(Math.cos(i*.8)*5)} ${F(Math.sin(i*.8)*5)}`)).join('')}</g>`+E(28,3,9.5,10.5,'fill="#4a3216" stroke="#2b1a0e"')+E(31,1,4.2,6,'fill="#1a100a"')+C(30,-1,1.4,'fill="#fff" opacity=".8"')+P('M30 -7Q38 -18 46 -14M33 -5Q43 -10 50 -4','fill="none" stroke="#2b1a0e" stroke-width="1.8" stroke-linecap="round"')+w};
+B.fish=()=>P('M-30 0L-52 -20Q-46 -2 -52 20Z','fill="#8ea5b2" stroke="#435c6a" stroke-width="1.3"')+P('M-4 -17Q4 -30 16 -28Q12 -20 14 -16ZM2 18Q8 28 16 26Q12 20 14 17ZM-22 11Q-16 20 -8 18Q-10 14 -8 13Z','fill="#8ea5b2" stroke="#435c6a" stroke-width="1.1"')+P('M-34 0C-20 -14 0 -20 20 -18C38 -15 48 -5 51 2C46 12 34 19 18 19C0 20 -20 12 -34 0Z','fill="url(#bFis)" stroke="#435c6a" stroke-width="1.6"')+`<g fill="none" stroke="#7d95a2" stroke-width=".9" opacity=".8">${[-18,-10,-2,6,14,22].map(x=>[-6,1,8].map(y=>P(`M${x+(y===1?4:0)} ${y-3.5}q4 3.5 0 7`)).join('')).join('')}</g>`+P('M32 -15Q26 2 33 16','fill="none" stroke="#435c6a" stroke-width="1.5"')+eye(40,-3,3.8,'#1f2937')+P('M51 2L45 5','stroke="#435c6a" stroke-width="1.4"')+P('M26 5Q16 8 14 15Q22 13 28 9Z','fill="#a7bac4" stroke="#435c6a"');
+B.tiger=()=>mir(P('M14 -26C16 -40 34 -42 36 -26C36 -16 30 -14 26 -14Z','fill="url(#bTig)" stroke="#6e3a0c" stroke-width="1.4"')+P('M20 -26C22 -34 30 -34 31 -26C31 -20 28 -19 26 -19Z','fill="#fbe6cf"'))+P(smooth([[0,-34],[20,-30],[33,-14],[37,4],[31,20],[16,32],[0,37],[-16,32],[-31,20],[-37,4],[-33,-14],[-20,-30]]),'fill="url(#bTig)" stroke="#6e3a0c" stroke-width="1.6"')+mir(P('M36 6C30 26 16 34 4 34C8 24 20 22 24 10Z','fill="#fff3e2" opacity=".95"')+E(14,-13,8,5,'fill="#fff3e2" opacity=".9"')+`<g fill="#3a1d08">${P('M37 0L24 -2L36 5ZM36 12L24 8L33 17ZM30 -18L19 -14L33 -11ZM3 -34L6 -22L10 -33ZM13 -32L12 -23L19 -29ZM29 24L20 18L24 28Z')}</g>`)+P('M-3 -34L0 -18L3 -34Z','fill="#3a1d08"')+mir(eye(14,-6,5,'#8a7a12')+P('M8 -10Q15 -14 21 -8','fill="none" stroke="#3a1d08" stroke-width="1.8"'))+P(smooth([[0,8],[11,12],[15,20],[9,28],[0,27],[-9,28],[-15,20],[-11,12]]),'fill="#fffaf2" stroke="#cda57a" stroke-width=".8"')+P('M-6 8Q0 5 6 8L0 15Z','fill="#d9776a" stroke="#6e3a0c" stroke-width="1"')+P('M0 15V20M0 20Q-5 25 -9 21M0 20Q5 25 9 21','fill="none" stroke="#3a1d08" stroke-width="1.5" stroke-linecap="round"')+mir(P('M12 19L38 14M12 22L38 23','stroke="#fff" stroke-width=".9" opacity=".9"')+C(9,18,.9,'fill="#6e3a0c"')+C(11,21,.9,'fill="#6e3a0c"'));
+const ape=(fur,face,ear,o)=>mir(E(o.ex,o.ey,o.er,o.er*1.15,`fill="${ear}" stroke="#3a2413" stroke-width="1.3"`)+E(o.ex,o.ey,o.er*.55,o.er*.7,'fill="#7b4a2c" opacity=".45"'))+P(smooth([[0,-36],[18,-33],[30,-18],[32,2],[27,20],[14,33],[0,37],[-14,33],[-27,20],[-32,2],[-30,-18],[-18,-33]]),`fill="url(#${fur})" stroke="#2b1a0e" stroke-width="1.5"`);
+B.monkey=()=>ape('bFur','bFace','#d6a276',{ex:34,ey:-2,er:9})+`<g stroke="#e0b98a" stroke-width="1.2" opacity=".6">${[-14,-8,-2,4,10,16].map(x=>P(`M${x} -34L${x*.8} -24`)).join('')}</g>`+P(smooth([[0,-13],[10,-20],[20,-14],[21,-2],[14,8],[15,20],[8,29],[0,31],[-8,29],[-15,20],[-14,8],[-21,-2],[-20,-14],[-10,-20]]),'fill="url(#bFace)" stroke="#7b4a2c" stroke-width="1.1"')+mir(eye(9.5,-6,4.6)+P('M4 -13Q10 -16 16 -11','fill="none" stroke="#6b4224" stroke-width="1.8"')+E(3,8,1.5,2,'fill="#5a2f18"'))+P('M-8 19Q0 25 8 19','fill="none" stroke="#6b3018" stroke-width="1.7" stroke-linecap="round"');
+B.chimp=()=>ape('bChi','x','#a07a62',{ex:35,ey:-6,er:11})+P(smooth([[0,-15],[12,-19],[21,-10],[20,2],[17,8],[21,18],[14,30],[0,34],[-14,30],[-21,18],[-17,8],[-20,2],[-21,-10],[-12,-19]]),'fill="#a88068" stroke="#4a3022" stroke-width="1.1"')+E(0,19,17,12,'fill="#c09a80"')+mir(P('M2 -11Q11 -17 20 -8','fill="none" stroke="#4a3022" stroke-width="3.4" stroke-linecap="round"')+eye(10,-4,4,'#4a2a12')+E(4,8,2.2,1.6,'fill="#2b1a0e"'))+P('M-13 20Q0 27 13 20','fill="none" stroke="#4a2415" stroke-width="1.8" stroke-linecap="round"');
+const head=(o)=>P(o.hair,`fill="${o.hc}" stroke="#1a100a" stroke-width="1"`)+mir(E(26,2,4.5,7,`fill="url(#${o.f})" stroke="#6b3d1e" stroke-width="1"`))+P(smooth(o.face),`fill="url(#${o.f})" stroke="#6b3d1e" stroke-width="1.4"`)+(o.top||'')+mir(eye(9.5,o.ey,3.8)+o.brow)+P(o.nose,'fill="none" stroke="#8a4f28" stroke-width="1.6" stroke-linecap="round"')+P(o.mouth,'fill="none" stroke="#8d3a2a" stroke-width="2" stroke-linecap="round"')+(o.end||'');
+B.erectus=()=>head({f:'bErF',hc:'#2c1a10',hair:'M-32 24C-40 -8 -34 -34 0 -36C34 -34 40 -8 32 24C28 30 20 26 20 16L-20 16C-20 26 -28 30 -32 24Z',face:[[0,-22],[17,-20],[25,-6],[25,10],[19,26],[8,34],[0,35],[-8,34],[-19,26],[-25,10],[-25,-6],[-17,-20]],ey:-1,brow:P('M2 -7Q12 -14 23 -6','fill="none" stroke="#6a3d1a" stroke-width="5.5" stroke-linecap="round"')+P('M3 -8Q12 -14 21 -8','fill="none" stroke="#2c1a10" stroke-width="2"'),nose:'M-3 0Q-9 13 -7 14Q0 18 7 14Q9 13 3 0',mouth:'M-10 24Q0 27 10 24',top:P('M-22 -12C-16 -20 16 -20 22 -12C22 -26 12 -30 0 -30S-22 -26 -22 -12Z','fill="#2c1a10"')});
+B.human=()=>head({f:'bHum',hc:'#1d1512',hair:'M-28 10C-36 -22 -24 -40 0 -40S36 -22 28 10C24 4 24 -8 20 -16L-20 -16C-24 -8 -24 4 -28 10Z',face:[[0,-30],[17,-26],[24,-8],[23,10],[16,25],[6,34],[0,35],[-6,34],[-16,25],[-23,10],[-24,-8],[-17,-26]],ey:-2,brow:P('M4 -10Q10 -13.5 16 -9.5','fill="none" stroke="#1d1512" stroke-width="2.2" stroke-linecap="round"'),nose:'M1 -1Q5 9 4 12Q0 15 -4 12',mouth:'M-8 21Q0 27 8 21',top:P('M-25 -8C-22 -20 -14 -27 -2 -28C8 -27 18 -22 25 -8C30 -28 18 -40 0 -40S-30 -28 -25 -8Z','fill="#1d1512"')+P('M-14 -33Q0 -39 14 -32','fill="none" stroke="#5a463c" stroke-width="2" stroke-linecap="round"')});
 
-    <!-- TAB 2: BINOMIAL RULE CHECKER -->
-    <section class="pane" id="pane-rule">
-      <div class="grid-2">
-        <div class="card">
-          <label for="sciInput" style="display:block;font-size:13px;font-weight:800;margin-bottom:6px;">বৈজ্ঞানিক নাম লেখো অথবা নিচের উদাহরণ বেছে নাও:</label>
-          <div class="input-row">
-            <input id="sciInput" class="text-in" type="text" value="Oryza sativa" />
-            <button type="button" class="action-btn" id="modeToggle">মুদ্রণ (ইটালিক)</button>
-          </div>
-          <div style="font-size:12px;font-weight:700;color:#475569;">সঠিক ও ভুল উদাহরণ পরীক্ষা করো:</div>
-          <div class="pill-row" id="sampleBtns"></div>
-          <div class="preview-box" id="sciPreview"></div>
-          <div id="modeNote" style="font-size:12.5px;color:#475569;text-align:center;"></div>
-        </div>
-        <div class="card">
-          <h2 style="margin:0 0 8px;font-size:16px;color:#134e4a;">আন্তর্জাতিক দ্বিপদ নামকরণ (ICBN / ICZN) যাচাই</h2>
-          <ul class="rule-list" id="ruleList"></ul>
-          <div class="memory-strip">
-            📌 <b>মনে রাখো:</b> উদ্ভিদ = <b>ICBN</b>, প্রাণী = <b>ICZN</b>। 1753 সালে লিনিয়াস <i>Species plantarum</i> বইয়ে এটি প্রবর্তন করেন। একাধিক নামে <b>অগ্রাধিকার আইনে</b> প্রথম বিজ্ঞানীর নাম গৃহীত হয় (যেমন <i>Homo sapiens</i> L.)।
-          </div>
-        </div>
-      </div>
-    </section>
+const RK=[
+{b:'রাজ্য',e:'Kingdom',v:'Animalia',c:'#f3faf8',w:'কোষ সুকেন্দ্রিক, দেহ বহুকোষী, পরভোজী এবং টিস্যুতন্ত্র জটিল।',a:'bee',an:'মৌমাছি',x:'মৌমাছির জীবনের কোনো পর্যায়েই নটোকর্ড থাকে না, তাই সে কর্ডাটায় ঢুকতে পারে না।'},
+{b:'পর্ব',e:'Phylum',v:'Chordata',c:'#e1f3ee',w:'জীবনের কোনো এক পর্যায়ে নটোকর্ড থাকে।',a:'fish',an:'ইলিশ',x:'ইলিশের মেরুদণ্ড আছে, কিন্তু সে বাচ্চাকে দুধ খাওয়ায় না, লোমও নেই। তাই ম্যামালিয়ায় নয়।'},
+{b:'শ্রেণি',e:'Class',v:'Mammalia',c:'#cbeae2',w:'বাচ্চাকে বুকের দুধ খাওয়ায়; দেহে লোম বা চুল আছে।',a:'tiger',an:'বাঘ',x:'বাঘের থাবা দিয়ে মানুষের মতো আঁকড়ে ধরা যায় না, তাই সে প্রাইমেট নয়।'},
+{b:'বর্গ',e:'Order',v:'Primate',c:'#b0dfd4',w:'হাত আঁকড়ে ধরার উপযোগী এবং দৃষ্টিশক্তি বেশি উন্নত।',a:'monkey',an:'বানর',x:'বানর প্রাইমেট, কিন্তু শিম্পাঞ্জি, গরিলা ও ওরাংওটাংয়ের দলটিতে পড়ে না।'},
+{b:'গোত্র',e:'Family',v:'Hominidae',c:'#90d2c4',w:'শিম্পাঞ্জি, গরিলা, ওরাংওটাং প্রভৃতির সঙ্গে সাদৃশ্য আছে।',a:'chimp',an:'শিম্পাঞ্জি',x:'শিম্পাঞ্জির মস্তিষ্ক দেহের তুলনায় অত বড় নয় এবং সে সব সময় খাড়া হয়ে দুই পায়ে হাঁটে না।'},
+{b:'গণ',e:'Genus',v:'Homo',i:1,c:'#6cc2b1',w:'দেহের অনুপাতে মস্তিষ্ক সবচেয়ে বড় এবং খাড়াভাবে দুই পায়ে হাঁটে।',a:'erectus',an:'Homo erectus (বিলুপ্ত)',x:'Homo গণের বিলুপ্ত প্রজাতি। কপাল ঢালু ও খুলির হাড় মোটা ছিল, তাই সে Homo sapiens নয়।'},
+{b:'প্রজাতি',e:'Species',v:'Homo sapiens',i:1,c:'#fff7e6',w:'কপাল চওড়া ও খাড়া, খুলির হাড় একই গণের অন্য প্রজাতির তুলনায় পাতলা, বুদ্ধিতে উন্নত।',a:'human',an:'মানুষ',x:''}];
+let rk=0;
+function nest(){let s='';RK.forEach((r,i)=>{const x=3+i*7,y=3+i*58,w=354-i*14,h=476-i*58-i*7+(0),on=i===rk,out=i<rk;
+ s+=`<g data-r="${i}" style="cursor:pointer" ><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${r.c}" stroke="${on?'#b45309':'#0f766e'}" stroke-width="${on?3.6:1.3}"/><text x="${x+13}" y="${y+25}" style="font-size:15.5px;font-weight:700;fill:#134e4a">${bn(i+1)}. ${r.b}</text><text x="${x+13}" y="${y+45}" style="font-size:14.5px;font-weight:600;fill:#1e293b${r.i?';font-style:italic':''}">${r.v}</text><g style="transition:opacity .4s" opacity="${out?.28:1}">${G(282-i*3,y+(i===6?33:30),0,`<g transform="scale(${i===6?.74:.64})">${B[r.a]()}</g>`)}</g>${out?P(`M${262-i*3} ${y+12}L${304-i*3} ${y+48}`,'stroke="#b91c1c" stroke-width="3" stroke-linecap="round" opacity=".75"'):''}</g>`});
+ qs('#nBox').innerHTML=svg(360,484,s,'সাতটি ধাপ একটির ভেতরে আরেকটি');qa('#nBox [data-r]').forEach(g=>g.onclick=()=>{rk=+g.dataset.r;nest()});
+ const r=RK[rk],pr=rk&&RK[rk-1],m=(n,c)=>`<div style="display:flex;gap:4px;margin-top:3px">${RK.map((_,i)=>`<i style="flex:1;height:14px;border-radius:4px;background:${i<n?c:'#e2e8f0'}"></i>`).join('')}</div>`;
+ qs('#nCard').innerHTML=`<div class="btns" style="flex-wrap:nowrap"><button class="btn" id="up" style="flex:1" ${rk?'':'disabled'}>উপরের ধাপ</button><button class="btn main" id="dn" style="flex:1" ${rk<6?'':'disabled'}>ভেতরের ধাপ</button></div>
+ <h2 style="margin-top:10px">${r.b} (${r.e}): <span ${r.i?'style="font-style:italic"':''}>${r.v}</span></h2><p style="margin:4px 0"><b>মানুষ এখানে কেন?</b> ${r.w}</p>${pr?`<p class="note warn"><b>বাদ পড়ল ${pr.an}।</b> ${pr.x}</p>`:'<p class="note">ভেতরের ধাপে গেলে একটি করে প্রাণী বাদ পড়বে। আগে ভাবো, কোনটি এবং কেন।</p>'}
+ <div style="margin-top:10px;font-size:13.5px"><b>দলে থাকা প্রাণী: ${bn(7-rk)}টি</b>${m(7-rk,'#d97706')}</div><div style="margin-top:8px;font-size:13.5px"><b>মিলতে হয় এমন ধাপ: ${bn(rk+1)}টি</b>${m(rk+1,'#0f766e')}</div><p class="note">নিচের ধাপে শর্ত বাড়ে, জীবের সংখ্যা কমে। প্রতিটি ধাপ তার উপরের ধাপের উপসেট: এটাই নেস্টেড হায়ারার্কি।${rk===1?' উদ্ভিদের বেলায় এই ধাপের নাম বিভাগ (Division)।':''}</p>`;
+ qs('#up').onclick=()=>{rk--;nest()};qs('#dn').onclick=()=>{rk++;nest()}}
+nest();
+/* ---------- names ---------- */
+const NM=[['p','ধান','Oryza sativa','sativa মানে চাষ করা হয় এমন'],['p','পাট','Corchorus capsularis','ফলটি ক্যাপসুলের মতো'],['p','আম','Mangifera indica','Mango থেকে Mangifera; indica মানে ভারতীয়'],['p','কাঁঠাল','Artocarpus heterophyllus','hetero ভিন্ন, phyllus পাতা'],['p','শাপলা','Nymphaea nouchali','Nymph মানে জলদেবী; জাতীয় ফুল'],['p','জবা','Hibiscus rosa-sinensis','rosa গোলাপ, sinensis চীনের'],['p','গোল আলু','Solanum tuberosum','tuber মানে স্ফীত কাণ্ড'],['p','পেঁয়াজ','Allium cepa','বইয়ের উদাহরণ: A বড়, cepa ছোট'],
+['m','কলেরার জীবাণু','Vibrio cholerae','cholerae থেকে কলেরা'],['m','ম্যালেরিয়ার জীবাণু','Plasmodium vivax','Plasmodium একটি পরজীবী'],
+['a','আরশোলা','Periplaneta americana','শেষে americana'],['a','মৌমাছি','Apis indica','Apiculture মানে মৌমাছি পালন'],['a','ইলিশ','Tenualosa ilisha','শেষে ilisha'],['a','রুই','Labeo rohita','rohita থেকে রুই'],['a','কাতলা','Catla catla','দুই পদ একই শব্দ'],['a','কুনো ব্যাঙ','Duttaphrynus melanostictus','আগের নাম Bufo melanostictus'],['a','ঢাকার ব্যাঙ','Zakerana dhaka','কাজী জাকের হোসেনের সম্মানে গণের নাম'],['a','দোয়েল','Copsychus saularis','জাতীয় পাখি'],['a','রয়েল বেঙ্গল টাইগার','Panthera tigris','সিংহের একই গণ'],['a','সিংহ','Panthera leo','বাঘের একই গণ'],['a','মানুষ','Homo sapiens','sapiens মানে বুদ্ধিমান']];
+let nc='p',hide=true;const open=new Set();
+function names(){qs('#nmB').innerHTML=[['p','উদ্ভিদ'],['a','প্রাণী'],['m','জীবাণু']].map(c=>`<button class="btn ${c[0]===nc?'on':''}" data-c="${c[0]}">${c[1]} (${bn(NM.filter(n=>n[0]===c[0]).length)})</button>`).join('')+`<button class="btn main" id="hd">${hide?'সব নাম দেখাও':'নাম লুকাও'}</button>`;
+ qs('#nmG').innerHTML=NM.map((n,i)=>n[0]!==nc?'':`<button class="nm" data-i="${i}"><b>${n[1]}</b>${!hide||open.has(i)?`<i lang="la">${n[2]}</i><span>${n[3]}</span>`:'<span>মনে করো, তারপর চাপ দাও</span>'}</button>`).join('');
+ qa('#nmB [data-c]').forEach(b=>b.onclick=()=>{nc=b.dataset.c;names()});qs('#hd').onclick=()=>{hide=!hide;open.clear();names()};qa('.nm').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;open.has(i)?open.delete(i):open.add(i);names()})}
+names();
+/* ---------- rule checker: every check really tests what the student set ---------- */
+let fm='sep';const FM=[['ital','ছাপা, ইটালিক'],['plain','ছাপা, সোজা'],['sep','হাতে, আলাদা দাগ'],['one','হাতে, একটানা দাগ']];
+const JOB=[['mangifera Indica','one','আম: ৩টি ভুল ঠিক করো'],['Panthera Tigris','plain','বাঘ: ২টি ভুল ঠিক করো'],['Labeo','sep','রুই: কী বাদ পড়েছে?'],['Homo sapiens L.','ital','নামদাতাসহ নাম']];
+function rule(){const v=qs('#sci').value.trim().replace(/\s+/g,' '),p=v.split(' ').filter(Boolean),[g='',s='']=p,au=p.slice(2).join(' '),esc=t=>t.replace(/[<&]/g,'');
+ qs('#fmB').innerHTML=FM.map(f=>`<button class="btn ${f[0]===fm?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');qa('#fmB button').forEach(b=>b.onclick=()=>{fm=b.dataset.f;rule()});
+ const G1=esc(g)||'?',S1=esc(s),A=au?' '+esc(au):'';qs('#paper').className=fm==='ital'||fm==='plain'?'print':'hand';qs('#paper').innerHTML=(fm==='ital'?`<i>${G1} ${S1}</i>`:fm==='plain'?`${G1} ${S1}`:fm==='sep'?`<u>${G1}</u> ${S1?`<u>${S1}</u>`:''}`:`<u>${G1} ${S1}</u>`)+A;
+ const two=p.length>=2,lat=!!g&&!/[^A-Za-z]/.test(g)&&!/[^A-Za-z-]/.test(s),gc=/^[A-Z][a-z]/.test(g)&&!/[^a-z]/.test(g.slice(1)),sl=/^[a-z]/.test(s)&&!/[^a-z-]/.test(s)&&!s.endsWith('-'),ff=fm==='ital'||fm==='sep',ao=!au||/^[A-Z]/.test(au);
+ const C5=[[two,'দুটি পদ আছে: গণ ও প্রজাতি',two?`গণ ${G1}, প্রজাতি ${S1}`:'শুধু গণের নাম দিলে কোন জীব তা নির্দিষ্ট হয় না'],[lat,'রোমান হরফে লেখা, রূপ ল্যাটিন',lat?'':'বাংলা হরফ বা চিহ্ন চলবে না'],[gc,'গণের প্রথম অক্ষর বড়, বাকিগুলো ছোট',gc?'':`${G1} ঠিক নয়`],[sl,'প্রজাতিক পদের সব অক্ষর ছোট',sl?'':s?`${S1} ঠিক নয়`:'পদটি নেই'],[ff,fm==='ital'||fm==='plain'?'ছাপায় ইটালিক':'হাতে লিখলে দুই পদের নিচে আলাদা দাগ',ff?'':fm==='plain'?'ছাপার সময় নাম ইটালিক হতে হবে':'একটানা দাগ দিলে দুটি পদ আলাদা বোঝা যায় না']];
+ if(au)C5.push([ao,'শেষে নামদাতার সংক্ষিপ্ত নাম',ao?`${esc(au)}: ইটালিক বা দাগ লাগে না`:'নামদাতার নাম বড় হাতের অক্ষরে শুরু হয়']);
+ const bad=C5.filter(c=>!c[0]).length,k=NM.find(n=>n[2].toLowerCase()===(g+' '+s).toLowerCase());
+ qs('#chk').innerHTML=C5.map(c=>`<li class="${c[0]?'y':'n'}"><b>${c[0]?'ঠিক':'ভুল'}</b><span>${c[1]}${c[2]?`<small>${c[2]}</small>`:''}</span></li>`).join('');qs('#verd').className='note '+(bad?'bad':'');qs('#verd').innerHTML=bad?`${bn(bad)}টি নিয়ম মানা হয়নি। নাম বা লেখার ধরন বদলে ঠিক করো।`:`<b>সব নিয়ম মানা হয়েছে।</b> ${k?`এই নামের জীব: ${k[1]}।`:'লেখার ধরন ঠিক, তবে নামটি বইয়ের তালিকায় নেই; বানান মিলিয়ে নাও।'}`}
+qs('#jobs').innerHTML=JOB.map((j,i)=>`<button class="btn" data-j="${i}">${j[2]}</button>`).join('');qa('#jobs button').forEach(b=>b.onclick=()=>{const j=JOB[b.dataset.j];qs('#sci').value=j[0];fm=j[1];rule()});qs('#sci').value=JOB[0][0];fm=JOB[0][1];qs('#sci').oninput=rule;rule();
+/* ---------- branches ---------- */
+const BR=[['অঙ্গসংস্থান (Morphology)',0,'দেহের বাইরের ও ভেতরের গঠন।'],['মৎস্যবিজ্ঞান (Fisheries)',1,'মাছ উৎপাদন, ব্যবস্থাপনা ও সংরক্ষণ।'],['বংশগতিবিদ্যা (Genetics)',0,'জিন ও বংশগতির ধারা; মূল ভিত্তি তত্ত্ব।'],['জিনপ্রযুক্তি (Genetic Engineering)',1,'জিন নিয়ে জ্ঞানকে মানুষের কাজে লাগানো।'],['হিস্টোলজি (Histology)',0,'টিস্যুর গঠন ও কাজ।'],['কোষবিদ্যা (Cytology)',0,'কোষের গঠন, কাজ ও বিভাজন।'],['কীটতত্ত্ব (Entomology)',1,'কীটপতঙ্গের জীবন, উপকার, ক্ষতি ও দমন।'],['বাস্তুবিদ্যা (Ecology)',0,'পরিবেশের সঙ্গে জীবের সম্পর্ক।'],['পরিবেশবিজ্ঞান (Environmental Science)',1,'পরিবেশ রক্ষায় জ্ঞানের প্রয়োগ।'],['বিবর্তনবিদ্যা (Evolution)',0,'জীবের ধারাবাহিক পরিবর্তন।'],['জীবাশ্মবিজ্ঞান (Palaeontology)',1,'প্রাগৈতিহাসিক জীব ও জীবাশ্ম। বইয়ে এটি ফলিত শাখায় আছে।'],['শারীরবিদ্যা (Physiology)',0,'শ্বসন, রেচন, সালোকসংশ্লেষণের মতো জৈবনিক কাজ।'],['প্রাণরসায়ন (Biochemistry)',1,'জীবের রাসায়নিক গঠন ও বিক্রিয়া।'],['এন্ডোক্রাইনোলজি (Endocrinology)',0,'হরমোনের কাজ।'],
+['শ্রেণিবিন্যাসবিদ্যা (Taxonomy)',0,'জীবের শ্রেণিবিন্যাস ও তার নিয়ম।'],['জীবপ্রযুক্তি (Biotechnology)',1,'জীব ব্যবহার করে মানুষের দরকারি প্রযুক্তি।'],['ভ্রূণবিদ্যা (Embryology)',0,'ভ্রূণের উৎপত্তি ও বিকাশ।'],['অণুজীববিজ্ঞান (Microbiology)',1,'ভাইরাস, ব্যাকটেরিয়া, আণুবীক্ষণিক ছত্রাক ইত্যাদি।'],['জীবভূগোল (Biogeography)',0,'পৃথিবীর কোথায় কোন জীব ছড়িয়ে আছে।'],['পরজীবীবিদ্যা (Parasitology)',1,'পরজীবী জীব ও তাদের রোগ।'],['জীবপরিসংখ্যানবিদ্যা (Biostatistics)',1,'জীবের তথ্যের পরিসংখ্যান।'],['বায়োইনফরমেটিকস (Bioinformatics)',1,'কম্পিউটার দিয়ে জীববিজ্ঞানের তথ্য বিশ্লেষণ, যেমন ক্যান্সারের তথ্য।'],['চিকিৎসাবিজ্ঞান (Medical Science)',1,'মানবদেহ, রোগ ও চিকিৎসা।'],['ফার্মেসি (Pharmacy)',1,'ওষুধ তৈরি ও ব্যবহার।'],['কৃষিবিজ্ঞান (Agriculture)',1,'ফসল উৎপাদন।'],['বনবিজ্ঞান (Forestry)',1,'বন ও বনজ সম্পদ রক্ষা ও ব্যবহার।'],['বন্য প্রাণিবিদ্যা (Wildlife)',1,'বন্য প্রাণী ও তাদের সংরক্ষণ।'],['সামুদ্রিক জীববিজ্ঞান (Marine Biology)',1,'সমুদ্রের জীব ও সম্পদ।']];
+let br=0;function branch(){qs('#brT').innerHTML=['প্রথম ১৪টি','বাকি ১৪টি'].map((t,i)=>`<button class="btn ${i===br?'on':''}" data-i="${i}">${t}</button>`).join('');qa('#brT button').forEach(b=>b.onclick=()=>{br=+b.dataset.i;branch()});sorter(qs('#brS'),['ভৌত','ফলিত'],BR.slice(br*14,br*14+14).map(b=>({t:b[0],b:b[1],w:b[2]})))}branch();
+qs('#brR').innerHTML=[0,1].map(k=>`<div><h3>${k?'ফলিত (১৭টি)':'ভৌত (১১টি)'}</h3><p class="lead">${k?'প্রয়োগের দিকটি বড়':'তাত্ত্বিক ভিত্তি প্রধান'}</p>${BR.filter(b=>b[1]===k).map(b=>`<details><summary>${b[0]}</summary><p>${b[2]}</p></details>`).join('')}</div>`).join('');
+quiz(qs('#quiz'),[
+{q:'নিচের কোন ধাপে জীবের সংখ্যা সবচেয়ে বেশি?',o:['পর্ব','শ্রেণি','গোত্র','প্রজাতি'],w:'ধাপ যত উপরে, শর্ত তত কম আর জীব তত বেশি। এখানে পর্ব সবার উপরে।'},
+{q:'মানুষকে Mammalia শ্রেণিতে রাখার কারণ কোনটি?',o:['বাচ্চাকে বুকের দুধ খাওয়ায়','নটোকর্ড থাকে','হাত দিয়ে আঁকড়ে ধরে','দুই পায়ে হাঁটে'],w:'নটোকর্ড Chordata পর্বের, আঁকড়ে ধরা হাত Primate বর্গের, দুই পায়ে হাঁটা Homo গণের কারণ।'},
+{q:'হাতে লেখা কোনটি শুদ্ধ?',o:['<u>Oryza</u> <u>sativa</u>','<u>Oryza sativa</u>','<u>Oryza</u> <u>Sativa</u>','<u>oryza</u> <u>sativa</u>'],w:'গণের প্রথম অক্ষর বড়, প্রজাতিক পদ ছোট হাতের এবং দুই পদের নিচে আলাদা দাগ।'},
+{q:'একটি জীবকে দুজন বিজ্ঞানী দুটি নাম দিলে কোনটি গৃহীত হবে?',o:['যিনি আগে নাম দিয়েছেন তাঁরটি','যেটি ছোট ও সহজ সেটি','যিনি বেশি পরিচিত তাঁরটি','দুটি নামই একসঙ্গে'],w:'এটি অগ্রাধিকার আইন: প্রথম বিজ্ঞানীর দেওয়া নামটিই টেকে।'},
+{q:'উদ্ভিদের নামকরণ কোন কোড মেনে হয়?',o:['ICBN','ICZN','DNA','NCTB'],w:'B হলো Botanical, অর্থাৎ উদ্ভিদ। প্রাণীর জন্য ICZN, যেখানে Z হলো Zoological।'},
+{q:'কোন জোড়ায় প্রথমটি ভৌত ও দ্বিতীয়টি ফলিত শাখা?',o:['বংশগতিবিদ্যা ও জিনপ্রযুক্তি','কীটতত্ত্ব ও বাস্তুবিদ্যা','হিস্টোলজি ও কোষবিদ্যা','ফার্মেসি ও কৃষিবিজ্ঞান'],w:'বংশগতিবিদ্যা তত্ত্ব খোঁজে, জিনপ্রযুক্তি তা কাজে লাগায়। হিস্টোলজি ও কোষবিদ্যা দুটিই ভৌত।'}]);
+tabs();
 
-    <!-- TAB 3: 20 SCIENTIFIC NAMES MEMORY DRILL -->
-    <section class="pane" id="pane-names">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div class="pill-row" id="catBtns" style="margin:0;"></div>
-        <button type="button" class="action-btn" id="hideToggle">🙈 মুখস্থ পরীক্ষা: নাম লুকাও</button>
-      </div>
-      <p class="sub" style="margin-top:8px;">নাম লুকানো অবস্থায় যেকোনো কার্ডে ক্লিক করলে উত্তর ও মনে রাখার ক্লু ভেসে উঠবে।</p>
-      <div class="name-grid" id="nameGrid"></div>
-    </section>
-  </div>
-
-  <script>
-    (function () {
-      var bn = function (n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); };
-
-      var RANKS = [
-        { n: 1, bn: 'রাজ্য', en: 'Kingdom', val: 'Animalia', why: 'সুকেন্দ্রিক কোষবিশিষ্ট, বহুকোষী, পরভোজী এবং জটিল টিস্যুতন্ত্র আছে।', org: 100, tr: 14, col: '#ccfbf1' },
-        { n: 2, bn: 'পর্ব / বিভাগ', en: 'Phylum / Division', val: 'Chordata', why: 'জীবনের কোনো এক পর্যায়ে নটোকর্ড থাকে।', org: 84, tr: 28, col: '#99f6e4' },
-        { n: 3, bn: 'শ্রেণি', en: 'Class', val: 'Mammalia', why: 'বাচ্চাকে বুকের দুধ খাওয়ায় এবং লোম/চুল আছে।', org: 68, tr: 42, col: '#5eead4' },
-        { n: 4, bn: 'বর্গ', en: 'Order', val: 'Primate', why: 'আঁকড়ে ধরার উপযোগী হাত এবং দৃষ্টিশক্তি বেশি উন্নত।', org: 52, tr: 56, col: '#2dd4bf' },
-        { n: 5, bn: 'গোত্র', en: 'Family', val: 'Hominidae', why: 'শিম্পাঞ্জি, গরিলা, ওরাংওটাং প্রভৃতির সাথে সাদৃশ্য আছে।', org: 38, tr: 72, col: '#14b8a6' },
-        { n: 6, bn: 'গণ', en: 'Genus', val: 'Homo', why: 'দেহের অনুপাতে মস্তিষ্ক সবচেয়ে বড় এবং খাড়াভাবে দুই পায়ে হাঁটতে পারে।', org: 24, tr: 86, col: '#0d9488' },
-        { n: 7, bn: 'প্রজাতি', en: 'Species', val: 'Homo sapiens', why: 'চওড়া এবং খাড়া কপাল, খুলির হাড় Homo গণের অন্য প্রজাতির তুলনায় পাতলা এবং বুদ্ধিবৃত্তিকভাবে উন্নত।', org: 12, tr: 100, col: '#0f766e' }
-      ];
-
-      var NAMES = [
-        { cat: 'plant', bn: 'ধান', sci: 'Oryza sativa', cue: 'sativa = চাষযোগ্য; Oryza = চাল' },
-        { cat: 'plant', bn: 'পাট', sci: 'Corchorus capsularis', cue: 'capsularis = ছোট ক্যাপসুল ফল' },
-        { cat: 'plant', bn: 'আম', sci: 'Mangifera indica', cue: 'Mango + indica (ভারতীয় উপমহাদেশ)' },
-        { cat: 'plant', bn: 'কাঁঠাল', sci: 'Artocarpus heterophyllus', cue: 'hetero-phyllus = ভিন্ন আকৃতির পাতা' },
-        { cat: 'plant', bn: 'শাপলা', sci: 'Nymphaea nouchali', cue: 'Nymphaea = জলদেবী (জাতীয় ফুল)' },
-        { cat: 'plant', bn: 'জবা', sci: 'Hibiscus rosa-sinensis', cue: 'rosa-sinensis = চাইনিজ রোজ' },
-        { cat: 'plant', bn: 'গোল আলু', sci: 'Solanum tuberosum', cue: 'tuber = স্ফীত কাণ্ড (টিউবার)' },
-        { cat: 'plant', bn: 'পিঁয়াজ', sci: 'Allium cepa', cue: 'ছোট সহজ নাম — Allium cepa' },
-        { cat: 'micro', bn: 'কলেরা জীবাণু', sci: 'Vibrio cholerae', cue: 'cholerae → কলেরা' },
-        { cat: 'micro', bn: 'ম্যালেরিয়া জীবাণু', sci: 'Plasmodium vivax', cue: 'Plasmodium → ম্যালেরিয়া পরজীবী' },
-        { cat: 'animal', bn: 'আরশোলা', sci: 'Periplaneta americana', cue: 'americana → আরশোলা' },
-        { cat: 'animal', bn: 'মৌমাছি', sci: 'Apis indica', cue: 'Apiculture = মৌমাছি চাষ + indica' },
-        { cat: 'animal', bn: 'ইলিশ', sci: 'Tenualosa ilisha', cue: 'ilisha → ইলিশ (জাতীয় মাছ)' },
-        { cat: 'animal', bn: 'রুই মাছ', sci: 'Labeo rohita', cue: 'rohita → রুই' },
-        { cat: 'animal', bn: 'কাতল মাছ', sci: 'Catla catla', cue: 'দুই পদই এক — Catla catla' },
-        { cat: 'animal', bn: 'কুনো ব্যাঙ', sci: 'Duttaphrynus melanostictus', cue: 'পূর্বনাম Bufo melanostictus' },
-        { cat: 'animal', bn: 'ঢাকার নতুন ব্যাঙ', sci: 'Zakerana dhaka', cue: 'কাজী জাকের হোসেনের সম্মানে + ঢাকা' },
-        { cat: 'animal', bn: 'দোয়েল', sci: 'Copsychus saularis', cue: 'জাতীয় পাখি দোয়েল' },
-        { cat: 'animal', bn: 'রয়েল বেঙ্গল টাইগার', sci: 'Panthera tigris', cue: 'Panthera = বড় বিড়াল + tigris = বাঘ' },
-        { cat: 'animal', bn: 'সিংহ', sci: 'Panthera leo', cue: 'একই গণ Panthera + leo = সিংহ' },
-        { cat: 'animal', bn: 'মানুষ', sci: 'Homo sapiens', cue: 'sapiens = বুদ্ধিমান' }
-      ];
-
-      // Tabs
-      document.querySelectorAll('.tab-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
-          document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('active'); });
-          btn.classList.add('active');
-          document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
-        });
-      });
-
-      // Tab 1: Nested Hierarchy
-      var rankRange = document.getElementById('rankRange');
-      function renderNest() {
-        var idx = Math.max(0, Math.min(6, (parseInt(rankRange.value, 10) || 1) - 1));
-        var r = RANKS[idx];
-        document.getElementById('rankRangeLabel').textContent = 'ধাপ ' + bn(r.n) + ': ' + r.bn + ' (' + r.en + ')';
-        document.getElementById('rankTag').textContent = 'ধাপ ' + bn(r.n) + ' / ৭ · মানুষ (Homo sapiens)';
-        document.getElementById('rankTitle').textContent = r.bn + ' (' + r.en + '): ' + r.val;
-        document.getElementById('rankWhy').textContent = 'কারণ: ' + r.why;
-        document.getElementById('orgBar').style.width = r.org + '%';
-        document.getElementById('traitBar').style.width = r.tr + '%';
-        document.getElementById('orgText').textContent = r.n <= 2 ? 'অনেক বেশি (বড় সেট)' : (r.n >= 6 ? 'খুব কম (ক্ষুদ্র উপসেট)' : 'মাঝারি');
-        document.getElementById('traitText').textContent = r.n <= 2 ? 'কম (সাধারণ বৈশিষ্ট্য)' : (r.n >= 6 ? 'বেশি (সুনির্দিষ্ট বৈশিষ্ট্য)' : 'ক্রমবর্ধমান');
-
-        var svg = '';
-        for (var i = 0; i < 7; i++) {
-          var rk = RANKS[i];
-          var padX = 14 + i * 24;
-          var padY = 12 + i * 36;
-          var w = 432 - i * 48;
-          var h = 296 - i * 38;
-          var isSel = i === idx;
-          var stroke = isSel ? '#be123c' : '#0f766e';
-          var sw = isSel ? 3.5 : 1.5;
-          var textFill = i >= 5 ? '#ffffff' : '#134e4a';
-          svg += '<rect x="' + padX + '" y="' + padY + '" width="' + w + '" height="' + h + '" rx="14" fill="' + rk.col + '" stroke="' + stroke + '" stroke-width="' + sw + '" style="cursor:pointer" data-rank="' + rk.n + '"/>';
-          svg += '<text x="' + (padX + 12) + '" y="' + (padY + 21) + '" font-size="12.5" font-weight="700" fill="' + textFill + '" style="cursor:pointer" data-rank="' + rk.n + '">' + bn(rk.n) + '. ' + rk.bn + ' — ' + rk.val + '</text>';
-        }
-        var svgEl = document.getElementById('nestSvg');
-        svgEl.innerHTML = svg;
-        svgEl.querySelectorAll('[data-rank]').forEach(function (el) {
-          el.addEventListener('click', function () {
-            rankRange.value = el.getAttribute('data-rank');
-            rankRange.dispatchEvent(new Event('input', { bubbles: true }));
-          });
-        });
-
-        var list = document.getElementById('rankList');
-        list.innerHTML = RANKS.map(function (rk, i) {
-          return '<div class="rank-item ' + (i === idx ? 'active' : '') + '" data-r="' + rk.n + '"><span>' + bn(rk.n) + '. ' + rk.bn + ' (' + rk.en + ')</span><span>' + rk.val + '</span></div>';
-        }).join('');
-        list.querySelectorAll('.rank-item').forEach(function (el) {
-          el.addEventListener('click', function () {
-            rankRange.value = el.getAttribute('data-r');
-            rankRange.dispatchEvent(new Event('input', { bubbles: true }));
-          });
-        });
-      }
-      rankRange.addEventListener('input', renderNest);
-      renderNest();
-
-      // Tab 2: Binomial Rule Checker
-      var sciInput = document.getElementById('sciInput');
-      var printMode = true;
-      var SAMPLES = [
-        { label: 'ধান (সঠিক)', val: 'Oryza sativa' },
-        { label: 'মানুষ + লিনিয়াস', val: 'Homo sapiens L.' },
-        { label: 'ঢাকার ব্যাঙ', val: 'Zakerana dhaka' },
-        { label: 'ভুল: ছোট হাতের গণ', val: 'allium cepa' },
-        { label: 'ভুল: বড় হাতের প্রজাতি', val: 'Panthera Tigris' },
-        { label: 'ভুল: একটি পদ', val: 'Mangifera' }
-      ];
-      var sampleBtns = document.getElementById('sampleBtns');
-      sampleBtns.innerHTML = SAMPLES.map(function (s) {
-        return '<button type="button" class="chip-btn" data-v="' + s.val + '">' + s.label + '</button>';
-      }).join('');
-      sampleBtns.querySelectorAll('.chip-btn').forEach(function (b) {
-        b.addEventListener('click', function () { sciInput.value = b.dataset.v; renderRules(); });
-      });
-
-      function renderRules() {
-        var raw = (sciInput.value || '').trim();
-        var parts = raw.split(/\s+/).filter(Boolean);
-        var genus = parts[0] || '';
-        var species = parts[1] || '';
-        var author = parts.slice(2).join(' ');
-
-        var hasTwo = parts.length >= 2 && parts.length <= 3;
-        var latinOnly = /^[A-Za-z-]+$/.test(genus) && /^[A-Za-z-]+$/.test(species);
-        var genusCap = /^[A-Z][a-z]+$/.test(genus);
-        var speciesLow = /^[a-z]+(-[a-z]+)?$/.test(species);
-
-        var prev = document.getElementById('sciPreview');
-        var note = document.getElementById('modeNote');
-        if (printMode) {
-          prev.innerHTML = '<i>' + (genus || '—') + ' ' + (species || '') + '</i>' + (author ? ' <span>' + author + '</span>' : '');
-          note.textContent = '🖨️ মুদ্রণ নিয়ম (e): গণ ও প্রজাতিক পদ সর্বদা ইটালিক অক্ষরে লিখতে হয় (নামদাতার সংক্ষিপ্ত রূপ সোজা থাকে)।';
-        } else {
-          prev.innerHTML = '<u>' + (genus || '—') + '</u> <u>' + (species || '') + '</u>' + (author ? ' ' + author : '');
-          note.textContent = '✍️ হাতে লেখার নিয়ম (f): গণ ও প্রজাতিক নামের নিচে আলাদা আলাদা দাগ (একটানা দাগ নয়) দিতে হয়।';
-        }
-
-        var checks = [
-          { ok: hasTwo, msg: 'দুটি মূল পদ (গণ + প্রজাতি) রয়েছে — পাওয়া গেছে: গণ "' + (genus || '?') + '", প্রজাতি "' + (species || '?') + '"' },
-          { ok: latinOnly, msg: 'ল্যাটিন/ইংরেজি বর্ণমালায় উপস্থাপিত (নিয়ম a)' },
-          { ok: genusCap, msg: 'প্রথম অংশ (গণ)-এর প্রথম অক্ষর বড় হাতের এবং বাকিগুলো ছোট হাতের (নিয়ম d)' },
-          { ok: speciesLow, msg: 'দ্বিতীয় অংশ (প্রজাতি)-এর সব অক্ষর ছোট হাতের (নিয়ম d)' },
-          { ok: true, msg: printMode ? 'মুদ্রণে ইটালিক ফরম্যাট চালু আছে (নিয়ম e)' : 'হাতে লেখায় গণ ও প্রজাতির নিচে আলাদা দাগ দেওয়া আছে (নিয়ম f)' }
-        ];
-        if (author) {
-          checks.push({ ok: true, msg: 'নামদাতার সংক্ষিপ্ত রূপ যুক্ত: "' + author + '" (নিয়ম h — যেমন L. = লিনিয়াস)' });
-        }
-        document.getElementById('ruleList').innerHTML = checks.map(function (c) {
-          return '<li class="' + (c.ok ? 'ok' : 'bad') + '">' + (c.ok ? '✅ ' : '❌ ') + c.msg + '</li>';
-        }).join('');
-      }
-      document.getElementById('modeToggle').addEventListener('click', function () {
-        printMode = !printMode;
-        this.textContent = printMode ? 'মুদ্রণ (ইটালিক)' : 'হাতে লেখা (আলাদা দাগ)';
-        renderRules();
-      });
-      sciInput.addEventListener('input', renderRules);
-      renderRules();
-
-      // Tab 3: 20 Names Drill
-      var curCat = 'all', hideMode = false;
-      var CATS = [
-        { id: 'all', label: 'সব (২১টি)' },
-        { id: 'plant', label: '🌿 উদ্ভিদ (৮টি)' },
-        { id: 'micro', label: '🦠 জীবাণু (২টি)' },
-        { id: 'animal', label: '🐅 প্রাণী (১১টি)' }
-      ];
-      function renderNames() {
-        var cb = document.getElementById('catBtns');
-        cb.innerHTML = CATS.map(function (c) {
-          return '<button type="button" class="chip-btn ' + (c.id === curCat ? 'active' : '') + '" data-c="' + c.id + '">' + c.label + '</button>';
-        }).join('');
-        cb.querySelectorAll('.chip-btn').forEach(function (b) {
-          b.addEventListener('click', function () { curCat = b.dataset.c; renderNames(); });
-        });
-
-        var filtered = NAMES.filter(function (n) { return curCat === 'all' || n.cat === curCat; });
-        var grid = document.getElementById('nameGrid');
-        grid.innerHTML = filtered.map(function (n, idx) {
-          return '<div class="ncard ' + (hideMode ? 'hidden' : '') + '" data-idx="' + idx + '">' +
-            '<div class="bn">' + bn(idx + 1) + '. ' + n.bn + '</div>' +
-            '<div class="sci">' + n.sci + '</div>' +
-            '<div class="cue">💡 ' + n.cue + '</div>' +
-          '</div>';
-        }).join('');
-        grid.querySelectorAll('.ncard').forEach(function (card) {
-          card.addEventListener('click', function () { card.classList.toggle('hidden'); });
-        });
-      }
-      document.getElementById('hideToggle').addEventListener('click', function () {
-        hideMode = !hideMode;
-        this.textContent = hideMode ? '👀 সব বৈজ্ঞানিক নাম দেখাও' : '🙈 মুখস্থ পরীক্ষা: নাম লুকাও';
-        renderNames();
-      });
-      renderNames();
-    })();
-  </script>
-
-  <!-- PORI UNIFIED RANGE SYNC -->
-  <script>
-    (function () {
-      function syncRangeFill(el) {
-        var min = parseFloat(el.min || '0');
-        var max = parseFloat(el.max || '100');
-        var val = parseFloat(el.value || '0');
-        var pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-        el.style.setProperty('--fill', Math.max(0, Math.min(100, pct)) + '%');
-      }
-      function mountSteppers(el) {
-        if (el.dataset.poriStepped === '1') return;
-        el.dataset.poriStepped = '1';
-        var row = document.createElement('div');
-        row.className = 'pori-range-row';
-        el.parentNode.insertBefore(row, el);
-        var minusBtn = document.createElement('button');
-        minusBtn.type = 'button';
-        minusBtn.className = 'pori-step-btn';
-        minusBtn.textContent = '−';
-        var plusBtn = document.createElement('button');
-        plusBtn.type = 'button';
-        plusBtn.className = 'pori-step-btn';
-        plusBtn.textContent = '+';
-        row.appendChild(minusBtn);
-        row.appendChild(el);
-        row.appendChild(plusBtn);
-        function nudge(dir) {
-          var step = parseFloat(el.step || '1');
-          var min = parseFloat(el.min || '0');
-          var max = parseFloat(el.max || '100');
-          var cur = parseFloat(el.value);
-          if (Number.isNaN(cur)) cur = min;
-          var next = Math.max(min, Math.min(max, +(cur + dir * step).toFixed(4)));
-          if (next !== cur) {
-            el.value = next;
-            el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        }
-        minusBtn.addEventListener('click', function () { nudge(-1); });
-        plusBtn.addEventListener('click', function () { nudge(1); });
-        syncRangeFill(el);
-      }
-      function syncAllRanges() {
-        document.querySelectorAll('input[type="range"]').forEach(function (el) {
-          mountSteppers(el);
-          syncRangeFill(el);
-        });
-      }
-      document.addEventListener('input', function (e) { if (e.target && e.target.type === 'range') syncRangeFill(e.target); }, true);
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncAllRanges);
-      else syncAllRanges();
-    })();
-  </script>
-</body>
-</html>
+</script></body></html>

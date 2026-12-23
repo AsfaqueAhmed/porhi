@@ -6,45 +6,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_61",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "মানব হৃদপিণ্ডকে আবৃতকারী দ্বিস্তরবিশিষ্ট সূক্ষ্ম পর্দার নাম কী?",
+    "stem": "হৃৎপিণ্ডকে আবৃতকারী পাতলা পর্দার নাম কী?",
     "options": [
       {
         "id": "opt_bio_6_61_a",
-        "text": "পেরিকার্ডিয়াম (Pericardium)",
+        "text": "পেরিকার্ডিয়াম",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_61_b",
-        "text": "প্লুরা",
+        "text": "এপিকার্ডিয়াম",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_61_c",
-        "text": "পেরিটোনিয়াম",
+        "text": "মায়োকার্ডিয়াম",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_61_d",
-        "text": "মেনিনজেস",
+        "text": "এন্ডোকার্ডিয়াম",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: পেরিকার্ডিয়াম।",
-      "coreConcept": "হৃদপিণ্ড দ্বিস্তরবিশিষ্ট পেরিকার্ডিয়াম পর্দা দিয়ে আবৃত থাকে, যার মাঝে পেরিকার্ডিয়াল ফ্লুইড ঘর্ষণ কমায়।",
+      "directAnswer": "সঠিক উত্তর: পেরিকার্ডিয়াম।",
+      "coreConcept": "হৃৎপিণ্ড পেরিকার্ডিয়াম নামক পর্দা দিয়ে আবৃত। প্রাচীরের তিন স্তর এপিকার্ডিয়াম, মায়োকার্ডিয়াম ও এন্ডোকার্ডিয়াম এর ভেতরে থাকে।",
       "distractorAnalysis": {
-        "opt_bio_6_61_b": "প্লুরা ফুসফুসকে আবৃতকারী পর্দা।",
-        "opt_bio_6_61_c": "পেরিটোনিয়াম উদরগহ্বর ও পাকস্থলী-অন্ত্রের পর্দা।",
-        "opt_bio_6_61_d": "মেনিনজেস মস্তিষ্ক ও সুষুম্নাকাণ্ডের আবরণী।"
+        "opt_bio_6_61_b": "এপিকার্ডিয়াম হৃৎপিণ্ড-প্রাচীরের বাইরের স্তর, আলাদা আবরণী পর্দা নয়।",
+        "opt_bio_6_61_c": "মায়োকার্ডিয়াম প্রাচীরের মাঝের পেশিস্তর।",
+        "opt_bio_6_61_d": "এন্ডোকার্ডিয়াম প্রাচীরের সবচেয়ে ভেতরের স্তর।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 148
+        "pageNumber": 145
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -53,11 +53,11 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_62",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "হৃদপ্রাচীরের কোন স্তরটি অনৈচ্ছিক কার্ডিয়াক পেশি দ্বারা গঠিত এবং সবচেয়ে পুরু?",
+    "stem": "হৃৎপিণ্ড-প্রাচীরের কোন স্তরটি দৃঢ় অনৈচ্ছিক পেশি দিয়ে গঠিত?",
     "options": [
       {
         "id": "opt_bio_6_62_a",
-        "text": "মায়োকার্ডিয়াম (Myocardium)",
+        "text": "মায়োকার্ডিয়াম",
         "isCorrect": true
       },
       {
@@ -77,21 +77,21 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: মায়োকার্ডিয়াম।",
+      "directAnswer": "সঠিক উত্তর: মায়োকার্ডিয়াম।",
       "coreConcept": "মায়োকার্ডিয়াম হৃদপ্রাচীরের মধ্যবর্তী পেশিবহুল স্তর যা সংকোচন-প্রসারণ ঘটিয়ে রক্ত পাম্প করে।",
       "distractorAnalysis": {
-        "opt_bio_6_62_b": "এপিকার্ডিয়াম পাতলা বহিরাবরণ।",
+        "opt_bio_6_62_b": "এপিকার্ডিয়াম মূলত যোজক টিস্যু দিয়ে গঠিত বাইরের স্তর।",
         "opt_bio_6_62_c": "এন্ডোকার্ডিয়াম সবচেয়ে ভেতরের স্তর যা কপাটিকাগুলোকে ঢেকে রাখে।",
-        "opt_bio_6_62_d": "টিউনিকা মিডিয়া ধমনী ও শিরার মধ্যস্তর।"
+        "opt_bio_6_62_d": "টিউনিকা মিডিয়া ধমনি ও শিরার প্রাচীরের মাঝের স্তর।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 148
+        "pageNumber": 145
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "রাজশাহী বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -104,7 +104,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_63_a",
-        "text": "বাম নিলয় (Left Ventricle)",
+        "text": "বাম নিলয়",
         "isCorrect": true
       },
       {
@@ -124,8 +124,8 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: বাম নিলয়।",
-      "coreConcept": "বাম নিলয় থেকে মহাধমনীর মাধ্যমে উচ্চ চাপে সারা দেহে রক্ত পাঠাতে হয় বলে এর প্রাচীর ডান নিলয়ের চেয়ে ৩ গুণ পুরু।",
+      "directAnswer": "সঠিক উত্তর: বাম নিলয়।",
+      "coreConcept": "বাম নিলয়কে মহাধমনি দিয়ে সারা দেহে রক্ত পাঠাতে হয়, ডান নিলয়কে কেবল কাছের ফুসফুসে। তাই বাম নিলয়ের প্রাচীর সবচেয়ে পুরু।",
       "distractorAnalysis": {
         "opt_bio_6_63_b": "ডান নিলয় কেবল নিকটস্থ ফুসফুসে রক্ত পাঠায়, তাই প্রাচীর কম পুরু।",
         "opt_bio_6_63_c": "বাম অলিন্দ রক্ত গ্রহণ করে, উচ্চ চাপে পাম্প করে না।",
@@ -134,11 +134,11 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 149
+        "pageNumber": 145
       }
     },
     "difficulty": "EASY",
-    "boardSource": "চট্টগ্রাম বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -151,41 +151,41 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_64_a",
-        "text": "ট্রাইকাসপিড ভালভ (Tricuspid)",
+        "text": "ট্রাইকাসপিড ভালভ",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_64_b",
-        "text": "বাইকাসপিড বা মাইট্রাল ভালভ",
+        "text": "বাইকাসপিড ভালভ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_64_c",
-        "text": "অ্যাওর্টিক সেমিলুনার ভালভ",
+        "text": "মহাধমনির অর্ধচন্দ্রাকার কপাটিকা",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_64_d",
-        "text": "পালমোনারি ভালভ",
+        "text": "ফুসফুসীয় ধমনির অর্ধচন্দ্রাকার কপাটিকা",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ট্রাইকাসপিড ভালভ।",
+      "directAnswer": "সঠিক উত্তর: ট্রাইকাসপিড ভালভ।",
       "coreConcept": "ডান অলিন্দ ও ডান নিলয়ের মুখে তিন পাল্লাবিশিষ্ট ট্রাইকাসপিড ভালভ রক্তকে একমুখী রাখে।",
       "distractorAnalysis": {
-        "opt_bio_6_64_b": "বাইকাসপিড ভালভ বাম অলিন্দ ও বাম নিলয়ের সংযোগস্থলে থাকে।",
-        "opt_bio_6_64_c": "অ্যাওর্টিক ভালভ মহাধমনীর মুখে থাকে।",
-        "opt_bio_6_64_d": "পালমোনারি ভালভ পালমোনারি ধমনীর মুখে থাকে।"
+        "opt_bio_6_64_b": "বাইকাসপিড ভালভ থাকে বাম অলিন্দ ও বাম নিলয়ের মাঝে।",
+        "opt_bio_6_64_c": "এটি থাকে বাম নিলয় থেকে মহাধমনি শুরু হওয়ার মুখে।",
+        "opt_bio_6_64_d": "এটি থাকে ডান নিলয় থেকে ফুসফুসীয় ধমনি শুরু হওয়ার মুখে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 149
+        "pageNumber": 146
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "কুমিল্লা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -194,11 +194,11 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_65",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "বাম অলিন্দ ও বাম নিলয়ের মধ্যবর্তী দ্বিপত্রক কপাটিকাকে কী নামেও ডাকা হয়?",
+    "stem": "বাম অলিন্দ ও বাম নিলয়ের মাঝের দুই পাল্লাবিশিষ্ট কপাটিকার অন্য নাম কী?",
     "options": [
       {
         "id": "opt_bio_6_65_a",
-        "text": "মাইট্রাল ভালভ (Mitral Valve)",
+        "text": "মাইট্রাল ভালভ",
         "isCorrect": true
       },
       {
@@ -208,31 +208,31 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       },
       {
         "id": "opt_bio_6_65_c",
-        "text": "ইউস্টেচিয়ান ভালভ",
+        "text": "অর্ধচন্দ্রাকার কপাটিকা",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_65_d",
-        "text": "থিবেসিয়ান ভালভ",
+        "text": "শিরার কপাটিকা",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: মাইট্রাল ভালভ।",
-      "coreConcept": "বাইকাসপিড ভালভের অপর প্রচলিত চিকিৎসাবিজ্ঞানীয় নাম মাইট্রাল ভালভ (Mitral valve)।",
+      "directAnswer": "সঠিক উত্তর: মাইট্রাল ভালভ।",
+      "coreConcept": "দুই পাল্লার বাইকাসপিড ভালভের অন্য নাম মাইট্রাল ভালভ।",
       "distractorAnalysis": {
         "opt_bio_6_65_b": "ট্রাইকাসপিড ভালভ তিন পাল্লাবিশিষ্ট এবং ডান পাশে থাকে।",
-        "opt_bio_6_65_c": "ইউস্টেচিয়ান ভালভ নিম্ন মহাশিরার মুখে থাকে।",
-        "opt_bio_6_65_d": "থিবেসিয়ান ভালভ করোনারি সাইনাসের মুখে থাকে।"
+        "opt_bio_6_65_c": "অর্ধচন্দ্রাকার কপাটিকা থাকে মহাধমনি ও ফুসফুসীয় ধমনির মুখে।",
+        "opt_bio_6_65_d": "শিরার কপাটিকা শিরার ভেতরে থাকে, হৃৎপিণ্ডে নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 149
+        "pageNumber": 146
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "যশোর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -241,45 +241,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_66",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "হৃদপিণ্ডের নিজস্ব ছন্দময় স্পন্দন তৈরির প্রাকৃতিক পেসমেকার কোনটি?",
+    "stem": "হৃৎপিণ্ডের সংকোচনকে কী বলে?",
     "options": [
       {
         "id": "opt_bio_6_66_a",
-        "text": "SA Node (সাইনো-অ্যাট্রিয়াল নোড)",
+        "text": "সিস্টোল",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_66_b",
-        "text": "AV Node (অ্যাট্রিও-ভেন্ট্রিকুলার নোড)",
+        "text": "ডায়াস্টোল",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_66_c",
-        "text": "বান্ডল অব হিস",
+        "text": "নাড়িস্পন্দন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_66_d",
-        "text": "পুরকিঞ্জে তন্তু",
+        "text": "পেরিস্টালসিস",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: SA Node।",
-      "coreConcept": "ডান অলিন্দের প্রাচীরে অবস্থিত SA Node স্বতঃস্ফূর্তভাবে প্রতি মিনিটে ৭০-৮০ বার বৈদ্যুতিক উদ্দীপনা সৃষ্টি করে।",
+      "directAnswer": "সঠিক উত্তর: সিস্টোল।",
+      "coreConcept": "সংকোচন সিস্টোল, প্রসারণ ডায়াস্টোল। একবার সিস্টোল-ডায়াস্টোল মিলে একটি হৃৎস্পন্দন। সিস্টোল = সংকোচন, দুটিই স দিয়ে শুরু।",
       "distractorAnalysis": {
-        "opt_bio_6_66_b": "AV Node সংকেত গ্রহণ করে নিলয়ে প্রেরণে সামান্য বিলম্ব ঘটায়।",
-        "opt_bio_6_66_c": "বান্ডল অব হিস আন্তঃনিলয় পর্দায় সংকেত পরিবহন করে।",
-        "opt_bio_6_66_d": "পুরকিঞ্জে তন্তু নিলয় প্রাচীরে উদ্দীপনা ছড়িয়ে দেয়।"
+        "opt_bio_6_66_b": "ডায়াস্টোল হলো হৃৎপিণ্ডের প্রসারণ।",
+        "opt_bio_6_66_c": "নাড়িস্পন্দন হলো ধমনির স্ফীতি ও সংকোচন।",
+        "opt_bio_6_66_d": "পেরিস্টালসিস পৌষ্টিকনালির পেশির ক্রমিক সংকোচন-প্রসারণ।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 151
+        "pageNumber": 146
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "বরিশাল বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -288,45 +288,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_67",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "মানুষের একবার পূর্ণ কার্ডিয়াক চক্র (Cardiac Cycle) সম্পন্ন হতে মোট কত সময় লাগে?",
+    "stem": "অন্যান্য ধমনি থেকে ফুসফুসীয় ধমনি কোন দিক দিয়ে ব্যতিক্রম?",
     "options": [
       {
         "id": "opt_bio_6_67_a",
-        "text": "০.৮ সেকেন্ড",
+        "text": "উচ্চমাত্রায় কার্বন ডাই-অক্সাইডযুক্ত রক্ত বহন করে",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_67_b",
-        "text": "০.৩ সেকেন্ড",
+        "text": "দেহের অঙ্গ থেকে হৃৎপিণ্ডে রক্ত ফিরিয়ে আনে",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_67_c",
-        "text": "০.১ সেকেন্ড",
+        "text": "হৃৎপিণ্ডের বাম অলিন্দ থেকে উৎপন্ন হয়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_67_d",
-        "text": "১.৫ সেকেন্ড",
+        "text": "প্রাচীরে একটিমাত্র কোষস্তর থাকে",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ০.৮ সেকেন্ড।",
-      "coreConcept": "মিনিটে গড়ে ৭৫ বার স্পন্দনের ভিত্তিতে একটি চক্র শেষ হতে ৬০/৭৫ = ০.৮ সেকেন্ড সময় প্রয়োজন হয়।",
+      "directAnswer": "সঠিক উত্তর: উচ্চমাত্রায় কার্বন ডাই-অক্সাইডযুক্ত রক্ত বহন করে।",
+      "coreConcept": "ধমনি সাধারণত অক্সিজেনসমৃদ্ধ রক্ত বহন করে। ফুসফুসীয় ধমনি ডান নিলয় থেকে কার্বন ডাই-অক্সাইডযুক্ত রক্ত ফুসফুসে নেয়। ধমনি চেনা যায় রক্তের দিক দেখে (হৃৎপিণ্ড থেকে বাইরে), রং দেখে নয়।",
       "distractorAnalysis": {
-        "opt_bio_6_67_b": "০.৩ সেকেন্ড হলো কেবল নিলয়ের সিস্টোলের সময়কাল।",
-        "opt_bio_6_67_c": "০.১ সেকেন্ড হলো অলিন্দের সিস্টোলের সময়কাল।",
-        "opt_bio_6_67_d": "১.৫ সেকেন্ড অস্বাভাবিক ধীরগতির স্পন্দন নির্দেশ করে।"
+        "opt_bio_6_67_b": "সব ধমনির মতো ফুসফুসীয় ধমনিও হৃৎপিণ্ড থেকে রক্ত বাইরে নেয়।",
+        "opt_bio_6_67_c": "এটি ডান নিলয় থেকে উৎপন্ন হয়।",
+        "opt_bio_6_67_d": "অতি পাতলা প্রাচীর কৈশিক জালিকার বৈশিষ্ট্য।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 151
+        "pageNumber": 147
       }
     },
     "difficulty": "HARD",
-    "boardSource": "দিনাজপুর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -335,45 +335,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_68",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "কার্ডিয়াক চক্রে নিলয়ের সিস্টোল (সংকোচন) এবং ডায়াস্টোল (প্রসারণ)-এর সময়কাল যথাক্রমে কত?",
+    "stem": "অলিন্দ দুটি সংকুচিত হলে কী ঘটে?",
     "options": [
       {
         "id": "opt_bio_6_68_a",
-        "text": "০.৩ সেকেন্ড এবং ০.৫ সেকেন্ড",
+        "text": "ট্রাইকাসপিড ও বাইকাসপিড ভালভ খুলে যায়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_68_b",
-        "text": "০.১ সেকেন্ড এবং ০.৭ সেকেন্ড",
+        "text": "দুই অর্ধচন্দ্রাকার কপাটিকা খুলে যায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_68_c",
-        "text": "০.৪ সেকেন্ড এবং ০.৪ সেকেন্ড",
+        "text": "মহাধমনিতে রক্ত প্রবেশ করে",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_68_d",
-        "text": "০.২ সেকেন্ড এবং ০.৬ সেকেন্ড",
+        "text": "নিলয় দুটিও একসাথে সংকুচিত হয়",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ০.৩ সেকেন্ড এবং ০.৫ সেকেন্ড।",
-      "coreConcept": "নিলয়ের সংকোচন স্থায়ী হয় ০.৩ সেকেন্ড এবং প্রসারণ বা বিশ্রামকাল স্থায়ী হয় ০.৫ সেকেন্ড।",
+      "directAnswer": "সঠিক উত্তর: ট্রাইকাসপিড ও বাইকাসপিড ভালভ খুলে যায়।",
+      "coreConcept": "অলিন্দের সিস্টোলের সময় নিলয় প্রসারিত থাকে। তখন দুই অলিন্দ-নিলয় ভালভ খুলে রক্ত নিলয়ে নামে।",
       "distractorAnalysis": {
-        "opt_bio_6_68_b": "০.১ ও ০.৭ সেকেন্ড হলো যথাক্রমে অলিন্দের সিস্টোল ও ডায়াস্টোল।",
-        "opt_bio_6_68_c": "০.৪ ও ০.৪ সমানুপাতিক বিভাজন সঠিক নয়।",
-        "opt_bio_6_68_d": "০.২ ও ০.৬ সেকেন্ড সঠিক অনুপাত নয়।"
+        "opt_bio_6_68_b": "অর্ধচন্দ্রাকার কপাটিকা খোলে নিলয় সংকুচিত হলে।",
+        "opt_bio_6_68_c": "মহাধমনিতে রক্ত যায় বাম নিলয়ের সংকোচনে।",
+        "opt_bio_6_68_d": "অলিন্দ সংকুচিত হলে নিলয় প্রসারিত থাকে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 151
+        "pageNumber": 146
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সিলেট বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -382,45 +382,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_69",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "হৃদস্পন্দনের সময় বাইকাসপিড ও ট্রাইকাসপিড কপাটিকা একসাথে সজোরে বন্ধ হলে কোন শব্দের সৃষ্টি হয়?",
+    "stem": "কোন বৈশিষ্ট্যটি শিরায় আছে কিন্তু ধমনিতে নেই?",
     "options": [
       {
         "id": "opt_bio_6_69_a",
-        "text": "প্রথম শব্দ 'LUB' (লাব)",
+        "text": "নালিপথে কপাটিকা",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_69_b",
-        "text": "দ্বিতীয় শব্দ 'DUB' (ডাব)",
+        "text": "তিন স্তরের প্রাচীর",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_69_c",
-        "text": "হিসিং শব্দ",
+        "text": "পুরু ও স্থিতিস্থাপক প্রাচীর",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_69_d",
-        "text": "মারমার শব্দ",
+        "text": "নাড়িস্পন্দন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: প্রথম শব্দ 'LUB'।",
-      "coreConcept": "নিলয়ের সিস্টোলের শুরুতে রক্তের পশ্চাৎচাপে অলিন্দ-নিলয় কপাটিকা বন্ধ হয়ে গম্ভীর 'লাব' (LUB) ধ্বনি উৎপন্ন হয়।",
+      "directAnswer": "সঠিক উত্তর: নালিপথে কপাটিকা।",
+      "coreConcept": "শিরায় রক্তের চাপ কম, তাই কপাটিকা রক্তকে উল্টো দিকে ফিরতে দেয় না। ধমনিতে কপাটিকা থাকে না।",
       "distractorAnalysis": {
-        "opt_bio_6_69_b": "'DUB' শব্দ নিলয়ের ডায়াস্টোলে সেমিলুনার কপাটিকা বন্ধের ফলে সৃষ্টি হয়।",
-        "opt_bio_6_69_c": "হিসিং শব্দ স্বাভাবিক নয়।",
-        "opt_bio_6_69_d": "মারমার ত্রুটিপূর্ণ কপাটিকার অস্বাভাবিক শব্দ।"
+        "opt_bio_6_69_b": "ধমনি ও শিরা দুটিরই প্রাচীর তিন স্তরবিশিষ্ট।",
+        "opt_bio_6_69_c": "পুরু ও স্থিতিস্থাপক প্রাচীর ধমনির বৈশিষ্ট্য।",
+        "opt_bio_6_69_d": "নাড়িস্পন্দন ধমনিতে অনুভব করা যায়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 151
+        "pageNumber": 148
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "ময়মনসিংহ বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -429,7 +429,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_70",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "সুস্থ প্রাপ্তবয়স্ক মানুষের আদর্শ রক্তচাপ (Blood Pressure) কত ধরা হয়?",
+    "stem": "পরিণত বয়সে একজন মানুষের আদর্শ রক্তচাপ সাধারণত কোন মানের কাছাকাছি?",
     "options": [
       {
         "id": "opt_bio_6_70_a",
@@ -438,7 +438,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       },
       {
         "id": "opt_bio_6_70_b",
-        "text": "১০০/৬০ mmHg",
+        "text": "৮০/১২০ mmHg",
         "isCorrect": false
       },
       {
@@ -453,21 +453,21 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: ১২০/৮০ mmHg।",
-      "coreConcept": "সিস্টোলিক চাপ প্রায় ১২০ পারদ মিলিমিটার এবং ডায়াস্টোলিক চাপ প্রায় ৮০ পারদ মিলিমিটার আদর্শ মান।",
+      "directAnswer": "সঠিক উত্তর: ১২০/৮০ mmHg।",
+      "coreConcept": "আদর্শ রক্তচাপ ১২০/৮০ মিলিমিটার পারদের কাছাকাছি। প্রথমটি সিস্টোলিক, দ্বিতীয়টি ডায়াস্টোলিক।",
       "distractorAnalysis": {
-        "opt_bio_6_70_b": "১০০/৬০ mmHg নিম্ন রক্তচাপ বা হাইপোটেনশন নির্দেশ করে।",
-        "opt_bio_6_70_c": "১৪০/১০০ mmHg উচ্চ রক্তচাপের লক্ষণ।",
-        "opt_bio_6_70_d": "১৬০/১২০ mmHg বিপজ্জনক পর্যায়ের উচ্চ রক্তচাপ।"
+        "opt_bio_6_70_b": "উচ্চ মান (সিস্টোলিক) আগে লেখা হয়; এখানে ক্রম উল্টো।",
+        "opt_bio_6_70_c": "১৪০/১০০ mmHg উচ্চ রক্তচাপের মধ্যে পড়ে।",
+        "opt_bio_6_70_d": "১৬০/১২০ mmHg অনেক বেশি উচ্চ রক্তচাপ।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 152
+        "pageNumber": 150
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -480,7 +480,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "options": [
       {
         "id": "opt_bio_6_71_a",
-        "text": "স্ফিগমোম্যানোমিটার (Sphygmomanometer)",
+        "text": "স্ফিগমোম্যানোমিটার",
         "isCorrect": true
       },
       {
@@ -500,7 +500,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: স্ফিগমোম্যানোমিটার।",
+      "directAnswer": "সঠিক উত্তর: স্ফিগমোম্যানোমিটার।",
       "coreConcept": "স্ফিগমোম্যানোমিটার যন্ত্রের মাধ্যমে ধমনীর সিস্টোলিক ও ডায়াস্টোলিক রক্তচাপ সঠিকভাবে মাপা হয়।",
       "distractorAnalysis": {
         "opt_bio_6_71_b": "স্টেথোস্কোপ দিয়ে হৃদস্পন্দনের শব্দ শোনা হয়।",
@@ -510,11 +510,11 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 152
+        "pageNumber": 151
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "রাজশাহী বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -523,45 +523,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_72",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "MCQ",
-    "stem": "হৃদপিণ্ডের প্রাচীরে রক্ত ও পুষ্টি সরবরাহকারী ধমনীটির নাম কী?",
+    "stem": "কোন ধমনির গাত্রে চর্বি জমলে হৃৎপেশি পর্যাপ্ত অক্সিজেন ও খাদ্যসার পায় না?",
     "options": [
       {
         "id": "opt_bio_6_72_a",
-        "text": "করোনারি ধমনী (Coronary artery)",
+        "text": "করোনারি ধমনি",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_72_b",
-        "text": "ক্যারোটিড ধমনী",
+        "text": "ফুসফুসীয় ধমনি",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_72_c",
-        "text": "পালমোনারি ধমনী",
+        "text": "বৃক্কীয় ধমনি",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_72_d",
-        "text": "রেনাল ধমনী",
+        "text": "হাতের কবজির ধমনি",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: করোনারি ধমনী।",
-      "coreConcept": "অ্যাওর্টার গোড়া থেকে সৃষ্ট করোনারি ধমনী সরাসরি হৃদপেশির কোষে অক্সিজেন ও পুষ্টি পৌঁছে দেয়।",
+      "directAnswer": "সঠিক উত্তর: করোনারি ধমনি।",
+      "coreConcept": "করোনারি ধমনি হৃৎপিণ্ডের নিজস্ব পেশিতে রক্ত পৌঁছায়। এতে চর্বি জমলে রক্তপ্রবাহ কমে এবং বুকে ব্যথা (অ্যানজিনা) হয়।",
       "distractorAnalysis": {
-        "opt_bio_6_72_b": "ক্যারোটিড ধমনী মাথায় ও মস্তিষ্কে রক্ত সরবরাহ করে।",
-        "opt_bio_6_72_c": "পালমোনারি ধমনী ফুসফুসে রক্ত নিয়ে যায়।",
-        "opt_bio_6_72_d": "রেনাল ধমনী বৃক্কে বা কিডনিতে রক্ত নিয়ে যায়।"
+        "opt_bio_6_72_b": "ফুসফুসীয় ধমনি ফুসফুসে রক্ত নেয়।",
+        "opt_bio_6_72_c": "বৃক্কীয় ধমনি বৃক্কে রক্ত নেয়।",
+        "opt_bio_6_72_d": "কবজির ধমনিতে নাড়িস্পন্দন দেখা হয়; এটি হাতে রক্ত নেয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 149
+        "pageNumber": 153
       }
     },
     "difficulty": "EASY",
-    "boardSource": "চট্টগ্রাম বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -570,45 +570,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_73",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "করোনারি ধমনীর অভ্যন্তরীণ গহ্বরে চর্বি বা কোলেস্টেরল জমে শক্ত প্লাক তৈরি হওয়াকে কী বলে?",
+    "stem": "HDL-কে ভালো কোলেস্টেরল বলা হয় কেন?",
     "options": [
       {
         "id": "opt_bio_6_73_a",
-        "text": "অ্যাথেরোস্ক্লেরোসিস (Atherosclerosis)",
+        "text": "হৃদরোগের ঝুঁকি কমায়",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_73_b",
-        "text": "লিউকেমিয়া",
+        "text": "রক্তচাপ বাড়িয়ে দেয়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_73_c",
-        "text": "অ্যানিমিয়া",
+        "text": "ধমনিগাত্রে চর্বি জমায়",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_73_d",
-        "text": "থ্যালাসেমিয়া",
+        "text": "রক্তে লোহিত কোষ কমায়",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: অ্যাথেরোস্ক্লেরোসিস।",
-      "coreConcept": "ধমনীর প্রাচীরে চর্বি, কোলেস্টেরল ও ক্যালসিয়াম জমে রক্ত চলাচলের পথ সংকুচিত হওয়া হলো অ্যাথেরোস্ক্লেরোসিস।",
+      "directAnswer": "সঠিক উত্তর: হৃদরোগের ঝুঁকি কমায়।",
+      "coreConcept": "HDL হৃদরোগের ঝুঁকি কমায় বলে ভালো কোলেস্টেরল, LDL ঝুঁকি বাড়ায় বলে খারাপ কোলেস্টেরল। H = Healthy, L = Lousy (খারাপ)।",
       "distractorAnalysis": {
-        "opt_bio_6_73_b": "লিউকেমিয়া হলো শ্বেত রক্তকণিকার ক্যান্সার।",
-        "opt_bio_6_73_c": "অ্যানিমিয়া হলো লোহিত রক্তকণিকা বা হিমোগ্লোবিনের স্বল্পতা।",
-        "opt_bio_6_73_d": "থ্যালাসেমিয়া বংশগত হিমোগ্লোবিন ত্রুটি।"
+        "opt_bio_6_73_b": "রক্তচাপ বাড়ানো উপকারী কাজ নয়, HDL তা করেও না।",
+        "opt_bio_6_73_c": "ধমনিতে চর্বি জমার সাথে LDL-এর আধিক্য সম্পর্কিত।",
+        "opt_bio_6_73_d": "লোহিত রক্তকোষ কমা রক্তশূন্যতার লক্ষণ, HDL-এর কাজ নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 155
+        "pageNumber": 153
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -617,45 +617,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_74",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "হৃদপেশিতে রক্তস্বল্পতার কারণে সৃষ্ট তীব্র বুকে ব্যথা যা বাম বাহুতে ছড়িয়ে পড়ে তাকে কী বলে?",
+    "stem": "করোনারি ধমনিতে রক্ত চলাচল কমে গিয়ে বুকে যে ব্যথা অনুভূত হয়, তাকে কী বলে?",
     "options": [
       {
         "id": "opt_bio_6_74_a",
-        "text": "অ্যানজাইনা (Angina Pectoris)",
+        "text": "অ্যানজিনা (Angina)",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_74_b",
-        "text": "গ্যাস্ট্রাইটিস",
+        "text": "লিউকেমিয়া (Leukemia)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_74_c",
-        "text": "নিউমোনিয়া",
+        "text": "বাতজ্বর (Rheumatic fever)",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_74_d",
-        "text": "ব্রঙ্কাইটিস",
+        "text": "অজীর্ণতা (Dyspepsia)",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: অ্যানজাইনা।",
-      "coreConcept": "অ্যানজাইনা হলো মায়োকার্ডিয়ামে অক্সিজেন ঘাটতিজনিত ব্যথা, যা হার্ট অ্যাটাকের অন্যতম প্রধান সতর্কবার্তা।",
+      "directAnswer": "সঠিক উত্তর: অ্যানজিনা (Angina)।",
+      "coreConcept": "চর্বি জমে করোনারি ধমনি সরু হলে হৃৎপেশি কম অক্সিজেন পায় এবং বুকে ব্যথা হয়। এটি হার্ট অ্যাটাকের আগাম সংকেত হতে পারে।",
       "distractorAnalysis": {
-        "opt_bio_6_74_b": "গ্যাস্ট্রাইটিস পাকস্থলীর শ্লৈষ্মিক ঝিল্লির প্রদাহ।",
-        "opt_bio_6_74_c": "নিউমোনিয়া ফুসফুসের ব্যাকটেরিয়াল সংক্রমণ।",
-        "opt_bio_6_74_d": "ব্রঙ্কাইটিস শ্বাসনালীর শাখা ব্রঙ্কাসের প্রদাহ।"
+        "opt_bio_6_74_b": "লিউকেমিয়া অস্থিমজ্জার ক্যানসার।",
+        "opt_bio_6_74_c": "বাতজ্বর Streptococcus অণুজীবের সংক্রমণের ফলে হয়।",
+        "opt_bio_6_74_d": "অজীর্ণতায় ব্যথা হয় পেটের উপরের দিকে, খাদ্যনালির সমস্যায়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 156
+        "pageNumber": 153
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "কুমিল্লা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -664,11 +664,11 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_75",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "করোনারি ধমনীতে রক্ত জমাট বেঁধে সম্পূর্ণ রক্তপ্রবাহ বন্ধ হয়ে হৃৎপেশির মৃত্যু ঘটাকে কী বলে?",
+    "stem": "রক্ত জমাট বেঁধে হৃৎপিণ্ডের কোনো অংশে রক্তপ্রবাহ বন্ধ হয়ে হৃৎপেশি ক্ষতিগ্রস্ত হওয়াকে কী বলে?",
     "options": [
       {
         "id": "opt_bio_6_75_a",
-        "text": "হার্ট অ্যাটাক (Myocardial Infarction)",
+        "text": "হার্ট অ্যাটাক",
         "isCorrect": true
       },
       {
@@ -678,31 +678,31 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       },
       {
         "id": "opt_bio_6_75_c",
-        "text": "কার্ডিয়াক অ্যারেস্ট",
+        "text": "বাতজ্বর",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_75_d",
-        "text": "হার্ট মারমার",
+        "text": "লিউকেমিয়া",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: হার্ট অ্যাটাক।",
-      "coreConcept": "রক্তনালী ব্লকেজের কারণে হৃদপেশির অংশ রক্তহীন হয়ে বিনষ্ট হওয়াকে মায়োকার্ডিয়াল ইনফার্কশন বা হার্ট অ্যাটাক বলে।",
+      "directAnswer": "সঠিক উত্তর: হার্ট অ্যাটাক।",
+      "coreConcept": "করোনারি রক্তনালিতে রক্ত জমাট বাঁধলে হৃৎপেশি অক্সিজেন না পেয়ে ক্ষতিগ্রস্ত হয়। মায়োকার্ডিয়াল ইনফ্রাকশন ও করোনারি থ্রম্বসিস হার্ট অ্যাটাকেরই নাম।",
       "distractorAnalysis": {
-        "opt_bio_6_75_b": "স্ট্রোক মস্তিষ্কের রক্তনালীর ব্লকেজ বা রক্তক্ষরণজনিত রোগ।",
-        "opt_bio_6_75_c": "কার্ডিয়াক অ্যারেস্ট হলো হৃদপিণ্ডের আকস্মিক বৈদ্যুতিক পাম্প বন্ধ হওয়া।",
-        "opt_bio_6_75_d": "হার্ট মারমার কপাটিকার ছিদ্রজনিত ত্রুটির শব্দ।"
+        "opt_bio_6_75_b": "স্ট্রোকে মস্তিষ্কের রক্তপ্রবাহ বন্ধ হয় বা রক্তক্ষরণ ঘটে।",
+        "opt_bio_6_75_c": "বাতজ্বর অণুজীবের সংক্রমণজনিত; কপাটিকার ক্ষতি করতে পারে।",
+        "opt_bio_6_75_d": "লিউকেমিয়া রক্ত উৎপাদন-ব্যবস্থার রোগ।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 156
+        "pageNumber": 155
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "যশোর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -711,45 +711,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_76",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "করোনারি ধমনীর ব্লকেজ ও রক্তনালীর ভেতরের অবস্থা সরাসরি নির্ণয়ের আধুনিক পরীক্ষা কোনটি?",
+    "stem": "হার্ট অ্যাটাকের লক্ষণ দেখা দিলে অবহেলা না করে দ্রুত কোন পরীক্ষা করিয়ে ডাক্তারের পরামর্শ নিতে হয়?",
     "options": [
       {
         "id": "opt_bio_6_76_a",
-        "text": "করোনারি এনজিওগ্রাম (Coronary Angiogram)",
+        "text": "ইসিজি",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_76_b",
-        "text": "ইকোকার্ডিওগ্রাম",
+        "text": "এন্ডোস্কপি",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_76_c",
-        "text": "লিপিড প্রোফাইল",
+        "text": "রক্তের গ্রুপিং",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_76_d",
-        "text": "এন্ডোস্কোপি",
+        "text": "বিএমআই নির্ণয়",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: করোনারি এনজিওগ্রাম।",
-      "coreConcept": "ক্যাথেটার দিয়ে বিশেষ রঞ্জক পদার্থ পাঠিয়ে এক্স-রে এর মাধ্যমে ধমনীর ব্লকেজের শতকরা মাত্রা নিখুঁতভাবে দেখা যায়।",
+      "directAnswer": "সঠিক উত্তর: ইসিজি।",
+      "coreConcept": "বুকে প্রচণ্ড ব্যথা ও ঘাম হলে যত দ্রুত সম্ভব ইসিজি করাতে হয়। দেরি হলে হৃৎপেশির ক্ষতি বাড়ে।",
       "distractorAnalysis": {
-        "opt_bio_6_76_b": "ইকোকার্ডিওগ্রাম আল্ট্রাসাউন্ড দিয়ে হৃদপিণ্ডের প্রকোষ্ঠ ও কপাটিকা পরীক্ষা করে।",
-        "opt_bio_6_76_c": "লিপিড প্রোফাইল রক্তে চর্বির মাত্রা নির্দেশ করে।",
-        "opt_bio_6_76_d": "এন্ডোস্কোপি খাদ্যনালী ও পাকস্থলী পরীক্ষার পদ্ধতি।"
+        "opt_bio_6_76_b": "এন্ডোস্কপি দিয়ে পাকস্থলীর মতো অঙ্গের ভেতর দেখা হয়।",
+        "opt_bio_6_76_c": "রক্তের গ্রুপ জানা লাগে রক্ত সঞ্চালনে, হার্ট অ্যাটাক নির্ণয়ে নয়।",
+        "opt_bio_6_76_d": "বিএমআই দেহের ওজন-উচ্চতার সূচক।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 157
+        "pageNumber": 155
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "বরিশাল বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -758,45 +758,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_77",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "সংকুচিত করোনারি ধমনী বেলুন ও ধাতব জালি (Stent/রিং) দিয়ে চওড়া করার চিকিৎসাকে কী বলে?",
+    "stem": "বাতজ্বর কোন অণুজীবের সংক্রমণের সাথে সম্পর্কিত?",
     "options": [
       {
         "id": "opt_bio_6_77_a",
-        "text": "করোনারি এনজিওপ্লাস্টি (Coronary Angioplasty)",
+        "text": "Streptococcus",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_77_b",
-        "text": "ওপেন হার্ট সার্জারি",
+        "text": "Helicobacter pylori",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_77_c",
-        "text": "হৃদপিণ্ড প্রতিস্থাপন",
+        "text": "Entamoeba histolytica",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_77_d",
-        "text": "বায়োপসি",
+        "text": "রোটা ভাইরাস",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: করোনারি এনজিওপ্লাস্টি।",
-      "coreConcept": "এনজিওপ্লাস্টির মাধ্যমে বুক না কেটেই রক্তনালীর ব্লকেজ দূর করে স্টেন্ট বসিয়ে রক্ত চলাচল সচল করা হয়।",
+      "directAnswer": "সঠিক উত্তর: Streptococcus।",
+      "coreConcept": "স্ট্রেপটোকক্কাসের সংক্রমণে শ্বাসনালি বা টনসিলের প্রদাহের পর বাতজ্বর হতে পারে। শুরুতে শনাক্ত হলে পেনিসিলিন জাতীয় ওষুধে নিয়ন্ত্রণ করা যায়।",
       "distractorAnalysis": {
-        "opt_bio_6_77_b": "ওপেন হার্ট সার্জারিতে বক্ষপিঞ্জর উন্মুক্ত করে অস্ত্রোপচার করা হয়।",
-        "opt_bio_6_77_c": "হৃদপিণ্ড প্রতিস্থাপন হলো অন্য ব্যক্তির সম্পূর্ণ সুস্থ হৃদপিণ্ড সংস্থাপন।",
-        "opt_bio_6_77_d": "বায়োপসি টিস্যুর নমুনা পরীক্ষা।"
+        "opt_bio_6_77_b": "Helicobacter pylori পেপটিক আলসার ঘটায়।",
+        "opt_bio_6_77_c": "Entamoeba histolytica আমাশয় ঘটায়।",
+        "opt_bio_6_77_d": "রোটা ভাইরাস ডায়রিয়া ঘটায়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 157
+        "pageNumber": 156
       }
     },
     "difficulty": "HARD",
-    "boardSource": "দিনাজপুর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -805,45 +805,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_78",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "ব্লকেজ এড়িয়ে বিকল্প রক্তনালী সংযুক্ত করে হৃদপেশিতে রক্ত সরবরাহের শল্যচিকিৎসাকে কী বলে?",
+    "stem": "বাতজ্বরে হৃৎপিণ্ডের কোন অংশ অনেক সময় ক্ষতিগ্রস্ত হওয়ায় রক্ত পাম্প ঠিকমতো হয় না?",
     "options": [
       {
         "id": "opt_bio_6_78_a",
-        "text": "করোনারি বাইপাস সার্জারি (CABG)",
+        "text": "কপাটিকা",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_78_b",
-        "text": "এনজিওপ্লাস্টি",
+        "text": "ফুসফুসীয় শিরা",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_78_c",
-        "text": "পেসমেকার ইমপ্লান্ট",
+        "text": "নিম্ন মহাশিরা",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_78_d",
-        "text": "ডায়ালাইসিস",
+        "text": "মহাধমনি",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: করোনারি বাইপাস সার্জারি (CABG)।",
-      "coreConcept": "রোগীর পা বা বুক থেকে সুস্থ রক্তনালী এনে ব্লকেজের পাশ দিয়ে বিকল্প বাইপাস সংযোগ তৈরি করা হয়।",
+      "directAnswer": "সঠিক উত্তর: কপাটিকা।",
+      "coreConcept": "বাতজ্বরে হৃৎপেশি ও কপাটিকা (ভালভ) ক্ষতিগ্রস্ত হতে পারে। তখন দেহে রক্তপ্রবাহের পরিমাণ কমে যায়।",
       "distractorAnalysis": {
-        "opt_bio_6_78_b": "এনজিওপ্লাস্টিতে বিকল্প নালী লাগে না, কেবল বেলুন/রিং ব্যবহার করা হয়।",
-        "opt_bio_6_78_c": "পেসমেকার হৃদস্পন্দন ঠিক রাখার বৈদ্যুতিক যন্ত্র।",
-        "opt_bio_6_78_d": "ডায়ালাইসিস কিডনি বিকলের রক্ত পরিশোধন।"
+        "opt_bio_6_78_b": "ফুসফুসীয় শিরা ফুসফুস থেকে রক্ত আনে; বাতজ্বরের প্রধান ক্ষতির স্থান নয়।",
+        "opt_bio_6_78_c": "নিম্ন মহাশিরা দেহের নিচের অংশের রক্ত ফেরায়; বাতজ্বরের প্রধান ক্ষতি এখানে হয় না।",
+        "opt_bio_6_78_d": "মহাধমনি একটি রক্তনালি; বাতজ্বরে প্রধানত হৃৎপেশি ও কপাটিকা ক্ষতিগ্রস্ত হয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 158
+        "pageNumber": 156
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সিলেট বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -852,45 +852,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_79",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "অস্বাভাবিকভাবে ধীরগতির হৃদস্পন্দন স্বাভাবিক ছন্দে আনতে বুকের ত্বকের নিচে কী বসানো হয়?",
+    "stem": "পিত্তরসে কোন পদার্থের মাত্রা বেড়ে তলানি জমলে পিত্তথলির পাথর হতে পারে?",
     "options": [
       {
         "id": "opt_bio_6_79_a",
-        "text": "কৃত্রিম পেসমেকার (Artificial Pacemaker)",
+        "text": "কোলেস্টেরল",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_79_b",
-        "text": "কৃত্রিম কিডনি",
+        "text": "হিমোগ্লোবিন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_79_c",
-        "text": "ইনসুলিন পাম্প",
+        "text": "ইনসুলিন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_79_d",
-        "text": "অক্সিজেন কনসেনট্রেটর",
+        "text": "ফাইব্রিন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: কৃত্রিম পেসমেকার।",
-      "coreConcept": "লিথিয়াম ব্যাটারিচালিত ক্ষুদ্র কম্পিউটারাইজড পেসমেকার হৃদপিণ্ডে নিয়মিত বৈদ্যুতিক সংকেত পাঠিয়ে স্পন্দন স্বাভাবিক রাখে।",
+      "directAnswer": "সঠিক উত্তর: কোলেস্টেরল।",
+      "coreConcept": "পিত্তরসের বাড়তি কোলেস্টেরল তলানির মতো পিত্তথলিতে জমে শক্ত হয়ে পাথর হয়। পিত্ত, ফসফেট ও ক্যালসিয়াম জমেও পাথর হতে পারে।",
       "distractorAnalysis": {
-        "opt_bio_6_79_b": "কৃত্রিম কিডনি ডায়ালাইসিস মেশিনের অংশ।",
-        "opt_bio_6_79_c": "ইনসুলিন পাম্প ডায়াবেটিস নিয়ন্ত্রণে ব্যবহৃত হয়।",
-        "opt_bio_6_79_d": "অক্সিজেন কনসেনট্রেটর শ্বাসকষ্টে অক্সিজেন দেয়।"
+        "opt_bio_6_79_b": "হিমোগ্লোবিন থাকে লোহিত রক্তকোষে।",
+        "opt_bio_6_79_c": "ইনসুলিন অগ্ন্যাশয়ের হরমোন; রক্তে মেশে।",
+        "opt_bio_6_79_d": "ফাইব্রিন রক্ত জমাট বাঁধার সময় জালক তৈরি করে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 158
+        "pageNumber": 154
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "ময়মনসিংহ বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -899,45 +899,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_80",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "রক্তে কোন উপাদানের আধিক্য অ্যাথেরোস্ক্লেরোসিস ও হৃদরোগের ঝুঁকি বহুগুণ বাড়িয়ে দেয়?",
+    "stem": "রক্তে কোনটির মাত্রা বেশি হলে হৃদরোগের ঝুঁকি বাড়ে?",
     "options": [
       {
         "id": "opt_bio_6_80_a",
-        "text": "LDL (Low-Density Lipoprotein) ও কোলেস্টেরল",
+        "text": "LDL",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_80_b",
-        "text": "HDL (High-Density Lipoprotein)",
+        "text": "HDL",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_80_c",
-        "text": "ভিটামিন সি",
+        "text": "হিমোগ্লোবিন",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_80_d",
-        "text": "গ্লুকোজ",
+        "text": "অ্যালবুমিন",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: LDL ও কোলেস্টেরল।",
-      "coreConcept": "LDL হলো ক্ষতিকর কোলেস্টেরল যা ধমনীর প্রাচীরে চর্বির স্তর হিসেবে জমা হয়ে রক্তনালী সরু করে দেয়।",
+      "directAnswer": "সঠিক উত্তর: LDL।",
+      "coreConcept": "LDL-কে খারাপ কোলেস্টেরল বলা হয়, কারণ এটি হৃদরোগের ঝুঁকি বাড়ায়। আদর্শ মান প্রতি লিটারে ১.৮ মিলিমোলের কম।",
       "distractorAnalysis": {
-        "opt_bio_6_80_b": "HDL হলো উপকারী কোলেস্টেরল যা হৃদরোগ প্রতিরোধ করে।",
-        "opt_bio_6_80_c": "ভিটামিন সি অ্যান্টিঅক্সিডেন্ট হিসেবে রোগ প্রতিরোধ করে।",
-        "opt_bio_6_80_d": "গ্লুকোজ শক্তির উৎস, পরিমিত থাকলে ক্ষতি নেই।"
+        "opt_bio_6_80_b": "HDL হৃদরোগের ঝুঁকি কমায়।",
+        "opt_bio_6_80_c": "হিমোগ্লোবিন অক্সিজেন পরিবহন করে; এটি কম হলে রক্তশূন্যতা হয়।",
+        "opt_bio_6_80_d": "অ্যালবুমিন রক্তরসের স্বাভাবিক প্রোটিন।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 155
+        "pageNumber": 153
       }
     },
     "difficulty": "EASY",
-    "boardSource": "ঢাকা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -946,45 +946,45 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_81",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "উচ্চ রক্তচাপ বা হাইপারটেনশন নিয়ন্ত্রণের সবচেয়ে কার্যকর জীবনযাপন পদ্ধতি কোনটি?",
+    "stem": "উচ্চ রক্তচাপ এড়াতে কোন অভ্যাসটি সবচেয়ে সহায়ক?",
     "options": [
       {
         "id": "opt_bio_6_81_a",
-        "text": "কাঁচা লবণ বর্জন, চর্বিমুক্ত খাদ্য গ্রহণ ও নিয়মিত হাঁটা",
+        "text": "কাঁচা লবণ কম খাওয়া ও ব্যায়াম করা",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_81_b",
-        "text": "বেশি পরিমাণে লবণাক্ত ফাস্টফুড খাওয়া",
+        "text": "কাঁচা লবণ বেশি খাওয়া ও বিশ্রাম নেওয়া",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_81_c",
-        "text": "সারাদিন সম্পূর্ণ শুয়ে থাকা",
+        "text": "চর্বিজাতীয় খাবার বেশি খাওয়া",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_81_d",
-        "text": "ধূমপানের মাত্রা বাড়িয়ে দেওয়া",
+        "text": "শাকসবজি বাদ দিয়ে মাংস খাওয়া",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: কাঁচা লবণ বর্জন, চর্বিমুক্ত খাদ্য গ্রহণ ও নিয়মিত হাঁটা।",
-      "coreConcept": "লবণে থাকা সোডিয়াম রক্তনালীতে পানি টেনে রক্তচাপ বাড়ায়, তাই লবণ পরিহার ও ব্যায়াম সবচেয়ে উপকারী।",
+      "directAnswer": "সঠিক উত্তর: কাঁচা লবণ কম খাওয়া ও ব্যায়াম করা।",
+      "coreConcept": "ওজন নিয়ন্ত্রণ, ব্যায়াম, কম লবণ ও চর্বি, টাটকা ফল-সবজি এবং ধূমপান ত্যাগ উচ্চ রক্তচাপ ঠেকাতে সাহায্য করে।",
       "distractorAnalysis": {
-        "opt_bio_6_81_b": "ফাস্টফুডে প্রচুর চর্বি ও সোডিয়াম থাকায় রক্তচাপ বাড়ে।",
-        "opt_bio_6_81_c": "অলস জীবনে স্থূলতা বাড়ে ও হৃদরোগের ঝুঁকি বৃদ্ধি পায়।",
-        "opt_bio_6_81_d": "ধূমপানের নিকোটিন রক্তনালী সংকুচিত করে মারাত্মক ক্ষতি করে।"
+        "opt_bio_6_81_b": "অতিরিক্ত লবণ রক্তচাপ বাড়ায়; শুধু বিশ্রামে ওজনও বাড়তে পারে।",
+        "opt_bio_6_81_c": "চর্বিজাতীয় খাবার ওজন ও রক্তচাপের ঝুঁকি বাড়ায়।",
+        "opt_bio_6_81_d": "টাটকা ফল ও শাকসবজি খেতে বলা হয়, বাদ দিতে নয়।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 153
+        "pageNumber": 152
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "রাজশাহী বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -993,36 +993,36 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_82",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "অস্থিমজ্জায় অস্বাভাবিক হারে অপরিণত শ্বেত রক্তকণিকার অনিয়ন্ত্রিত বৃদ্ধিজনিত রোগ কোনটি?",
+    "stem": "অস্থিমজ্জা অত্যধিক হারে অস্বাভাবিক শ্বেত রক্তকোষ তৈরি করলে কোন রোগ হয়?",
     "options": [
       {
         "id": "opt_bio_6_82_a",
-        "text": "লিউকেমিয়া (Leukemia)",
+        "text": "লিউকেমিয়া",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_82_b",
-        "text": "থ্যালাসেমিয়া",
+        "text": "রক্তশূন্যতা",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_82_c",
-        "text": "অ্যানিমিয়া",
+        "text": "বাতজ্বর",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_82_d",
-        "text": "জন্ডিস",
+        "text": "অ্যানজিনা",
         "isCorrect": false
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: লিউকেমিয়া।",
-      "coreConcept": "রক্তের মারাত্মক ক্যান্সার লিউকেমিয়ায় শ্বেত রক্তকণিকার সংখ্যা ৫০,০০০ থেকে লক্ষাধিক ছাড়িয়ে যায়।",
+      "directAnswer": "সঠিক উত্তর: লিউকেমিয়া।",
+      "coreConcept": "লিউকেমিয়ায় ক্যানসারে আক্রান্ত প্রধান অঙ্গ অস্থিমজ্জা। বাড়তি শ্বেত রক্তকোষ রোগ প্রতিরোধে অক্ষম, আর লোহিত রক্তকোষ ও অণুচক্রিকার উৎপাদন কমে যায়।",
       "distractorAnalysis": {
-        "opt_bio_6_82_b": "থ্যালাসেমিয়া ত্রুটিপূর্ণ হিমোগ্লোবিন তৈরির বংশগত রোগ।",
-        "opt_bio_6_82_c": "অ্যানিমিয়া লোহিত কণিকা স্বল্পতার রোগ।",
-        "opt_bio_6_82_d": "জন্ডিস রক্তে বিলিরুবিনের মাত্রা বৃদ্ধি।"
+        "opt_bio_6_82_b": "রক্তশূন্যতায় হিমোগ্লোবিন কমে; লিউকেমিয়ায় এটি ফল হিসেবে দেখা দিতে পারে।",
+        "opt_bio_6_82_c": "বাতজ্বর অণুজীবের সংক্রমণজনিত।",
+        "opt_bio_6_82_d": "অ্যানজিনা হৃৎপেশিতে রক্ত কম পৌঁছানোর ব্যথা।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -1031,7 +1031,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     },
     "difficulty": "EASY",
-    "boardSource": "চট্টগ্রাম বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1040,7 +1040,7 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_83",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "তামাক ও সিগারেটের কোন ক্ষতিকর উপাদান রক্তচাপ বাড়ায় এবং রক্তনালী সংকুচিত করে?",
+    "stem": "সিগারেট ও জর্দার কোন উপাদানের বিষক্রিয়া হৃৎপেশির ক্ষতি করে?",
     "options": [
       {
         "id": "opt_bio_6_83_a",
@@ -1064,8 +1064,8 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: নিকোটিন।",
-      "coreConcept": "তামাকের নিকোটিন অ্যাড্রেনালিন হরমোন নিঃসরণ বাড়িয়ে হৃদস্পন্দন ও রক্তচাপ দ্রুত বৃদ্ধি করে।",
+      "directAnswer": "সঠিক উত্তর: নিকোটিন।",
+      "coreConcept": "তামাক ও জর্দার নিকোটিন অন্য অঙ্গের মতো হৃৎপেশিরও ক্ষতি করে। তাই হৃৎপিণ্ড সুস্থ রাখতে তামাক বর্জন জরুরি।",
       "distractorAnalysis": {
         "opt_bio_6_83_b": "ক্যাফেইন চা ও কফিতে থাকে।",
         "opt_bio_6_83_c": "অ্যাসপিরিন রক্ত পাতলা রাখার ওষুধ।",
@@ -1074,11 +1074,11 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 155
+        "pageNumber": 156
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "কুমিল্লা বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1087,21 +1087,21 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_84",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "MCQ",
-    "stem": "লৌহের (Iron) অভাবে রক্তে হিমোগ্লোবিন তৈরি ব্যাহত হয়ে সৃষ্ট রোগকে কী বলে?",
+    "stem": "রক্তে প্রয়োজনীয় পরিমাণ হিমোগ্লোবিন না থাকলে কোন সমস্যা দেখা দেয়?",
     "options": [
       {
         "id": "opt_bio_6_84_a",
-        "text": "অ্যানিমিয়া বা রক্তস্বল্পতা",
+        "text": "রক্তশূন্যতা",
         "isCorrect": true
       },
       {
         "id": "opt_bio_6_84_b",
-        "text": "হিমোফিলিয়া",
+        "text": "উচ্চ রক্তচাপ",
         "isCorrect": false
       },
       {
         "id": "opt_bio_6_84_c",
-        "text": "স্কার্ভি",
+        "text": "বাতজ্বর",
         "isCorrect": false
       },
       {
@@ -1111,21 +1111,21 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
       }
     ],
     "explanation": {
-      "directAnswer": "সঠিক উত্তর ক: অ্যানিমিয়া বা রক্তস্বল্পতা।",
-      "coreConcept": "হিমোগ্লোবিনের অন্যতম প্রধান কাঁচামাল হলো লোহা ($Fe^{2+}$); এর ঘাটতিতে আয়রন ডেফিসিয়েন্সি অ্যানিমিয়া হয়।",
+      "directAnswer": "সঠিক উত্তর: রক্তশূন্যতা।",
+      "coreConcept": "হিমোগ্লোবিন অক্সিজেন পরিবহন করে। এটি কমে গেলে কোষ কম অক্সিজেন পায়, একে রক্তস্বল্পতা বা রক্তশূন্যতা (anemia) বলে।",
       "distractorAnalysis": {
-        "opt_bio_6_84_b": "হিমোফিলিয়া বংশগত রক্ত জমাট না বাঁধার রোগ।",
-        "opt_bio_6_84_c": "স্কার্ভি ভিটামিন সি এর অভাবে মাড়ি দিয়ে রক্ত পড়ার রোগ।",
-        "opt_bio_6_84_d": "রিকেটস ভিটামিন ডি এর অভাবে হাড় নরম হওয়ার রোগ।"
+        "opt_bio_6_84_b": "উচ্চ রক্তচাপ হলো ধমনিগাত্রে স্বাভাবিকের চেয়ে বেশি চাপ।",
+        "opt_bio_6_84_c": "বাতজ্বর অণুজীবের সংক্রমণজনিত।",
+        "opt_bio_6_84_d": "রিকেটস হয় ভিটামিন D-এর অভাবে।"
       },
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 154
+        "pageNumber": 139
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "যশোর বোর্ড",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1134,37 +1134,37 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_85",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "CQ_CREATIVE",
-    "stem": "জীববিজ্ঞান ব্যবহারিক ক্লাসে শিক্ষক প্লাস্টিকের মানব হৃদপিণ্ডের একটি মডেল দেখিয়ে বললেন, “এই অঙ্গে ৪টি প্রকোষ্ঠ এবং ৪ ধরনের ভালভ রয়েছে যা রক্তের সংবহনকে সম্পূর্ণ একমুখী রাখে। বিশেষ করে বাম নিলয়ের মায়োকার্ডিয়াম ডান নিলয়ের চেয়ে তিন গুণ বেশি পুরু।”",
+    "stem": "ব্যবহারিক ক্লাসে শিক্ষক হৃৎপিণ্ডের একটি মডেল দেখিয়ে বললেন, “এই অঙ্গে চারটি প্রকোষ্ঠ আছে। কপাটিকাগুলোর কারণে রক্ত কেবল এক দিকে চলে। আর লক্ষ করো, বাম নিলয়ের প্রাচীর ডান নিলয়ের চেয়ে বেশি পুরু।”",
     "options": null,
     "explanation": {
-      "directAnswer": "হৃদপিণ্ডের চার প্রকোষ্ঠ ও কপাটিকাসমূহ সমন্বিতভাবে দ্বি-সংবহন বজায় রাখে।",
-      "coreConcept": "হৃদপিণ্ডের গঠন, প্রকোষ্ঠ, কপাটিকা ও মায়োকার্ডিয়াম।",
+      "directAnswer": "ট্রাইকাসপিড, বাইকাসপিড ও দুটি অর্ধচন্দ্রাকার কপাটিকা রক্তকে পেছনে ফিরতে দেয় না। ডান পাশ ফুসফুসে, বাম পাশ সারা দেহে রক্ত পাঠায়; পৃথক প্রকোষ্ঠ থাকায় রক্ত মেশে না।",
+      "coreConcept": "চার প্রকোষ্ঠ ও কপাটিকার কারণে রক্ত একমুখী চলে এবং দুই ধরনের রক্ত মেশে না।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 149
+        "pageNumber": 146
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক জ্ঞানমূলক উত্তর: পেরিকার্ডিয়াম কী?"
+        "criteria": "হৃৎপিণ্ডের আবরণী পর্দা লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: বাম নিলয়ের প্রাচীর ডান নিলয়ের চেয়ে অধিক পুরু কেন?"
+        "criteria": "বাম নিলয়ের সারা দেহে রক্ত পাঠানোয় ১; ডান নিলয়ের কেবল ফুসফুসে পাঠানোর তুলনায় ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে বর্ণিত কপাটিকাগুলো কীভাবে রক্ত প্রবাহকে একমুখী রাখে তা ছকসহ ব্যাখ্যা করো।"
+        "criteria": "অলিন্দ-নিলয় ভালভের কাজে ১; অর্ধচন্দ্রাকার কপাটিকার কাজে ১; সিস্টোল-ডায়াস্টোলে খোলা-বন্ধের সম্পর্কে ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: হৃদপিণ্ডের রক্ত সংবহনে ফুসফুসীয় ও দৈহিক সংবহন চক্রের ভূমিকা বিশ্লেষণ করো।"
+        "criteria": "ডান পাশ থেকে ফুসফুসের পথে ১; বাম পাশ থেকে দেহের পথে ১; রক্ত না মেশার সুবিধায় ১; গঠন ও কাজের সামঞ্জস্যের সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "সৃজনশীল মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1173,11 +1173,50 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_86",
     "topicId": "top_ssc_biology_ch6_6",
     "type": "CQ_CREATIVE",
-    "stem": "একজন চিকিৎসাবিজ্ঞানী গবেষণায় দেখালেন সুস্থ মানুষের হৃদপিণ্ড কোনো বাহ্যিক স্নায়ু উদ্দীপনা ছাড়াই প্রতি মিনিটে প্রায় ৭২ বার সংকুচিত ও প্রসারিত হয়। ডান অলিন্দের একটি বিশেষ নোডাল টিস্যু থেকে এই ছন্দময় বৈদ্যুতিক সংকেত শুরু হয়।",
+    "stem": "দৌড় প্রতিযোগিতার আগে অনিকের নাড়িস্পন্দন ছিল মিনিটে ৭২ বার। দৌড় শেষে তা বেড়ে ১৩০ হলো। শিক্ষক বললেন, “প্রতিবার হৃৎপিণ্ডের প্রকোষ্ঠগুলো পালা করে সংকুচিত ও প্রসারিত হয়, আর তারই ঢেউ কবজির ধমনিতে টের পাও।” কিছুক্ষণ বিশ্রামের পর স্পন্দন আবার স্বাভাবিক হলো।",
     "options": null,
     "explanation": {
-      "directAnswer": "SA Node হৃদপিণ্ডের প্রাকৃতিক পেসমেকার হিসেবে স্বতঃস্ফূর্ত কার্ডিয়াক চক্র নিয়ন্ত্রণ করে।",
-      "coreConcept": "SA Node, কার্ডিয়াক চক্রের ০.৮ সেকেন্ডের সময়কাল ও সিস্টোল-ডায়াস্টোল।",
+      "directAnswer": "অলিন্দ ও নিলয়ের পালাক্রমে সংকোচন-প্রসারণে রক্ত সঞ্চালিত হয়। দৌড়ে পেশির অক্সিজেন ও খাদ্যের চাহিদা বাড়ায় স্পন্দন বেড়েছে; এটি দেহের স্বাভাবিক সাড়া।",
+      "coreConcept": "হৃৎপিণ্ডের সিস্টোল-ডায়াস্টোল ও ধমনির নাড়িস্পন্দন একই ছন্দে চলে।",
+      "textbookCitation": {
+        "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
+        "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
+        "pageNumber": 146
+      }
+    },
+    "cqRubric": {
+      "ka": {
+        "mark": 1,
+        "criteria": "একবার সিস্টোল-ডায়াস্টোলকে একত্রে লিখলে ১"
+      },
+      "kha": {
+        "mark": 2,
+        "criteria": "ধমনির স্ফীতি ও সংকোচনের কথায় ১; হৃৎপিণ্ডের সংকোচনে রক্তের তরঙ্গের কথায় ১"
+      },
+      "ga": {
+        "mark": 3,
+        "criteria": "অলিন্দের ডায়াস্টোলে রক্ত প্রবেশে ১; অলিন্দের সিস্টোলে নিলয়ে রক্ত নামায় ১; নিলয়ের সিস্টোলে রক্ত বাইরে যাওয়ায় ১"
+      },
+      "gha": {
+        "mark": 4,
+        "criteria": "পেশির অক্সিজেন ও খাদ্যের চাহিদায় ১; কার্বন ডাই-অক্সাইড ও তাপ সরানোয় ১; স্বাভাবিক সীমা ৬০-১০০ এর সাথে তুলনায় ১; সাড়াটি স্বাভাবিক ও দরকারি, এ সিদ্ধান্তে ১"
+      }
+    },
+    "difficulty": "MEDIUM",
+    "boardSource": "মডেল প্রশ্ন",
+    "isVerified": true,
+    status: ContentStatus.PUBLISHED,
+    "version": 1
+  },
+  {
+    "id": "q_bio_6_87",
+    "topicId": "top_ssc_biology_ch6_6",
+    "type": "CQ_CREATIVE",
+    "stem": "জনাব করিম কিছুদিন ধরে মাথার পেছনে ব্যথা ও ঘাড়ব্যথায় ভুগছেন। ডাক্তার শান্ত পরিবেশে কয়েকবার মেপে দেখলেন, তাঁর রক্তচাপ প্রতিবারই ১৬০/১০০ mmHg-এর কাছাকাছি। তিনি জানলেন, করিম সাহেব ধূমপান করেন, কাঁচা লবণ খান এবং হাঁটাচলা কম করেন।",
+    "options": null,
+    "explanation": {
+      "directAnswer": "১৬০/১০০ mmHg উচ্চ রক্তচাপ, কারণ দুটি মানই সীমার বেশি এবং বারবার পাওয়া গেছে। লবণ, চর্বি ও ধূমপান কমানো, ব্যায়াম এবং ডাক্তারের দেওয়া ওষুধে এটি নিয়ন্ত্রণ করা যায়।",
+      "coreConcept": "রক্তচাপ সব সময় ১৪০/৯০ mmHg-এর বেশি থাকলে তাকে উচ্চ রক্তচাপ বলে।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
@@ -1187,62 +1226,23 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক জ্ঞানমূলক উত্তর: পেসমেকার কী?"
+        "criteria": "রক্তচাপ মাপার যন্ত্র লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: কার্ডিয়াক চক্রের সময়কাল ০.৮ সেকেন্ড বলতে কী বোঝায়?"
+        "criteria": "সংকোচনে সর্বাধিক চাপ সিস্টোলিকে ১; প্রসারণে সর্বনিম্ন চাপ ডায়াস্টোলিকে ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকের তথ্যানুযায়ী অলিন্দ ও নিলয়ের সিস্টোল ও ডায়াস্টোলের সময়কাল ব্যাখ্যা করো।"
+        "criteria": "আদর্শ মানের সাথে তুলনায় ১; ১৪০/৯০ সীমার বেশি ও বারবার পাওয়ায় ১; ঝুঁকির কারণ শনাক্ত করলে ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: হৃদপিণ্ডের প্রাকৃতিক পেসমেকার অকেজো হলে মানবদেহে কী প্রতিক্রিয়া ঘটবে বিশ্লেষণ করো।"
+        "criteria": "লবণ ও চর্বি কমানোয় ১; ধূমপান ত্যাগে ১; ব্যায়াম ও ওজন নিয়ন্ত্রণে ১; ওষুধ ও নিয়মিত মাপার প্রয়োজনসহ সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
-    "isVerified": true,
-    status: ContentStatus.PUBLISHED,
-    "version": 1
-  },
-  {
-    "id": "q_bio_6_87",
-    "topicId": "top_ssc_biology_ch6_6",
-    "type": "CQ_CREATIVE",
-    "stem": "জনাব করিমের হঠাৎ মাথা ঘোরা ও ঘাড় ব্যথার কারণে ডাক্তার স্ফিগমোম্যানোমিটার দিয়ে মেপে দেখলেন তার রক্তচাপ ১৬০/১০০ mmHg। ডাক্তার বললেন, “আপনার স্বাভাবিক মাত্রার চেয়ে রক্তচাপ অনেক বেশি, এটি হৃদযন্ত্র ও মস্তিষ্কের জন্য অত্যন্ত ঝুঁকিপূর্ণ।”",
-    "options": null,
-    "explanation": {
-      "directAnswer": "ধারাবাহিক উচ্চ রক্তচাপ (হাইপারটেনশন) হৃদরোগ ও স্ট্রোকের ঝুঁকি মারাত্মক বাড়িয়ে দেয়।",
-      "coreConcept": "সিস্টোলিক ও ডায়াস্টোলিক রক্তচাপ, আদর্শ মান ও হাইপারটেনশন।",
-      "textbookCitation": {
-        "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 152
-      }
-    },
-    "cqRubric": {
-      "ka": {
-        "mark": 1,
-        "criteria": "সঠিক জ্ঞানমূলক উত্তর: স্ফিগমোম্যানোমিটার কী?"
-      },
-      "kha": {
-        "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: সিস্টোলিক ও ডায়াস্টোলিক চাপের মধ্যে পার্থক্য কী?"
-      },
-      "ga": {
-        "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে জনাব করিমের রক্তচাপ কেন বিপজ্জনক পর্যায়ে রয়েছে তা ব্যাখ্যা করো।"
-      },
-      "gha": {
-        "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: উক্ত রোগীকে স্বাভাবিক ও সুস্থ জীবনে ফিরিয়ে আনতে প্রয়োজনীয় জীবনযাপন ও খাদ্যাভ্যাস মূল্যায়ন করো।"
-      }
-    },
-    "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1251,11 +1251,50 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_88",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "CQ_CREATIVE",
-    "stem": "পঞ্চাশোর্ধ্ব রফিক সাহেব সিড়ি বেয়ে ওঠার সময় বুকে তীব্র চাপ ও ব্যথা অনুভব করলেন যা তার বাম হাত ও চোয়ালে ছড়িয়ে পড়ল। কিছুক্ষণ বিশ্রাম নেওয়ার পর ব্যথা কিছুটা কমে গেল। ডাক্তার বললেন, “এটি করোনারি ধমনীতে চর্বি জমার কারণে হৃদপেশিতে রক্তস্বল্পতার লক্ষণ।”",
+    "stem": "পঞ্চাশোর্ধ্ব রফিক সাহেব সিঁড়ি বেয়ে ওঠার সময় বুকে চাপ ও ব্যথা অনুভব করেন, বিশ্রাম নিলে তা কমে যায়। রক্ত পরীক্ষায় তাঁর LDL প্রতি লিটারে ৩.৫ মিলিমোল এবং HDL ০.৮ মিলিমোল পাওয়া গেল। ডাক্তার বললেন, “এখনই সতর্ক না হলে বড় বিপদ হতে পারে।”",
     "options": null,
     "explanation": {
-      "directAnswer": "করোনারি ধমনীতে চর্বি জমে অ্যাথেরোস্ক্লেরোসিস ও অ্যানজাইনা সৃষ্টি হয়।",
-      "coreConcept": "অ্যাথেরোস্ক্লেরোসিস, অ্যানজাইনা ও হার্ট অ্যাটাকের পূর্বলক্ষণ।",
+      "directAnswer": "রফিক সাহেবের LDL বেশি ও HDL কম, তাই করোনারি ধমনিতে চর্বি জমে অ্যানজিনা হয়েছে। সতর্ক না হলে রক্ত জমাট বেঁধে হার্ট অ্যাটাক হতে পারে, তাই ডাক্তারের কথা যৌক্তিক।",
+      "coreConcept": "করোনারি ধমনিতে চর্বি জমলে হৃৎপেশি কম রক্ত পায়; এতে অ্যানজিনা ও পরে হার্ট অ্যাটাক হতে পারে।",
+      "textbookCitation": {
+        "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
+        "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
+        "pageNumber": 153
+      }
+    },
+    "cqRubric": {
+      "ka": {
+        "mark": 1,
+        "criteria": "রক্ত চলাচল কমায় বুকের ব্যথা লিখলে ১"
+      },
+      "kha": {
+        "mark": 2,
+        "criteria": "LDL ঝুঁকি বাড়ায় ও HDL ঝুঁকি কমায় লিখলে ১; ধমনিতে চর্বি জমা বা আদর্শ মানের উল্লেখে ১"
+      },
+      "ga": {
+        "mark": 3,
+        "criteria": "আদর্শ মানের সাথে LDL ও HDL তুলনায় ১; করোনারি ধমনি সরু হওয়ায় ১; পরিশ্রমে ব্যথা ও বিশ্রামে কমার কারণে ১"
+      },
+      "gha": {
+        "mark": 4,
+        "criteria": "হার্ট অ্যাটাকের আশঙ্কায় ১; লক্ষণ ও দ্রুত ইসিজির কথায় ১; জীবনযাপন বদলের উপায়ে ১; ডাক্তারের মন্তব্যের যথার্থতার সিদ্ধান্তে ১"
+      }
+    },
+    "difficulty": "MEDIUM",
+    "boardSource": "মডেল প্রশ্ন",
+    "isVerified": true,
+    status: ContentStatus.PUBLISHED,
+    "version": 1
+  },
+  {
+    "id": "q_bio_6_89",
+    "topicId": "top_ssc_biology_ch6_7",
+    "type": "CQ_CREATIVE",
+    "stem": "সাত বছরের মুনের প্রায়ই টনসিলের প্রদাহ হতো, কিন্তু ঠিকমতো চিকিৎসা করানো হয়নি। এখন তার অস্থিসন্ধিতে ব্যথা ও ফোলা, ত্বকে লালচে ভাব এবং ক্লান্তি দেখা যাচ্ছে। ডাক্তার পরীক্ষা করে পেনিসিলিন জাতীয় ওষুধ দিলেন এবং বললেন, ওষুধ নিয়মিত না খেলে হৃৎপিণ্ডের স্থায়ী ক্ষতি হতে পারে।",
+    "options": null,
+    "explanation": {
+      "directAnswer": "মুনের বাতজ্বর হয়েছে। সময়মতো ও নিয়মিত পেনিসিলিন না নিলে কপাটিকা ক্ষতিগ্রস্ত হয়ে হৃৎপিণ্ড ঠিকমতো রক্ত পাম্প করতে পারবে না, তাই ডাক্তারের সতর্কতা যৌক্তিক।",
+      "coreConcept": "Streptococcus-এর সংক্রমণ থেকে বাতজ্বর হয়, যা হৃৎপেশি ও কপাটিকার ক্ষতি করতে পারে।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
@@ -1265,62 +1304,23 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক জ্ঞানমূলক উত্তর: অ্যানজাইনা কী?"
+        "criteria": "Streptococcus-এর নাম লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: অ্যাথেরোস্ক্লেরোসিস কীভাবে হার্ট অ্যাটাকের সৃষ্টি করে?"
+        "criteria": "কপাটিকা খোলা-বন্ধের কথায় ১; রক্তকে একমুখী রাখার কথায় ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে রফিক সাহেবের বুকে ব্যথা ও বিশ্রামে তা উপশম হওয়ার কারণ ব্যাখ্যা করো।"
+        "criteria": "রোগটি বাতজ্বর শনাক্ত করলে ১; অণুজীবের সংক্রমণকে কারণ হিসেবে লিখলে ১; উদ্দীপকের লক্ষণ মেলালে ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: রফিক সাহেব যদি দ্রুত প্রয়োজনীয় চিকিৎসা না নেন তবে কী মারাত্মক পরিণতি হতে পারে বিশ্লেষণ করো।"
+        "criteria": "কপাটিকা ও হৃৎপেশির ক্ষতিতে ১; রক্ত পাম্প ও প্রবাহ কমার ফলে ১; নিয়মিত পেনিসিলিনের ভূমিকায় ১; সতর্কতার যথার্থতার সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
-    "isVerified": true,
-    status: ContentStatus.PUBLISHED,
-    "version": 1
-  },
-  {
-    "id": "q_bio_6_89",
-    "topicId": "top_ssc_biology_ch6_7",
-    "type": "CQ_CREATIVE",
-    "stem": "হাসপাতালে এক হৃদরোগীর এনজিওগ্রাম পরীক্ষায় করোনারি ধমনীতে ৯৫% ব্লকেজ ধরা পড়ল। কার্ডিওলজিস্ট জরুরি ভিত্তিতে সেখানে বেলুন ক্যাথেটারের সাহায্যে একটি ধাতব স্টেন্ট (রিং) প্রতিস্থাপন করে রক্তপ্রবাহ সচল করলেন।",
-    "options": null,
-    "explanation": {
-      "directAnswer": "করোনারি এনজিওপ্লাস্টি ও স্টেন্টিং এর মাধ্যমে ওপেন হার্ট সার্জারি ছাড়াই ব্লকেজ দূর করা হয়।",
-      "coreConcept": "করোনারি এনজিওগ্রাম, এনজিওপ্লাস্টি ও স্টেন্ট প্রতিস্থাপন কৌশল।",
-      "textbookCitation": {
-        "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 157
-      }
-    },
-    "cqRubric": {
-      "ka": {
-        "mark": 1,
-        "criteria": "সঠিক জ্ঞানমূলক উত্তর: এনজিওগ্রাম কী?"
-      },
-      "kha": {
-        "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: করোনারি স্টেন্ট বলতে কী বোঝায়?"
-      },
-      "ga": {
-        "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকের রোগীর ক্ষেত্রে এনজিওপ্লাস্টির মাধ্যমে কীভাবে ব্লকেজ দূর করা হলো ব্যাখ্যা করো।"
-      },
-      "gha": {
-        "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: এনজিওপ্লাস্টি বনাম বাইপাস সার্জারির (CABG) তুলনামূলক উপযোগিতা ও সীমাবদ্ধতা মূল্যায়ন করো।"
-      }
-    },
-    "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1
@@ -1329,37 +1329,37 @@ export const biologyChapter6QuestionsBatch3: QuestionData[] = [
     "id": "q_bio_6_90",
     "topicId": "top_ssc_biology_ch6_7",
     "type": "CQ_CREATIVE",
-    "stem": "সোহেলের দাদার হৃদস্পন্দন হঠাৎ মারাত্মকভাবে কমে মিনিটে ৩৫ বারে নেমে এলো এবং তিনি অজ্ঞান হয়ে পড়লেন। ডাক্তার দ্রুত অস্ত্রোপচার করে তার বুকের ত্বকের নিচে একটি ব্যাটারিচালিত কৃত্রিম যন্ত্র স্থাপন করলেন, যা তার হৃদস্পন্দন মিনিটে ৭২ বারে স্থির রাখল।",
+    "stem": "সোহেলের মামা কয়েক মাস ধরে দুর্বল ও ফ্যাকাশে হয়ে যাচ্ছেন। আঘাত ছাড়াই তাঁর দাঁতের গোড়া ও নাক দিয়ে রক্ত পড়ে, ত্বকে ছোট ছোট লাল দাগ দেখা যায় এবং প্রায়ই জ্বর হয়। রক্ত পরীক্ষায় শ্বেত রক্তকোষ অস্বাভাবিক বেশি, কিন্তু লোহিত রক্তকোষ ও অণুচক্রিকা কম পাওয়া গেল।",
     "options": null,
     "explanation": {
-      "directAnswer": "প্রাকৃতিক SA Node নষ্ট হলে কৃত্রিম পেসমেকার স্থাপন করে হৃদস্পন্দনের ছন্দ রক্ষা করা হয়।",
-      "coreConcept": "কৃত্রিম পেসমেকারের গঠন, কার্যপদ্ধতি ও জীবনরক্ষাকারী ভূমিকা।",
+      "directAnswer": "সোহেলের মামার লিউকেমিয়ার লক্ষণ দেখা যাচ্ছে; তিন ধরনের রক্তকোষের কাজই ব্যাহত। শ্বেত রক্তকোষ বেশি হলেও অস্বাভাবিক, তাই প্রতিরোধ ক্ষমতা বাড়ে না; দ্রুত নির্ণয় ও চিকিৎসা দরকার।",
+      "coreConcept": "লিউকেমিয়ায় অস্থিমজ্জা অস্বাভাবিক শ্বেত রক্তকোষ বেশি তৈরি করে, অন্য রক্তকোষের উৎপাদন কমে যায়।",
       "textbookCitation": {
         "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         "chapterName": "ষষ্ঠ অধ্যায়: জীবে পরিবহন",
-        "pageNumber": 158
+        "pageNumber": 154
       }
     },
     "cqRubric": {
       "ka": {
         "mark": 1,
-        "criteria": "সঠিক জ্ঞানমূলক উত্তর: কৃত্রিম পেসমেকার কী?"
+        "criteria": "অস্থিমজ্জায় অস্বাভাবিক শ্বেত রক্তকোষ বৃদ্ধির রোগ লিখলে ১"
       },
       "kha": {
         "mark": 2,
-        "criteria": "যথাযথ অনুধাবন ও ব্যাখ্যা: হৃদরোগ প্রতিরোধে নিয়মিত শারীরিক পরিশ্রমের ভূমিকা কী?"
+        "criteria": "ক্যানসার হওয়ায় শ্বেত রক্তকোষ অকার্যকর থাকায় ১; রোগজীবাণু ঠেকাতে না পারায় ১"
       },
       "ga": {
         "mark": 3,
-        "criteria": "উদ্দীপকের সাথে সংশ্লিষ্ট প্রয়োগমূলক বিশ্লেষণ: উদ্দীপকে সোহেলের দাদার বুকে স্থাপিত যন্ত্রটি কীভাবে কাজ করে তা ব্যাখ্যা করো।"
+        "criteria": "লোহিত রক্তকোষ কমায় দুর্বলতা ও ফ্যাকাশে ভাবে ১; অণুচক্রিকা কমায় রক্তক্ষরণ ও লাল দাগে ১; রোগটি লিউকেমিয়া শনাক্ত করলে ১"
       },
       "gha": {
         "mark": 4,
-        "criteria": "উচ্চতর চিন্তন দক্ষতা ও যৌক্তিক মূল্যায়ন: একটি সুস্থ ও দীর্ঘস্থায়ী হৃদযন্ত্র বজায় রাখতে কিশোর বয়স থেকেই কী কী নিয়ম মেনে চলা উচিত বিশ্লেষণ করো।"
+        "criteria": "দ্রুত রোগ নির্ণয়ের গুরুত্বে ১; কেমোথেরাপি ও অস্থিমজ্জা প্রতিস্থাপনে ১; সংক্রমণ ও রক্তক্ষরণে সতর্কতায় ১; নিরাময়ের সম্ভাবনা নিয়ে সিদ্ধান্তে ১"
       }
     },
     "difficulty": "MEDIUM",
-    "boardSource": "সৃজনশীল বোর্ড প্রশ্ন",
+    "boardSource": "মডেল প্রশ্ন",
     "isVerified": true,
     status: ContentStatus.PUBLISHED,
     "version": 1

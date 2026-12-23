@@ -17,7 +17,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_29_d", text: "ইংরেজি I অক্ষরের মতো", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ইংরেজি V অক্ষরের মতো।",
+      directAnswer: "সঠিক উত্তর: ইংরেজি V অক্ষরের মতো।",
       coreConcept: "সেন্ট্রোমিয়ার ক্রোমোজোমের ঠিক মাঝখানে অবস্থান করলে তাকে মেটাসেন্ট্রিক ক্রোমোজোম বলে। অ্যানাফেজ চলনে সেন্ট্রোমিয়ার মেরুর দিকে এগিয়ে যাওয়ার সময় দুটি সমান বাহু পেছনে বেঁকে গিয়ে ইংরেজি 'V' অক্ষরের রূপ নেয় (পৃষ্ঠা ৫৫)।",
       distractorAnalysis: {
         opt_bio_3_29_b: "L অক্ষরের মতো দেখায় সাব-মেটাসেন্ট্রিক ক্রোমোজোম, যেখানে সেন্ট্রোমিয়ার মাঝখানের কিছুটা পাশে থাকে।",
@@ -32,7 +32,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "Meta = মাঝখান = সমান সমান দুই বাহু = ইংরেজি V!"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -49,7 +49,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_30_d", text: "টেলোসেন্ট্রিক", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: অ্যাক্রোসেন্ট্রিক।",
+      directAnswer: "সঠিক উত্তর: অ্যাক্রোসেন্ট্রিক।",
       coreConcept: "সেন্ট্রোমিয়ার প্রান্তের খুব কাছাকাছি থাকলে তাকে অ্যাক্রোসেন্ট্রিক (Acrocentric) বলে এবং অ্যানাফেজ চলনে এটি ইংরেজি 'J' অক্ষরের মতো দেখায় (পৃষ্ঠা ৫৫)।",
       distractorAnalysis: {
         opt_bio_3_30_a: "মেটাসেন্ট্রিকের সেন্ট্রোমিয়ার ঠিক মাঝখানে থাকে (V)।",
@@ -64,7 +64,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "Acro = প্রান্তের নিকটবর্তী = J আকৃতি!"
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -81,7 +81,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_31_d", text: "টেলোসেন্ট্রিক", isCorrect: true }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ঘ: টেলোসেন্ট্রিক।",
+      directAnswer: "সঠিক উত্তর: টেলোসেন্ট্রিক।",
       coreConcept: "সেন্ট্রোমিয়ার একেবারে ক্রোমোজোমের শেষ প্রান্তে অবস্থিত হলে তাকে টেলোসেন্ট্রিক বলে। অ্যানাফেজে এটি ইংরেজি 'I' বর্ণের মতো দেখায় (পৃষ্ঠা ৫৫)।",
       distractorAnalysis: {
         opt_bio_3_31_a: "মেটাসেন্ট্রিক V আকৃতির।",
@@ -96,7 +96,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "Telo = প্রান্ত (Terminal) = সোজা লাঠির মতো I!"
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -107,18 +107,18 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     type: "MCQ",
     stem: "অ্যানাফেজ পর্যায়ের শেষের দিকে অপত্য ক্রোমোজোমসমূহের কোন পরিবর্তনটি লক্ষ্য করা যায়?",
     options: [
-      { id: "opt_bio_3_32_a", text: "ক্রোমোজোমগুলো স্পিন্ডল যন্ত্রের মেরুপ্রান্তে অবস্থান নেয় এবং দৈর্ঘ্য বৃদ্ধি পায়", isCorrect: true },
-      { id: "opt_bio_3_32_b", text: "ক্রোমোজোমগুলো আরও বেশি খাটো ও মোটা হতে থাকে", isCorrect: false },
-      { id: "opt_bio_3_32_c", text: "সেন্ট্রোমিয়ার পুনরায় যুক্ত হয়ে যায়", isCorrect: false },
-      { id: "opt_bio_3_32_d", text: "নিউক্লিয়ার মেমব্রেন বিলুপ্ত হয়ে যায়", isCorrect: false }
+      { id: "opt_bio_3_32_a", text: "ক্রোমোজোমের দৈর্ঘ্য বৃদ্ধি পেতে থাকে", isCorrect: true },
+      { id: "opt_bio_3_32_b", text: "ক্রোমোজোম আরও খাটো ও মোটা হতে থাকে", isCorrect: false },
+      { id: "opt_bio_3_32_c", text: "বিভক্ত সেন্ট্রোমিয়ার আবার যুক্ত হয়", isCorrect: false },
+      { id: "opt_bio_3_32_d", text: "নিউক্লিয়ার মেমব্রেন বিলুপ্ত হতে শুরু করে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ক্রোমোজোমগুলো স্পিন্ডল যন্ত্রের মেরুপ্রান্তে অবস্থান নেয় এবং দৈর্ঘ্য বৃদ্ধি পায়।",
+      directAnswer: "সঠিক উত্তর: ক্রোমোজোমের দৈর্ঘ্য বৃদ্ধি পেতে থাকে।",
       coreConcept: "অ্যানাফেজ পর্যায়ের শেষের দিকে অপত্য ক্রোমোজোমগুলো স্পিন্ডল যন্ত্রের দুই মেরুপ্রান্তে অবস্থান নেয় এবং ক্রোমোজোমের দৈর্ঘ্য বৃদ্ধি পেতে থাকে (পৃষ্ঠা ৫৫)।",
       distractorAnalysis: {
         opt_bio_3_32_b: "সর্বাধিক মোটা ও খাটো থাকে মেটাফেজে, অ্যানাফেজের শেষে ক্রোমোজোম সরু ও লম্বা হতে শুরু করে।",
         opt_bio_3_32_c: "বিভক্ত সেন্ট্রোমিয়ার আর কখনই পুনরায় যুক্ত হয় না।",
-        opt_bio_3_32_d: "নিউক্লিয়ার পর্দা প্রোফেজ-মেটাফেজেই বিলুপ্ত হয়ে গিয়েছিল।"
+        opt_bio_3_32_d: "নিউক্লিয়ার মেমব্রেনের বিলুপ্তি শুরু হয় প্রো-মেটাফেজে এবং মেটাফেজে তা সম্পূর্ণ হয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -128,7 +128,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "মেরুতে পৌঁছালেই ক্রোমোজোমের সংকোচন শেষ এবং দৈর্ঘ্য বৃদ্ধি শুরু!"
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -137,30 +137,30 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_33",
     topicId: "top_ssc_biology_ch3_2",
     type: "MCQ",
-    stem: "অ্যানাফেজে ক্রোমোজোমের মেরুমুখী চলন নিশ্চিত করতে কোন তন্তুর সংকোচন ঘটে?",
+    stem: "অ্যানাফেজে অপত্য ক্রোমোজোমকে মেরুর দিকে নিয়ে যায় স্পিন্ডল যন্ত্রের কোন তন্তু?",
     options: [
-      { id: "opt_bio_3_33_a", text: "আকর্ষণ তন্তু বা ক্রোমোজোমাল তন্তু", isCorrect: true },
-      { id: "opt_bio_3_33_b", text: "অবিচ্ছিন্ন স্পিন্ডল তন্তু", isCorrect: false },
-      { id: "opt_bio_3_33_c", text: "সাইটোস্কেলিটন ইন্টারমিডিয়েট ফিলামেন্ট", isCorrect: false },
-      { id: "opt_bio_3_33_d", text: "কোষপ্রাচীর মাইক্রোফাইব্রিল", isCorrect: false }
+      { id: "opt_bio_3_33_a", text: "আকর্ষণ তন্তু", isCorrect: true },
+      { id: "opt_bio_3_33_b", text: "মেরু থেকে মেরু পর্যন্ত বিস্তৃত তন্তু", isCorrect: false },
+      { id: "opt_bio_3_33_c", text: "অ্যাস্টার-রে", isCorrect: false },
+      { id: "opt_bio_3_33_d", text: "কোষপ্রাচীরের সেলুলোজ তন্তু", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: আকর্ষণ তন্তু বা ক্রোমোজোমাল তন্তু।",
-      coreConcept: "সেন্ট্রোমিয়ারের সাথে যুক্ত আকর্ষণ তন্তু সংকুচিত হওয়া এবং সেন্ট্রোমিয়ারের নিজস্ব বিকর্ষণ বলের প্রভাবেই অপত্য ক্রোমোজোম মেরুর দিকে ধাবিত হয়।",
+      directAnswer: "সঠিক উত্তর: আকর্ষণ তন্তু।",
+      coreConcept: "প্রো-মেটাফেজে আকর্ষণ তন্তু (ক্রোমোজোমাল তন্তু) সেন্ট্রোমিয়ারের সাথে যুক্ত হয়। অ্যানাফেজে এই তন্তুর টানেই সেন্ট্রোমিয়ার আগে ও বাহু পেছনে রেখে অপত্য ক্রোমোজোম মেরুর দিকে যায়।",
       distractorAnalysis: {
-        opt_bio_3_33_b: "অবিচ্ছিন্ন স্পিন্ডল তন্তু মেরু থেকে মেরু পর্যন্ত বিস্তৃত থাকে কিন্তু ক্রোমোজোমকে টানে না।",
-        opt_bio_3_33_c: "ইন্টারমিডিয়েট ফিলামেন্ট কোষের দৃঢ়তা দেয়, স্পিন্ডল টানে অংশ নেয় না।",
-        opt_bio_3_33_d: "মাইক্রোফাইব্রিল কোষপ্রাচীরের উপাদান।"
+        opt_bio_3_33_b: "মেরু থেকে মেরু পর্যন্ত বিস্তৃত তন্তু স্পিন্ডলের কাঠামো ধরে রাখে, কিন্তু সেন্ট্রোমিয়ারের সাথে যুক্ত থাকে না।",
+        opt_bio_3_33_c: "অ্যাস্টার-রে প্রাণিকোষের সেন্ট্রিওলের চারদিকে বিচ্ছুরিত রশ্মি; ক্রোমোজোমের সাথে যুক্ত নয়।",
+        opt_bio_3_33_d: "সেলুলোজ তন্তু উদ্ভিদের কোষপ্রাচীরের উপাদান, স্পিন্ডল যন্ত্রের নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২.১",
         pageNumber: 54
       },
-      proTipShortcut: "টাকশন তন্তু টানলে ক্রোমোজোম মেরুর দিকে ছোটে।"
+      proTipShortcut: "যে তন্তু সেন্ট্রোমিয়ার ধরে, সেই তন্তুই টানে = আকর্ষণ তন্তু।"
     },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -172,17 +172,17 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     stem: "সাবমেটাসেন্ট্রিক ক্রোমোজোমে বাহু দুটির দৈর্ঘ্য কেমন হয়?",
     options: [
       { id: "opt_bio_3_34_a", text: "উভয় বাহু সম্পূর্ণ সমান", isCorrect: false },
-      { id: "opt_bio_3_34_b", text: "একটি বাহু অপরটির চেয়ে কিছুটা দীর্ঘ ও একটি কিছুটা ছোট", isCorrect: true },
-      { id: "opt_bio_3_34_c", text: "একটি বাহু নেই বললেই চলে", isCorrect: false },
-      { id: "opt_bio_3_34_d", text: "বাহুগুলো বৃত্তাকারে যুক্ত থাকে", isCorrect: false }
+      { id: "opt_bio_3_34_b", text: "একটি বাহু অন্যটির চেয়ে কিছুটা ছোট", isCorrect: true },
+      { id: "opt_bio_3_34_c", text: "একটি বাহু অতি ক্ষুদ্র", isCorrect: false },
+      { id: "opt_bio_3_34_d", text: "কেবল একটি বাহু থাকে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: একটি বাহু অপরটির চেয়ে কিছুটা দীর্ঘ ও একটি কিছুটা ছোট।",
+      directAnswer: "সঠিক উত্তর: একটি বাহু অন্যটির চেয়ে কিছুটা ছোট।",
       coreConcept: "সাবমেটাসেন্ট্রিক ক্রোমোজোমে সেন্ট্রোমিয়ার মাঝখান থেকে কিছুটা একপাশে সরে থাকায় একটি বাহু সামান্য বড় এবং অপর বাহুটি সামান্য ছোট হয়, যা ইংরেজি L অক্ষরের রূপ দেয়।",
       distractorAnalysis: {
         opt_bio_3_34_a: "সমান বাহু থাকে মেটাসেন্ট্রিকে (V)।",
-        opt_bio_3_34_c: "একটি বাহু অতি ক্ষুদ্র থাকে অ্যাক্রোসেন্ট্রিকে (J)।",
-        opt_bio_3_34_d: "ব্যাকটেরিয়ার ডিএনএ বৃত্তাকার, প্রকৃত কোষের ক্রোমোজোম নয়।"
+        opt_bio_3_34_c: "একটি বাহু অতি ক্ষুদ্র হয় অ্যাক্রোসেন্ট্রিকে (J)।",
+        opt_bio_3_34_d: "কেবল একটি বাহু দেখা যায় টেলোসেন্ট্রিকে (I)।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -192,7 +192,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "Sub-meta = কিছুটা অসম বাহু = L আকৃতি!"
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -201,10 +201,10 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_35",
     topicId: "top_ssc_biology_ch3_2",
     type: "CQ_CREATIVE",
-    stem: "শ্রেণিকক্ষে দলগত কাজ করার সময় শিক্ষক শিক্ষার্থীদের রঙিন সুতা দিয়ে ক্রোমোজোমের মেটাফেজ ও অ্যানাফেজ মডেল তৈরি করতে বললেন। সুমাইয়ার দল দুটি সমান সুতার মাঝখানে গিট দিল; কিন্তু তানিয়ার দল এক প্রান্তের খুব কাছে গিট দিল। পরে তারা গিট বরাবর সুতা দুটি আলাদা করে অ্যানাফেজ চলন প্রদর্শন করল।",
+    stem: "শ্রেণিকক্ষে দলগত কাজ করার সময় শিক্ষক শিক্ষার্থীদের রঙিন সুতা দিয়ে ক্রোমোজোমের মেটাফেজ ও অ্যানাফেজ মডেল তৈরি করতে বললেন। সুমাইয়ার দল দুটি সমান সুতার মাঝখানে গিঁট দিল; কিন্তু তানিয়ার দল এক প্রান্তের খুব কাছে গিঁট দিল। পরে তারা গিঁট বরাবর সুতা দুটি আলাদা করে অ্যানাফেজ চলন প্রদর্শন করল।",
     options: null,
     explanation: {
-      directAnswer: "সুমাইয়ার দল মেটাসেন্ট্রিক (V) এবং তানিয়ার দল অ্যাক্রোসেন্ট্রিক (J) ক্রোমোজোম মডেল তৈরি করেছে।",
+      directAnswer: "গ: সুমাইয়ার মডেল মেটাসেন্ট্রিক (V), তানিয়ার মডেল অ্যাক্রোসেন্ট্রিক (J)। ঘ: গিঁটের অবস্থান বদলে একই পদ্ধতিতে V, L, J ও I চারটি রূপই দেখানো যায়।",
       coreConcept: "পাঠ্যবইয়ের দলগত কাজ অনুসারে সুতার সাহায্যে সেন্ট্রোমিয়ারের অবস্থানভিত্তিক ক্রোমোজোমের ৪টি রূপ নির্মাণ ও বিশ্লেষণ।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -213,10 +213,10 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "মেটাসেন্ট্রিক ক্রোমোজোম কাকে বলে তা সংজ্ঞা আকারে লেখা।" },
-      kha: { mark: 2, criteria: "অ্যানাফেজ চলনে সেন্ট্রোমিয়ার অগ্রগামী থাকে কেন তা বুঝিয়ে লেখা।" },
-      ga: { mark: 3, criteria: "সুমাইয়ার দল ও তানিয়ার দলের নির্মিত মডেল দুটির গঠনগত বৈশিষ্ট্য ও ইংরেজি রূপ ছকে তুলনা করা।" },
-      gha: { mark: 4, criteria: "পাঠ্যবইয়ের দলগত কাজের আলোকে অ্যানাফেজে ৪ ধরনের ক্রোমোজোম রূপের (V, L, J, I) সচিত্র কার্যপদ্ধতি মূল্যায়ন করা।" }
+      ka: { mark: 1, criteria: "সেন্ট্রোমিয়ার ঠিক মাঝখানে থাকার কথা লিখলে ১" },
+      kha: { mark: 2, criteria: "আকর্ষণ তন্তু সেন্ট্রোমিয়ারে যুক্ত ১; তাই বাহু অনুগামী হওয়ার ব্যাখ্যা ১" },
+      ga: { mark: 3, criteria: "দুটি মডেলের নাম শনাক্ত ১; বাহু ও আকৃতির সঠিক তুলনা ২" },
+      gha: { mark: 4, criteria: "চারটি রূপের গিঁটের অবস্থান ২; গিঁট বরাবর কেটে অ্যানাফেজ দেখানো ১; মডেলের মূল্যায়ন ১" }
     },
     difficulty: "MEDIUM",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -240,11 +240,11 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_36_d", text: "ক্লোরোপ্লাস্ট", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: টিউমার।",
+      directAnswer: "সঠিক উত্তর: টিউমার।",
       coreConcept: "কোনো কারণে কোষ বিভাজনের নিয়ন্ত্রণ নষ্ট হয়ে গেলে অস্বাভাবিকভাবে কোষ বিভাজন চলতে থাকে। এর ফলে অস্বাভাবিক স্ফীত কোষপিণ্ড বা টিউমার সৃষ্টি হয় (পৃষ্ঠা ৫৮)।",
       distractorAnalysis: {
         opt_bio_3_36_b: "জাইগোট হলো স্বাভাবিক যৌন জননের ফল।",
-        opt_bio_3_36_c: "পরাগরেণু উদ্ভিদের জননকোষ।",
+        opt_bio_3_36_c: "পরাগরেণু মিয়োসিসের মাধ্যমে তৈরি স্বাভাবিক হ্যাপ্লয়েড রেণু।",
         opt_bio_3_36_d: "ক্লোরোপ্লাস্ট সালোকসংশ্লেষণকারী অঙ্গাণু।"
       },
       textbookCitation: {
@@ -255,7 +255,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "অনিয়ন্ত্রিত বিভাজন = পিণ্ডাকার কোষপুঞ্জ বা টিউমার!"
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -272,7 +272,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_37_d", text: "সিস্ট", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ক্যান্সার (Cancer)।",
+      directAnswer: "সঠিক উত্তর: ক্যান্সার (Cancer)।",
       coreConcept: "পাঠ্যবইয়ের পৃষ্ঠা ৫৮ অনুসারে টিউমার প্রাণঘাতী হলে তাকে ক্যান্সার বলে।",
       distractorAnalysis: {
         opt_bio_3_37_b: "পলিপ হলো শ্লৈষ্মিক ঝিল্লির ছোট নির্দোষ উপবৃদ্ধি।",
@@ -287,7 +287,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "প্রাণঘাতী ক্ষতিকর টিউমার = ক্যান্সার!"
     },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -304,7 +304,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_38_d", text: "হরমোন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: কার্সিনোজেন (Carcinogen)।",
+      directAnswer: "সঠিক উত্তর: কার্সিনোজেন (Carcinogen)।",
       coreConcept: "ক্যান্সার উৎপাদক পদার্থসমূহকে কার্সিনোজেন বলা হয়। যেমন তামাকের বিষাক্ত টার, আর্সেনিক ও ক্ষতিকর অতিবেগুনি রশ্মি।",
       distractorAnalysis: {
         opt_bio_3_38_a: "অ্যালার্জেন অ্যালার্জি তৈরি করে, সরাসরি ক্যান্সার নয়।",
@@ -313,13 +313,13 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       },
       proTipShortcut: "Carcinoma (ক্যান্সার) তৈরি করে = Carcinogen!"
     },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -331,12 +331,12 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     stem: "ম্যালিগন্যান্ট টিউমারের অন্যতম প্রধান জীবনঘাতী বৈশিষ্ট্য কোনটি?",
     options: [
       { id: "opt_bio_3_39_a", text: "একটি নির্দিষ্ট পর্দা দিয়ে আবৃত থাকে", isCorrect: false },
-      { id: "opt_bio_3_39_b", text: "আশপাশের সুস্থ টিস্যুতে আক্রমণ করে ও রক্তপ্রবাহে সারা দেহে ছড়ায়", isCorrect: true },
+      { id: "opt_bio_3_39_b", text: "আশপাশের টিস্যু আক্রমণ করে ও দেহে ছড়ায়", isCorrect: true },
       { id: "opt_bio_3_39_c", text: "এর কোষে কোনো নিউক্লিয়াস থাকে না", isCorrect: false },
       { id: "opt_bio_3_39_d", text: "কোষ বিভাজনের হার অত্যন্ত ধীরগতির হয়", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: আশপাশের সুস্থ টিস্যুতে আক্রমণ করে ও রক্তপ্রবাহে সারা দেহে ছড়ায়।",
+      directAnswer: "সঠিক উত্তর: আশপাশের টিস্যু আক্রমণ করে ও দেহে ছড়ায়।",
       coreConcept: "ম্যালিগন্যান্ট টিউমারের কোষগুলো স্বাভাবিক কলা ধ্বংস করে এবং রক্ত বা লসিকার মাধ্যমে অন্যান্য অঙ্গে ছড়িয়ে পড়ে (মেটাস্ট্যাসিস), যা বেনাইন টিউমারে ঘটে না।",
       distractorAnalysis: {
         opt_bio_3_39_a: "নির্দিষ্ট পর্দায় আবৃত থাকা বেনাইন টিউমারের বৈশিষ্ট্য।",
@@ -345,13 +345,13 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       },
       proTipShortcut: "Malignant = আগ্রাসী, ছড়িয়ে পড়া ক্যান্সার!"
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -368,7 +368,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_40_d", text: "ইনফ্লুয়েঞ্জা ভাইরাস", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: হিউম্যান প্যাপিলোমা ভাইরাস (HPV)।",
+      directAnswer: "সঠিক উত্তর: হিউম্যান প্যাপিলোমা ভাইরাস (HPV)।",
       coreConcept: "প্যাপিলোমা ভাইরাস মানবদেহের কোষে প্রবেশ করে স্বাভাবিক কোষচক্রের নিয়ন্ত্রণ নষ্ট করে এবং টিউমার ও ক্যান্সার সৃষ্টিতে ভূমিকা রাখে।",
       distractorAnalysis: {
         opt_bio_3_40_a: "টিএমভি হলো তামাকের মোজাইক রোগ সৃষ্টিকারী উদ্ভিদ ভাইরাস।",
@@ -377,13 +377,13 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       },
       proTipShortcut: "HPV = Human Papilloma Virus → অনকোজেনিক ভাইরাস!"
     },
     difficulty: "HARD",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -400,8 +400,8 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_41_d", text: "বেতার তরঙ্গ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: অতিবেগুনি রশ্মি (UV rays)।",
-      coreConcept: "তীব্র অতিবেগুনি রশ্মি ডিএনএ-এর নিউক্লিওটাইড বন্ধনী ভেঙে দিয়ে মিউটেশন ঘটায়, ফলে অনিয়ন্ত্রিত মাইটোসিস সূচিত হয়ে ত্বকের ক্যান্সার হতে পারে।",
+      directAnswer: "সঠিক উত্তর: অতিবেগুনি রশ্মি (UV rays)।",
+      coreConcept: "অতিবেগুনি রশ্মি DNA-র গঠন ক্ষতিগ্রস্ত করে মিউটেশন ঘটাতে পারে। এতে কোষ বিভাজনের নিয়ন্ত্রণ নষ্ট হলে ত্বকের ক্যান্সার হতে পারে।",
       distractorAnalysis: {
         opt_bio_3_41_a: "দৃশ্যমান আলো ক্ষতিকর নয়, সালোকসংশ্লেষণে ব্যবহৃত হয়।",
         opt_bio_3_41_c: "অবলোহিত রশ্মি প্রধানত তাপীয় অনুভূতি সৃষ্টি করে।",
@@ -409,13 +409,13 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       },
       proTipShortcut: "UV rays = ডিএনএ বিকৃতি ও মিউটেশনের কারণ।"
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -424,30 +424,30 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_42",
     topicId: "top_ssc_biology_ch3_4",
     type: "MCQ",
-    stem: "ধূমপান ও জর্দা সেবনের ফলে ফুসফুস ও মুখের ক্যান্সারের জন্য প্রধানত দায়ী কোনটি?",
+    stem: "ধূমপান ও জর্দা সেবনে ফুসফুস ও মুখের ক্যান্সারের জন্য তামাকের কোন উপাদান প্রধানত দায়ী?",
     options: [
-      { id: "opt_bio_3_42_a", text: "গ্লুকোজ ও শ্বেতসার", isCorrect: false },
-      { id: "opt_bio_3_42_b", text: "তামাকের ক্ষতিকর নিকোটিন, টার ও রাসায়নিক বিষ", isCorrect: true },
-      { id: "opt_bio_3_42_c", text: "ভিটামিন সি", isCorrect: false },
-      { id: "opt_bio_3_42_d", text: "অক্সিজেন গ্যাস", isCorrect: false }
+      { id: "opt_bio_3_42_a", text: "ধোঁয়ার জলীয় বাষ্প", isCorrect: false },
+      { id: "opt_bio_3_42_b", text: "টার ও অন্যান্য কার্সিনোজেন", isCorrect: true },
+      { id: "opt_bio_3_42_c", text: "তামাকপাতার ক্লোরোফিল", isCorrect: false },
+      { id: "opt_bio_3_42_d", text: "ধোঁয়ার কার্বন ডাই-অক্সাইড", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: তামাকের ক্ষতিকর নিকোটিন, টার ও রাসায়নিক বিষ।",
-      coreConcept: "তামাকের ধোঁয়ায় বহুবিধ ক্ষতিকর কার্সিনোজেনিক হাইড্রোকার্বন ও টার থাকে যা কোষচক্র নিয়ন্ত্রণকারী জিনকে বিকৃত করে ক্যান্সার সৃষ্টি করে।",
+      directAnswer: "সঠিক উত্তর: টার ও অন্যান্য কার্সিনোজেন।",
+      coreConcept: "তামাকে থাকা টার ও অন্যান্য কার্সিনোজেন DNA-র ক্ষতি করে কোষ বিভাজনের নিয়ন্ত্রণ নষ্ট করে। নিকোটিন মূলত আসক্তি সৃষ্টি করে, ফলে মানুষ বারবার এসব কার্সিনোজেনের সংস্পর্শে আসে।",
       distractorAnalysis: {
-        opt_bio_3_42_a: "গ্লুকোজ ও শ্বেতসার স্বাভাবিক খাদ্য উপাদান।",
-        opt_bio_3_42_c: "ভিটামিন সি অ্যান্টিঅক্সিডেন্ট।",
-        opt_bio_3_42_d: "অক্সিজেন জীবনধারণের গ্যাস।"
+        opt_bio_3_42_a: "জলীয় বাষ্প DNA-র ক্ষতি করে না।",
+        opt_bio_3_42_c: "ক্লোরোফিল উদ্ভিদের সবুজ রঞ্জক; এটি কার্সিনোজেন নয়।",
+        opt_bio_3_42_d: "কার্বন ডাই-অক্সাইড শ্বাসকষ্ট বাড়াতে পারে, কিন্তু ক্যান্সার সৃষ্টি করে না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       },
-      proTipShortcut: "তামাক = শক্তিশালী কার্সিনোজেন।"
+      proTipShortcut: "নিকোটিন = আসক্তি; টার ও অন্যান্য কার্সিনোজেন = ক্যান্সার।"
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -458,28 +458,28 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     type: "MCQ",
     stem: "ক্যান্সার কোষের অস্বাভাবিক আচরণের অন্যতম প্রমাণ কোনটি?",
     options: [
-      { id: "opt_bio_3_43_a", text: "নির্দিষ্ট আয়ুষ্কাল শেষে কোষগুলো আত্মহত্যা করে (অ্যাপোপটোসিস)", isCorrect: false },
-      { id: "opt_bio_3_43_b", text: "কোষগুলো স্বাভাবিক কোষ সংকেত উপেক্ষা করে অবিরাম বিভাজিত হয়", isCorrect: true },
-      { id: "opt_bio_3_43_c", text: "এরা কেবল খাদ্য তৈরি করতে পারে", isCorrect: false },
+      { id: "opt_bio_3_43_a", text: "আয়ু শেষে কোষগুলো স্বাভাবিকভাবে মারা যায়", isCorrect: false },
+      { id: "opt_bio_3_43_b", text: "নিয়ন্ত্রণ সংকেত উপেক্ষা করে অবিরাম বিভাজিত হয়", isCorrect: true },
+      { id: "opt_bio_3_43_c", text: "এদের কোষে মাইটোসিস ঘটে না", isCorrect: false },
       { id: "opt_bio_3_43_d", text: "এরা স্পিন্ডল তন্তু তৈরি করতে পারে না", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: কোষগুলো স্বাভাবিক কোষ সংকেত উপেক্ষা করে অবিরাম বিভাজিত হয়।",
+      directAnswer: "সঠিক উত্তর: নিয়ন্ত্রণ সংকেত উপেক্ষা করে অবিরাম বিভাজিত হয়।",
       coreConcept: "ক্যান্সার কোষের বিভাজন কোনো জৈবিক নিয়ন্ত্রণের তোয়াক্কা করে না; এরা পুষ্টি শোষণ করে অস্বাভাবিক দ্রুততায় সংখ্যাবৃদ্ধি চালিয়ে যায়।",
       distractorAnalysis: {
-        opt_bio_3_43_a: "ক্যান্সার কোষে স্বাভাবিক অ্যাপোপটোসিস (প্রোগ্রামড সেল ডেথ) নষ্ট হয়ে যায়।",
-        opt_bio_3_43_c: "প্রাণিকোষে খাদ্য তৈরির ক্ষমতা নেই।",
+        opt_bio_3_43_a: "স্বাভাবিক কোষই আয়ু শেষে মারা যায়; ক্যান্সার কোষে এই নিয়ম ভেঙে পড়ে।",
+        opt_bio_3_43_c: "ক্যান্সার কোষে মাইটোসিস বন্ধ হয় না, বরং অনিয়ন্ত্রিতভাবে চলতে থাকে।",
         opt_bio_3_43_d: "এরা দ্রুত বিভাজনের জন্য স্পিন্ডল যন্ত্র ব্যবহার করে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       },
       proTipShortcut: "ক্যান্সার কোষ = নিয়ন্ত্রণহীন অবিরাম বিভাজনকারী অমর কোষ!"
     },
     difficulty: "MEDIUM",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -490,14 +490,14 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     type: "MCQ",
     stem: "নিচের কোন বক্তব্যটি বৈজ্ঞানিকভাবে সঠিক?",
     options: [
-      { id: "opt_bio_3_44_a", text: "সব টিউমারই নিশ্চিত ক্যান্সার", isCorrect: false },
-      { id: "opt_bio_3_44_b", text: "সব ক্যান্সারই অস্বাভাবিক কোষের উপবৃদ্ধি, কিন্তু সব টিউমার ক্যান্সার নয়", isCorrect: true },
-      { id: "opt_bio_3_44_c", text: "টিউমারে কোনো কোষ বিভাজন ঘটে না", isCorrect: false },
-      { id: "opt_bio_3_44_d", text: "মাইটোসিস কখনোই অনিয়ন্ত্রিত হতে পারে না", isCorrect: false }
+      { id: "opt_bio_3_44_a", text: "সব টিউমারই ক্যান্সার", isCorrect: false },
+      { id: "opt_bio_3_44_b", text: "সব টিউমার ক্যান্সার নয়", isCorrect: true },
+      { id: "opt_bio_3_44_c", text: "টিউমারে কোষ বিভাজন ঘটে না", isCorrect: false },
+      { id: "opt_bio_3_44_d", text: "মাইটোসিস কখনো অনিয়ন্ত্রিত হয় না", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: সব ক্যান্সারই অস্বাভাবিক কোষের উপবৃদ্ধি, কিন্তু সব টিউমার ক্যান্সার নয়।",
-      coreConcept: "টিউমার বেনাইনও হতে পারে যা ক্ষতিকর নয়। কেবল ম্যালিগন্যান্ট বা প্রাণঘাতী টিউমারকেই ক্যান্সার বলা হয় (পৃষ্ঠা ৫৮)।",
+      directAnswer: "সঠিক উত্তর: সব টিউমার ক্যান্সার নয়।",
+      coreConcept: "অনিয়ন্ত্রিত কোষ বিভাজনে টিউমার সৃষ্টি হয়; কেবল প্রাণঘাতী টিউমারকে ক্যান্সার বলে (পৃষ্ঠা ৫৮)। তাই টিউমার মানেই ক্যান্সার নয়।",
       distractorAnalysis: {
         opt_bio_3_44_a: "বেনাইন টিউমার ক্যান্সার নয়।",
         opt_bio_3_44_c: "টিউমার অনিয়ন্ত্রিত কোষ বিভাজনের মাধ্যমেই গড়ে ওঠে।",
@@ -511,7 +511,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "টিউমার দুই রকম: বেনাইন (নির্দোষ) ও ম্যালিগন্যান্ট (ক্যান্সার)!"
     },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -523,19 +523,19 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     stem: "৫০ বছর বয়সী শওকত সাহেব দীর্ঘদিন ধরে নিয়মিত তামাক ও চুন দিয়ে জর্দা সেবন করতেন। সম্প্রতি তার গালে একটি শক্ত মাংসপিণ্ড দেখা দেয় এবং সেটি আশপাশের টিস্যু আক্রমণ করে ঘা সৃষ্টি করে। চিকিৎসক বায়োপসি পরীক্ষার পর জানালেন এটি একটি ক্ষতিকর ম্যালিগন্যান্ট টিউমার।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে তামাকের ক্ষতিকর কার্সিনোজেনের প্রভাবে ম্যালিগন্যান্ট টিউমার তথা ক্যান্সার সৃষ্টির ঘটনা আলোচিত হয়েছে।",
+      directAnswer: "গ: কার্সিনোজেনের প্রভাবে কোষ বিভাজনের নিয়ন্ত্রণ নষ্ট হয়ে অনিয়ন্ত্রিত মাইটোসিসে টিউমার হয়েছে। ঘ: দীর্ঘদিনের জর্দা সেবন তাঁর ঝুঁকি অনেক বাড়িয়েছে; উক্তিটি বহুলাংশে যথার্থ।",
       coreConcept: "অনিয়ন্ত্রিত মাইটোসিস, টিউমারের শ্রেণিবিভাগ এবং কার্সিনোজেনের ভূমিকা।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "কার্সিনোজেন কী তা সংজ্ঞা আকারে লেখা।" },
-      kha: { mark: 2, criteria: "বেনাইন টিউমার ও ম্যালিগন্যান্ট টিউমারের মধ্যে দুটি প্রধান পার্থক্য ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "শওকত সাহেবের গালে মাংসপিণ্ড সৃষ্টির পেছনের কোষীয় বিভাজন প্রক্রিয়াটি পাঠ্যবইয়ের আলোকে ব্যাখ্যা করা।" },
-      gha: { mark: 4, criteria: "“শওকত সাহেবের অসচেতন জীবনযাপনই তার এই প্রাণঘাতী পরিণতির জন্য দায়ী”—বিশ্লেষণমূলক মতামত দেওয়া।" }
+      ka: { mark: 1, criteria: "ক্যান্সার সৃষ্টিকারী পদার্থ বা প্রভাবক বললে ১" },
+      kha: { mark: 2, criteria: "দুটি সঠিক পার্থক্যের জন্য ১ করে মোট ২" },
+      ga: { mark: 3, criteria: "নিয়ন্ত্রণ নষ্ট হওয়া ১; অনিয়ন্ত্রিত মাইটোসিস ১; টিউমার সৃষ্টি ও উদ্দীপকের সাথে সংযোগ ১" },
+      gha: { mark: 4, criteria: "তামাকের কার্সিনোজেন ও ক্ষতি ২; অন্য কারণ বা প্রতিরোধ বিবেচনা ১; যুক্তিসহ সিদ্ধান্ত ১" }
     },
     difficulty: "MEDIUM",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -547,10 +547,10 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_46",
     topicId: "top_ssc_biology_ch3_4",
     type: "CQ_CREATIVE",
-    stem: "পাঠ্যবইয়ের ৬৩ পৃষ্ঠার নমুনা প্রশ্ন: একটি অণুবীক্ষণিক পর্যবেক্ষণে দেখা গেল চিত্র A-তে কোষের ক্রোমোজোম মেরুর দিকে যাচ্ছে এবং চিত্র B-তে একটি ক্ষতস্থান সংলগ্ন অস্বাভাবিক কোষবৃদ্ধি (উপবৃদ্ধি) দেখা যাচ্ছে।",
+    stem: "(পাঠ্যবইয়ের ৬৩ পৃষ্ঠার সৃজনশীল প্রশ্ন অবলম্বনে) চিত্র A-তে একটি উদ্ভিদকোষ দেখানো হয়েছে, যার অপত্য ক্রোমোজোমগুলো দুই বিপরীত মেরুর দিকে সরে যাচ্ছে। চিত্র B-তে একজন মানুষের হাতে একটি অস্বাভাবিক উপবৃদ্ধি দেখা যাচ্ছে।",
     options: null,
     explanation: {
-      directAnswer: "চিত্র A হলো অ্যানাফেজ পর্যায় এবং চিত্র B হলো অনিয়ন্ত্রিত মাইটোসিসজনিত টিউমার।",
+      directAnswer: "গ: চিত্র A হলো অ্যানাফেজ। ঘ: চিত্র B-এর উপবৃদ্ধি একটি টিউমার, যার কারণ অনিয়ন্ত্রিত মাইটোসিস; প্রাণঘাতী হলে তা ক্যান্সার।",
       coreConcept: "স্বাভাবিক মাইটোসিস বনাম অস্বাভাবিক অনিয়ন্ত্রিত কোষ বিভাজনের তুলনা।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -559,13 +559,13 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "ইন্টারফেজ কাকে বলে তা লেখা।" },
-      kha: { mark: 2, criteria: "মাইটোসিস কেন অবিরত চলতে পারে না—ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "চিত্র A-তে প্রদর্শিত ধাপটির শনাক্তকারী বৈশিষ্ট্য বর্ণনা করা।" },
-      gha: { mark: 4, criteria: "চিত্র B-তে প্রদর্শিত উপবৃদ্ধি সৃষ্টির মূল জৈবিক কারণ বিস্তারিত বিশ্লেষণ করা।" }
+      ka: { mark: 1, criteria: "বিভাজনের আগের প্রস্তুতি পর্যায় বললে ১" },
+      kha: { mark: 2, criteria: "নিয়ন্ত্রিত থাকার কথা ১; নিয়ন্ত্রণ না থাকলে টিউমারের আশঙ্কা ১" },
+      ga: { mark: 3, criteria: "অ্যানাফেজ শনাক্ত ১; সেন্ট্রোমিয়ার বিভাজন, মেরুমুখী চলন ও আকৃতির বর্ণনা ২" },
+      gha: { mark: 4, criteria: "টিউমার শনাক্ত ১; স্বাভাবিক নিয়ন্ত্রিত বিভাজন ১; নিয়ন্ত্রণ নষ্ট হয়ে কোষ জমা ১; ক্যান্সারের সাথে সম্পর্কসহ সিদ্ধান্ত ১" }
     },
     difficulty: "HARD",
-    boardSource: "পাঠ্যবই সৃজনশীল ১",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -586,7 +586,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_47_d", text: "উভয়ই দুইবার করে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: নিউক্লিয়াস দুইবার, ক্রোমোজোম একবার।",
+      directAnswer: "সঠিক উত্তর: নিউক্লিয়াস দুইবার, ক্রোমোজোম একবার।",
       coreConcept: "মিয়োসিসে নিউক্লিয়াস পর পর দুবার বিভক্ত হয় কিন্তু ক্রোমোজোম মাত্র একবার বিভক্ত হয়। ফলে উৎপন্ন ৪টি অপত্য কোষে ক্রোমোজোম সংখ্যা অর্ধেক হয়ে যায় (পৃষ্ঠা ৫৯)।",
       distractorAnalysis: {
         opt_bio_3_47_a: "এটি ভুল ক্রম, নিউক্লিয়াস বেশি বিভক্ত হয়।",
@@ -601,7 +601,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "মিয়োসিস রুল: নিউক্লিয়াস ২ বার, ক্রোমোজোম ১ বার → ফলাফল অর্ধেক (n)!"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -618,7 +618,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_48_d", text: "৪টি ডিপ্লয়েড কোষ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ৪টি হ্যাপ্লয়েড কোষ।",
+      directAnswer: "সঠিক উত্তর: ৪টি হ্যাপ্লয়েড কোষ।",
       coreConcept: "মিয়োসিস বিভাজনে একটি মাতৃকোষ থেকে ৪টি অপত্য কোষ পাওয়া যায়, যেগুলোর প্রতিটিই মাতৃকোষের অর্ধেক সংখ্যক ক্রোমোজোম (n) ধারণ করে (পৃষ্ঠা ৫৯)।",
       distractorAnalysis: {
         opt_bio_3_48_a: "২টি ডিপ্লয়েড কোষ মাইটোসিসে পাওয়া যায়।",
@@ -633,7 +633,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "মিয়োসিসের আউটপুট = ৪টি হ্যাপ্লয়েড (n) গ্যামেট!"
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -650,7 +650,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_49_d", text: "সাইটোকাইনেসিস-২ এ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: প্রথম বিভাজনে (মিয়োসিস-১)।",
+      directAnswer: "সঠিক উত্তর: প্রথম বিভাজনে (মিয়োসিস-১)।",
       coreConcept: "প্রথমবারে নিউক্লিয়াসের ক্রোমোজোম সংখ্যায় অর্ধেক হয়ে যায় (হ্রাস বিভাজন)। দ্বিতীয় বিভাজনটি মূলত মাইটোসিসের অনুরূপ সমবিভাজন (পৃষ্ঠা ৫৯-৬০)।",
       distractorAnalysis: {
         opt_bio_3_49_b: "দ্বিতীয় বিভাজন সমবিভাজন, সেখানে ক্রোমোজোম আর কমে না।",
@@ -665,7 +665,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "মিয়োসিস-১ = আসল হ্রাসমূলক বিভাজন (2n → n)!"
     },
     difficulty: "MEDIUM",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -682,7 +682,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_50_d", text: "১৬", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ৮।",
+      directAnswer: "সঠিক উত্তর: ৮।",
       coreConcept: "পাঠ্যবইয়ের পৃষ্ঠা ৬০-এর উদাহরণ: পুং ও স্ত্রী জননকোষ যদি ৪টি করে ক্রোমোজোম বহন করত, তবে মিলনের ফলে জাইগোটে ক্রোমোজোম সংখ্যা হতো ৪ + ৪ = ৮ (মাতৃজীবের দ্বিগুণ)।",
       distractorAnalysis: {
         opt_bio_3_50_a: "২ হলো হ্যাপ্লয়েড গ্যামেটের ক্রোমোজোম সংখ্যা।",
@@ -697,7 +697,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "মিয়োসিস না হলে প্রতি প্রজন্মে ক্রোমোজোম দ্বিগুণ হয়ে জীব ধ্বংস হতো!"
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -714,7 +714,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_51_d", text: "ফলের ত্বকে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: পরাগধানী ও ডিম্বকে।",
+      directAnswer: "সঠিক উত্তর: পরাগধানী ও ডিম্বকে।",
       coreConcept: "সপুষ্পক উদ্ভিদের পরাগধানীর মধ্যে পরাগরেণু এবং ডিম্বকের মধ্যে ডিম্বাণু তৈরির সময় জনন মাতৃকোষে মিয়োসিস ঘটে (পৃষ্ঠা ৬০)।",
       distractorAnalysis: {
         opt_bio_3_51_a: "মূল ও কাণ্ডের অগ্রভাগে মাইটোসিস ঘটে।",
@@ -729,7 +729,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "উদ্ভিদে মিয়োসিস = পুংস্তবকের পরাগধানী ও স্ত্রীস্তবকের ডিম্বক!"
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -746,7 +746,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_52_d", text: "অস্থিমজ্জা ও প্লীহায়", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: শুক্রাশয় ও ডিম্বাশয়ে।",
+      directAnswer: "সঠিক উত্তর: শুক্রাশয় ও ডিম্বাশয়ে।",
       coreConcept: "উন্নত প্রাণিদেহের শুক্রাশয়ে শুক্রাণু এবং ডিম্বাশয়ে ডিম্বাণু তৈরির জনন মাতৃকোষে মিয়োসিস ঘটে (পৃষ্ঠা ৬০)।",
       distractorAnalysis: {
         opt_bio_3_52_a: "যকৃত ও বৃক্ক দেহকোষের অঙ্গ, যেখানে মাইটোসিস ঘটে।",
@@ -761,7 +761,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "প্রাণীর জননাঙ্গ = শুক্রাশয় ও ডিম্বাশয়ে মিয়োসিস।"
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -778,7 +778,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_3_53_d", text: "এদের জীবনচক্রে কখনই মিয়োসিস ঘটে না", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ডিপ্লয়েড জাইগোটে হ্যাপ্লয়েড রেণু তৈরির সময়।",
+      directAnswer: "সঠিক উত্তর: ডিপ্লয়েড জাইগোটে হ্যাপ্লয়েড রেণু তৈরির সময়।",
       coreConcept: "নিম্নশ্রেণির হ্যাপ্লয়েড উদ্ভিদের ডিপ্লয়েড মাতৃকোষ থেকে যখন হ্যাপ্লয়েড রেণু উৎপন্ন হয়, তখন জাইগোটে এই ধরনের বিভাজন ঘটে (পৃষ্ঠা ৬০)।",
       distractorAnalysis: {
         opt_bio_3_53_a: "এদের প্রধান দেহই হ্যাপ্লয়েড, তাই গ্যামেট মাইটোসিসে তৈরি হয়।",
@@ -793,7 +793,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "হ্যাপ্লয়েড জীবে জাইগোটিক মিয়োসিস ঘটে।"
     },
     difficulty: "HARD",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -802,20 +802,20 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_54",
     topicId: "top_ssc_biology_ch3_5",
     type: "MCQ",
-    stem: "জীবের যৌনজননে ক্রোমোজোম সংখ্যার ধ্রুবতা রক্ষার মূল মেকানিজম কোনটি?",
+    stem: "যৌন জননকারী জীবে বংশপরম্পরায় ক্রোমোজোম সংখ্যা একই থাকে কোন দুটি ঘটনার মিলিত ফলে?",
     options: [
-      { id: "opt_bio_3_54_a", text: "মাইটোসিস দ্বারা দেহকোষ বৃদ্ধি", isCorrect: false },
-      { id: "opt_bio_3_54_b", text: "মিয়োসিসে গ্যামেটের ক্রোমোজোম অর্ধেক (n) হওয়া এবং নিষেকের পর জাইগোটে তা পুনরায় দ্বিগুণ (2n) হওয়া", isCorrect: true },
-      { id: "opt_bio_3_54_c", text: "কোষপ্রাচীর গঠন", isCorrect: false },
-      { id: "opt_bio_3_54_d", text: "সাইটোকাইনেসিস সম্পন্ন না হওয়া", isCorrect: false }
+      { id: "opt_bio_3_54_a", text: "মাইটোসিস ও সাইটোকাইনেসিস", isCorrect: false },
+      { id: "opt_bio_3_54_b", text: "মিয়োসিস ও নিষেক", isCorrect: true },
+      { id: "opt_bio_3_54_c", text: "মাইটোসিস ও অঙ্গজ জনন", isCorrect: false },
+      { id: "opt_bio_3_54_d", text: "ক্যারিওকাইনেসিস ও ক্ষতপূরণ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: মিয়োসিসে গ্যামেটের ক্রোমোজোম অর্ধেক (n) হওয়া এবং নিষেকের পর জাইগোটে তা পুনরায় দ্বিগুণ (2n) হওয়া।",
-      coreConcept: "পুং জননকোষ (n) + স্ত্রী জননকোষ (n) = জাইগোট (2n)। মিয়োসিস হয় বলেই প্রতিটি প্রজাতির ক্রোমোজোম সংখ্যা ও বৈশিষ্ট্য বংশপরম্পরায় নির্দিষ্ট থাকে (পৃষ্ঠা ৬০)।",
+      directAnswer: "সঠিক উত্তর: মিয়োসিস ও নিষেক।",
+      coreConcept: "মিয়োসিসে গ্যামেটের ক্রোমোজোম সংখ্যা অর্ধেক (n) হয় এবং নিষেকে দুটি গ্যামেট মিলে জাইগোটে আবার 2n হয়। তাই প্রতি প্রজন্মে ক্রোমোজোম সংখ্যা একই থাকে (পৃষ্ঠা ৬০)।",
       distractorAnalysis: {
-        opt_bio_3_54_a: "মাইটোসিস কেবল দৈহিক কোষের সংখ্যা বাড়ায়, গ্যামেটের ক্রোমোজোম সংখ্যা নিয়ন্ত্রণ করে না।",
-        opt_bio_3_54_c: "কোষপ্রাচীর শারীরিক আবরণ দেয়।",
-        opt_bio_3_54_d: "সাইটোকাইনেসিস না হলে বহুনিউক্লিয়াসযুক্ত কোষ তৈরি হয়।"
+        opt_bio_3_54_a: "এ দুটি দেহকোষের সংখ্যা বাড়ায়; গ্যামেটের ক্রোমোজোম সংখ্যা অর্ধেক করে না।",
+        opt_bio_3_54_c: "অঙ্গজ জনন অযৌন প্রক্রিয়া; এতে গ্যামেটের মিলন ঘটে না।",
+        opt_bio_3_54_d: "ক্ষতপূরণ দেহকোষের মাইটোসিসের কাজ; বংশপরম্পরার ক্রোমোজোম সংখ্যার সাথে সম্পর্কিত নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -825,7 +825,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       proTipShortcut: "n + n = 2n চক্র মিয়োসিসের সর্বশ্রেষ্ঠ দান!"
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -834,31 +834,31 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_55",
     topicId: "top_ssc_biology_ch3_5",
     type: "MCQ",
-    stem: "মিয়োসিস-২ বিভাজনটিকে নিচের কোনটির সাথে হুবহু তুলনা করা যায়?",
+    stem: "মিয়োসিস-২ বিভাজনটি নিচের কোনটির অনুরূপ?",
     options: [
-      { id: "opt_bio_3_55_a", text: "মাইটোসিস সমীকরণিক বিভাজন", isCorrect: true },
-      { id: "opt_bio_3_55_b", text: "অ্যামাইটোসিস প্রত্যক্ষ বিভাজন", isCorrect: false },
-      { id: "opt_bio_3_55_c", text: "মিয়োসিস-১ হ্রাস বিভাজন", isCorrect: false },
-      { id: "opt_bio_3_55_d", text: "দ্বি-ভাজন", isCorrect: false }
+      { id: "opt_bio_3_55_a", text: "মাইটোসিস", isCorrect: true },
+      { id: "opt_bio_3_55_b", text: "অ্যামাইটোসিস", isCorrect: false },
+      { id: "opt_bio_3_55_c", text: "মিয়োসিস-১", isCorrect: false },
+      { id: "opt_bio_3_55_d", text: "দ্বি-বিভাজন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: মাইটোসিস সমীকরণিক বিভাজন।",
+      directAnswer: "সঠিক উত্তর: মাইটোসিস।",
       coreConcept: "পাঠ্যবইয়ের পৃষ্ঠা ৬০ অনুযায়ী: দ্বিতীয় বিভাজনটি মূলত মাইটোসিসের অনুরূপ, অর্থাৎ ক্রোমোজোম সংখ্যার আর কোনো হ্রাস ঘটে না।"
       ,
       distractorAnalysis: {
         opt_bio_3_55_b: "অ্যামাইটোসিসে স্পিন্ডল গঠিত হয় না, কিন্তু মিয়োসিস-২ এ স্পিন্ডল গঠিত হয়।",
         opt_bio_3_55_c: "মিয়োসিস-১ এ ক্রোমোজোম হ্রাস পায়, কিন্তু মিয়োসিস-২ এ ক্রোমোজোম সমান থাকে।",
-        opt_bio_3_55_d: "দ্বি-ভাজন ব্যাকটিরিয়ায় ঘটে।"
+        opt_bio_3_55_d: "দ্বি-বিভাজন ব্যাকটেরিয়ার মতো আদিকোষী জীবে ঘটে; এতে স্পিন্ডল যন্ত্র গঠিত হয় না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.৩",
         pageNumber: 60
       },
-      proTipShortcut: "মিয়োসিস-২ = হুবহু মাইটোসিস সমবিভাজন।"
+      proTipShortcut: "মিয়োসিস-২ = মাইটোসিসের অনুরূপ সমবিভাজন।"
     },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -870,7 +870,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     stem: "একটি উন্নত সপুষ্পক উদ্ভিদের কাণ্ডের ভাজক কলা এবং ফুলের পরাগধানীর কোষ বিভাজন অণুবীক্ষণে পর্যবেক্ষণ করা হলো। দেখা গেল কাণ্ডের কোষে একটি মাতৃকোষ থেকে সমান ক্রোমোজোমযুক্ত দুটি অপত্য কোষ সৃষ্টি হচ্ছে। কিন্তু পরাগধানীর একটি মাতৃকোষ থেকে অর্ধেক সংখ্যক ক্রোমোজোম বিশিষ্ট চারটি ভিন্ন অপত্য কোষ সৃষ্টি হচ্ছে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে কাণ্ডের ভাজক কলায় মাইটোসিস এবং ফুলের পরাগধানীতে মিয়োসিস বিভাজন তুলে ধরা হয়েছে।",
+      directAnswer: "গ: পরাগধানীতে মিয়োসিস-১ ও মিয়োসিস-২ মিলে চারটি হ্যাপ্লয়েড কোষ হয়। ঘ: সেখানে মাইটোসিস হলে প্রতি প্রজন্মে ক্রোমোজোম দ্বিগুণ হতো; তাই উক্তিটি যথার্থ।",
       coreConcept: "মাইটোসিস ও মিয়োসিসের তুলনামূলক মেকানিজম এবং জননকোষ উৎপাদনে মিয়োসিসের হ্রাসমূলক রূপ।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -879,10 +879,10 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "হ্যাপ্লয়েড কোষ বলতে কী বোঝায় তা লেখা।" },
-      kha: { mark: 2, criteria: "মিয়োসিসকে হ্রাসমূলক বিভাজন বলা হয় কেন তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে পরাগধানীর কোষে সংঘটিত বিভাজন প্রক্রিয়াটির ধারাবাহিক ধাপসমূহ সংক্ষেপে বর্ণনা করা।" },
-      gha: { mark: 4, criteria: "“পরাগধানীতে যদি কাণ্ডের মতো বিভাজন হতো, তবে উদ্ভিদের অস্তিত্ব বিপন্ন হতো”—উক্তিটির যথার্থতা মূল্যায়ন করা।" }
+      ka: { mark: 1, criteria: "মাতৃকোষের অর্ধেক বা এক সেট (n) ক্রোমোজোম বললে ১" },
+      kha: { mark: 2, criteria: "ক্রোমোজোম অর্ধেক হওয়ার কথা ১; নিউক্লিয়াস দুবার বিভাজনের ব্যাখ্যা ১" },
+      ga: { mark: 3, criteria: "মিয়োসিস শনাক্ত ১; মিয়োসিস-১ ১; মিয়োসিস-২ ও চারটি কোষ ১" },
+      gha: { mark: 4, criteria: "2n গ্যামেট হতো ১; জাইগোটে 4n ও পরের প্রজন্মে বৃদ্ধি ১; বৈশিষ্ট্যের আমূল পরিবর্তন ১; সিদ্ধান্ত ১" }
     },
     difficulty: "HARD",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -897,7 +897,7 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     stem: "অণুবীক্ষণ যন্ত্রে একটি বিভাজনশীল কোষে দেখা গেল অপত্য ক্রোমোজোমগুলো দুই বিপরীত মেরুর দিকে অগ্রসর হচ্ছে। এদের মধ্যে কিছু ক্রোমোজোমের সেন্ট্রোমিয়ার মাঝখানের সামান্য একপাশে থাকায় ইংরেজি L বর্ণের রূপ ধারণ করেছে এবং অন্য কিছু ক্রোমোজোমে সেন্ট্রোমিয়ার একেবারে শেষ প্রান্তে থাকায় ইংরেজি I বর্ণের রূপ ধারণ করেছে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে অ্যানাফেজ চলনে সাবমেটাসেন্ট্রিক (L) ও টেলোসেন্ট্রিক (I) ক্রোমোজোমের রূপ আলোচিত হয়েছে।",
+      directAnswer: "গ: L হলো সাবমেটাসেন্ট্রিক, I হলো টেলোসেন্ট্রিক। ঘ: সেন্ট্রোমিয়ারের অবস্থান বাহুর দৈর্ঘ্য ঠিক করে, আর বাহুর দৈর্ঘ্যই অ্যানাফেজের আকৃতি ঠিক করে; উক্তিটি যথার্থ।",
       coreConcept: "অ্যানাফেজ মেরুমুখী চলনে সেন্ট্রোমিয়ারের অবস্থানের ওপর ভিত্তি করে ক্রোমোজোমের বাহুদ্বয়ের রূপান্তর।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -906,10 +906,10 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "টেলোসেন্ট্রিক ক্রোমোজোম কাকে বলে তা সংজ্ঞা আকারে লেখা।" },
-      kha: { mark: 2, criteria: "অ্যানাফেজ চলনে সেন্ট্রোমিয়ার কেন সর্বদা মেরুমুখী অগ্রগামী থাকে তা বুঝিয়ে লেখা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে বর্ণিত L ও I রূপের ক্রোমোজোম দুটির বাহুর অনুপাত ও বৈশিষ্ট্য তুলনামূলক ছকে উপস্থাপন করা।" },
-      gha: { mark: 4, criteria: "“সেন্ট্রোমিয়ারের অবস্থানই ক্রোমোজোমের অ্যানাফেজীয় রূপ নির্ধারণ করে”—উক্তিটির যথার্থতা মূল্যায়ন করা।" }
+      ka: { mark: 1, criteria: "সেন্ট্রোমিয়ার একেবারে প্রান্তে থাকার কথা লিখলে ১" },
+      kha: { mark: 2, criteria: "আকর্ষণ তন্তুর সংযোগ ১; টানের ফলে বাহু পেছনে থাকা ১" },
+      ga: { mark: 3, criteria: "নাম শনাক্ত ১; সেন্ট্রোমিয়ার ও বাহুর সঠিক তুলনা ২" },
+      gha: { mark: 4, criteria: "অবস্থান ও বাহুর সম্পর্ক ১; চারটি রূপের উদাহরণ ২; সিদ্ধান্ত ১" }
     },
     difficulty: "MEDIUM",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -921,22 +921,22 @@ export const biologyChapter3QuestionsBatch2: QuestionData[] = [
     id: "q_bio_3_CQ_04",
     topicId: "top_ssc_biology_ch3_4",
     type: "CQ_CREATIVE",
-    stem: "হাসপাতালের ক্যান্সার ইউনিটে ডা. রফিক রোগীদের সচেতন করার জন্য একটি সেমিনারে বললেন, “আমাদের দেহের কোষ বিভাজন অত্যন্ত সুনিয়ন্ত্রিতভাবে ঘটে। কিন্তু ক্ষতিকর কার্সিনোজেন যেমন তামাকের বিষাক্ত টার, অতিরিক্ত এক্স-রে বা তেজস্ক্রিয় বিকিরণ কোষের অভ্যন্তরীণ চেকপয়েন্ট নিয়ন্ত্রণ নষ্ট করে দেয়। ফলে কোষ অনিয়ন্ত্রিতভাবে বিভাজিত হয়ে প্রথমে টিউমার এবং পরবর্তীতে জীবনঘাতী ম্যালিগন্যান্ট ক্যান্সারে রূপ নেয়।”",
+    stem: "হাসপাতালের ক্যান্সার ইউনিটে ডা. রফিক একটি সেমিনারে বললেন, “আমাদের দেহের কোষ বিভাজন সুনিয়ন্ত্রিতভাবে ঘটে। কিন্তু কার্সিনোজেন, যেমন তামাকের টার, অতিরিক্ত এক্স-রে বা তেজস্ক্রিয় বিকিরণ এই নিয়ন্ত্রণ নষ্ট করতে পারে। তখন কোষ অনিয়ন্ত্রিতভাবে বিভাজিত হয়ে টিউমার সৃষ্টি করে, যা প্রাণঘাতী হলে তাকে ক্যান্সার বলে।”",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে কার্সিনোজেনের প্রভাবে স্বাভাবিক কোষচক্রের নিয়ন্ত্রণহীনতা ও ক্যান্সার সৃষ্টির মেকানিজম আলোচিত হয়েছে।",
+      directAnswer: "গ: কার্সিনোজেন DNA-র ক্ষতি করে বিভাজনের নিয়ন্ত্রণ নষ্ট করে, ফলে অনিয়ন্ত্রিত মাইটোসিস চলে। ঘ: কার্সিনোজেন এড়ালে ঝুঁকি অনেক কমে, তবে বংশগতি ও বয়সও কারণ হওয়ায় দ্রুত পরীক্ষাও দরকার।",
       coreConcept: "অনিয়ন্ত্রিত মাইটোসিস, চেকপয়েন্ট নিয়ন্ত্রণ বিনষ্ট হওয়া এবং কার্সিনোজেনসমূহের জীবনঘাতী প্রভাব।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২",
+        chapterName: "তৃতীয় অধ্যায়: কোষ বিভাজন · ৩.২ (পরিপূরক)",
         pageNumber: 58
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "টিউমার কাকে বলে তা নির্ভুল লেখা।" },
-      kha: { mark: 2, criteria: "সব টিউমারই ক্যান্সার নয় কেন তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে উল্লেখিত কার্সিনোজেনগুলো কীভাবে স্বাভাবিক কোষকে ক্যান্সার কোষে রূপান্তর করে তা বর্ণনা করা।" },
-      gha: { mark: 4, criteria: "“সচেতন জীবনযাপন ও ক্ষতিকর কার্সিনোজেন বর্জনই অনিয়ন্ত্রিত কোষ বিভাজন প্রতিরোধের প্রধান উপায়”—বিশ্লেষণমূলক মতামত দেওয়া।" }
+      ka: { mark: 1, criteria: "অনিয়ন্ত্রিত বিভাজনে সৃষ্ট কোষপিণ্ড বললে ১" },
+      kha: { mark: 2, criteria: "কেবল প্রাণঘাতী টিউমার ক্যান্সার ১; উদাহরণ বা কারণ ১" },
+      ga: { mark: 3, criteria: "DNA/নিয়ন্ত্রণ নষ্ট হওয়া ১; অবিরাম মাইটোসিস ১; টিউমার থেকে ক্যান্সার ১" },
+      gha: { mark: 4, criteria: "কার্সিনোজেন এড়ানোর যুক্তি ২; অন্য কারণ ও প্রাথমিক শনাক্তকরণ ১; সিদ্ধান্ত ১" }
     },
     difficulty: "HARD",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",

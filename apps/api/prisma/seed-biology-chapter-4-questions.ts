@@ -17,12 +17,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_01_d", text: "১২.৫ kcal", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ৭.৩ kcal।",
+      directAnswer: "সঠিক উত্তর: ৭.৩ kcal।",
       coreConcept: "ATP-এর প্রান্তীয় ফসফেটের উচ্চশক্তি সম্পন্ন বন্ধন ভেঙে ADP ও অজৈব ফসফেট তৈরি হলে ৭.৩ কিলোক্যালরি (৩০.৫৫ কিলোজুল) শক্তি বিমুক্ত হয়।",
       distractorAnalysis: {
-        opt_bio_4_01_a: "৫.৩ kcal কোনো স্বীকৃত মান নয়।",
+        opt_bio_4_01_a: "পাঠ্যবইয়ের মান ৭.৩ kcal; ৫.৩ kcal তার চেয়ে কম।",
         opt_bio_4_01_c: "৯.৩ kcal ফ্যাট জারণের প্রতি গ্রামের শক্তির কাছাকাছি মান, ATP-র নয়।",
-        opt_bio_4_01_d: "১২.৫ kcal মাত্রাতিরিক্ত উচ্চ মান।"
+        opt_bio_4_01_d: "১২.৫ kcal বইয়ে দেওয়া ৭.৩ kcal-এর চেয়ে অনেক বেশি।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -32,7 +32,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       proTipShortcut: "মনে রাখো: ATP-র শক্তি লাকি সেভেন পয়েন্ট থ্রি (7.3 kcal = 30.55 kJ)।"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -41,29 +41,29 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     id: "q_bio_4_02",
     topicId: "top_ssc_biology_ch4_1",
     type: "MCQ",
-    stem: "এডিনিন নামক নাইট্রোজেনঘটিত ক্ষারকের সাথে ৫-কার্বনবিশিষ্ট রাইবোজ সুগার যুক্ত হয়ে কোন যৌগটি গঠন করে?",
+    stem: "অ্যাডেনিন নামক নাইট্রোজেনঘটিত ক্ষারকের সাথে ৫-কার্বনবিশিষ্ট রাইবোজ সুগার যুক্ত হয়ে কোন যৌগটি গঠন করে?",
     options: [
-      { id: "opt_bio_4_02_a", text: "এডিনোসিন", isCorrect: true },
-      { id: "opt_bio_4_02_b", text: "এডিনাইলিক এসিড", isCorrect: false },
+      { id: "opt_bio_4_02_a", text: "অ্যাডিনোসিন", isCorrect: true },
+      { id: "opt_bio_4_02_b", text: "অ্যাডিনাইলিক এসিড", isCorrect: false },
       { id: "opt_bio_4_02_c", text: "গুয়ানিন", isCorrect: false },
       { id: "opt_bio_4_02_d", text: "এটিপি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: এডিনোসিন।",
-      coreConcept: "নাইট্রোজেনাস ক্ষারক এডিনিন এবং ৫-কার্বনবিশিষ্ট রাইবোজ সুগার যুক্ত হয়ে তৈরি হয় নিউক্লিওসাইড এডিনোসিন। এর সাথে ফসফেট যুক্ত হলে নিউক্লিওটাইড তৈরি হয়।",
+      directAnswer: "সঠিক উত্তর: অ্যাডিনোসিন।",
+      coreConcept: "নাইট্রোজেনাস ক্ষারক অ্যাডেনিন এবং ৫-কার্বনবিশিষ্ট রাইবোজ সুগার যুক্ত হয়ে তৈরি হয় নিউক্লিওসাইড অ্যাডিনোসিন। এর সাথে ফসফেট যুক্ত হলে নিউক্লিওটাইড তৈরি হয়।",
       distractorAnalysis: {
-        opt_bio_4_02_b: "এডিনোসিনের সাথে ফসফেট যুক্ত হলে এডিনাইলিক এসিড (AMP) গঠিত হয়।",
+        opt_bio_4_02_b: "অ্যাডিনোসিনের সাথে ফসফেট যুক্ত হলে অ্যাডিনাইলিক এসিড (AMP) গঠিত হয়।",
         opt_bio_4_02_c: "গুয়ানিন হলো একটি ভিন্ন নাইট্রোজেনঘটিত ক্ষারক।",
-        opt_bio_4_02_d: "এডিনোসিনের সাথে ৩টি ফসফেট গ্রুপ যুক্ত হলে ATP গঠিত হয়।"
+        opt_bio_4_02_d: "অ্যাডিনোসিনের সাথে ৩টি ফসফেট গ্রুপ যুক্ত হলে ATP গঠিত হয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.১",
-        pageNumber: 65
+        pageNumber: 66
       }
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -80,7 +80,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_03_d", text: "ডিকার্বক্সিলেশন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ফসফোরাইলেশন।",
+      directAnswer: "সঠিক উত্তর: ফসফোরাইলেশন।",
       coreConcept: "বহিঃস্থ শক্তি প্রয়োগ করে কোনো যৌগের সাথে ফসফেট যুক্ত করার প্রক্রিয়াকে ফসফোরাইলেশন বলে। বিপরীত প্রক্রিয়াটি ডিফসফোরাইলেশন।",
       distractorAnalysis: {
         opt_bio_4_03_a: "ডিফসফোরাইলেশন হলো ফসফেট অপসারিত হওয়া।",
@@ -90,11 +90,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.১",
-        pageNumber: 65
+        pageNumber: 66
       }
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড ২০২১",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -105,13 +105,13 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     type: "MCQ",
     stem: "ATP-কে কেন কোষের জৈব মুদ্রা বা শক্তি মুদ্রা (Biological Coin / Energy Currency) বলা হয়?",
     options: [
-      { id: "opt_bio_4_04_a", text: "এটি কোষে স্থায়ীভাবে অপরিবর্তিত থাকে", isCorrect: false },
-      { id: "opt_bio_4_04_b", text: "এটি সব ধরনের খাদ্য উপাদান তৈরিতে সরাসরি দ্রাবক হিসেবে কাজ করে", isCorrect: false },
-      { id: "opt_bio_4_04_c", text: "এটি শক্তি সঞ্চয় করে রাখে এবং যেকোনো জৈবনিক কাজে সরাসরি শক্তি লেনদেনের মাধ্যম হিসেবে কাজ করে", isCorrect: true },
-      { id: "opt_bio_4_04_d", text: "এটি কেবল কোষঝিল্লির গঠন তৈরিতে অংশ নেয়", isCorrect: false }
+      { id: "opt_bio_4_04_a", text: "এটি কোষে সব সময় অপরিবর্তিত থাকে", isCorrect: false },
+      { id: "opt_bio_4_04_b", text: "এটি খাদ্য উপাদানের দ্রাবক হিসেবে কাজ করে", isCorrect: false },
+      { id: "opt_bio_4_04_c", text: "এটি শক্তি জমা রাখে ও প্রয়োজনে সরবরাহ করে", isCorrect: true },
+      { id: "opt_bio_4_04_d", text: "এটি কেবল কোষঝিল্লির গঠনে অংশ নেয়", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: এটি শক্তি সঞ্চয় করে রাখে এবং যেকোনো জৈবনিক কাজে সরাসরি শক্তি লেনদেনের মাধ্যম হিসেবে কাজ করে।",
+      directAnswer: "সঠিক উত্তর: এটি শক্তি জমা রাখে ও প্রয়োজনে সরবরাহ করে।",
       coreConcept: "টাকা যেমন পকেটে রেখে যেকোনো প্রয়োজনে খরচ করা যায়, তেমনই কোষ খাদ্য জারণের শক্তি ATP-তে জমা রাখে এবং যে কোনো বিক্রিয়ায় তাৎক্ষণিক খরচ করে।",
       distractorAnalysis: {
         opt_bio_4_04_a: "ATP অপরিবর্তিত থাকে না, অনবরত ভেঙে ADP ও তৈরি হয়ে ATP-তে পরিণত হয় (ATP cycle)।",
@@ -121,11 +121,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.১",
-        pageNumber: 66
+        pageNumber: 67
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড ২০২০",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -137,12 +137,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     stem: "জীবদেহের শক্তি উৎপাদন, রূপান্তর এবং ব্যবহারের সার্বিক জৈবনিক প্রক্রিয়াকে জীববিজ্ঞানের কোন শাখায় আলোচনা করা হয়?",
     options: [
       { id: "opt_bio_4_05_a", text: "বায়োইনফরমেটিক্স", isCorrect: false },
-      { id: "opt_bio_4_05_b", text: "বায়োএনার্জেটিক্স (জীবনীশক্তি)", isCorrect: true },
+      { id: "opt_bio_4_05_b", text: "বায়োএনার্জেটিক্স", isCorrect: true },
       { id: "opt_bio_4_05_c", text: "বায়োমেট্রিক্স", isCorrect: false },
       { id: "opt_bio_4_05_d", text: "বায়োটেকনোলজি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: বায়োএনার্জেটিক্স (জীবনীশক্তি)।",
+      directAnswer: "সঠিক উত্তর: বায়োএনার্জেটিক্স।",
       coreConcept: "Bioenergetics হলো জীবপদার্থবিজ্ঞান ও শারীরতত্ত্বের সমন্বয়ে গঠিত শাখা যা জীবকোষের শক্তি রূপান্তর নিয়ে কাজ করে।",
       distractorAnalysis: {
         opt_bio_4_05_a: "বায়োইনফরমেটিক্স হলো জৈব তথ্য প্রক্রিয়াকরণ।",
@@ -152,11 +152,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.১",
-        pageNumber: 64
+        pageNumber: 66
       }
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড ২০১৯",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -168,19 +168,19 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     stem: "সাদিয়া লক্ষ্য করল তার ছোট ভাই ফুটবল খেলে এসে ক্লান্ত হয়ে হাঁপাচ্ছে। শিক্ষক বললেন, “আমাদের দেহের পেশি কোষ সচল রাখতে প্রতি মুহূর্তে এক বিশেষ রিচার্জেবল জৈব মুদ্রার ভাঙন ও গঠন ঘটে। ১ মোল এই অণু ভেঙে প্রায় ৭.৩ কিলোক্যালরি শক্তি মেলে যা খেলোয়াড়কে গতিশক্তি জোগায়।”",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকের অণুটি হলো ATP (Adenosine Triphosphate)।",
+      directAnswer: "গ: অণুটি ATP; এটি শক্তি জমা রাখে, প্রয়োজনে সরবরাহ করে ও বারবার পুনর্গঠিত হয় বলে শক্তি মুদ্রা। ঘ: ATP চক্র বন্ধ হলে পেশি, স্নায়ু, পরিবহন ও বৃদ্ধিসহ সব শক্তিনির্ভর কাজ থেমে যাবে।",
       coreConcept: "ATP-এর প্রান্তীয় ফসফেট বন্ধন ভেঙে শক্তি উৎপন্ন হওয়া এবং খাদ্য জারণের শক্তিতে পুনরায় ADP রিচার্জ হয়ে ATP-তে পরিণত হওয়ার অবিরাম চক্র।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.১",
-        pageNumber: 65
+        pageNumber: 66
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "জীবনীশক্তি (Bioenergetics) কী তা সঠিকভাবে লেখা।" },
-      kha: { mark: 2, criteria: "ফসফোরাইলেশন ও ডিফসফোরাইলেশনের মধ্যকার মৌলিক পার্থক্য সমীকরণসহ ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে নির্দেশিত অণুটিকে কেন জীবদেহের 'শক্তি মুদ্রা' বা 'জৈব মুদ্রা' বলা হয় তা ৩টি যুক্তিসহ উপস্থাপন করা।" },
-      gha: { mark: 4, criteria: "উক্ত অণুর চক্রাকার পুনরুৎপাদন (ATP Cycle) বাধাগ্রস্ত হলে মানবদেহের স্বাভাবিক জৈবনিক কাজে কী বিপর্যয় ঘটবে তা মূল্যায়ন করা।" }
+      ka: { mark: 1, criteria: "জৈব অণুর রাসায়নিক বন্ধন ভেঙে পাওয়া শক্তি—এ অর্থে লিখলে ১" },
+      kha: { mark: 2, criteria: "ফসফেট যুক্ত হওয়া ও শক্তি লাগা ১; ফসফেট বিচ্ছিন্ন হওয়া ও শক্তি বের হওয়া ১" },
+      ga: { mark: 3, criteria: "ATP শনাক্ত করে শক্তি জমা, প্রয়োজনে সরবরাহ ও পুনর্গঠন—প্রতিটি যুক্তিতে ১ করে ৩" },
+      gha: { mark: 4, criteria: "ATP চক্রের বর্ণনা ১; পেশি ও অন্যান্য কাজে প্রভাব ২; উদ্দীপকসহ সিদ্ধান্ত ১" }
     },
     difficulty: "MEDIUM",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -204,12 +204,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_07_d", text: "২৪ অণু", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ১২ অণু।",
+      directAnswer: "সঠিক উত্তর: ১২ অণু।",
       coreConcept: "সালোকসংশ্লেষণের পূর্ণ সমীকরণ: 6CO₂ + 12H₂O + আলো → C₆H₁₂O₆ + 6H₂O + 6O₂। অর্থাৎ ১২ অণু পানি বিক্রিয়ক হিসেবে প্রবেশ করে এবং ৬ অণু পানি উপজাত হিসেবে উৎপন্ন হয়।",
       distractorAnalysis: {
         opt_bio_4_07_a: "৬ অণু হলো উৎপাদ হিসেবে তৈরি পানির সংখ্যা বা CO₂-এর অণু সংখ্যা।",
-        opt_bio_4_07_c: "১৮ অণু কোনো সঠিক বিক্রিয়ক সংখ্যা নয়।",
-        opt_bio_4_07_d: "২৪ অণু ভুল।"
+        opt_bio_4_07_c: "১৮ অণু পানি হলে সমীকরণের দুই পাশে H ও O পরমাণু মেলে না।",
+        opt_bio_4_07_d: "২৪ হলো ১২ অণু পানিতে থাকা হাইড্রোজেন পরমাণুর সংখ্যা, পানির অণুর সংখ্যা নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -218,7 +218,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -235,7 +235,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_08_d", text: "এম. ডি. হ্যাচ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: এফ. এফ. ব্ল্যাকম্যান।",
+      directAnswer: "সঠিক উত্তর: এফ. এফ. ব্ল্যাকম্যান।",
       coreConcept: "ব্রিটিশ উদ্ভিদ শারীরতত্ত্ববিদ ব্ল্যাকম্যান (Blackman) ১৯০৫ সালে সালোকসংশ্লেষণের আলোক ও অন্ধকার পর্যায় চিহ্নিত করেন।",
       distractorAnalysis: {
         opt_bio_4_08_a: "ক্যালভিন C₃ চক্র আবিষ্কার করেন।",
@@ -249,7 +249,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -260,13 +260,13 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     type: "MCQ",
     stem: "সালোকসংশ্লেষণের আলোক নির্ভর পর্যায়ে পানির ফটোলাইসিসের ফলে কোনটি উৎপন্ন হয়?",
     options: [
-      { id: "opt_bio_4_09_a", text: "কেবল গ্লুকোজ ও কার্বন ডাই-অক্সাইড", isCorrect: false },
-      { id: "opt_bio_4_09_b", text: "হাইড্রোজেন আয়ন ($H^+$), ইলেকট্রন ($e^-$) ও অক্সিজেন ($O_2$)", isCorrect: true },
+      { id: "opt_bio_4_09_a", text: "গ্লুকোজ ও কার্বন ডাই-অক্সাইড", isCorrect: false },
+      { id: "opt_bio_4_09_b", text: "অক্সিজেন, হাইড্রোজেন আয়ন ও ইলেকট্রন", isCorrect: true },
       { id: "opt_bio_4_09_c", text: "ল্যাকটিক এসিড ও পানি", isCorrect: false },
       { id: "opt_bio_4_09_d", text: "পাইরুভিক এসিড ও ATP", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: হাইড্রোজেন আয়ন (H⁺), ইলেকট্রন (e⁻) ও অক্সিজেন (O₂)।",
+      directAnswer: "সঠিক উত্তর: অক্সিজেন, হাইড্রোজেন আয়ন ও ইলেকট্রন।",
       coreConcept: "সূর্যালোক ও ক্লোরোফিলের সহায়তায় পানি বিশ্লিষ্ট হওয়ার প্রক্রিয়াকে ফটোলাইসিস বলে: 2H₂O → 4H⁺ + 4e⁻ + O₂।",
       distractorAnalysis: {
         opt_bio_4_09_a: "গ্লুকোজ অন্ধকার পর্যায়ে উৎপন্ন হয়।",
@@ -280,7 +280,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড ২০২১",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -297,7 +297,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_10_d", text: "মাইটোকন্ড্রিয়া ম্যাট্রিক্সে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: থাইলাকয়েড পর্দায় (Thylakoid membrane)।",
+      directAnswer: "সঠিক উত্তর: থাইলাকয়েড পর্দায় (Thylakoid membrane)।",
       coreConcept: "থাইলাকয়েড পর্দায় ক্লোরোফিল অণু ও ফটোসিস্টেমগুলো সন্নিবেশিত থাকে যা সৌর ফোটন শোষণ করে আলোক বিক্রিয়া সম্পন্ন করে।",
       distractorAnalysis: {
         opt_bio_4_10_a: "স্ট্রোমায় অন্ধকার পর্যায় বা ক্যালভিন চক্র ঘটে।",
@@ -307,11 +307,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.২",
-        pageNumber: 68
+        pageNumber: 70
       }
     },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড ২০২০",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -320,7 +320,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     id: "q_bio_4_11",
     topicId: "top_ssc_biology_ch4_2",
     type: "MCQ",
-    stem: "সালোকসংশ্লেষণের আলোক পর্যায়ে উৎপন্ন কোন যৌগ দুটিকে একত্রে 'আত্মীকরণ শক্তি' (Assimilatory Power) বলা হয়?",
+    stem: "সালোকসংশ্লেষণের আলোক পর্যায়ে উৎপন্ন কোন যৌগ দুটিকে একত্রে 'আত্তীকরণ শক্তি' (Assimilatory Power) বলা হয়?",
     options: [
       { id: "opt_bio_4_11_a", text: "ATP এবং ADP", isCorrect: false },
       { id: "opt_bio_4_11_b", text: "ATP এবং $NADPH + H^+$", isCorrect: true },
@@ -328,8 +328,8 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_11_d", text: "পানি এবং অক্সিজেন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ATP এবং NADPH + H⁺।",
-      coreConcept: "আলোক বিক্রিয়ায় সৃষ্ট ATP রাসায়নিক শক্তি যোগায় এবং NADPH+H⁺ বিজারক হিসেবে অন্ধকার পর্যায়ে CO₂ বিজারণ ঘটিয়ে শর্করা তৈরি করে বিধায় এদের আত্মীকরণ শক্তি বলে।",
+      directAnswer: "সঠিক উত্তর: ATP এবং NADPH + H⁺।",
+      coreConcept: "আলোক বিক্রিয়ায় সৃষ্ট ATP রাসায়নিক শক্তি যোগায় এবং NADPH+H⁺ বিজারক হিসেবে অন্ধকার পর্যায়ে CO₂ বিজারণ ঘটিয়ে শর্করা তৈরি করে বিধায় এদের আত্তীকরণ শক্তি বলে।",
       distractorAnalysis: {
         opt_bio_4_11_a: "ADP হলো নিম্নশক্তির যৌগ।",
         opt_bio_4_11_c: "NADP⁺ হলো জারিত রূপ।",
@@ -337,12 +337,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.২",
+        chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.২ (পরিপূরক)",
         pageNumber: 69
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড ২০২০",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -354,22 +354,22 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     stem: "জীববিজ্ঞান ল্যাবে শিক্ষক একটি বিকারে সবুজ শৈবাল রেখে তার ওপর আলো ফেললেন। শিক্ষার্থীরা দেখল দ্রবণ থেকে অবিরাম গ্যাসের বুদবুদ উঠছে। শিক্ষক বললেন, “এই বিক্রিয়ার প্রথম পর্যায়টি ক্লোরোপ্লাস্টের ঝিল্লিতে সূর্যালোকের সাহায্যে সম্পন্ন হয়, যেখানে পানি ভেঙে একটি অপরিহার্য গ্যাস বায়ুমণ্ডলে মুক্ত হয় এবং উচ্চশক্তির দুটি যৌগ উৎপন্ন হয়।”",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে সালোকসংশ্লেষণের আলোক নির্ভর পর্যায় ও পানির ফটোলাইসিস ইঙ্গিত করা হয়েছে।",
-      coreConcept: "থাইলাকয়েডে পানির ফটোলাইসিস এবং ফটোফসফোরাইলেশন ও NADP⁺ বিজারণের মাধ্যমে আত্মীকরণ শক্তি তৈরি।",
+      directAnswer: "গ: প্রথম পর্যায়টি আলোকনির্ভর; এতে ফটোলাইসিসে O₂ এবং ফটোফসফোরাইলেশনে ATP ও NADPH তৈরি হয়। ঘ: ATP ও NADPH না থাকলে CO₂ বিজারিত হতো না, তাই শর্করাও হতো না।",
+      coreConcept: "থাইলাকয়েডে পানির ফটোলাইসিস এবং ফটোফসফোরাইলেশন ও NADP⁺ বিজারণের মাধ্যমে আত্তীকরণ শক্তি তৈরি।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.২",
-        pageNumber: 68
+        pageNumber: 69
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "ফটোফসফোরাইলেশন (Photophosphorylation) কী তা নির্ভুল লেখা।" },
-      kha: { mark: 2, criteria: "সালোকসংশ্লেষণে নির্গত অক্সিজেনের মূল উৎস যে পানি তা বৈজ্ঞানিক পরীক্ষার উদ্ধৃতি দিয়ে বুঝিয়ে লেখা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকের বুদবুদ নির্গমনকারী প্রথম পর্যায়ের রাসায়নিক ধাপসমূহ প্রবাহচিত্রের সাহায্যে উপস্থাপন করা।" },
-      gha: { mark: 4, criteria: "উক্ত পর্যায়ে উৎপন্ন 'আত্মীকরণ শক্তি' অনুপস্থিত থাকলে উদ্ভিদে শর্করা সংশ্লেষণ অসম্ভব হতো—বিশ্লেষণ করা।" }
+      ka: { mark: 1, criteria: "আলোকশক্তিতে ADP ও Pi থেকে ATP তৈরির কথা লিখলে ১" },
+      kha: { mark: 2, criteria: "অক্সিজেনের উৎস পানি বললে ১; ফটোলাইসিস বা আইসোটোপ পরীক্ষার যুক্তিতে ১" },
+      ga: { mark: 3, criteria: "ফোটন শোষণ ১; ফটোলাইসিস ও O₂ ১; ATP ও NADPH উৎপাদন ১" },
+      gha: { mark: 4, criteria: "আত্তীকরণ শক্তি শনাক্ত ১; ATP-র ভূমিকা ১; NADPH-এর ভূমিকা ১; উদ্দীপকসহ সিদ্ধান্ত ১" }
     },
     difficulty: "HARD",
-    boardSource: "চট্টগ্রাম বোর্ড সৃজনশীল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -390,7 +390,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_13_d", text: "৩-ফসফোগ্লিসারিক এসিড (3-PGA)", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: রাইবুলোজ ১,৫-বিসফসফেট (RuBP)।",
+      directAnswer: "সঠিক উত্তর: রাইবুলোজ ১,৫-বিসফসফেট (RuBP)।",
       coreConcept: "৫-কার্বনবিশিষ্ট RuBP পরিবেশের CO₂ গ্যাস গ্রহণ করে রুবিস্কো এনজাইমের সহায়তায় অস্থায়ী কিটো এসিড তৈরি করে যা দ্রুত ভেঙে ৩-PGA তে পরিণত হয়।",
       distractorAnalysis: {
         opt_bio_4_13_a: "PEP হলো C₄ চক্রের প্রথম CO₂ গ্রাহক।",
@@ -399,12 +399,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৩",
+        chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৩ (পরিপূরক)",
         pageNumber: 70
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -421,7 +421,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_14_d", text: "ম্যালিক এসিড", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: অক্সালোঅ্যাসিটিক এসিড (OAA)।",
+      directAnswer: "সঠিক উত্তর: অক্সালোঅ্যাসিটিক এসিড (OAA)।",
       coreConcept: "C₄ উদ্ভিদে প্রথম স্থায়ী যৌগ ৪-কার্বনবিশিষ্ট অক্সালোঅ্যাসিটিক এসিড (Oxaloacetic acid)।",
       distractorAnalysis: {
         opt_bio_4_14_a: "৩-PGA হলো ৩-কার্বনবিশিষ্ট C₃ চক্রের প্রথম স্থায়ী উৎপাদ।",
@@ -431,11 +431,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৩",
-        pageNumber: 71
+        pageNumber: 70
       }
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -452,7 +452,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_15_d", text: "পাট ও সরিষা", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ভুট্টা ও আখ।",
+      directAnswer: "সঠিক উত্তর: ভুট্টা ও আখ।",
       coreConcept: "ভুট্টা, আখ, বিভিন্ন প্রজাতির ঘাস এবং আমারান্থাস হলো আদর্শ C₄ উদ্ভিদ যেখানে উচ্চ তাপমাত্রা ও আলোতেও সালোকসংশ্লেষণের হার বেশি থাকে।",
       distractorAnalysis: {
         opt_bio_4_15_a: "ধান ও গম C₃ উদ্ভিদ।",
@@ -462,11 +462,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৩",
-        pageNumber: 71
+        pageNumber: 70
       }
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড ২০২১",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -483,7 +483,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_16_d", text: "৫০° সে. থেকে ৬০° সে.", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ২২° সে. থেকে ৩৫° সে.।",
+      directAnswer: "সঠিক উত্তর: ২২° সে. থেকে ৩৫° সে.।",
       coreConcept: "এনজাইমের সর্বোত্তম সক্রিয়তার জন্য সালোকসংশ্লেষণের অপটিমাম তাপমাত্রা হলো ২২°–৩৫° সেলসিয়াস।",
       distractorAnalysis: {
         opt_bio_4_16_a: "১০°-১৫° সে. তাপমাত্রায় এনজাইমের গতি কমে বিক্রিয়া শ্লথ হয়।",
@@ -497,7 +497,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "কুমিল্লা বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -514,8 +514,8 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_17_d", text: "ক্লোরিন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ম্যাগনেসিয়াম।",
-      coreConcept: "ক্লোরোফিল অণুর পরফিরিন বলয়ের কেন্দ্রে ম্যাগনেসিয়াম ($Mg^{2+}$) থাকে এবং নাইট্রোজেন এর চারপাশে যুক্ত থাকে।",
+      directAnswer: "সঠিক উত্তর: ম্যাগনেসিয়াম।",
+      coreConcept: "ক্লোরোফিলের প্রধান উপকরণ নাইট্রোজেন ও ম্যাগনেসিয়াম (পৃষ্ঠা ৭২)। ক্লোরোফিল অণুর কেন্দ্রে থাকে একটি ম্যাগনেসিয়াম আয়ন, আর তাকে ঘিরে থাকে নাইট্রোজেন।",
       distractorAnalysis: {
         opt_bio_4_17_a: "ক্যালসিয়াম মধ্যপর্দা তৈরিতে ব্যবহৃত হয়।",
         opt_bio_4_17_c: "সোডিয়াম উদ্ভিদের জন্য অপরিহার্য মুখ্য উপাদান নয়।",
@@ -528,7 +528,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -540,22 +540,22 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     stem: "কৃষি গবেষণা ইনস্টিটিউটের একজন বিজ্ঞানী লক্ষ্য করলেন, গ্রীষ্মের প্রখর রোদে ও উচ্চ তাপমাত্রায় ধান গাছের ফলন কমে গেলেও ভুট্টার জমিতে সালোকসংশ্লেষণের হার দারুণ বৃদ্ধি পায় এবং ভুট্টার পাতা বেশি পরিমাণে শর্করা জমা করে। ধান গাছে প্রথম উৎপন্ন স্থায়ী পদার্থ ৩ কার্বনের হলেও ভুট্টায় তা ৪ কার্বনবিশিষ্ট।",
     options: null,
     explanation: {
-      directAnswer: "ধান হলো C₃ উদ্ভিদ এবং ভুট্টা হলো C₄ উদ্ভিদ।",
+      directAnswer: "গ: ধান C₃ ও ভুট্টা C₄ উদ্ভিদ; পার্থক্য প্রথম স্থায়ী পদার্থ, গতিপথ ও হারে। ঘ: উষ্ণ ও প্রখর আলোয় C₄ উদ্ভিদের উৎপাদন বেশি, তাই খাদ্যনিরাপত্তায় এর সম্ভাবনা বড়; তবে প্রধান খাদ্য ধানও দরকার।",
       coreConcept: "C₄ উদ্ভিদে ফটোরেস্পিরেশন না থাকায় এবং PEP কার্বক্সিলেজ উচ্চ দক্ষতাসম্পন্ন হওয়ায় প্রখর রোদ ও গরমেও C₄ উদ্ভিদ বেশি কার্যকর।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৩",
-        pageNumber: 71
+        pageNumber: 70
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "C₃ উদ্ভিদ কাকে বলে তা নির্ভুল লেখা।" },
-      kha: { mark: 2, criteria: "সালোকসংশ্লেষণে লাল ও নীল আলোতে হার বেশি কিন্তু সবুজ আলোতে কম কেন ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে উল্লিখিত ধান ও ভুট্টার মধ্যে কার্বন বিজারণ গতিপথের ৩টি মূল পার্থক্য ছকে লিখ।" },
-      gha: { mark: 4, criteria: "জলবায়ু পরিবর্তনের বৈশ্বিক উষ্ণায়নে C₃ উদ্ভিদের তুলনায় C₄ উদ্ভিদের খাদ্য নিরাপত্তা নিশ্চিত করার সক্ষমতা বিশ্লেষণ করো।" }
+      ka: { mark: 1, criteria: "প্রথম স্থায়ী পদার্থ ৩-কার্বনবিশিষ্ট—উল্লেখ করলে ১" },
+      kha: { mark: 2, criteria: "ক্লোরোফিল লাল ও নীল আলো শোষণ করে ১; সবুজ আলো প্রতিফলিত হওয়ায় শক্তি কম মেলে ১" },
+      ga: { mark: 3, criteria: "ধান ও ভুট্টার প্রতিটি সঠিক পার্থক্যের জন্য ১ করে ৩" },
+      gha: { mark: 4, criteria: "C₄-এর হার ও উৎপাদন বেশি ১; উচ্চ তাপমাত্রায় সুবিধা ১; C₃-এর সীমা ও গুরুত্ব ১; সিদ্ধান্ত ১" }
     },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড মডেল প্রশ্ন",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -570,13 +570,13 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     type: "MCQ",
     stem: "শ্বসন প্রক্রিয়াকে জীবদেহের একটি অপচিতিমূলক (Catabolic) প্রক্রিয়া বলা হয় কেন?",
     options: [
-      { id: "opt_bio_4_19_a", text: "এতে সরল উপাদান যুক্ত হয়ে জটিল খাদ্য তৈরি হয়", isCorrect: false },
-      { id: "opt_bio_4_19_b", text: "এতে জটিল খাদ্য জারিত ও বিশ্লিষ্ট হয়ে সরল অণুতে পরিণত হয় এবং শুষ্ক ওজন হ্রাস পায়", isCorrect: true },
-      { id: "opt_bio_4_19_c", text: "এতে কেবল সূর্যালোক শোষিত হয়", isCorrect: false },
-      { id: "opt_bio_4_19_d", text: "এতে কোনো শক্তি উৎপন্ন হয় না", isCorrect: false }
+      { id: "opt_bio_4_19_a", text: "সরল উপাদান যুক্ত হয়ে জটিল খাদ্য তৈরি হয়", isCorrect: false },
+      { id: "opt_bio_4_19_b", text: "জটিল খাদ্য জারিত হয়ে সরল দ্রব্যে পরিণত হয়", isCorrect: true },
+      { id: "opt_bio_4_19_c", text: "সূর্যালোক শোষিত হয়ে খাদ্যে জমা হয়", isCorrect: false },
+      { id: "opt_bio_4_19_d", text: "প্রক্রিয়াটিতে কোনো শক্তি উৎপন্ন হয় না", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: এতে জটিল খাদ্য জারিত ও বিশ্লিষ্ট হয়ে সরল অণুতে পরিণত হয় এবং শুষ্ক ওজন হ্রাস পায়।",
+      directAnswer: "সঠিক উত্তর: জটিল খাদ্য জারিত হয়ে সরল দ্রব্যে পরিণত হয়।",
       coreConcept: "যে জৈবনিক বিক্রিয়ায় দেহের সঞ্চিত জটিল পদার্থ ভেঙে ওজন কমে যায় তাকে অপচিতিমূলক (destructive/catabolic) প্রক্রিয়া বলে।",
       distractorAnalysis: {
         opt_bio_4_19_a: "এটি উপচিতিমূলক বা অ্যানাবলিক প্রক্রিয়ার সংজ্ঞা (যেমন: সালোকসংশ্লেষণ)।",
@@ -590,7 +590,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -607,8 +607,8 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_20_d", text: "৩৮টি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ২টি।",
-      coreConcept: "অবাত শ্বসনে মাইটোকন্ড্রিয়া ও অক্সিজেনের অনুপস্থিতিতে ইলেকট্রন পরিবহন তন্ত্র চলে না, ফলে গ্লাইকোলাইসিসে সৃষ্ট নিট ২ অণু ATP-ই একমাত্র শক্তি উৎপাদ।",
+      directAnswer: "সঠিক উত্তর: ২টি।",
+      coreConcept: "অবাত শ্বসনে অক্সিজেন না থাকায় অক্সিডেটিভ ফসফোরাইলেশন চলে না। গ্লাইকোলাইসিসে ৪ অণু ATP তৈরি হয়ে ২ অণু খরচ হয়, তাই নিট পাওয়া যায় মাত্র ২ অণু ATP (পৃষ্ঠা ৭৯)।",
       distractorAnalysis: {
         opt_bio_4_20_b: "৪টি হলো মোট উৎপন্ন ATP (যার ২টি গ্লাইকোলাইসিসে প্রারম্ভে খরচ হয়)।",
         opt_bio_4_20_c: "৩৬টি আধুনিক সবাত শ্বসনের মান হিসেবে ধরা হয়।",
@@ -617,11 +617,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৪",
-        pageNumber: 80
+        pageNumber: 79
       }
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -638,21 +638,21 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_21_d", text: "অক্সালোঅ্যাসিটিক এসিড", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ইথাইল অ্যালকোহল ও কার্বন ডাই-অক্সাইড।",
+      directAnswer: "সঠিক উত্তর: ইথাইল অ্যালকোহল ও কার্বন ডাই-অক্সাইড।",
       coreConcept: "ইস্টের অ্যালকোহলিক গাঁজনে সমীকরণ: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ + শক্তি (২ ATP)।",
       distractorAnalysis: {
         opt_bio_4_21_a: "ল্যাকটিক এসিড ব্যাকটেরিয়া ও মানুষের পেশিতে তৈরি হয়।",
-        opt_bio_4_21_c: "মিথাইল অ্যালকোহল বিষাক্ত, তা শ্বসনে উৎপন্ন হয় না।",
+        opt_bio_4_21_c: "মিথাইল অ্যালকোহল বা অক্সিজেন কোনোটিই অবাত শ্বসনের উৎপাদ নয়।",
         opt_bio_4_21_d: "অক্সালোঅ্যাসিটিক এসিড C₄ চক্রের যৌগ।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৪",
-        pageNumber: 80
+        pageNumber: 79
       }
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -669,7 +669,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_22_d", text: "অক্সালিক এসিড", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ল্যাকটিক এসিড।",
+      directAnswer: "সঠিক উত্তর: ল্যাকটিক এসিড।",
       coreConcept: "অক্সিজেনের সাময়িক ঘাটতিতে পেশিকোষে অবাত শ্বসন ঘটে এবং ল্যাকটিক এসিড ($C_3H_6O_3$) সঞ্চিত হয়ে পেশি অবসাদ ও ব্যথা তৈরি করে।",
       distractorAnalysis: {
         opt_bio_4_22_a: "ম্যালিক এসিড উদ্ভিদে পাওয়া যায়।",
@@ -678,12 +678,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-        chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৪",
-        pageNumber: 80
+        chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৪ (পরিপূরক)",
+        pageNumber: 79
       }
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড ২০২০",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -692,7 +692,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     id: "q_bio_4_23",
     topicId: "top_ssc_biology_ch4_4",
     type: "MCQ",
-    stem: "বেকারি শিল্পে পাউরুটি নরম, ফাঁপা ও ছিদ্রযুক্ত করতে নিচের কোন অণুজীবটির সন্ধান বা অবাত শ্বসন প্রক্রিয়া কাজে লাগানো হয়?",
+    stem: "পাউরুটি ফোলাতে বেকারিতে কোন অণুজীবের অবাত শ্বসন কাজে লাগানো হয়?",
     options: [
       { id: "opt_bio_4_23_a", text: "পেনিসিলিয়াম ছত্রাক", isCorrect: false },
       { id: "opt_bio_4_23_b", text: "ইস্ট (Yeast)", isCorrect: true },
@@ -700,8 +700,8 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_23_d", text: "স্পাইরোগাইরা শৈবাল", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ইস্ট (Yeast)।",
-      coreConcept: "ইস্ট ময়দার চিনির অবাত সন্ধান ঘটিয়ে CO₂ গ্যাস তৈরি করে। উত্তাপে এই গ্যাস বের হওয়ার সময় পাউরুটিকে ফুলিয়ে নরম ও ফাঁপা করে তোলে।",
+      directAnswer: "সঠিক উত্তর: ইস্ট (Yeast)।",
+      coreConcept: "ইস্টের অবাত শ্বসনে অ্যালকোহল ও CO₂ তৈরি হয়। এই CO₂ গ্যাসের চাপে রুটি ফুলে গিয়ে ভেতরে ফাঁপা হয় (পৃষ্ঠা ৮১)।",
       distractorAnalysis: {
         opt_bio_4_23_a: "পেনিসিলিয়াম থেকে অ্যান্টিবায়োটিক পেনিসিলিন পাওয়া যায়।",
         opt_bio_4_23_c: "অ্যাগারিকাস হলো মাশরুম।",
@@ -714,7 +714,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড ২০২১",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -726,22 +726,22 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     stem: "একটি বেকারিতে ময়দা, চিনি ও উষ্ণ পানিতে বিশেষ পাউডার (ইস্ট) মিশিয়ে খামির তৈরি করে ঢাকনা দিয়ে রাখা হলো। ১ ঘণ্টা পর খামিরটি ফুলে দ্বিগুণ আয়তন ধারণ করল। একই সময়ে একজন শ্রমিক ভারী বস্তা টানার পর হাত-পায়ের পেশিতে তীব্র ব্যথায় বসে পড়লেন।",
     options: null,
     explanation: {
-      directAnswer: "খামির ফোলা হলো ইস্টের অবাত শ্বসনে CO₂ তৈরি এবং শ্রমিকের পেশি ব্যথা হলো অক্সিজেনের অভাবে ল্যাকটিক এসিড জমা হওয়া।",
+      directAnswer: "গ: ইস্টের অবাত শ্বসনে তৈরি CO₂ খামির ফুলিয়েছে। ঘ: অক্সিজেনের ঘাটতিতে শ্রমিকের পেশিতে ল্যাকটিক এসিড তৈরি হয়েছে; বিশ্রামে অক্সিজেন পেয়ে তা অপসারিত হয় এবং সবাত শ্বসন ফিরে আসে।",
       coreConcept: "অবাত শ্বসনের দুই প্রধান রূপ: ইস্টের অ্যালকোহলিক গাঁজন এবং পেশিকোষের ল্যাকটিক এসিড গাঁজন।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৪",
-        pageNumber: 80
+        pageNumber: 79
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "অবাত শ্বসন কাকে বলে তা নির্ভুল লেখা।" },
-      kha: { mark: 2, criteria: "সবাত ও অবাত শ্বসনে উৎপন্ন শক্তির পরিমাণের আকাশ-পাতাল পার্থক্যের কারণ ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকের বেকারির খামির ফুলে ওঠার পেছনের রাসায়নিক প্রক্রিয়া সমীকরণসহ বর্ণনা করা।" },
-      gha: { mark: 4, criteria: "উদ্দীপকের শ্রমিকের পেশিতে যে প্রক্রিয়া ঘটেছে তা বিশ্রামের পর কীভাবে স্বাভাবিক হয় শারীরবৃত্তীয়ভাবে বিশ্লেষণ করো।" }
+      ka: { mark: 1, criteria: "অক্সিজেনের অনুপস্থিতি উল্লেখ করলে ১" },
+      kha: { mark: 2, criteria: "সবাতে সম্পূর্ণ জারণ ও ৩৮ ATP ১; অবাতে অসম্পূর্ণ জারণ ও ২ ATP ১" },
+      ga: { mark: 3, criteria: "ইস্টের অবাত শ্বসন শনাক্ত ১; সঠিক সমীকরণ ১; CO₂-এর চাপে ফোলা ১" },
+      gha: { mark: 4, criteria: "ল্যাকটিক এসিড তৈরির কারণ ২; বিশ্রামে অক্সিজেন সরবরাহ ও অপসারণ ১; সিদ্ধান্ত ১" }
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড সৃজনশীল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -762,21 +762,21 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_25_d", text: "ইলেকট্রন প্রবাহ তন্ত্র", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: গ্লাইকোলাইসিস।",
+      directAnswer: "সঠিক উত্তর: গ্লাইকোলাইসিস।",
       coreConcept: "গ্লাইকোলাইসিস সবাত ও অবাত উভয় শ্বসনের সাধারণ প্রথম ধাপ, যা সাইটোপ্লাজমে অক্সিজেন ছাড়াই সম্পন্ন হয়।",
       distractorAnalysis: {
-        opt_bio_4_25_b: "অ্যাসিটাইল কো-এ সাইটোপ্লাজম ও মাইটোকন্ড্রিয়া সংযোগস্থলে ঘটে।",
+        opt_bio_4_25_b: "অ্যাসিটাইল কো-এ সৃষ্টির বিক্রিয়া মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে ঘটে।",
         opt_bio_4_25_c: "ক্রেবস চক্র মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে ঘটে।",
         opt_bio_4_25_d: "ইলেকট্রন প্রবাহ তন্ত্রে সরাসরি অক্সিজেনের প্রয়োজন হয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৫",
-        pageNumber: 77
+        pageNumber: 78
       }
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -788,12 +788,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     stem: "সবাত শ্বসনে ক্রেবস চক্রটি কোষের কোন অংশে সংঘটিত হয়?",
     options: [
       { id: "opt_bio_4_26_a", text: "সাইটোপ্লাজমে", isCorrect: false },
-      { id: "opt_bio_4_26_b", text: "মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে (Matrix)", isCorrect: true },
-      { id: "opt_bio_4_26_c", text: "ক্লোরোপ্লাস্টের গ্রানায়", isCorrect: false },
+      { id: "opt_bio_4_26_b", text: "মাইটোকন্ড্রিয়ায়", isCorrect: true },
+      { id: "opt_bio_4_26_c", text: "ক্লোরোপ্লাস্টে", isCorrect: false },
       { id: "opt_bio_4_26_d", text: "নিউক্লিওলাসে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: মাইটোকন্ড্রিয়ার ম্যাট্রিক্সে (Matrix)।",
+      directAnswer: "সঠিক উত্তর: মাইটোকন্ড্রিয়ায়।",
       coreConcept: "ক্রেবস চক্রের যাবতীয় ডিকার্বক্সিলেশন ও ডিহাইড্রোজিনেশন বিক্রিয়া মাইটোকন্ড্রিয়ার অভ্যন্তরীণ তরল ধাত্র বা ম্যাট্রিক্সে ঘটে।",
       distractorAnalysis: {
         opt_bio_4_26_a: "সাইটোপ্লাজমে গ্লাইকোলাইসিস ঘটে।",
@@ -807,7 +807,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড ২০২০",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -824,12 +824,12 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_27_d", text: "৪ অণু", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ৩ অণু।",
+      directAnswer: "সঠিক উত্তর: ৩ অণু।",
       coreConcept: "NCTB পাঠ্যবই অনুযায়ী ইলেকট্রন প্রবাহ তন্ত্রে ১ অণু NADH+H⁺ থেকে ৩টি ATP এবং ১ অণু FADH₂ থেকে ২টি ATP পাওয়া যায়।",
       distractorAnalysis: {
         opt_bio_4_27_a: "১টি ATP হলো ১টি GTP-র মান।",
         opt_bio_4_27_b: "২টি ATP হলো ১টি FADH₂-এর সমতুল্য।",
-        opt_bio_4_27_d: "৪ অণু ভুল।"
+        opt_bio_4_27_d: "৪ অণু হলো ২ অণু FADH₂ থেকে পাওয়া ATP; ১ অণু NADH+H⁺ থেকে নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -838,7 +838,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড ২০২০",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -855,7 +855,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       { id: "opt_bio_4_28_d", text: "৩৮টি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ২৪টি।",
+      directAnswer: "সঠিক উত্তর: ২৪টি।",
       coreConcept: "ক্রেবস চক্রে তৈরি হয়: ২ GTP (= ২ ATP) + ৬ NADH (= ১৮ ATP) + ২ FADH₂ (= ৪ ATP) = মোট ২৪টি ATP।",
       distractorAnalysis: {
         opt_bio_4_28_a: "৮টি ATP আসে গ্লাইকোলাইসিস থেকে।",
@@ -869,7 +869,7 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     difficulty: "HARD",
-    boardSource: "যশোর বোর্ড ২০১৯",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -880,14 +880,14 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     type: "MCQ",
     stem: "অঙ্কুরিত ছোলা বীজের শ্বসন পরীক্ষায় জীবন্ত বীজের ফ্লাস্কে রাখা থার্মোমিটারের পারদ স্তম্ভ উপরে ওঠে কেন?",
     options: [
-      { id: "opt_bio_4_29_a", text: "বীজ পানি শোষণ করে ফুলে ওঠায়", isCorrect: false },
-      { id: "opt_bio_4_29_b", text: "সবাত শ্বসনে খাদ্য জারণের শক্তি তাপ হিসেবে নির্গত হওয়ায়", isCorrect: true },
-      { id: "opt_bio_4_29_c", text: "বাতাস থেকে অক্সিজেন দ্রুত প্রবেশ করায়", isCorrect: false },
-      { id: "opt_bio_4_29_d", text: "ফ্লাস্কের কাচ তাপ শোষণ করায়", isCorrect: false }
+      { id: "opt_bio_4_29_a", text: "বীজ পানি শোষণ করে ফুলে ওঠায়", isCorrect: false },
+      { id: "opt_bio_4_29_b", text: "শ্বসনে তাপশক্তি নির্গত হওয়ায়", isCorrect: true },
+      { id: "opt_bio_4_29_c", text: "বাতাস থেকে অক্সিজেন প্রবেশ করায়", isCorrect: false },
+      { id: "opt_bio_4_29_d", text: "ফ্লাস্কের কাচ তাপ শোষণ করায়", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: সবাত শ্বসনে খাদ্য জারণের শক্তি তাপ হিসেবে নির্গত হওয়ায়।",
-      coreConcept: "শ্বসন একটি তাপোৎপাদী জৈব-রাসায়নিক প্রক্রিয়া। উৎপন্ন রাসায়নিক শক্তির একটি বড় অংশ তাপশক্তি হিসেবে পরিবেশে নির্গত হয়, যা পারদ স্তম্ভকে প্রসারিত করে।",
+      directAnswer: "সঠিক উত্তর: শ্বসনে তাপশক্তি নির্গত হওয়ায়।",
+      coreConcept: "অঙ্কুরিত ছোলা সজীব, তাই এতে শ্বসন চলতে থাকে। শ্বসনে খাদ্যের শক্তির একটি অংশ তাপ হিসেবে বের হয় এবং থার্মোমিটারের তাপমাত্রা বাড়ে (পৃষ্ঠা ৮১)।",
       distractorAnalysis: {
         opt_bio_4_29_a: "পানি শোষণ তাপ বাড়ায় না।",
         opt_bio_4_29_c: "অক্সিজেন তাপ বৃদ্ধি করে না।",
@@ -896,11 +896,11 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "চতুর্থ অধ্যায়: জীবনীশক্তি · ৪.৫",
-        pageNumber: 82
+        pageNumber: 81
       }
     },
     difficulty: "MEDIUM",
-    boardSource: "ময়মনসিংহ বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -909,10 +909,10 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
     id: "q_bio_4_30",
     topicId: "top_ssc_biology_ch4_5",
     type: "CQ_CREATIVE",
-    stem: "শিক্ষক বোর্ডে একটি ছক আঁকলেন:\nধাপ X (সাইটোপ্লাজম): গ্লুকোজ → ২ অণু যৌগ P + নিট ২টি ATP + ২ অণু Q\nধাপ Y (মাইটোকন্ড্রিয়া): ২ অণু P → অ্যাসিটাইল কো-এ → ক্রেবস চক্র → ২৪টি ATP।\nশিক্ষক বললেন, “এই সার্বিক প্রক্রিয়ায় মোট ৩৮টি ATP ও ৬৮৬ কিলোক্যালরি শক্তি বিমুক্ত হয় যা জীবদেহকে সজীব রাখে।”",
+    stem: "শিক্ষক বোর্ডে একটি ছক আঁকলেন:\n\nধাপ X (সাইটোপ্লাজম): ১ অণু গ্লুকোজ → ২ অণু যৌগ P + নিট ২টি ATP + ২ অণু যৌগ Q\n\nধাপ Y (মাইটোকন্ড্রিয়া): ২ অণু P → অ্যাসিটাইল কো-এ → ক্রেবস চক্র → মোট ৩০টি ATP-র সমতুল্য শক্তি\n\nশিক্ষক বললেন, “Q জারিত হলে আরও ৬টি ATP হয়। তাই পুরো প্রক্রিয়ায় মোট ৩৮টি ATP পাওয়া যায়।”",
     options: null,
     explanation: {
-      directAnswer: "ধাপ X হলো গ্লাইকোলাইসিস, যৌগ P হলো পাইরুভিক এসিড এবং যৌগ Q হলো NADH + H⁺।",
+      directAnswer: "গ: X থেকে ৮টি এবং Y থেকে ৬ + ২৪ = ৩০টি, মোট ৩৮টি ATP। ঘ: মাইটোকন্ড্রিয়া না থাকলে গ্লাইকোলাইসিসের নিট ২টি ATP-ই পাওয়া যেত, অর্থাৎ শক্তি প্রায় ৯৫% কমে যেত।",
       coreConcept: "সবাত শ্বসনের ধারাবাহিক ধাপসমূহ এবং ১ অণু গ্লুকোজ থেকে ৩৮টি ATP উৎপাদনের সামগ্রিক হিসাব।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -921,13 +921,13 @@ export const biologyChapter4QuestionsBatch1: QuestionData[] = [
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "গ্লাইকোলাইসিস কী তা সঠিকভাবে লেখা।" },
-      kha: { mark: 2, criteria: "ক্রেবস চক্রকে কেন সাইট্রিক এসিড চক্র বলা হয় ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকের ধাপ X ও ধাপ Y-তে উৎপন্ন মোট ৩৮টি ATP-র একটি পূর্ণাঙ্গ ব্যালেন্স শিট ছক তৈরি করা।" },
-      gha: { mark: 4, criteria: "যদি কোষে মাইটোকন্ড্রিয়া অনুপস্থিত থাকত, তবে উদ্দীপকের বিক্রিয়ায় উৎপাদিত শক্তির ওপর কী চরম প্রভাব পড়ত তা বিশ্লেষণ করো।" }
+      ka: { mark: 1, criteria: "গ্লুকোজ থেকে দুই অণু পাইরুভিক এসিড হওয়ার কথা লিখলে ১" },
+      kha: { mark: 2, criteria: "প্রথম উৎপন্ন যৌগ সাইট্রিক এসিড বললে ১; চক্রাকারে ফিরে আসার ব্যাখ্যায় ১" },
+      ga: { mark: 3, criteria: "X-এর ৮টি ১; অ্যাসিটাইল কো-এ-র ৬টি ১; ক্রেবস চক্রের ২৪টি ও মোট ৩৮ ১" },
+      gha: { mark: 4, criteria: "মাইটোকন্ড্রিয়ার ধাপগুলো বন্ধ ১; NADH থেকে ATP না হওয়া ১; ৩৮ থেকে ২-এ নামার হিসাব ১; সিদ্ধান্ত ১" }
     },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড সৃজনশীল মডেল",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1

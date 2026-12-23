@@ -10,12 +10,12 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_55_a",
-            "text": "দৃঢ় অস্থি",
+            "text": "অস্থি",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_55_b",
-            "text": "কোমলাস্থি (Cartilage)",
+            "text": "কোমলাস্থি",
             "isCorrect": true
       },
       {
@@ -30,7 +30,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: কোমলাস্থি (Cartilage)।",
+      "directAnswer": "সঠিক উত্তর: কোমলাস্থি।",
       "coreConcept": "কোমলাস্থি হলো এক ধরনের স্থিতিস্থাপক ও নমনীয় স্কেলিটাল যোজক টিস্যু, যা নাক ও কানের পিনায় থাকে (পৃষ্ঠা ৩৬)।",
       "distractorAnalysis": {
             "opt_bio_2_55_a": "অস্থি অনমনীয় ও ক্যালসিয়ামযুক্ত দৃঢ় টিস্যু।",
@@ -39,13 +39,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৩",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৩",
             "pageNumber": 36
       },
       "proTipShortcut": "নাক ও কান = নমনীয় কোমলাস্থি।"
 },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -57,30 +57,30 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     stem: "মানবদেহের তিনটি ভিন্ন ধরনের পেশির বৈশিষ্ট্য নিয়ে ক্লাসে আলোচনা হচ্ছিল। ১ম পেশিটি অস্থির সাথে যুক্ত, রৈখিক এবং ইচ্ছানুযায়ী সংকুচিত হয়। ২য় পেশিটি মাকু আকৃতির এবং পাকস্থলী ও রক্তনালির প্রাচীরে অনৈচ্ছিক কাজ করে। ৩য় পেশিটি নলাকার ও শাখান্বিত এবং এতে বিশেষ ইন্টারক্যালেটেড ডিস্ক রয়েছে যা মৃত্যুর পূর্ব পর্যন্ত বিরতিহীনভাবে স্পন্দিত হয়।",
     options: null,
     explanation: {
-      "directAnswer": "পেশি তিনটি হলো যথাক্রমে ঐচ্ছিক কঙ্কাল পেশি, মসৃণ অনৈচ্ছিক পেশি এবং কার্ডিয়াক হৃৎপেশি।",
+      "directAnswer": "গ: ১ম পেশি ঐচ্ছিক (ডোরাকাটা, বহু নিউক্লিয়াস, দ্রুত), ২য় পেশি অনৈচ্ছিক (মাকু আকৃতি, দাগহীন, ধীর)। ঘ: ৩য় পেশি হৃৎপেশি; শাখান্বিত কোষ ও ইন্টারক্যালেটেড ডিস্কের জন্য সমন্বিতভাবে সারা জীবন রক্ত পাম্প করে।",
       "coreConcept": "মানবদেহের পেশি টিস্যুর শ্রেণিবিভাগ ও কার্ডিয়াক পেশির ইন্টারক্যালেটেড ডিস্ক।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৩",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৩",
             "pageNumber": 38
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "ইন্টারক্যালেটেড ডিস্ক (Intercalated disc) কী তা সঠিকভাবে লেখা।"
+            "criteria": "হৃৎপেশির দুই কোষের সংযোগস্থলের চাকতির মতো গঠন, এ কথা লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "নিউরন কেন কখনো বিভাজিত হয় না তা ব্যাখ্যা করা (সক্রিয় সেন্ট্রিওল অনুপস্থিত)।"
+            "criteria": "সক্রিয় সেন্ট্রিওল থাকে না, এ কথায় ১; তাই স্পিন্ডল গঠন ও বিভাজন হয় না, এ ব্যাখ্যায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "১ম ও ২য় পেশির মধ্যে তুলনামূলক পার্থক্য চিহ্নিত চিত্র বা ছকের মাধ্যমে উপস্থাপন করা।"
+            "criteria": "দুটি পেশি ঐচ্ছিক ও অনৈচ্ছিক চিনলে ১; অন্তত চারটি পার্থক্য ছকে দেখালে ২ (দুই বা তিনটি হলে ১)।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "৩য় পেশিটির (হৃৎপেশি) গঠন ও কাজ কীভাবে মানুষের জীবনকে নিরবচ্ছিন্ন সচল রাখে তা বিশ্লেষণ করা।"
+            "criteria": "হৃৎপেশি চিনলে ১; শাখান্বিত গঠন ও ইন্টারক্যালেটেড ডিস্কে সমন্বিত সংকোচনে ১; অনৈচ্ছিক ও ছন্দময় কাজে ১; রক্ত চলাচল ও জীবন রক্ষার সঙ্গে সম্পর্ক দেখিয়ে সিদ্ধান্তে ১।"
       }
 },
     difficulty: "MEDIUM",
@@ -102,7 +102,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_57_b",
-            "text": "অন্তঃঅঙ্গসংস্থান বা অ্যানাটমি (Anatomy)",
+            "text": "অন্তঃঅঙ্গসংস্থান",
             "isCorrect": true
       },
       {
@@ -117,7 +117,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: অন্তঃঅঙ্গসংস্থান বা অ্যানাটমি (Anatomy)।",
+      "directAnswer": "সঠিক উত্তর: অন্তঃঅঙ্গসংস্থান।",
       "coreConcept": "দেহের অভ্যন্তরীণ অঙ্গসমূহ ব্যবচ্ছেদ করে গঠন বিশদ আলোচনা হলো অন্তঃঅঙ্গসংস্থান বা Anatomy (পৃষ্ঠা ৪০)।",
       "distractorAnalysis": {
             "opt_bio_2_57_a": "বহিঃঅঙ্গসংস্থান বাহ্যিক গঠন আলোচনা করে।",
@@ -126,13 +126,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 40
       },
       "proTipShortcut": "ভেতরের অঙ্গ = অন্তঃঅঙ্গসংস্থান (Anatomy)।"
 },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -145,7 +145,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_58_a",
-            "text": "মুখছিদ্র → গলবিল → অন্ননালি → পাকস্থলী → ক্ষুদ্রান্ত্র → বৃহদন্ত্র → পায়ু",
+            "text": "মুখছিদ্র → গলবিল → অন্ননালি → পাকস্থলী → অন্ত্র → পায়ু",
             "isCorrect": true
       },
       {
@@ -165,7 +165,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: মুখছিদ্র → গলবিল → অন্ননালি → পাকস্থলী → ক্ষুদ্রান্ত্র → বৃহদন্ত্র → পায়ু।",
+      "directAnswer": "সঠিক উত্তর: মুখছিদ্র → গলবিল → অন্ননালি → পাকস্থলী → অন্ত্র → পায়ু।",
       "coreConcept": "পৌষ্টিক নালি মুখছিদ্র থেকে শুরু হয়ে পায়ুছিদ্র পর্যন্ত বিস্তৃত অবিচ্ছিন্ন পরিপাক পথ।",
       "distractorAnalysis": {
             "opt_bio_2_58_b": "গলবিল অন্ননালির আগে থাকে।",
@@ -174,13 +174,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 40
       },
       "proTipShortcut": "মুখ → গলবিল → অন্ননালি → পাকস্থলী → অন্ত্র।"
 },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -213,7 +213,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: লালাগ্রন্থি, যকৃৎ ও অগ্ন্যাশয়।",
+      "directAnswer": "সঠিক উত্তর: লালাগ্রন্থি, যকৃৎ ও অগ্ন্যাশয়।",
       "coreConcept": "এই তিনটি গ্রন্থি থেকে পরিপাক রস ক্ষরিত হয়ে পৌষ্টিক নালিতে খাদ্য পরিপাকে সহায়তা করে (পৃষ্ঠা ৪০)।",
       "distractorAnalysis": {
             "opt_bio_2_59_b": "এগুলো অন্তঃক্ষরা গ্রন্থি।",
@@ -222,13 +222,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 40
       },
       "proTipShortcut": "পৌষ্টিক ৩ গ্রন্থি = লালাগ্রন্থি + যকৃৎ + অগ্ন্যাশয়।"
 },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -251,7 +251,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_60_c",
-            "text": "অ্যালভিওলাই (Alveoli)",
+            "text": "অ্যালভিওলাই",
             "isCorrect": true
       },
       {
@@ -261,22 +261,22 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: অ্যালভিওলাই (Alveoli)।",
+      "directAnswer": "সঠিক উত্তর: অ্যালভিওলাই।",
       "coreConcept": "ফুসফুসের কার্যকরী একক হলো অ্যালভিওলাই, যার অতি পাতলা প্রাচীরে কৈশিকজালিকায় অক্সিজেন ও কার্বন ডাই-অক্সাইড বিনিময় ঘটে।",
       "distractorAnalysis": {
             "opt_bio_2_60_a": "ব্রঙ্কাস ট্রাকিয়ার প্রাথমিক শাখা।",
             "opt_bio_2_60_b": "ব্রঙ্কিওল ব্রঙ্কাসের সূক্ষ্ম প্রান্তশাখা।",
-            "opt_bio_2_60_d": "ল্যারিংস স্বরযন্ত্র।"
+            "opt_bio_2_60_d": "ল্যারিংস স্বরযন্ত্র; বাতাস এর ভেতর দিয়ে যায়, গ্যাস বিনিময় হয় না।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 40
       },
       "proTipShortcut": "গ্যাস বিনিময়ের থলি = অ্যালভিওলাই।"
 },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -289,42 +289,42 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_61_a",
-            "text": "একজোড়া বৃক্ক, একজোড়া ইউরেটার, একটি মূত্রথলি ও একটি মূত্রনালি",
+            "text": "দুটি বৃক্ক, দুটি ইউরেটার, একটি মূত্রথলি ও একটি মূত্রনালি",
             "isCorrect": true
       },
       {
             "id": "opt_bio_2_61_b",
-            "text": "একটি বৃক্ক, দুটি মূত্রথলি ও দুটি ইউরেটার",
+            "text": "একটি বৃক্ক, দুটি ইউরেটার, দুটি মূত্রথলি ও একটি মূত্রনালি",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_61_c",
-            "text": "একজোড়া ফুসফুস ও একজোড়া বৃক্ক",
+            "text": "দুটি বৃক্ক, একটি ইউরেটার, একটি মূত্রথলি ও দুটি মূত্রনালি",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_61_d",
-            "text": "একজোড়া বৃক্ক, যকৃৎ ও মূত্রনালি",
+            "text": "দুটি বৃক্ক, দুটি ইউরেটার, একটি যকৃৎ ও একটি মূত্রনালি",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: একজোড়া বৃক্ক, একজোড়া ইউরেটার, একটি মূত্রথলি ও একটি মূত্রনালি।",
+      "directAnswer": "সঠিক উত্তর: দুটি বৃক্ক, দুটি ইউরেটার, একটি মূত্রথলি ও একটি মূত্রনালি।",
       "coreConcept": "রেচনতন্ত্রের উপাদান সংখ্যা: ২ বৃক্ক + ২ ইউরেটার + ১ মূত্রথলি + ১ মূত্রনালি (ইউরেথ্রা) (পৃষ্ঠা ৪১)।",
       "distractorAnalysis": {
-            "opt_bio_2_61_b": "বৃক্ক একজোড়া এবং মূত্রথলি একটি।",
-            "opt_bio_2_61_c": "ফুসফুস শ্বসন অঙ্গ।",
-            "opt_bio_2_61_d": "যকৃৎ পরিপাক গ্রন্থি।"
+            "opt_bio_2_61_b": "বৃক্ক একটি নয়, একজোড়া; আর মূত্রথলি থাকে একটি।",
+            "opt_bio_2_61_c": "ইউরেটার ও মূত্রনালির সংখ্যা উল্টে গেছে: ইউরেটার দুটি, মূত্রনালি একটি।",
+            "opt_bio_2_61_d": "যকৃৎ পরিপাক গ্রন্থি, রেচনতন্ত্রের অঙ্গ নয়; এখানে মূত্রথলি বাদ পড়েছে।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 41
       },
       "proTipShortcut": "রেচনতন্ত্র = ২ বৃক্ক, ২ ইউরেটার, ১ থলি, ১ নালি।"
 },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -333,16 +333,16 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_62",
     topicId: "top_ssc_biology_ch2_4",
     type: "MCQ",
-    stem: "অন্তঃক্ষরা বা নালীহীন গ্রন্থি থেকে নিঃসৃত রসকে কী বলা হয়?",
+    stem: "অন্তঃক্ষরা বা নালিহীন গ্রন্থি থেকে নিঃসৃত রসকে কী বলা হয়?",
     options: [
       {
             "id": "opt_bio_2_62_a",
-            "text": "উৎসেচক বা এনজাইম",
+            "text": "উৎসেচক",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_62_b",
-            "text": "হরমোন (Hormone)",
+            "text": "হরমোন",
             "isCorrect": true
       },
       {
@@ -357,22 +357,22 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: হরমোন (Hormone)।",
+      "directAnswer": "সঠিক উত্তর: হরমোন।",
       "coreConcept": "অন্তঃক্ষরা গ্রন্থির কোনো নালি নেই; এ থেকে নিঃসৃত রাসায়নিক বার্তাবাহক হরমোন সরাসরি রক্তে মিশে কাজ করে।",
       "distractorAnalysis": {
             "opt_bio_2_62_a": "বহিঃক্ষরা গ্রন্থি থেকে নালির মাধ্যমে এনজাইম ক্ষরিত হয়।",
-            "opt_bio_2_62_c": "লসিকা আন্তঃকোষীয় তরল।",
+            "opt_bio_2_62_c": "লসিকা এক ধরনের তরল যোজক টিস্যু, গ্রন্থির ক্ষরণ নয়।",
             "opt_bio_2_62_d": "পিত্তরস যকৃৎ থেকে ক্ষরিত পরিপাক রস।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 42
       },
-      "proTipShortcut": "নালীহীন অন্তঃক্ষরা = হরমোন।"
+      "proTipShortcut": "নালিহীন অন্তঃক্ষরা = হরমোন।"
 },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -405,7 +405,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: আইলেটস অব ল্যাঙ্গারহ্যান্স।",
+      "directAnswer": "সঠিক উত্তর: আইলেটস অব ল্যাঙ্গারহ্যান্স।",
       "coreConcept": "অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্স একটি অন্তঃক্ষরা অংশ যা ইনসুলিন ও গ্লুকাগন হরমোন নিঃসরণ করে রক্তের গ্লুকোজ নিয়ন্ত্রণ করে।",
       "distractorAnalysis": {
             "opt_bio_2_63_a": "বোম্যান্স ক্যাপসুল বৃক্কে থাকে।",
@@ -414,13 +414,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 42
       },
       "proTipShortcut": "অগ্ন্যাশয়ের হরমোন দ্বীপ = আইলেটস অব ল্যাঙ্গারহ্যান্স।"
 },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -453,8 +453,8 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: প্রতিটি বৃক্কের শীর্ষভাগে।",
-      "coreConcept": "Supra (উপরে) + Renal (বৃক্কীয়) = বৃক্কের ওপরে টুপির মতো অবস্থিত অ্যাড্রেনাল গ্রন্থি (পৃষ্ঠা ৪২)।",
+      "directAnswer": "সঠিক উত্তর: প্রতিটি বৃক্কের শীর্ষভাগে।",
+      "coreConcept": "Supra (উপরে) + Renal (বৃক্কীয়) = বৃক্কের ওপরে টুপির মতো অবস্থিত অ্যাড্রেনাল গ্রন্থি (পৃষ্ঠা ৪১)।",
       "distractorAnalysis": {
             "opt_bio_2_64_a": "মস্তিষ্কে থাকে পিটুইটারি গ্রন্থি।",
             "opt_bio_2_64_b": "গলায় থাকে থাইরয়েড ও প্যারাথাইরয়েড।",
@@ -462,13 +462,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
-            "pageNumber": 42
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "pageNumber": 41
       },
       "proTipShortcut": "সুপ্রারেনাল = বৃক্কের উপরের টুপি।"
 },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -477,46 +477,46 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_65",
     topicId: "top_ssc_biology_ch2_4",
     type: "MCQ",
-    stem: "মানবদেহের ত্বকতন্ত্রের প্রধান শারীরবৃত্তীয় কাজ কোনটি?",
+    stem: "মানবদেহের ত্বকতন্ত্রের প্রধান কাজ কোনটি?",
     options: [
       {
             "id": "opt_bio_2_65_a",
-            "text": "খাদ্য থেকে পুষ্টি শোষণ করা",
+            "text": "খাদ্য পরিপাক করে পুষ্টি শোষণ",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_65_b",
-            "text": "বাইরের আঘাত ও জীবাণু থেকে রক্ষা এবং দেহের জলীয় অংশ সংরক্ষণ",
+            "text": "আঘাত ও জীবাণু থেকে দেহ রক্ষা",
             "isCorrect": true
       },
       {
             "id": "opt_bio_2_65_c",
-            "text": "রক্তের মাধ্যমে অক্সিজেন বহন করা",
+            "text": "দেহের সব কোষে অক্সিজেন বহন",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_65_d",
-            "text": "ইউরিয়া উৎপাদন করা",
+            "text": "যকৃতের মতো ইউরিয়া উৎপাদন",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: বাইরের আঘাত ও জীবাণু থেকে রক্ষা এবং দেহের জলীয় অংশ সংরক্ষণ।",
+      "directAnswer": "সঠিক উত্তর: আঘাত ও জীবাণু থেকে দেহ রক্ষা।",
       "coreConcept": "ত্বক দেহকে বাইরের ক্ষতিকর প্রভাব থেকে রক্ষা করে এবং পানিশূন্যতা রোধ করে (পৃষ্ঠা ৪২)।",
       "distractorAnalysis": {
-            "opt_bio_2_65_a": "পরিপাকতন্ত্রের কাজ।",
-            "opt_bio_2_65_c": "রক্তসংবহনতন্ত্রের কাজ।",
-            "opt_bio_2_65_d": "যকৃতে ইউরিয়া তৈরি হয়।"
+            "opt_bio_2_65_a": "এটি পরিপাকতন্ত্রের কাজ।",
+            "opt_bio_2_65_c": "অক্সিজেন বহন করে রক্ত, ত্বক নয়।",
+            "opt_bio_2_65_d": "ইউরিয়া তৈরি হয় যকৃতে, ত্বকে নয়।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 42
       },
       "proTipShortcut": "ত্বক = সুরক্ষার দেওয়াল ও পানির ঢাল।"
 },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -529,7 +529,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_66_a",
-            "text": "স্বয়ংক্রিয় স্নায়ুতন্ত্র (Autonomic nervous system)",
+            "text": "স্বয়ংক্রিয় স্নায়ুতন্ত্র",
             "isCorrect": true
       },
       {
@@ -549,22 +549,22 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: স্বয়ংক্রিয় স্নায়ুতন্ত্র (Autonomic nervous system)।",
+      "directAnswer": "সঠিক উত্তর: স্বয়ংক্রিয় স্নায়ুতন্ত্র।",
       "coreConcept": "স্নায়ুতন্ত্রের স্বয়ংক্রিয় অংশটি মানুষের ইচ্ছার বাইরে থাকা অনৈচ্ছিক পেশি ও অঙ্গসমূহের কাজ নিয়ন্ত্রণ করে (পৃষ্ঠা ৪০)।",
       "distractorAnalysis": {
             "opt_bio_2_66_b": "ঐচ্ছিক স্নায়ু কঙ্কালপেশি নিয়ন্ত্রণ করে।",
-            "opt_bio_2_66_c": "ত্বকতন্ত্র আচ্ছাদন দেয়।",
-            "opt_bio_2_66_d": "কঙ্কালতন্ত্র কাঠামো দেয়।"
+            "opt_bio_2_66_c": "ত্বকতন্ত্র দেহকে ঢেকে রাখে ও রক্ষা করে, পেশি নিয়ন্ত্রণ করে না।",
+            "opt_bio_2_66_d": "কঙ্কালতন্ত্র দেহের কাঠামো গড়ে, পেশির কাজ নিয়ন্ত্রণ করে না।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 40
       },
       "proTipShortcut": "অনৈচ্ছিক পেশি নিয়ন্ত্রণ = স্বয়ংক্রিয় স্নায়ুতন্ত্র।"
 },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -576,30 +576,30 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     stem: "দশম শ্রেণির শিক্ষার্থী সিয়াম খেয়াল করল, তীব্র গরমে অতিরিক্ত ঘাম হলেও তার মূত্রের পরিমাণ স্বাভাবিকের চেয়ে অনেক কমে যায় এবং মূত্র গাঢ় হলুদ হয়। শিক্ষক বললেন, “আমাদের দেহের রেচনতন্ত্র এবং অন্তঃক্ষরা গ্রন্থিতন্ত্রের সমন্বিত হরমোন ক্ষরণের ফলেই দেহে পানির ভারসাম্য রক্ষিত হয়।”",
     options: null,
     explanation: {
-      "directAnswer": "রেচনতন্ত্র ও পিটুইটারি থেকে ক্ষরিত হরমোনের সমন্বয়ে অসমোরেগুলেশন ঘটে।",
+      "directAnswer": "গ: দুটি বৃক্ক → দুটি ইউরেটার → মূত্রথলি → মূত্রনালি; কাজ যথাক্রমে মূত্র তৈরি, পরিবহন, সঞ্চয় ও নিষ্কাশন। ঘ: পিটুইটারির হরমোনের নির্দেশে বৃক্ক বেশি পানি ফেরত নেয়, তাই গরমে সিয়ামের মূত্র কম ও গাঢ় হয়।",
       "coreConcept": "রেচনতন্ত্রের বৃক্ক এবং অন্তঃক্ষরা গ্রন্থিতন্ত্রের সমন্বিত শারীরিক কাজ।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 41
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "রেচন প্রক্রিয়া কাকে বলে তা সঠিকভাবে লেখা।"
+            "criteria": "বিপাকের নাইট্রোজেনঘটিত বর্জ্য দেহ থেকে বের করা, এ কথা লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "থাইরয়েডকে কেন অন্তঃক্ষরা গ্রন্থি বলা হয় তা ব্যাখ্যা করা।"
+            "criteria": "নালি নেই, এ কথায় ১; হরমোন সরাসরি রক্তে মেশে, এ কথায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "মানবদেহের রেচনতন্ত্রের প্রধান চারটি অঙ্গের নাম ও চিহ্নিত সরল রেখাচিত্র উপস্থাপন করা।"
+            "criteria": "চারটি অঙ্গের নাম লিখলে ১; কাজ লিখলে ১; রেখাচিত্রে বা বর্ণনায় ঠিক ক্রমে সাজালে ১।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "দেহে পানির ভারসাম্য রক্ষায় রেচনতন্ত্র ও অন্তঃক্ষরা গ্রন্থির যৌথ ভূমিকা বিশ্লেষণ করা।"
+            "criteria": "বৃক্কের পানি ফেরত নেওয়ার ভূমিকায় ১; পিটুইটারির হরমোনের নির্দেশে ১; সিয়ামের কম ও গাঢ় মূত্রের ব্যাখ্যায় ১; দুই তন্ত্রের সমন্বয়, এ সিদ্ধান্তে ১।"
       }
 },
     difficulty: "MEDIUM",
@@ -612,33 +612,33 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_68",
     topicId: "top_ssc_biology_ch2_4",
     type: "CQ_CREATIVE",
-    stem: "একটি বিজ্ঞানের সেমিনারে আলোচনা হচ্ছিল, “মানবদেহের কোনো একটি তন্ত্র এককভাবে জীবন টিকিয়ে রাখতে পারে না। যেমন: খাদ্য গ্রহণের পর তা রক্তে পৌঁছাতে পরিপাকতন্ত্র লাগে, কিন্তু সেই খাদ্য থেকে শক্তি অবমুক্ত করতে শ্বসনতন্ত্রের বাতাস প্রয়োজন হয়।”",
+    stem: "একটি বিজ্ঞানের সেমিনারে আলোচনা হচ্ছিল, “মানবদেহের কোনো একটি তন্ত্র এককভাবে জীবন টিকিয়ে রাখতে পারে না। যেমন: খাদ্য গ্রহণের পর তা রক্তে পৌঁছাতে পরিপাকতন্ত্র লাগে, কিন্তু সেই খাদ্য থেকে শক্তি অবমুক্ত করতে শ্বসনতন্ত্রের মাধ্যমে পাওয়া অক্সিজেন লাগে।”",
     options: null,
     explanation: {
-      "directAnswer": "পরিপাকতন্ত্র ও শ্বসনতন্ত্রের পারস্পরিক সমন্বয়ে জৈব শক্তি ATP তৈরি হয়।",
+      "directAnswer": "গ: নাসারন্ধ্র → নাসাপথ → গলবিল → ল্যারিংস → ট্রাকিয়া → ব্রঙ্কাস → ব্রঙ্কিওল → অ্যালভিওলাই। ঘ: পরিপাকতন্ত্র জ্বালানি (সরল খাদ্য) ও শ্বসনতন্ত্র অক্সিজেন জোগায়; দুটি মিললেই কোষে শক্তি তৈরি হয়।",
       "coreConcept": "পরিপাক ও শ্বসনতন্ত্রের মিথস্ক্রিয়ায় কোষীয় শ্বসন পরিচালনা।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৪",
             "pageNumber": 40
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "অ্যালভিওলাই কী তা সঠিকভাবে লেখা।"
+            "criteria": "ফুসফুসের বায়ুভরা অতি ক্ষুদ্র থলি, এ কথা লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "যকৃৎকে পরিপাক গ্রন্থি বলার কারণ ব্যাখ্যা করা।"
+            "criteria": "পিত্তরস তৈরি করে, এ কথায় ১; তা অন্ত্রে গিয়ে স্নেহ পরিপাকে সাহায্য করে, এ কথায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "মানুষের শ্বসনতন্ত্রের বিভিন্ন অংশ ক্রমানুসারে নাসারন্ধ্র থেকে ফুসফুস পর্যন্ত বর্ণনা করা।"
+            "criteria": "বাতাসের পথের অঙ্গগুলো ঠিক ক্রমে লিখলে ২ (একটি বা দুটি বাদ পড়লে ১); অ্যালভিওলাইয়ে গ্যাস বিনিময়ের কথায় ১।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "কোষের শক্তি উৎপাদনে পরিপাকতন্ত্র ও শ্বসনতন্ত্রের অপরিহার্য সমন্বয় বিশ্লেষণ করা।"
+            "criteria": "পরিপাকে সরল খাদ্য তৈরি ও রক্তে যাওয়ার কথায় ১; শ্বসনতন্ত্রে O₂ আসা ও CO₂ বের হওয়ার কথায় ১; কোষে দুটি মিলে শক্তি তৈরির বিশ্লেষণে ১; কোনো তন্ত্র একা যথেষ্ট নয়, এ সিদ্ধান্তে ১।"
       }
 },
     difficulty: "HARD",
@@ -655,42 +655,42 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_69_a",
-            "text": "মোট বিবর্ধন = আইপিসের বিবর্ধন ক্ষমতা + অবজেক্টিভের বিবর্ধন ক্ষমতা",
+            "text": "আইপিসের বিবর্ধন + অবজেক্টিভের বিবর্ধন",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_69_b",
-            "text": "মোট বিবর্ধন = আইপিসের বিবর্ধন ক্ষমতা × অবজেক্টিভের বিবর্ধন ক্ষমতা",
+            "text": "আইপিসের বিবর্ধন × অবজেক্টিভের বিবর্ধন",
             "isCorrect": true
       },
       {
             "id": "opt_bio_2_69_c",
-            "text": "মোট বিবর্ধন = অবজেক্টিভের বিবর্ধন ক্ষমতা ÷ আইপিসের বিবর্ধন ক্ষমতা",
+            "text": "অবজেক্টিভের বিবর্ধন ÷ আইপিসের বিবর্ধন",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_69_d",
-            "text": "মোট বিবর্ধন = কোর্স অ্যাডজাস্টমেন্ট × ফাইন অ্যাডজাস্টমেন্ট",
+            "text": "কোর্স নবের মান × ফাইন নবের মান",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: মোট বিবর্ধন = আইপিসের বিবর্ধন ক্ষমতা × অবজেক্টিভের বিবর্ধন ক্ষমতা।",
+      "directAnswer": "সঠিক উত্তর: আইপিসের বিবর্ধন × অবজেক্টিভের বিবর্ধন।",
       "coreConcept": "মোট বিবর্ধন হলো উভয় লেন্সের বিবর্ধনের গুণফল (যেমন: 10x × 40x = 400x) (পৃষ্ঠা ৪৪)।",
       "distractorAnalysis": {
             "opt_bio_2_69_a": "বিবর্ধন যোগ হয় না, গুণ হয়।",
-            "opt_bio_2_69_c": "ভাগ হয় না।",
+            "opt_bio_2_69_c": "ভাগ করলে মোট বিবর্ধন পাওয়া যায় না; দুই লেন্সের বিবর্ধন গুণ করতে হয়।",
             "opt_bio_2_69_d": "অ্যাডজাস্টমেন্ট নব ফোকাস করার স্ক্রু, বিবর্ধক লেন্স নয়।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 44
       },
       "proTipShortcut": "মোট বিবর্ধন = Eyepiece × Objective।"
 },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -723,22 +723,22 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: ৪৮০ গুণ।",
+      "directAnswer": "সঠিক উত্তর: ৪৮০ গুণ।",
       "coreConcept": "মোট বিবর্ধন = ১২ × ৪০ = ৪৮০ গুণ।",
       "distractorAnalysis": {
-            "opt_bio_2_70_a": "১২ + ৪০ = ৫২ (ভুল যোগ)।",
+            "opt_bio_2_70_a": "১২ ও ৪০ যোগ করলে ৫২ হয়; কিন্তু দুই লেন্সের বিবর্ধন যোগ নয়, গুণ করতে হয়।",
             "opt_bio_2_70_c": "১০ × ৪০ = ৪০০ গুণ (১০x আইপিসের জন্য প্রযোজ্য)।",
-            "opt_bio_2_70_d": "১২ × ১০ = ১২০ গুণ।"
+            "opt_bio_2_70_d": "১২ × ১০ = ১২০; কিন্তু অবজেক্টিভ এখানে ১০x নয়, ৪০x।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 44
       },
       "proTipShortcut": "১২ × ৪০ = ৪৮০ গুণ।"
 },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -771,8 +771,8 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: ফাইন অ্যাডজাস্টমেন্ট নব।",
-      "coreConcept": "ফাইন নব সামান্য ঘোরালে স্টেজ অতি সূক্ষ্মভাবে নড়ে এবং ঝাপসা ভাব কেটে নিখুঁত স্পষ্ট ফোকাস তৈরি হয় (পৃষ্ঠা ৪৪)।",
+      "directAnswer": "সঠিক উত্তর: ফাইন অ্যাডজাস্টমেন্ট নব।",
+      "coreConcept": "ফাইন অ্যাডজাস্টমেন্ট নব অনেকখানি ঘোরালেও নল বা স্টেজ খুব সামান্য সরে। তাই মোটামুটি ফোকাস করার পর ঝাপসা ভাব দূর করতে এটি ব্যবহার করা হয় (পৃষ্ঠা ৪৪)।",
       "distractorAnalysis": {
             "opt_bio_2_71_a": "কোর্স নব দ্রুত ও স্থূল ফোকাস করার জন্য ব্যবহৃত হয়।",
             "opt_bio_2_71_c": "ডায়াফ্রাম স্ক্রু আলোর পরিমাণ নিয়ন্ত্রণ করে।",
@@ -780,13 +780,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 44
       },
       "proTipShortcut": "নিখুঁত স্পষ্টতা = ফাইন অ্যাডজাস্টমেন্ট।"
 },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -819,7 +819,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: ২০০ nm।",
+      "directAnswer": "সঠিক উত্তর: ২০০ nm।",
       "coreConcept": "দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য ৪০০–৭০০ nm হওয়ায় এর অর্ধেকের নিচে অর্থাৎ ২০০ nm-এর চেয়ে ক্ষুদ্র বস্তুকে আলোক অণুবীক্ষণে স্পষ্ট করা যায় না (পৃষ্ঠা ৪৬)।",
       "distractorAnalysis": {
             "opt_bio_2_72_a": "৫০ nm কেবল ইলেকট্রন অণুবীক্ষণে দৃশ্যমান।",
@@ -828,13 +828,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 46
       },
       "proTipShortcut": "আলোক অণুবীক্ষণের বিভেদন সীমা = ২০০ nm।"
 },
     difficulty: "HARD",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -843,16 +843,16 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_73",
     topicId: "top_ssc_biology_ch2_5",
     type: "MCQ",
-    stem: "ইলেকট্রন অণুবীক্ষণ যন্ত্রে কাচের লেন্সের পরিবর্তে কী ব্যবহৃত হয়?",
+    stem: "ইলেকট্রন অণুবীক্ষণ যন্ত্রে ইলেকট্রন রশ্মি ফোকাস করতে কী ব্যবহৃত হয়?",
     options: [
       {
             "id": "opt_bio_2_73_a",
-            "text": "প্লাস্টিক লেন্স",
+            "text": "উত্তল কাচের লেন্স",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_73_b",
-            "text": "শক্তিশালী তড়িৎচুম্বক (Electromagnet)",
+            "text": "শক্তিশালী তড়িৎচুম্বক",
             "isCorrect": true
       },
       {
@@ -867,22 +867,22 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: শক্তিশালী তড়িৎচুম্বক (Electromagnet)।",
-      "coreConcept": "ইলেকট্রন স্রোত কাচ ভেদ করতে পারে না; শক্তিশালী তড়িৎচুম্বকের চৌম্বক ক্ষেত্র ইলেকট্রন রশ্মির গতিপথ বাঁকিয়ে ফোকাস তৈরি করে (পৃষ্ঠা ৪৬)।",
+      "directAnswer": "সঠিক উত্তর: শক্তিশালী তড়িৎচুম্বক।",
+      "coreConcept": "ইলেকট্রন স্রোত কাচ ভেদ করতে পারে না; শক্তিশালী তড়িৎচুম্বকের চৌম্বক ক্ষেত্র ইলেকট্রন রশ্মির গতিপথ বাঁকিয়ে ফোকাস তৈরি করে (পৃষ্ঠা ৪৬)।",
       "distractorAnalysis": {
-            "opt_bio_2_73_a": "প্লাস্টিক লেন্স অপটিক্যাল লেন্সে রূপান্তর করতে পারে না।",
+            "opt_bio_2_73_a": "উত্তল কাচের লেন্স আলোক অণুবীক্ষণে লাগে; ইলেকট্রন রশ্মি কাচ দিয়ে ফোকাস করা যায় না।",
             "opt_bio_2_73_c": "অবতল দর্পণ আলোক অণুবীক্ষণে আলো প্রতিফলিত করে।",
             "opt_bio_2_73_d": "প্রিজম বর্ণালি বিশ্লেষণে ব্যবহৃত হয়।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 46
       },
-      "proTipShortcut": "ইলেকট্রন লেন্স = তড়িৎচুম্বক লেন্স।"
+      "proTipShortcut": "ইলেকট্রন লেন্স = তড়িৎচুম্বক লেন্স।"
 },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -900,7 +900,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_74_b",
-            "text": "স্যাফ্রানিন দ্রবণ (Safranin)",
+            "text": "স্যাফ্রানিন",
             "isCorrect": true
       },
       {
@@ -915,7 +915,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: স্যাফ্রানিন দ্রবণ (Safranin)।",
+      "directAnswer": "সঠিক উত্তর: স্যাফ্রানিন।",
       "coreConcept": "স্যাফ্রানিন দিয়ে পেঁয়াজের শল্কপত্রের কোষপ্রাচীর ও নিউক্লিয়াস লালচে গোলাপি রঙে রঞ্জিত করা হয় (পৃষ্ঠা ৪৬–৪৭)।",
       "distractorAnalysis": {
             "opt_bio_2_74_a": "মিথাইলিন ব্লু গালের আবরণী কোষ রঞ্জনে ব্যবহৃত হয়।",
@@ -924,13 +924,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 46
       },
       "proTipShortcut": "পেঁয়াজ কোষ = স্যাফ্রানিন (Safranin)।"
 },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -948,7 +948,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_75_b",
-            "text": "মিথাইলিন ব্লু (Methylene blue)",
+            "text": "মিথাইলিন ব্লু",
             "isCorrect": true
       },
       {
@@ -963,7 +963,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: মিথাইলিন ব্লু (Methylene blue)।",
+      "directAnswer": "সঠিক উত্তর: মিথাইলিন ব্লু।",
       "coreConcept": "মিথাইলিন ব্লু গালের আবরণী কোষে যোগ করে ২-৩ মিনিট রাখলে কোষের কেন্দ্রস্থ নিউক্লিয়াস নীল রঙে রঞ্জিত হয় (পৃষ্ঠা ৪৭)।",
       "distractorAnalysis": {
             "opt_bio_2_75_a": "স্যাফ্রানিন পেঁয়াজ কোষে ব্যবহৃত হয়।",
@@ -972,13 +972,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 47
       },
       "proTipShortcut": "গালের ভেতরের কোষ = মিথাইলিন ব্লু।"
 },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -996,7 +996,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_76_b",
-            "text": "কোষের কেন্দ্রে একটি বৃহৎ কোষগহ্বর থাকার কারণে",
+            "text": "কেন্দ্রে বড় কোষগহ্বর থাকার কারণে",
             "isCorrect": true
       },
       {
@@ -1011,8 +1011,8 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: কোষের কেন্দ্রে একটি বৃহৎ কোষগহ্বর থাকার কারণে।",
-      "coreConcept": "উদ্ভিদকোষের কেন্দ্রে বিশাল আকারের কোষগহ্বর সৃষ্টি হওয়ায় সাইটোপ্লাজম ও নিউক্লিয়াস পরিধির দিকে চেপে যায় (পৃষ্ঠা ৪৭)।",
+      "directAnswer": "সঠিক উত্তর: কেন্দ্রে বড় কোষগহ্বর থাকার কারণে।",
+      "coreConcept": "উদ্ভিদকোষের কেন্দ্রে বিশাল আকারের কোষগহ্বর সৃষ্টি হওয়ায় সাইটোপ্লাজম ও নিউক্লিয়াস পরিধির দিকে চেপে যায় (পৃষ্ঠা ৪৭)।",
       "distractorAnalysis": {
             "opt_bio_2_76_a": "কোষপ্রাচীর পরিধিতে থাকে, কিন্তু নিউক্লিয়াস সরানোর কারণ নয়।",
             "opt_bio_2_76_c": "প্লাস্টিডের সাথে নিউক্লিয়াসের অবস্থানের সম্পর্ক নেই।",
@@ -1020,13 +1020,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 47
       },
       "proTipShortcut": "উদ্ভিদকোষের নিউক্লিয়াস পরিধিতে = বড় গহ্বরের ধাক্কায়।"
 },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1035,7 +1035,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_77",
     topicId: "top_ssc_biology_ch2_5",
     type: "MCQ",
-    stem: "লাইসোজোমের কাজ কোনটি? [NCTB পাঠ্যবই নমুনা বহুনির্বাচনি প্রশ্ন ১]",
+    stem: "লাইসোজোমের কাজ কোনটি?",
     options: [
       {
             "id": "opt_bio_2_77_a",
@@ -1059,7 +1059,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: জীবাণু ভক্ষণ।",
+      "directAnswer": "সঠিক উত্তর: জীবাণু ভক্ষণ।",
       "coreConcept": "পাঠ্যবইয়ের পৃষ্ঠা ৪৮-এর নমুনা বহুনির্বাচনি প্রশ্ন ১। লাইসোজোম ফ্যাগোসাইটোসিস প্রক্রিয়ায় রোগজীবাণু ভক্ষণ করে জীবদেহকে রক্ষা করে।",
       "distractorAnalysis": {
             "opt_bio_2_77_a": "খাদ্য তৈরি ক্লোরোপ্লাস্টের কাজ।",
@@ -1068,13 +1068,13 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · নমুনা বহুনির্বাচনি ১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · নমুনা বহুনির্বাচনি ১",
             "pageNumber": 48
       },
       "proTipShortcut": "লাইসোজোম = জীবাণু ধ্বংসকারী রক্ষক।"
 },
     difficulty: "EASY",
-    boardSource: "NCTB পাঠ্যবই নমুনা প্রশ্ন ১",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1083,7 +1083,7 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_78",
     topicId: "top_ssc_biology_ch2_5",
     type: "MCQ",
-    stem: "অ্যামিবা একটি প্রাণিকোষ, কারণ এর—\\ni. সুসংগঠিত কেন্দ্রিকা রয়েছে\\nii. বর্ণগঠনকারী কণিকা আছে\\niii. কোষঝিল্লি উপস্থিত\\nনিচের কোনটি সঠিক? [NCTB পাঠ্যবই নমুনা বহুনির্বাচনি প্রশ্ন ২]",
+    stem: "অ্যামিবা একটি প্রাণিকোষ, কারণ এর—\ni. সুসংগঠিত কেন্দ্রিকা রয়েছে\nii. বর্ণগঠনকারী কণিকা আছে\niii. কোষঝিল্লি উপস্থিত\nনিচের কোনটি সঠিক?",
     options: [
       {
             "id": "opt_bio_2_78_a",
@@ -1107,16 +1107,16 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: i ও iii।",
-      "coreConcept": "অ্যামিবায় সুসংগঠিত নিউক্লিয়াস ও প্লাজমালেমা থাকে, কিন্তু বর্ণগঠনকারী প্লাস্টিড থাকে না (পৃষ্ঠা ৪৮)।",
+      "directAnswer": "সঠিক উত্তর: i ও iii।",
+      "coreConcept": "অ্যামিবায় সুসংগঠিত নিউক্লিয়াস ও প্লাজমালেমা থাকে, কিন্তু বর্ণগঠনকারী প্লাস্টিড থাকে না (পৃষ্ঠা ৪৮)।",
       "distractorAnalysis": {
             "opt_bio_2_78_a": "ii ভুল কারণ প্রাণিকোষে বর্ণগঠনকারী প্লাস্টিড থাকে না।",
-            "opt_bio_2_78_c": "ii অন্তর্ভুক্ত থাকায় ভুল।",
-            "opt_bio_2_78_d": "ii ভুল থাকায় ঘ সঠিক নয়।"
+            "opt_bio_2_78_c": "(iii) ঠিক, কিন্তু (ii) ভুল: অ্যামিবায় বর্ণগঠনকারী প্লাস্টিড নেই।",
+            "opt_bio_2_78_d": "(ii) ভুল হওয়ায় তিনটি একসঙ্গে সঠিক হতে পারে না।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · নমুনা বহুনির্বাচনি ২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · নমুনা বহুনির্বাচনি ২",
             "pageNumber": 48
       },
       "proTipShortcut": "প্রাণিকোষ = নো প্লাস্টিড (No plastid)!"
@@ -1131,33 +1131,33 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_79",
     topicId: "top_ssc_biology_ch2_5",
     type: "CQ_CREATIVE",
-    stem: "রিয়াসাত গ্রামের বাড়িতে যাওয়ার সময় দেখল একজন লোক খালের পাড়ে বসে পাট থেকে আঁশ ছাড়াচ্ছে। সে পরে আরও লক্ষ্য করল, পানিতে অনেক কচুরিপানা স্বাভাবিকভাবে ভেসে রয়েছে। [NCTB পাঠ্যবই নমুনা উদ্দীপক, পৃষ্ঠা ৪৮]",
+    stem: "রিয়াসাত গ্রামের বাড়িতে যাওয়ার সময় দেখল একজন লোক খালের পাড়ে বসে পাট থেকে আঁশ ছাড়াচ্ছে। সে পরে আরও লক্ষ্য করল, পানিতে অনেক কচুরিপানা স্বাভাবিকভাবে ভেসে রয়েছে।",
     options: null,
     explanation: {
-      "directAnswer": "পাটের আঁশ বাস্ট ফাইবার (স্ক্লেরেনকাইমা) এবং কচুরিপানা অ্যারেনকাইমা (প্যারেনকাইমা)।",
+      "directAnswer": "গ: পাটের আঁশ ফ্লোয়েমের স্ক্লেরেনকাইমা তন্তু; কোষ লম্বা, মৃত, প্রাচীর পুরু ও লিগনিনযুক্ত। ঘ: কচুরিপানার অ্যারেনকাইমায় বড় বায়ুকুঠুরি থাকায় এটি হালকা হয়ে ভাসে; এটি জলজ পরিবেশে অভিযোজন।",
       "coreConcept": "উদ্ভিদের সরল ও যান্ত্রিক টিস্যুর অভিযোজনিক গুরুত্ব।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · পৃষ্ঠা ৪৮",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · পৃষ্ঠা ৪৮",
             "pageNumber": 48
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "বাস্ট ফাইবার কী তা সঠিকভাবে লেখা (উদ্ভিদের গৌণ ফ্লোয়েম থেকে উৎপন্ন স্ক্লেরেনকাইমা তন্তু)।"
+            "criteria": "ফ্লোয়েমের স্ক্লেরেনকাইমা তন্তু, এ কথা লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "কোন টিস্যু জলজ উদ্ভিদকে পানিতে ভেসে থাকতে সাহায্য করে এবং কেন তা ব্যাখ্যা করা (বায়ুকুঠুরিযুক্ত অ্যারেনকাইমা)।"
+            "criteria": "অ্যারেনকাইমা লিখলে ১; বায়ুকুঠুরির জন্য হালকা হয়ে ভাসে, এ ব্যাখ্যায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "উদ্দীপকের পাট থেকে ছাড়ানো অংশের টিস্যুটির (স্ক্লেরেনকাইমা বাস্ট ফাইবার) গঠনগত বৈশিষ্ট্য ৩ নম্বরের মানে ব্যাখ্যা করা।"
+            "criteria": "আঁশটিকে ফ্লোয়েম তন্তু বা স্ক্লেরেনকাইমা চিনলে ১; লম্বা, পুরু লিগনিনযুক্ত প্রাচীর ও মৃত কোষের গঠনে ১; গুচ্ছাকারে থাকা ও দৃঢ়তার কথায় ১।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "উদ্দীপকে উল্লিখিত কচুরিপানার পানিতে ভেসে থাকার সাথে তার অন্তঃকোষীয় গঠনের অভিযোজনিক গুরুত্ব বিশ্লেষণ করা।"
+            "criteria": "কচুরিপানায় অ্যারেনকাইমা চিনলে ১; বায়ুকুঠুরির গঠনে ১; ঘনত্ব কমে ভেসে থাকার ব্যাখ্যায় ১; পাটের সঙ্গে তুলনা বা অভিযোজনের সিদ্ধান্তে ১।"
       }
 },
     difficulty: "MEDIUM",
@@ -1170,33 +1170,33 @@ export const biologyChapter2QuestionsBatch3: QuestionData[] = [
     id: "q_bio_2_80",
     topicId: "top_ssc_biology_ch2_5",
     type: "CQ_CREATIVE",
-    stem: "ব্যবহারিক ক্লাসে সামিয়া শিক্ষক নির্দেশিত পদ্ধতিতে পেঁয়াজের শল্কপত্র থেকে পাতলা ত্বক নিয়ে স্যাফ্রানিন রঞ্জকে রঞ্জিত করল এবং স্লাইডটি যৌগিক অণুবীক্ষণ যন্ত্রে ১০ গুণ আইপিস ও ৪০ গুণ অবজেক্টিভ লেন্সের নিচে স্থাপন করল। সে সুস্পষ্ট কোষপ্রাচীরযুক্ত আয়তাকার কোষ দেখতে পেল। এরপর সে নিজের মুখের ভেতরের আবরণী কোষ নিয়ে মিথাইলিন ব্লু দিয়ে স্লাইড তৈরি করে পর্যবেক্ষণ করল।",
+    stem: "ব্যবহারিক ক্লাসে সামিয়া শিক্ষক নির্দেশিত পদ্ধতিতে পেঁয়াজের শল্কপত্র থেকে পাতলা ত্বক নিয়ে স্যাফ্রানিন রঞ্জকে রঞ্জিত করল এবং স্লাইডটি যৌগিক অণুবীক্ষণ যন্ত্রে ১০ গুণ আইপিস ও ৪০ গুণ অবজেক্টিভ লেন্সের নিচে স্থাপন করল। সে সুস্পষ্ট কোষপ্রাচীরযুক্ত আয়তাকার কোষ দেখতে পেল। এরপর সে নিজের মুখের ভেতরের আবরণী কোষ নিয়ে মিথাইলিন ব্লু দিয়ে স্লাইড তৈরি করে পর্যবেক্ষণ করল।",
     options: null,
     explanation: {
-      "directAnswer": "ব্যবহারিক পেঁয়াজ কোষ ও গালের আবরণী কোষের অণুবীক্ষণিক পর্যবেক্ষণ ও তুলনামূলক বিশ্লেষণ।",
+      "directAnswer": "গ: বিবর্ধন ১০ × ৪০ = ৪০০ গুণ; কোষ আয়তাকার, প্রাচীরযুক্ত, বড় গহ্বরের জন্য নিউক্লিয়াস একপাশে। ঘ: পেঁয়াজকোষে প্রাচীর ও বড় গহ্বর আছে, গালের কোষে নেই; সেখানে নিউক্লিয়াস প্রায় মাঝখানে।",
       "coreConcept": "উদ্ভিদ ও প্রাণিকোষের অণুবীক্ষণিক দৃশ্যমান পার্থক্য এবং স্টেইনিং কৌশল।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.৫",
             "pageNumber": 46
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "স্টেইনিং (Staining) কাকে বলে তা সঠিকভাবে লেখা।"
+            "criteria": "রঞ্জক দিয়ে কোষ বা টিস্যু রং করা, এ কথা লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "যৌগিক অণুবীক্ষণে কোর্স অ্যাডজাস্টমেন্ট ও ফাইন অ্যাডজাস্টমেন্টের কাজের পার্থক্য ব্যাখ্যা করা।"
+            "criteria": "কোর্স নব অল্প ঘোরালে বেশি সরে, এ কথায় ১; ফাইন নব অনেক ঘোরালে সামান্য সরে, এ কথায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "সামিয়া তার প্রথম স্লাইডে নমুনাটি মোট কত গুণ বিবর্ধিত দেখল তা সূত্রের সাহায্যে নির্ণয় করে পেঁয়াজ কোষের ৩টি শনাক্তকারী বৈশিষ্ট্য লেখা।"
+            "criteria": "১০ × ৪০ = ৪০০ গুণ বের করলে ১; পেঁয়াজকোষের তিনটি শনাক্তকারী বৈশিষ্ট্যে ২ (একটি বা দুটি হলে ১)।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "সামিয়ার পর্যবেক্ষিত পেঁয়াজ কোষ ও মুখের আবরণী কোষের মধ্যে চিহ্নিত চিত্র ও গঠনগত ৪টি মৌলিক পার্থক্য তুলনামূলক বিশ্লেষণ করা।"
+            "criteria": "কোষপ্রাচীর, আকৃতি, গহ্বর ও নিউক্লিয়াসের অবস্থানের চারটি পার্থক্যে ২ (দুই বা তিনটি হলে ১); চিহ্নিত চিত্রের বর্ণনায় ১; মিল ও মূল পার্থক্য দেখিয়ে সিদ্ধান্তে ১।"
       }
 },
     difficulty: "MEDIUM",

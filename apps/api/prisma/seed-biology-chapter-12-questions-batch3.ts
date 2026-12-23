@@ -6,31 +6,31 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_61",
     topicId: "top_ssc_biology_ch12_1",
     type: "MCQ",
-    stem: "ক্রোমোজোমের সেন্ট্রোমিয়ারের উভয় পাশের অংশকে কী নামে অভিহিত করা হয়?",
+    stem: "সেন্ট্রোমিয়ারের দুই পাশের অংশকে কী বলে?",
     options: [
       {
         id: "opt_bio_12_61_a",
-        text: "ক্রোমোজোম বাহু (Chromosome arm)",
-        isCorrect: true
+        text: "ক্রোমোজোম বাহু",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_61_b",
         text: "স্যাটেলাইট",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_61_c",
         text: "নিউক্লিওলাস",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_61_d",
         text: "টেলোমিয়ার",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ক্রোমোজোম বাহু (Chromosome arm)।",
+      directAnswer: "সঠিক উত্তর: ক্রোমোজোম বাহু।",
       coreConcept: "সেন্ট্রোমিয়ার বা মুখ্য খাঁজের দুপাশে প্রসারিত ক্রোমাটিড অংশগুলোকে ক্রোমোজোম বাহু বলা হয়।",
       distractorAnalysis: {
         "opt_bio_12_61_b": "স্যাটেলাইট হলো গৌণ খাঁজের পরবর্তী গোলাকার প্রান্তভাগ।",
@@ -40,12 +40,12 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 257
+        pageNumber: 257,
       },
-      proTipShortcut: "সেন্ট্রোমিয়ারের দুই পাশের ডাল = বাহু (Arm)।"
+      proTipShortcut: "সেন্ট্রোমিয়ারের দুই পাশের ডাল = বাহু (Arm)।",
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -54,46 +54,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_62",
     topicId: "top_ssc_biology_ch12_1",
     type: "MCQ",
-    stem: "জীবজগতে বিভিন্ন প্রজাতির কোষে ডিপ্লয়েড ক্রোমোজোম সংখ্যার সঠিক বিস্তার কোনটি?",
+    stem: "বিভিন্ন জীবের ডিপ্লয়েড কোষে ক্রোমোজোম সংখ্যা কত হতে পারে?",
     options: [
       {
         id: "opt_bio_12_62_a",
-        text: "২ থেকে ১৬০০ পর্যন্ত",
-        isCorrect: true
+        text: "২ থেকে ১৬০০",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_62_b",
-        text: "১০ থেকে ১০০ পর্যন্ত",
-        isCorrect: false
+        text: "১০ থেকে ১০০",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_62_c",
-        text: "৪৬ থেকে ৯২ পর্যন্ত",
-        isCorrect: false
+        text: "৪৬ থেকে ৯২",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_62_d",
-        text: "১ থেকে ৫০০ পর্যন্ত",
-        isCorrect: false
+        text: "১ থেকে ৫০০",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ২ থেকে ১৬০০ পর্যন্ত।",
-      coreConcept: "প্রজাতির বৈশিষ্ট্যভেদে ডিপ্লয়েড কোষে ক্রোমোজোম সংখ্যা সর্বনিম্ন ২ (যেমন গোলকৃমি এস্কারিস) থেকে সর্বোচ্চ ১৬০০ (যেমন রেডিওলারিয়া প্রোটোজোয়া বা ফার্ন ওফিউগ্লোসাম) পর্যন্ত হতে পারে।",
+      directAnswer: "সঠিক উত্তর: ২ থেকে ১৬০০।",
+      coreConcept: "প্রজাতিভেদে ডিপ্লয়েড কোষে ক্রোমোজোম ২ থেকে ১৬০০ পর্যন্ত হতে পারে। একটি প্রজাতির ক্ষেত্রে সংখ্যাটি নির্দিষ্ট, যেমন মানুষের ৪৬।",
       distractorAnalysis: {
-        "opt_bio_12_62_b": "এটি একটি সংকীর্ণ ভুল সীমা।",
-        "opt_bio_12_62_c": "৪৬ মানুষের ক্রোমোজোম সংখ্যা, সামগ্রিক বিস্তার নয়।",
-        "opt_bio_12_62_d": "ডিপ্লয়েড সংখ্যা সর্বদা জোড় হয়, ১ হতে পারে না।",
+        "opt_bio_12_62_b": "অনেক জীবে এর কম বা বেশি ক্রোমোজোমও থাকে।",
+        "opt_bio_12_62_c": "৪৬ শুধু মানুষের দেহকোষের সংখ্যা, সব জীবের সর্বনিম্ন নয়।",
+        "opt_bio_12_62_d": "ডিপ্লয়েড কোষে ক্রোমোজোম জোড়ায় থাকে, তাই ১টি হতে পারে না।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 257
+        pageNumber: 257,
       },
-      proTipShortcut: "ক্রোমোজোম বিস্তার = ২ থেকে ১৬০০।"
+      proTipShortcut: "ক্রোমোজোম বিস্তার = ২ থেকে ১৬০০।",
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -102,46 +102,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_63",
     topicId: "top_ssc_biology_ch12_2",
     type: "MCQ",
-    stem: "একটি DNA অণুর ডাবল হেলিক্সে মোট ২০টি নিউক্লিওটাইড জোড় (২০ bp) থাকলে তার অক্ষীয় দৈর্ঘ্য কত হবে?",
+    stem: "২০ জোড়া নিউক্লিওটাইডবিশিষ্ট একটি DNA খণ্ডের দৈর্ঘ্য কত?",
     options: [
       {
         id: "opt_bio_12_63_a",
-        text: "৬৮ Å (অ্যাংস্ট্রম)",
-        isCorrect: true
+        text: "৬৮ Å",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_63_b",
-        text: "৩৪ Å (অ্যাংস্ট্রম)",
-        isCorrect: false
+        text: "৩৪ Å",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_63_c",
-        text: "২০ Å (অ্যাংস্ট্রম)",
-        isCorrect: false
+        text: "২০ Å",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_63_d",
-        text: "৩.৪ Å (অ্যাংস্ট্রম)",
-        isCorrect: false
+        text: "৩.৪ Å",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ৬৮ Å (অ্যাংস্ট্রম)।",
-      coreConcept: "DNA হেলিক্সে প্রতি ১০টি বেস পেয়ারের দৈর্ঘ্য ৩৪ Å। সুতরাং ২০টি বেস পেয়ারের দৈর্ঘ্য হবে $২ \\times ৩৪ = ৬৮$ Å (বা $২০ \\times ৩.৪ = ৬৮$ Å)।",
+      directAnswer: "সঠিক উত্তর: ৬৮ Å।",
+      coreConcept: "প্রতি জোড়ায় দূরত্ব ৩.৪ Å। তাই দৈর্ঘ্য = ২০ × ৩.৪ Å = ৬৮ Å। অন্যভাবে, ২০ জোড়া মানে ২টি প্যাঁচ, অর্থাৎ ২ × ৩৪ Å = ৬৮ Å।",
       distractorAnalysis: {
-        "opt_bio_12_63_b": "৩৪ Å হলো ১০টি বেস পেয়ারের দৈর্ঘ্য।",
+        "opt_bio_12_63_b": "৩৪ Å হলো ১০ জোড়া নিউক্লিওটাইডের দৈর্ঘ্য।",
         "opt_bio_12_63_c": "২০ Å হলো ডাবল হেলিক্সের ব্যাস।",
-        "opt_bio_12_63_d": "৩.৪ Å হলো একটিমাত্র ধাপের দূরত্ব।",
+        "opt_bio_12_63_d": "৩.৪ Å হলো পাশাপাশি দুই জোড়ার দূরত্ব।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 258
+        pageNumber: 258,
       },
-      proTipShortcut: "দৈর্ঘ্য = বেস পেয়ার সংখ্যা $\\times$ ৩.৪ Å।"
+      proTipShortcut: "দৈর্ঘ্য = জোড়ার সংখ্যা × ৩.৪ Å।",
     },
     difficulty: "HARD",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -150,46 +150,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_64",
     topicId: "top_ssc_biology_ch12_2",
     type: "MCQ",
-    stem: "চার্জাফের নীতি (Chargaff's Rule) অনুযায়ী একটি দ্বি-সূত্রক DNA অণুতে ৩০% অ্যাডেনিন (A) থাকলে সাইটোসিনের (C) শতকরা পরিমাণ কত হবে?",
+    stem: "একটি DNA অণুতে ৩০% অ্যাডেনিন থাকলে সাইটোসিন কত শতাংশ?",
     options: [
       {
         id: "opt_bio_12_64_a",
         text: "২০%",
-        isCorrect: true
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_64_b",
         text: "৩০%",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_64_c",
         text: "৪০%",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_64_d",
         text: "৫০%",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ২০%।",
-      coreConcept: "চার্জাফের নিয়মে $A = T$ এবং $G = C$। যদি $A = ৩০\\%$ হয় তবে $T = ৩০\\%$। ফলে $A + T = ৬০\\%$। অবশিষ্ট $৪০\\%$ হবে $G + C$। যেহেতু $G = C$, তাই সাইটোসিন $C = ৪০\\% \\div ২ = ২০\\%$।",
+      directAnswer: "সঠিক উত্তর: ২০%।",
+      coreConcept: "A ও T জোড়া বাঁধে, তাই T = A = ৩০% এবং A + T = ৬০%। বাকি ৪০% হলো G + C। G ও C সমান, তাই C = ৪০% ÷ ২ = ২০%।",
       distractorAnalysis: {
-        "opt_bio_12_64_b": "৩০% হলো থাইমিনের (T) শতকরা হার।",
-        "opt_bio_12_64_c": "৪০% হলো গুয়ানিন ও সাইটোসিনের যৌথ পরিমাণ (G+C)।",
-        "opt_bio_12_64_d": "৫০% হলো মোট পিউরিন বা পাইরিমিডিনের হার।",
+        "opt_bio_12_64_b": "৩০% হলো থাইমিনের পরিমাণ।",
+        "opt_bio_12_64_c": "৪০% হলো গুয়ানিন ও সাইটোসিনের যোগফল।",
+        "opt_bio_12_64_d": "৫০% হলো সব পিউরিনের যোগফল (A + G)।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 258
+        pageNumber: 258,
       },
-      proTipShortcut: "%A=%T এবং %G=%C; চারটির যোগফল ১০০%।"
+      proTipShortcut: "A = T, G = C এবং চারটির যোগফল ১০০%।",
     },
     difficulty: "HARD",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -198,46 +198,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_65",
     topicId: "top_ssc_biology_ch12_2",
     type: "MCQ",
-    stem: "DNA প্রতিলিপনের সময় মাতৃসূত্রের মধ্যকার হাইড্রোজেন বন্ধন ভেঙে উন্মুক্ত করতে কোন এনজাইম মুখ্য ভূমিকা রাখে?",
+    stem: "DNA অনুলিপনের শুরুতে কোন ঘটনাটি ঘটে?",
     options: [
       {
         id: "opt_bio_12_65_a",
-        text: "হেলিকোজ (Helicase)",
-        isCorrect: true
+        text: "হাইড্রোজেন বন্ধন ভেঙে সূত্র আলাদা হয়",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_65_b",
-        text: "ডিএনএ লাইগেজ",
-        isCorrect: false
+        text: "নিউক্লিওটাইড ভেঙে শর্করা বের হয়",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_65_c",
-        text: "ট্রিপসিন",
-        isCorrect: false
+        text: "দুটি নতুন সূত্র পরস্পরের সঙ্গে জোড়ে",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_65_d",
-        text: "লাইপেজ",
-        isCorrect: false
+        text: "থাইমিনের জায়গায় ইউরাসিল বসে",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: হেলিকোজ (Helicase)।",
-      coreConcept: "হেলিকোজ এনজাইম DNA ডাবল হেলিক্সের ক্ষারকগুলোর মধ্যবর্তী হাইড্রোজেন বন্ধন ছিন্ন করে দুটি সূত্রককে জিপারের মতো খুলে দেয়।",
+      directAnswer: "সঠিক উত্তর: হাইড্রোজেন বন্ধন ভেঙে সূত্র আলাদা হয়।",
+      coreConcept: "প্রথমে বেস জোড়ার হাইড্রোজেন বন্ধন ভেঙে সূত্র দুটি আলাদা হয়। এরপর প্রতিটি সূত্র ছাঁচ হিসেবে কাজ করে এবং তার বিপরীতে পরিপূরক নিউক্লিওটাইড বসে।",
       distractorAnalysis: {
-        "opt_bio_12_65_b": "লাইগেজ এনজাইম ফাঁক জোড়া লাগাতে কাজ করে।",
-        "opt_bio_12_65_c": "ট্রিপসিন অগ্ন্যাশয় রসে প্রোটিন পরিপাক করে।",
-        "opt_bio_12_65_d": "লাইপেজ স্নেহ পদার্থ পরিপাক করে।",
+        "opt_bio_12_65_b": "অনুলিপনে নিউক্লিওটাইড ভাঙে না, সূত্র দুটি আলাদা হয়।",
+        "opt_bio_12_65_c": "নতুন সূত্র জোড়া বাঁধে পুরাতন ছাঁচ সূত্রের সঙ্গে।",
+        "opt_bio_12_65_d": "ইউরাসিল RNA-তে থাকে, DNA-তে নয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 264
+        pageNumber: 264,
       },
-      proTipShortcut: "হেলিক্স খোলে = হেলিকোজ।"
+      proTipShortcut: "খোলা → ছাঁচ → পরিপূরক বেস → দুটি DNA।",
     },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -246,46 +246,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_66",
     topicId: "top_ssc_biology_ch12_3",
     type: "MCQ",
-    stem: "১৯৮৪ সালে ডিএনএ ফিঙ্গারপ্রিন্টিং (DNA Fingerprinting) প্রযুক্তি প্রথম আবিষ্কার করেন কোন ব্রিটিশ জিনবিজ্ঞানী?",
+    stem: "অপরাধী শনাক্তে DNA টেস্টে কী তুলনা করা হয়?",
     options: [
       {
         id: "opt_bio_12_66_a",
-        text: "স্যার অ্যালেক জেফ্রিস (Sir Alec Jeffreys)",
-        isCorrect: true
+        text: "নমুনার DNA ব্যান্ডের বিন্যাস",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_66_b",
-        text: "রবার্ট হুক",
-        isCorrect: false
+        text: "নমুনার লোহিত রক্তকোষের সংখ্যা",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_66_c",
-        text: "গ্রেগর মেন্ডেল",
-        isCorrect: false
+        text: "নমুনার মোট DNA-এর ওজন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_66_d",
-        text: "চার্লস ডারউইন",
-        isCorrect: false
+        text: "নমুনার ক্রোমোজোমের সংখ্যা",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: স্যার অ্যালেক জেফ্রিস (Sir Alec Jeffreys)।",
-      coreConcept: "১৯৮৪ সালে ব্রিটিশ জেনেটিসিস্ট স্যার অ্যালেক জেফ্রিস লিচেস্টার বিশ্ববিদ্যালয়ে প্রথম ডিএনএ প্রোফাইলিং বা ফিঙ্গারপ্রিন্টিং আবিষ্কার করেন।",
+      directAnswer: "সঠিক উত্তর: নমুনার DNA ব্যান্ডের বিন্যাস।",
+      coreConcept: "ঘটনাস্থলের নমুনা ও সন্দেহভাজনের DNA খণ্ডের ব্যান্ড পাশাপাশি মেলানো হয়। অভিন্ন যমজ ছাড়া দুজনের ব্যান্ড হুবহু মেলে না।",
       distractorAnalysis: {
-        "opt_bio_12_66_b": "রবার্ট হুক কোষের আবিষ্কারক।",
-        "opt_bio_12_66_c": "মেন্ডেল মটর উদ্ভিদে বংশগতি সূত্র আবিষ্কার করেন।",
-        "opt_bio_12_66_d": "ডারউইন প্রাকৃতিক নির্বাচন মতবাদ দেন।",
+        "opt_bio_12_66_b": "রক্তকোষের সংখ্যা ব্যক্তিকে আলাদা করে চেনাতে পারে না।",
+        "opt_bio_12_66_c": "DNA-এর ওজন নমুনার পরিমাণের ওপর নির্ভর করে, ব্যক্তির ওপর নয়।",
+        "opt_bio_12_66_d": "সব স্বাভাবিক মানুষের দেহকোষে ৪৬টি ক্রোমোজোম থাকে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 264
+        pageNumber: 265,
       },
-      proTipShortcut: "DNA ফিঙ্গারপ্রিন্টিং এর জনক = অ্যালেক জেফ্রিস (১৯৮৪)।"
+      proTipShortcut: "ব্যান্ড মিললে নমুনাটি ওই ব্যক্তির।",
     },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -294,46 +294,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_67",
     topicId: "top_ssc_biology_ch12_3",
     type: "MCQ",
-    stem: "ডিএনএ টেস্টের সময় নাইট্রোসেলুলোজ কাগজের ব্যান্ডগুলোর সাথে সম্পূরক জোড় বাঁধতে তেজস্ক্রিয় আইসোটোপযুক্ত একক সূত্রককে কী বলা হয়?",
+    stem: "DNA টেস্টে নির্দিষ্ট খণ্ড চিনতে যে তেজস্ক্রিয় একক সূত্রক DNA ব্যবহৃত হয়, তাকে কী বলে?",
     options: [
       {
         id: "opt_bio_12_67_a",
-        text: "ডিএনএ প্রোব (DNA Probe)",
-        isCorrect: true
+        text: "DNA প্রোব",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_67_b",
-        text: "প্লাজমিড ভেক্টর",
-        isCorrect: false
+        text: "এগারোজ জেল",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_67_c",
-        text: "প্রাইমার আরএনএ",
-        isCorrect: false
+        text: "সীমাবদ্ধ এনজাইম",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_67_d",
-        text: "অ্যান্টিবডি",
-        isCorrect: false
+        text: "এক্স-রে ফিল্ম",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ডিএনএ প্রোব (DNA Probe)।",
+      directAnswer: "সঠিক উত্তর: DNA প্রোব।",
       coreConcept: "তেজস্ক্রিয় আইসোটোপ চিহ্নিত ক্ষুদ্র একক সূত্রক DNA-কে প্রোব বলে, যা সুনির্দিষ্ট পরিপূরক সিকোয়েন্সের সাথে হাইব্রিডাইজেশন ঘটিয়ে ব্যান্ডিং দৃশ্যমান করে।",
       distractorAnalysis: {
-        "opt_bio_12_67_b": "প্লাজমিড জিন ক্লোনিংয়ে বাহক হিসেবে কাজ করে।",
-        "opt_bio_12_67_c": "প্রাইমার DNA রেপ্লিকেশন শুরুর সূচক।",
-        "opt_bio_12_67_d": "অ্যান্টিবডি প্রোটিন যা রোগ প্রতিরোধে কাজ করে।",
+        "opt_bio_12_67_b": "এগারোজ জেল খণ্ড আলাদা করার মাধ্যম, এটি DNA নয়।",
+        "opt_bio_12_67_c": "সীমাবদ্ধ এনজাইম DNA কাটে, খণ্ড চেনায় না।",
+        "opt_bio_12_67_d": "এক্স-রে ফিল্মে শেষে ব্যান্ডের ছবি ওঠে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 264
+        pageNumber: 264,
       },
-      proTipShortcut: "ব্যান্ড খোঁজার মার্কার = DNA প্রোব।"
+      proTipShortcut: "ব্যান্ড খোঁজার মার্কার = DNA প্রোব।",
     },
     difficulty: "HARD",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -342,46 +342,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_68",
     topicId: "top_ssc_biology_ch12_4",
     type: "MCQ",
-    stem: "মেন্ডেলের প্রথম সূত্রের সর্বজনবিদিত নাম কোনটি?",
+    stem: "Tt গাছে জননকোষ তৈরির সময় T ও t অ্যালিলের কী ঘটে?",
     options: [
       {
         id: "opt_bio_12_68_a",
-        text: "পৃথকীকরণ সূত্র (Law of Segregation)",
-        isCorrect: true
+        text: "আলাদা হয়ে ভিন্ন জননকোষে যায়",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_68_b",
-        text: "স্বাধীন সঞ্চারণের সূত্র (Law of Independent Assortment)",
-        isCorrect: false
+        text: "মিশে একটি নতুন অ্যালিল তৈরি করে",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_68_c",
-        text: "প্রাকৃতিক নির্বাচন সূত্র",
-        isCorrect: false
+        text: "দুটিই একই জননকোষে একসঙ্গে যায়",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_68_d",
-        text: "ব্যবহার ও অব্যবহারের সূত্র",
-        isCorrect: false
+        text: "t নষ্ট হয়ে শুধু T থেকে যায়",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: পৃথকীকরণ সূত্র (Law of Segregation)।",
-      coreConcept: "জননকোষ সৃষ্টির সময় বিপরীত বৈশিষ্ট্যের উপাদানগুলো একত্রে থাকলেও কখনো মিশ্রিত হয় না, বরং পরস্পর থেকে পৃথক হয়ে ভিন্ন ভিন্ন গ্যামেটে প্রবেশ করে; একে পৃথকীকরণ সূত্র বলে।",
+      directAnswer: "সঠিক উত্তর: আলাদা হয়ে ভিন্ন জননকোষে যায়।",
+      coreConcept: "মিয়োসিসে জোড়ার দুটি অ্যালিল আলাদা হয়ে ভিন্ন জননকোষে যায়। একে মেন্ডেলের প্রথম সূত্র বা পৃথকীকরণ সূত্র বলা হয়। তাই Tt গাছ সমান সংখ্যক T ও t জননকোষ দেয়।",
       distractorAnalysis: {
-        "opt_bio_12_68_b": "স্বাধীন সঞ্চারণের সূত্র হলো মেন্ডেলের দ্বিতীয় সূত্র (ডাইহাইব্রিড ক্রসের ৯:৩:৩:১)।",
-        "opt_bio_12_68_c": "প্রাকৃতিক নির্বাচন ডারউইনের তত্ত্ব।",
-        "opt_bio_12_68_d": "ব্যবহার ও অব্যবহার ল্যামার্কের মতবাদ।",
+        "opt_bio_12_68_b": "অ্যালিল মিশে যায় না, তাই F₂-তে খাটো গাছ ফিরে আসে।",
+        "opt_bio_12_68_c": "স্বাভাবিক মিয়োসিসে একটি জননকোষে জোড়ার একটি অ্যালিলই যায়।",
+        "opt_bio_12_68_d": "t নষ্ট হয় না; অর্ধেক জননকোষ t বহন করে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 263
+        pageNumber: 263,
       },
-      proTipShortcut: "মেন্ডেল ১ম সূত্র = পৃথকীকরণ সূত্র (৩:১ অনুপাত)।"
+      proTipShortcut: "অ্যালিল আলাদা হয়, মিশে যায় না।",
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -390,46 +390,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_69",
     topicId: "top_ssc_biology_ch12_4",
     type: "MCQ",
-    stem: "দুটি হেটারোজাইগাস সংকর লম্বা (Tt) মটর উদ্ভিদের ক্রসে হোমোজাইগাস উদ্ভিদের মোট অনুপাত কত হবে?",
+    stem: "Tt × Tt ক্রসে কত শতাংশ অপত্য হোমোজাইগাস হবে?",
     options: [
       {
         id: "opt_bio_12_69_a",
-        text: "৫০% (বিশুদ্ধ লম্বা TT ২৫% এবং বিশুদ্ধ খাটো tt ২৫%)",
-        isCorrect: true
+        text: "৫০%",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_69_b",
         text: "৭৫%",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_69_c",
         text: "১০০%",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_69_d",
         text: "২৫%",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ৫০% (বিশুদ্ধ লম্বা TT ২৫% এবং বিশুদ্ধ খাটো tt ২৫%)।",
-      coreConcept: "Tt × Tt ক্রসের জিনোটাইপ হলো ১ TT : ২ Tt : ১ tt। এখানে TT এবং tt উভয়ই হোমোজাইগাস (১+১ = ২ ভাগ অর্থাৎ ৫০%) এবং Tt হলো হেটারোজাইগাস (২ ভাগ অর্থাৎ ৫০%)।",
+      directAnswer: "সঠিক উত্তর: ৫০%।",
+      coreConcept: "Tt × Tt থেকে TT ২৫%, Tt ৫০% এবং tt ২৫% হয়। TT ও tt দুটিই হোমোজাইগাস, তাই মোট ২৫% + ২৫% = ৫০%।",
       distractorAnalysis: {
-        "opt_bio_12_69_b": "৭৫% হলো ফিনোটাইপে লম্বা উদ্ভিদের অনুপাত।",
-        "opt_bio_12_69_c": "সকল সন্তান হোমোজাইগাস নয়।",
-        "opt_bio_12_69_d": "২৫% শুধু বিশুদ্ধ লম্বার একক হার।",
+        "opt_bio_12_69_b": "৭৫% হলো লম্বা অপত্যের হার (TT ও Tt)।",
+        "opt_bio_12_69_c": "অর্ধেক অপত্য Tt, যারা হেটারোজাইগাস; তাই ১০০% নয়।",
+        "opt_bio_12_69_d": "২৫% শুধু TT বা শুধু tt-এর হার; দুটিই হোমোজাইগাস।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 263
+        pageNumber: 263,
       },
-      proTipShortcut: "হোমোজাইগাস = TT (২৫%) + tt (২৫%) = ৫০%।"
+      proTipShortcut: "হোমোজাইগাস = TT (২৫%) + tt (২৫%) = ৫০%।",
     },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -438,46 +438,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_70",
     topicId: "top_ssc_biology_ch12_5",
     type: "MCQ",
-    stem: "মানুষের লিঙ্গ নির্ধারণে ওয়াই (Y) ক্রোমোজোম এক্স (X) ক্রোমোজোমের তুলনায় গঠনে কেমন?",
+    stem: "মানুষের Y ক্রোমোজোম X ক্রোমোজোমের তুলনায় কেমন?",
     options: [
       {
         id: "opt_bio_12_70_a",
-        text: "আকারে কিছুটা ছোট এবং অল্প জিনযুক্ত",
-        isCorrect: true
+        text: "আকারে ছোট, জিন কম",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_70_b",
-        text: "আকারে দ্বিগুণ বড় ও ভারী",
-        isCorrect: false
+        text: "আকারে বড়, জিন বেশি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_70_c",
-        text: "সম্পূর্ণ গোলাকার রিং-এর মতো",
-        isCorrect: false
+        text: "আকারে ছোট, জিন বেশি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_70_d",
-        text: "উভয় ক্রোমোজোম হুবহু একরকম",
-        isCorrect: false
+        text: "আকার ও জিন একই রকম",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: আকারে কিছুটা ছোট এবং অল্প জিনযুক্ত।",
+      directAnswer: "সঠিক উত্তর: আকারে ছোট, জিন কম।",
       coreConcept: "পাঠ্যবইয়ের তথ্যমতে X এবং Y উভয় ক্রোমোজোমই লম্বা রডের মতো হলেও Y ক্রোমোজোমটি X ক্রোমোজোমের তুলনায় কিছুটা ছোট এবং এতে জিনের সংখ্যা অনেক কম থাকে।",
       distractorAnalysis: {
-        "opt_bio_12_70_b": "Y ক্রোমোজোম বড় নয়, বরং ছোট।",
-        "opt_bio_12_70_c": "এটি রৈখিক দণ্ডের মতো, বৃত্তাকার নয়।",
-        "opt_bio_12_70_d": "X ও Y আকারে ও জিন বিন্যাসে ভিন্ন।",
+        "opt_bio_12_70_b": "Y ক্রোমোজোম X-এর চেয়ে ছোট এবং এতে জিনও কম।",
+        "opt_bio_12_70_c": "Y ছোট এবং এতে জিনের সংখ্যাও কম।",
+        "opt_bio_12_70_d": "X ও Y আকার ও জিনে আলাদা; তাই অনেক সেক্স-লিংকড জিন Y-তে নেই।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.২",
-        pageNumber: 265
+        pageNumber: 265,
       },
-      proTipShortcut: "Y ক্রোমোজোম X-এর চেয়ে কিছুটা ছোট।"
+      proTipShortcut: "Y ক্রোমোজোম X-এর চেয়ে কিছুটা ছোট।",
     },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -486,46 +486,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_71",
     topicId: "top_ssc_biology_ch12_6",
     type: "MCQ",
-    stem: "আলফা থ্যালাসেমিয়া প্রধানত পৃথিবীর কোন ভৌগোলিক অঞ্চলের জনগোষ্ঠীর মাঝে তুলনামূলক বেশি দেখা যায়?",
+    stem: "আলফা (α) থ্যালাসেমিয়া কোন অঞ্চলে তুলনামূলক বেশি দেখা যায়?",
     options: [
       {
         id: "opt_bio_12_71_a",
-        text: "দক্ষিণ-পূর্ব এশিয়া, মধ্যপ্রাচ্য, চীন ও আফ্রিকা",
-        isCorrect: true
+        text: "দক্ষিণ-পূর্ব এশিয়া",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_71_b",
-        text: "কেবল উত্তর মেরু ও সাইবেরিয়া",
-        isCorrect: false
+        text: "উত্তর ইউরোপ",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_71_c",
-        text: "কেবলমাত্র অস্ট্রেলিয়া",
-        isCorrect: false
+        text: "অস্ট্রেলিয়া",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_71_d",
-        text: "কেবলমাত্র স্ক্যান্ডিনেভিয়ান দেশসমূহ",
-        isCorrect: false
+        text: "দক্ষিণ আমেরিকা",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: দক্ষিণ-পূর্ব এশিয়া, মধ্যপ্রাচ্য, চীন ও আফ্রিকা।",
-      coreConcept: "পাঠ্যবই অনুযায়ী আলফা থ্যালাসেমিয়া রোগটি দক্ষিণ-পূর্ব এশিয়া, মধ্যপ্রাচ্য, চীন ও আফ্রিকার জনগোষ্ঠীর মাঝে বেশি পরিলক্ষিত হয়।",
+      directAnswer: "সঠিক উত্তর: দক্ষিণ-পূর্ব এশিয়া।",
+      coreConcept: "আলফা থ্যালাসেমিয়া দক্ষিণ-পূর্ব এশিয়া, মধ্যপ্রাচ্য, চীন ও আফ্রিকার মানুষের মধ্যে বেশি দেখা যায়। বিটা থ্যালাসেমিয়া ভূমধ্যসাগরীয় এলাকায় বেশি।",
       distractorAnalysis: {
-        "opt_bio_12_71_b": "মেরু অঞ্চলে থ্যালাসেমিয়ার প্রকোপ নেই।",
-        "opt_bio_12_71_c": "অস্ট্রেলিয়ায় এটি বিরল।",
-        "opt_bio_12_71_d": "স্ক্যান্ডিনেভিয়ান অঞ্চলে এটি প্রচলিত নয়।",
+        "opt_bio_12_71_b": "পাঠ্যপুস্তকের তালিকায় উত্তর ইউরোপ নেই।",
+        "opt_bio_12_71_c": "পাঠ্যপুস্তকের তালিকায় অস্ট্রেলিয়া নেই।",
+        "opt_bio_12_71_d": "পাঠ্যপুস্তকের তালিকায় দক্ষিণ আমেরিকা নেই।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 269
+        pageNumber: 269,
       },
-      proTipShortcut: "আলফা থ্যালাসেমিয়া = দক্ষিণ-পূর্ব এশিয়া ও মধ্যপ্রাচ্য।"
+      proTipShortcut: "α = দক্ষিণ-পূর্ব এশিয়া; β = ভূমধ্যসাগরীয় এলাকা।",
     },
     difficulty: "HARD",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -534,46 +534,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_72",
     topicId: "top_ssc_biology_ch12_6",
     type: "MCQ",
-    stem: "বাত রোগের জন্য দীর্ঘদিন কোন ওষুধটি সেবনের পার্শ্বপ্রতিক্রিয়ায় চোখের আলোক-সংবেদী পিগমেন্ট নষ্ট হয়ে বর্ণান্ধতা হতে পারে?",
+    stem: "বাতরোগের কোন ওষুধের পার্শ্বপ্রতিক্রিয়ায় বর্ণান্ধতা হতে পারে?",
     options: [
       {
         id: "opt_bio_12_72_a",
-        text: "হাইড্রক্সি-ক্লোরোকুইন (Hydroxychloroquine)",
-        isCorrect: true
+        text: "হাইড্রক্সি-ক্লোরোকুইনিন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_72_b",
         text: "অ্যামোক্সিসিলিন",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_72_c",
         text: "প্যারাসিটামল",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_72_d",
-        text: "সিপ্রোফ্লক্সাসিন",
-        isCorrect: false
+        text: "ওরস্যালাইন",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: হাইড্রক্সি-ক্লোরোকুইন (Hydroxychloroquine)।",
-      coreConcept: "বংশগতি ছাড়াও বাত রোগের চিকিৎসায় ব্যবহৃত হাইড্রক্সি-ক্লোরোকুইন চোখের রেটিনার স্নায়ুকোষের রঞ্জক কণা বিনষ্ট করে বর্ণান্ধতা ঘটাতে পারে।",
+      directAnswer: "সঠিক উত্তর: হাইড্রক্সি-ক্লোরোকুইনিন।",
+      coreConcept: "বংশগত কারণ ছাড়াও বাতরোগের ওষুধ হাইড্রক্সি-ক্লোরোকুইনিন চোখের রঞ্জক পদার্থ নষ্ট করে বর্ণান্ধতা ঘটাতে পারে। এ ধরনের বর্ণান্ধতা বংশগত নয়।",
       distractorAnalysis: {
         "opt_bio_12_72_b": "অ্যামোক্সিসিলিন সাধারণ অ্যান্টিবায়োটিক।",
         "opt_bio_12_72_c": "প্যারাসিটামল জ্বর ও ব্যথানাশক।",
-        "opt_bio_12_72_d": "সিপ্রোফ্লক্সাসিন অ্যান্টিবায়োটিক।",
+        "opt_bio_12_72_d": "ওরস্যালাইন পানিশূন্যতা পূরণ করে।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 267
+        pageNumber: 267,
       },
-      proTipShortcut: "বাত রোগের ঔষধ পার্শ্বপ্রতিক্রিয়া = হাইড্রক্সি-ক্লোরোকুইন।"
+      proTipShortcut: "সব বর্ণান্ধতা বংশগত নয়।",
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -582,46 +582,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_73",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "খ্রিস্টপূর্ব পঞ্চম শতাব্দীতে সর্বপ্রথম জীবাশ্ম (Fossil) আবিষ্কার করে প্রমাণ করেন জীবদেহের আকার অপরিবর্তনীয় নয়—কোন গ্রিক মনীষী?",
+    stem: "খ্রিস্টপূর্ব পঞ্চম শতাব্দীতে প্রথম জীবাশ্ম আবিষ্কার করেন কে?",
     options: [
       {
         id: "opt_bio_12_73_a",
-        text: "বিজ্ঞানী জেনোফেন (Xenophanes)",
-        isCorrect: true
+        text: "জেনোফেন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_73_b",
-        text: "দার্শনিক সক্রেটিস",
-        isCorrect: false
+        text: "অ্যারিস্টটল",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_73_c",
         text: "আর্কিমিডিস",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_73_d",
         text: "পিথাগোরাস",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: বিজ্ঞানী জেনোফেন (Xenophanes)।",
+      directAnswer: "সঠিক উত্তর: জেনোফেন।",
       coreConcept: "খ্রিস্টপূর্ব ৫ম শতাব্দীতে গ্রিক দার্শনিক ও বিজ্ঞানী জেনোফেন পর্বতের শিলাস্তরে সামুদ্রিক প্রাণীর জীবাশ্ম প্রত্যক্ষ করে প্রথম প্রমাণ করেন যে অতীত ও বর্তমানের জীবে পরিবর্তন ঘটেছে।",
       distractorAnalysis: {
-        "opt_bio_12_73_b": "সক্রেটিস নীতিশাস্ত্র ও দর্শনের পথিকৃৎ।",
+        "opt_bio_12_73_b": "অ্যারিস্টটল খ্রিস্টপূর্ব চতুর্থ শতাব্দীর, তিনি জীবের ধারাবাহিক উন্নতির ধারণা দেন।",
         "opt_bio_12_73_c": "আর্কিমিডিস প্লবতা ও লিভারের নীতি দেন।",
         "opt_bio_12_73_d": "পিথাগোরাস গণিতবিদ ছিলেন।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 270
+        pageNumber: 270,
       },
-      proTipShortcut: "খ্রিস্টপূর্ব ৫ম শতাব্দী = জেনোফেন = প্রথম জীবাশ্ম আবিষ্কার।"
+      proTipShortcut: "খ্রিস্টপূর্ব ৫ম শতাব্দী = জেনোফেন = প্রথম জীবাশ্ম আবিষ্কার।",
     },
     difficulty: "HARD",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -634,42 +634,42 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     options: [
       {
         id: "opt_bio_12_74_a",
-        text: "হার্বার্ট স্পেনসার (Herbert Spencer)",
-        isCorrect: true
+        text: "হার্বার্ট স্পেনসার",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_74_b",
         text: "চার্লস ডারউইন",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_74_c",
-        text: "জঁ ব্যাপটিস্ট ল্যামার্ক",
-        isCorrect: false
+        text: "আলফ্রেড ওয়ালেস",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_74_d",
         text: "গ্রেগর মেন্ডেল",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: হার্বার্ট স্পেনসার (Herbert Spencer)।",
+      directAnswer: "সঠিক উত্তর: হার্বার্ট স্পেনসার।",
       coreConcept: "ইংরেজ দার্শনিক ও শিক্ষাবিদ হার্বার্ট স্পেনসার প্রথম জীবজগতে ক্রমবিকাশ ও রূপান্তর বোঝাতে 'ইভোলিউশন' কথাটি ব্যবহার করেন।",
       distractorAnalysis: {
-        "opt_bio_12_74_b": "চার্লস ডারউইনকে বিবর্তনের জনক বলা হয়, তবে শব্দটি প্রথম স্পেনসার আনেন।",
-        "opt_bio_12_74_c": "ল্যামার্ক অর্জিত বৈশিষ্ট্যের তত্ত্ব দেন।",
-        "opt_bio_12_74_d": "মেন্ডেল জেনেটিক্স নিয়ে কাজ করেন।",
+        "opt_bio_12_74_b": "ডারউইনকে অভিব্যক্তির জনক বলা হয়, তবে শব্দটি প্রথম ব্যবহার করেন স্পেনসার।",
+        "opt_bio_12_74_c": "ওয়ালেস প্রাকৃতিক নির্বাচনের ধারণা দেন।",
+        "opt_bio_12_74_d": "মেন্ডেল বংশগতি নিয়ে কাজ করেন।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 271
+        pageNumber: 271,
       },
-      proTipShortcut: "ইভোলিউশন শব্দ = হার্বার্ট স্পেনসার; বিবর্তন তত্ত্ব = চার্লস ডারউইন।"
+      proTipShortcut: "ইভোলিউশন শব্দ = হার্বার্ট স্পেনসার; বিবর্তন তত্ত্ব = চার্লস ডারউইন।",
     },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -678,32 +678,32 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_75",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "উদ্ভিদজগতে বহু কোটি বছর ধরে রূপান্তরহীনভাবে টিকে থাকা অন্যতম 'জীবিত জীবাশ্ম' (Living fossil) কোনটি?",
+    stem: "কোন উদ্ভিদকে জীবন্ত জীবাশ্ম বলা হয়?",
     options: [
       {
         id: "opt_bio_12_75_a",
-        text: "গিংকো বাইলোবা (Ginkgo biloba)",
-        isCorrect: true
+        text: "গিঙ্কো বাইলোবা",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_75_b",
-        text: "আমগাছ (Mangifera indica)",
-        isCorrect: false
+        text: "আম",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_75_c",
-        text: "ধানগাছ (Oryza sativa)",
-        isCorrect: false
+        text: "ধান",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_75_d",
-        text: "জবাফুল (Hibiscus rosa-sinensis)",
-        isCorrect: false
+        text: "জবা",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: গিংকো বাইলোবা (Ginkgo biloba)।",
-      coreConcept: "নগ্নবীজী উদ্ভিদ গিংকো বাইলোবা মেসোজোয়িক যুগের বৈশিষ্ট্য বজায় রেখে কোনো উল্লেখযোগ্য পরিবর্তন ছাড়াই আজও পৃথিবীতে বেঁচে আছে।",
+      directAnswer: "সঠিক উত্তর: গিঙ্কো বাইলোবা।",
+      coreConcept: "গিঙ্কো বাইলোবা একটি প্রাচীন নগ্নবীজী উদ্ভিদ। দীর্ঘকালে এর গঠন খুব বেশি বদলায়নি, অথচ সমসাময়িক অনেক উদ্ভিদ বিলুপ্ত হয়ে গেছে।",
       distractorAnalysis: {
         "opt_bio_12_75_b": "আম আধুনিক আবৃতবীজী দ্বিবীজপত্রী উদ্ভিদ।",
         "opt_bio_12_75_c": "ধান আধুনিক একবীজপত্রী ঘাসগোত্রীয় শস্য।",
@@ -712,12 +712,12 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
-      proTipShortcut: "উদ্ভিদ জীবিত জীবাশ্ম = গিংকো বাইলোবা।"
+      proTipShortcut: "উদ্ভিদ: গিঙ্কো বাইলোবা; প্রাণী: লিমুলাস।",
     },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -726,46 +726,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_76",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "মানবদেহের নিচের কোন অংশটি একটি লুপ্তপ্রায় বা নিষ্ক্রিয় অঙ্গ (Vestigial organ) হিসেবে বিবেচিত?",
+    stem: "মানবদেহের কোনটি লুপ্তপ্রায় অঙ্গ?",
     options: [
       {
         id: "opt_bio_12_76_a",
-        text: "চোখের তৃতীয় অক্ষিপত্র বা উপপল্লব এবং কক্সিক্স",
-        isCorrect: true
+        text: "চোখের তৃতীয় অক্ষিপত্র",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_76_b",
-        text: "বাম নিলয় ও মহাধমনি",
-        isCorrect: false
+        text: "হৃৎপিণ্ডের বাম নিলয়",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_76_c",
-        text: "যকৃৎ ও পিত্তথলি",
-        isCorrect: false
+        text: "যকৃতের পিত্তথলি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_76_d",
-        text: "হাতের বুড়ো আঙুল",
-        isCorrect: false
+        text: "হাতের বৃদ্ধাঙ্গুলি",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: চোখের তৃতীয় অক্ষিপত্র বা উপপল্লব এবং কক্সিক্স।",
-      coreConcept: "মানবদেহের চোখের কোণে অবস্থিত উপপল্লব (নিকটিটেটিং পর্দা), লেজের কশেরুকার অবশিষ্টাংশ কক্সিক্স এবং সিকামের অ্যাপেন্ডিক্স হলো বিবর্তনের ফলে সৃষ্ট নিষ্ক্রিয় অঙ্গ।",
+      directAnswer: "সঠিক উত্তর: চোখের তৃতীয় অক্ষিপত্র।",
+      coreConcept: "কোনো পূর্বপুরুষে কার্যকর ছিল কিন্তু বংশধরে ছোট ও প্রায় নিষ্ক্রিয় হয়ে গেছে, এমন অঙ্গ লুপ্তপ্রায়। মানুষের তৃতীয় অক্ষিপত্র ও লেজের অস্থি এর উদাহরণ।",
       distractorAnalysis: {
-        "opt_bio_12_76_b": "বাম নিলয় ও মহাধমনি রক্ত সংবহনের প্রধান কার্যকরী অঙ্গ।",
-        "opt_bio_12_76_c": "যকৃৎ পরিপাকের সর্ববৃহৎ সচল গ্রন্থি।",
-        "opt_bio_12_76_d": "বুড়ো আঙুল মানুষের স্পর্শ ও আঁকড়ে ধরার অনন্য সক্রিয় অঙ্গ।",
+        "opt_bio_12_76_b": "বাম নিলয় সারা দেহে রক্ত পাঠায়, এটি পুরোপুরি সক্রিয়।",
+        "opt_bio_12_76_c": "পিত্তথলি পিত্তরস জমা রাখে, তাই কর্মক্ষম।",
+        "opt_bio_12_76_d": "বৃদ্ধাঙ্গুলি জিনিস ধরতে অপরিহার্য।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
-      proTipShortcut: "নিষ্ক্রিয় অঙ্গ = উপপল্লব, কক্সিক্স, অ্যাপেন্ডিক্স।"
+      proTipShortcut: "লুপ্তপ্রায়: তৃতীয় অক্ষিপত্র, লেজের অস্থি।",
     },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -774,46 +774,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_77",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "ডারউইনের দৃষ্টিতে নতুন প্রজাতির উৎপত্তির অন্যতম কারণ হিসেবে কোন প্রক্রিয়াটিকে আধুনিক জিনবিজ্ঞানীরা চিহ্নিত করেছেন?",
+    stem: "আধুনিক মতে নতুন প্রজাতি সৃষ্টির একটি উপায় কোনটি?",
     options: [
       {
         id: "opt_bio_12_77_a",
-        text: "মূল পপুলেশন থেকে ভৌগোলিক বিচ্ছিন্নতা (Isolation), সংকরায়ণ ও পলিপ্লয়েডি",
-        isCorrect: true
+        text: "মূল জনগোষ্ঠী থেকে বিচ্ছিন্নতা",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_77_b",
-        text: "শুধুমাত্র অতিরিক্ত খাদ্য গ্রহণ",
-        isCorrect: false
+        text: "একটি জীবের বেশি খাদ্য গ্রহণ",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_77_c",
-        text: "সব প্রাণীর একসাথে ঘুমিয়ে থাকা",
-        isCorrect: false
+        text: "জনগোষ্ঠীর সবার একই জিন থাকা",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_77_d",
-        text: "সূর্যের আলোর অনুপস্থিতি",
-        isCorrect: false
+        text: "ব্যায়ামে অর্জিত পেশি সন্তানে যাওয়া",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: মূল পপুলেশন থেকে ভৌগোলিক বিচ্ছিন্নতা (Isolation), সংকরায়ণ ও পলিপ্লয়েডি।",
-      coreConcept: "পাঠ্যবই অনুযায়ী আধুনিক বংশগতিবিদ ও শ্রেণিবিন্যাসবিদদের মতে ৩টি প্রধান উপায়ে নতুন প্রজাতির সৃষ্টি হতে পারে: পপুলেশন থেকে বিচ্ছিন্নতা, সংকরায়ণ এবং কোষে ক্রোমোজোম সংখ্যা বৃদ্ধি বা পলিপ্লয়েডি।",
+      directAnswer: "সঠিক উত্তর: মূল জনগোষ্ঠী থেকে বিচ্ছিন্নতা।",
+      coreConcept: "মূল জনগোষ্ঠী থেকে বিচ্ছিন্নতা, সংকরায়ণ ও পলিপ্লয়েডির মাধ্যমে নতুন প্রজাতি সৃষ্টি হতে পারে। বিচ্ছিন্ন দলে পরিবর্তন আলাদাভাবে জমতে থাকে।",
       distractorAnalysis: {
-        "opt_bio_12_77_b": "অতিরিক্ত খাদ্য স্থূলতা তৈরি করে, নতুন প্রজাতি নয়।",
-        "opt_bio_12_77_c": "এটি হাস্যকর অবৈজ্ঞানিক বিকল্প।",
-        "opt_bio_12_77_d": "সূর্যের আলো ছাড়া সবাত সবুজ উদ্ভিদ বাঁচতে পারে না।",
+        "opt_bio_12_77_b": "বেশি খেলে জীব মোটা হতে পারে, কিন্তু জিন বদলায় না।",
+        "opt_bio_12_77_c": "সবাই এক রকম হলে বাছাই ও পরিবর্তনের সুযোগ কমে।",
+        "opt_bio_12_77_d": "ব্যায়ামে অর্জিত পেশি জননকোষের জিন বদলায় না, তাই বংশগত নয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 275
+        pageNumber: 275,
       },
-      proTipShortcut: "নতুন প্রজাতি = বিচ্ছিন্নতা + সংকরায়ন + পলিপ্লয়েডি।"
+      proTipShortcut: "বিচ্ছিন্নতা, সংকরায়ণ, পলিপ্লয়েডি।",
     },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -822,46 +822,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_78",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "ডারউইনের তত্ত্বের বাইরে শুধুমাত্র পরিযান (Migration) বা জেনেটিক ড্রিফটের মাধ্যমে অ্যালিল ফ্রিকোয়েন্সির পরিবর্তনকে কী বলে?",
+    stem: "প্রাকৃতিক নির্বাচন ছাড়া শুধু মিউটেশন বা পরিযানে অ্যালিলের হার বদলালে তাকে কী বলে?",
     options: [
       {
         id: "opt_bio_12_78_a",
-        text: "অ-ডারউইনীয় জৈব অভিব্যক্তি (Non-Darwinian evolution)",
-        isCorrect: true
+        text: "অ-ডারউইনীয় অভিব্যক্তি",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_78_b",
-        text: "ল্যামার্কের অর্জিত বৈশিষ্ট্য",
-        isCorrect: false
+        text: "রাসায়নিক অভিব্যক্তি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_78_c",
-        text: "কৃত্রিম পরাগায়ন",
-        isCorrect: false
+        text: "কৃত্রিম নির্বাচন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_78_d",
-        text: "অঙ্গজ প্রজনন",
-        isCorrect: false
+        text: "যোগ্যতমের জয়",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: অ-ডারউইনীয় জৈব অভিব্যক্তি (Non-Darwinian evolution)।",
-      coreConcept: "প্রাকৃতিক নির্বাচন ছাড়া শুধু মিউটেশন ও পরিযানের (Migration) মাধ্যমে জিনপুলে অ্যালিলের আকস্মিক পরিবর্তন ঘটাকে অ-ডারউইনীয় জৈব অভিব্যক্তি বলা হয়। যেমন ফ্লু ভাইরাসের প্রাদুর্ভাব।",
+      directAnswer: "সঠিক উত্তর: অ-ডারউইনীয় অভিব্যক্তি।",
+      coreConcept: "প্রাকৃতিক নির্বাচনের ভূমিকা ছাড়া মিউটেশন বা পরিযানের কারণে অ্যালিলের হার বদলালে তাকে অ-ডারউইনীয় অভিব্যক্তি বলে। যেসব DNA অংশ বৈশিষ্ট্য প্রকাশ করে না, সেখানেও এমন পরিবর্তন ঘটতে পারে।",
       distractorAnalysis: {
-        "opt_bio_12_78_b": "ল্যামার্ক অঙ্গের ব্যবহারের ভিত্তিতে ব্যাখ্যা দেন।",
-        "opt_bio_12_78_c": "কৃত্রিম পরাগায়ন মানুষের নিয়ন্ত্রণে প্রজনন।",
-        "opt_bio_12_78_d": "অঙ্গজ প্রজনন ক্লোন তৈরি করে, বৈচিত্র্য নয়।",
+        "opt_bio_12_78_b": "রাসায়নিক অভিব্যক্তি হলো প্রাণ সৃষ্টির আগে অণু গঠনের পর্যায়।",
+        "opt_bio_12_78_c": "কৃত্রিম নির্বাচনে মানুষ পছন্দের বৈশিষ্ট্য বাছাই করে।",
+        "opt_bio_12_78_d": "যোগ্যতমের জয় প্রাকৃতিক নির্বাচনেরই ফল।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 276
+        pageNumber: 276,
       },
-      proTipShortcut: "নির্বাচন ছাড়া মাইগ্রেশন পরিবর্তন = Non-Darwinian Evolution।"
+      proTipShortcut: "নির্বাচন নেই, তবু অ্যালিলের হার বদলেছে।",
     },
     difficulty: "HARD",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -870,46 +870,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_79",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "ডারউইনের প্রাকৃতিক নির্বাচন তত্ত্বের কোন প্রতিপাদ্যটিকে সবচেয়ে বেশি গুরুত্বপূর্ণ ভিত্তি হিসেবে গণ্য করা হয়?",
+    stem: "ডারউইনের তত্ত্বের সবচেয়ে গুরুত্বপূর্ণ অংশ কোনটি?",
     options: [
       {
         id: "opt_bio_12_79_a",
-        text: "অনুকূল প্রকরণযুক্ত জীবের প্রাকৃতিক নির্বাচন ও টিকে থাকা",
-        isCorrect: true
+        text: "প্রাকৃতিক নির্বাচন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_79_b",
-        text: "সকল জীবের অবাধে বেঁচে থাকা",
-        isCorrect: false
+        text: "কৃত্রিম নির্বাচন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_79_c",
-        text: "প্রকৃতির সকল জীবের সমান আকার ধারণ",
-        isCorrect: false
+        text: "রাসায়নিক অভিব্যক্তি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_79_d",
-        text: "খাদ্যের পরিমাণ অপরিমিত বৃদ্ধি পাওয়া",
-        isCorrect: false
+        text: "অর্ধ-রক্ষণশীল অনুলিপন",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: অনুকূল প্রকরণযুক্ত জীবের প্রাকৃতিক নির্বাচন ও টিকে থাকা।",
+      directAnswer: "সঠিক উত্তর: প্রাকৃতিক নির্বাচন।",
       coreConcept: "ডারউইন তত্ত্বের সবচেয়ে গুরুত্বপূর্ণ ভিত্তি হলো প্রাকৃতিক নির্বাচন—যেখানে পরিবর্তিত পরিবেশে খাপ খাইয়ে অনুকূল প্রকরণযুক্ত জীব টিকে থাকে এবং বংশবৃদ্ধি করে।",
       distractorAnalysis: {
-        "opt_bio_12_79_b": "অবাধ বৃদ্ধি ঘটলে সম্পদ নিঃশেষিত হয়ে ধ্বংস নেমে আসে।",
-        "opt_bio_12_79_c": "প্রকৃতিতে সর্বত্র প্রকরণ বিদ্যমান, সমরূপ নয়।",
-        "opt_bio_12_79_d": "খাদ্য ও স্থান সর্বদা সীমাবদ্ধ।",
+        "opt_bio_12_79_b": "কৃত্রিম নির্বাচন মানুষ করে; ডারউইনের মূল প্রক্রিয়াটি প্রকৃতির বাছাই।",
+        "opt_bio_12_79_c": "রাসায়নিক অভিব্যক্তি জীবন সৃষ্টির আগের ঘটনা, এটি ডারউইনের তত্ত্বের অংশ নয়।",
+        "opt_bio_12_79_d": "এটি DNA অনুলিপনের পদ্ধতি, ওয়াটসন ও ক্রিকের ধারণা।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 274
+        pageNumber: 274,
       },
-      proTipShortcut: "যোগ্যতমের জয় = প্রাকৃতিক নির্বাচন।"
+      proTipShortcut: "যোগ্যতমের জয় = প্রাকৃতিক নির্বাচন।",
     },
     difficulty: "MEDIUM",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -918,46 +918,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_80",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "জৈব অভিব্যক্তি ঘটার প্রধান তিনটি আবশ্যিক শর্ত কী কী?",
+    stem: "জৈব অভিব্যক্তির তিনটি শর্ত কোনগুলো?",
     options: [
       {
         id: "opt_bio_12_80_a",
-        text: "বৈচিত্র্য (Variation), নির্বাচন (Selection) এবং বংশগতি (Heredity)",
-        isCorrect: true
+        text: "বৈচিত্র্য, নির্বাচন ও বংশগতি",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_80_b",
-        text: "আলো, বাতাস এবং পানি",
-        isCorrect: false
+        text: "বৈচিত্র্য, সালোকসংশ্লেষণ ও শ্বসন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_80_c",
-        text: "উচ্চ তাপমাত্রা, নিম্ন চাপ ও ক্ষার",
-        isCorrect: false
+        text: "নির্বাচন, পরাগায়ন ও মাইটোসিস",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_80_d",
-        text: "মাইটোসিস, প্রোটিন ও স্নেহ",
-        isCorrect: false
+        text: "বংশগতি, আলো ও তাপমাত্রা",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: বৈচিত্র্য (Variation), নির্বাচন (Selection) এবং বংশগতি (Heredity)।",
+      directAnswer: "সঠিক উত্তর: বৈচিত্র্য, নির্বাচন ও বংশগতি।",
       coreConcept: "পাঠ্যবইয়ের তথ্যমতে জৈব অভিব্যক্তি ঘটার জন্য ৩টি শর্ত আবশ্যক—পপুলেশনে বৈচিত্র্য থাকতে হবে, পরিবেশ কর্তৃক যোগ্য বৈশিষ্ট্য নির্বাচিত হতে হবে এবং নির্বাচিত বৈশিষ্ট্য পরবর্তী প্রজন্মে বংশগতির নিয়মে সঞ্চারিত হতে হবে।",
       distractorAnalysis: {
-        "opt_bio_12_80_b": "এগুলো ভৌত পরিবেশের উপাদান।",
-        "opt_bio_12_80_c": "এগুলো অজৈব রাসায়নিক অবস্থা।",
-        "opt_bio_12_80_d": "এগুলো কোষীয় উপাদান।",
+        "opt_bio_12_80_b": "সালোকসংশ্লেষণ ও শ্বসন বিপাক ক্রিয়া, অভিব্যক্তির শর্ত নয়।",
+        "opt_bio_12_80_c": "পরাগায়ন ও মাইটোসিস সব জীবে অভিব্যক্তির শর্ত নয়।",
+        "opt_bio_12_80_d": "আলো ও তাপমাত্রা পরিবেশের উপাদান, একা অভিব্যক্তি ঘটায় না।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 276
+        pageNumber: 276,
       },
-      proTipShortcut: "অভিব্যক্তির ট্রায়াঙ্গেল = বৈচিত্র্য + নির্বাচন + বংশগতি।"
+      proTipShortcut: "অভিব্যক্তির ট্রায়াঙ্গেল = বৈচিত্র্য + নির্বাচন + বংশগতি।",
     },
     difficulty: "HARD",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -966,46 +966,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_81",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "সিল মাছের অগ্রপদ ও ঘোড়ার অগ্রপদ—এরা পরস্পরের কোন ধরনের অঙ্গ?",
+    stem: "সিল ও ঘোড়ার অগ্রপদ পরস্পর কোন ধরনের অঙ্গ?",
     options: [
       {
         id: "opt_bio_12_81_a",
-        text: "সমসংস্থ অঙ্গ (Homologous organs)",
-        isCorrect: true
+        text: "সমসংস্থ অঙ্গ",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_81_b",
-        text: "সমবৃত্তীয় অঙ্গ (Analogous organs)",
-        isCorrect: false
+        text: "সমবৃত্তি অঙ্গ",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_81_c",
-        text: "নিষ্ক্রিয় অঙ্গ",
-        isCorrect: false
+        text: "লুপ্তপ্রায় অঙ্গ",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_81_d",
-        text: "বহিঃকঙ্কাল",
-        isCorrect: false
+        text: "সংযোগকারী অঙ্গ",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: সমসংস্থ অঙ্গ (Homologous organs)।",
-      coreConcept: "সিলের অগ্রপদ সাঁতার কাটার ফ্লিপার এবং ঘোড়ার অগ্রপদ দ্রুত দৌড়ানোর পা হিসেবে কাজ করলেও উভয়ের অন্তর্কঙ্কালের হিউমেরাস, রেডিয়াস-আলনা, কার্পাল ও ফ্যালাঞ্জেস একই মৌল বিন্যাসে গঠিত।",
+      directAnswer: "সঠিক উত্তর: সমসংস্থ অঙ্গ।",
+      coreConcept: "সিলের অগ্রপদ সাঁতারে এবং ঘোড়ার অগ্রপদ দৌড়ে কাজে লাগে। কাজ আলাদা হলেও দুটির অস্থির মৌলিক বিন্যাস এক। সিল মাছ নয়, স্তন্যপায়ী প্রাণী।",
       distractorAnalysis: {
-        "opt_bio_12_81_b": "সমবৃত্তীয় অঙ্গে অন্তর্কঙ্কালের বিন্যাস সম্পূর্ণ আলাদা হয়।",
-        "opt_bio_12_81_c": "উভয় প্রাণীতেই এই পদগুলো অত্যন্ত সক্রিয় ও কার্যকর।",
-        "opt_bio_12_81_d": "এগুলো অন্তঃকঙ্কালের অংশ।",
+        "opt_bio_12_81_b": "সমবৃত্তি অঙ্গের কাজ এক, উৎপত্তি আলাদা; এখানে তার উল্টো।",
+        "opt_bio_12_81_c": "দুটি অগ্রপদই পুরোপুরি কর্মক্ষম।",
+        "opt_bio_12_81_d": "সংযোগকারী বলা হয় দুই দলের বৈশিষ্ট্যযুক্ত জীবকে, অঙ্গকে নয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
-      proTipShortcut: "সিলের ফ্লিপার ও ঘোড়ার পা = সমসংস্থ অঙ্গ।"
+      proTipShortcut: "সিলের ফ্লিপার ও ঘোড়ার পা = সমসংস্থ অঙ্গ।",
     },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1014,46 +1014,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_82",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "বিবর্তনিক সংযোগকারী জীব (Connecting link) হিসেবে পরিচিত হাঁসঠুঁটি প্লাটিপাস (Platypus) কোন দুটি শ্রেণির মধ্যবর্তী বৈশিষ্ট্য বহন করে?",
+    stem: "প্লাটিপাস কোন দুটি প্রাণীগোষ্ঠীর বৈশিষ্ট্য বহন করে?",
     options: [
       {
         id: "opt_bio_12_82_a",
         text: "সরীসৃপ ও স্তন্যপায়ী",
-        isCorrect: true
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_82_b",
         text: "মাছ ও উভচর",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_82_c",
         text: "পাখি ও মাছ",
-        isCorrect: false
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_82_d",
         text: "উভচর ও সরীসৃপ",
-        isCorrect: false
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: সরীসৃপ ও স্তন্যপায়ী।",
-      coreConcept: "প্লাটিপাস সরীসৃপের মতো ডিম পাড়ে কিন্তু স্তন্যপায়ীর মতো শাবককে মাতৃদুগ্ধ পান করায়। এটি সরীসৃপ থেকে স্তন্যপায়ীর বিবর্তনের সংযোগকারী জীব।",
+      directAnswer: "সঠিক উত্তর: সরীসৃপ ও স্তন্যপায়ী।",
+      coreConcept: "প্লাটিপাস সরীসৃপের মতো ডিম পাড়ে, আবার স্তন্যপায়ীর মতো দেহে লোম আছে ও বাচ্চাকে দুধ খাওয়ায়। তাই এটি এ দুই দলের সংযোগকারী জীব।",
       distractorAnalysis: {
-        "opt_bio_12_82_b": "মাছ ও উভচরের সংযোগকারী হলো লাংফিশ বা ডায়াপনোই।",
-        "opt_bio_12_82_c": "পাখি ও মাছের সরাসরি সংযোগ নেই।",
-        "opt_bio_12_82_d": "উভচর ও সরীসৃপের মাঝে রয়েছে সাইমোরিয়া।",
+        "opt_bio_12_82_b": "প্লাটিপাসে লোম আছে এবং সে বাচ্চাকে দুধ খাওয়ায়; এগুলো মাছ বা উভচরের বৈশিষ্ট্য নয়।",
+        "opt_bio_12_82_c": "ঠোঁট হাঁসের মতো দেখালেও প্লাটিপাসে পালক বা মাছের পাখনা নেই।",
+        "opt_bio_12_82_d": "ডিম পাড়া সরীসৃপের মতো, কিন্তু দুধ খাওয়ানো উভচরের বৈশিষ্ট্য নয়।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
-      proTipShortcut: "প্লাটিপাস = সরীসৃপ + স্তন্যপায়ীর সংযোগকারী জীব।"
+      proTipShortcut: "প্লাটিপাস = সরীসৃপ + স্তন্যপায়ীর সংযোগকারী জীব।",
     },
     difficulty: "HARD",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1062,46 +1062,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_83",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "আদিম পৃথিবীতে নিউক্লিওপ্রোটিন অণুগুলোর কোন বৈশিষ্ট্যটি অর্জনের মাধ্যমে প্রাণের সূত্রপাত ঘটেছিল?",
+    stem: "নিউক্লিওপ্রোটিনের কোন ক্ষমতা থেকে জীবনের সূচনা হয়েছে বলে ধরা হয়?",
     options: [
       {
         id: "opt_bio_12_83_a",
-        text: "নিজেদের অবিকল প্রতিরূপ বা অনুলিপি (Replication) গঠনের ক্ষমতা",
-        isCorrect: true
+        text: "নিজের প্রতিলিপি তৈরি",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_83_b",
-        text: "বাতাসে উড়ে চলার ক্ষমতা",
-        isCorrect: false
+        text: "নিজের খাদ্য তৈরি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_83_c",
-        text: "পানির ওপর ভেসে থাকার ক্ষমতা",
-        isCorrect: false
+        text: "অক্সিজেন গ্রহণ",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_83_d",
-        text: "তাপমাত্রাকে শূন্য ডিগ্রিতে নামিয়ে আনা",
-        isCorrect: false
+        text: "স্বাধীনভাবে চলাচল",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: নিজেদের অবিকল প্রতিরূপ বা অনুলিপি (Replication) গঠনের ক্ষমতা।",
+      directAnswer: "সঠিক উত্তর: নিজের প্রতিলিপি তৈরি।",
       coreConcept: "নিউক্লিওপ্রোটিন অণুগুলো যখন নিজেদের অনুরূপ রেপ্লিকা তৈরির স্ব-প্রজননশীল ক্ষমতা অর্জন করে, তখনই নির্জীব রাসায়নিক পর্যায় থেকে সজীব সত্তার উদ্ভব ঘটে।",
       distractorAnalysis: {
-        "opt_bio_12_83_b": "উড়ে চলা প্রাণের মৌলিক শর্ত নয়।",
-        "opt_bio_12_83_c": "ভেসে থাকা সাধারণ ভৌত ঘটনা।",
-        "opt_bio_12_83_d": "তাপমাত্রা নিয়ন্ত্রণের কোনো সম্পর্ক নেই।",
+        "opt_bio_12_83_b": "খাদ্য তৈরি বা সালোকসংশ্লেষণ অনেক পরে ক্লোরোফিলযুক্ত জীবে আসে।",
+        "opt_bio_12_83_c": "তখন পরিবেশে মুক্ত অক্সিজেন ছিল না।",
+        "opt_bio_12_83_d": "চলাচল জীবনের প্রথম শর্ত নয়; উদ্ভিদও সাধারণত চলাচল করে না।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 272
+        pageNumber: 272,
       },
-      proTipShortcut: "প্রাণের মূল চাবিকাঠি = স্ব-অনুলিপন (Replication) ক্ষমতা।"
+      proTipShortcut: "প্রাণের মূল চাবিকাঠি = স্ব-অনুলিপন (Replication) ক্ষমতা।",
     },
     difficulty: "HARD",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1110,46 +1110,46 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_84",
     topicId: "top_ssc_biology_ch12_7",
     type: "MCQ",
-    stem: "বর্তমানে কৃষিক্ষেত্রে অধিক ফলনশীল নতুন ফসলের জাত উদ্ভাবনে কৃষকরা বংশগতির কোন মূলনীতিটির অনুকরণ করে আসছেন?",
+    stem: "কৃষক সবচেয়ে ভালো গাছের বীজ রেখে পরের বছর বুনলে তা কীসের উদাহরণ?",
     options: [
       {
         id: "opt_bio_12_84_a",
-        text: "প্রাকৃতিক নির্বাচনের নীতি প্রয়োগ করে কৃত্রিমভাবে কাঙ্ক্ষিত বীজের প্রজনন",
-        isCorrect: true
+        text: "কৃত্রিম নির্বাচন",
+        isCorrect: true,
       },
       {
         id: "opt_bio_12_84_b",
-        text: "আদিম গ্যাসের মতো বায়ুমণ্ডল তৈরি করা",
-        isCorrect: false
+        text: "প্রাকৃতিক নির্বাচন",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_84_c",
-        text: "ফসলের মাঠে অতিবেগুনি রশ্মি নিক্ষেপ করা",
-        isCorrect: false
+        text: "রাসায়নিক অভিব্যক্তি",
+        isCorrect: false,
       },
       {
         id: "opt_bio_12_84_d",
-        text: "সকল গাছকে সমান উচ্চতায় ছেঁটে ফেলা",
-        isCorrect: false
+        text: "অন্তঃপ্রজাতিক সংগ্রাম",
+        isCorrect: false,
       },
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: প্রাকৃতিক নির্বাচনের নীতি প্রয়োগ করে কৃত্রিমভাবে কাঙ্ক্ষিত বীজের প্রজনন।",
-      coreConcept: "কৃষকরা সেরা মানের শস্যদানা আলাদা রেখে পরবর্তী মৌসুমে রোপণ করার মাধ্যমে প্রাকৃতিক নির্বাচনের অনুকরণে কৃত্রিম নির্বাচন ও প্রজনন ঘটিয়ে নতুন উন্নত জাত উদ্ভাবন করে আসছেন।",
+      directAnswer: "সঠিক উত্তর: কৃত্রিম নির্বাচন।",
+      coreConcept: "প্রাকৃতিক নির্বাচনের মূল নীতি কাজে লাগিয়ে মানুষ পছন্দের বৈশিষ্ট্যের জীব বেছে বংশবৃদ্ধি করায়। এভাবে অধিক ফলনশীল ফসল ও উন্নত জাতের প্রাণী পাওয়া যায়।",
       distractorAnalysis: {
-        "opt_bio_12_84_b": "আদিম গ্যাস প্রয়োগে শস্য মারা যাবে।",
-        "opt_bio_12_84_c": "অতিবেগুনি রশ্মি ক্ষতিকর মিউটেশন ঘটিয়ে গাছ ধ্বংস করবে।",
-        "opt_bio_12_84_d": "ছেঁটে ফেলা কোনো জেনেটিক নির্বাচন নয়।",
+        "opt_bio_12_84_b": "প্রাকৃতিক নির্বাচনে বাছাই করে পরিবেশ, এখানে বাছাই করছেন মানুষ।",
+        "opt_bio_12_84_c": "রাসায়নিক অভিব্যক্তি জীবন সৃষ্টির আগের অণু গঠনের পর্যায়।",
+        "opt_bio_12_84_d": "এখানে গাছের নিজেদের প্রতিযোগিতার কথা বলা হয়নি।",
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 278
+        pageNumber: 278,
       },
-      proTipShortcut: "কৃষিতে জাত উন্নয়ন = কৃত্রিম নির্বাচন।"
+      proTipShortcut: "বাছাইকারী মানুষ হলে কৃত্রিম, পরিবেশ হলে প্রাকৃতিক।",
     },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1158,33 +1158,33 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_85",
     topicId: "top_ssc_biology_ch12_2",
     type: "CQ_CREATIVE",
-    stem: "পরীক্ষাগারে একটি নতুন আবিষ্কৃত ব্যাকটেরিওফাজের DNA বিশ্লেষণ করে দেখা গেল তাতে ২০০০টি নিউক্লিওটাইড জোড়া রয়েছে এবং মোট নাইট্রোজেন ক্ষারকের ২৮% হলো অ্যাডেনিন। শিক্ষক জানালেন, এই অণুটি ওয়াটসন ও ক্রিকের দ্বি-সূত্রক মডেলের সমস্ত ভৌত পরিমাপ হুবহু মেনে চলে।",
+    stem: "পরীক্ষাগারে একটি ব্যাকটেরিওফাজের DNA বিশ্লেষণ করে দেখা গেল, তাতে ২০০০ জোড়া নিউক্লিওটাইড রয়েছে এবং মোট নাইট্রোজেন বেসের ২৮% হলো অ্যাডেনিন। শিক্ষক জানালেন, অণুটি ওয়াটসন ও ক্রিকের দ্বি-সূত্রক মডেলের পরিমাপ মেনে চলে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে চার্জাফের বেস পেয়ারিং নিয়ম এবং ওয়াটসন-ক্রিক DNA ডাবল হেলিক্সের গাণিতিক পরিমাপ তুলে ধরা হয়েছে।",
-      coreConcept: "A=T এবং G=C নিয়মে অন্যান্য ক্ষারকের সংখ্যা এবং ৩.৪ Å দূরত্বের ভিত্তিতে মোট দৈর্ঘ্য নির্ণয়।",
+      directAnswer: "গ: মোট বেস ৪০০০টি; A = T = ২৮% (১১২০টি করে), G = C = ২২% (৮৮০টি করে)। ঘ: দৈর্ঘ্য ৬৮০০ Å, পূর্ণ প্যাঁচ ২০০টি এবং হাইড্রোজেন বন্ধন ৪৮৮০টি, যা অণুটিকে স্থিতিশীল রাখে।",
+      coreConcept: "A = T ও G = C নিয়মে বাকি বেসের পরিমাণ এবং প্রতি জোড়ায় ৩.৪ Å, প্রতি প্যাঁচে ১০ জোড়া ধরে দৈর্ঘ্য ও প্যাঁচসংখ্যা বের করা যায়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 258
+        pageNumber: 258,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "DNA ডাবল হেলিক্সের ব্যাস কত তা অ্যাংস্ট্রম এককে লেখা।"
+        criteria: "১ নম্বর: ২০ Å লিখলে (একক ছাড়া নম্বর নেই)।",
       },
       kha: {
         mark: 2,
-        criteria: "DNA সূত্র দুটিকে কেন 'Antiparallel' বলা হয় তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: দুই সূত্র পাশাপাশি থেকেও বিপরীত দিকে চলে, তা বললে। ১ নম্বর: একটির ৫′ প্রান্তের পাশে অন্যটির ৩′ প্রান্ত থাকার কথা বা সমতুল্য ব্যাখ্যা দিলে।",
       },
       ga: {
         mark: 3,
-        criteria: "উদ্দীপকের তথ্য অনুযায়ী DNA অণুটিতে গুয়ানিন ও সাইটোসিনের শতকরা হার এবং মোট ক্ষারক সংখ্যা গাণিতিকভাবে বের করা।"
+        criteria: "১ নম্বর: মোট বেস ৪০০০টি বের করলে। ১ নম্বর: G ও C-এর হার ২২% করে বের করলে। ১ নম্বর: G ও C-এর সংখ্যা ৮৮০টি করে লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "উদ্দীপকের DNA অণুটির পূর্ণ দৈর্ঘ্য (Å এককে) এবং এতে বিদ্যমান পূর্ণ ঘূর্ণনের (pitch) সংখ্যা গণনা করে গঠনটির স্থিতিশীলতা বিশ্লেষণ করা।"
+        criteria: "১ নম্বর: দৈর্ঘ্য ৬৮০০ Å বের করলে। ১ নম্বর: প্যাঁচ ২০০টি বের করলে। ১ নম্বর: হাইড্রোজেন বন্ধনের সংখ্যা বা G≡C-এর দৃঢ়তা ব্যাখ্যা করলে। ১ নম্বর: স্থিতিশীলতা নিয়ে যুক্তিসহ সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
@@ -1200,34 +1200,34 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     stem: "বিবাহের পূর্বে সুজন ও মিতা স্বাস্থ্য পরীক্ষার অংশ হিসেবে থ্যালাসেমিয়া স্ক্রিনিং টেস্ট করাল। রিপোর্টে দেখা গেল সুজন বিটা থ্যালাসেমিয়ার বাহক কিন্তু মিতা সম্পূর্ণ সুস্থ। চিকিৎসক তাঁদের বিয়ের অনুমোদন দিয়ে বললেন, “যদি মিতাও বাহক হতো, তবে আপনাদের ভবিষ্যৎ সন্তানের জন্য মারাত্মক ঝুঁকি তৈরি হতো।”",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে প্রি-মেরিটাল থ্যালাসেমিয়া স্ক্রিনিং এবং পিতা-মাতার একজন বাহক ও অপরজন সুস্থ হলে সন্তানের ঝুঁকিহীনতার চিত্র তুলে ধরা হয়েছে।",
+      directAnswer: "গ: Rr × RR থেকে ৫০% সুস্থ ও ৫০% বাহক, আক্রান্ত ০%। ঘ: দুজনেই বাহক হলে Rr × Rr থেকে প্রতিটি সন্তানের আক্রান্ত হওয়ার সম্ভাবনা ২৫%; তাই চিকিৎসকের সতর্কবার্তা যথার্থ।",
       coreConcept: "Rr × RR ক্রসে ৫০% সন্তান সুস্থ এবং ৫০% বাহক হলেও কোনো সন্তানই থ্যালাসেমিয়া মেজর রোগে আক্রান্ত হয় না।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৩",
-        pageNumber: 269
+        pageNumber: 269,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "কুলির থ্যালাসেমিয়া কোন প্রোটিনের অভাবে হয় তা লেখা।"
+        criteria: "১ নম্বর: হিমোগ্লোবিনের বিটা (β) গ্লোবিন শিকল লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "নিকটাত্মীয়ের মধ্যে বিবাহে থ্যালাসেমিয়া আক্রান্ত সন্তান জন্মের আশঙ্কা বাড়ে কেন তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: নিকটাত্মীয়ের মধ্যে একই পূর্বপুরুষের প্রচ্ছন্ন জিন থাকার সম্ভাবনা বেশি, তা বললে। ১ নম্বর: দুজনেই বাহক হলে rr সন্তান হতে পারে, তা বোঝালে।",
       },
       ga: {
         mark: 3,
-        criteria: "পানেট স্কয়ারের সাহায্যে সুজন ও মিতার ভবিষ্যৎ সন্তানদের থ্যালাসেমিয়া পরিস্থিতির সম্ভাবনা বিশ্লেষণ করা।"
+        criteria: "১ নম্বর: সুজন Rr ও মিতা RR লিখলে। ১ নম্বর: ছক সঠিক পূরণ করলে। ১ নম্বর: ৫০% সুস্থ, ৫০% বাহক, ০% আক্রান্ত লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "চিকিৎসকের সতর্কবার্তার আলোকে “উভয় দম্পতি বাহক হলে সন্তানের জন্য ঝুঁকি মারাত্মক”—পানেট স্কয়ার দ্বারা উক্তিটির সত্যতা প্রমাণ করা।"
+        criteria: "১ নম্বর: Rr × Rr ছক সঠিক করলে। ১ নম্বর: ২৫% আক্রান্তের সম্ভাবনা বের করলে। ১ নম্বর: রোগের কষ্ট ও জটিলতা উল্লেখ করলে। ১ নম্বর: প্রথম ক্রসের সঙ্গে তুলনা করে সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
-    boardSource: "সৃজনশীল নমুনা · ঢাকা বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1239,34 +1239,34 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     stem: "মানবদেহের ক্রোমোজোম চার্টে দেখা গেল মোট ২৩ জোড়া ক্রোমোজোমের মধ্যে ২২ জোড়া ক্রোমোজোম নারী ও পুরুষে অভিন্ন, কিন্তু ২৩তম জোড়াটি পুরুষে অসম রূপী (XY) এবং নারীতে সম রূপী (XX)। এই ২৩তম জোড়াই নিষেকের সময় জাইগোটের ভবিষ্যৎ লিঙ্গ রূপরেখা চূড়ান্ত করে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে অটোজোম বনাম সেক্স ক্রোমোজোমের কার্যগত পার্থক্য এবং XX-XY ক্রোমোজোমাল লিঙ্গ নির্ধারণ কৌশল ব্যাখ্যা করা হয়েছে।",
+      directAnswer: "গ: মা XX → সব ডিম্বাণু X; বাবা XY → শুক্রাণু X বা Y; জাইগোট XX (কন্যা) বা XY (পুত্র) ১ : ১। ঘ: উক্তিটি তাত্ত্বিকভাবে যথার্থ; প্রতিবার সম্ভাবনা ৫০%, তবে ছোট পরিবারে অনুপাত ১ : ১ নাও হতে পারে।",
       coreConcept: "জননকোষ সৃষ্টির সময় হোমোগ্যামেটিক ডিম্বাণুর সাথে হেটারোগ্যামেটিক শুক্রাণুর মিলনে সমসম্ভাব্যতায় লিঙ্গ নির্ধারিত হয়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.২",
-        pageNumber: 265
+        pageNumber: 265,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "অটোজোম কাকে বলে তা নির্ভুলভাবে লেখা।"
+        criteria: "১ নম্বর: লিঙ্গ নির্ধারণে ভূমিকা নেই এমন (দৈহিক বৈশিষ্ট্যের) ক্রোমোজোম কথাটি লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "Y ক্রোমোজোমকে কেন পুরুষত্বের প্রধান নির্ধারক বলা হয় তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: Y থাকলে (XY) পুত্র এবং না থাকলে (XX) কন্যা হয়, তা বললে। ১ নম্বর: Y কেবল বাবার কাছ থেকে আসে, তা বোঝালে।",
       },
       ga: {
         mark: 3,
-        criteria: "উদ্দীপকের তথ্যানুযায়ী গ্যামেট সৃষ্টি থেকে জাইগোট গঠন পর্যন্ত লিঙ্গ নির্ধারণের সম্পূর্ণ ক্রসিং ছক আঁকা।"
+        criteria: "১ নম্বর: মা-বাবার জননকোষে ক্রোমোজোম সঠিক লিখলে। ১ নম্বর: ছক সঠিক পূরণ করলে। ১ নম্বর: জাইগোটে ৪৬টি ক্রোমোজোম ও ১ : ১ ফল লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "“সন্তান ছেলে বা মেয়ে হওয়া একটি সম্পূর্ণ প্রাকৃতিক সমসম্ভাব্য ঘটনা”—পরিসংখ্যানগত যুক্তি দিয়ে উক্তিটি মূল্যায়ন করা।"
+        criteria: "১ নম্বর: X ও Y শুক্রাণু প্রায় সমান সংখ্যক, তা বললে। ১ নম্বর: প্রতিবারের সম্ভাবনা ১/২ দেখালে। ১ নম্বর: ঘটনাগুলো পরস্পর স্বাধীন, তা উদাহরণে বোঝালে। ১ নম্বর: বাস্তব সামান্য তারতম্য মেনে সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "MEDIUM",
-    boardSource: "সৃজনশীল নমুনা · রাজশাহী বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1275,37 +1275,37 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_88",
     topicId: "top_ssc_biology_ch12_7",
     type: "CQ_CREATIVE",
-    stem: "গালাপাগোস দ্বীপপুঞ্জ ভ্রমণের সময় চার্লস ডারউইন লক্ষ্য করলেন, মূল ভূখণ্ড থেকে বিচ্ছিন্ন বিভিন্ন দ্বীপে ফিঞ্চ পাখির ঠোঁটের আকৃতি ভিন্ন ভিন্ন খাদ্যের সাথে খাপ খাইয়ে বিবর্তিত হয়েছে। তিনি পরবর্তীতে সিদ্ধান্তে আসেন যে প্রকৃতিতে প্রতিকূল পরিবেশের সাথে যেসব প্রাণী খাপ খাওয়াতে পারে, তারাই টিকে থাকে এবং বংশবৃদ্ধি করে।",
+    stem: "গালাপাগোস দ্বীপপুঞ্জে চার্লস ডারউইন লক্ষ করলেন, মূল ভূখণ্ড থেকে বিচ্ছিন্ন বিভিন্ন দ্বীপে ফিঞ্চ পাখির ঠোঁটের আকৃতি ভিন্ন। যে দ্বীপে শক্ত বীজ বেশি, সেখানে মোটা ঠোঁটের পাখি; আর যেখানে পোকামাকড় বেশি, সেখানে সরু ঠোঁটের পাখি বেশি। তিনি পরে সিদ্ধান্তে আসেন, পরিবেশের সঙ্গে যারা বেশি খাপ খায়, তারাই বেশি টিকে থাকে এবং বংশবৃদ্ধি করে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে ডারউইনের গালাপাগোস ফিঞ্চের অভিযোজনিক বিস্তার এবং যোগ্যতমের জয় (Survival of the fittest) আলোচিত হয়েছে।",
-      coreConcept: "ভৌগোলিক বিচ্ছিন্নতা ও খাদ্যাভ্যাসের ভিন্নতার কারণে প্রকরণ পুঞ্জীভূত হয়ে নতুন উপপ্রজাতির উদ্ভব ঘটে।",
+      directAnswer: "গ: দ্বীপের খাদ্য অনুযায়ী উপযোগী ঠোঁটের পাখি বেশি বেঁচে ও বংশ রেখে সংখ্যায় বেড়েছে, এটাই যোগ্যতমের জয়। ঘ: অধিক বংশবৃদ্ধি → সীমিত সম্পদ → সংগ্রাম → প্রকরণ → প্রাকৃতিক নির্বাচন → বিচ্ছিন্নতায় পরিবর্তন জমে নতুন প্রজাতি।",
+      coreConcept: "প্রাকৃতিক নির্বাচনে পরিবেশের উপযোগী বংশগত প্রকরণের হার প্রজন্মে প্রজন্মে বাড়ে। বিচ্ছিন্ন দ্বীপে এ পরিবর্তন জমে নতুন প্রজাতি হতে পারে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 273
+        pageNumber: 273,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "ডারউইন কোন দ্বীপে দীর্ঘ পর্যবেক্ষণ চালিয়েছিলেন তার নাম লেখা।"
+        criteria: "১ নম্বর: ১৮৫৯ সাল (বা Origin of Species-এর প্রকাশকাল) সঠিক লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "ডারউইনের মতে 'প্রকরণ বা পরিবৃত্তি' কী তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: একই প্রজাতির সদস্যদের মধ্যে পার্থক্যের কথা লিখলে। ১ নম্বর: উদাহরণ বা প্রকরণের গুরুত্ব লিখলে।",
       },
       ga: {
         mark: 3,
-        criteria: "ফিঞ্চ পাখির ঠোঁটের রূপান্তরের আলোকে 'যোগ্যতমের জয়' ধারণাটি উদ্দীপকের প্রেক্ষিতে ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: ঠোঁটের পার্থক্যকে প্রকরণ বললে। ১ নম্বর: দ্বীপের খাদ্যের সঙ্গে উপযোগিতা দেখালে। ১ নম্বর: উপযোগীদের বেশি টিকে থাকা ও বংশ রাখা বোঝালে।",
       },
       gha: {
         mark: 4,
-        criteria: "প্রাকৃতিক নির্বাচন কীভাবে নতুন প্রজাতির সৃষ্টি করে তা ডারউইনের তত্ত্বের ক্রমানুসারে বিশ্লেষণ করা।"
+        criteria: "২ নম্বর: ডারউইনের ধাপগুলো সঠিক ক্রমে লিখলে (আংশিক হলে ১)। ১ নম্বর: ফিঞ্চের ঘটনায় প্রয়োগ করলে। ১ নম্বর: বিচ্ছিন্নতার ভূমিকাসহ সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
-    boardSource: "সৃজনশীল নমুনা · চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1314,37 +1314,37 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     id: "q_bio_12_89",
     topicId: "top_ssc_biology_ch12_7",
     type: "CQ_CREATIVE",
-    stem: "ভূগর্ভের শিলাস্তরে সংরক্ষিত একটি প্রাণীর প্রস্তরীভূত কাঠামো প্রত্যক্ষ করে প্রত্নতাত্ত্বিকরা দেখলেন এতে সরীসৃপের মতো দাঁত ও লেজ রয়েছে, আবার পাখির মতো ডানা ও পালক রয়েছে। অন্যদিকে সমুদ্রে প্রাপ্ত রাজকাঁকড়া লাখ লাখ বছর ধরে কোনো দৈহিক পরিবর্তন ছাড়াই স্বরূপে টিকে রয়েছে।",
+    stem: "ভূগর্ভের শিলাস্তরে পাওয়া একটি প্রাণীর প্রস্তরীভূত কাঠামো পরীক্ষা করে বিজ্ঞানীরা দেখলেন, এতে সরীসৃপের মতো দাঁত ও লম্বা লেজ রয়েছে, আবার পাখির মতো ডানা ও পালকও রয়েছে। অন্যদিকে সমুদ্রের রাজকাঁকড়া বহু কোটি বছর ধরে দেহের গঠনে খুব বেশি পরিবর্তন ছাড়াই আজও বেঁচে আছে।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে আর্কিওপটেরিক্স নামক সংযোগকারী জীবাশ্ম (Connecting link fossil) এবং রাজকাঁকড়া নামক জীবিত জীবাশ্মের (Living fossil) দৃষ্টান্ত তুলে ধরা হয়েছে।",
-      coreConcept: "জীবাশ্ম অতীত প্রাণের চাক্ষুষ দলিল এবং জীবিত জীবাশ্ম প্রাকৃতিক নির্বাচনে অপরিবর্তিত সফলতার নিদর্শন।",
+      directAnswer: "গ: প্রথম প্রাণীতে সরীসৃপ ও পাখি উভয়ের বৈশিষ্ট্য থাকায় এটি দুই দলের সংযোগ নির্দেশ করে এবং সরীসৃপজাতীয় পূর্বপুরুষ থেকে পাখির উদ্ভব সমর্থন করে। ঘ: জীবাশ্ম পরিবর্তনের ধারা দেখায়, জীবন্ত জীবাশ্ম অতীতের গঠন যাচাইয়ের সুযোগ দেয়; সরাসরি প্রমাণ হিসেবে জীবাশ্ম বেশি শক্ত।",
+      coreConcept: "দুই দলের বৈশিষ্ট্যযুক্ত জীব বা জীবাশ্ম তাদের বিবর্তনীয় সংযোগ দেখায়। দীর্ঘকাল প্রায় অপরিবর্তিত থেকে জীবিত জীবকে জীবন্ত জীবাশ্ম বলে।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.৪",
-        pageNumber: 277
+        pageNumber: 277,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "জীবাশ্ম (Fossil) কাকে বলে তা লেখা।"
+        criteria: "১ নম্বর: ভূস্তরে সংরক্ষিত প্রস্তরীভূত দেহ বা ছাপের কথা লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "উদ্ভিদজগতে জীবিত জীবাশ্মের উদাহরণসহ সংজ্ঞা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: দীর্ঘকাল প্রায় অপরিবর্তিত থেকে জীবিত থাকার কথা বললে। ১ নম্বর: উদ্ভিদের উদাহরণ গিঙ্কো বাইলোবা লিখলে।",
       },
       ga: {
         mark: 3,
-        criteria: "উদ্দীপকে প্রথম প্রাণীর বৈশিষ্ট্যগুলো কীভাবে সরীসৃপ ও পাখির বিবর্তনীয় সংযোগ নির্দেশ করে তা ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: সরীসৃপের বৈশিষ্ট্য আলাদা করলে। ১ নম্বর: পাখির বৈশিষ্ট্য আলাদা করলে। ১ নম্বর: একই দেহে দুটির উপস্থিতি থেকে সংযোগের সিদ্ধান্ত দিলে।",
       },
       gha: {
         mark: 4,
-        criteria: "জৈব অভিব্যক্তির ঐতিহাসিক সত্যতা প্রমাণে জীবাশ্ম ও জীবিত জীবাশ্মের ভূমিকা তুলনামূলকভাবে বিশ্লেষণ করা।"
+        criteria: "১ নম্বর: জীবাশ্মের ভূমিকা লিখলে। ১ নম্বর: জীবন্ত জীবাশ্মের ভূমিকা লিখলে। ১ নম্বর: দুটির সীমাবদ্ধতা তুলনা করলে। ১ নম্বর: উদ্দীপকের ভিত্তিতে সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "HARD",
-    boardSource: "সৃজনশীল নমুনা · কুমিল্লা বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1356,34 +1356,34 @@ export const biologyChapter12QuestionsBatch3: QuestionData[] = [
     stem: "জীববিজ্ঞান শিক্ষক ক্লাসে বললেন, “মেন্ডেলের মনোহাইব্রিড ক্রস শুধু মটর গাছেই নয়, প্রাণিজগতের যে কোনো একজোড়া বিপরীত বৈশিষ্ট্যের ক্রস বিশ্লেষণেও প্রযোজ্য।” তিনি শিক্ষার্থীদের একটি হোমোজাইগাস কালো লোমযুক্ত গিনিপিগের (BB) সাথে হোমোজাইগাস সাদা লোমযুক্ত গিনিপিগের (bb) সংকরায়ণ করতে বললেন।",
     options: null,
     explanation: {
-      directAnswer: "উদ্দীপকে মেন্ডেলের মনোহাইব্রিড ক্রস ও পৃথকীকরণ সূত্রের সার্বজনীনতা প্রদর্শন করা হয়েছে।",
-      coreConcept: "F1 জনুতে হেটারোজাইগাস সংকর কালো (Bb) তৈরি হওয়া এবং F2 জনুতে ৩:১ অনুপাতে কালো ও সাদা অপত্যের পৃথকীকরণ।",
+      directAnswer: "গ: F₁-এ সব Bb (কালো); F₂-তে ১BB : ২Bb : ১bb এবং ৩ কালো : ১ সাদা। ঘ: মটর ও গিনিপিগ উভয়েই একই নিয়ম দেখা যাওয়ায় মেন্ডেলের সূত্র মৌলিক ভিত্তি; তবে সব বৈশিষ্ট্য এত সরলভাবে চলে না।",
+      coreConcept: "বিশুদ্ধ BB × bb ক্রসে F₁-এ সব সংকর কালো (Bb) হয় এবং F₁ × F₁ থেকে F₂-তে ৩ কালো : ১ সাদা অনুপাত পাওয়া যায়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "দ্বাদশ অধ্যায়: জীবের বংশগতি ও জৈব অভিব্যক্তি · ১২.১",
-        pageNumber: 263
+        pageNumber: 263,
       },
     },
     cqRubric: {
       ka: {
         mark: 1,
-        criteria: "প্রকট বৈশিষ্ট্য (Dominant trait) কাকে বলে তা লেখা।"
+        criteria: "১ নম্বর: হেটারোজাইগাস অবস্থায়ও (বা F₁-এ) প্রকাশিত বৈশিষ্ট্য কথাটি লিখলে।",
       },
       kha: {
         mark: 2,
-        criteria: "জিনোটাইপ ও ফিনোটাইপের মধ্যকার মূল পার্থক্য ব্যাখ্যা করা।"
+        criteria: "১ নম্বর: জিনোটাইপ = জিনের গঠন, উদাহরণসহ লিখলে। ১ নম্বর: ফিনোটাইপ = বাহ্যিক প্রকাশ, উদাহরণসহ লিখলে।",
       },
       ga: {
         mark: 3,
-        criteria: "পানেট স্কয়ার ছকের সাহায্যে F1 ও F2 জনুর জিনোটাইপিক ও ফিনোটাইপিক অনুপাত নির্ণয় করা।"
+        criteria: "১ নম্বর: F₁-এ সব Bb ও কালো দেখালে। ১ নম্বর: F₂-এর ছক সঠিক করলে। ১ নম্বর: ১ : ২ : ১ ও ৩ : ১ অনুপাত লিখলে।",
       },
       gha: {
         mark: 4,
-        criteria: "“মেন্ডেলের সূত্র জীবজগতে বংশগতির ধারা বোঝার একটি মৌলিক ভিত্তি”—উদ্দীপকের ক্রসের প্রেক্ষিতে উক্তিটি মূল্যায়ন করা।"
+        criteria: "১ নম্বর: উদ্দীপকের ক্রসের ফল মটরের ফলের সঙ্গে মেলালে। ১ নম্বর: বাস্তব প্রয়োগ (জাত উন্নয়ন বা রোগের সম্ভাবনা) লিখলে। ১ নম্বর: সীমাবদ্ধতা লিখলে। ১ নম্বর: যুক্তিসহ সিদ্ধান্ত দিলে।",
       },
     },
     difficulty: "MEDIUM",
-    boardSource: "সৃজনশীল নমুনা · দিনাজপুর বোর্ড",
+    boardSource: "সৃজনশীল মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,

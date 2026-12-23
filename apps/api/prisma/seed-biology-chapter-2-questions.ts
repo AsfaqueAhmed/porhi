@@ -6,7 +6,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     id: "q_bio_2_01",
     topicId: "top_ssc_biology_ch2_1",
     type: "MCQ",
-    stem: "১৯৬৯ সালে কোন বিজ্ঞানীদ্বয় বৈষম্যভেদ্য পর্দা দিয়ে আবৃত এবং অন্য সজীব মাধ্যম ছাড়াই প্রতিরূপ তৈরিতে সক্ষম সত্তাকে কোষ হিসেবে সংজ্ঞায়িত করেন?",
+    stem: "১৯৬৯ সালে কোন বিজ্ঞানীদ্বয় বৈষম্যভেদ্য পর্দা দিয়ে আবৃত এবং অন্য সজীব মাধ্যম ছাড়াই প্রতিরূপ তৈরিতে সক্ষম সত্তাকে কোষ হিসেবে সংজ্ঞায়িত করেন?",
     options: [
       {
             "id": "opt_bio_2_01_a",
@@ -25,27 +25,27 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_01_d",
-            "text": "মারগুলিস ও হুইটটেকার",
+            "text": "মারগুলিস ও হুইটেকার",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: লোয়ি ও সিকেভিজ।",
+      "directAnswer": "সঠিক উত্তর: লোয়ি ও সিকেভিজ।",
       "coreConcept": "লোয়ি (Loewy) এবং সিকেভিজ (Siekevitz) ১৯৬৯ সালে কোষের আধুনিক গ্রহণযোগ্য সংজ্ঞা দেন।",
       "distractorAnalysis": {
             "opt_bio_2_01_b": "রবার্ট হুক ১৬৬৫ সালে কর্ক কোষে প্রথম কোষ প্রত্যক্ষ করেন।",
             "opt_bio_2_01_c": "হেকেল ১৮৬৬ সালে প্লাস্টিড এবং অল্টম্যান ১৮৮৬ সালে মাইটোকন্ড্রিয়া আবিষ্কার করেন।",
-            "opt_bio_2_01_d": "হুইটটেকার ও মারগুলিস জীবজগতের ৫ রাজ্য শ্রেণিবিন্যাস দেন।"
+            "opt_bio_2_01_d": "হুইটেকার ও মারগুলিস জীবজগতের ৫ রাজ্য শ্রেণিবিন্যাস দেন।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "মনে রাখো: ১৯৬৯ সালে মানুষ চাঁদে গেল, আর লোয়ি-সিকেভিজ কোষের আধুনিক সংজ্ঞা দিলেন।"
 },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -58,27 +58,27 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_02_a",
-            "text": "যে পর্দা দিয়ে সব ধরনের দ্রাব ও দ্রাবক অবাধে চলাচল করতে পারে",
+            "text": "যে পর্দা দিয়ে সব দ্রাব ও দ্রাবক কোনো বাধা ছাড়াই চলাচল করতে পারে",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_02_b",
-            "text": "যে পর্দা দিয়ে দ্রাবক চলাচল করতে পারে কিন্তু নির্দিষ্ট কিছু দ্রাব নিয়ন্ত্রিতভাবে প্রবেশ করে",
+            "text": "যে পর্দা দিয়ে দ্রাবক চলে, কিন্তু দ্রাব চলে নিয়ন্ত্রিতভাবে",
             "isCorrect": true
       },
       {
             "id": "opt_bio_2_02_c",
-            "text": "যে পর্দা দিয়ে কোনো অণুই প্রবেশ বা বের হতে পারে না",
+            "text": "যে পর্দা দিয়ে দ্রাব বা দ্রাবক কোনোটিই চলাচল করতে পারে না",
             "isCorrect": false
       },
       {
             "id": "opt_bio_2_02_d",
-            "text": "যে পর্দা কেবল গ্যাসীয় উপাদান পরিবহন করে",
+            "text": "যে পর্দা দিয়ে শুধু গ্যাস চলে, পানি বা লবণ চলে না",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: যে পর্দা দিয়ে দ্রাবক চলাচল করতে পারে কিন্তু নির্দিষ্ট কিছু দ্রাব নিয়ন্ত্রিতভাবে প্রবেশ করে।",
+      "directAnswer": "সঠিক উত্তর: যে পর্দা দিয়ে দ্রাবক চলে, কিন্তু দ্রাব চলে নিয়ন্ত্রিতভাবে।",
       "coreConcept": "বৈষম্যভেদ্য পর্দা কোষের অভ্যন্তরীণ পরিবেশ রক্ষা করে প্রয়োজনমাফিক উপাদান গ্রহণ ও বর্জন নিয়ন্ত্রণ করে।",
       "distractorAnalysis": {
             "opt_bio_2_02_a": "এটি ভেদ্য (Permeable) পর্দার সংজ্ঞা (যেমন: কোষপ্রাচীর)।",
@@ -87,13 +87,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "বৈষম্য = বাছাই করা অনুমতি (Selectively allowed)।"
 },
     difficulty: "MEDIUM",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -126,22 +126,22 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: ২ ভাগে।",
+      "directAnswer": "সঠিক উত্তর: ২ ভাগে।",
       "coreConcept": "নিউক্লিয়াসের গঠনের ওপর ভিত্তি করে কোষ দুই ধরনের: আদিকোষ (Prokaryotic) এবং প্রকৃতকোষ (Eukaryotic)।",
       "distractorAnalysis": {
             "opt_bio_2_03_b": "কাজের ভিত্তিতে প্রকৃত কোষ ২ প্রকার (দেহকোষ ও জননকোষ)।",
             "opt_bio_2_03_c": "টিস্যু প্রধানত চার প্রকার।",
-            "opt_bio_2_03_d": "জীবজগত ৫ রাজ্যে বিভক্ত।"
+            "opt_bio_2_03_d": "জীবজগৎ ৫ রাজ্যে বিভক্ত।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "নিউক্লিয়াস আছে কি নেই? এই ২ অবস্থাই কোষের ২ রূপ।"
 },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -174,7 +174,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: রাইবোজোম।",
+      "directAnswer": "সঠিক উত্তর: রাইবোজোম।",
       "coreConcept": "আদিকোষে ঝিল্লিযুক্ত কোনো অঙ্গাণু থাকে না; তবে প্রোটিন সংশ্লেষণের অপরিহার্য ঝিল্লিবিহীন অঙ্গাণু হিসেবে রাইবোজোম উপস্থিত থাকে।",
       "distractorAnalysis": {
             "opt_bio_2_04_a": "মাইটোকন্ড্রিয়া ঝিল্লিযুক্ত অঙ্গাণু, আদিকোষে অনুপস্থিত।",
@@ -183,13 +183,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
-      "proTipShortcut": "সর্বজনীন প্রোটিন কারখানা = রাইবোজোম (আদি ও প্রকৃত উভয় কোষে থাকে)।"
+      "proTipShortcut": "সর্বজনীন প্রোটিন কারখানা = রাইবোজোম (আদি ও প্রকৃত উভয় কোষে থাকে)।"
 },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -222,7 +222,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: কেবল বৃত্তাকার DNA।",
+      "directAnswer": "সঠিক উত্তর: কেবল বৃত্তাকার DNA।",
       "coreConcept": "আদিকোষের ক্রোমোজোমে হিস্টোন প্রোটিন থাকে না; এতে কেবল নগ্ন বৃত্তাকার DNA সাইটোপ্লাজমে ছড়ানো থাকে।",
       "distractorAnalysis": {
             "opt_bio_2_05_b": "DNA ও হিস্টোন প্রোটিন প্রকৃত কোষের ক্রোমোজোমে থাকে।",
@@ -231,13 +231,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "আদিকোষের DNA = নগ্ন ও বৃত্তাকার (No histone protein)।"
 },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -270,8 +270,8 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: ব্যাকটেরিয়া ও নীলাভ সবুজ শৈবাল।",
-      "coreConcept": "ব্যাকটেরিয়া এবং সায়ানোব্যাকটেরিয়া (নীলাভ সবুজ শৈবাল) হলো প্রাককেন্দ্রিক মনেরা রাজ্যের জীব।",
+      "directAnswer": "সঠিক উত্তর: ব্যাকটেরিয়া ও নীলাভ সবুজ শৈবাল।",
+      "coreConcept": "ব্যাকটেরিয়া এবং সায়ানোব্যাকটেরিয়া (নীলাভ সবুজ শৈবাল) হলো প্রাককেন্দ্রিক মনেরা রাজ্যের জীব।",
       "distractorAnalysis": {
             "opt_bio_2_06_a": "অ্যামিবা প্রটিস্টা এবং ইস্ট ছত্রাক রাজ্যের সুকেন্দ্রিক জীব।",
             "opt_bio_2_06_c": "স্পাইরোগাইরা শৈবাল এবং পেনিসিলিয়াম ছত্রাক—উভয়ই সুকেন্দ্রিক।",
@@ -279,13 +279,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
-      "proTipShortcut": "মনেরা = আদিকোষী (ব্যাকটেরিয়া + নীলাভ সবুজ শৈবাল)।"
+      "proTipShortcut": "মনেরা = আদিকোষী (ব্যাকটেরিয়া + নীলাভ সবুজ শৈবাল)।"
 },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -318,7 +318,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: দেহকোষ (মাইটোসিস বিভাজনে)।",
+      "directAnswer": "সঠিক উত্তর: দেহকোষ (মাইটোসিস বিভাজনে)।",
       "coreConcept": "দেহকোষ মাইটোসিস পদ্ধতিতে বিভাজিত হয়ে অপত্য কোষ সৃষ্টি করে এবং জীবদেহের অঙ্গ-প্রত্যঙ্গ গঠন ও বৃদ্ধি ঘটায়।",
       "distractorAnalysis": {
             "opt_bio_2_07_b": "জননকোষ প্রজননে অংশ নেয়, দৈহিক বৃদ্ধিতে নয়।",
@@ -327,13 +327,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "দেহ = মাইটোসিস (সমান ক্রোমোজোমে দৈহিক বৃদ্ধি)।"
 },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -366,7 +366,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: মিয়োসিস।",
+      "directAnswer": "সঠিক উত্তর: মিয়োসিস।",
       "coreConcept": "মিয়োসিস বিভাজনে ডিপ্লয়েড জনন মাতৃকোষ থেকে হ্যাপ্লয়েড জননকোষ সৃষ্টি হয়, ফলে ক্রোমোজোম সংখ্যা হ্রাস পায়।",
       "distractorAnalysis": {
             "opt_bio_2_08_a": "মাইটোসিসে ক্রোমোজোম সংখ্যা সমান থাকে (দেহকোষে ঘটে)।",
@@ -375,13 +375,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "জননকোষ = মিয়োসিস = হ্যাপ্লয়েড (অর্ধেক ক্রোমোজোম)।"
 },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -404,7 +404,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_09_c",
-            "text": "জাইগোট (Zygote)",
+            "text": "জাইগোট",
             "isCorrect": true
       },
       {
@@ -414,7 +414,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: জাইগোট (Zygote)।",
+      "directAnswer": "সঠিক উত্তর: জাইগোট।",
       "coreConcept": "পুং ও স্ত্রী গ্যামেট মিলনে তৈরি প্রথম নিষিক্ত কোষ হলো জাইগোট, যা বারবার মাইটোসিসে নতুন জীবদেহ তৈরি করে।",
       "distractorAnalysis": {
             "opt_bio_2_09_a": "মরুলা জাইগোট পরবর্তী বহুকোষী নিরেট বল দশা।",
@@ -423,13 +423,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 20
       },
       "proTipShortcut": "যুগল মিলন = জাইগোট (প্রথম দেহকোষের ভিত্তি)।"
 },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -462,7 +462,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: প্রকৃত কোষের ক্রোমোজোমে DNA ও হিস্টোন প্রোটিন থাকে।",
+      "directAnswer": "সঠিক উত্তর: প্রকৃত কোষের ক্রোমোজোমে DNA ও হিস্টোন প্রোটিন থাকে।",
       "coreConcept": "প্রকৃত কোষের ক্রোমোজোমে রৈখিক DNA অণু হিস্টোন প্রোটিনের সাথে সংযুক্ত হয়ে ক্রোমাটিন জালিকা গঠন করে।",
       "distractorAnalysis": {
             "opt_bio_2_10_a": "দেহকোষ ডিপ্লয়েড (2n) এবং জননকোষ হ্যাপ্লয়েড (n)।",
@@ -471,13 +471,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       },
       "proTipShortcut": "প্রকৃত = প্রোটিনযুক্ত (Histone) ক্রোমোজোম।"
 },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -486,33 +486,33 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     id: "q_bio_2_11",
     topicId: "top_ssc_biology_ch2_1",
     type: "CQ_CREATIVE",
-    stem: "জীববিজ্ঞান ক্লাসে শিক্ষক বোর্ডে দুটি কোষের চিত্র এঁকে বললেন, “A কোষটির কোনো সুগঠিত নিউক্লিয়ার পর্দা নেই এবং ক্রোমোজোমে কেবল DNA রয়েছে। অপরপক্ষে B কোষটিতে দ্বিস্তরবিশিষ্ট নিউক্লিয়ার ঝিল্লি এবং অসংখ্য ঝিল্লিযুক্ত সাইটোপ্লাজমীয় অঙ্গাণু রয়েছে। এই B ধরনের কোষে দেহকোষ ও জননকোষ উভয় রূপই দেখা যায়।”",
+    stem: "জীববিজ্ঞান ক্লাসে শিক্ষক বোর্ডে দুটি কোষের চিত্র এঁকে বললেন, “A কোষটির কোনো সুগঠিত নিউক্লিয়ার পর্দা নেই এবং ক্রোমোজোমে কেবল DNA রয়েছে। অপরপক্ষে B কোষটিতে দ্বিস্তরবিশিষ্ট নিউক্লিয়ার ঝিল্লি এবং অসংখ্য ঝিল্লিযুক্ত সাইটোপ্লাজমীয় অঙ্গাণু রয়েছে। এই B ধরনের কোষে দেহকোষ ও জননকোষ উভয় রূপই দেখা যায়।”",
     options: null,
     explanation: {
-      "directAnswer": "A হলো আদিকোষ (প্রাককেন্দ্রিক) এবং B হলো সুকেন্দ্রিক প্রকৃতকোষ।",
-      "coreConcept": "নিউক্লিয়াসের আবরণী ও অঙ্গাণুর উপস্থিতির ওপর ভিত্তি করে জীবজগতের দুই প্রধান কোষীয় রূপ গঠিত।",
+      "directAnswer": "গ: A আদিকোষ, B প্রকৃতকোষ; পার্থক্য নিউক্লিয়াস, ঝিল্লি, ক্রোমোজোম ও অঙ্গাণুতে। ঘ: দেহকোষ জীবকে বড় করে ও বাঁচিয়ে রাখে, জননকোষ প্রজাতিকে টিকিয়ে রাখে।",
+      "coreConcept": "নিউক্লিয়াসের আবরণী ও অঙ্গাণুর উপস্থিতির ওপর ভিত্তি করে জীবজগতের দুই প্রধান কোষীয় রূপ গঠিত।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.১",
             "pageNumber": 19
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "১৯৬৯ সালে লোয়ি ও সিকেভিজ প্রদত্ত কোষের আধুনিক সংজ্ঞাটি নির্ভুলভাবে লেখা।"
+            "criteria": "বৈষম্যভেদ্য পর্দায় আবৃত ও নিজের প্রতিরূপ তৈরিতে সক্ষম একক, এ দুটি কথাই লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "জাইগোটকে নতুন বহুকোষী জীবের প্রথম সূচনা কোষ বলা হয় কেন তা ব্যাখ্যা করা।"
+            "criteria": "জননকোষের মিলনে জাইগোট হয়, এ কথায় ১; তার বারবার বিভাজনে বহুকোষী দেহ গড়ে, এ কথায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "উদ্দীপকের তথ্যানুযায়ী A ও B কোষের মধ্যে ৫টি সুনির্দিষ্ট গঠনগত পার্থক্য তুলনামূলক ছকে উপস্থাপন করা।"
+            "criteria": "A আদিকোষ ও B প্রকৃতকোষ চিনলে ১; পাঁচটি পার্থক্য ঠিক লিখলে ২ (তিন বা চারটি হলে ১)।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "বহুকোষী জীবের অস্তিত্ব রক্ষা ও বংশগতি বজায় রাখতে B কোষের দেহকোষ ও জননকোষের পৃথক ভূমিকা বিশ্লেষণ করা।"
+            "criteria": "দেহকোষের মাইটোসিস ও দেহ গঠনে ভূমিকায় ১; জননকোষের মিয়োসিস ও অর্ধেক ক্রোমোজোমের কথায় ১; জাইগোটে সংখ্যা পূর্ণ হওয়া ও বংশগতির ব্যাখ্যায় ১; দুটিই অপরিহার্য, এ সিদ্ধান্তে ১।"
       }
 },
     difficulty: "MEDIUM",
@@ -549,22 +549,22 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: সেলুলোজ।",
+      "directAnswer": "সঠিক উত্তর: সেলুলোজ।",
       "coreConcept": "উদ্ভিদের প্রাথমিক ও গৌণ কোষপ্রাচীরের মূল উপাদান হলো সেলুলোজ, সাথে হেমিসেলুলোজ, লিগনিন ও পেকটিন থাকে।",
       "distractorAnalysis": {
             "opt_bio_2_12_b": "ছত্রাকের কোষপ্রাচীর কাইটিন দিয়ে তৈরি।",
             "opt_bio_2_12_c": "গ্লাইকোজেন প্রাণীর সঞ্চিত খাদ্য।",
-            "opt_bio_2_12_d": "পেপটিডোগ্লাইকান ব্যাকটেরিয়ার কোষপ্রাচীরে থাকে।"
+            "opt_bio_2_12_d": "পেপটিডোগ্লাইকান ব্যাকটেরিয়ার প্রাচীরে থাকে; বইয়ের ভাষায় সেই প্রাচীরের উপাদান প্রোটিন, লিপিড ও পলিস্যাকারাইড।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 21
       },
       "proTipShortcut": "গাছপালা = সেলুলোজ দেয়াল।"
 },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -597,7 +597,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: কাইটিন।",
+      "directAnswer": "সঠিক উত্তর: কাইটিন।",
       "coreConcept": "ছত্রাকের কোষপ্রাচীর জটিল নাইট্রোজেনঘটিত পলিস্যাকারাইড কাইটিন (Chitin) দিয়ে গঠিত।",
       "distractorAnalysis": {
             "opt_bio_2_13_a": "সেলুলোজ উদ্ভিদের কোষপ্রাচীর গঠন করে।",
@@ -606,13 +606,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 21
       },
       "proTipShortcut": "ছত্রাক = কাইটিন (Chitin)।"
 },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -645,8 +645,8 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: প্লাজমোডেজমাটা।",
-      "coreConcept": "কোষপ্রাচীরের কূপ এলাকার আণুবীক্ষণিক নালি বা প্লাজমোডেজমাটা (Plasmodesmata) দিয়ে কোষদ্বয়ের সাইটোপ্লাজমীয় যোগাযোগ ও পানি-খনিজ চলাচল ঘটে।",
+      "directAnswer": "সঠিক উত্তর: প্লাজমোডেজমাটা।",
+      "coreConcept": "কোষপ্রাচীরের কূপ এলাকার আণুবীক্ষণিক নালি বা প্লাজমোডেজমাটা (Plasmodesmata) দিয়ে কোষদ্বয়ের সাইটোপ্লাজমীয় যোগাযোগ ও পানি-খনিজ চলাচল ঘটে।",
       "distractorAnalysis": {
             "opt_bio_2_14_a": "মাইক্রোভিলাই প্রাণিকোষঝিল্লির বাইরের ভাঁজ।",
             "opt_bio_2_14_c": "কাইনেটোকোর সেন্ট্রোমিয়ারে স্পিন্ডল তন্তুর সংযোগস্থল।",
@@ -654,13 +654,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 21
       },
       "proTipShortcut": "প্লাজমোডেজমাটা = উদ্ভিদকোষের সংযোগ সেতু।"
 },
     difficulty: "MEDIUM",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -693,22 +693,22 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর গ: ৩টি স্তর।",
+      "directAnswer": "সঠিক উত্তর: ৩টি স্তর।",
       "coreConcept": "প্রাথমিক প্রাচীরের ভেতরের দিকে সৃষ্ট গৌণ প্রাচীরটি তিনটি স্তরে বিন্যস্ত থাকে: বহিঃস্তর, মধ্যস্তর এবং অন্তঃস্তর (পৃষ্ঠা ২১, চিত্র ২.০৩)।",
       "distractorAnalysis": {
             "opt_bio_2_15_a": "প্রাথমিক প্রাচীর এক স্তরবিশিষ্ট।",
             "opt_bio_2_15_b": "কোষঝিল্লি দ্বিস্তরবিশিষ্ট।",
-            "opt_bio_2_15_d": "গৌণ প্রাচীর ৪ স্তরের নয়।"
+            "opt_bio_2_15_d": "গৌণ প্রাচীর ৪ স্তরের নয়।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 21
       },
       "proTipShortcut": "গৌণ প্রাচীর = ৩টি স্তর (বহিঃ, মধ্য, অন্তঃ)।"
 },
     difficulty: "HARD",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -741,7 +741,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: সাইটোপ্লাজম।",
+      "directAnswer": "সঠিক উত্তর: সাইটোপ্লাজম।",
       "coreConcept": "প্রোটোপ্লাজম = সাইটোপ্লাজম + নিউক্লিয়াস। তাই নিউক্লিয়াস বাদ দিলে সাইটোপ্লাজম অবশিষ্ট থাকে।",
       "distractorAnalysis": {
             "opt_bio_2_16_b": "নিউক্লিওপ্লাজম নিউক্লিয়াসের ভেতরের তরল রস।",
@@ -750,13 +750,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 22
       },
       "proTipShortcut": "প্রোটোপ্লাজম - নিউক্লিয়াস = সাইটোপ্লাজম।"
 },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -765,7 +765,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     id: "q_bio_2_17",
     topicId: "top_ssc_biology_ch2_2",
     type: "MCQ",
-    stem: "প্রাণিকোষের কোষঝিল্লির আঙ্গুলের মতো ভেতরের দিকে বা বাইরের ভাঁজকে কী বলা হয়?",
+    stem: "প্রাণিকোষের কোষঝিল্লিতে আঙুলের মতো যে ভাঁজ দেখা যায়, তাকে কী বলে?",
     options: [
       {
             "id": "opt_bio_2_17_a",
@@ -789,7 +789,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: মাইক্রোভিলাই।",
+      "directAnswer": "সঠিক উত্তর: মাইক্রোভিলাই।",
       "coreConcept": "প্রাণিকোষে শোষণ তল বাড়ানোর জন্য প্লাজমালেমা ভাঁজ হয়ে মাইক্রোভিলাই (একবচনে মাইক্রোভিলাস) তৈরি করে।",
       "distractorAnalysis": {
             "opt_bio_2_17_a": "ক্রিস্টি হলো মাইটোকন্ড্রিয়ার ভেতরের পর্দার ভাঁজ।",
@@ -798,13 +798,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 22
       },
       "proTipShortcut": "কোষঝিল্লির ভাঁজ = মাইক্রোভিলাই।"
 },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -837,7 +837,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: লিপিড ও প্রোটিন।",
+      "directAnswer": "সঠিক উত্তর: লিপিড ও প্রোটিন।",
       "coreConcept": "কোষঝিল্লি একটি দ্বিস্তরবিশিষ্ট লিপোপ্রোটিন (লিপিড ও প্রোটিন) পর্দা।",
       "distractorAnalysis": {
             "opt_bio_2_18_b": "সেলুলোজ ও পেকটিন উদ্ভিদ কোষপ্রাচীরের উপাদান।",
@@ -846,13 +846,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 22
       },
       "proTipShortcut": "প্লাজমামেমব্রেন = লিপো-প্রোটিন (লিপিড + প্রোটিন)।"
 },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -880,27 +880,27 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_19_d",
-            "text": "সেন্ট্রোসোম",
+            "text": "সেন্ট্রোজোম",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: বায়োব্লাস্ট।",
+      "directAnswer": "সঠিক উত্তর: বায়োব্লাস্ট।",
       "coreConcept": "রিচার্ড অল্টম্যান অঙ্গাণুটি আবিষ্কার করে নাম দেন বায়োব্লাস্ট (Bioblast)। পরবর্তীতে কার্ল বেন্ডা নাম দেন মাইটোকন্ড্রিয়া।",
       "distractorAnalysis": {
             "opt_bio_2_19_a": "মাইটোকন্ড্রিয়া নাম দেন কার্ল বেন্ডা।",
             "opt_bio_2_19_c": "ক্লোরোপ্লাস্ট প্লাস্টিডের শ্রেণি।",
-            "opt_bio_2_19_d": "সেন্ট্রোসোম বোভেরি আবিষ্কার করেন।"
+            "opt_bio_2_19_d": "সেন্ট্রোজোম বোভেরি আবিষ্কার করেন।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 22
       },
       "proTipShortcut": "অল্টম্যান = বায়োব্লাস্ট; বেন্ডা = মাইটোকন্ড্রিয়া।"
 },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -913,7 +913,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     options: [
       {
             "id": "opt_bio_2_20_a",
-            "text": "ক্রিস্টি (Cristae)",
+            "text": "ক্রিস্টি",
             "isCorrect": true
       },
       {
@@ -933,8 +933,8 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: ক্রিস্টি (Cristae)।",
-      "coreConcept": "মাইটোকন্ড্রিয়ার ভেতরের স্তরের ভাঁজগুলোকে ক্রিস্টি বলে, যা পৃষ্ঠদেশের ক্ষেত্রফল বাড়িয়ে এনজাইমের কাজের সুযোগ বাড়ায়।",
+      "directAnswer": "সঠিক উত্তর: ক্রিস্টি।",
+      "coreConcept": "মাইটোকন্ড্রিয়ার ভেতরের স্তরের ভাঁজগুলোকে ক্রিস্টি বলে, যা পৃষ্ঠদেশের ক্ষেত্রফল বাড়িয়ে এনজাইমের কাজের সুযোগ বাড়ায়।",
       "distractorAnalysis": {
             "opt_bio_2_20_b": "ম্যাট্রিক্স হলো ভেতরে থাকা তরল ধাত্র।",
             "opt_bio_2_20_c": "গ্রানা থাকে ক্লোরোপ্লাস্টে।",
@@ -942,13 +942,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 22
       },
       "proTipShortcut": "মাইটোকন্ড্রিয়ার ভাঁজ = ক্রিস্টি।"
 },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -957,7 +957,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     id: "q_bio_2_21",
     topicId: "top_ssc_biology_ch2_2",
     type: "MCQ",
-    stem: "কোষীয় শ্বসনের কোন গুরুত্বপূর্ণ ধাপটি মাইটোকন্ড্রিয়ার ভেতরে ঘটে এবং সর্বাধিক শক্তি উৎপাদিত হয়?",
+    stem: "পাঠ্যবই অনুযায়ী শ্বসনের কোন ধাপটি মাইটোকন্ড্রিয়ায় ঘটে এবং সবচেয়ে বেশি শক্তি উৎপন্ন করে?",
     options: [
       {
             "id": "opt_bio_2_21_a",
@@ -981,8 +981,8 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: ক্রেবস চক্র।",
-      "coreConcept": "শ্বসনের অত্যন্ত গুরুত্বপূর্ণ ৩য় ধাপ ক্রেবস চক্রের সব এনজাইম মাইটোকন্ড্রিয়ায় থাকে এবং এখানেই সর্বাধিক ATP উৎপাদিত হয়।",
+      "directAnswer": "সঠিক উত্তর: ক্রেবস চক্র।",
+      "coreConcept": "বইয়ের মতে শ্বসনের গুরুত্বপূর্ণ ধাপ ক্রেবস চক্র মাইটোকন্ড্রিয়ায় ঘটে এবং এখানেই সবচেয়ে বেশি শক্তি উৎপন্ন হয়। এর প্রয়োজনীয় উৎসেচকগুলোও মাইটোকন্ড্রিয়ায় থাকে।",
       "distractorAnalysis": {
             "opt_bio_2_21_a": "গ্লাইকোলাইসিস সাইটোপ্লাজমে ঘটে, মাইটোকন্ড্রিয়ায় নয়।",
             "opt_bio_2_21_c": "গাঁজন অবাত শ্বসনের সাইটোপ্লাজমীয় প্রক্রিয়া।",
@@ -990,13 +990,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 23
       },
-      "proTipShortcut": "ক্রেবস চক্র = মাইটোকন্ড্রিয়া = পাওয়ার হাউস।"
+      "proTipShortcut": "ক্রেবস চক্র = মাইটোকন্ড্রিয়া = পাওয়ার হাউস।"
 },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1005,7 +1005,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     id: "q_bio_2_22",
     topicId: "top_ssc_biology_ch2_2",
     type: "MCQ",
-    stem: "নিচের কোন সুকেন্দ্রিক প্রোটোজোয়া পরজীবীর কোষে মাইটোকন্ড্রিয়া অনুপস্থিত?",
+    stem: "নিচের কোন জোড়ার সুকেন্দ্রিক জীবে মাইটোকন্ড্রিয়া থাকে না?",
     options: [
       {
             "id": "opt_bio_2_22_a",
@@ -1029,7 +1029,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর ক: Trichomonas এবং Monocercomonoides।",
+      "directAnswer": "সঠিক উত্তর: Trichomonas এবং Monocercomonoides।",
       "coreConcept": "পাঠ্যবইয়ের পৃষ্ঠা ২৩ অনুযায়ী, কিছু সুকেন্দ্রিক প্রোটোজোয়া যেমন Trichomonas এবং Monocercomonoides-এ মাইটোকন্ড্রিয়া অনুপস্থিত।",
       "distractorAnalysis": {
             "opt_bio_2_22_b": "অ্যামিবা ও ইউগ্লিনায় মাইটোকন্ড্রিয়া বিদ্যমান।",
@@ -1038,13 +1038,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 23
       },
       "proTipShortcut": "মাইটোকন্ড্রিয়াহীন ব্যতিক্রমী প্রোটোজোয়া = Trichomonas।"
 },
     difficulty: "HARD",
-    boardSource: "রাজশাহী বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1077,7 +1077,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: আর্নস্ট হেকেল।",
+      "directAnswer": "সঠিক উত্তর: আর্নস্ট হেকেল।",
       "coreConcept": "বিজ্ঞানী আর্নস্ট হেকেল ১৮৬৬ সালে উদ্ভিদকোষের প্লাস্টিড আবিষ্কার করেন।",
       "distractorAnalysis": {
             "opt_bio_2_23_a": "কার্ল বেন্ডা মাইটোকন্ড্রিয়া নামকরণ করেন।",
@@ -1086,13 +1086,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 23
       },
       "proTipShortcut": "হেকেল = প্লাস্টিড (১৮৬৬)।"
 },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1110,7 +1110,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_24_b",
-            "text": "গ্রানা (Grana)",
+            "text": "গ্রানা",
             "isCorrect": true
       },
       {
@@ -1125,7 +1125,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: গ্রানা (Grana)।",
+      "directAnswer": "সঠিক উত্তর: গ্রানা।",
       "coreConcept": "ক্লোরোপ্লাস্টে চ্যাপ্টা থাইলাকয়েডগুলো কয়েনের স্তূপের মতো সজ্জিত থাকে, যাকে গ্রানা (একবচনে গ্রানাম) বলে।",
       "distractorAnalysis": {
             "opt_bio_2_24_a": "স্ট্রোমা হলো ক্লোরোপ্লাস্টের তরল ধাত্র।",
@@ -1134,13 +1134,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
-            "pageNumber": 23
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "pageNumber": 24
       },
-      "proTipShortcut": "কয়েনের স্তূপ = গ্রানা (ক্লোরোপ্লাস্টে)।"
+      "proTipShortcut": "কয়েনের স্তূপ = গ্রানা (ক্লোরোপ্লাস্টে)।"
 },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1173,7 +1173,7 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: উৎসেচকের সহায়তায় শর্করা তৈরি।",
+      "directAnswer": "সঠিক উত্তর: উৎসেচকের সহায়তায় শর্করা তৈরি।",
       "coreConcept": "স্ট্রোমাতে অবস্থিত উৎসেচক ও আবদ্ধ সৌরশক্তি ব্যবহার করে কার্বন ডাই-অক্সাইড ও পানি থেকে শর্করা সংশ্লেষিত হয়।",
       "distractorAnalysis": {
             "opt_bio_2_25_a": "সৌরশক্তি শোষণ গ্রানার ক্লোরোফিলে ঘটে।",
@@ -1182,13 +1182,13 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 23
       },
       "proTipShortcut": "গ্রানা ধরে শক্তি, স্ট্রোমা বানায় রুটি (শর্করা)!"
 },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1216,27 +1216,27 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
       },
       {
             "id": "opt_bio_2_26_d",
-            "text": "ফাইকোসায়ানিন",
+            "text": "ফাইকোসায়ানিন",
             "isCorrect": false
       }
 ],
     explanation: {
-      "directAnswer": "সঠিক উত্তর খ: ক্যারোটিন।",
+      "directAnswer": "সঠিক উত্তর: ক্যারোটিন।",
       "coreConcept": "ক্যারোটিন কমলা বর্ণের জন্য দায়ী (যেমন: গাজরের মূল ও পাকা পেঁপে)।",
       "distractorAnalysis": {
             "opt_bio_2_26_a": "জ্যান্থোফিল হলুদ রঙের জন্য দায়ী।",
             "opt_bio_2_26_c": "ফাইকোএরিথ্রিন লাল রঙের জন্য দায়ী (লোহিত শৈবালে)।",
-            "opt_bio_2_26_d": "ফাইকোসায়ানিন নীল রঙের জন্য দায়ী।"
+            "opt_bio_2_26_d": "ফাইকোসায়ানিন নীল রঙের জন্য দায়ী।"
       },
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 24
       },
       "proTipShortcut": "Carrot (গাজর) → Carotene (ক্যারোটিন = কমলা)।"
 },
     difficulty: "EASY",
-    boardSource: "সিলেট বোর্ড",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1,
@@ -1245,33 +1245,33 @@ export const biologyChapter2QuestionsBatch1: QuestionData[] = [
     id: "q_bio_2_27",
     topicId: "top_ssc_biology_ch2_2",
     type: "CQ_CREATIVE",
-    stem: "জীববিজ্ঞান পরীক্ষাগারে শিক্ষক নবম শ্রেণির শিক্ষার্থীদের দুটি পৃথক অঙ্গাণু স্লাইডে দেখালেন। প্রথম অঙ্গাণুটি দ্বিস্তরবিশিষ্ট ঝিল্লিযুক্ত, যার অভ্যন্তরীণ স্তরটি আঙুলের মতো ভাঁজযুক্ত এবং এর ধাত্রে উৎসেচক সজ্জিত থাকে। দ্বিতীয় অঙ্গাণুটিতে থাইলাকয়েডের স্তূপ (গ্রানা) রয়েছে এবং এটি কেবল উদ্ভিদ কোষেই পাওয়া যায়। শিক্ষক বললেন, “এই অঙ্গাণু দুটি যথাক্রমে কোষের শক্তি উৎপাদন ও খাদ্য সংশ্লেষণের মূল প্রাণকেন্দ্র।”",
+    stem: "জীববিজ্ঞান পরীক্ষাগারে শিক্ষক নবম শ্রেণির শিক্ষার্থীদের দুটি পৃথক অঙ্গাণু স্লাইডে দেখালেন। প্রথম অঙ্গাণুটি দ্বিস্তরবিশিষ্ট ঝিল্লিযুক্ত, যার অভ্যন্তরীণ স্তরটি আঙুলের মতো ভাঁজযুক্ত এবং এর ধাত্রে উৎসেচক সজ্জিত থাকে। দ্বিতীয় অঙ্গাণুটিতে থাইলাকয়েডের স্তূপ (গ্রানা) রয়েছে এবং এটি কেবল উদ্ভিদ কোষেই পাওয়া যায়। শিক্ষক বললেন, “এই অঙ্গাণু দুটি যথাক্রমে কোষের শক্তি উৎপাদন ও খাদ্য সংশ্লেষণের মূল প্রাণকেন্দ্র।”",
     options: null,
     explanation: {
-      "directAnswer": "প্রথম অঙ্গাণুটি মাইটোকন্ড্রিয়া এবং দ্বিতীয়টি ক্লোরোপ্লাস্ট।",
+      "directAnswer": "গ: দ্বিতীয় অঙ্গাণু ক্লোরোপ্লাস্ট; গঠনে দ্বিস্তর ঝিল্লি, স্ট্রোমা, গ্রানা ও সংযোগকারী ঝিল্লি। ঘ: ক্লোরোপ্লাস্ট খাদ্যে শক্তি জমায়, মাইটোকন্ড্রিয়া সেই শক্তি বের করে; জীবজগৎ এই নির্ভরতার ওপর টিকে আছে।",
       "coreConcept": "উদ্ভিদকোষে শক্তি রূপান্তর ও শক্তি উৎপাদনের দুটি প্রধান অঙ্গাণু হলো ক্লোরোপ্লাস্ট ও মাইটোকন্ড্রিয়া।",
       "textbookCitation": {
             "bookTitle": "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
-            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
+            "chapterName": "দ্বিতীয় অধ্যায়: জীবকোষ ও টিস্যু · ২.২",
             "pageNumber": 22
       }
 },
     cqRubric: {
       "ka": {
             "mark": 1,
-            "criteria": "ক্রিস্টি (Cristae) কাকে বলে তা সঠিকভাবে লেখা।"
+            "criteria": "মাইটোকন্ড্রিয়ার ভেতরের ঝিল্লির আঙুলের মতো ভাঁজ, এ কথা লিখলে ১।"
       },
       "kha": {
             "mark": 2,
-            "criteria": "মাইটোকন্ড্রিয়াকে কোষের শক্তি উৎপাদন কেন্দ্র বা পাওয়ার হাউস বলা হয় কেন তা ব্যাখ্যা করা।"
+            "criteria": "শ্বসনের প্রধান ধাপ এখানে ঘটে, এ কথায় ১; কোষের বেশির ভাগ শক্তি এখান থেকে আসে, এ কথায় ১।"
       },
       "ga": {
             "mark": 3,
-            "criteria": "উদ্দীপকে উল্লিখিত দ্বিতীয় অঙ্গাণুটির (ক্লোরোপ্লাস্ট) চিহ্নিত চিত্রসহ গঠন ব্যাখ্যা করা।"
+            "criteria": "ক্লোরোপ্লাস্ট চিনলে ১; ঝিল্লি, স্ট্রোমা ও গ্রানার গঠনে ১; চিত্রে বা বর্ণনায় অংশ চিহ্নিত করলে ১।"
       },
       "gha": {
             "mark": 4,
-            "criteria": "উদ্দীপকের অঙ্গাণু দুটির পারস্পরিক নির্ভরশীলতা জীবজগতের অস্তিত্ব রক্ষার স্বার্থে কতটা জরুরি তা বিশ্লেষণ করা।"
+            "criteria": "ক্লোরোপ্লাস্টে খাদ্য ও O₂ তৈরির কথায় ১; মাইটোকন্ড্রিয়ায় শক্তি, CO₂ ও পানি তৈরির কথায় ১; একটির উৎপাদ অন্যটির উপাদান, এ বিশ্লেষণে ১; জীবজগতের নির্ভরতা দেখিয়ে সিদ্ধান্তে ১।"
       }
 },
     difficulty: "MEDIUM",

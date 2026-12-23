@@ -9,30 +9,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_25",
     topicId: "top_ssc_biology_ch5_3",
     type: "MCQ",
-    stem: "দাঁতের মাড়ি ফুলে নরম হয়ে রক্ত পড়া ও দাঁতের গোড়া আলগা হওয়া কোন ভিটামিনের অভাবজনিত লক্ষণ?",
+    stem: "জেরোফথ্যালমিয়া রোগের সর্বনিম্ন মাত্রা কোনটি?",
     options: [
-      { id: "opt_bio_5_25_a", text: "ভিটামিন A", isCorrect: false },
-      { id: "opt_bio_5_25_b", text: "ভিটামিন B", isCorrect: false },
-      { id: "opt_bio_5_25_c", text: "ভিটামিন C", isCorrect: true },
-      { id: "opt_bio_5_25_d", text: "ভিটামিন D", isCorrect: false }
+      { id: "opt_bio_5_25_a", text: "কর্নিয়া ঘোলাটে হওয়া", isCorrect: false },
+      { id: "opt_bio_5_25_b", text: "চোখে ছানি পড়া", isCorrect: false },
+      { id: "opt_bio_5_25_c", text: "রাতকানা", isCorrect: true },
+      { id: "opt_bio_5_25_d", text: "বর্ণান্ধতা", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ভিটামিন C।",
-      coreConcept: "ভিটামিন C (অ্যাসকরবিক এসিড) যোজক কলার কোলাজেন প্রোটিন তৈরিতে অপরিহার্য; এর অভাবে স্কার্ভি (Scurvy) রোগ হয় যাতে মাড়ি থেকে রক্ত পড়ে।",
+      directAnswer: "সঠিক উত্তর: রাতকানা।",
+      coreConcept: "ভিটামিন A-এর অভাবে জেরোফথ্যালমিয়া হয়। এর সাত থেকে আটটি মাত্রা আছে; সর্বনিম্ন মাত্রা রাতকানা, যেখানে রড কোষ ক্ষতিগ্রস্ত হয়ে স্বল্প আলোতে দেখতে অসুবিধা হয়।",
       distractorAnalysis: {
-        opt_bio_5_25_a: "ভিটামিন A এর অভাবে রাতকানা ও জেরোফথ্যালমিয়া হয়।",
-        opt_bio_5_25_b: "ভিটামিন B এর অভাবে বেরিবেরি ও মুখে ঘা হয়।",
-        opt_bio_5_25_d: "ভিটামিন D এর অভাবে রিকেটস রোগ হয়।"
+        opt_bio_5_25_a: "রোগ বেড়ে গেলে কর্নিয়া ঘোলাটে হয়; এটি প্রাথমিক নয়, পরবর্তী অবস্থা।",
+        opt_bio_5_25_b: "ছানি চোখের লেন্সের সমস্যা, জেরোফথ্যালমিয়ার মাত্রা নয়।",
+        opt_bio_5_25_d: "বর্ণান্ধতা রং চিনতে না পারার বংশগত সমস্যা, ভিটামিন A-এর অভাবজনিত নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
         pageNumber: 100
       },
-      proTipShortcut: "ভিটামিন C = স্কার্ভি = মাড়ি থেকে রক্ত পড়া।"
+      proTipShortcut: "ভিটামিন A-এর অভাব: রাতকানা দিয়ে শুরু, কর্নিয়া ঘোলাটে হয়ে শেষ।"
     },
     difficulty: "EASY",
-    boardSource: "ঢাকা বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -49,22 +49,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_5_26_d", text: "জেরোফথ্যালমিয়া", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: রিকেটস (Rickets)।",
-      coreConcept: "ভিটামিন D ও ক্যালসিয়ামের অভাবে শিশুদের অস্থিতে খনিজ জমা হতে পারে না, ফলে দেহের ভারে পায়ের হাড় বেঁকে ধনুকাকৃতি হয়।",
+      directAnswer: "সঠিক উত্তর: রিকেটস (Rickets)।",
+      coreConcept: "ভিটামিন D-এর অভাবে অন্ত্রে ক্যালসিয়াম ও ফসফরাস শোষণ ব্যাহত হয়। ফলে হাড় দুর্বল হয়, গিঁট ফুলে যায় এবং পায়ের হাড় বেঁকে যায়।",
       distractorAnalysis: {
-        opt_bio_5_26_b: "স্কার্ভি হলো মাড়ির রোগ।",
+        opt_bio_5_26_b: "স্কার্ভি ভিটামিন C-এর অভাবে মাড়ির রোগ, হাড় বাঁকার রোগ নয়।",
         opt_bio_5_26_c: "গলগণ্ড থাইরয়েড গ্রন্থির স্ফীতি।",
         opt_bio_5_26_d: "জেরোফথ্যালমিয়া চোখের কর্নিয়ার অন্ধত্ব।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 100
+        pageNumber: 101
       },
-      proTipShortcut: "ভিটামিন D ও ক্যালসিয়াম ঘাটতি = শিশুর রিকেটস।"
+      proTipShortcut: "হাড় বেঁকে যাওয়া = ভিটামিন D-এর অভাব = রিকেটস।"
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -76,27 +76,27 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     stem: "খাবারে আয়োডিনের অভাবে গলার থাইরয়েড গ্রন্থি ফুলে বড় হয়ে যাওয়াকে কী বলা হয়?",
     options: [
       { id: "opt_bio_5_27_a", text: "অ্যানিমিয়া", isCorrect: false },
-      { id: "opt_bio_5_27_b", text: "গলগণ্ড বা ঘ্যাগ (Goitre)", isCorrect: true },
+      { id: "opt_bio_5_27_b", text: "গয়টার বা গলগণ্ড", isCorrect: true },
       { id: "opt_bio_5_27_c", text: "রিকেটস", isCorrect: false },
       { id: "opt_bio_5_27_d", text: "বেরিবেরি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: গলগণ্ড বা ঘ্যাগ (Goitre)।",
+      directAnswer: "সঠিক উত্তর: গয়টার বা গলগণ্ড।",
       coreConcept: "থাইরয়েড গ্রন্থি থেকে থাইরক্সিন হরমোন তৈরির জন্য আয়োডিন অপরিহার্য; আয়োডিন কমে গেলে গ্রন্থিটি অতিরিক্ত উদ্দীপিত হয়ে ফুলে ওঠে।",
       distractorAnalysis: {
-        opt_bio_5_27_a: "অ্যানিমিয়া হলো রক্তের হিমোগ্লোবিন কমে যাওয়া (লৌহের ঘাটতি)।",
-        opt_bio_5_27_c: "রিকেটস হাড়ের সমস্যা।",
-        opt_bio_5_27_d: "বেরিবেরি ভিটামিন B1 এর ঘাটতি রোগ।"
+        opt_bio_5_27_a: "অ্যানিমিয়া হলো রক্তে হিমোগ্লোবিনের ঘনত্ব কমে যাওয়া।",
+        opt_bio_5_27_c: "রিকেটস ভিটামিন D-এর অভাবজনিত হাড়ের রোগ।",
+        opt_bio_5_27_d: "বেরিবেরি ভিটামিন B₁-এর অভাবজনিত রোগ।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 101
+        pageNumber: 100
       },
       proTipShortcut: "আয়োডিন = থাইরয়েড গ্রন্থি = গলগণ্ড।"
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -105,30 +105,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_28",
     topicId: "top_ssc_biology_ch5_3",
     type: "MCQ",
-    stem: "শিশুদের শারীরিক ও মানসিক বিকাশ চরমভাবে বাধাগ্রস্ত হয়ে জড়বুদ্ধিসম্পন্ন বামন রূপ নেওয়া কোনটির লক্ষণ?",
+    stem: "দেহে ভিটামিন D তৈরির শেষ ধাপটি কোন অঙ্গে সংঘটিত হয়?",
     options: [
-      { id: "opt_bio_5_28_a", text: "ক্রেটিনিজম (Cretinism)", isCorrect: true },
-      { id: "opt_bio_5_28_b", text: "স্কার্ভি", isCorrect: false },
-      { id: "opt_bio_5_28_c", text: "রাতকানা", isCorrect: false },
-      { id: "opt_bio_5_28_d", text: "অস্টিওপোরোসিস", isCorrect: false }
+      { id: "opt_bio_5_28_a", text: "কিডনি", isCorrect: true },
+      { id: "opt_bio_5_28_b", text: "ত্বক", isCorrect: false },
+      { id: "opt_bio_5_28_c", text: "পাকস্থলী", isCorrect: false },
+      { id: "opt_bio_5_28_d", text: "অগ্ন্যাশয়", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ক্রেটিনিজম (Cretinism)।",
-      coreConcept: "শৈশবে তীব্র আয়োডিন ঘাটতিতে থাইরয়েড হরমোন নিঃসরণ ব্যাহত হয়ে ক্রেটিনিজম রোগ হয় যাতে শারীরিক বৃদ্ধি ও বুদ্ধিবৃত্তি দুটোই মারাত্মক ক্ষতিগ্রস্ত হয়।",
+      directAnswer: "সঠিক উত্তর: কিডনি।",
+      coreConcept: "সূর্যের অতিবেগুনি রশ্মির প্রভাবে ত্বকে জমা কোলেস্টেরল থেকে ভিটামিন D তৈরি হয়, তবে এর শেষ ধাপটি ঘটে কিডনিতে।",
       distractorAnalysis: {
-        opt_bio_5_28_b: "স্কার্ভি রক্তক্ষরণ রোগ।",
-        opt_bio_5_28_c: "রাতকানা চোখের রোগ।",
-        opt_bio_5_28_d: "অস্টিওপোরোসিস বয়স্কদের হাড় ভঙ্গুর হওয়ার রোগ।"
+        opt_bio_5_28_b: "ত্বকে সূর্যের অতিবেগুনি রশ্মির প্রভাবে কোলেস্টেরল থেকে ভিটামিন D তৈরি শুরু হয়, শেষ হয় না।",
+        opt_bio_5_28_c: "পাকস্থলীতে আমিষের পরিপাক শুরু হয়, ভিটামিন D তৈরি হয় না।",
+        opt_bio_5_28_d: "অগ্ন্যাশয় পাচক রস, ইনসুলিন ও গ্লুকাগন নিঃসরণ করে, ভিটামিন D তৈরি করে না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
         pageNumber: 101
       },
-      proTipShortcut: "শিশুদের আয়োডিন ঘাটতি = ক্রেটিনিজম (বামন ও বুদ্ধিহীন)।"
+      proTipShortcut: "ত্বকে শুরু, কিডনিতে শেষ।"
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -137,16 +137,16 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_29",
     topicId: "top_ssc_biology_ch5_3",
     type: "MCQ",
-    stem: "রক্তশূন্যতা বা অ্যানিমিয়া (Anemia) মূলত খাদ্যে কোন খনিজের দীর্ঘস্থায়ী ঘাটতিতে ঘটে?",
+    stem: "বাংলাদেশে সাধারণত কোন উপাদানের ঘাটতিজনিত রক্তশূন্যতা বেশি হয়?",
     options: [
-      { id: "opt_bio_5_29_a", text: "লৌহ বা আয়রন (Fe)", isCorrect: true },
+      { id: "opt_bio_5_29_a", text: "লৌহ (Fe)", isCorrect: true },
       { id: "opt_bio_5_29_b", text: "ক্যালসিয়াম (Ca)", isCorrect: false },
       { id: "opt_bio_5_29_c", text: "ম্যাগনেসিয়াম (Mg)", isCorrect: false },
       { id: "opt_bio_5_29_d", text: "পটাশিয়াম (K)", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: লৌহ বা আয়রন (Fe)।",
-      coreConcept: "লোহিত রক্তকণিকার হিমোগ্লোবিন তৈরির প্রধান উপাদান লৌহ; এর ঘাটতিতে রক্তে হিমোগ্লোবিন কমে অ্যানিমিয়া দেখা দেয়।",
+      directAnswer: "সঠিক উত্তর: লৌহ (Fe)।",
+      coreConcept: "রক্তশূন্যতায় রক্তে হিমোগ্লোবিনের ঘনত্ব স্বাভাবিকের চেয়ে কমে যায়। লৌহ, ফলিক অ্যাসিড বা ভিটামিন B₁₂-এর অভাবে এটি হতে পারে, তবে বাংলাদেশে লৌহের ঘাটতিজনিত রক্তস্বল্পতাই বেশি।",
       distractorAnalysis: {
         opt_bio_5_29_b: "ক্যালসিয়াম হাড় ও দাঁতের মূল উপাদান।",
         opt_bio_5_29_c: "ম্যাগনেসিয়াম এনজাইম সক্রিয়ক।",
@@ -155,12 +155,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 102
+        pageNumber: 101
       },
       proTipShortcut: "Fe ঘাটতি = হিমোগ্লোবিন হ্রাস = রক্তশূন্যতা।"
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -177,7 +177,7 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_5_30_d", text: "ওজন (গ্রাম) ÷ উচ্চতা (সেমি)", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ওজন (কেজি) ÷ [উচ্চতা (মিটার)]²।",
+      directAnswer: "সঠিক উত্তর: ওজন (কেজি) ÷ [উচ্চতা (মিটার)]²।",
       coreConcept: "BMI হলো ব্যক্তির শারীরিক ওজন (কিলোগ্রামে) এবং তার উচ্চতার (মিটারে) বর্গের অনুপাত।",
       distractorAnalysis: {
         opt_bio_5_30_a: "উচ্চতাকে বর্গ করা হয়নি, তাই ভুল।",
@@ -187,12 +187,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 105
+        pageNumber: 106
       },
       proTipShortcut: "BMI = kg / m²।"
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -201,7 +201,7 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_31",
     topicId: "top_ssc_biology_ch5_3",
     type: "MCQ",
-    stem: "বিশ্ব স্বাস্থ্য সংস্থা (WHO) ও NCTB মানদণ্ড অনুযায়ী সুস্বাস্থ্যের স্বাভাবিক বা আদর্শ BMI পরিসীমা কত?",
+    stem: "বিএমআই মানদণ্ড অনুযায়ী সুস্বাস্থ্যের আদর্শ মান কত?",
     options: [
       { id: "opt_bio_5_31_a", text: "১৫.০ – ১৮.৪", isCorrect: false },
       { id: "opt_bio_5_31_b", text: "১৮.৫ – ২৪.৯", isCorrect: true },
@@ -209,7 +209,7 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_5_31_d", text: "৩০.০ – ৩৪.৯", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ১৮.৫ – ২৪.৯।",
+      directAnswer: "সঠিক উত্তর: ১৮.৫ – ২৪.৯।",
       coreConcept: "BMI ১৮.৫ এর নিচে কম ওজন, ১৮.৫–২৪.৯ স্বাভাবিক সুস্বাস্থ্য, ২৫.০–২৯.৯ অতিরিক্ত ওজন এবং ৩০.০ বা বেশি হলে স্থূলতা নির্দেশ করে।",
       distractorAnalysis: {
         opt_bio_5_31_a: "এটি কম ওজন বা আন্ডারওয়েটের মান।",
@@ -219,12 +219,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 105
+        pageNumber: 106
       },
       proTipShortcut: "আদর্শ স্বাস্থ্য BMI = ১৮.৫ থেকে ২৪.৯।"
     },
     difficulty: "EASY",
-    boardSource: "বরিশাল বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -235,28 +235,28 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     type: "MCQ",
     stem: "এক কিশোরের ওজন ৪৮ কেজি এবং উচ্চতা ১৫০ সেমি (১.৫ মিটার)। তার BMI কত?",
     options: [
-      { id: "opt_bio_5_32_a", text: "১৮.০", isCorrect: false },
+      { id: "opt_bio_5_32_a", text: "৩২.০০", isCorrect: false },
       { id: "opt_bio_5_32_b", text: "২১.৩৩", isCorrect: true },
-      { id: "opt_bio_5_32_c", text: "২৪.০", isCorrect: false },
-      { id: "opt_bio_5_32_d", text: "২৬.৬৭", isCorrect: false }
+      { id: "opt_bio_5_32_c", text: "১৬.০০", isCorrect: false },
+      { id: "opt_bio_5_32_d", text: "৭২.০০", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ২১.৩৩।",
+      directAnswer: "সঠিক উত্তর: ২১.৩৩।",
       coreConcept: "BMI = ৪৮ ÷ (১.৫ × ১.৫) = ৪৮ ÷ ২.২৫ = ২১.৩৩ kg/m²।",
       distractorAnalysis: {
-        opt_bio_5_32_a: "গণনায় ভুল।",
-        opt_bio_5_32_c: "গণনায় ভুল।",
-        opt_bio_5_32_d: "৪৮ ÷ ১.৮ দিয়ে ভাগ করলে এমন আসতে পারে।"
+        opt_bio_5_32_a: "উচ্চতাকে বর্গ না করে শুধু ১.৫ দিয়ে ভাগ করলে ৩২ আসে, যা ভুল।",
+        opt_bio_5_32_c: "১.৫-এর বর্গের বদলে দ্বিগুণ (৩) দিয়ে ভাগ করলে ১৬ আসে, যা ভুল।",
+        opt_bio_5_32_d: "ভাগের বদলে ৪৮-কে ১.৫ দিয়ে গুণ করলে ৭২ আসে, যা ভুল।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 107
+        pageNumber: 106
       },
       proTipShortcut: "৪৮ / ২.২৫ = ২১.৩৩ (আদর্শ মানের অন্তর্ভুক্ত)।"
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -265,30 +265,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_33",
     topicId: "top_ssc_biology_ch5_3",
     type: "MCQ",
-    stem: "সম্পূর্ণ বিশ্রামরত অবস্থায় মানবদেহের মৌলিক জীবনধারা বজায় রাখতে ন্যূনতম যে শক্তি খরচ হয় তাকে কী বলে?",
+    stem: "পূর্ণ বিশ্রামরত অবস্থায় মানবশরীরে ব্যবহৃত শক্তির পরিমাণ কোনটি দিয়ে নির্দেশ করা হয়?",
     options: [
       { id: "opt_bio_5_33_a", text: "BMI", isCorrect: false },
-      { id: "opt_bio_5_33_b", text: "BMR (Basal Metabolic Rate)", isCorrect: true },
+      { id: "opt_bio_5_33_b", text: "BMR", isCorrect: true },
       { id: "opt_bio_5_33_c", text: "ATP", isCorrect: false },
-      { id: "opt_bio_5_33_d", text: "ক্যালরি ইনডেক্স", isCorrect: false }
+      { id: "opt_bio_5_33_d", text: "pH", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: BMR (Basal Metabolic Rate)।",
+      directAnswer: "সঠিক উত্তর: BMR।",
       coreConcept: "মৌল বিপাকীয় হার বা BMR হলো জাগ্রত কিন্তু পূর্ণ বিশ্রামরত অবস্থায় অঙ্গাণুসমূহের কাজ চালু রাখতে প্রয়োজনীয় ন্যূনতম শক্তির মান।",
       distractorAnalysis: {
-        opt_bio_5_33_a: "BMI হলো দেহের ওজন ও উচ্চতার অনুপাত।",
+        opt_bio_5_33_a: "BMI মানবদেহের গড়ন ও চর্বির সূচক, শক্তির পরিমাণ নয়।",
         opt_bio_5_33_c: "ATP হলো জৈব রাসায়নিক শক্তির অণু।",
-        opt_bio_5_33_d: "ক্যালরি ইনডেক্স কোনো প্রমিত শারীরবৃত্তীয় পদ নয়।"
+        opt_bio_5_33_d: "pH অম্লতা বা ক্ষারকত্ব মাপে, শক্তি নয়।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 106
+        pageNumber: 105
       },
-      proTipShortcut: "বিশ্রামে ন্যূনতম শক্তি খরচ = BMR।"
+      proTipShortcut: "BMR = Basal Metabolic Rate; বিশ্রামেও শ্বাস-প্রশ্বাস ও হৃৎস্পন্দনের শক্তি।"
     },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -305,8 +305,8 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_5_34_d", text: "BMR = ৬৬ + (৯.৬ × W) + (৫ × H) - (৪.৭ × A)", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: BMR = ৬৫৫ + (৯.৬ × W) + (১.৮ × H) - (৪.৭ × A)।",
-      coreConcept: "নারীদের ক্ষেত্রে প্রাথমিক ধ্রুবক ৬৫৫, ওজনের গুণক ৯.৬, উচ্চতার ১.৮ এবং বয়সের ৪.৭।",
+      directAnswer: "সঠিক উত্তর: BMR = ৬৫৫ + (৯.৬ × W) + (১.৮ × H) - (৪.৭ × A)।",
+      coreConcept: "মেয়েদের বিএমআর = ৬৫৫ + (৯.৬ × ওজন কেজি) + (১.৮ × উচ্চতা সেমি) − (৪.৭ × বয়স বছর)।",
       distractorAnalysis: {
         opt_bio_5_34_a: "এটি পুরুষদের BMR সূত্র।",
         opt_bio_5_34_c: "পুরুষ ও নারীর সূত্রের মিশ্রণে তৈরি ভুল সমীকরণ।",
@@ -315,12 +315,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 106
+        pageNumber: 105
       },
-      proTipShortcut: "পুরুষ: ৬৬ দিয়ে শুরু; নারী: ৬৫৫ দিয়ে শুরু।"
+      proTipShortcut: "ছেলে: ৬৬ দিয়ে শুরু; মেয়ে: ৬৫৫ দিয়ে শুরু। উচ্চতা সেমিতে বসাতে হয়।"
     },
     difficulty: "HARD",
-    boardSource: "ঢাকা বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -329,7 +329,7 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_35",
     topicId: "top_ssc_biology_ch5_3",
     type: "MCQ",
-    stem: "একজন ব্যক্তির BMR ১৪০০ কিলোক্যালরি। তিনি সপ্তাহে ৩-৫ দিন মাঝারি ধরনের পরিশ্রম বা খেলাধুলা করেন (গুণক ১.৫৫)। তার দৈনিক ক্যালরি চাহিদা কত?",
+    stem: "একজন ব্যক্তির BMR ১৪০০ কিলোক্যালরি। তিনি পরিশ্রমী এবং সপ্তাহে ২-৩ দিন প্রচুর খেলাধুলা করেন (গুণক ১.৫৫)। তার দৈনিক ক্যালরি চাহিদা কত?",
     options: [
       { id: "opt_bio_5_35_a", text: "১৬৮০ kcal", isCorrect: false },
       { id: "opt_bio_5_35_b", text: "১৯২৫ kcal", isCorrect: false },
@@ -337,22 +337,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_5_35_d", text: "২৪১৫ kcal", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: ২১৭০ kcal।",
+      directAnswer: "সঠিক উত্তর: ২১৭০ kcal।",
       coreConcept: "দৈনিক শক্তির চাহিদা = BMR × ১.৫৫ = ১৪০০ × ১.৫৫ = ২১৭০ kcal।",
       distractorAnalysis: {
         opt_bio_5_35_a: "১৪০০ × ১.২ = ১৬৮০ (পরিশ্রমহীন ব্যক্তির চাহিদা)।",
         opt_bio_5_35_b: "১৪০০ × ১.৩৭৫ = ১৯২৫ (হালকা পরিশ্রমীর চাহিদা)।",
-        opt_bio_5_35_d: "১৪০০ × ১.৭২৫ = ২৪১৫ (কঠোর পরিশ্রমীর চাহিদা)।"
+        opt_bio_5_35_d: "১৪০০ × ১.৭২৫ = ২৪১৫; এটি প্রতিদিন প্রচুর খেলাধুলা করা ব্যক্তির চাহিদা।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 107
+        pageNumber: 105
       },
       proTipShortcut: "দৈনিক ক্যালরি = BMR × সক্রিয়তার গুণক।"
     },
     difficulty: "MEDIUM",
-    boardSource: "চট্টগ্রাম বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -363,28 +363,28 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     type: "MCQ",
     stem: "কোনো ব্যক্তির BMI মান ৩২.৫ হলে তিনি কোন শ্রেণিতে অন্তর্ভুক্ত হবেন?",
     options: [
-      { id: "opt_bio_5_36_a", text: "স্বাভাবিক ওজন", isCorrect: false },
-      { id: "opt_bio_5_36_b", text: "অতিরিক্ত ওজন (Overweight)", isCorrect: false },
-      { id: "opt_bio_5_36_c", text: "প্রথম শ্রেণির স্থূলতা (Class I Obese)", isCorrect: true },
-      { id: "opt_bio_5_36_d", text: "চরম স্থূলতা", isCorrect: false }
+      { id: "opt_bio_5_36_a", text: "সুস্বাস্থ্যের আদর্শ মান", isCorrect: false },
+      { id: "opt_bio_5_36_b", text: "অতিরিক্ত ওজন", isCorrect: false },
+      { id: "opt_bio_5_36_c", text: "মোটা হওয়ার প্রথম স্তর", isCorrect: true },
+      { id: "opt_bio_5_36_d", text: "মোটা হওয়ার দ্বিতীয় স্তর", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: প্রথম শ্রেণির স্থূলতা (Class I Obese)।",
-      coreConcept: "WHO মানদণ্ড অনুযায়ী BMI ৩০.০ থেকে ৩৪.৯ পর্যন্ত হলো প্রথম শ্রেণির স্থূলতা।",
+      directAnswer: "সঠিক উত্তর: মোটা হওয়ার প্রথম স্তর।",
+      coreConcept: "বিএমআই ৩০–৩৪.৯ হলে তা মোটা হওয়ার প্রথম স্তর। এ অবস্থায় বেছে খাদ্যগ্রহণ ও ব্যায়াম করা প্রয়োজন।",
       distractorAnalysis: {
-        opt_bio_5_36_a: "১৮.৫–২৪.৯ হলো স্বাভাবিক ওজন।",
-        opt_bio_5_36_b: "২৫.০–২৯.৯ হলো অতিরিক্ত ওজন।",
-        opt_bio_5_36_d: "৪০.০ এর বেশি হলো চরম স্থূলতা।"
+        opt_bio_5_36_a: "সুস্বাস্থ্যের আদর্শ মান ১৮.৫–২৪.৯।",
+        opt_bio_5_36_b: "অতিরিক্ত ওজনের পরিসর ২৫–২৯.৯।",
+        opt_bio_5_36_d: "মোটা হওয়ার দ্বিতীয় স্তর ৩৫–৩৯.৯।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 105
+        pageNumber: 106
       },
-      proTipShortcut: "৩০ থেকে ৩৪.৯ = প্রথম শ্রেণির স্থূলতা।"
+      proTipShortcut: "৩০–৩৪.৯ প্রথম স্তর, ৩৫–৩৯.৯ দ্বিতীয় স্তর, ৪০-এর উপরে অতিরিক্ত মোটাত্ব।"
     },
     difficulty: "MEDIUM",
-    boardSource: "দিনাজপুর বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -397,10 +397,10 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_cq_07",
     topicId: "top_ssc_biology_ch5_3",
     type: "CQ_CREATIVE",
-    stem: "সাদাফের বয়স ১৬ বছর, উচ্চতা ১.৬০ মিটার এবং ওজন ৮০ কেজি। সে নিয়মিত ব্যায়াম করে না এবং অধিকাংশ সময় কম্পিউটার গেম খেলে সময় কাটায়। তার দাঁতের মাড়ি প্রায়ই ফুলে যায় এবং সামান্য চাপ লাগলেই রক্ত পড়ে। অপরদিকে তার ছোট ভাই আবিরের পায়ের হাড় ধনুকের মতো বাঁকা এবং হাঁটুর জোড়াগুলো অস্বাভাবিক ফোলা। ডাক্তার সাহেব বললেন সাদাফের ওজন অতিরিক্ত ও নির্দিষ্ট ভিটামিনের ঘাটতি রয়েছে এবং আবির ভিটামিন ডি-এর অভাবে ভুগছে।",
+    stem: "সাদাফের বয়স ১৬ বছর, উচ্চতা ১.৬০ মিটার এবং ওজন ৮০ কেজি। সে শরীরচর্চা করে না, অধিকাংশ সময় কম্পিউটার গেম খেলে কাটায়। কিছুদিন ধরে সন্ধ্যার পর স্বল্প আলোতে সে ঝাপসা দেখে। তার ছোট ভাই আবিরের পায়ের হাড় বেঁকে গেছে এবং গিঁটগুলো ফোলা। ডাক্তার বললেন, সাদাফের ওজন বেশি এবং দুই ভাইয়ের শরীরে দুটি ভিন্ন ভিটামিনের ঘাটতি আছে।",
     options: null,
     explanation: {
-      directAnswer: "সাদাফের BMI ৩১.২৫ (স্থূলতা) এবং স্কার্ভি রোগ হয়েছে; আবিরের রিকেটস রোগ হয়েছে।",
+      directAnswer: "সাদাফের BMI ৩১.২৫, অর্থাৎ মোটা হওয়ার প্রথম স্তর; তার ভিটামিন A-এর অভাবে রাতকানা হয়েছে। আবিরের ভিটামিন D-এর অভাবে রিকেটস হয়েছে। সুষম খাদ্য, শরীরচর্চা ও রোদ দুজনের প্রতিকারের মূল পথ।",
       coreConcept: "ভিটামিন ঘাটতিজনিত রোগ (স্কার্ভি ও রিকেটস) এবং BMI মূল্যায়ন।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
@@ -409,10 +409,10 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "BMI এর পূর্ণরূপ ও সংজ্ঞা লেখা।" },
-      kha: { mark: 2, criteria: "ভিটামিন সি কেন নিয়মিত প্রতিদিন খাদ্য তালিকায় রাখা জরুরি তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "সাদাফের BMI নির্ণয় করে তার স্বাস্থ্যগত অবস্থান ব্যাখ্যা করা।" },
-      gha: { mark: 4, criteria: "সাদাফ ও আবিরের সমস্যা প্রতিকারে সুষম খাদ্য ও জীবনযাত্রার পরিবর্তন সংক্রান্ত পরামর্শ বিশ্লেষণ করা।" }
+      ka: { mark: 1, criteria: "Body Mass Index এবং দেহের গড়ন ও চর্বির সূচক উল্লেখ করলে ১" },
+      kha: { mark: 2, criteria: "অতিবেগুনি রশ্মিতে ত্বকের কোলেস্টেরল থেকে তৈরির কথায় ১; শেষ ধাপ কিডনিতে বা রোদ না পেলে ঘাটতির কথায় ১" },
+      ga: { mark: 3, criteria: "সূত্র লিখলে ১; সঠিক মান ৩১.২৫ পেলে ১; মোটা হওয়ার প্রথম স্তর ও করণীয় লিখলে ১" },
+      gha: { mark: 4, criteria: "সাদাফের রাতকানা ও ভিটামিন A শনাক্তে ১; আবিরের রিকেটস ও ভিটামিন D শনাক্তে ১; খাদ্য ও জীবনযাত্রার নির্দিষ্ট পরিবর্তনে ১; যুক্তিসহ সিদ্ধান্তে ১" }
     },
     difficulty: "HARD",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -424,22 +424,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_cq_08",
     topicId: "top_ssc_biology_ch5_3",
     type: "CQ_CREATIVE",
-    stem: "উত্তরবঙ্গের একটি প্রত্যন্ত পাহাড়ি অঞ্চলে দেখা গেল বহু মানুষের গলার সামনের অংশ অস্বাভাবিক ফুলে গেছে। বিশেষ করে শিশু ও মহিলাদের মধ্যে এই সমস্যা প্রকট। চিকিৎসকদের একটি দল সেখানে গিয়ে দেখতে পেলেন তারা সাধারণ খোলা লবণ ব্যবহার করেন এবং স্থানীয় মাটিতে আয়োডিনের তীব্র অভাব রয়েছে। কিছু শিশুর শারীরিক বৃদ্ধি থেমে গেছে এবং তারা বুদ্ধিপ্রতিবন্ধীর মতো আচরণ করছে।",
+    stem: "উত্তরবঙ্গের একটি প্রত্যন্ত অঞ্চলে দেখা গেল, বহু মানুষের গলার সামনের অংশ অস্বাভাবিক ফুলে গেছে। চিকিৎসকদের একটি দল জানতে পারলেন, এলাকাটি সমুদ্র থেকে অনেক দূরে, সেখানকার মাটিতে আয়োডিন কম এবং লোকজন আয়োডিনবিহীন খোলা লবণ খায়; সামুদ্রিক মাছও তারা প্রায় পায় না।",
     options: null,
     explanation: {
-      directAnswer: "স্থানীয় বাসিন্দারা আয়োডিনের অভাবে গলগণ্ড বা ঘ্যাগ এবং শিশুরা ক্রেটিনিজম রোগে আক্রান্ত।",
+      directAnswer: "আয়োডিনের অভাবে এলাকায় গয়টার বা গলগণ্ড ছড়িয়েছে। আয়োডিনযুক্ত লবণ ও সামুদ্রিক মাছের জোগান, সচেতনতা এবং রোগীর চিকিৎসা একসাথে করলে রোগটি প্রতিরোধ করা যায়।",
       coreConcept: "খাদ্যে আয়োডিনের ঘাটতি এবং থাইরয়েড গ্রন্থির হরমোন সংকটের ফলাফল।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 101
+        pageNumber: 100
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "গলগণ্ড রোগের জন্য দায়ী প্রধান খনিজ উপাদানের নাম লেখা।" },
-      kha: { mark: 2, criteria: "শিশুদের ক্ষেত্রে ক্রেটিনিজম রোগ কীভাবে সৃষ্টি হয় তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "উদ্দীপকে উল্লিখিত এলাকায় গলগণ্ড রোগ ছড়িয়ে পড়ার কারণ বিশদভাবে তুলে ধরা।" },
-      gha: { mark: 4, criteria: "জনস্বার্থে ওই এলাকার মানুষের রোগ প্রতিরোধে সরকারি ও ব্যক্তিগত পর্যায়ে কী কী পদক্ষেপ নেওয়া যায় তা মূল্যায়ন করা।" }
+      ka: { mark: 1, criteria: "থাইরয়েড গ্রন্থি লিখলে ১" },
+      kha: { mark: 2, criteria: "টিউমার, ক্যানসার বা প্রদাহেও থাইরয়েড ফুলতে পারে, এ কথায় ১; সেগুলো গয়টার নয়, এ কথায় ১" },
+      ga: { mark: 3, criteria: "রোগ ও আয়োডিনের অভাব শনাক্তে ১; মাটি ও সমুদ্র থেকে দূরত্বের কারণে ১; খোলা লবণ ও সামুদ্রিক মাছের অভাবের কারণে ১" },
+      gha: { mark: 4, criteria: "ব্যক্তিগত পদক্ষেপে ১; সরকারি পদক্ষেপে ১; পদক্ষেপগুলো কেন কাজ করবে তার যুক্তিতে ১; কোনটি বেশি কার্যকর সেই সিদ্ধান্তে ১" }
     },
     difficulty: "MEDIUM",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -451,22 +451,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_cq_09",
     topicId: "top_ssc_biology_ch5_3",
     type: "CQ_CREATIVE",
-    stem: "রাহাত সাহেব একজন ব্যাংকার। তার বয়স ৪০ বছর, ওজন ৭০ কেজি এবং উচ্চতা ১৭০ সেমি। তিনি সম্পূর্ণ পরিশ্রমহীন বসে থাকা জীবনযাপন করেন (সক্রিয়তার গুণক ১.২)। তার স্ত্রী শায়লা বেগম (বয়স ৩৫ বছর, ওজন ৬০ কেজি, উচ্চতা ১৬০ সেমি) প্রতিদিন ঘরে প্রচুর কাজ করেন এবং সপ্তাহে ৪ দিন ব্যায়াম করেন (সক্রিয়তার গুণক ১.৫৫)। তারা দুজনেই নিজেদের দৈনিক ক্যালরি চাহিদা ও সুস্বাস্থ্যের ভারসাম্য জানতে চাইলেন।",
+    stem: "রাহাত সাহেব একজন ব্যাংকার। তাঁর বয়স ৪০ বছর, ওজন ৭০ কেজি এবং উচ্চতা ১৭০ সেমি। তিনি পরিশ্রমী নন (গুণক ১.২)। তাঁর স্ত্রী শায়লা বেগমের বয়স ৩৫ বছর, ওজন ৬০ কেজি এবং উচ্চতা ১৬০ সেমি। তিনি পরিশ্রমী এবং সপ্তাহে ২-৩ দিন প্রচুর খেলাধুলা করেন (গুণক ১.৫৫)। দুজনেই জানতে চান, ওজন ঠিক রাখতে দিনে কত ক্যালরি দরকার।",
     options: null,
     explanation: {
-      directAnswer: "হ্যারিস-বেনেডিক্ট সূত্র প্রয়োগ করে উভয়ের BMR ও দৈনিক ক্যালরি চাহিদা নির্ণয় এবং BMI গণনা।",
+      directAnswer: "রাহাত সাহেবের BMR ১৬০৩ এবং দৈনিক চাহিদা প্রায় ১৯২৪ কিলোক্যালরি; শায়লা বেগমের চাহিদা প্রায় ২০৯৯ কিলোক্যালরি। দুজনের BMI (২৪.২২ ও ২৩.৪৪) আদর্শ সীমায়।",
       coreConcept: "BMR ও দৈনন্দিন শারীরিক পরিশ্রমের ওপর ভিত্তি করে ক্যালরি ব্যবস্থাপনার গুরুত্ব।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৩",
-        pageNumber: 106
+        pageNumber: 105
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "BMR কী তা নির্ভুলভাবে সংজ্ঞায়িত করা।" },
-      kha: { mark: 2, criteria: "দৈনন্দিন পরিশ্রমের তারতম্য কীভাবে ক্যালরি চাহিদাকে প্রভাবিত করে তা বুঝিয়ে লেখা।" },
-      ga: { mark: 3, criteria: "রাহাত সাহেবের BMR এবং তার দৈনিক প্রয়োজনীয় ক্যালরি হিসাব করা।" },
-      gha: { mark: 4, criteria: "উভয়ের BMI নির্ণয়পূর্বক তাদের ওজনের স্বাস্থ্যগত অবস্থা ও খাদ্য ব্যবস্থাপনার তুলনা বিশ্লেষণ করা।" }
+      ka: { mark: 1, criteria: "পূর্ণ বিশ্রামরত অবস্থায় ব্যবহৃত শক্তি, এ কথায় ১" },
+      kha: { mark: 2, criteria: "পেশির সংকোচন-প্রসারণে শক্তি খরচের কথায় ১; পরিশ্রম অনুযায়ী গুণক বা চাহিদা বাড়ার কথায় ১" },
+      ga: { mark: 3, criteria: "ছেলেদের সঠিক সূত্রে ১; BMR ১৬০৩ পেলে ১; ১.২ দিয়ে গুণ করে ১৯২৩.৬ পেলে ১" },
+      gha: { mark: 4, criteria: "দুজনের BMI ঠিক হলে ১; শায়লার ক্যালরি চাহিদা হিসাব করলে ১; অবস্থার তুলনায় ১; খাদ্য ব্যবস্থাপনার সিদ্ধান্তে ১" }
     },
     difficulty: "HARD",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -482,30 +482,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_37",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "পূর্ণবয়স্ক মানুষের একটি চোয়ালে মোট পেষণ বা মোলার (Molar) দাঁত কয়টি থাকে?",
+    stem: "একজন প্রাপ্তবয়স্ক মানুষের মোট কয়টি ছেদন দাঁত (Canine) থাকে?",
     options: [
-      { id: "opt_bio_5_37_a", text: "৪টি", isCorrect: false },
-      { id: "opt_bio_5_37_b", text: "৬টি", isCorrect: true },
+      { id: "opt_bio_5_37_a", text: "২টি", isCorrect: false },
+      { id: "opt_bio_5_37_b", text: "৪টি", isCorrect: true },
       { id: "opt_bio_5_37_c", text: "৮টি", isCorrect: false },
       { id: "opt_bio_5_37_d", text: "১২টি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ৬টি।",
-      coreConcept: "মানুষের প্রতি চোয়ালে ৩+৩ = ৬টি পেষণ দাঁত থাকে (উভয় চোয়ালে মোট ১২টি যার মধ্যে ৪টি আক্কেল দাঁত)।",
+      directAnswer: "সঠিক উত্তর: ৪টি।",
+      coreConcept: "প্রতিটি প্রাপ্তবয়স্ক মানুষের ৮টি কর্তন, ৪টি ছেদন, ৮টি অগ্রপেষণ, ৮টি পেষণ এবং ০-৪টি আক্কেল দাঁত থাকে।",
       distractorAnalysis: {
-        opt_bio_5_37_a: "৪টি হলো প্রতি চোয়ালে প্রিমোলার বা ইনসিজর দাঁতের সংখ্যা।",
-        opt_bio_5_37_c: "৮টি হলো উভয় চোয়ালে মোট প্রিমোলারের সংখ্যা।",
-        opt_bio_5_37_d: "১২টি হলো উভয় চোয়ালে মোট মোলার দাঁতের সংখ্যা।"
+        opt_bio_5_37_a: "২টি হলো প্রতি চোয়ালের ছেদন দাঁতের সংখ্যা।",
+        opt_bio_5_37_c: "৮টি হলো কর্তন বা অগ্রপেষণ দাঁতের মোট সংখ্যা।",
+        opt_bio_5_37_d: "আক্কেল দাঁতসহ পেষণ দাঁতের সর্বোচ্চ সংখ্যা ১২টি (৮ + ৪)।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 111
+        pageNumber: 112
       },
-      proTipShortcut: "প্রতি চোয়ালে মোলার = ৬টি; উভয় চোয়াল মিলে = ১২টি।"
+      proTipShortcut: "৮-৪-৮-৮ এবং আক্কেল ০-৪: মোট ২৮-৩২টি।"
     },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -516,28 +516,28 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     type: "MCQ",
     stem: "মানবদেহের দাঁতের সবচেয়ে কঠিন ও মজবুত বহিরাবরণী স্তরের নাম কী?",
     options: [
-      { id: "opt_bio_5_38_a", text: "ডেনটিন", isCorrect: false },
-      { id: "opt_bio_5_38_b", text: "দন্তমজ্জা (Pulp)", isCorrect: false },
-      { id: "opt_bio_5_38_c", text: "এনামেল (Enamel)", isCorrect: true },
+      { id: "opt_bio_5_38_a", text: "ডেন্টিন", isCorrect: false },
+      { id: "opt_bio_5_38_b", text: "দন্তমজ্জা", isCorrect: false },
+      { id: "opt_bio_5_38_c", text: "এনামেল", isCorrect: true },
       { id: "opt_bio_5_38_d", text: "সিমেন্ট", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর গ: এনামেল (Enamel)।",
-      coreConcept: "দাঁতের মুকুটের ওপর অবস্থিত এনামেল হলো মানবদেহের সবচেয়ে শক্ত ও খনিজসমৃদ্ধ পদার্থ (ক্যালসিয়াম ফসফেট ও এপাটাইট নির্মিত)।",
+      directAnswer: "সঠিক উত্তর: এনামেল।",
+      coreConcept: "দাঁতের মুকুট অংশে ডেন্টিনের উপরিভাগে এনামেল নামক কঠিন উপাদান থাকে। এনামেল ও ডেন্টিন ক্যালসিয়াম ফসফেট, ক্যালসিয়াম কার্বনেট ও ফ্লোরাইড দিয়ে তৈরি।",
       distractorAnalysis: {
-        opt_bio_5_38_a: "ডেনটিন এনামেলের নিচে অবস্থিত প্রধান স্তর।",
+        opt_bio_5_38_a: "ডেন্টিন শক্ত, কিন্তু এটি এনামেলের নিচে থাকে।",
         opt_bio_5_38_b: "দন্তমজ্জা রক্তজালক ও স্নায়ুযুক্ত নরম অংশ।",
-        opt_bio_5_38_d: "সিমেন্ট দাঁতের মূলকে চোয়ালের অস্থির সাথে আটকে রাখে।"
+        opt_bio_5_38_d: "সিমেন্ট ডেন্টিনের মূল অংশকে আবৃত রাখে এবং দাঁতকে মাড়ির সাথে আটকে রাখে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 111
+        pageNumber: 112
       },
       proTipShortcut: "দেহের সবচেয়ে শক্ত পদার্থ = দাঁতের এনামেল।"
     },
     difficulty: "EASY",
-    boardSource: "যশোর বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -546,16 +546,16 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_39",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "লালারসে উপস্থিত টায়ালিন (স্যালাইভারি অ্যামাইলেজ) এনজাইম কোন খাদ্যকে মল্টোজে পরিণত করে?",
+    stem: "লালারসের টায়ালিন এনজাইম কোনটিকে মলটোজে পরিণত করে?",
     options: [
-      { id: "opt_bio_5_39_a", text: "কাঁচা সেলুলোজ", isCorrect: false },
-      { id: "opt_bio_5_39_b", text: "সিদ্ধ শ্বেতসার বা স্টার্চ", isCorrect: true },
-      { id: "opt_bio_5_39_c", text: "আমিষ বা প্রোটিন", isCorrect: false },
-      { id: "opt_bio_5_39_d", text: "চর্বি বা ফ্যাট", isCorrect: false }
+      { id: "opt_bio_5_39_a", text: "সেলুলোজ", isCorrect: false },
+      { id: "opt_bio_5_39_b", text: "শ্বেতসার", isCorrect: true },
+      { id: "opt_bio_5_39_c", text: "আমিষ", isCorrect: false },
+      { id: "opt_bio_5_39_d", text: "চর্বি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: সিদ্ধ শ্বেতসার বা স্টার্চ।",
-      coreConcept: "টায়ালিন কেবল সিদ্ধ বা রান্না করা শ্বেতসারকে আংশিক ভেঙে মল্টোজে পরিণত করতে পারে।",
+      directAnswer: "সঠিক উত্তর: শ্বেতসার।",
+      coreConcept: "টায়ালিন বা স্যালাইভারি অ্যামাইলেজ মুখগহ্বরে শ্বেতসারকে মলটোজে পরিণত করে। মুখে আমিষ বা স্নেহের কোনো রাসায়নিক পরিবর্তন হয় না।",
       distractorAnalysis: {
         opt_bio_5_39_a: "মানুষের দেহে সেলুলোজ পরিপাককারী সেলুলেজ এনজাইম নেই।",
         opt_bio_5_39_c: "মুখে আমিষ পরিপাক হয় না।",
@@ -564,12 +564,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 112
+        pageNumber: 116
       },
-      proTipShortcut: "টায়ালিন = সিদ্ধ স্টার্চ → মল্টোজ।"
+      proTipShortcut: "টায়ালিন: শ্বেতসার → মলটোজ।"
     },
     difficulty: "EASY",
-    boardSource: "রাজশাহী বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -578,16 +578,16 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_40",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "পৌষ্টিকনালির প্রাচীরের ছন্দোময় সংকোচন ও প্রসারণের ফলে খাদ্যবস্তুর নিচের দিকে নামাকে কী বলে?",
+    stem: "পৌষ্টিকনালির পেশির পর্যায়ক্রমিক সংকোচন ও প্রসারণে খাদ্যদ্রব্যের সামনের দিকে অগ্রসর হওয়াকে কী বলে?",
     options: [
       { id: "opt_bio_5_40_a", text: "অসমোসিস", isCorrect: false },
-      { id: "opt_bio_5_40_b", text: "পেরিস্টালসিস (Peristalsis)", isCorrect: true },
+      { id: "opt_bio_5_40_b", text: "পেরিস্টালসিস", isCorrect: true },
       { id: "opt_bio_5_40_c", text: "ইমালসিফিকেশন", isCorrect: false },
       { id: "opt_bio_5_40_d", text: "ডিঅ্যামিনেশন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: পেরিস্টালসিস (Peristalsis)।",
-      coreConcept: "অন্ননালি থেকে শুরু করে বৃহদান্ত্র পর্যন্ত পৌষ্টিকনালির পেশিস্তরের ঢেউখেলানো চলনকে পেরিস্টালসিস বলে।",
+      directAnswer: "সঠিক উত্তর: পেরিস্টালসিস।",
+      coreConcept: "পেরিস্টালসিস প্রক্রিয়ায় খাদ্য মুখগহ্বর থেকে অন্ননালির মধ্য দিয়ে পাকস্থলীতে পৌঁছায়। অন্ননালিতে খাদ্যের কোনো পরিপাক ঘটে না।",
       distractorAnalysis: {
         opt_bio_5_40_a: "অসমোসিস হলো অভিস্রবণ।",
         opt_bio_5_40_c: "ইমালসিফিকেশন হলো পিত্তলবণ দ্বারা চর্বির কণা তৈরি।",
@@ -596,12 +596,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 112
+        pageNumber: 116
       },
       proTipShortcut: "খাদ্যনালির পেশির ঢেউ = পেরিস্টালসিস।"
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -613,12 +613,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     stem: "পাকস্থলীতে খাদ্য চূর্ণবিচূর্ণ হয়ে যে অম্লীয় ঘন অর্ধপাচিত খাদ্যমণ্ড তৈরি হয় তাকে কী বলে?",
     options: [
       { id: "opt_bio_5_41_a", text: "বোলুস (Bolus)", isCorrect: false },
-      { id: "opt_bio_5_41_b", text: "কাইম বা মণ্ড (Chyme)", isCorrect: true },
+      { id: "opt_bio_5_41_b", text: "কাইম (Chyme)", isCorrect: true },
       { id: "opt_bio_5_41_c", text: "কাইল (Chyle)", isCorrect: false },
       { id: "opt_bio_5_41_d", text: "পেপটোন", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: কাইম বা মণ্ড (Chyme)।",
+      directAnswer: "সঠিক উত্তর: কাইম (Chyme)।",
       coreConcept: "পাকস্থলীর পেশির মন্থন ও গ্যাস্ট্রিক জুসের ক্রিয়ায় খাদ্য ঘন স্যুপ বা লেই সদৃশ কাইমে পরিণত হয়।",
       distractorAnalysis: {
         opt_bio_5_41_a: "বোলুস হলো মুখবিবরে চিবানো খাদ্যপিণ্ড যা গিলে ফেলা হয়।",
@@ -628,12 +628,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 113
+        pageNumber: 116
       },
       proTipShortcut: "পাকস্থলীর খাদ্যমণ্ড = Chyme (কাইম)।"
     },
     difficulty: "EASY",
-    boardSource: "দিনাজপুর বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -645,27 +645,27 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     stem: "পাকস্থলীর গ্যাস্ট্রিক জুসের হাইড্রোক্লোরিক এসিডের (HCl) প্রধান শারীরবৃত্তীয় কাজ কোনটি?",
     options: [
       { id: "opt_bio_5_42_a", text: "চর্বিকে ফ্যাটি এসিডে পরিণত করা", isCorrect: false },
-      { id: "opt_bio_5_42_b", text: "নিষ্ক্রিয় পেপসিনোজেনকে সক্রিয় পেপসিনে রূপান্তর ও জীবাণু ধ্বংস", isCorrect: true },
+      { id: "opt_bio_5_42_b", text: "পেপসিনোজেনকে সক্রিয় পেপসিনে পরিণত করা", isCorrect: true },
       { id: "opt_bio_5_42_c", text: "স্টার্চকে সরাসরি গ্লুকোজে ভাঙা", isCorrect: false },
-      { id: "opt_bio_5_42_d", text: "পিত্তথলি থেকে পিত্তরস নিঃসরণ বন্ধ করা", isCorrect: false }
+      { id: "opt_bio_5_42_d", text: "আমিষকে সরাসরি অ্যামাইনো এসিডে ভাঙা", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: নিষ্ক্রিয় পেপসিনোজেনকে সক্রিয় পেপসিনে রূপান্তর ও জীবাণু ধ্বংস।",
-      coreConcept: "HCl অম্লীয় মাধ্যম (pH প্রায় ২) তৈরি করে পেপসিনোজেনকে সক্রিয় পেপসিনে রূপান্তর করে এবং খাদ্যের ব্যাকটেরিয়া ধ্বংস করে।",
+      directAnswer: "সঠিক উত্তর: পেপসিনোজেনকে সক্রিয় পেপসিনে পরিণত করা।",
+      coreConcept: "HCl অনিষ্টকারী ব্যাকটেরিয়া মারে, নিষ্ক্রিয় পেপসিনোজেনকে সক্রিয় পেপসিনে পরিণত করে এবং পেপসিনের কাজের জন্য অম্লীয় পরিবেশ সৃষ্টি করে।",
       distractorAnalysis: {
         opt_bio_5_42_a: "চর্বি পরিপাকে লাইপেস দরকার, HCl নয়।",
-        opt_bio_5_42_c: "স্টার্চ পরিপাকে অ্যামাইলেজ দরকার; অম্লীয় মাধ্যমে অ্যামাইলেজ কাজ করতে পারে না।",
-        opt_bio_5_42_d: "অম্লীয় কাইম বরং ডিওডেনামে হরমোন ক্ষরণের মাধ্যমে পিত্ত নিঃসরণ বাড়ায়।"
+        opt_bio_5_42_c: "শ্বেতসার পরিপাকে অ্যামাইলেজ দরকার, HCl নয়।",
+        opt_bio_5_42_d: "আমিষ ভাঙে পেপসিন, HCl নয়; আর পেপসিনের উৎপাদ পলিপেপটাইড।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 113
+        pageNumber: 116
       },
       proTipShortcut: "HCl = নিষ্ক্রিয় পেপসিনোজেন → সক্রিয় পেপসিন।"
     },
     difficulty: "EASY",
-    boardSource: "কুমিল্লা বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -674,30 +674,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_43",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "পাকস্থলীতে সক্রিয় পেপসিন এনজাইম জটিল আমিষ বা প্রোটিনকে ভেঙে কোন সরলতর যৌগে পরিণত করে?",
+    stem: "পাকস্থলীতে পেপসিন এনজাইম আমিষকে ভেঙে কোন যৌগে পরিণত করে?",
     options: [
-      { id: "opt_bio_5_43_a", text: "অ্যামাইনো এসিড", isCorrect: false },
-      { id: "opt_bio_5_43_b", text: "প্রোটিওজ ও পেপটন", isCorrect: true },
-      { id: "opt_bio_5_43_c", text: "গ্লুকোজ ও ফ্রুক্টোজ", isCorrect: false },
-      { id: "opt_bio_5_43_d", text: "ফ্যাটি এসিড ও গ্লিসারল", isCorrect: false }
+      { id: "opt_bio_5_43_a", text: "ফ্যাটি এসিড", isCorrect: false },
+      { id: "opt_bio_5_43_b", text: "পলিপেপটাইড", isCorrect: true },
+      { id: "opt_bio_5_43_c", text: "গ্লুকোজ", isCorrect: false },
+      { id: "opt_bio_5_43_d", text: "গ্লিসারল", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: প্রোটিওজ ও পেপটন।",
-      coreConcept: "পেপসিন প্রোটিনকে সরাসরি একক অ্যামাইনো এসিডে ভাঙে না; এটি মধ্যবর্তী পেপটাইড শিকল—প্রোটিওজ ও পেপটনে পরিণত করে।",
+      directAnswer: "সঠিক উত্তর: পলিপেপটাইড।",
+      coreConcept: "পেপসিন আমিষকে ভেঙে দুই বা ততোধিক অ্যামাইনো এসিড দিয়ে তৈরি যৌগ পলিপেপটাইডে পরিণত করে। পরে ক্ষুদ্রান্ত্রে ট্রিপসিন একে অ্যামাইনো এসিড ও সরল পেপটাইডে ভাঙে।",
       distractorAnalysis: {
-        opt_bio_5_43_a: "অ্যামাইনো এসিড ক্ষুদ্রান্ত্রে আন্ত্রিক পেপটিডেজের ক্রিয়ায় উৎপন্ন হয়।",
-        opt_bio_5_43_c: "গ্লুকোজ ও ফ্রুক্টোজ শর্করার উৎপাদ।",
-        opt_bio_5_43_d: "ফ্যাটি এসিড চর্বির উৎপাদ।"
+        opt_bio_5_43_a: "ফ্যাটি এসিড স্নেহপদার্থ ভাঙার উৎপাদ।",
+        opt_bio_5_43_c: "গ্লুকোজ শর্করা পরিপাকের উৎপাদ।",
+        opt_bio_5_43_d: "গ্লিসারল স্নেহপদার্থ ভাঙার উৎপাদ।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 113
+        pageNumber: 116
       },
-      proTipShortcut: "পাকস্থলীর পেপসিন: প্রোটিন → প্রোটিওজ + পেপটন।"
+      proTipShortcut: "পাকস্থলী: আমিষ → পলিপেপটাইড; ক্ষুদ্রান্ত্র: পলিপেপটাইড → অ্যামাইনো এসিড।"
     },
     difficulty: "MEDIUM",
-    boardSource: "সিলেট বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -706,30 +706,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_44",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "শিশুদের পাকস্থলীতে দুগ্ধ প্রোটিন কেসিনকে জমাট বাঁধিয়ে প্যারাকেসিনে রূপান্তর করে কোন উৎসেচক?",
+    stem: "মানব শিশুর অস্থায়ী দাঁত বা দুধদাঁতের সংখ্যা কত?",
     options: [
-      { id: "opt_bio_5_44_a", text: "টায়ালিন", isCorrect: false },
-      { id: "opt_bio_5_44_b", text: "রেনিন (Rennin)", isCorrect: true },
-      { id: "opt_bio_5_44_c", text: "ট্রিপসিন", isCorrect: false },
-      { id: "opt_bio_5_44_d", text: "লাইপেস", isCorrect: false }
+      { id: "opt_bio_5_44_a", text: "১৪টি", isCorrect: false },
+      { id: "opt_bio_5_44_b", text: "২০টি", isCorrect: true },
+      { id: "opt_bio_5_44_c", text: "২৮টি", isCorrect: false },
+      { id: "opt_bio_5_44_d", text: "৩২টি", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: রেনিন (Rennin)।",
-      coreConcept: "রেনিন এনজাইম তরল দুধের কেসিনকে জমাট বাঁধিয়ে দইয়ের মতো প্যারাকেসিনে রূপান্তর করে যাতে পেপসিন তার ওপর সহজে কাজ করতে পারে।",
+      directAnswer: "সঠিক উত্তর: ২০টি।",
+      coreConcept: "মানব শিশুর ২০টি দুধদাঁত থাকে। এগুলো পড়ে গিয়ে ১৮ বছরের মধ্যে মোট ২৮-৩২টি স্থায়ী দাঁত ওঠে।",
       distractorAnalysis: {
-        opt_bio_5_44_a: "টায়ালিন লালারসের শর্করা এনজাইম।",
-        opt_bio_5_44_c: "ট্রিপসিন অগ্ন্যাশয় রসের আমিষ এনজাইম।",
-        opt_bio_5_44_d: "লাইপেস স্নেহ পরিপাককারী এনজাইম।"
+        opt_bio_5_44_a: "১৪টি হলো প্রতি চোয়ালে স্থায়ী দাঁতের ন্যূনতম সংখ্যা।",
+        opt_bio_5_44_c: "২৮টি হলো আক্কেল দাঁত ছাড়া স্থায়ী দাঁতের সংখ্যা।",
+        opt_bio_5_44_d: "৩২টি হলো আক্কেল দাঁতসহ স্থায়ী দাঁতের সর্বোচ্চ সংখ্যা।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 114
+        pageNumber: 111
       },
-      proTipShortcut: "রেনিন = দুধের কেসিন জমাট বাঁধা।"
+      proTipShortcut: "দুধদাঁত ২০, স্থায়ী দাঁত ২৮-৩২।"
     },
     difficulty: "MEDIUM",
-    boardSource: "বরিশাল বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -738,30 +738,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_45",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "ক্ষুদ্রান্ত্রের প্রথম ‘U’ আকৃতির অংশটির নাম কী?",
+    stem: "ক্ষুদ্রান্ত্রের কোন অংশে পিত্তনালি ও অগ্ন্যাশয় নালি এসে মিলিত হয়?",
     options: [
-      { id: "opt_bio_5_45_a", text: "ডিওডেনাম (Duodenum)", isCorrect: true },
+      { id: "opt_bio_5_45_a", text: "ডিওডেনাম", isCorrect: true },
       { id: "opt_bio_5_45_b", text: "জেজুনাম", isCorrect: false },
       { id: "opt_bio_5_45_c", text: "ইলিয়াম", isCorrect: false },
       { id: "opt_bio_5_45_d", text: "সিকাম", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর ক: ডিওডেনাম (Duodenum)।",
-      coreConcept: "ক্ষুদ্রান্ত্রের তিনটি অংশ: ডিওডেনাম (প্রথম U-আকৃতির অংশ), জেজুনাম (মধ্যবর্তী অংশ) এবং ইলিয়াম (সর্বশেষ দীর্ঘ অংশ)।",
+      directAnswer: "সঠিক উত্তর: ডিওডেনাম।",
+      coreConcept: "ক্ষুদ্রান্ত্রের তিনটি অংশ: ডিওডেনাম, জেজুনাম ও ইলিয়াম। ডিওডেনামে পিত্তনালি ও অগ্ন্যাশয় নালির মাধ্যমে পিত্তরস ও অগ্ন্যাশয় রস এসে পৌঁছায়।",
       distractorAnalysis: {
-        opt_bio_5_45_b: "জেজুনাম দ্বিতীয় অংশ।",
-        opt_bio_5_45_c: "ইলিয়াম তৃতীয় ও সবচেয়ে দীর্ঘ অংশ।",
-        opt_bio_5_45_d: "সিকাম হলো বৃহদান্ত্রের সূচনা অংশ।"
+        opt_bio_5_45_b: "জেজুনাম ক্ষুদ্রান্ত্রের মাঝের অংশ; এখানে নালি দুটি আসে না।",
+        opt_bio_5_45_c: "ইলিয়াম ক্ষুদ্রান্ত্রের শেষ অংশ, যেখানে প্রধানত শোষণ ঘটে।",
+        opt_bio_5_45_d: "সিকাম বৃহদন্ত্রের অংশ; এর সাথে অ্যাপেনডিক্স যুক্ত থাকে।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 114
+        pageNumber: 113
       },
       proTipShortcut: "ক্ষুদ্রান্ত্র = ডিওডেনাম → জেজুনাম → ইলিয়াম (DJI)।"
     },
     difficulty: "EASY",
-    boardSource: "ময়মনসিংহ বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -770,16 +770,16 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_46",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "অগ্ন্যাশয় রসে উপস্থিত কোন এনজাইমটি ক্ষারীয় মাধ্যমে প্রোটিন ও পেপটনকে ভেঙে সরল পেপটাইডে পরিণত করে?",
+    stem: "অগ্ন্যাশয় রসের কোন এনজাইম পলিপেপটাইডকে ভেঙে অ্যামাইনো এসিড ও সরল পেপটাইডে পরিণত করে?",
     options: [
       { id: "opt_bio_5_46_a", text: "পেপসিন", isCorrect: false },
-      { id: "opt_bio_5_46_b", text: "ট্রিপসিন (Trypsin)", isCorrect: true },
+      { id: "opt_bio_5_46_b", text: "ট্রিপসিন", isCorrect: true },
       { id: "opt_bio_5_46_c", text: "টায়ালিন", isCorrect: false },
       { id: "opt_bio_5_46_d", text: "ল্যাকটেজ", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ট্রিপসিন (Trypsin)।",
-      coreConcept: "ট্রিপসিন অগ্ন্যাশয় রসে ক্ষরিত হয় এবং ক্ষুদ্রান্ত্রের ক্ষারীয় পরিবেশে পেপটন ও প্রোটিওজকে ক্ষুদ্র পেপটাইডে বিশ্লিষ্ট করে।",
+      directAnswer: "সঠিক উত্তর: ট্রিপসিন।",
+      coreConcept: "আংশিক পরিপাককৃত আমিষ (পলিপেপটাইড) ক্ষুদ্রান্ত্রে ট্রিপসিনের সাহায্যে ভেঙে অ্যামাইনো এসিড ও সরল পেপটাইডে পরিণত হয়।",
       distractorAnalysis: {
         opt_bio_5_46_a: "পেপসিন অম্লীয় মাধ্যমে পাকস্থলীতে কাজ করে।",
         opt_bio_5_46_c: "টায়ালিন মুখের শর্করা এনজাইম।",
@@ -788,12 +788,12 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 115
+        pageNumber: 117
       },
       proTipShortcut: "পাকস্থলীর অম্লীয় পেপসিন; ক্ষুদ্রান্ত্রের ক্ষারীয় ট্রিপসিন।"
     },
     difficulty: "MEDIUM",
-    boardSource: "ঢাকা বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -810,22 +810,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
       { id: "opt_bio_5_47_d", text: "পেপটন ও পলিপেপটাইড", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: ফ্যাটি এসিড ও গ্লিসারল।",
-      coreConcept: "লাইপেস এনজাইম চর্বির এস্টার বন্ধন ভেঙে ১ অণু গ্লিসারল এবং ৩ অণু ফ্যাটি এসিড তৈরি করে যা কোষে শোষণযোগ্য।",
+      directAnswer: "সঠিক উত্তর: ফ্যাটি এসিড ও গ্লিসারল।",
+      coreConcept: "পিত্ত-লবণের সংস্পর্শে স্নেহপদার্থ ক্ষুদ্র দানায় পরিণত হয়, এরপর লাইপেজ এগুলোকে ভেঙে ফ্যাটি এসিড ও গ্লিসারলে পরিণত করে।",
       distractorAnalysis: {
         opt_bio_5_47_a: "গ্লুকোজ শর্করা থেকে এবং অ্যামাইনো এসিড আমিষ থেকে উৎপন্ন হয়।",
         opt_bio_5_47_c: "ফ্রুক্টোজ ও ল্যাকটোজ শর্করার রূপ।",
-        opt_bio_5_47_d: "পেপটন আমিষের অন্তর্বর্তী উৎপাদ।"
+        opt_bio_5_47_d: "পলিপেপটাইড আমিষ পরিপাকের অন্তর্বর্তী উৎপাদ।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 115
+        pageNumber: 117
       },
       proTipShortcut: "চর্বি → ফ্যাটি এসিড + গ্লিসারল।"
     },
     difficulty: "EASY",
-    boardSource: "চট্টগ্রাম বোর্ড ২০২২",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -834,30 +834,30 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_48",
     topicId: "top_ssc_biology_ch5_4",
     type: "MCQ",
-    stem: "পাকস্থলীতে শর্করা এবং চর্বি জাতীয় খাদ্যের কোনো রাসায়নিক পরিপাক ঘটে না কেন?",
+    stem: "পাকস্থলীতে শর্করা ও স্নেহজাতীয় খাদ্যের পরিপাক সাধারণত হয় না কেন?",
     options: [
-      { id: "opt_bio_5_48_a", text: "পাকস্থলীতে কোনো এনজাইমই নিঃসৃত হয় না", isCorrect: false },
-      { id: "opt_bio_5_48_b", text: "পাকস্থলীর গ্যাস্ট্রিক জুসে শর্করা ও চর্বি পরিপাককারী উপযুক্ত এনজাইম থাকে না এবং এর তীব্র অম্লীয় পরিবেশ লালা অ্যামাইলেজকে নিষ্ক্রিয় করে দেয়", isCorrect: true },
-      { id: "opt_bio_5_48_c", text: "খাদ্য পাকস্থলীতে একেবারেই অবস্থান করে না", isCorrect: false },
-      { id: "opt_bio_5_48_d", text: "পাকস্থলী কেবল পানি শোষণ করতে পারে", isCorrect: false }
+      { id: "opt_bio_5_48_a", text: "পাকস্থলীতে কোনো এনজাইম নিঃসৃত হয় না বলে", isCorrect: false },
+      { id: "opt_bio_5_48_b", text: "এদের জন্য নির্দিষ্ট এনজাইম গ্যাস্ট্রিক রসে নেই বলে", isCorrect: true },
+      { id: "opt_bio_5_48_c", text: "খাদ্য পাকস্থলীতে একেবারেই থাকে না বলে", isCorrect: false },
+      { id: "opt_bio_5_48_d", text: "এরা আগেই মুখে সম্পূর্ণ হজম হয়ে যায় বলে", isCorrect: false }
     ],
     explanation: {
-      directAnswer: "সঠিক উত্তর খ: উপযুক্ত এনজাইম অনুপস্থিতি এবং HCl এর অম্লীয়তায় লালা এনজাইমের নিষ্ক্রিয়তা।",
-      coreConcept: "গ্যাস্ট্রিক জুসে মূলত প্রোটিওলাইটিক পেপসিন থাকে; লালারসের টায়ালিন HCl এর তীব্র অম্লীয় মাধ্যমে (pH ২) নিষ্ক্রিয় হয়ে যায় এবং পাকস্থলীতে কোনো অ্যামাইলেজ বা সক্রিয় লাইপেস থাকে না।",
+      directAnswer: "সঠিক উত্তর: এদের জন্য নির্দিষ্ট এনজাইম গ্যাস্ট্রিক রসে নেই বলে।",
+      coreConcept: "গ্যাস্ট্রিক রসে শর্করা ও স্নেহ পরিপাকের নির্দিষ্ট এনজাইম থাকে না। এখানে প্রধানত পেপসিনের সাহায্যে আমিষের পরিপাক শুরু হয়।",
       distractorAnalysis: {
-        opt_bio_5_48_a: "পেপসিন ও রেনিনের মতো প্রোটিন এনজাইম নিঃসৃত হয়।",
-        opt_bio_5_48_c: "খাদ্য ২ থেকে ৪ ঘণ্টা পাকস্থলীতে অবস্থান করে।",
-        opt_bio_5_48_d: "পাকস্থলীতে মূলত প্রোটিন পরিপাক ঘটে।"
+        opt_bio_5_48_a: "পাকস্থলীতে পেপসিন কাজ করে, যা আমিষ ভাঙে।",
+        opt_bio_5_48_c: "খাদ্য পাকস্থলীতে থেকে মণ্ডে পরিণত হয়, তারপর ক্ষুদ্রান্ত্রে যায়।",
+        opt_bio_5_48_d: "মুখে কেবল শ্বেতসারের আংশিক পরিপাক হয়; স্নেহের কোনো পরিবর্তন হয় না।"
       },
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 113
+        pageNumber: 116
       },
-      proTipShortcut: "পাকস্থলী কেবল আমিষের প্রাথমিক পরিপাকাগার।"
+      proTipShortcut: "পাকস্থলী = আমিষ পরিপাকের শুরু।"
     },
     difficulty: "HARD",
-    boardSource: "রাজশাহী বোর্ড ২০২৩",
+    boardSource: "মডেল প্রশ্ন",
     isVerified: true,
     status: ContentStatus.PUBLISHED,
     version: 1
@@ -870,22 +870,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_cq_10",
     topicId: "top_ssc_biology_ch5_4",
     type: "CQ_CREATIVE",
-    stem: "রাকিব দুপুরের খাবারে ভাত, ডিম ও আলুভর্তা খেলো। খাদ্যনালির বিভিন্ন অংশে এই খাদ্য উপাদানগুলোর রাসায়নিক পরিবর্তনের বিবরণ শিক্ষক বোর্ডে একটি প্রবাহচিত্রের মাধ্যমে দেখালেন। শিক্ষক বললেন, “মুখবিবরে ভাতের আংশিক পরিবর্তন ঘটলেও ডিমের রাসায়নিক পরিবর্তন শুরু হয় পাকস্থলীতে। এরপর ক্ষুদ্রান্ত্রে অগ্ন্যাশয় রস ও পিত্তরসের উপস্থিতিতে সব ধরনের খাদ্যের পূর্ণাঙ্গ পরিপাক সম্পন্ন হয়।”",
+    stem: "রাকিব দুপুরে ভাত, ডিম ও আলুভর্তা খেল। পৌষ্টিকনালির বিভিন্ন অংশে এই খাবারের কী পরিবর্তন হয়, শিক্ষক তা প্রবাহচিত্রে দেখালেন। তিনি বললেন, “মুখে ভাতের আংশিক পরিবর্তন ঘটলেও ডিমের রাসায়নিক পরিবর্তন শুরু হয় পাকস্থলীতে। এরপর ক্ষুদ্রান্ত্রে অগ্ন্যাশয় রস, পিত্তরস ও আন্ত্রিক রসের উপস্থিতিতে সব খাদ্যের পরিপাক সম্পন্ন হয়।”",
     options: null,
     explanation: {
-      directAnswer: "মুখে শর্করা (ভাত), পাকস্থলীতে প্রোটিন (ডিম) এবং ক্ষুদ্রান্ত্রে শর্করা, প্রোটিন ও ফ্যাট তিনটিরই পূর্ণাঙ্গ পরিপাক ঘটে।",
+      directAnswer: "ডিমের আমিষ পাকস্থলীতে পেপসিনের ক্রিয়ায় পলিপেপটাইডে পরিণত হয়। শর্করা, আমিষ ও স্নেহ তিনটিরই পরিপাক ক্ষুদ্রান্ত্রে সম্পূর্ণ হয় এবং সেখানেই শোষণ ঘটে।",
       coreConcept: "পৌষ্টিকনালির বিভিন্ন অংশে খাদ্য উপাদানের সুনির্দিষ্ট ও সুশৃঙ্খল রাসায়নিক পরিপাক ক্রিয়া।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 112
+        pageNumber: 116
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "মানুষের দন্তসংকেতটি নির্ভুলভাবে লেখা।" },
-      kha: { mark: 2, criteria: "পেরিস্টালসিস চলন খাদ্য পরিবহনে কীভাবে ভূমিকা রাখে তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "রাকিবের গৃহীত ডিমের প্রোটিন কীভাবে পাকস্থলীতে পরিপাক হয় তা এনজাইম ও এসিডের প্রতিক্রিয়াসহ বর্ণনা করা।" },
-      gha: { mark: 4, criteria: "“ক্ষুদ্রান্ত্রই হলো খাদ্য পরিপাকের প্রধান ও চূড়ান্ত কেন্দ্র”—উদ্দীপকের আলোকে বিশ্লেষণ করা।" }
+      ka: { mark: 1, criteria: "এনজাইমের সাহায্যে জটিল খাদ্য সরল, দ্রবণীয় ও শোষণযোগ্য হওয়ার কথায় ১" },
+      kha: { mark: 2, criteria: "পেশির পর্যায়ক্রমিক সংকোচন-প্রসারণে ১; খাদ্য সামনের দিকে যাওয়ার ফলে ১" },
+      ga: { mark: 3, criteria: "HCl-এর কাজে ১; পেপসিনের বিক্রিয়ায় ১; মণ্ড বা কাইম তৈরিতে ১" },
+      gha: { mark: 4, criteria: "মুখ ও পাকস্থলীর সীমাবদ্ধতায় ১; ক্ষুদ্রান্ত্রে তিন উপাদানের পরিপাকে ১; শোষণে ভিলাইয়ের ভূমিকায় ১; উক্তির পক্ষে সিদ্ধান্তে ১" }
     },
     difficulty: "MEDIUM",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -897,22 +897,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_cq_11",
     topicId: "top_ssc_biology_ch5_4",
     type: "CQ_CREATIVE",
-    stem: "বিজ্ঞান ক্লাসে শিক্ষক নবম শ্রেণির শিক্ষার্থীদের মানবদেহের পরিপাকতন্ত্রের মডেল দেখিয়ে বললেন, “এই J আকৃতির অঙ্গটিতে এমন একটি এসিড তৈরি হয় যা অনেক ধাতুকেও ক্ষয় করতে সক্ষম। কিন্তু অঙ্গটির নিজস্ব প্রাচীরের মিউকাস স্তর একে সুরক্ষিত রাখে। অঙ্গটি থেকে তৈরি হওয়া অম্লীয় খাদ্যমণ্ড যখন ক্ষুদ্রান্ত্রে প্রবেশ করে, তখন দুটি বিশেষ গ্রন্থির ক্ষরণ এসে অম্লতা প্রশমিত করে এবং নতুন একদল এনজাইমের কাজের ক্ষেত্র প্রস্তুত করে।”",
+    stem: "শিক্ষক পরিপাকতন্ত্রের মডেল দেখিয়ে বললেন, “থলির মতো এই অঙ্গে একটি তীব্র এসিড তৈরি হয়, কিন্তু অঙ্গটির ভেতরের শ্লেষ্মার (মিউকাস) স্তর একে সুরক্ষিত রাখে। এখানে তৈরি অম্লীয় খাদ্যমণ্ড ক্ষুদ্রান্ত্রে ঢুকলে দুটি গ্রন্থির রস এসে অম্লভাব প্রশমিত করে এবং নতুন একদল এনজাইমের কাজের পরিবেশ তৈরি করে।”",
     options: null,
     explanation: {
-      directAnswer: "অঙ্গটি পাকস্থলী, ক্ষরিত অ্যাসিড হলো HCl এবং দুটি গ্রন্থি হলো যকৃৎ ও অগ্ন্যাশয়।",
+      directAnswer: "অঙ্গটি পাকস্থলী, এসিডটি HCl এবং গ্রন্থি দুটি যকৃৎ ও অগ্ন্যাশয়। এদের রস মণ্ডকে ক্ষারীয় করে, স্নেহকে ক্ষুদ্র দানায় ভাঙে এবং তিন ধরনের খাদ্যের এনজাইম জোগায়।",
       coreConcept: "পাকস্থলীর অম্লীয় পরিবেশ, কাইম গঠন এবং ডিওডেনামে ক্ষারীয় রসে খাদ্য পরিপাক রূপান্তর।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 113
+        pageNumber: 116
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "কাইম (Chyme) কী তা সংজ্ঞায়িত করা।" },
-      kha: { mark: 2, criteria: "তীব্র অম্লীয় HCl থাকা সত্ত্বেও পাকস্থলীর প্রাচীর নিজে হজম হয় না কেন তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "পাকস্থলীতে খাদ্য চূর্ণবিচূর্ণ ও রাসায়নিক পরিবর্তনের প্রক্রিয়া বর্ণনা করা।" },
-      gha: { mark: 4, criteria: "উদ্দীপকে উল্লিখিত গ্রন্থি দুটির নিঃসৃত রসের ভূমিকা কীভাবে পরিপাক প্রক্রিয়াকে সফল করে তা বিশ্লেষণ করা।" }
+      ka: { mark: 1, criteria: "পাকস্থলীতে তৈরি স্যুপের মতো মিশ্র মণ্ড উল্লেখ করলে ১" },
+      kha: { mark: 2, criteria: "শ্লেষ্মার আবরণের কথায় ১; পেপসিন নিষ্ক্রিয় পেপসিনোজেনরূপে ক্ষরিত হওয়ার বা এসিড সরাসরি প্রাচীরে না লাগার কথায় ১" },
+      ga: { mark: 3, criteria: "অঙ্গটি পাকস্থলী শনাক্তে ১; পেশির সংকোচনে মণ্ড তৈরিতে ১; HCl ও পেপসিনের রাসায়নিক কাজে ১" },
+      gha: { mark: 4, criteria: "গ্রন্থি দুটি শনাক্তে ১; পিত্তরসের কাজে ১; অগ্ন্যাশয় রসের এনজাইমের কাজে ১; দুটির সমন্বয়ের সিদ্ধান্তে ১" }
     },
     difficulty: "HARD",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
@@ -924,22 +924,22 @@ export const biologyChapter5QuestionsBatch2: QuestionData[] = [
     id: "q_bio_5_cq_12",
     topicId: "top_ssc_biology_ch5_4",
     type: "CQ_CREATIVE",
-    stem: "আসিফ একটি তেল-চর্বিযুক্ত মোগলাই পরোটা খাওয়ার পর জীববিজ্ঞান শিক্ষককে জিজ্ঞাসা করলো, “স্যার, পরোটার তেলটুকু তো মুখে বা পাকস্থলীতে পরিপাক হলো না, এটি আসলে শরীরের কোথায় এবং কীভাবে পরিপাক হয়?” শিক্ষক বললেন, “তেল পরিপাকের জন্য প্রথমে পিত্তরসের মাধ্যমে চর্বির ইমালসিফিকেশন জরুরি, এরপর অগ্ন্যাশয় ও আন্ত্রিক রসের লাইপেস এনজাইম একে বিশ্লিষ্ট করে দুটি নির্দিষ্ট শোষণযোগ্য সরল অণুতে রূপান্তর করে।”",
+    stem: "আসিফ তেলে ভাজা মোগলাই পরোটা খাওয়ার পর শিক্ষককে জিজ্ঞাসা করল, “স্যার, পরোটার তেল তো মুখে বা পাকস্থলীতে পরিপাক হলো না, তাহলে এটি কোথায় পরিপাক হয়?” শিক্ষক বললেন, “প্রথমে একটি গ্রন্থির রস তেলকে সাবানের ফেনার মতো ক্ষুদ্র দানায় পরিণত করে, এরপর একটি এনজাইম সেই দানাকে ভেঙে দুটি শোষণযোগ্য অণুতে পরিণত করে।”",
     options: null,
     explanation: {
-      directAnswer: "চর্বির পরিপাক ক্ষুদ্রান্ত্রে সম্পন্ন হয়; পিত্তলবণে ইমালসিফিকেশন ঘটে এবং লাইপেস চর্বিকে ফ্যাটি এসিড ও গ্লিসারলে ভাঙে।",
+      directAnswer: "স্নেহের পরিপাক ক্ষুদ্রান্ত্রে হয়: পিত্ত-লবণ একে ক্ষুদ্র দানায় ভাঙে, লাইপেজ দানাকে ফ্যাটি এসিড ও গ্লিসারলে পরিণত করে। পিত্তনালি বন্ধ হলে স্নেহের পরিপাক ও শোষণ মারাত্মক কমে যাবে।",
       coreConcept: "লিপিড পরিপাকে পিত্তলবণ ও লাইপেসের সুনির্দিষ্ট শারীরবৃত্তীয় সমন্বয়।",
       textbookCitation: {
         bookTitle: "জীববিজ্ঞান (নবম-দশম শ্রেণি, NCTB 2026)",
         chapterName: "পঞ্চম অধ্যায়: খাদ্য, পুষ্টি এবং পরিপাক · ৫.৪",
-        pageNumber: 115
+        pageNumber: 117
       }
     },
     cqRubric: {
-      ka: { mark: 1, criteria: "চর্বির ইমালসিফিকেশন কাকে বলে তা লেখা।" },
-      kha: { mark: 2, criteria: "পিত্তরসে কোনো এনজাইম না থাকা সত্ত্বেও এটি পরিপাকের জন্য অপরিহার্য কেন তা ব্যাখ্যা করা।" },
-      ga: { mark: 3, criteria: "ক্ষুদ্রান্ত্রে আসিফের গৃহীত চর্বিজাতীয় খাদ্যের রাসায়নিক পরিপাক সমীকরণসহ ব্যাখ্যা করা।" },
-      gha: { mark: 4, criteria: "যদি কোনো কারণে পিত্তনালি বন্ধ হয়ে যায়, তবে চর্বি পরিপাক ও শোষণে কী ধরনের বিপর্যয় ঘটবে তা মূল্যায়ন করা।" }
+      ka: { mark: 1, criteria: "পিত্ত-লবণের প্রভাবে স্নেহের ক্ষুদ্র দানায় পরিণত হওয়া উল্লেখ করলে ১" },
+      kha: { mark: 2, criteria: "পিত্তরসে এনজাইম নেই কিন্তু ক্ষারীয় পরিবেশ করে, এ কথায় ১; স্নেহকে ক্ষুদ্র দানায় পরিণত করার কথায় ১" },
+      ga: { mark: 3, criteria: "স্থান ও পিত্ত-লবণের কাজে ১; লাইপেজের কাজে ১; সঠিক সমীকরণে ১" },
+      gha: { mark: 4, criteria: "পিত্ত ডিওডেনামে না আসার কথায় ১; পরিপাক ব্যাহত হওয়ার কারণে ১; শোষণ ও ভিটামিনের ওপর প্রভাবে ১; পরিণতির সিদ্ধান্তে ১" }
     },
     difficulty: "HARD",
     boardSource: "সৃজনশীল মডেল প্রশ্ন",
