@@ -596,7 +596,6 @@ export async function seedBiologyChapter10(prisma: PrismaClient) {
 - **তৃতীয় D-কে Dose লেখা:** বইয়ে তৃতীয় D হলো Drug।
 - **মিষ্টি খেলেই ডায়াবেটিস হয় ভাবা:** যার ডায়াবেটিস নেই, তার মিষ্টি খাওয়া-না-খাওয়ার সাথে রোগটির সরাসরি সম্পর্ক নেই।
 - **এপিলেপসি ও পারকিনসন গুলিয়ে ফেলা:** এপিলেপসিতে হঠাৎ খিঁচুনি, পারকিনসনে ধীরে ধীরে বাড়া কাঁপুনি।`,
-      interactiveWidgetUrl: '/uploads/interactive/neuron-endocrine-hormone-lab.html#tab=disorder',
       importantTerms: [
         { termBangla: 'পারকিনসন রোগ', termEnglish: 'Parkinson’s Disease', definition: 'মস্তিষ্কে ডোপামিন উৎপাদনকারী নিউরন ক্ষয়জনিত হাত কাঁপুনি ও পেশির আড়ষ্টতা রোগ।' },
         { termBangla: 'এপিলেপসি', termEnglish: 'Epilepsy', definition: 'মস্তিষ্কের নিউরনে অস্বাভাবিক বৈদ্যুতিক তরঙ্গে খিঁচুনি সৃষ্টিকারী স্নায়বিক ব্যাধি।' },

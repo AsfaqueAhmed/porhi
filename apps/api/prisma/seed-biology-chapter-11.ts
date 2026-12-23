@@ -145,7 +145,6 @@ export async function seedBiologyChapter11(prisma: PrismaClient) {
 | অযৌন প্রজনন সব দিক থেকে খারাপ | অল্প সময় ও শক্তিতে বহু অপত্য হয়; স্থিতিশীল পরিবেশে এটি বেশ কার্যকর |
 | যৌন প্রজননে সব সময় দুটি আলাদা জীব লাগে | সহবাসী জীবে একই দেহে দুই ধরনের জননকোষ তৈরি হতে পারে |
 | মিয়োসিসেই ক্রোমোজোম সংখ্যা 2n হয় | মিয়োসিসে সংখ্যা অর্ধেক (n) হয়; নিষেকে আবার 2n হয় |`,
-      interactiveWidgetUrl: `${interactiveLabUrl}#tab=repro`,
       importantTerms: [
         { termBangla: 'প্রজনন', termEnglish: 'Reproduction', definition: 'জীবের নিজের অনুরূপ নতুন বংশধর সৃষ্টির শারীরবৃত্তীয় প্রক্রিয়া।' },
         { termBangla: 'অযৌন প্রজনন', termEnglish: 'Asexual Reproduction', definition: 'জননকোষের মিলন ছাড়া একক জনিতৃ থেকে হুবহু অনুরূপ বংশধর সৃষ্টির পদ্ধতি।' },
@@ -560,7 +559,6 @@ export async function seedBiologyChapter11(prisma: PrismaClient) {
 | HIV লোহিত রক্তকোষ ধ্বংস করে | HIV শ্বেত রক্তকোষের ক্ষতি করে |
 | লক্ষণ না থাকলে ভাইরাস ছড়ায় না | লক্ষণহীন অবস্থাতেও আক্রান্ত ব্যক্তি থেকে HIV ছড়াতে পারে |
 | মেনোপজ হয় গর্ভধারণের সময় | গর্ভাবস্থায় ঋতুস্রাব সাময়িক বন্ধ থাকে; মেনোপজ ৪০–৫০ বছরে স্থায়ী বন্ধ হওয়া |`,
-      interactiveWidgetUrl: `${interactiveLabUrl}#tab=health`,
       importantTerms: [
         { termBangla: 'বয়ঃসন্ধিকাল', termEnglish: 'Puberty', definition: 'কৈশোর ও তারুণ্যের সন্ধিকাল, যখন হরমোনের প্রভাবে শরীর ও মনে দ্রুত পরিবর্তন আসে।' },
         { termBangla: 'এইডস', termEnglish: 'AIDS', definition: 'Acquired Immune Deficiency Syndrome; HIV-এর সংক্রমণে রোগ প্রতিরোধক্ষমতা কমে যাওয়ার রোগ।' },

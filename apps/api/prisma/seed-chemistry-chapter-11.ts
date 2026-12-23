@@ -176,7 +176,6 @@ export async function seedChemistryChapter11(prisma: PrismaClient) {
   - অ্যালডিহাইড: $-\\mathrm{CHO}$ (অ্যালডিহাইড মূলক)
   - কিটোন: $>\\mathrm{C=O}$ (কার্বনিল মূলক)
   - জৈব এসিড: $-\\mathrm{COOH}$ (কার্বক্সিল মূলক)`,
-      interactiveWidgetUrl: '/uploads/interactive/hydrocarbon-functional-groups-lab.html',
       importantTerms: [
         { termBangla: 'অ্যালিফ্যাটিক বনাম অ্যারোমেটিক', termEnglish: 'Aliphatic vs Aromatic', definition: 'চর্বিজাত মুক্ত/বদ্ধশিকল যৌগ হলো অ্যালিফ্যাটিক; আর সুগন্ধযুক্ত একান্তর দ্বিবন্ধনবিশিষ্ট সমতলীয় বলয়াকার যৌগ হলো অ্যারোমেটিক।' },
         { termBangla: 'সমগোত্রীয় শ্রেণি', termEnglish: 'Homologous Series', definition: 'একই সাধারণ সংকেত ও কার্যকরী মূলকবিশিষ্ট যৌগশ্রেণি, যার পাশাপাশি দুই সদস্যে –CH₂– (ভর ১৪) পার্থক্য থাকে।' },
@@ -377,7 +376,6 @@ $$\\mathrm{অ্যালকোহল \\xrightarrow{[O]} অ্যালডি�
 ### ৩. সমাধান: ৩R নীতি ও সবুজ ভবিষ্যৎ
 - **৩R নীতি:** Reduce (ব্যবহার কমানো) ➔ Reuse (পুনঃব্যবহার) ➔ Recycle (পুনর্ব্যবহার)।
 - **বায়োপ্লাস্টিক (Biodegradable Plastics):** ভুট্টার স্টার্চ বা উদ্ভিদজাত সেলুলোজ থেকে তৈরি প্লাস্টিক যা প্রাকৃতিকভাবে কয়েক মাসের মধ্যে মাটিতে পচে মিশে যায়। বাংলাদেশের বিজ্ঞানীদের উদ্ভাবিত পাটজাত **সোনালী ব্যাগ** এর অন্যতম উৎকৃষ্ট উদাহরণ।`,
-      interactiveWidgetUrl: '/uploads/interactive/hydrocarbon-functional-groups-lab.html',
       importantTerms: [
         { termBangla: 'সংযোজন বনাম ঘনীভবন পলিমার', termEnglish: 'Addition vs Condensation', definition: 'ক্ষুদ্র অণু অপসারিত না হয়ে যুক্ত হলে সংযোজন; আর পানি বা ক্ষুদ্র অণু অপসারিত হয়ে অ্যামাইড/এস্টার বন্ধন গড়লে ঘনীভবন।' },
         { termBangla: 'পিভিসি ও টেফলন', termEnglish: 'PVC & Teflon', definition: 'পিভিসি তৈরি হয় ভিনাইল ক্লোরাইড থেকে (পাইপ ও তারের নিরোধক); আর টেফলন তৈরি হয় টেট্রাফ্লুরোইথিন থেকে (নন-স্টিক প্যান)।' },

@@ -122,7 +122,6 @@ $$CO_2(g) + Ca(OH)_2(aq) \\longrightarrow CaCO_3(s)\\downarrow + H_2O(l)$$
 2. **লিটমাস পরীক্ষা:** ক্ষারক লাল লিটমাসকে নীল করে (**ক্ষা-লা-নী**)।
 3. **ক্ষার বনাম ক্ষারক অনুধাবন:** যেসব ক্ষারক **পানিতে সম্পূর্ণ দ্রবণীয়**, কেবল তাদেরই **ক্ষার (Alkali)** বলে। যেমন—$NaOH, KOH$ ক্ষারক ও ক্ষার উভয়ই। কিন্তু $Fe(OH)_3, Al(OH)_3$ পানিতে অদ্রবণীয় হওয়ায় এরা শুধুই ক্ষারক, ক্ষার নয়। তাই বলা হয়: *"সকল ক্ষারই ক্ষারক, কিন্তু সকল ক্ষারক ক্ষার নয়।"*
       `.trim(),
-      interactiveWidgetUrl: SIMULATION_URL,
       importantTerms: [
         {
           termBangla: 'এসিড (অম্ল)',
@@ -183,7 +182,6 @@ $$H_2CO_3(aq) \\rightleftharpoons H^+(aq) + HCO_3^-(aq)$$
 ### তড়িৎ পরিবাহিতা তুলনা
 তীব্র এসিড/ক্ষারক দ্রবণে মুক্ত আয়নের সংখ্যা বিপুল থাকে, ফলে বৈদ্যুতিক বাতি অত্যন্ত উজ্জ্বল শিখায় জ্বলে। পক্ষান্তরে দুর্বল এসিড/ক্ষারকে মুক্ত আয়নের সংখ্যা নগণ্য হওয়ায় বাতি টিমটিম করে মৃদু আলো দেয়।
       `.trim(),
-      interactiveWidgetUrl: SIMULATION_URL,
       importantTerms: [
         {
           termBangla: 'আয়নন মাত্রা',
@@ -427,7 +425,6 @@ $$Ca(HCO_3)_2(aq) \\xrightarrow{\\Delta} CaCO_3(s)\\downarrow + H_2O(l) + CO_2(g
 2. **স্থায়ী খরতা:** ক্যালসিয়াম ও ম্যাগনেসিয়ামের ক্লোরাইড ও সালফেট লবণ ($CaCl_2, MgSO_4$) দ্বারা সৃষ্ট। সাধারণ স্ফুটনে দূর হয় না। **কাপড় কাঁচা সোডা ($Na_2CO_3$) বা পারমুটিট (Zeolite) পদ্ধতিতে দূর করা হয়:**
 $$CaCl_2(aq) + Na_2CO_3(aq) \\longrightarrow CaCO_3(s)\\downarrow + 2NaCl(aq)$$
       `.trim(),
-      interactiveWidgetUrl: SIMULATION_URL,
       importantTerms: [
         {
           termBangla: 'এসিড বৃষ্টি',

@@ -500,7 +500,6 @@ $$E_{n} = E_{1} \\times \\left(\\frac{1}{10}\\right)^{n-1}$$
 - **রোহিণী ও স্বর্ণলতা গুলিয়ে ফেলা।** রোহিণীর মূল মাটিতে; স্বর্ণলতার হস্টোরিয়া আশ্রয়দাতার দেহে।
 - **“লাইকেন একটি উদ্ভিদ।”** ভুল। এটি শৈবাল ও ছত্রাকের সহাবস্থান।
 - **“অ্যান্টিবায়োসিস মানে অ্যান্টিবায়োটিক খাওয়া।”** ভুল। এটি দুই জীবের একটি সম্পর্ক; অ্যান্টিবায়োটিক সেই সম্পর্ক থেকে পাওয়া ওষুধ।`,
-      interactiveWidgetUrl: '/uploads/interactive/ecosystem-food-web-energy-lab.html#tab=interaction',
       importantTerms: [
         { termBangla: 'সহাবস্থান', termEnglish: 'Symbiosis', definition: 'একসাথে বাস করা জীবদের পারস্পরিক সম্পর্ক।' },
         { termBangla: 'মিউচুয়ালিজম', termEnglish: 'Mutualism', definition: 'যে সম্পর্কে দুই জীবই উপকৃত হয়।' },
@@ -582,7 +581,6 @@ $$E_{n} = E_{1} \\times \\left(\\frac{1}{10}\\right)^{n-1}$$
 - **“ক্ষতিকর প্রাণী পুরো শেষ করে দেওয়াই ভালো।”** ভুল। সেগুলোও অন্য প্রাণীর খাদ্য; দরকার নিয়ন্ত্রণ, বিলুপ্তি নয়।
 - **সংখ্যা গুলিয়ে ফেলা।** প্রাণী ১৩ লক্ষ, উদ্ভিদ ৪ লক্ষ।
 - **আইনের সাল উল্টে ফেলা।** পরিবেশ সংরক্ষণ আইন ১৯৯৫; জীববৈচিত্র্য আইন ২০১৭।`,
-      interactiveWidgetUrl: '/uploads/interactive/ecosystem-food-web-energy-lab.html#tab=biodiversity',
       importantTerms: [
         { termBangla: 'জীববৈচিত্র্য', termEnglish: 'Biodiversity', definition: 'পৃথিবীতে জীবের প্রাচুর্য ও ভিন্নতা।' },
         { termBangla: 'প্রজাতিগত বৈচিত্র্য', termEnglish: 'Species Diversity', definition: 'ভিন্ন ভিন্ন প্রজাতির মধ্যকার বৈচিত্র্য।' },

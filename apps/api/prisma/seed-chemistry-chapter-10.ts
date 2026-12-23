@@ -124,7 +124,6 @@ export async function seedChemistryChapter10(prisma: PrismaClient) {
 - **সর্বজনীন নীতি:** *সকল আকরিকই খনিজ, কিন্তু সকল খনিজ আকরিক নয়!*
   - উদাহরণ: বক্সাইট ($Al_2O_3\\cdot 2H_2O$) অ্যালুমিনিয়ামের প্রধান খনিজ ও আকরিক। কিন্তু কাদামাটি ($Al_2O_3\\cdot 2SiO_2\\cdot 2H_2O$) অ্যালুমিনিয়ামের খনিজ হলেও আকরিক নয়, কারণ এতে প্রচুর সিলিকা থাকায় অ্যালুমিনিয়াম নিষ্কাশন অর্থনৈতিকভাবে অলাভজনক।
       `.trim(),
-      interactiveWidgetUrl: INTERACTIVE_URL,
       importantTerms: [
         {
           termBangla: 'শিলা',
@@ -195,7 +194,6 @@ export async function seedChemistryChapter10(prisma: PrismaClient) {
    - অশুদ্ধ ব্লিস্টার কপারকে অ্যানোড (+), বিশুদ্ধ পাতলা পাতকে ক্যাথোড (–) এবং $CuSO_4$ দ্রবণকে তড়িৎ বিশ্লেষ্য বানিয়ে ৯৯.৯% খাঁটি কপার উৎপাদন।
    - **অ্যানোড কাদা (Anode Mud):** কপারে থাকা মূল্যবান কম সক্রিয় ধাতু যেমন সোনা ($Au$), রূপা ($Ag$) ও প্লাটিনাম ($Pt$) অ্যানোডে দ্রবীভূত না হয়ে নিচে কাদার মতো তলানি পড়ে।
       `.trim(),
-      interactiveWidgetUrl: INTERACTIVE_URL,
       importantTerms: [
         {
           termBangla: 'খনিজ মল বা গ্যাং',
@@ -424,7 +422,6 @@ $$Cu(s) + FeSO_4(aq) \\to \\text{কোনো বিক্রিয়া ঘটে
 7. **সোল্ডার (Solder):**
    - *উপাদান:* টিন ($Sn$) ৫০% + সিসা ($Pb$) ৫০% (কম গলনাঙ্ক $\\approx 180^\\circ C$); ইলেকট্রনিক্স সার্কিট ঝালাই করতে ব্যবহৃত।
       `.trim(),
-      interactiveWidgetUrl: INTERACTIVE_URL,
       importantTerms: [
         {
           termBangla: 'সংকর ধাতু',
@@ -491,7 +488,6 @@ $$Cu(s) + FeSO_4(aq) \\to \\text{কোনো বিক্রিয়া ঘটে
 - **Reuse (পুনঃব্যবহার):** বর্জ্য ফেলার আগে বারবার ব্যবহার করা।
 - **Recycle (পুনর্ব্যবহার):** পরিত্যক্ত ধাতব সামগ্রী সংগ্রহ করে নতুন পণ্যে রূপান্তর করা।
       `.trim(),
-      interactiveWidgetUrl: INTERACTIVE_URL,
       importantTerms: [
         {
           termBangla: 'অনবায়নযোগ্য সম্পদ',

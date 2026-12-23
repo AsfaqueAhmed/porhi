@@ -247,7 +247,6 @@ $$NH_3(g) + HCl(g) \\longrightarrow NH_4Cl(s)\\quad (\\text{নিশাদল�
 
 ### ৪. মোমের দহন সমীকরণ
 $$\\text{হাইড্রোকার্বন (মোম)} + O_2(g) \\xrightarrow{\\text{তাপ}} CO_2(g) + H_2O(g) + \\text{তাপ ও আলোকশক্তি}$$`,
-      interactiveWidgetUrl: INTERACTIVE_URL,
       importantTerms: [
         { termBangla: 'হাইড্রোকার্বন', termEnglish: 'Hydrocarbon', definition: 'কার্বন ও হাইড্রোজেন দ্বারা গঠিত জৈব যৌগ (যেমন মোম)।' },
         { termBangla: 'দহন বিক্রিয়া', termEnglish: 'Combustion', definition: 'বাতাসের অক্সিজেনের সাথে তীব্র তাপোৎপাদী বিক্রিয়া।' },

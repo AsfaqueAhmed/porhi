@@ -83,6 +83,13 @@ describe('prepareBiologyQuestions', () => {
   });
 });
 
+// Definitions, history, uses and lists of diseases: nothing to change or look inside, so no lab.
+const TOPICS_WITHOUT_LAB = new Set(
+  ['1_1', '1_2', '6_7', '7_5', '8_4', '9_5', '10_7', '11_1', '11_6', '13_5', '13_6', '14_1', '14_3', '14_4', '14_6'].map(
+    (id) => `top_ssc_biology_ch${id}`,
+  ),
+);
+
 describe.each(CHAPTERS)('biology chapter %i seed', (chapter) => {
   it('writes complete, renderable content', async () => {
     const { topic, lesson, question } = await captureSeed(chapter);
@@ -104,10 +111,12 @@ describe.each(CHAPTERS)('biology chapter %i seed', (chapter) => {
     for (const l of lesson) {
       if (!l.workedExample) problems.push(`${l.id}: no worked example`);
       if (!l.memoryAid) problems.push(`${l.id}: no memory aid`);
+      const wantsLab = !TOPICS_WITHOUT_LAB.has(l.topicId);
       if (!l.interactiveWidgetUrl) {
-        problems.push(`${l.id}: no interactive lab`);
+        if (wantsLab) problems.push(`${l.id}: no interactive lab`);
         continue;
       }
+      if (!wantsLab) problems.push(`${l.id}: lab on a topic that does not need one`);
       const [file, tab] = path.basename(l.interactiveWidgetUrl).split('#tab=');
       const labPath = path.join(LAB_DIR, file);
       if (!fs.existsSync(labPath)) {

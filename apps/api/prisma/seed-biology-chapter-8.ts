@@ -403,7 +403,6 @@ export async function seedBiologyChapter8(prisma: PrismaClient) {
 - **ভুল:** পাথর হলেই ব্যথা হয়। **ঠিক:** ব্যথা শুরু হয় সাধারণত পাথর ইউরেটারে নামলে।
 - **ভুল:** লিথোট্রিপসি একধরনের কাটাছেঁড়া। **ঠিক:** এতে শব্দতরঙ্গে পাথর ভাঙা হয়।
 - **ভুল:** বৃক্ক বিকলের কারণ গুলিয়ে ফেলা। **ঠিক:** ডায়াবেটিস ও রক্তচাপে ধীরে ধীরে, ডায়রিয়া ও রক্তক্ষরণে হঠাৎ।`,
-      interactiveWidgetUrl: '/uploads/interactive/nephron-kidney-dialysis-lab.html#tab=stones',
       importantTerms: [
         {
           termBangla: 'ক্যালসিয়াম অক্সালেট',

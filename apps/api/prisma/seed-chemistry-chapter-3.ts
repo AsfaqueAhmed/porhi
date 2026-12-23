@@ -116,7 +116,6 @@ export async function seedChemistryChapter3(prisma: PrismaClient) {
 - যৌগিক পদার্থের ধর্ম তার উপাদান মৌলসমূহের ধর্ম থেকে সম্পূর্ণ আলাদা।
 - **পানির উদাহরণ:** হাইড্রোজেন ($\\text{H}_2$) নিজে জ্বলে (দাহ্য) এবং অক্সিজেন ($\\text{O}_2$) জ্বলতে সাহায্য করে (দহন সহায়ক); কিন্তু উভয়ের রাসায়নিক সংযোগে উৎপন্ন পানি ($\\text{H}_2\\text{O}$) নিজে জ্বলে না, বরং আগুন নেভাতে সাহায্য করে।
 $$2\\text{H}_2\\text{O(l)} \\xrightarrow{\\text{তড়িৎ বিশ্লেষণ}} 2\\text{H}_2\\text{(g)} + \\text{O}_2\\text{(g)}$$`,
-      interactiveWidgetUrl: INTERACTIVE_WIDGET_URL,
       importantTerms: [
         { termBangla: 'মৌলিক পদার্থ', termEnglish: 'Element', definition: 'একই ধরনের পরমাণু দ্বারা গঠিত পদার্থ যা ভাঙলে নতুন কোনো পদার্থ পাওয়া যায় না।' },
         { termBangla: 'যৌগিক পদার্থ', termEnglish: 'Compound', definition: 'নির্দিষ্ট ভরের অনুপাতে একাধিক ভিন্ন মৌলের রাসায়নিক মিলনে গঠিত নতুন ধর্মের পদার্থ।' },
@@ -157,7 +156,6 @@ $$2\\text{H}_2\\text{O(l)} \\xrightarrow{\\text{তড়িৎ বিশ্লে�
 ### ৩. 2N বনাম N₂ এর পার্থক্য
 - $\\text{2N}$ বলতে দুটি পৃথক, স্বাধীন ও বন্ধনহীন নাইট্রোজেন **পরমাণু** বোঝায়।
 - $\\text{N}_2$ বলতে নাইট্রোজেনের একটি স্থিতিশীল দ্বি-পরমাণুক **অণু** বোঝায় যেখানে দুটি পরমাণু সমযোজী বন্ধনে আবদ্ধ।`,
-      interactiveWidgetUrl: INTERACTIVE_WIDGET_URL,
       importantTerms: [
         { termBangla: 'পরমাণু', termEnglish: 'Atom', definition: 'মৌলিক পদার্থের ক্ষুদ্রতম কণা যা রাসায়নিক বিক্রিয়ায় সরাসরি অংশ নেয়।' },
         { termBangla: 'অণু', termEnglish: 'Molecule', definition: 'পদার্থের ক্ষুদ্রতম কণা যার স্বাধীন ও মুক্ত অস্তিত্ব বজায় থাকে।' },
@@ -202,7 +200,6 @@ $$2\\text{H}_2\\text{O(l)} \\xrightarrow{\\text{তড়িৎ বিশ্লে�
 - অ্যান্টিমনি (Antimony) → **Stibium (Sb)**
 - মার্কারি (Mercury) → **Hydrargyrum (Hg)**
 - টাংস্টেন (Tungsten) → **Wolfram (W)**`,
-      interactiveWidgetUrl: INTERACTIVE_WIDGET_URL,
       importantTerms: [
         { termBangla: 'প্রতীক', termEnglish: 'Symbol', definition: 'মৌলের ইংরেজি বা ল্যাটিন পুরো নামের আন্তর্জাতিক সংক্ষিপ্ত প্রকাশ।' },
         { termBangla: 'সংকেত', termEnglish: 'Formula', definition: 'মৌল বা যৌগের অণুতে উপস্থিত পরমাণুর সংখ্যা ও অনুপাতের সংক্ষিপ্ত রূপ।' },
@@ -285,7 +282,6 @@ $$\\text{আপেক্ষিক পারমাণবিক ভর } (A_r) = \
 $$A_r = \\frac{(m \\times p) + (n \\times q)}{100}$$
 - **ক্লোরিন (Cl):** $^{35}\\text{Cl}$ (৭৫%) ও $^{37}\\text{Cl}$ (২৫%) $\\implies A_r = \\frac{35 \\times 75 + 37 \\times 25}{100} = \\mathbf{35.5}$
 - **কপার (Cu):** $^{63}\\text{Cu}$ (৬৯.১৫%) ও $^{65}\\text{Cu}$ (৩০.৮৫%) $\\implies A_r = \\mathbf{63.5}$`,
-      interactiveWidgetUrl: INTERACTIVE_WIDGET_URL,
       importantTerms: [
         { termBangla: 'পারমাণবিক সংখ্যা', termEnglish: 'Atomic Number (Z)', definition: 'পরমাণুর নিউক্লিয়াসে উপস্থিত প্রোটন সংখ্যা যা মৌলের মৌলিক পরিচয়।' },
         { termBangla: 'ভর সংখ্যা', termEnglish: 'Mass Number (A)', definition: 'নিউক্লিয়াসের প্রোটন ও নিউট্রনের সমষ্টি ($A = Z + N$)।' },
@@ -329,7 +325,6 @@ $$A_r = \\frac{(m \\times p) + (n \\times q)}{100}$$
 - **কৃষিতে:** ফসলে ফসফেট সারের শোষণ মাত্রা ও কার্যকারিতা মূল্যায়নে $^{32}\\text{P}$ ট্রেসার হিসেবে ব্যবহৃত হয়।
 - **খাদ্য সংরক্ষণ:** $^{60}\\text{Co}$ এর গামা রশ্মি দিয়ে ব্যাকটেরিয়া ধ্বংস করে খাদ্য সতেজ রাখা হয়।
 - **কার্বন ডেটিং ($^{14}\\text{C}$):** তেজস্ক্রিয় কার্বন-১৪ ক্ষয়ের মাত্রা মেপে প্রাচীন জীবাশ্ম ও প্রত্নতাত্ত্বিক নমুনার বয়স নির্ধারণ করা হয়।`,
-      interactiveWidgetUrl: INTERACTIVE_WIDGET_URL,
       importantTerms: [
         { termBangla: 'আইসোটোপ', termEnglish: 'Isotope', definition: 'প্রোটন সংখ্যা সমান কিন্তু ভর সংখ্যা ও নিউট্রন সংখ্যা ভিন্ন এমন পরমাণু।' },
         { termBangla: 'কার্বন ডেটিং', termEnglish: 'Carbon Dating', definition: 'তেজস্ক্রিয় $^{14}\\text{C}$ এর ক্ষয়ের মাধ্যমে জীবাশ্মের বয়স পরিমাপ পদ্ধতি।' },

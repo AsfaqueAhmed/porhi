@@ -335,7 +335,6 @@ export async function seedChemistryChapter8(prisma: PrismaClient) {
     {
       titleBangla: 'শুষ্ক কোষ (ড্রাই সেল), লেড সঞ্চয়ী ব্যাটারি ও পরিবেশ সুরক্ষা',
       learningGoal: 'ড্রাই সেলের গঠন ও বিক্রিয়া, লেড-এসিড ব্যাটারির কার্যপদ্ধতি এবং ব্যবহৃত ব্যাটারির পরিবেশ দূষণ ও রিসাইক্লিং নীতি জানা।',
-      interactiveWidgetUrl: widgetUrl,
       explanation: `ড্রাই সেল হলো লেকল্যান্স সেলের একটি আধুনিক, তরলহীন ও সহজে বহনযোগ্য সংস্করণ।
 
 ১. **ড্রাই সেলের গঠন:**

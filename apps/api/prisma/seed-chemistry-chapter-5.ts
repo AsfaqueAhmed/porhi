@@ -123,7 +123,6 @@ export async function seedChemistryChapter5(prisma: PrismaClient) {
 1. **ধাতুসমূহের ক্ষেত্রে:** যোজ্যতা ইলেকট্রন সংখ্যাই সাধারণত তাদের যোজনী (যেমন $\\text{Na}=1, \\text{Mg}=2, \\text{Al}=3$)।
 2. **অধাতুসমূহের ক্ষেত্রে:** যোজনী সাধারণত $8 - (\\text{যোজ্যতা ইলেকট্রন})$। যেমন ক্লোরিনের যোজ্যতা ইলেকট্রন ৭ হলেও যোজনী $8 - 7 = 1$; অক্সিজেনের যোজ্যতা ইলেকট্রন ৬ হলেও যোজনী $8 - 6 = 2$।
       `.trim(),
-      interactiveWidgetUrl: WIDGET_URL,
       importantTerms: [
         { termBangla: 'যোজ্যতা ইলেকট্রন', termEnglish: 'Valence Electron', definition: 'পরমাণুর সর্ববহিঃস্থ প্রধান শক্তিস্তরে বিদ্যমান মোট ইলেকট্রন সংখ্যা।' },
         { termBangla: 'যোজনী / যোজ্যতা', termEnglish: 'Valency', definition: 'অণু গঠনকালে কোনো মৌলের অপর পরমাণুর সাথে যুক্ত হওয়ার ক্ষমতা বা হাত সংখ্যা।' },
@@ -176,7 +175,6 @@ $$\\text{সুপ্ত যোজনী (Latent Valency)} = \\text{সর্ব
 - **দ্বিযোজী ঋণাত্মক মূলক (যোজনী ২):** কার্বনেট ($\\text{CO}_3^{2-}$), সালফেট ($\\text{SO}_4^{2-}$), সালফাইট ($\\text{SO}_3^{2-}$)।
 - **ত্রিযোজী ঋণাত্মক মূলক (যোজনী ৩):** ফসফেট ($\\text{PO}_4^{3-}$)।
       `.trim(),
-      interactiveWidgetUrl: WIDGET_URL,
       importantTerms: [
         { termBangla: 'পরিবর্তনশীল যোজনী', termEnglish: 'Variable Valency', definition: 'একই মৌল ভিন্ন ভিন্ন যৌগে ভিন্ন যোজনী প্রদর্শন করার ক্ষমতা।' },
         { termBangla: 'সুপ্ত যোজনী', termEnglish: 'Latent Valency', definition: 'কোনো নির্দিষ্ট যৌগে মৌলটির সর্বোচ্চ যোজনী ও সক্রিয় যোজনীর ব্যবধান।' },

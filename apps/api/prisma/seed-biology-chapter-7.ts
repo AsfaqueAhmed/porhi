@@ -441,7 +441,6 @@ export async function seedBiologyChapter7(prisma: PrismaClient) {
 - **ভুল:** যক্ষ্মা শুধু ফুসফুসে হয়। **ঠিক:** অন্ত্র, হাড়সহ অন্য অঙ্গেও হয়।
 - **ভুল:** কাশি কমলে যক্ষ্মার ওষুধ বন্ধ করা যায়। **ঠিক:** পুরো কোর্স শেষ করতে হয়।
 - **ভুল:** নিউমোনিয়া কেবল ঠান্ডায় হয়। **ঠিক:** জীবাণুর সংক্রমণে হয়; ঠান্ডা ঝুঁকি বাড়ায়।`,
-      interactiveWidgetUrl: '/uploads/interactive/respiratory-system-alveoli-lab.html#tab=disease',
       importantTerms: [
         {
           termBangla: 'হাঁপানি / অ্যাজমা',

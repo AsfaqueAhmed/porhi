@@ -113,7 +113,6 @@ export async function seedChemistryChapter7(prisma: PrismaClient) {
 - **মোমবাতির জ্বলন (যুগপৎ পরিবর্তন):**
   - মোমের গলন একটি **ভৌত পরিবর্তন** (কঠিন থেকে তরল হয়ে নিচে জমে আবার কঠিন মোম হয়)।
   - মোমের বাষ্পের সাথে বাতাসের অক্সিজেনের দহনে $CO_2$, $H_2O$ ও আলো-তাপ সৃষ্টি হওয়া একটি **রাসায়নিক পরিবর্তন**।`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'ভৌত পরিবর্তন', termEnglish: 'Physical Change', definition: 'পদার্থের অভ্যন্তরীণ আণবিক সংকেত অবিকৃত রেখে কেবল বাহ্যিক ভৌত অবস্থার পরিবর্তন।' },
         { termBangla: 'রাসায়নিক পরিবর্তন', termEnglish: 'Chemical Change', definition: 'পুরাতন বন্ধন ভেঙে সম্পূর্ণ নতুন রাসায়নিক বন্ধন ও ধর্মের পদার্থ সৃষ্টি হওয়া।' },
@@ -240,7 +239,6 @@ export async function seedChemistryChapter7(prisma: PrismaClient) {
 ৫. ধাতব হ্যালাইডে হ্যালোজেন সর্বদা **$-1$**
 ৬. হাইড্রোজেন সাধারণত **$+1$**, তবে ধাতব হাইড্রাইডে ($NaH, CaH_2$) **$-1$**
 ৭. অক্সিজেন সাধারণত **$-2$**; পারঅক্সাইডে ($H_2O_2$) **$-1$**; সুপারঅক্সাইডে ($KO_2$) **$-\\frac{1}{2}$**; এবং $OF_2$-তে **$+2$**!`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'জারণ সংখ্যা', termEnglish: 'Oxidation Number', definition: 'যৌগ গঠনের সময় কোনো মৌলের পরমাণু যতগুলো ইলেকট্রন বর্জন বা গ্রহণ করে তার চিহ্নযুক্ত সংখ্যা।' },
         { termBangla: 'পারঅক্সাইড', termEnglish: 'Peroxide', definition: 'যে যৌগে অক্সিজেন-অক্সিজেন একক বন্ধন থাকে এবং অক্সিজেনের জারণ সংখ্যা -১ হয়।' },
@@ -332,7 +330,6 @@ $$\\Delta H = \\Sigma B_1 - \\Sigma B_2$$
 - **উচ্চ চাপ:** ২০০ atm (যেহেতু ৪ মোল গ্যাস → ২ মোল গ্যাস)
 - **অনুকূল তাপমাত্রা:** $450^\\circ\\text{C}-550^\\circ\\text{C}$
 - **প্রভাবক:** $Fe$ চূর্ণ এবং $Mo$ প্রমোটর`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'লা-শাতেলিয়ার নীতি', termEnglish: 'Le Chatelier’s Principle', definition: 'সাম্যাবস্থায় নিয়ামক পরিবর্তনের ফলাফল সিস্টেম স্বয়ংক্রিয়ভাবে প্রশমিত করার মূল নীতি।' },
         { termBangla: 'গতিশীল সাম্যাবস্থা', termEnglish: 'Dynamic Equilibrium', definition: 'আণবিক পর্যায়ে অবিরাম সম্মুখ ও বিপরীত রূপান্তরের সমান দ্রুতিতে চলমান সাম্যাবস্থা।' },

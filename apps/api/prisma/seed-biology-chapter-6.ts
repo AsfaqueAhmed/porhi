@@ -713,7 +713,6 @@ export async function seedBiologyChapter6(prisma: PrismaClient) {
 - **ভুল:** সব কোলেস্টেরলই ক্ষতিকর। **ঠিক:** কোলেস্টেরল দেহের দরকার; HDL হৃদরোগের ঝুঁকি কমায়, LDL বেশি হলে ঝুঁকি বাড়ে।
 - **ভুল:** অ্যানজিনা ও হার্ট অ্যাটাক একই। **ঠিক:** অ্যানজিনায় রক্তপ্রবাহ কমে, হার্ট অ্যাটাকে বন্ধ হয়ে হৃৎপেশি নষ্ট হয়।
 - **ভুল:** লিউকেমিয়ায় শ্বেত রক্তকোষ বেশি, তাই রোগ প্রতিরোধও বেশি। **ঠিক:** কোষগুলো অস্বাভাবিক ও অকার্যকর, তাই সংক্রমণ বাড়ে।`,
-      interactiveWidgetUrl: '/uploads/interactive/transpiration-blood-circulation-lab.html#tab=care',
       importantTerms: [
         { termBangla: 'LDL', termEnglish: 'Low Density Lipoprotein', definition: 'খারাপ কোলেস্টেরল; রক্তে বেশি থাকলে হৃদরোগের ঝুঁকি বাড়ে।' },
         { termBangla: 'HDL', termEnglish: 'High Density Lipoprotein', definition: 'ভালো কোলেস্টেরল; হৃদরোগের ঝুঁকি কমায়।' },

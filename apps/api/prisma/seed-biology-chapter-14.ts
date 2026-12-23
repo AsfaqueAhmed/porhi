@@ -140,7 +140,6 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
 - **সাল গুলিয়ে ফেলা।** ১৮৬৩ মেন্ডেল, ১৯১৯ এরেকি, ১৯৫৩ ওয়াটসন-ক্রিক।
 - **“জীবনরহস্য উন্মোচন মানে নতুন জাত তৈরি।”** ভুল। এটি DNA-এর তথ্য পড়া; নতুন জাত তৈরি হয় এর পরের ধাপে।
 - **“জীবপ্রযুক্তি মানেই জিন বদলানো।”** ভুল। গাঁজন বা টিস্যু কালচারে জিন বদলানো হয় না।`,
-      interactiveWidgetUrl: '/uploads/interactive/recombinant-dna-tissue-culture-lab.html#tab=timeline',
       importantTerms: [
         { termBangla: 'জীবপ্রযুক্তি', termEnglish: 'Biotechnology', definition: 'জীবকোষ, অণুজীব বা তার অংশ ব্যবহার করে নতুন জীব বা প্রয়োজনীয় দ্রব্য তৈরির প্রযুক্তি।' },
         { termBangla: 'গাঁজন', termEnglish: 'Fermentation', definition: 'অণুজীবের সাহায্যে শর্করা ভেঙে অন্য পদার্থ তৈরির প্রক্রিয়া।' },
@@ -305,7 +304,6 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
 - **“টিস্যু কালচারের গাছ আর কখনো রোগাক্রান্ত হয় না।”** ভুল। চারা রোগ**মুক্ত** হয়, রোগ**প্রতিরোধী** হয় না।
 - **“টিস্যু কালচারে নতুন জাত তৈরি হয়।”** সাধারণত নয়। চারা হয় মাতৃগাছের মতোই; নতুন জিন আনে জিন প্রকৌশল।
 - **সংখ্যা গুলিয়ে ফেলা।** সিম্বিডিয়াম ৪০ হাজার; থাইল্যান্ড ৫০ মিলিয়ন; চন্দ্রমল্লিকা ৮৮ কোটি।`,
-      interactiveWidgetUrl: '/uploads/interactive/recombinant-dna-tissue-culture-lab.html#tab=uses',
       importantTerms: [
         { termBangla: 'মেরিস্টেম', termEnglish: 'Meristem', definition: 'উদ্ভিদের শীর্ষের দ্রুত বিভাজনক্ষম কোষের অঞ্চল।' },
         { termBangla: 'মেরিস্টেম কালচার', termEnglish: 'Meristem Culture', definition: 'মেরিস্টেম থেকে রোগমুক্ত চারা উৎপাদনের পদ্ধতি।' },
@@ -384,7 +382,6 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
 - **“শুধু অন্য প্রজাতির জিন এলেই ট্রান্সজেনিক।”** বই অনুযায়ী অন্য **প্রকরণের** জিন এলেও ট্রান্সজেনিক।
 - **“টিস্যু কালচারের গাছ GMO।”** ভুল। জিন না বদলালে GMO নয়।
 - **“জিন প্রকৌশলে সংকরায়ণ করা হয়।”** ভুল। সংকরায়ণ প্রচলিত প্রজননের পদ্ধতি; জিন প্রকৌশলে নির্দিষ্ট DNA কেটে জোড়া হয়।`,
-      interactiveWidgetUrl: '/uploads/interactive/recombinant-dna-tissue-culture-lab.html#tab=gmo',
       importantTerms: [
         { termBangla: 'জিন প্রকৌশল', termEnglish: 'Genetic Engineering', definition: 'কাঙ্ক্ষিত বৈশিষ্ট্যের জন্য জীবের DNA বদলানো বা স্থানান্তরের কৌশল।' },
         { termBangla: 'রিকম্বিনেন্ট DNA', termEnglish: 'Recombinant DNA', definition: 'ভিন্ন উৎসের DNA কেটে জুড়ে তৈরি নতুন DNA অণু।' },
@@ -542,7 +539,6 @@ export async function seedBiologyChapter14(prisma: PrismaClient) {
 - **“ইন্টারফেরন হেপাটাইটিস বি-এর টিকা।”** ভুল। এটি **ওষুধ**।
 - **গবেষণাধীন জিনিসকে সফল বলা।** লেট ব্লাইট প্রতিরোধী আলু ও Protein C গরু—বইয়ে গবেষণা চলছে বলা হয়েছে।
 - **CysE/CysM ও Protein C উল্টে ফেলা।** Cys = ভেড়ার পশম; Protein C = গরুর দুধ।`,
-      interactiveWidgetUrl: '/uploads/interactive/recombinant-dna-tissue-culture-lab.html#tab=application',
       importantTerms: [
         { termBangla: 'বিটি ফসল', termEnglish: 'Bt Crop', definition: 'Bacillus thuringiensis-এর জিনযুক্ত পোকা প্রতিরোধী ফসল।' },
         { termBangla: 'কোট প্রোটিন', termEnglish: 'Coat Protein', definition: 'ভাইরাসের বাইরের আবরণের প্রোটিন।' },

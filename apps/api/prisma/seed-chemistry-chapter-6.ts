@@ -117,7 +117,6 @@ $$N_A = 6.02 \\times 10^{23} \\text{ বা } 6.023 \\times 10^{23}$$
 ### ৩. মোলের মৌলিক গাণিতিক সূত্র
 কোনো পদার্থের ভর $W$ গ্রাম, মোলার ভর $M$ গ্রাম/মোল এবং মোট কণার সংখ্যা $N$ হলে:
 $$n = \\frac{W}{M} = \\frac{N}{N_A}$$`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'মোল', termEnglish: 'Mole', definition: 'পদার্থের পরিমাণের এসআই (SI) একক। এতে ঠিক $6.02 \\times 10^{23}$ টি নির্দিষ্ট উপাদান কণা থাকে।' },
         { termBangla: 'অ্যাভোগেড্রো সংখ্যা', termEnglish: 'Avogadro\'s Number', definition: '$6.02 \\times 10^{23}$; যেকোনো পদার্থের ১ মোলে উপস্থিত পরমাণু, অণু বা আয়নের ধ্রুব সংখ্যা।' },
@@ -156,7 +155,6 @@ $$n = \\frac{W}{M} = \\frac{N}{N_A}$$`,
 - **সোডিয়াম কার্বনেট ($\\text{Na}_2\\text{CO}_3$):** $(23 \\times 2) + 12 + (16 \\times 3) = 106\\text{ g/mol}$
 - **তুঁতে ($\\text{CuSO}_4 \\cdot 5\\text{H}_2\\text{O}$):** $63.5 + 32 + (16 \\times 4) + 5 \\times 18 = 159.5 + 90 = 249.5\\text{ g/mol}$
 - **অ্যালুমিনিয়াম সালফেট [$\\text{Al}_2(\\text{SO}_4)_3$]:** $(27 \\times 2) + 3 \\times [32 + (16 \\times 4)] = 54 + (3 \\times 96) = 342\\text{ g/mol}$`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'আণবিক ভর', termEnglish: 'Molecular Mass', definition: 'যৌগের অণুতে উপস্থিত প্রতিটি মৌলের পরমাণুর পারমাণবিক ভরের সমষ্টি (এককহীন সংখ্যা)।' },
         { termBangla: 'মোলার ভর', termEnglish: 'Molar Mass', definition: '১ মোল বা $6.02 \\times 10^{23}$ টি অণু বা পরমাণুর ভর, যার একক $g/mol$।' },
@@ -196,7 +194,6 @@ $$\\text{STP-তে যেকোনো গ্যাসের মোলার আ
 ### ৩. মহা-সমন্বিত মোলের সূত্র (Unified Mole Formula)
 $$n = \\frac{W}{M} = \\frac{V}{22.4} = \\frac{N}{N_A}$$
 যেখানে $W$ = ভর (g), $M$ = মোলার ভর (g/mol), $V$ = STP-তে আয়তন (L), এবং $N$ = কণার সংখ্যা।`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'STP (প্রমাণ অবস্থা)', termEnglish: 'Standard Temperature and Pressure', definition: '$0^\\circ\\text{C}$ তাপমাত্রা এবং $1\\text{ atm}$ চাপকে আদর্শ বা প্রমাণ অবস্থা বলা হয়।' },
         { termBangla: 'গ্যাসের মোলার আয়তন', termEnglish: 'Molar Volume of Gas', definition: 'STP-তে ১ মোল যেকোনো গ্যাসীয় পদার্থ যে আয়তন দখল করে ($22.4\\text{ L}$)।' },
@@ -281,7 +278,6 @@ $$\\text{মৌলের শতকরা সংযুতি} = \\frac{\\text{ম
 $$\\text{আণবিক সংকেত} = (\\text{স্থূল সংকেত})_n \\quad \\text{যেখানে, } n = \\frac{\\text{আণবিক ভর}}{\\text{স্থূল সংকেত ভর}}$$
 বাষ্প ঘনত্ব ($D$) দেওয়া থাকলে:
 $$\\text{আণবিক ভর } (M) = 2 \\times \\text{বাষ্প ঘনত্ব } (D)$$`,
-      interactiveWidgetUrl: widgetUrl,
       importantTerms: [
         { termBangla: 'শতকরা সংযুতি', termEnglish: 'Percentage Composition', definition: 'যৌগের ১০০ ভাগে কোনো নির্দিষ্ট উপাদান মৌলের উপস্থিতির শতকরা ভর।' },
         { termBangla: 'স্থূল সংকেত', termEnglish: 'Empirical Formula', definition: 'অণুতে বিদ্যমান উপাদান মৌলগুলোর পরমাণুর সরলতম পূর্ণসংখ্যার অনুপাত।' },

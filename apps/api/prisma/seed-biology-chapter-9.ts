@@ -489,7 +489,6 @@ export async function seedBiologyChapter9(prisma: PrismaClient) {
 - **শিশুর গিঁটে ব্যথাকে গেঁটে বাত লেখা:** কম বয়সীদের ক্ষেত্রে বাতজ্বরের কথা ভাবতে হবে।
 - **গেঁটে বাত পুরোপুরি সারে লেখা:** বয়স্কদের এ রোগ পুরোপুরি সারে না, উপশম হয়।
 - **বরফের সেঁক লেখা:** বইয়ে কুসুম গরম সেঁকের কথা আছে, আর তা আর্থ্রাইটিসের জন্য; অস্টিওপোরোসিস প্রতিরোধের জন্য নয়।`,
-      interactiveWidgetUrl: '/uploads/interactive/skeletal-joint-muscle-lab.html#tab=disease',
       importantTerms: [
         {
           termBangla: 'অস্টিওপোরোসিস',
