@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'package:network/network.dart';
 import 'package:porhi/app/env.dart';
 import 'package:porhi/core/database/app_database.dart';
+import 'package:porhi/core/i18n/app_strings.dart';
+import 'package:porhi/core/i18n/network_error_message.dart';
 import 'package:porhi/core/network/auth_request_interceptor.dart';
 import 'package:porhi/core/network/auth_session_coordinator.dart';
 import 'package:porhi/core/network/offline_sync_api_handler.dart';
@@ -146,6 +148,10 @@ class InitialBinding extends Bindings {
     );
 
     if (_initNetwork) {
+      ErrorResponse.messageFor = (type) => networkErrorMessage(
+            type,
+            AppLanguage.fromCode(preferencesStorage.getLanguage()),
+          );
       NetworkInitializer.initialize(
         interceptors: <Interceptor>[
           AuthRequestInterceptor(

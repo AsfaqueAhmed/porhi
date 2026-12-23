@@ -84,7 +84,7 @@ class BoardArchiveView extends GetView<BoardArchiveController> {
                 _BoardErrorState(
                   message: error,
                   lang: lang,
-                  onRetry: controller.loadQuestions,
+                  onRetry: controller.refreshAll,
                 )
               else if (items.isEmpty)
                 _BoardEmptyState(lang: lang)

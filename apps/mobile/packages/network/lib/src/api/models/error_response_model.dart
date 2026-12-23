@@ -22,6 +22,10 @@ class ErrorResponse extends BaseResponseModel<ApiResponseErrorType> {
     this.code,
   });
 
+  /// Lets the app word these messages in the user's language. Asked every time,
+  /// so a language change takes effect at once.
+  static String Function(ApiResponseErrorType type)? messageFor;
+
   factory ErrorResponse.byErrorType({
     required ApiResponseErrorType errorType,
     int? statusCode,
@@ -43,7 +47,7 @@ class ErrorResponse extends BaseResponseModel<ApiResponseErrorType> {
         break;
     }
     return ErrorResponse(
-      message: message,
+      message: messageFor?.call(errorType) ?? message,
       data: errorType,
       statusCode: statusCode,
       code: code,

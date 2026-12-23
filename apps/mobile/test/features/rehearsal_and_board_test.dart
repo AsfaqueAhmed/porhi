@@ -1059,10 +1059,13 @@ void main() {
       expect(find.text('Server unreachable'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('board_retry_btn')));
       await tester.pumpAndSettle();
+      clearInteractions(boardRepo);
       await tester.tap(find.byKey(const Key('board_retry_btn')));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('board_empty_state')), findsOneWidget);
+      // The subject names come with the filters, which failed as well.
+      verify(() => boardRepo.getFilters()).called(1);
     });
 
     testWidgets('BoardArchiveView renders cleanly at 320dp without overflow', (

@@ -5,6 +5,9 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 class NetworkService {
   late final StreamSubscription<List<ConnectivityResult>> _subscription;
   final StreamController<bool> isConnected = StreamController<bool>();
+
+  /// Last connectivity the platform reported. Only a hint: changes made while
+  /// the app is in the background may never arrive, so do not block on it.
   bool hasInternet = true;
 
   NetworkService() {
@@ -17,9 +20,7 @@ class NetworkService {
   }
 
   Future<void> _updateConnectionStatus(List<ConnectivityResult> results) async {
-    hasInternet = results.contains(ConnectivityResult.mobile) ||
-        results.contains(ConnectivityResult.wifi) ||
-        results.contains(ConnectivityResult.ethernet);
+    hasInternet = results.any((r) => r != ConnectivityResult.none);
     isConnected.add(hasInternet);
   }
 

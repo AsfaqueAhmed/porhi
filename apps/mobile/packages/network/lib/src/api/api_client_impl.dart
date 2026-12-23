@@ -83,20 +83,17 @@ class ApiClientImpl extends ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
-      if (_hasConnection()) {
-        _dio.options.headers = _regularHeader;
+      _dio.options.headers = _regularHeader;
 
-        Response response = await _dio.get(
-          path,
-          queryParameters: queryParameters,
-          options: options,
-          data: data,
-          onReceiveProgress: onReceiveProgress,
-          cancelToken: cancelToken,
-        );
-        return response.data;
-      }
-      return _noConnectionError();
+      Response response = await _dio.get(
+        path,
+        queryParameters: queryParameters,
+        options: options,
+        data: data,
+        onReceiveProgress: onReceiveProgress,
+        cancelToken: cancelToken,
+      );
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
@@ -115,38 +112,35 @@ class ApiClientImpl extends ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
-      if (_hasConnection()) {
-        if (headers != null) {
-          _dio.options.headers = {
-            ...(_dio.options.headers),
-            ...headers,
-          };
-        }
-        if (requestType == RequestType.raw) {
-          _dio.options.headers = _regularHeader;
-        } else if (requestType == RequestType.text) {
-          _dio.options.headers = _textHeader;
-        } else {
-          _dio.options.headers = _multipartFileHeader;
-        }
-
-        Response response = await _dio.post(
-          path,
-          data: requestType == RequestType.text
-              ? jsonEncode(data)
-              : requestType == RequestType.raw
-                  ? data
-                  : FormData.fromMap(data as Map<String, dynamic>),
-          queryParameters: queryParameters,
-          options: options,
-          onReceiveProgress: onReceiveProgress,
-          onSendProgress: onSendProgress,
-          cancelToken: cancelToken,
-        );
-
-        return response.data;
+      if (headers != null) {
+        _dio.options.headers = {
+          ...(_dio.options.headers),
+          ...headers,
+        };
       }
-      return _noConnectionError();
+      if (requestType == RequestType.raw) {
+        _dio.options.headers = _regularHeader;
+      } else if (requestType == RequestType.text) {
+        _dio.options.headers = _textHeader;
+      } else {
+        _dio.options.headers = _multipartFileHeader;
+      }
+
+      Response response = await _dio.post(
+        path,
+        data: requestType == RequestType.text
+            ? jsonEncode(data)
+            : requestType == RequestType.raw
+                ? data
+                : FormData.fromMap(data as Map<String, dynamic>),
+        queryParameters: queryParameters,
+        options: options,
+        onReceiveProgress: onReceiveProgress,
+        onSendProgress: onSendProgress,
+        cancelToken: cancelToken,
+      );
+
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
@@ -165,37 +159,34 @@ class ApiClientImpl extends ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
-      if (_hasConnection()) {
-        if (headers != null) {
-          _dio.options.headers = {
-            ...(_dio.options.headers),
-            ...headers,
-          };
-        }
-        if (requestType == RequestType.raw) {
-          _dio.options.headers = _regularHeader;
-        } else if (requestType == RequestType.text) {
-          _dio.options.headers = _textHeader;
-        } else {
-          _dio.options.headers = _multipartFileHeader;
-        }
-
-        Response response = await _dio.put(
-          path,
-          data: requestType == RequestType.text
-              ? jsonEncode(data)
-              : requestType == RequestType.raw
-                  ? data
-                  : FormData.fromMap(data as Map<String, dynamic>),
-          queryParameters: queryParameters,
-          options: options,
-          onReceiveProgress: onReceiveProgress,
-          onSendProgress: onSendProgress,
-          cancelToken: cancelToken,
-        );
-        return response.data;
+      if (headers != null) {
+        _dio.options.headers = {
+          ...(_dio.options.headers),
+          ...headers,
+        };
       }
-      return _noConnectionError();
+      if (requestType == RequestType.raw) {
+        _dio.options.headers = _regularHeader;
+      } else if (requestType == RequestType.text) {
+        _dio.options.headers = _textHeader;
+      } else {
+        _dio.options.headers = _multipartFileHeader;
+      }
+
+      Response response = await _dio.put(
+        path,
+        data: requestType == RequestType.text
+            ? jsonEncode(data)
+            : requestType == RequestType.raw
+                ? data
+                : FormData.fromMap(data as Map<String, dynamic>),
+        queryParameters: queryParameters,
+        options: options,
+        onReceiveProgress: onReceiveProgress,
+        onSendProgress: onSendProgress,
+        cancelToken: cancelToken,
+      );
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
@@ -214,37 +205,34 @@ class ApiClientImpl extends ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
-      if (_hasConnection()) {
-        if (headers != null) {
-          _dio.options.headers = {
-            ...(_dio.options.headers),
-            ...headers,
-          };
-        }
-        if (requestType == RequestType.raw) {
-          _dio.options.headers = _regularHeader;
-        } else if (requestType == RequestType.text) {
-          _dio.options.headers = _textHeader;
-        } else {
-          _dio.options.headers = _multipartFileHeader;
-        }
-
-        Response response = await _dio.patch(
-          path,
-          data: requestType == RequestType.text
-              ? jsonEncode(data)
-              : requestType == RequestType.raw
-                  ? data
-                  : FormData.fromMap(data as Map<String, dynamic>),
-          queryParameters: queryParameters,
-          options: options,
-          onReceiveProgress: onReceiveProgress,
-          onSendProgress: onSendProgress,
-          cancelToken: cancelToken,
-        );
-        return response.data;
+      if (headers != null) {
+        _dio.options.headers = {
+          ...(_dio.options.headers),
+          ...headers,
+        };
       }
-      return _noConnectionError();
+      if (requestType == RequestType.raw) {
+        _dio.options.headers = _regularHeader;
+      } else if (requestType == RequestType.text) {
+        _dio.options.headers = _textHeader;
+      } else {
+        _dio.options.headers = _multipartFileHeader;
+      }
+
+      Response response = await _dio.patch(
+        path,
+        data: requestType == RequestType.text
+            ? jsonEncode(data)
+            : requestType == RequestType.raw
+                ? data
+                : FormData.fromMap(data as Map<String, dynamic>),
+        queryParameters: queryParameters,
+        options: options,
+        onReceiveProgress: onReceiveProgress,
+        onSendProgress: onSendProgress,
+        cancelToken: cancelToken,
+      );
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
@@ -259,19 +247,16 @@ class ApiClientImpl extends ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
-      if (_hasConnection()) {
-        _dio.options.headers = _regularHeader;
+      _dio.options.headers = _regularHeader;
 
-        Response response = await _dio.delete(
-          path,
-          queryParameters: queryParameters,
-          data: data,
-          options: options,
-          cancelToken: cancelToken,
-        );
-        return response.data;
-      }
-      return _noConnectionError();
+      Response response = await _dio.delete(
+        path,
+        queryParameters: queryParameters,
+        data: data,
+        options: options,
+        cancelToken: cancelToken,
+      );
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
@@ -289,23 +274,20 @@ class ApiClientImpl extends ApiClient {
     CancelToken? cancelToken,
   }) async {
     try {
-      if (_hasConnection()) {
-        _dio.options.headers = _multipartFileHeader;
+      _dio.options.headers = _multipartFileHeader;
 
-        Response response = await _dio.post(
-          path,
-          data: FormData.fromMap({
-            fileKey: await MultipartFile.fromFile(file.path),
-          }),
-          queryParameters: queryParameters,
-          options: options,
-          onReceiveProgress: onReceiveProgress,
-          onSendProgress: onSendProgress,
-          cancelToken: cancelToken,
-        );
-        return response.data;
-      }
-      return _noConnectionError();
+      Response response = await _dio.post(
+        path,
+        data: FormData.fromMap({
+          fileKey: await MultipartFile.fromFile(file.path),
+        }),
+        queryParameters: queryParameters,
+        options: options,
+        onReceiveProgress: onReceiveProgress,
+        onSendProgress: onSendProgress,
+        cancelToken: cancelToken,
+      );
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
@@ -318,13 +300,14 @@ class ApiClientImpl extends ApiClient {
     logError("=====End====");
   }
 
-  /// Every failure path (offline, or an unexpected local exception) returns
-  /// a typed [ErrorResponse] instead of a bare `null`, so callers going
+  /// Requests are never held back by the last reported connectivity: iOS does
+  /// not deliver changes that happen in the background, so it can say "offline"
+  /// long after the network is back. A dead connection fails by itself and
+  /// [ErrorInterceptor] turns it into [ApiResponseErrorType.noInternet].
+  ///
+  /// Every other failure path (an unexpected local exception) returns a typed [ErrorResponse] instead of a bare `null`, so callers going
   /// straight through [ApiClient] (not [BaseRepository]) can't confuse a
   /// genuinely empty/null successful response with a failure.
-  ErrorResponse _noConnectionError() =>
-      ErrorResponse.byErrorType(errorType: ApiResponseErrorType.noInternet);
-
   ErrorResponse _unexpectedError(Object error, StackTrace stack) {
     _printError(error, stack);
     return ErrorResponse.byErrorType(errorType: ApiResponseErrorType.response);
@@ -360,10 +343,6 @@ class ApiClientImpl extends ApiClient {
     );
   }
 
-  bool _hasConnection() {
-    return (NetworkInitializer.instance.networkService.hasInternet);
-  }
-
   bool _validateCCertificate(
       X509Certificate? certificate, String host, int port) {
     return true;
@@ -380,61 +359,55 @@ class ApiClientImpl extends ApiClient {
       Map<String, String>? headers,
       CancelToken? cancelToken}) async {
     try {
-      if (_hasConnection()) {
-        if (headers != null) {
-          _dio.options.headers = {
-            ...(_dio.options.headers),
-            ...headers,
-          };
-        }
-
-        Response response = await _dio.post(path,
-            data: data,
-            queryParameters: queryParameters,
-            onReceiveProgress: onReceiveProgress,
-            onSendProgress: onSendProgress,
-            cancelToken: cancelToken,
-            options: Options(
-              responseType: ResponseType.stream,
-              headers: _dio.options.headers,
-              // SSE streams stay open for minutes; disable receive timeout so
-              // Dio doesn't close the connection between sparse chunks.
-              receiveTimeout: Duration.zero,
-            ));
-
-        StreamTransformer<Uint8List, List<int>> unit8Transformer =
-            StreamTransformer.fromHandlers(
-          handleData: (data, sink) {
-            try {
-              sink.add(List<int>.from(data));
-            } catch (e) {
-              logError("sink error: ${e.toString()}");
-            }
-          },
-        );
-
-        if (response.data is ErrorResponse) return null;
-
-        return response.data.stream
-            .transform(unit8Transformer)
-            .transform(const Utf8Decoder())
-            .transform(const LineSplitter());
+      if (headers != null) {
+        _dio.options.headers = {
+          ...(_dio.options.headers),
+          ...headers,
+        };
       }
+
+      Response response = await _dio.post(path,
+          data: data,
+          queryParameters: queryParameters,
+          onReceiveProgress: onReceiveProgress,
+          onSendProgress: onSendProgress,
+          cancelToken: cancelToken,
+          options: Options(
+            responseType: ResponseType.stream,
+            headers: _dio.options.headers,
+            // SSE streams stay open for minutes; disable receive timeout so
+            // Dio doesn't close the connection between sparse chunks.
+            receiveTimeout: Duration.zero,
+          ));
+
+      StreamTransformer<Uint8List, List<int>> unit8Transformer =
+          StreamTransformer.fromHandlers(
+        handleData: (data, sink) {
+          try {
+            sink.add(List<int>.from(data));
+          } catch (e) {
+            logError("sink error: ${e.toString()}");
+          }
+        },
+      );
+
+      if (response.data is ErrorResponse) return null;
+
+      return response.data.stream
+          .transform(unit8Transformer)
+          .transform(const Utf8Decoder())
+          .transform(const LineSplitter());
     } catch (error, stack) {
       _printError(error, stack);
       return null;
     }
-    return null;
   }
 
   @override
   Future<dynamic> fetch({required RequestOptions requestOptions}) async {
     try {
-      if (_hasConnection()) {
-        Response response = await _dio.fetch(requestOptions);
-        return response.data;
-      }
-      return _noConnectionError();
+      Response response = await _dio.fetch(requestOptions);
+      return response.data;
     } catch (error, stack) {
       return _unexpectedError(error, stack);
     }
