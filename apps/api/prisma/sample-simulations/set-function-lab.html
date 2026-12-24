@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সেট ও ফাংশন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সেট ও ফাংশন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="build">সেট গঠন</button>
+  <button role="tab" data-lab-tab="venn">ভেনচিত্র</button>
+  <button role="tab" data-lab-tab="power">শক্তি সেট</button>
+  <button role="tab" data-lab-tab="product">কার্তেসীয় গুণজ</button>
+  <button role="tab" data-lab-tab="function">অন্বয় ও ফাংশন</button>
+  <button role="tab" data-lab-tab="graph">লেখচিত্র</button>
+</div>
+
+<section class="panel" id="p-build">
+<p class="lbl">1 থেকে 20 পর্যন্ত স্বাভাবিক সংখ্যা থেকে একটি শর্ত বেছে নাও। শর্ত মানা সংখ্যাগুলো রঙিন হবে।</p>
+<div class="row card" id="sPick"></div>
+<div class="card"><div class="grid" id="sGrid"></div></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-venn">
+<p class="lbl">U = {1, 2, …, 10}। কোনো সংখ্যায় চাপ দিলে সেটি পালা করে: বাইরে → A → A ও B → B। তারপর একটি প্রক্রিয়া বেছে নাও।</p>
+<div class="card"><div class="grid" id="vNums"></div></div>
+<div class="row card" id="vOps"></div>
+<div class="card"><svg id="vSvg" viewBox="0 0 360 220" role="img" aria-label="A ও B সেটের ভেনচিত্র"></svg></div>
+<p class="note" id="vOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-power">
+<p class="lbl">A সেটের উপাদান বেছে নাও। সব উপসেট নিজে থেকে তৈরি হবে।</p>
+<div class="card"><div class="grid" id="pEl"></div></div>
+<div class="card" id="pOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-product">
+<p class="lbl">A ও B এর উপাদান বেছে নাও। প্রতিটি ঘর একটি ক্রমজোড়।</p>
+<div class="card"><p class="lbl">A সেট</p><div class="grid" id="cA"></div><p class="lbl">B সেট</p><div class="grid" id="cB"></div></div>
+<div class="card scroll" id="cOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-function">
+<p class="lbl">ছকের ঘরে চাপ দিয়ে ক্রমজোড় যোগ বা বাদ দাও। অন্বয়টি কখন ফাংশন হয়, দেখো।</p>
+<div class="card" id="rGrid"></div>
+<div class="card"><svg id="rSvg" viewBox="0 0 360 160" role="img" aria-label="অন্বয়ের তীরচিত্র"></svg></div>
+<p class="note" id="rOut" role="status"></p>
+<div class="card">
+<p class="lbl">ফাংশন যন্ত্র: নিয়ম ও x বেছে নাও।</p>
+<div class="row" id="mPick"></div>
+<label class="lbl">x = <b id="mXv"></b><input type="range" id="mX" min="-5" max="5" value="2"></label>
+<p class="num" id="mOut" role="status"></p>
+</div>
+</section>
+
+<section class="panel" id="p-graph">
+<p class="lbl">ফাংশন বেছে নাও, তারপর x সরিয়ে বিন্দুটি কোথায় বসে দেখো।</p>
+<div class="row card" id="gPick"></div>
+<div class="card"><label class="lbl">x = <b id="gXv"></b><input type="range" id="gX" min="-3" max="3" value="1"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 360" role="img" aria-label="ছক কাগজে ফাংশনের লেখচিত্র"></svg></div>
+<div class="card scroll" id="gTable"></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const set = a => a.length ? '{' + a.join(', ') + '}' : '∅';
+const num = v => String(v).replace('-', '−');
+function toggles(box, items, on, change) {
+  items.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'cell'; b.textContent = item;
+    b.setAttribute('aria-pressed', on.has(item));
+    b.onclick = () => { on.has(item) ? on.delete(item) : on.add(item); b.setAttribute('aria-pressed', on.has(item)); change(); };
+    E(box).appendChild(b);
+  });
+  change();
+}
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+/* ---------- Set builder ---------- */
+const isPrime = n => n > 1 && range(2, n - 1).every(d => n % d);
+const RULES = [
+  ['জোড়', 'x জোড় সংখ্যা', n => n % 2 === 0],
+  ['বিজোড়', 'x বিজোড় সংখ্যা', n => n % 2 === 1],
+  ['মৌলিক', 'x মৌলিক সংখ্যা', isPrime],
+  ['3 এর গুণিতক', 'x, 3 এর গুণিতক', n => n % 3 === 0],
+  ['18 এর গুণনীয়ক', 'x, 18 এর গুণনীয়ক', n => 18 % n === 0],
+  ['x² < 50', 'x² < 50', n => n * n < 50],
+  ['20 < x', 'x > 20', n => n > 20]
+];
+chips('sPick', RULES.map(x => x[0]), i => {
+  const [, text, test] = RULES[i], got = range(1, 20).filter(test);
+  E('sGrid').innerHTML = range(1, 20).map(n => '<span class="cell" style="display:grid;place-items:center;cursor:default" aria-pressed="' + test(n) + '">' + n + '</span>').join('');
+  E('sOut').textContent = 'সেট গঠন পদ্ধতি: {x ∈ N : x ≤ 20 এবং ' + text + '}। তালিকা পদ্ধতি: ' + set(got) + '। উপাদান সংখ্যা ' + got.length + (got.length ? '।' : ', তাই এটি ফাঁকা সেট।');
+}, 0);
+
+/* ---------- Venn diagram ---------- */
+const where = { 1: 0, 2: 1, 3: 2, 4: 1, 5: 0, 6: 2, 7: 3, 8: 0, 9: 3, 10: 0 };
+const TAG = ['বাইরে', 'A', 'A, B', 'B'];
+// Which of the regions (outside, only A, both, only B) each operation keeps.
+const VOPS = [['A ∪ B', [1, 2, 3]], ['A ∩ B', [2]], ['A ∖ B', [1]], ['B ∖ A', [3]], ["A′", [0, 3]], ["(A ∪ B)′", [0]]];
+let vop = 0;
+function venn() {
+  const [name, keep] = VOPS[vop], all = range(1, 10), fill = k => keep.includes(k) ? '#7dd3c0' : '#fff';
+  const inRegion = k => all.filter(n => where[n] === k);
+  const put = (list, x) => list.map((n, i) => '<text x="' + (x + (i % 2) * 24 - (list.length > 1 ? 12 : 0)) + '" y="' + (92 + Math.floor(i / 2) * 20) + '" text-anchor="middle">' + n + '</text>').join('');
+  E('vSvg').innerHTML = '<defs><clipPath id="ca"><circle cx="135" cy="110" r="90"/></clipPath></defs>' +
+    '<rect x="6" y="6" width="348" height="208" rx="10" fill="' + fill(0) + '" stroke="#24433e"/>' +
+    '<circle cx="135" cy="110" r="90" fill="' + fill(1) + '"/><circle cx="225" cy="110" r="90" fill="' + fill(3) + '"/>' +
+    '<circle cx="225" cy="110" r="90" fill="' + fill(2) + '" clip-path="url(#ca)"/>' +
+    '<circle cx="135" cy="110" r="90" fill="none" stroke="#24433e"/><circle cx="225" cy="110" r="90" fill="none" stroke="#24433e"/>' +
+    '<text x="68" y="40">A</text><text x="286" y="40">B</text><text x="336" y="26">U</text>' +
+    put(inRegion(1), 92) + put(inRegion(2), 180) + put(inRegion(3), 268) +
+    inRegion(0).map((n, i) => '<text x="24" y="' + (26 + i * 19) + '" text-anchor="middle">' + n + '</text>').join('');
+  const A = all.filter(n => where[n] === 1 || where[n] === 2), B = all.filter(n => where[n] === 2 || where[n] === 3);
+  E('vOut').textContent = 'A = ' + set(A) + ', B = ' + set(B) + '। ' + name + ' = ' + set(all.filter(n => keep.includes(where[n])));
+  E('vNums').querySelectorAll('button').forEach((b, i) => { b.innerHTML = (i + 1) + '<small>' + TAG[where[i + 1]] + '</small>'; });
+}
+range(1, 10).forEach(n => {
+  const b = document.createElement('button');
+  b.className = 'cell';
+  b.onclick = () => { where[n] = (where[n] + 1) % 4; venn(); };
+  E('vNums').appendChild(b);
+});
+chips('vOps', VOPS.map(x => x[0]), i => { vop = i; venn(); }, 0);
+
+/* ---------- Power set ---------- */
+const pOn = new Set(['a', 'b', 'c']);
+toggles('pEl', ['a', 'b', 'c', 'd'], pOn, () => {
+  const el = ['a', 'b', 'c', 'd'].filter(x => pOn.has(x));
+  const subs = range(0, (1 << el.length) - 1).map(m => el.filter((_, i) => m >> i & 1)).sort((x, y) => x.length - y.length);
+  E('pOut').innerHTML = '<p>A = ' + set(el) + '</p><p class="note">P(A) = {' + subs.map(set).join(', ') + '}</p>' +
+    '<p class="step">উপাদান সংখ্যা n = <b>' + el.length + '</b></p><p class="step">উপসেট 2<sup>' + el.length + '</sup> = <b>' + subs.length + '</b>টি, প্রকৃত উপসেট <b>' + (subs.length - 1) + '</b>টি</p>';
+});
+
+/* ---------- Cartesian product ---------- */
+const aOn = new Set([1, 2]), bOn = new Set(['x', 'y', 'z']);
+function product() {
+  const A = [1, 2, 3, 4].filter(v => aOn.has(v)), B = ['x', 'y', 'z', 'w'].filter(v => bOn.has(v));
+  if (!A.length || !B.length) { E('cOut').innerHTML = '<p>একটি সেট ফাঁকা, তাই A × B = ∅।</p>'; return; }
+  E('cOut').innerHTML = '<table><tr><th>A \\ B</th>' + B.map(y => '<th>' + y + '</th>').join('') + '</tr>' +
+    A.map(x => '<tr><th>' + x + '</th>' + B.map(y => '<td>(' + x + ', ' + y + ')</td>').join('') + '</tr>').join('') + '</table>' +
+    '<p class="note">ক্রমজোড় ' + A.length + ' × ' + B.length + ' = ' + A.length * B.length + 'টি</p>';
+}
+let ready = false;
+toggles('cA', [1, 2, 3, 4], aOn, () => ready && product());
+toggles('cB', ['x', 'y', 'z', 'w'], bOn, () => ready && product());
+ready = true;
+product();
+
+/* ---------- Relation and function ---------- */
+const XS = [1, 2, 3], YS = [4, 5, 6], R = new Set(['1,4', '2,5', '3,5']);
+function relation() {
+  const pairs = [...R].sort().map(s => s.split(',').map(Number));
+  const dom = XS.filter(x => pairs.some(p => p[0] === x)), ran = YS.filter(y => pairs.some(p => p[1] === y));
+  const twice = XS.find(x => pairs.filter(p => p[0] === x).length > 1);
+  const Y = i => 35 + i * 45;
+  E('rSvg').innerHTML = '<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0f766e"/></marker></defs>' +
+    '<ellipse cx="90" cy="80" rx="42" ry="72" fill="none" stroke="#24433e"/><ellipse cx="270" cy="80" rx="42" ry="72" fill="none" stroke="#24433e"/>' +
+    pairs.map(([x, y]) => '<path d="M102 ' + Y(x - 1) + 'L256 ' + Y(y - 4) + '" stroke="#0f766e" stroke-width="2" marker-end="url(#ah)"/>').join('') +
+    XS.map((x, i) => '<text x="90" y="' + (Y(i) + 4) + '" text-anchor="middle">' + x + '</text><text x="270" y="' + (Y(i) + 4) + '" text-anchor="middle">' + YS[i] + '</text>').join('');
+  E('rOut').textContent = !pairs.length ? 'কোনো ক্রমজোড় নেই। অন্বয় গঠন করতে অন্তত একটি জোড়া লাগে।' :
+    'R = {' + pairs.map(p => '(' + p[0] + ', ' + p[1] + ')').join(', ') + '}। ডোম R = ' + set(dom) + ', রেঞ্জ R = ' + set(ran) + '। ' +
+    (twice ? twice + ' এর জন্য একাধিক মান আছে, তাই R ফাংশন নয়।' : 'প্রতিটি প্রথম পদের একটিই মান, তাই R ফাংশন।');
+}
+E('rGrid').innerHTML = '<div class="grid" style="grid-template-columns:repeat(3,1fr)"></div>';
+XS.forEach(x => YS.forEach(y => {
+  const key = x + ',' + y, b = document.createElement('button');
+  b.className = 'cell'; b.textContent = '(' + x + ', ' + y + ')';
+  b.setAttribute('aria-pressed', R.has(key));
+  b.onclick = () => { R.has(key) ? R.delete(key) : R.add(key); b.setAttribute('aria-pressed', R.has(key)); relation(); };
+  E('rGrid').firstChild.appendChild(b);
+}));
+relation();
+
+const MACHINES = [['f(x) = 2x + 1', x => 2 * x + 1], ['f(x) = x² − 3', x => x * x - 3], ['f(x) = (x + 3) / (x − 2)', x => x === 2 ? null : (x + 3) / (x - 2)]];
+let machine = 0;
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+function run() {
+  const x = +E('mX').value, v = MACHINES[machine][1](x);
+  E('mXv').textContent = num(x);
+  let out;
+  if (v === null) out = 'x = 2 হলে হর 0, তাই ফাংশনটি সংজ্ঞায়িত নয়।';
+  else if (Number.isInteger(v)) out = 'f(' + num(x) + ') = ' + num(v);
+  else { const n = x + 3, d = x - 2, g = gcd(n, d), s = d < 0 ? -1 : 1; out = 'f(' + num(x) + ') = ' + num(s * n / g) + '/' + s * d / g; }
+  E('mOut').textContent = out;
+}
+E('mX').oninput = run;
+chips('mPick', MACHINES.map(m => m[0]), i => { machine = i; run(); }, 0);
+
+/* ---------- Graph ---------- */
+const GRAPHS = [['y = 2x', x => 2 * x], ['y = x + 2', x => x + 2], ['y = 3 − x', x => 3 - x], ['y = x² − 3', x => x * x - 3]];
+let graph = 0;
+function plot() {
+  const [name, f] = GRAPHS[graph], x = +E('gX').value;
+  const P = v => 180 + v * 24, Q = v => 180 - v * 24;
+  let s = '';
+  range(-7, 7).forEach(v => { s += '<path d="M' + P(v) + ' 12V348M12 ' + Q(v) + 'H348" stroke="#d5e3e0"/>'; });
+  s += '<path d="M8 180H352M180 8V352" stroke="#24433e" stroke-width="1.6"/><text x="346" y="172">X</text><text x="6" y="172">X′</text><text x="186" y="18">Y</text><text x="186" y="354">Y′</text><text x="168" y="194">O</text>';
+  range(-6, 6).filter(v => v).forEach(v => { if (v % 2 === 0) s += '<text x="' + P(v) + '" y="194" text-anchor="middle">' + num(v) + '</text><text x="174" y="' + (Q(v) + 4) + '" text-anchor="end">' + num(v) + '</text>'; });
+  s += '<path d="M' + range(-30, 30).map(i => P(i / 10) + ' ' + Q(f(i / 10))).join('L') + '" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
+  range(-3, 3).forEach(v => { s += '<circle cx="' + P(v) + '" cy="' + Q(f(v)) + '" r="3.5" fill="#0f766e"/>'; });
+  s += '<circle cx="' + P(x) + '" cy="' + Q(f(x)) + '" r="7" fill="#d9772b"/>';
+  E('gSvg').innerHTML = s;
+  E('gXv').textContent = num(x);
+  E('gTable').innerHTML = '<table><tr><th>x</th>' + range(-3, 3).map(v => '<td>' + num(v) + '</td>').join('') + '</tr><tr><th>y</th>' + range(-3, 3).map(v => '<td>' + num(f(v)) + '</td>').join('') + '</tr></table>';
+  E('gOut').textContent = name + ' (−3 ≤ x ≤ 3): বিন্দু (' + num(x) + ', ' + num(f(x)) + '), ভুজ ' + num(x) + ', কোটি ' + num(f(x)) + '।';
+}
+E('gX').oninput = plot;
+chips('gPick', GRAPHS.map(g => g[0]), i => { graph = i; plot(); }, 0);
+fromHash();
+</script>
+</body></html>

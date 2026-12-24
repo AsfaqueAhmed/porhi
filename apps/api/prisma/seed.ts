@@ -30,6 +30,23 @@ import { seedBiologyChapter11 } from './seed-biology-chapter-11';
 import { seedBiologyChapter12 } from './seed-biology-chapter-12';
 import { seedBiologyChapter13 } from './seed-biology-chapter-13';
 import { seedBiologyChapter14 } from './seed-biology-chapter-14';
+import { seedMathChapter1 } from './seed-math-chapter-1';
+import { seedMathChapter2 } from './seed-math-chapter-2';
+import { seedMathChapter3 } from './seed-math-chapter-3';
+import { seedMathChapter4 } from './seed-math-chapter-4';
+import { seedMathChapter5 } from './seed-math-chapter-5';
+import { seedMathChapter6 } from './seed-math-chapter-6';
+import { seedMathChapter7 } from './seed-math-chapter-7';
+import { seedMathChapter8 } from './seed-math-chapter-8';
+import { seedMathChapter9 } from './seed-math-chapter-9';
+import { seedMathChapter10 } from './seed-math-chapter-10';
+import { seedMathChapter11 } from './seed-math-chapter-11';
+import { seedMathChapter12 } from './seed-math-chapter-12';
+import { seedMathChapter13 } from './seed-math-chapter-13';
+import { seedMathChapter14 } from './seed-math-chapter-14';
+import { seedMathChapter15 } from './seed-math-chapter-15';
+import { seedMathChapter16 } from './seed-math-chapter-16';
+import { seedMathChapter17 } from './seed-math-chapter-17';
 import { seedChemistryChapter1 } from './seed-chemistry-chapter-1';
 import { seedChemistryChapter2 } from './seed-chemistry-chapter-2';
 import { seedChemistryChapter3 } from './seed-chemistry-chapter-3';
@@ -509,6 +526,25 @@ export async function seed(prisma: PrismaClient) {
   await seedBiologyChapter12(prisma);
   await seedBiologyChapter13(prisma);
   await seedBiologyChapter14(prisma);
+
+  // SSC General Math
+  await seedMathChapter1(prisma);
+  await seedMathChapter2(prisma);
+  await seedMathChapter3(prisma);
+  await seedMathChapter4(prisma);
+  await seedMathChapter5(prisma);
+  await seedMathChapter6(prisma);
+  await seedMathChapter7(prisma);
+  await seedMathChapter8(prisma);
+  await seedMathChapter9(prisma);
+  await seedMathChapter10(prisma);
+  await seedMathChapter11(prisma);
+  await seedMathChapter12(prisma);
+  await seedMathChapter13(prisma);
+  await seedMathChapter14(prisma);
+  await seedMathChapter15(prisma);
+  await seedMathChapter16(prisma);
+  await seedMathChapter17(prisma);
 
   // 20. Seed SSC Chemistry Chapters 1 to 12 full curriculum and question bank
   await seedChemistryChapter1(prisma);

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ক্ষেত্রফল উপপাদ্য ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ক্ষেত্রফল উপপাদ্য ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="triangle">ত্রিভুজ</button>
+  <button role="tab" data-lab-tab="parallelogram">সামান্তরিক</button>
+  <button role="tab" data-lab-tab="pythagoras">পিথাগোরাস</button>
+  <button role="tab" data-lab-tab="construction">সম্পাদ্য</button>
+</div>
+
+<section class="panel" id="p-triangle">
+<p class="lbl">শীর্ষ A কে ভূমির সমান্তরাল রেখা ধরে সরাও। ক্ষেত্রফল বদলায় কি না দেখো। সব মাপ সে.মি. এ।</p>
+<div class="card"><label class="lbl">ভূমি BC = <b id="tBv"></b><input type="range" id="tB" min="4" max="12" value="8"></label>
+<label class="lbl">উচ্চতা h = <b id="tHv"></b><input type="range" id="tH" min="2" max="8" value="5"></label>
+<label class="lbl">A এর অবস্থান (B থেকে ডানে) = <b id="tPv"></b><input type="range" id="tP" min="-4" max="16" value="2"></label></div>
+<div class="card"><svg id="tSvg" viewBox="0 0 360 200" role="img" aria-label="সমান্তরাল রেখার মধ্যে ত্রিভুজ"></svg></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-parallelogram">
+<p class="lbl">ওপরের বাহুটি সরিয়ে সামান্তরিককে হেলাও। আয়তটি (ভাঙা রেখা) একই ভূমি ও উচ্চতার।</p>
+<div class="card"><label class="lbl">ভূমি = <b id="gBv"></b><input type="range" id="gB" min="4" max="10" value="7"></label>
+<label class="lbl">উচ্চতা = <b id="gHv"></b><input type="range" id="gH" min="2" max="8" value="4"></label>
+<label class="lbl">হেলানো সরণ = <b id="gSv"></b><input type="range" id="gS" min="-6" max="6" value="3"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 200" role="img" aria-label="হেলানো সামান্তরিক ও আয়ত"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-pythagoras">
+<p class="lbl">সমকোণ সংলগ্ন বাহু a ও b বদলাও। তিনটি বর্গের ক্ষেত্রফল মিলিয়ে দেখো।</p>
+<div class="card"><label class="lbl">a = <b id="yAv"></b><input type="range" id="yA" min="1" max="12" value="3"></label>
+<label class="lbl">b = <b id="yBv"></b><input type="range" id="yB" min="1" max="12" value="4"></label></div>
+<div class="card"><svg id="ySvg" viewBox="0 0 360 360" role="img" aria-label="সমকোণী ত্রিভুজের তিন বাহুর বর্গ"></svg></div>
+<p class="note" id="yOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-construction">
+<p class="lbl">চতুর্ভুজ ABCD থেকে সমান ক্ষেত্রফলের ত্রিভুজ ADE। AB = 8, A = (0, 0), D = (2, 6)। C বিন্দু সরাও।</p>
+<div class="card"><label class="lbl">C এর ভুজ = <b id="cXv"></b><input type="range" id="cX" min="8" max="11" value="10"></label>
+<label class="lbl">C এর কোটি = <b id="cYv"></b><input type="range" id="cY" min="2" max="6" value="4"></label></div>
+<div class="card"><svg id="cSvg" viewBox="0 0 360 160" role="img" aria-label="চতুর্ভুজ ও সমান ক্ষেত্রফলের ত্রিভুজ"></svg></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const fmt = v => String(Math.round(v * 100) / 100);
+const eq = v => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-7 ? '= ' : '≈ ') + fmt(v);
+const pts = list => list.map(p => p.join(',')).join(' ');
+const poly = (list, fill, stroke, extra) => '<polygon points="' + pts(list) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" ' + (extra || '') + '/>';
+const line = (a, b, extra) => '<path d="M' + a.join(' ') + 'L' + b.join(' ') + '" fill="none" ' + extra + '/>';
+const label = (p, text, dx, dy) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy) + '" text-anchor="middle">' + text + '</text>';
+
+function triangle() {
+  const b = +E('tB').value, h = +E('tH').value, p = +E('tP').value;
+  const X = x => 80 + x * 14, Y = y => 170 - y * 17;
+  const B = [X(0), Y(0)], C = [X(b), Y(0)], A = [X(p), Y(h)];
+  E('tBv').textContent = b; E('tHv').textContent = h; E('tPv').textContent = p;
+  E('tSvg').innerHTML = line([8, Y(0)], [352, Y(0)], 'stroke="#94aaa6"') + line([8, Y(h)], [352, Y(h)], 'stroke="#94aaa6"')
+    + poly([A, B, C], '#e6f4f1', '#0f766e') + line(A, [A[0], Y(0)], 'stroke="#d9772b" stroke-dasharray="4 3"')
+    + label(A, 'A', 0, -7) + label(B, 'B', 0, 17) + label(C, 'C', 0, 17);
+  E('tOut').textContent = 'ক্ষেত্রফল = ½ × ' + b + ' × ' + h + ' = ' + fmt(b * h / 2) + ' বর্গ সে.মি.। A যেখানেই থাকুক, ভূমি ও উচ্চতা একই, তাই ক্ষেত্রফল একই।';
+}
+
+function parallelogram() {
+  const b = +E('gB').value, h = +E('gH').value, s = +E('gS').value;
+  const X = x => 100 + x * 15, Y = y => 170 - y * 17;
+  const A = [X(0), Y(0)], B = [X(b), Y(0)], C = [X(b + s), Y(h)], D = [X(s), Y(h)];
+  const side = Math.hypot(s, h);
+  E('gBv').textContent = b; E('gHv').textContent = h; E('gSv').textContent = s;
+  E('gSvg').innerHTML = line([8, Y(0)], [352, Y(0)], 'stroke="#94aaa6"') + line([8, Y(h)], [352, Y(h)], 'stroke="#94aaa6"')
+    + poly([A, B, C, D], '#e6f4f1', '#0f766e') + poly([A, B, [X(b), Y(h)], [X(0), Y(h)]], 'none', '#d9772b', 'stroke-dasharray="5 4"')
+    + label(A, 'A', -4, 17) + label(B, 'B', 4, 17) + label(C, 'C', 6, -7) + label(D, 'D', -6, -7);
+  E('gOut').textContent = 'দুটির ক্ষেত্রফল = ' + b + ' × ' + h + ' = ' + b * h + ' বর্গ একক। সামান্তরিকের পরিসীমা ' + eq(2 * (b + side)) + ', আয়তের পরিসীমা = ' + 2 * (b + h) + '।' + (s === 0 ? ' সরণ 0 হলে সামান্তরিকটিই আয়ত।' : ' হেলানো বলে সামান্তরিকের পরিসীমা বড়।');
+}
+
+function pythagoras() {
+  const a = +E('yA').value, b = +E('yB').value, c = Math.hypot(a, b);
+  // Right angle at C; CB = a to the right, CA = b upward. Squares lie outside the triangle.
+  const C = [0, 0], B = [a, 0], A = [0, b];
+  const squares = [
+    [C, B, [a, -a], [0, -a]],
+    [C, A, [-b, b], [-b, 0]],
+    [A, B, [a + b, a], [b, a + b]],
+  ];
+  const all = squares.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = 320 / Math.max(x1 - x0, y1 - y0);
+  const P = p => [20 + (320 - (x1 - x0) * k) / 2 + (p[0] - x0) * k, 340 - (320 - (y1 - y0) * k) / 2 - (p[1] - y0) * k];
+  const colors = ['#fde8d3', '#dbeafe', '#e6f4f1'], names = ['a²', 'b²', 'c²'];
+  let s = '';
+  squares.forEach((q, i) => {
+    const mapped = q.map(P);
+    const mid = [mapped.reduce((t, p) => t + p[0], 0) / 4, mapped.reduce((t, p) => t + p[1], 0) / 4];
+    s += poly(mapped, colors[i], '#0f766e') + label(mid, names[i], 0, 4);
+  });
+  s += poly([A, B, C].map(P), '#fff', '#12302c');
+  E('yAv').textContent = a; E('yBv').textContent = b;
+  E('ySvg').innerHTML = s;
+  E('yOut').textContent = 'a² + b² = ' + a * a + ' + ' + b * b + ' = ' + (a * a + b * b) + ' = c²। তাই অতিভুজ c ' + eq(c) + '।';
+}
+
+function construction() {
+  const cx = +E('cX').value, cy = +E('cY').value;
+  const ex = cx + cy * (8 - 2) / 6;
+  const X = x => 20 + x * 18, Y = y => 135 - y * 18;
+  const A = [X(0), Y(0)], B = [X(8), Y(0)], C = [X(cx), Y(cy)], D = [X(2), Y(6)], F = [X(ex), Y(0)];
+  const abd = 8 * 6 / 2, bde = (ex - 8) * 6 / 2;
+  E('cXv').textContent = cx; E('cYv').textContent = cy;
+  E('cSvg').innerHTML = poly([A, B, C, D], '#e6f4f1', '#0f766e') + line(B, D, 'stroke="#0f766e"') + line(C, F, 'stroke="#d9772b" stroke-width="2"')
+    + line(D, F, 'stroke="#d9772b" stroke-width="2" stroke-dasharray="5 4"') + line(B, F, 'stroke="#d9772b" stroke-width="2"')
+    + label(A, 'A', -8, 14) + label(B, 'B', 0, 17) + label(C, 'C', 10, -3) + label(D, 'D', 0, -7) + label(F, 'E', 6, 17);
+  E('cOut').textContent = 'CE ∥ DB, তাই BE ' + eq(ex - 8) + '। △BCD = △BDE = ' + fmt(bde) + '। চতুর্ভুজ ABCD = ' + abd + ' + ' + fmt(bde) + ' = ' + fmt(abd + bde) + ' বর্গ একক = △ADE।';
+}
+
+[[['tB', 'tH', 'tP'], triangle], [['gB', 'gH', 'gS'], parallelogram], [['yA', 'yB'], pythagoras], [['cX', 'cY'], construction]].forEach(([ids, draw]) => {
+  ids.forEach(id => { E(id).oninput = draw; });
+  draw();
+});
+fromHash();
+</script>
+</body></html>

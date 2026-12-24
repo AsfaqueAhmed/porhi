@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাস্তব সংখ্যা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>বাস্তব সংখ্যা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="classify">শ্রেণিবিন্যাস</button>
+  <button role="tab" data-lab-tab="order">অসমতা</button>
+  <button role="tab" data-lab-tab="convert">আবৃত্ত → ভগ্নাংশ</button>
+  <button role="tab" data-lab-tab="arith">যোগ-বিয়োগ-গুণ-ভাগ</button>
+  <button role="tab" data-lab-tab="approx">আসন্ন মান</button>
+</div>
+
+<section class="panel" id="p-classify">
+<p class="lbl">একটি সংখ্যা বেছে নাও। সংখ্যারেখায় কোথায় আছে আর কোন কোন দলে পড়ে, দেখো।</p>
+<div class="row card" id="cPick"></div>
+<div class="card"><svg id="cLine" viewBox="0 0 360 80" role="img" aria-label="সংখ্যারেখায় বাছাই করা সংখ্যা"></svg></div>
+<div class="card"><div class="row" id="cSets"></div><p class="note" id="cWhy" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-order">
+<p class="lbl">a ও b কে একই সংখ্যা c দিয়ে গুণ করো। c ঋণাত্মক হলে কী বদলায়?</p>
+<div class="card">
+<label class="lbl">a = <b id="oAv"></b><input type="range" id="oA" min="-4" max="4" value="1"></label>
+<label class="lbl">b = <b id="oBv"></b><input type="range" id="oB" min="-4" max="4" value="3"></label>
+<label class="lbl">c = <b id="oCv"></b><input type="range" id="oC" min="-3" max="3" value="2"></label>
+</div>
+<div class="card"><svg id="oLine" viewBox="0 0 360 130" role="img" aria-label="গুণের আগে ও পরে দুটি সংখ্যার অবস্থান"></svg></div>
+<p class="note" id="oMsg" role="status"></p>
+</section>
+
+<section class="panel" id="p-convert">
+<p class="lbl">আবৃত্ত দশমিকের তিনটি অংশ লেখো। ভগ্নাংশে বদলানোর ধাপ দেখো।</p>
+<div class="card fields">
+<label>পূর্ণ অংশ<input type="text" inputmode="numeric" maxlength="3" id="vI" value="1"></label>
+<label>অনাবৃত্ত অঙ্ক<input type="text" inputmode="numeric" maxlength="3" id="vN" value="2"></label>
+<label>আবৃত্ত অঙ্ক<input type="text" inputmode="numeric" maxlength="3" id="vR" value="34"></label>
+</div>
+<div class="card" id="vOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-arith">
+<p class="lbl">দুটি আবৃত্ত দশমিক দাও। আগে সদৃশ করা হবে, তারপর হিসাব।</p>
+<div class="card">
+<div class="fields"><label>১ম: পূর্ণ অংশ<input type="text" inputmode="numeric" maxlength="3" id="aI" value="5"></label><label>অনাবৃত্ত<input type="text" inputmode="numeric" maxlength="2" id="aN" value=""></label><label>আবৃত্ত<input type="text" inputmode="numeric" maxlength="3" id="aR" value="2"></label></div>
+<div class="fields" style="margin-top:8px"><label>২য়: পূর্ণ অংশ<input type="text" inputmode="numeric" maxlength="3" id="bI" value="2"></label><label>অনাবৃত্ত<input type="text" inputmode="numeric" maxlength="2" id="bN" value=""></label><label>আবৃত্ত<input type="text" inputmode="numeric" maxlength="3" id="bR" value="45"></label></div>
+<div class="row" id="aOps" style="margin-top:10px"></div>
+</div>
+<div class="card" id="aOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-approx">
+<p class="lbl">সংখ্যা ও দশমিক স্থান বেছে নাও। “মান” আর “আসন্ন মান” কোথায় আলাদা হয়, দেখো।</p>
+<div class="card">
+<label class="lbl">সংখ্যা <select id="xN"></select></label>
+<label class="lbl" style="display:block">দশমিক স্থান: <b id="xPv"></b><input type="range" id="xP" min="1" max="8" value="3"></label>
+</div>
+<div class="card" id="xOut" role="status"></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const axis = (y, lo, hi) => {
+  const X = v => 20 + (v - lo) / (hi - lo) * 320;
+  let s = '<path d="M10 ' + y + 'H350" stroke="#24433e" stroke-width="1.5"/>';
+  const step = Math.ceil((hi - lo) / 12);
+  for (let v = lo; v <= hi; v += step) s += '<path d="M' + X(v) + ' ' + (y - 4) + 'v8" stroke="#24433e"/><text x="' + X(v) + '" y="' + (y + 20) + '" text-anchor="middle">' + v + '</text>';
+  return { s, X };
+};
+const dot = (x, y, color, label) => '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + color + '"/><text x="' + x + '" y="' + (y - 11) + '" text-anchor="middle">' + label + '</text>';
+
+/* ---------- Classification ---------- */
+const SETS = ['স্বাভাবিক', 'পূর্ণসংখ্যা', 'ভগ্নাংশ', 'মূলদ', 'অমূলদ', 'বাস্তব'];
+const NUMS = [
+  ['7', 7, 'nmqb', 'স্বাভাবিক ও মৌলিক সংখ্যা। 7/1 লেখা যায়।'],
+  ['−3', -3, 'mqb', 'ঋণাত্মক পূর্ণসংখ্যা। −3/1 লেখা যায়।'],
+  ['0', 0, 'mqb', 'পূর্ণসংখ্যা। ধনাত্মক বা ঋণাত্মক নয়, তবে অঋণাত্মক।'],
+  ['3/4', .75, 'fqb', 'প্রকৃত ভগ্নাংশ। দশমিকে 0.75, সসীম।'],
+  ['7/3', 7 / 3, 'fqb', 'অপ্রকৃত ভগ্নাংশ। দশমিকে 2.333…, আবৃত্ত।'],
+  ['√9', 3, 'nmqb', '√9 = 3, তাই মূল চিহ্ন থাকলেও স্বাভাবিক সংখ্যা।'],
+  ['√2', Math.SQRT2, 'ib', '1.41421356…; শেষ হয় না, পুনরাবৃত্তও হয় না।'],
+  ['−√5', -Math.sqrt(5), 'ib', '−2.23606797…; 5 পূর্ণবর্গ নয়।']
+];
+const CODES = ['n', 'm', 'f', 'q', 'i', 'b'];
+chips('cPick', NUMS.map(n => n[0]), i => {
+  const [label, v, codes, why] = NUMS[i], a = axis(48, -4, 8);
+  E('cLine').innerHTML = a.s + dot(a.X(v), 48, '#d9772b', label);
+  E('cSets').innerHTML = SETS.map((s, k) => '<span class="btn" aria-pressed="' + codes.includes(CODES[k]) + '" style="cursor:default' + (codes.includes(CODES[k]) ? '' : ';opacity:.4') + '">' + (codes.includes(CODES[k]) ? '✓ ' : '') + s + '</span>').join('');
+  E('cWhy').textContent = why;
+}, 0);
+
+/* ---------- Inequality ---------- */
+function order() {
+  const a = +E('oA').value, b = +E('oB').value, c = +E('oC').value;
+  E('oAv').textContent = a; E('oBv').textContent = b; E('oCv').textContent = c;
+  const top = axis(34, -12, 12), low = axis(98, -12, 12);
+  E('oLine').innerHTML = top.s + low.s + dot(top.X(a), 34, '#0f766e', 'a') + dot(top.X(b), 34, '#d9772b', 'b') + dot(low.X(a * c), 98, '#0f766e', a * c === b * c ? 'ac = bc' : 'ac') + dot(low.X(b * c), 98, '#d9772b', a * c === b * c ? '' : 'bc');
+  const sign = (x, y) => x < y ? '<' : x > y ? '>' : '=';
+  let m = 'আগে: a ' + sign(a, b) + ' b। গুণের পরে: ac ' + sign(a * c, b * c) + ' bc। ';
+  m += c === 0 ? 'c = 0 হলে দুই পক্ষই 0 হয়।' : a === b ? 'a ও b সমান, তাই গুণফলও সমান।' : c > 0 ? 'c ধনাত্মক, তাই দিক একই রইল।' : 'c ঋণাত্মক, তাই অসমতার দিক উল্টে গেল।';
+  E('oMsg').textContent = m;
+}
+['oA', 'oB', 'oC'].forEach(id => E(id).oninput = order);
+order();
+
+/* ---------- Exact arithmetic on recurring decimals (BigInt fractions) ---------- */
+const gcd = (a, b) => b ? gcd(b, a % b) : a < 0n ? -a : a;
+const reduce = (n, d) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return [n / g, d / g]; };
+const frac = (n, d) => '<span class="fr"><span>' + n + '</span><span>' + d + '</span></span>';
+const digits = id => E(id).value.replace(/\D/g, '');
+const dotted = s => '<span class="d">' + s + '</span>';
+// whole part, non-recurring digits, recurring digits
+function show([i, n, r]) {
+  let rec = '';
+  if (r.length === 1) rec = dotted(r);
+  else if (r.length > 1) rec = dotted(r[0]) + r.slice(1, -1) + dotted(r[r.length - 1]);
+  return i + (n || r ? '.' : '') + n + rec;
+}
+function value([i, n, r]) {
+  const all = BigInt((i || '0') + n + r), base = BigInt((i || '0') + n), scale = 10n ** BigInt(n.length);
+  return r ? reduce(all - base, (10n ** BigInt(r.length) - 1n) * scale) : reduce(base, scale);
+}
+// Splits n/d into [whole, non-recurring, recurring]; long periods are cut off.
+function expand(n, d) {
+  const sign = n < 0n ? '−' : '';
+  if (n < 0n) n = -n;
+  const whole = sign + n / d, seen = new Map();
+  let rem = n % d, out = '';
+  while (rem && !seen.has(rem) && out.length < 40) { seen.set(rem, out.length); rem *= 10n; out += rem / d; rem %= d; }
+  if (!rem) return [whole, out, ''];
+  if (!seen.has(rem)) return [whole, out + '…', ''];
+  const at = seen.get(rem);
+  return [whole, out.slice(0, at), out.slice(at)];
+}
+
+function convert() {
+  const parts = [digits('vI') || '0', digits('vN'), digits('vR')], [i, n, r] = parts;
+  if (!r) { E('vOut').innerHTML = '<p>আবৃত্ত অঙ্কের ঘরে অন্তত একটি অঙ্ক লেখো।</p>'; return; }
+  const all = BigInt(i + n + r), base = BigInt(i + n), den = BigInt('9'.repeat(r.length) + '0'.repeat(n.length));
+  const [p, q] = reduce(all - base, den);
+  E('vOut').innerHTML = '<p class="num">' + show(parts) + '</p>' +
+    '<p class="step">১. বিন্দু বাদে পুরো সংখ্যা: <b>' + all + '</b></p>' +
+    '<p class="step">২. অনাবৃত্ত অংশের সংখ্যা: <b>' + base + '</b></p>' +
+    '<p class="step">৩. আবৃত্ত অঙ্ক ' + r.length + 'টি, তাই 9 ' + r.length + 'টি। অনাবৃত্ত অঙ্ক ' + n.length + 'টি, তাই 0 ' + n.length + 'টি। হর <b>' + den + '</b></p>' +
+    '<p class="step">৪. ' + frac(all + ' − ' + base, den) + ' = ' + frac(all - base, den) + (q === 1n ? ' = ' + p : ' = ' + frac(p, q)) + '</p>';
+}
+['vI', 'vN', 'vR'].forEach(id => E(id).oninput = convert);
+convert();
+
+const OPS = ['+', '−', '×', '÷'];
+let op = 1;
+const lcm = (a, b) => a / Number(gcd(BigInt(a), BigInt(b))) * b;
+// Rewrites a decimal with the given lengths of non-recurring and recurring digits.
+function similar([i, n, r], keep, period) {
+  const cycle = r || '0';
+  let s = n;
+  while (s.length < keep + period) s += cycle;
+  return [i, s.slice(0, keep), s.slice(keep, keep + period)];
+}
+function arith() {
+  const x = [digits('aI') || '0', digits('aN'), digits('aR')], y = [digits('bI') || '0', digits('bN'), digits('bR')];
+  const [a, b] = value(x), [c, d] = value(y);
+  if (op === 3 && c === 0n) { E('aOut').innerHTML = '<p>শূন্য দিয়ে ভাগ করা যায় না।</p>'; return; }
+  const res = op === 0 ? reduce(a * d + c * b, b * d) : op === 1 ? reduce(a * d - c * b, b * d) : op === 2 ? reduce(a * c, b * d) : reduce(a * d, b * c);
+  let html = '';
+  if (op < 2) {
+    const keep = Math.max(x[1].length, y[1].length), period = lcm(x[2].length || 1, y[2].length || 1);
+    html += '<p class="step">১. অনাবৃত্ত অঙ্ক হবে ' + keep + 'টি, আবৃত্ত অঙ্ক হবে ' + period + 'টি।</p>' +
+      '<p class="step">২. সদৃশ রূপ: <b>' + show(similar(x, keep, period)) + '</b> ও <b>' + show(similar(y, keep, period)) + '</b></p><p class="step">৩. ভগ্নাংশে যাচাই:</p>';
+  } else html += '<p class="step">১. আগে সাধারণ ভগ্নাংশে বদলাই।</p>';
+  html += '<p class="step">' + frac(a, b) + ' ' + OPS[op] + ' ' + frac(c, d) + ' = ' + (res[1] === 1n ? res[0] : frac(res[0], res[1])) + '</p>' +
+    '<p class="note">ফল: <span class="num">' + show(expand(res[0], res[1])) + '</span></p>';
+  E('aOut').innerHTML = html;
+}
+['aI', 'aN', 'aR', 'bI', 'bN', 'bR'].forEach(id => E(id).oninput = arith);
+chips('aOps', OPS, i => { op = i; arith(); }, 1);
+
+/* ---------- Approximation ---------- */
+function isqrt(n) { let x = n, y = (x + 1n) / 2n; while (y < x) { x = y; y = (x + n / x) / 2n; } return x; }
+const SCALE = 10n ** 12n;
+const rootDigits = k => String(isqrt(BigInt(k) * SCALE * SCALE));
+const VALUES = [2, 3, 5, 7, 11, 13].map(k => ['√' + k, rootDigits(k)]);
+VALUES.push(['22/7', String(22n * SCALE / 7n)], ['π', '3141592653589']);
+E('xN').innerHTML = VALUES.map((v, i) => '<option value="' + i + '">' + v[0] + '</option>').join('');
+const place = (n, p) => { const s = String(n).padStart(p + 1, '0'); return s.slice(0, -p) + '.' + s.slice(-p); };
+function approx() {
+  const [name, s] = VALUES[+E('xN').value], p = +E('xP').value;
+  E('xPv').textContent = p;
+  const full = s.slice(0, 1) + '.' + s.slice(1, 11), cut = BigInt(s.slice(0, p + 1)), next = +s[p + 1], up = next >= 5;
+  E('xOut').innerHTML = '<p class="num">' + name + ' = ' + full.slice(0, p + 2) + '<mark>' + full[p + 2] + '</mark>' + full.slice(p + 3) + '…</p>' +
+    '<p class="step">' + p + ' দশমিক স্থান পর্যন্ত মান: <b>' + place(cut, p) + '</b></p>' +
+    '<p class="step">' + p + ' দশমিক স্থান পর্যন্ত আসন্ন মান: <b>' + place(up ? cut + 1n : cut, p) + '</b></p>' +
+    '<p class="note">পরের অঙ্ক ' + next + (up ? ', যা 5 বা তার বেশি। তাই শেষ অঙ্কে 1 যোগ হলো।' : ', যা 5 এর কম। তাই শেষ অঙ্ক বদলায়নি।') + '</p>';
+}
+E('xN').onchange = approx; E('xP').oninput = approx;
+approx();
+fromHash();
+</script>
+</body></html>

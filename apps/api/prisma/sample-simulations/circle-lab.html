@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বৃত্ত ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>বৃত্ত ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="chord">জ্যা ও দূরত্ব</button>
+  <button role="tab" data-lab-tab="angle">কেন্দ্রস্থ ও বৃত্তস্থ কোণ</button>
+  <button role="tab" data-lab-tab="quad">বৃত্তস্থ চতুর্ভুজ</button>
+  <button role="tab" data-lab-tab="tangent">স্পর্শক</button>
+  <button role="tab" data-lab-tab="construct">পরিবৃত্ত ও অন্তর্বৃত্ত</button>
+</div>
+
+<section class="panel" id="p-chord">
+<p class="lbl">ব্যাসার্ধ ও কেন্দ্র থেকে জ্যা-এর দূরত্ব বদলাও।</p>
+<div class="card"><label class="lbl">ব্যাসার্ধ r = <b id="cRv"></b> সে.মি.<input type="range" id="cR" min="5" max="13" value="10"></label>
+<label class="lbl">দূরত্ব d = <b id="cDv"></b> সে.মি.<input type="range" id="cD" min="0" max="10" step="0.5" value="6"></label></div>
+<div class="card"><svg id="cSvg" viewBox="0 0 360 320" role="img" aria-label="বৃত্তের জ্যা ও কেন্দ্র থেকে লম্ব"></svg></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-angle">
+<p class="lbl">চাপ AB এর মাপ এবং C বিন্দুর অবস্থান বদলাও। C যে চাপে আছে, কোণটি তার বিপরীত চাপের ওপর দাঁড়ায়।</p>
+<div class="card"><label class="lbl">A থেকে B পর্যন্ত নিচের চাপ = <b id="aAv"></b>°<input type="range" id="aA" min="20" max="320" step="10" value="100"></label>
+<label class="lbl">C বিন্দু সরাও<input type="range" id="aC" min="5" max="95" value="50"></label>
+<div class="row" id="aPick"></div></div>
+<div class="card"><svg id="aSvg" viewBox="0 0 360 320" role="img" aria-label="কেন্দ্রস্থ ও বৃত্তস্থ কোণ"></svg></div>
+<p class="note" id="aOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-quad">
+<p class="lbl">চারটি চাপ বদলাও। শীর্ষ চারটি সবসময় বৃত্তের ওপর থাকে।</p>
+<div class="card"><label class="lbl">চাপ AB = <b id="q1v"></b>°<input type="range" id="q1" min="30" max="110" step="2" value="80"></label>
+<label class="lbl">চাপ BC = <b id="q2v"></b>°<input type="range" id="q2" min="30" max="110" step="2" value="100"></label>
+<label class="lbl">চাপ CD = <b id="q3v"></b>°<input type="range" id="q3" min="30" max="110" step="2" value="60"></label></div>
+<div class="card"><svg id="qSvg" viewBox="0 0 360 320" role="img" aria-label="বৃত্তস্থ চতুর্ভুজ"></svg></div>
+<p class="note" id="qOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-tangent">
+<p class="lbl">বৃত্তের ব্যাসার্ধ 5 সে.মি.। কেন্দ্র থেকে P বিন্দুর দূরত্ব বদলাও।</p>
+<div class="card"><label class="lbl">OP = <b id="tDv"></b> সে.মি.<input type="range" id="tD" min="1" max="13" step="0.5" value="10"></label></div>
+<div class="card"><svg id="tSvg" viewBox="0 0 360 240" role="img" aria-label="বহিঃস্থ বিন্দু থেকে স্পর্শক"></svg></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-construct">
+<p class="lbl">ত্রিভুজের কোণ বদলাও এবং কোন বৃত্ত দেখতে চাও বেছে নাও।</p>
+<div class="card"><label class="lbl">∠B = <b id="kBv"></b>°<input type="range" id="kB" min="30" max="120" step="5" value="65"></label>
+<label class="lbl">∠C = <b id="kCv"></b>°<input type="range" id="kC" min="25" max="120" step="5" value="50"></label>
+<div class="row" id="kPick"></div></div>
+<div class="card"><svg id="kSvg" viewBox="0 0 360 320" role="img" aria-label="ত্রিভুজের পরিবৃত্ত বা অন্তর্বৃত্ত"></svg></div>
+<p class="note" id="kOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const rad = a => a * Math.PI / 180;
+// Angle measured counter-clockwise on screen, 270 is the bottom of the circle.
+const on = (cx, cy, r, a) => [cx + r * Math.cos(rad(a)), cy - r * Math.sin(rad(a))];
+const line = (p, q, color = '#24433e', w = 1.6) => '<path d="M' + p + 'L' + q + '" stroke="' + color + '" stroke-width="' + w + '" fill="none"/>';
+const circle = (p, r, color = '#24433e') => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.6"/>';
+const dot = p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#0f766e"/>';
+const label = (p, t, dx = 0, dy = 0) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy + 4) + '" text-anchor="middle">' + t + '</text>';
+const outer = (c, p, t) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return label(p, t, (p[0] - c[0]) / d * 14, (p[1] - c[1]) / d * 14); };
+
+/* ---------- Chord ---------- */
+function chord() {
+  const r = +E('cR').value;
+  // The distance stays below the radius, otherwise there is no chord.
+  E('cD').max = r - 0.5;
+  const d = +E('cD').value, half = Math.sqrt(r * r - d * d), k = 130 / r, O = [180, 160];
+  const M = [180, 160 + d * k], A = [180 - half * k, M[1]], B = [180 + half * k, M[1]];
+  E('cRv').textContent = r; E('cDv').textContent = f(d);
+  E('cSvg').innerHTML = circle(O, 130) + line(A, B, '#0f766e', 3) + line(O, A) + line(O, B) + (d ? line(O, M, '#d9772b', 2.5) : '') +
+    dot(O) + dot(A) + dot(B) + label(O, 'O', 0, -14) + label(A, 'A', -14, 0) + label(B, 'B', 14, 0) + (d ? label(M, 'M', 0, 14) : '');
+  const exact = Number.isInteger(half * 2);
+  E('cOut').textContent = 'অর্ধ-জ্যা = √(' + r + '² − ' + f(d) + '²) = √' + f(r * r - d * d) + '। জ্যা AB ' + (exact ? '= ' : '≈ ') + f(2 * half) + ' সে.মি. (দুই দশমিক স্থান পর্যন্ত)। ' +
+    (d ? 'দূরত্ব বাড়লে জ্যা ছোট হয়।' : 'দূরত্ব শূন্য, তাই AB ব্যাস = 2r।');
+}
+E('cR').oninput = E('cD').oninput = chord;
+
+/* ---------- Central and inscribed angle ---------- */
+let onMinorSide = 0;
+function angle() {
+  const s = +E('aA').value, O = [180, 160], R = 130;
+  const a = 270 - s / 2, b = 270 + s / 2, t = +E('aC').value / 100;
+  // C runs over one of the two arcs; the angle stands on the other one.
+  const c = onMinorSide ? a + s * t : b + (360 - s) * t;
+  const stood = onMinorSide ? 360 - s : s;
+  const A = on(180, 160, R, a), B = on(180, 160, R, b), C = on(180, 160, R, c);
+  E('aAv').textContent = s;
+  E('aSvg').innerHTML = circle(O, R) + line(O, A, '#d9772b', 2.2) + line(O, B, '#d9772b', 2.2) + line(C, A, '#0f766e', 2.2) + line(C, B, '#0f766e', 2.2) +
+    dot(O) + dot(A) + dot(B) + dot(C) + label(O, 'O', 14, -4) + outer(O, A, 'A') + outer(O, B, 'B') + outer(O, C, 'C');
+  E('aOut').textContent = '∠ACB যে চাপের ওপর দাঁড়িয়ে তার মাপ ' + stood + '°। ওই চাপের কেন্দ্রস্থ কোণ ' + (stood > 180 ? '(প্রবৃদ্ধ) ' : '') + stood + '°, আর বৃত্তস্থ ∠ACB = ' + f(stood / 2) + '°। ' +
+    (stood === 180 ? 'অর্ধবৃত্তস্থ কোণ সমকোণ।' : 'একই চাপে C সরালেও কোণ বদলায় না।');
+}
+E('aA').oninput = E('aC').oninput = angle;
+chips('aPick', ['C উপরের চাপে', 'C নিচের চাপে'], i => { onMinorSide = i; angle(); });
+
+/* ---------- Cyclic quadrilateral ---------- */
+function quad() {
+  const x = +E('q1').value, y = +E('q2').value, z = +E('q3').value, w = 360 - x - y - z, O = [180, 160];
+  const at = [200, 200 + x, 200 + x + y, 200 + x + y + z], P = at.map(a => on(180, 160, 130, a));
+  [x, y, z].forEach((v, i) => E('q' + (i + 1) + 'v').textContent = v);
+  const A = (y + z) / 2, B = (z + w) / 2, C = (w + x) / 2, D = (x + y) / 2;
+  E('qSvg').innerHTML = circle(O, 130) + '<path d="M' + P.join('L') + 'Z" fill="rgba(15,118,110,.12)" stroke="#0f766e" stroke-width="2.2"/>' +
+    P.map((p, i) => dot(p) + outer(O, p, 'ABCD'[i])).join('') + dot(O) + label(O, 'O', 0, -12);
+  E('qOut').textContent = 'চাপ DA = ' + w + '°। ∠A = ' + A + '°, ∠B = ' + B + '°, ∠C = ' + C + '°, ∠D = ' + D + '°। ∠A + ∠C = ' + (A + C) + '°, ∠B + ∠D = ' + (B + D) + '°।';
+}
+E('q1').oninput = E('q2').oninput = E('q3').oninput = quad;
+
+/* ---------- Tangent ---------- */
+function tangent() {
+  const d = +E('tD').value, r = 5, k = 17, O = [105, 120], P = [105 + d * k, 120];
+  let s = circle(O, r * k) + line(O, P) + dot(O) + dot(P) + label(O, 'O', -12, 0) + label(P, 'P', 12, -8), text;
+  if (d > r) {
+    const th = Math.acos(r / d) * 180 / Math.PI, A = on(105, 120, r * k, th), B = on(105, 120, r * k, -th);
+    s += line(P, A, '#0f766e', 2.5) + line(P, B, '#0f766e', 2.5) + line(O, A, '#d9772b', 2) + line(O, B, '#d9772b', 2) + dot(A) + dot(B) + outer(O, A, 'A') + outer(O, B, 'B');
+    const len = Math.sqrt(d * d - r * r), between = 2 * Math.asin(r / d) * 180 / Math.PI;
+    text = 'P বাইরে, তাই 2টি স্পর্শক। PA = PB = √(' + f(d) + '² − 5²) ' + (Number.isInteger(len) ? '= ' : '≈ ') + f(len) + ' সে.মি.। ∠APB ≈ ' + between.toFixed(1) + '°, ∠AOB ≈ ' + (180 - between).toFixed(1) + '° (এক দশমিক স্থান পর্যন্ত)।';
+  } else if (d === r) {
+    s += line([P[0], 25], [P[0], 215], '#0f766e', 2.5);
+    text = 'P বৃত্তের ওপর। ঠিক 1টি স্পর্শক, যা OP এর ওপর লম্ব।';
+  } else text = 'P বৃত্তের ভিতরে। কোনো স্পর্শক আঁকা যায় না।';
+  E('tSvg').innerHTML = s;
+  E('tOut').textContent = text;
+  E('tDv').textContent = f(d);
+}
+E('tD').oninput = tangent;
+
+/* ---------- Circumcircle and incircle ---------- */
+let kind = 0;
+function construct() {
+  // The third angle stays at least 20 degrees so the triangle always exists and stays readable.
+  const b = +E('kB').value;
+  E('kC').max = Math.min(120, 160 - b);
+  const c = +E('kC').value, a = 180 - b - c;
+  // BC is 1 unit long; A follows from the sine rule.
+  const side = Math.sin(rad(c)) / Math.sin(rad(a));
+  const B = [0, 0], C = [1, 0], A = [side * Math.cos(rad(b)), side * Math.sin(rad(b))];
+  const la = 1, lb = Math.hypot(A[0] - 1, A[1]), lc = side;
+  let O, R;
+  if (kind === 0) {
+    const uy = (A[0] * A[0] + A[1] * A[1] - A[0]) / (2 * A[1]);
+    O = [0.5, uy]; R = Math.hypot(0.5, uy);
+  } else {
+    const p = la + lb + lc;
+    O = [(la * A[0] + lb * B[0] + lc * C[0]) / p, la * A[1] / p];
+    R = O[1];
+  }
+  const xs = [A[0], 0, 1], ys = [A[1], 0];
+  if (kind === 0) { xs.push(O[0] - R, O[0] + R); ys.push(O[1] - R, O[1] + R); }
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.min(300 / (x1 - x0), 270 / (y1 - y0));
+  const M = p => [180 + (p[0] - (x0 + x1) / 2) * k, 160 - (p[1] - (y0 + y1) / 2) * k];
+  const [a2, b2, c2, o] = [A, B, C, O].map(M), mid = [(a2[0] + b2[0] + c2[0]) / 3, (a2[1] + b2[1] + c2[1]) / 3];
+  E('kSvg').innerHTML = '<path d="M' + [a2, b2, c2].join('L') + 'Z" fill="rgba(15,118,110,.12)" stroke="#24433e" stroke-width="1.8"/>' +
+    circle(o, R * k, '#0f766e') + [a2, b2, c2].map(p => line(o, p, '#d9772b', kind ? 1.4 : 1.8)).join('') + dot(o) + label(o, 'O', 10, -10) +
+    [a2, b2, c2].map((p, i) => outer(mid, p, 'ABC'[i])).join('');
+  E('kBv').textContent = b; E('kCv').textContent = c;
+  const big = Math.max(a, b, c);
+  E('kOut').textContent = '∠A = ' + a + '°। ' + (kind === 0
+    ? 'বাহুর লম্বদ্বিখণ্ডকের ছেদবিন্দু O পরিকেন্দ্র। OA = OB = OC। ' + (big < 90 ? 'সূক্ষ্মকোণী: কেন্দ্র ভিতরে।' : big === 90 ? 'সমকোণী: কেন্দ্র অতিভুজের মধ্যবিন্দুতে।' : 'স্থূলকোণী: কেন্দ্র বাইরে।')
+    : 'কোণের সমদ্বিখণ্ডকের ছেদবিন্দু O অন্তঃকেন্দ্র। বৃত্তটি তিন বাহুকে ভিতর থেকে স্পর্শ করে, তাই কেন্দ্র সবসময় ভিতরে।');
+}
+E('kB').oninput = E('kC').oninput = construct;
+chips('kPick', ['পরিবৃত্ত', 'অন্তর্বৃত্ত'], i => { kind = i; construct(); });
+
+chord(); angle(); quad(); tangent(); construct();
+fromHash();
+</script>
+</body></html>

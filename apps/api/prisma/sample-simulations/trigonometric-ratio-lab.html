@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ত্রিকোণমিতিক অনুপাত ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ত্রিকোণমিতিক অনুপাত ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="ratio">ছয় অনুপাত</button>
+  <button role="tab" data-lab-tab="identity">অভেদ</button>
+  <button role="tab" data-lab-tab="special">৩০° ৪৫° ৬০°</button>
+  <button role="tab" data-lab-tab="complement">পূরক, ০° ও ৯০°</button>
+  <button role="tab" data-lab-tab="equation">সমীকরণ</button>
+</div>
+
+<section class="panel" id="p-ratio">
+<p class="lbl">কোণ θ আর অতিভুজ বদলাও। বাহু বদলালেও অনুপাত বদলায় কি না দেখো। মানগুলো দশমিকের পর তিন ঘর পর্যন্ত আসন্ন।</p>
+<div class="card"><label class="lbl" for="rA">কোণ θ = <b id="rAv"></b></label><input type="range" id="rA" min="10" max="80" value="35">
+<label class="lbl" for="rH">অতিভুজ = <b id="rHv"></b> একক</label><input type="range" id="rH" min="4" max="10" value="8"></div>
+<div class="card"><svg id="rSvg" viewBox="0 0 360 250" role="img" aria-label="সমকোণী ত্রিভুজ"></svg></div>
+<div class="card scroll" id="rTable"></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-identity">
+<p class="lbl">একটি অভেদ বেছে নিয়ে কোণ বদলাও। দুই পদ বদলায়, ফল একই থাকে।</p>
+<div class="row card" id="iPick"></div>
+<div class="card"><label class="lbl" for="iA">কোণ θ = <b id="iAv"></b></label><input type="range" id="iA" min="1" max="89" value="40"></div>
+<div class="card" id="iSteps"></div>
+<p class="note" id="iOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-special">
+<p class="lbl">কোণ বেছে নাও। ত্রিভুজের বাহু থেকে ছয়টি অনুপাতের প্রকৃত মান দেখো।</p>
+<div class="row card" id="sPick"></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 230" role="img" aria-label="বিশেষ কোণের ত্রিভুজ"></svg></div>
+<div class="card scroll" id="sTable"></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-complement">
+<p class="lbl">θ ও তার পূরক কোণ 90° − θ এর অনুপাত তুলনা করো। স্লাইডার 0° ও 90° পর্যন্ত নিয়ে দেখো কোনটি অসংজ্ঞায়িত হয়।</p>
+<div class="card"><label class="lbl" for="cA">θ = <b id="cAv"></b></label><input type="range" id="cA" min="0" max="90" value="30"></div>
+<div class="card scroll" id="cTable"></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-equation">
+<p class="lbl">সমীকরণ বেছে নিয়ে θ ঘোরাও (0° থেকে 90°)। যে কোণে বাম পক্ষ শূন্য হয়, সেটিই সমাধান।</p>
+<div class="row card" id="qPick"></div>
+<div class="card"><label class="lbl" for="qA">θ = <b id="qAv"></b></label><input type="range" id="qA" min="0" max="90" value="15"></div>
+<div class="card"><p>বাম পক্ষ = <span class="num" id="qVal"></span></p></div>
+<p class="note" id="qOut" role="status"></p>
+</section>
+</div>
+<script>
+
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const rad = d => d * Math.PI / 180;
+const fix = v => (Math.abs(v) < 5e-10 ? 0 : v).toFixed(3).replace('-', '−');
+const NAMES = ['sin', 'cos', 'tan', 'cosec', 'sec', 'cot'];
+/* null means the ratio is undefined at this angle. */
+function ratios(d) {
+  const s = d === 0 ? 0 : d === 90 ? 1 : Math.sin(rad(d)), c = d === 90 ? 0 : d === 0 ? 1 : Math.cos(rad(d));
+  return [s, c, c === 0 ? null : s / c, s === 0 ? null : 1 / s, c === 0 ? null : 1 / c, s === 0 ? null : c / s];
+}
+const show = v => v === null ? 'অসংজ্ঞায়িত' : fix(v);
+const table = (head, rows) => '<table><tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</table>';
+const text = (x, y, t, anchor) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '">' + t + '</text>';
+function triangle(w, h, labels) {
+  const x = 180 - w / 2, y = 205;
+  return '<path d="M' + x + ' ' + y + 'H' + (x + w) + 'V' + (y - h) + 'Z" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/>' +
+    '<path d="M' + (x + w - 12) + ' ' + y + 'v-12h12" fill="none" stroke="#0f766e"/>' +
+    text(x + w / 2, y + 20, labels[0]) + text(x + w + 6, y - h / 2, labels[1], 'start') +
+    text(x + w / 2 - 8, y - h / 2 - 8, labels[2], 'end') + text(x - 6, y + 4, labels[3], 'end');
+}
+
+/* ---------- Six ratios ---------- */
+function ratio() {
+  const d = +E('rA').value, h = +E('rH').value, p = h * Math.sin(rad(d)), b = h * Math.cos(rad(d));
+  E('rAv').textContent = d + '°'; E('rHv').textContent = h;
+  E('rSvg').innerHTML = triangle(b * 19, p * 19, ['সন্নিহিত ' + b.toFixed(2), 'বিপরীত ' + p.toFixed(2), 'অতিভুজ ' + h, 'θ']);
+  const v = ratios(d), how = ['বিপরীত/অতিভুজ', 'সন্নিহিত/অতিভুজ', 'বিপরীত/সন্নিহিত', 'অতিভুজ/বিপরীত', 'অতিভুজ/সন্নিহিত', 'সন্নিহিত/বিপরীত'];
+  E('rTable').innerHTML = table(['অনুপাত', 'সংজ্ঞা', 'মান'], NAMES.map((n, i) => [n + ' θ', how[i], fix(v[i])]));
+  E('rOut').textContent = 'অতিভুজ বদলালে বাহুর দৈর্ঘ্য বদলায়, কিন্তু θ = ' + d + '° থাকলে ছয়টি অনুপাত একই থাকে।';
+}
+E('rA').oninput = E('rH').oninput = ratio;
+ratio();
+
+/* ---------- Identities ---------- */
+const IDS = [
+  ['sin² + cos²', 'sin²θ', 'cos²θ', '+', v => [v[0] ** 2, v[1] ** 2]],
+  ['sec² − tan²', 'sec²θ', 'tan²θ', '−', v => [v[4] ** 2, v[2] ** 2]],
+  ['cosec² − cot²', 'cosec²θ', 'cot²θ', '−', v => [v[3] ** 2, v[5] ** 2]]
+];
+let identity = 0;
+function ident() {
+  const d = +E('iA').value, [, a, b, op, f] = IDS[identity], [x, y] = f(ratios(d));
+  E('iAv').textContent = d + '°';
+  E('iSteps').innerHTML = '<p class="step">' + a + ' ≈ ' + fix(x) + '</p><p class="step">' + b + ' ≈ ' + fix(y) + '</p><p class="num">' + a + ' ' + op + ' ' + b + ' = ' + (op === '+' ? x + y : x - y).toFixed(3) + '</p>';
+  E('iOut').textContent = 'θ = ' + d + '° এর জন্য ফল 1। এটি পিথাগোরাসের উপপাদ্য থেকে আসে, তাই যেকোনো সূক্ষ্মকোণে সত্য।';
+}
+E('iA').oninput = ident;
+chips('iPick', IDS.map(i => i[0]), i => { identity = i; ident(); }, 0);
+
+/* ---------- Special angles ---------- */
+const SPECIAL = [
+  { d: 30, w: 208, h: 120, sides: ['√3a', 'a', '2a'], values: ['1/2', '√3/2', '1/√3', '2', '2/√3', '√3'], why: 'সমবাহু ত্রিভুজের অর্ধেক: 30° কোণের বিপরীত বাহু অতিভুজের অর্ধেক।' },
+  { d: 45, w: 160, h: 160, sides: ['a', 'a', '√2a'], values: ['1/√2', '1/√2', '1', '√2', '√2', '1'], why: 'দুই সূক্ষ্মকোণই 45°, তাই লম্ব বাহু দুটি সমান।' },
+  { d: 60, w: 100, h: 173, sides: ['a', '√3a', '2a'], values: ['√3/2', '1/2', '√3', '2/√3', '2', '1/√3'], why: 'একই অর্ধেক ত্রিভুজ, কোণ 60° থেকে দেখলে বিপরীত ও সন্নিহিত বাহু বদলে যায়।' }
+];
+function special(i) {
+  const s = SPECIAL[i];
+  E('sSvg').innerHTML = triangle(s.w, s.h, [s.sides[0], s.sides[1], s.sides[2], s.d + '°']);
+  E('sTable').innerHTML = table(['অনুপাত', 'মান'], NAMES.map((n, k) => [n + ' ' + s.d + '°', s.values[k]]));
+  E('sOut').textContent = s.why;
+}
+chips('sPick', SPECIAL.map(s => s.d + '°'), special, 0);
+
+/* ---------- Complementary angles ---------- */
+function complement() {
+  const d = +E('cA').value, e = 90 - d, a = ratios(d), b = ratios(e), pair = [1, 0, 5, 4, 3, 2];
+  E('cAv').textContent = d + '°, পূরক কোণ ' + e + '°';
+  E('cTable').innerHTML = table(['90° − θ', 'θ', 'মান'], NAMES.map((n, i) => [n + ' ' + e + '°', NAMES[pair[i]] + ' ' + d + '°', show(b[i])]));
+  E('cOut').textContent = d === 0 || d === 90
+    ? 'প্রান্তের কোণ: যে অনুপাতে হর শূন্য হয় সেটি অসংজ্ঞায়িত। প্রতিটি সারিতে দুই পাশ তবুও মেলে।'
+    : 'প্রতিটি সারিতে প্রথম দুই ঘরের মান সমান: sin ↔ cos, tan ↔ cot, sec ↔ cosec।';
+}
+E('cA').oninput = complement;
+complement();
+
+/* ---------- Equations ---------- */
+const EQS = [
+  { name: '2cos θ − 1', f: v => 2 * v[1] - 1, roots: [60] },
+  { name: '2sin²θ + 3cos θ − 3', f: v => 2 * v[0] ** 2 + 3 * v[1] - 3, roots: [0, 60] },
+  { name: '2cos²θ + sin θ − 2', f: v => 2 * v[1] ** 2 + v[0] - 2, roots: [0, 30] },
+  { name: 'sin θ + cos θ − 1', f: v => v[0] + v[1] - 1, roots: [0, 90] }
+];
+let eq = 0;
+function solve() {
+  const d = +E('qA').value, q = EQS[eq], value = q.f(ratios(d)), root = q.roots.includes(d);
+  E('qAv').textContent = d + '°';
+  E('qVal').textContent = root ? '0' : fix(value);
+  E('qOut').textContent = q.name + ' = 0: ' + (!root ? 'এই কোণটি সমাধান নয়।' : 'θ = ' + d + '° একটি সমাধান' + (d === 0 || d === 90 ? ', তবে এটি সূক্ষ্মকোণ নয়।' : ' এবং এটি সূক্ষ্মকোণ।'));
+}
+E('qA').oninput = solve;
+chips('qPick', EQS.map(q => q.name), i => { eq = i; solve(); }, 0);
+fromHash();
+</script>
+</body></html>

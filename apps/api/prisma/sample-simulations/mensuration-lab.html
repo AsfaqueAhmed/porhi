@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পরিমিতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.sl{display:block;font-size:13px;color:var(--mut)}
+.sl b{color:var(--ink)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>পরিমিতি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="triangle">ত্রিভুজ</button>
+  <button role="tab" data-lab-tab="quad">চতুর্ভুজ</button>
+  <button role="tab" data-lab-tab="polygon">সুষম বহুভুজ</button>
+  <button role="tab" data-lab-tab="circle">বৃত্ত</button>
+  <button role="tab" data-lab-tab="solid">ঘনবস্তু</button>
+</div>
+
+<section class="panel" id="p-triangle">
+<p class="lbl">দুই বাহু ও অন্তর্ভুক্ত কোণ বদলাও।</p>
+<div class="card" id="tIn"></div>
+<div class="card"><svg id="tSvg" viewBox="0 0 360 220" role="img" aria-label="দুই বাহু ও কোণ থেকে ত্রিভুজ"></svg></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-quad">
+<p class="lbl">আকার বেছে মাপ বদলাও।</p>
+<div class="row card" id="qPick"></div>
+<div class="card" id="qIn"></div>
+<div class="card"><svg id="qSvg" viewBox="0 0 360 220" role="img" aria-label="নির্বাচিত চতুর্ভুজ"></svg></div>
+<p class="note" id="qOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-polygon">
+<p class="lbl">বাহুর সংখ্যা ও দৈর্ঘ্য বদলাও। কেন্দ্র থেকে ত্রিভুজগুলো দেখো।</p>
+<div class="card" id="nIn"></div>
+<div class="card"><svg id="nSvg" viewBox="0 0 360 260" role="img" aria-label="সুষম বহুভুজ"></svg></div>
+<p class="note" id="nOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-circle">
+<p class="lbl">ব্যাসার্ধ ও কেন্দ্রীয় কোণ বদলাও। π = 3.1416 ধরা হয়েছে।</p>
+<div class="card" id="cIn"></div>
+<div class="card"><svg id="cSvg" viewBox="0 0 360 260" role="img" aria-label="বৃত্তকলা"></svg></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-solid">
+<p class="lbl">ঘনবস্তু বেছে মাপ বদলাও। π = 3.1416 ধরা হয়েছে।</p>
+<div class="row card" id="sPick"></div>
+<div class="card" id="sIn"></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 260" role="img" aria-label="নির্বাচিত ঘনবস্তু"></svg></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const PI = 3.1416, rad = d => d * Math.PI / 180;
+const f2 = v => String(Math.round(v * 100) / 100);
+function sliders(box, defs, change) {
+  const el = E(box), v = {};
+  el.innerHTML = '';
+  defs.forEach(([key, label, min, max, value]) => {
+    const l = document.createElement('label');
+    l.className = 'sl';
+    l.innerHTML = label + ' = <b>' + value + '</b><input type="range" min="' + min + '" max="' + max + '" value="' + value + '">';
+    v[key] = value;
+    l.querySelector('input').oninput = e => { v[key] = +e.target.value; l.querySelector('b').textContent = v[key]; change(v); };
+    el.appendChild(l);
+  });
+  change(v);
+}
+// Scales points (y upwards) so the figure always fits inside the drawing box.
+function fit(pts, w, h) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.min((w - 50) / (x1 - x0 || 1), (h - 40) / (y1 - y0 || 1));
+  return p => [(w - (x1 - x0) * k) / 2 + (p[0] - x0) * k, (h + (y1 - y0) * k) / 2 - (p[1] - y0) * k];
+}
+const path = (P, pts) => 'M' + pts.map(p => P(p).join(' ')).join('L') + 'Z';
+const shape = d => '<path d="' + d + '" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/>';
+const dash = (P, a, b) => '<path d="M' + P(a).join(' ') + 'L' + P(b).join(' ') + '" stroke="#d9772b" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
+const label = (x, y, t) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + t + '</text>';
+const mid = (P, a, b, t) => { const p = P(a), q = P(b); return label((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 4, t); };
+
+/* ---------- Triangle ---------- */
+sliders('tIn', [['a', 'বাহু a (সে.মি.)', 2, 20, 10], ['b', 'বাহু b (সে.মি.)', 2, 20, 8], ['t', 'অন্তর্ভুক্ত কোণ (ডিগ্রি)', 1, 179, 60]], ({ a, b, t }) => {
+  const C = [0, 0], B = [a, 0], A = [b * Math.cos(rad(t)), b * Math.sin(rad(t))], D = [A[0], 0];
+  const P = fit([C, B, A, D], 360, 220);
+  E('tSvg').innerHTML = shape(path(P, [C, B, A])) + dash(P, A, D) + (A[0] < 0 || A[0] > a ? dash(P, D, A[0] < 0 ? C : B) : '') +
+    mid(P, C, B, 'a = ' + a) + mid(P, C, A, 'b = ' + b) + label(P(C)[0] - 10, P(C)[1] + 14, 'C') + label(P(B)[0] + 10, P(B)[1] + 14, 'B') + label(P(A)[0], P(A)[1] - 6, 'A');
+  const c = Math.hypot(A[0] - a, A[1]);
+  E('tOut').textContent = 'উচ্চতা = b sin C = ' + f2(A[1]) + ' সে.মি.। ক্ষেত্রফল = ½ab sin C = ' + f2(a * A[1] / 2) + ' বর্গ সে.মি.। তৃতীয় বাহু ≈ ' + f2(c) + ' সে.মি., পরিসীমা ≈ ' + f2(a + b + c) + ' সে.মি.।';
+});
+
+/* ---------- Quadrilaterals ---------- */
+const QUADS = [
+  ['আয়ত', [['a', 'দৈর্ঘ্য a', 1, 20, 12], ['b', 'প্রস্থ b', 1, 20, 5]], ({ a, b }) => [[[0, 0], [a, 0], [a, b], [0, b]],
+    'ক্ষেত্রফল = ab = ' + a * b + ' বর্গ একক। কর্ণ ≈ ' + f2(Math.hypot(a, b)) + ' একক। পরিসীমা = ' + 2 * (a + b) + ' একক।' + (a === b ? ' দুই বাহু সমান, তাই এটি বর্গক্ষেত্র।' : ''), [[0, 0], [a, b]]]],
+  ['সামান্তরিক', [['a', 'ভূমি a', 1, 20, 12], ['h', 'উচ্চতা h', 1, 15, 7], ['k', 'হেলানো দূরত্ব', 0, 10, 4]], ({ a, h, k }) => [[[0, 0], [a, 0], [a + k, h], [k, h]],
+    'ক্ষেত্রফল = ভূমি × উচ্চতা = ' + a * h + ' বর্গ একক। হেলানো বদলালেও ক্ষেত্রফল একই থাকে। অপর বাহু ≈ ' + f2(Math.hypot(k, h)) + ' একক।', [[k, h], [k, 0]]]],
+  ['রম্বস', [['p', 'কর্ণ d₁', 2, 24, 16], ['q', 'কর্ণ d₂', 2, 24, 12]], ({ p, q }) => [[[-p / 2, 0], [0, -q / 2], [p / 2, 0], [0, q / 2]],
+    'ক্ষেত্রফল = ½d₁d₂ = ' + f2(p * q / 2) + ' বর্গ একক। বাহু ≈ ' + f2(Math.hypot(p / 2, q / 2)) + ' একক।', [[-p / 2, 0], [p / 2, 0], [0, 0], [0, q / 2], [0, -q / 2]]]],
+  ['ট্রাপিজিয়াম', [['a', 'নিচের সমান্তরাল বাহু a', 2, 24, 16], ['b', 'উপরের সমান্তরাল বাহু b', 1, 24, 8], ['h', 'উচ্চতা h', 1, 15, 6]], ({ a, b, h }) => [[[0, 0], [a, 0], [(a + b) / 2, h], [(a - b) / 2, h]],
+    'ক্ষেত্রফল = ½(a + b)h = ' + f2((a + b) * h / 2) + ' বর্গ একক।' + (a === b ? ' a = b হওয়ায় চিত্রটি আয়তক্ষেত্র।' : ''), [[(a - b) / 2, h], [(a - b) / 2, 0]]]]
+];
+chips('qPick', QUADS.map(q => q[0]), i => sliders('qIn', QUADS[i][1], v => {
+  const [pts, text, lines] = QUADS[i][2](v), P = fit(pts.concat(lines), 360, 220);
+  let s = shape(path(P, pts));
+  for (let j = 0; j + 1 < lines.length; j++) s += dash(P, lines[j], lines[j + 1]);
+  E('qSvg').innerHTML = s;
+  E('qOut').textContent = text;
+}), 0);
+
+/* ---------- Regular polygon ---------- */
+sliders('nIn', [['n', 'বাহুর সংখ্যা n', 3, 12, 6], ['a', 'বাহু a (সে.মি.)', 1, 20, 4]], ({ n, a }) => {
+  const R = a / (2 * Math.sin(Math.PI / n));
+  const pts = Array.from({ length: n }, (_, i) => { const t = -Math.PI / 2 - Math.PI / n + i * 2 * Math.PI / n; return [R * Math.cos(t), R * Math.sin(t)]; });
+  const P = fit(pts, 360, 260);
+  E('nSvg').innerHTML = shape(path(P, pts)) + pts.map(p => dash(P, [0, 0], p)).join('') + label(P(pts[0])[0] / 2 + P(pts[1])[0] / 2, P(pts[0])[1] + 14, 'a = ' + a);
+  const area = n * a * a / 4 / Math.tan(Math.PI / n);
+  E('nOut').textContent = 'কেন্দ্রীয় কোণ ≈ ' + f2(360 / n) + '°। একটি ত্রিভুজ ≈ ' + f2(area / n) + ' বর্গ সে.মি.। মোট ক্ষেত্রফল = (na²/4) cot(180°/n) ≈ ' + f2(area) + ' বর্গ সে.মি.। পরিসীমা = ' + n * a + ' সে.মি.।';
+});
+
+/* ---------- Circle and sector ---------- */
+sliders('cIn', [['r', 'ব্যাসার্ধ r (সে.মি.)', 1, 20, 8], ['t', 'কেন্দ্রীয় কোণ θ (ডিগ্রি)', 0, 360, 60]], ({ r, t }) => {
+  const R = 20 + r * 5, at = d => [180 + R * Math.cos(rad(d)), 130 - R * Math.sin(rad(d))];
+  let s = '<circle cx="180" cy="130" r="' + R + '" fill="#fff" stroke="#24433e"/>';
+  if (t === 360) s += '<circle cx="180" cy="130" r="' + R + '" fill="#7dd3c0" stroke="#0f766e"/>';
+  else if (t > 0) s += '<path d="M180 130L' + at(0).join(' ') + 'A' + R + ' ' + R + ' 0 ' + (t > 180 ? 1 : 0) + ' 0 ' + at(t).join(' ') + 'Z" fill="#7dd3c0" stroke="#0f766e" stroke-width="2"/>';
+  E('cSvg').innerHTML = s + '<circle cx="180" cy="130" r="3" fill="#24433e"/>';
+  const arc = PI * r * t / 180;
+  E('cOut').textContent = 'পরিধি ≈ ' + f2(2 * PI * r) + ' সে.মি., বৃত্তের ক্ষেত্রফল ≈ ' + f2(PI * r * r) + ' বর্গ সে.মি.। চাপ ≈ ' + f2(arc) + ' সে.মি., বৃত্তকলা ≈ ' + f2(t / 360 * PI * r * r) + ' বর্গ সে.মি.।' +
+    (t > 0 && t < 360 ? ' বৃত্তকলার পরিসীমা ≈ ' + f2(arc + 2 * r) + ' সে.মি.।' : t === 0 ? ' কোণ 0° হলে কোনো বৃত্তকলা নেই।' : ' 360° মানে পুরো বৃত্ত।');
+});
+
+/* ---------- Solids ---------- */
+const SOLIDS = [
+  ['আয়তাকার ঘনবস্তু', [['a', 'দৈর্ঘ্য a (সে.মি.)', 1, 20, 8], ['b', 'প্রস্থ b (সে.মি.)', 1, 20, 5], ['c', 'উচ্চতা c (সে.মি.)', 1, 20, 3]], ({ a, b, c }) => {
+    const k = b * 0.5, F = [[0, 0], [a, 0], [a, c], [0, c]], B = F.map(p => [p[0] + k, p[1] + k]), P = fit(F.concat(B), 360, 260);
+    E('sSvg').innerHTML = shape(path(P, B)) + F.map((p, i) => dash(P, p, B[i])).join('') + '<path d="' + path(P, F) + '" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
+    return 'সমগ্র তল = ' + 2 * (a * b + b * c + c * a) + ' বর্গ সে.মি.। আয়তন = ' + a * b * c + ' ঘন সে.মি.। কর্ণ ≈ ' + f2(Math.hypot(a, b, c)) + ' সে.মি.।' + (a === b && b === c ? ' তিন মাপ সমান, তাই এটি ঘনক।' : '');
+  }],
+  ['বেলন', [['r', 'ব্যাসার্ধ r (সে.মি.)', 1, 15, 5], ['h', 'উচ্চতা h (সে.মি.)', 1, 30, 12]], ({ r, h }) => {
+    const k = Math.min(280 / (2 * r), 190 / (h + 0.6 * r)), w = r * k, e = w * 0.3, H = h * k, y = 130 - H / 2;
+    const oval = cy => '<ellipse cx="180" cy="' + cy + '" rx="' + w + '" ry="' + e + '" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/>';
+    E('sSvg').innerHTML = oval(y + H) + '<rect x="' + (180 - w) + '" y="' + y + '" width="' + 2 * w + '" height="' + H + '" fill="#e6f4f1"/>' +
+      '<path d="M' + (180 - w) + ' ' + y + 'v' + H + 'M' + (180 + w) + ' ' + y + 'v' + H + '" stroke="#0f766e" stroke-width="2"/>' + oval(y);
+    return 'বক্রতল = 2πrh ≈ ' + f2(2 * PI * r * h) + ' বর্গ সে.মি.। সমগ্র তল = 2πr(r + h) ≈ ' + f2(2 * PI * r * (r + h)) + ' বর্গ সে.মি.। আয়তন = πr²h ≈ ' + f2(PI * r * r * h) + ' ঘন সে.মি.।';
+  }]
+];
+chips('sPick', SOLIDS.map(s => s[0]), i => sliders('sIn', SOLIDS[i][1], v => { E('sOut').textContent = SOLIDS[i][2](v); }), 0);
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সসীম ধারা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সসীম ধারা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="apterm">সমান্তর পদ</button>
+  <button role="tab" data-lab-tab="apsum">সমান্তর সমষ্টি</button>
+  <button role="tab" data-lab-tab="powers">বর্গ ও ঘন</button>
+  <button role="tab" data-lab-tab="gpterm">গুণোত্তর পদ</button>
+  <button role="tab" data-lab-tab="gpsum">গুণোত্তর সমষ্টি</button>
+</div>
+
+<section class="panel" id="p-apterm">
+<p class="lbl">প্রথম পদ a, সাধারণ অন্তর d ও পদ নম্বর n বদলাও।</p>
+<div class="card">
+<label class="lbl">a = <b id="tAv"></b><input type="range" id="tA" min="-10" max="10" value="3"></label>
+<label class="lbl">d = <b id="tDv"></b><input type="range" id="tD" min="-5" max="5" value="4"></label>
+<label class="lbl">n = <b id="tNv"></b><input type="range" id="tN" min="1" max="12" value="6"></label>
+</div>
+<div class="card"><svg id="tSvg" viewBox="0 0 360 200" role="img" aria-label="পদগুলোর স্তম্ভচিত্র"></svg></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-apsum">
+<p class="lbl">ধারাটি সোজা ও উল্টো করে লিখলে প্রতিটি জোড়ার যোগফল সমান হয়।</p>
+<div class="card">
+<label class="lbl">a = <b id="sAv"></b><input type="range" id="sA" min="-10" max="10" value="2"></label>
+<label class="lbl">d = <b id="sDv"></b><input type="range" id="sD" min="-5" max="5" value="3"></label>
+<label class="lbl">n = <b id="sNv"></b><input type="range" id="sN" min="1" max="12" value="6"></label>
+</div>
+<div class="card scroll" id="sTable"></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-powers">
+<p class="lbl">n বদলে যোগফল, বর্গের সমষ্টি ও ঘনের সমষ্টি দেখো।</p>
+<div class="card"><label class="lbl">n = <b id="pNv"></b><input type="range" id="pN" min="1" max="12" value="4"></label></div>
+<div class="card scroll" id="pTable"></div>
+<p class="note" id="pOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-gpterm">
+<p class="lbl">প্রথম পদ a ও সাধারণ অনুপাত r বেছে নাও, তারপর n সরাও।</p>
+<div class="card"><p class="lbl">সাধারণ অনুপাত r</p><div class="row" id="gPick"></div>
+<label class="lbl">a = <b id="gAv"></b><input type="range" id="gA" min="1" max="10" value="3"></label>
+<label class="lbl">n = <b id="gNv"></b><input type="range" id="gN" min="1" max="10" value="5"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 200" role="img" aria-label="পদগুলোর স্তম্ভচিত্র"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-gpsum">
+<p class="lbl">r দিয়ে গুণ করে বিয়োগ করলে কোন পদগুলো টিকে থাকে, দেখো।</p>
+<div class="card"><p class="lbl">সাধারণ অনুপাত r</p><div class="row" id="hPick"></div>
+<label class="lbl">a = <b id="hAv"></b><input type="range" id="hA" min="1" max="10" value="2"></label>
+<label class="lbl">n = <b id="hNv"></b><input type="range" id="hN" min="1" max="10" value="5"></label></div>
+<div class="card scroll" id="hTable"></div>
+<p class="note" id="hOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const num = v => String(v).replace('-', '−');
+const par = v => v < 0 ? '(' + num(v) + ')' : String(v);
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+/* Exact fractions [numerator, denominator] keep halves and thirds correct. */
+const Q = (n, d = 1) => { const g = gcd(n, d) || 1, s = d < 0 ? -1 : 1; return [s * n / g, s * d / g]; };
+const add = (x, y) => Q(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+const txt = q => num(q[0]) + (q[1] === 1 ? '' : '/' + q[1]);
+const val = q => q[0] / q[1];
+
+function bars(id, values, labels, hi) {
+  const max = Math.max(0, ...values), min = Math.min(0, ...values), span = max - min || 1;
+  const Y = v => 24 + (max - v) / span * 140, w = 340 / values.length;
+  E(id).innerHTML = '<path d="M10 ' + Y(0) + 'H350" stroke="#24433e"/>' + values.map((v, i) => {
+    const x = 10 + i * w, top = Math.min(Y(v), Y(0)), h = Math.abs(Y(v) - Y(0));
+    return '<rect x="' + (x + 2) + '" y="' + top + '" width="' + (w - 4) + '" height="' + h + '" fill="' + (i === hi ? '#d9772b' : '#7dd3c0') + '"/>' +
+      '<text x="' + (x + w / 2) + '" y="195" text-anchor="middle">' + labels[i] + '</text>';
+  }).join('');
+}
+
+/* ---------- Arithmetic term ---------- */
+function apterm() {
+  const a = +E('tA').value, d = +E('tD').value, n = +E('tN').value;
+  E('tAv').textContent = num(a); E('tDv').textContent = num(d); E('tNv').textContent = n;
+  const t = range(1, 12).map(k => a + (k - 1) * d);
+  bars('tSvg', t, range(1, 12), n - 1);
+  E('tOut').textContent = 'ধারা: ' + t.slice(0, 5).map(par).join(' + ') + ' + …। ' + n + ' তম পদ = a + (n − 1)d = ' + num(a) + ' + ' + (n - 1) + ' × ' + par(d) + ' = ' + num(t[n - 1]) + '।' + (d === 0 ? ' d = 0 বলে সব পদ সমান।' : '');
+}
+['tA', 'tD', 'tN'].forEach(id => E(id).oninput = apterm);
+apterm();
+
+/* ---------- Arithmetic sum ---------- */
+function apsum() {
+  const a = +E('sA').value, d = +E('sD').value, n = +E('sN').value;
+  E('sAv').textContent = num(a); E('sDv').textContent = num(d); E('sNv').textContent = n;
+  const t = range(0, n - 1).map(k => a + k * d), p = t[n - 1], sum = n * (a + p) / 2;
+  E('sTable').innerHTML = '<table><tr><th>পদ নং</th><th>সোজা</th><th>উল্টো</th><th>জোড়ার যোগ</th></tr>' +
+    t.map((v, i) => '<tr><td>' + (i + 1) + '</td><td>' + num(v) + '</td><td>' + num(t[n - 1 - i]) + '</td><td>' + num(v + t[n - 1 - i]) + '</td></tr>').join('') + '</table>';
+  E('sOut').textContent = '2S = ' + n + ' × ' + par(a + p) + ' = ' + num(n * (a + p)) + ', তাই S = ' + num(sum) + '। এখানে শেষ পদ p = ' + num(p) + '।';
+}
+['sA', 'sD', 'sN'].forEach(id => E(id).oninput = apsum);
+apsum();
+
+/* ---------- Squares and cubes ---------- */
+function powers() {
+  const n = +E('pN').value, ks = range(1, n);
+  E('pNv').textContent = n;
+  const s1 = n * (n + 1) / 2, s2 = n * (n + 1) * (2 * n + 1) / 6;
+  E('pTable').innerHTML = '<table><tr><th>k</th><th>k²</th><th>k³</th></tr>' +
+    ks.map(k => '<tr><td>' + k + '</td><td>' + k * k + '</td><td>' + k * k * k + '</td></tr>').join('') +
+    '<tr><th>' + s1 + '</th><th>' + s2 + '</th><th>' + s1 * s1 + '</th></tr></table>';
+  E('pOut').textContent = 'নিচের সারিতে সমষ্টি। যোগফল ' + s1 + ', বর্গের সমষ্টি ' + n + ' × ' + (n + 1) + ' × ' + (2 * n + 1) + ' ÷ 6 = ' + s2 + ', ঘনের সমষ্টি ' + s1 + '² = ' + s1 * s1 + '।';
+}
+E('pN').oninput = powers;
+powers();
+
+/* ---------- Geometric term and sum ---------- */
+const RATIOS = [[2, 1], [3, 1], [1, 2], [1, 3], [1, 1], [-1, 1], [-2, 1]];
+const terms = (a, r, n) => range(0, n - 1).map(k => Q(a * r[0] ** k, r[1] ** k));
+let gr = 0, hr = 0;
+function gpterm() {
+  const a = +E('gA').value, n = +E('gN').value, r = RATIOS[gr];
+  E('gAv').textContent = a; E('gNv').textContent = n;
+  const t = terms(a, r, 10), rs = r[0] < 0 || r[1] > 1 ? '(' + txt(r) + ')' : txt(r);
+  bars('gSvg', t.map(val), range(1, 10), n - 1);
+  E('gOut').textContent = n + ' তম পদ = a × r^(n−1) = ' + a + ' × ' + rs + '^' + (n - 1) + ' = ' + txt(t[n - 1]) + '। প্রথম কয়েকটি পদ: ' + t.slice(0, 4).map(txt).join(', ') + ', …';
+}
+function gpsum() {
+  const a = +E('hA').value, n = +E('hN').value, r = RATIOS[hr];
+  E('hAv').textContent = a; E('hNv').textContent = n;
+  const t = terms(a, r, n + 1), sum = t.slice(0, n).reduce(add, [0, 1]);
+  E('hTable').innerHTML = '<table><tr><th>ঘাত</th><th>S এর পদ</th><th>rS এর পদ</th></tr>' +
+    range(0, n).map(k => '<tr><td>r^' + k + '</td><td>' + (k < n ? txt(t[k]) : '—') + '</td><td>' + (k > 0 ? txt(t[k]) : '—') + '</td></tr>').join('') + '</table>';
+  E('hOut').textContent = r[0] === r[1]
+    ? 'r = 1 হলে সব পদ সমান, বিয়োগ করলে 0 = 0 হয়। তাই সরাসরি S = a × n = ' + a + ' × ' + n + ' = ' + txt(sum) + '।'
+    : 'বিয়োগ করলে থাকে শুধু প্রথম ও শেষ: S − rS = ' + a + ' − ' + (val(t[n]) < 0 ? '(' + txt(t[n]) + ')' : txt(t[n])) + '। সমষ্টি S = ' + txt(sum) + '।';
+}
+['gA', 'gN'].forEach(id => E(id).oninput = gpterm);
+['hA', 'hN'].forEach(id => E(id).oninput = gpsum);
+chips('gPick', RATIOS.map(txt), i => { gr = i; gpterm(); }, 0);
+chips('hPick', RATIOS.map(txt), i => { hr = i; gpsum(); }, 0);
+fromHash();
+</script>
+</body></html>

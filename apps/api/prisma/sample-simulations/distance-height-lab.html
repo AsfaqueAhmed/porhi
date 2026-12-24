@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দূরত্ব ও উচ্চতা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>দূরত্ব ও উচ্চতা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="angle">উন্নতি ও অবনতি</button>
+  <button role="tab" data-lab-tab="height">উচ্চতা নির্ণয়</button>
+  <button role="tab" data-lab-tab="two">দুই অবস্থান</button>
+  <button role="tab" data-lab-tab="broken">ভাঙা খুঁটি</button>
+</div>
+
+<section class="panel" id="p-angle">
+<p class="lbl">দৃষ্টিরেখা অনুভূমিকের উপরে বা নিচে সরাও।</p>
+<div class="card"><label class="lbl" for="aT">দৃষ্টিরেখার দিক: <b id="aTv"></b></label><input type="range" id="aT" min="-60" max="60" step="1" value="35"></div>
+<div class="card"><svg id="angleSvg" viewBox="0 0 360 240" role="img" aria-label="সমকোণী ত্রিভুজের চিত্র"></svg></div>
+<p class="note" id="angleOut" role="status"></p>
+</section>
+<section class="panel" id="p-height">
+<p class="lbl">গোড়া থেকে দূরত্ব ও চূড়ার উন্নতি কোণ বদলাও।</p>
+<div class="card"><label class="lbl" for="hD">দূরত্ব: <b id="hDv"></b></label><input type="range" id="hD" min="10" max="100" step="1" value="60"><label class="lbl" for="hT">উন্নতি কোণ: <b id="hTv"></b></label><input type="range" id="hT" min="15" max="75" step="1" value="30"></div>
+<div class="card"><svg id="heightSvg" viewBox="0 0 360 240" role="img" aria-label="সমকোণী ত্রিভুজের চিত্র"></svg></div>
+<p class="note" id="heightOut" role="status"></p>
+</section>
+<section class="panel" id="p-two">
+<p class="lbl">একই পাশের দুই অবস্থান থেকে একই চূড়া দেখা হচ্ছে।</p>
+<div class="card"><label class="lbl" for="tA">কাছের স্থানে উন্নতি কোণ: <b id="tAv"></b></label><input type="range" id="tA" min="20" max="75" step="1" value="60"><label class="lbl" for="tB">দূরের স্থানে উন্নতি কোণ: <b id="tBv"></b></label><input type="range" id="tB" min="15" max="70" step="1" value="30"><label class="lbl" for="tD">দুই স্থানের দূরত্ব: <b id="tDv"></b></label><input type="range" id="tD" min="10" max="100" step="1" value="40"></div>
+<div class="card"><svg id="twoSvg" viewBox="0 0 360 240" role="img" aria-label="সমকোণী ত্রিভুজের চিত্র"></svg></div>
+<p class="note" id="twoOut" role="status"></p>
+</section>
+<section class="panel" id="p-broken">
+<p class="lbl">খুঁটি ভেঙেছে কিন্তু বিচ্ছিন্ন হয়নি।</p>
+<div class="card"><label class="lbl" for="bL">খুঁটির মোট দৈর্ঘ্য: <b id="bLv"></b></label><input type="range" id="bL" min="10" max="60" step="1" value="36"><label class="lbl" for="bT">ভাঙা অংশ ও ভূমির কোণ: <b id="bTv"></b></label><input type="range" id="bT" min="10" max="80" step="1" value="30"></div>
+<div class="card"><svg id="brokenSvg" viewBox="0 0 360 240" role="img" aria-label="সমকোণী ত্রিভুজের চিত্র"></svg></div>
+<p class="note" id="brokenOut" role="status"></p>
+</section>
+</div>
+<script>
+
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+const rad = d => d * Math.PI / 180;
+const fix = v => String(Math.round(v * 100) / 100);
+const line = (a, b, color, dash) => '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + color + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
+const text = (x, y, s, anchor) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>';
+/* Arc at centre c from screen angle a to b, both in degrees measured anticlockwise from the positive x axis. */
+function arc(c, a, b, r) {
+  const p = d => (c[0] + r * Math.cos(rad(d))) + ' ' + (c[1] - r * Math.sin(rad(d)));
+  return '<path d="M' + p(a) + 'A' + r + ' ' + r + ' 0 0 ' + (b > a ? 0 : 1) + ' ' + p(b) + '" fill="none" stroke="#d9772b" stroke-width="2"/>';
+}
+/* Maps metres (x to the right, y upwards) into the drawing, keeping angles true. */
+function fit(w, h) {
+  const k = Math.min(290 / w, 180 / h), left = 180 - w * k / 2;
+  return (x, y) => [left + x * k, 205 - y * k];
+}
+
+function angle() {
+  const t = +E('aT').value, o = [80, 120];
+  const p = [o[0] + 125 * Math.cos(rad(t)), o[1] - 125 * Math.sin(rad(t))];
+  let s = line([20, 120], [340, 120], '#4b635f', true) + line(o, p, '#0f766e');
+  if (t !== 0) s += arc(o, 0, t, 46);
+  s += '<circle cx="80" cy="120" r="6" fill="#12302c"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#d9772b"/>';
+  s += text(70, 140, 'পর্যবেক্ষক', 'middle') + text(340, 112, 'অনুভূমিক', 'end') + text(p[0] + 14, p[1] + 4, 'বস্তু', 'start');
+  E('angleSvg').innerHTML = s;
+  E('aTv').textContent = t > 0 ? 'উপরে ' + t + '°' : t < 0 ? 'নিচে ' + (-t) + '°' : 'সোজা সামনে';
+  E('angleOut').textContent = t > 0 ? 'বস্তুটি অনুভূমিক রেখার উপরে, তাই উন্নতি কোণ ' + t + '°। বস্তু থেকে পর্যবেক্ষকের অবনতি কোণও ' + t + '° (একান্তর কোণ)।'
+    : t < 0 ? 'বস্তুটি অনুভূমিক রেখার নিচে, তাই অবনতি কোণ ' + (-t) + '°। বস্তু থেকে পর্যবেক্ষকের উন্নতি কোণও ' + (-t) + '° (একান্তর কোণ)।'
+    : 'বস্তুটি অনুভূমিক রেখা বরাবর, কোনো উন্নতি বা অবনতি কোণ নেই।';
+}
+
+function height() {
+  const d = +E('hD').value, t = +E('hT').value, h = d * Math.tan(rad(t)), P = fit(d, h);
+  const c = P(0, 0), b = P(d, 0), a = P(d, h);
+  E('heightSvg').innerHTML = line(c, b, '#4b635f') + line(b, a, '#0f766e') + line(c, a, '#d9772b', true) + arc(c, 0, t, 28)
+    + text((c[0] + b[0]) / 2, 224, d + ' মিটার') + text(b[0] - 6, (a[1] + b[1]) / 2, fix(h) + ' মি.', 'end') + text(c[0] + 36, 201, t + '°', 'start');
+  E('hDv').textContent = d + ' মিটার';
+  E('hTv').textContent = t + '°';
+  E('heightOut').textContent = 'উচ্চতা = দূরত্ব × tan ' + t + '° = ' + d + ' × ' + Math.tan(rad(t)).toFixed(4) + ' ≈ ' + fix(h) + ' মিটার। ' + (t < 45 ? 'কোণ 45° এর কম, তাই উচ্চতা দূরত্বের চেয়ে ছোট।' : t > 45 ? 'কোণ 45° এর বেশি, তাই উচ্চতা দূরত্বের চেয়ে বড়।' : 'কোণ 45°, তাই উচ্চতা ও দূরত্ব সমান।');
+}
+
+function two() {
+  const a = +E('tA').value, b = +E('tB').value, d = +E('tD').value;
+  E('tAv').textContent = a + '°';
+  E('tBv').textContent = b + '°';
+  E('tDv').textContent = d + ' মিটার';
+  if (a <= b) {
+    E('twoSvg').innerHTML = text(180, 120, 'এই মান দিয়ে ত্রিভুজ হয় না');
+    E('twoOut').textContent = 'কাছের স্থান থেকে কোণ অবশ্যই দূরের স্থানের কোণের চেয়ে বড় হবে। কাছের কোণ বাড়াও বা দূরের কোণ কমাও।';
+    return;
+  }
+  const h = d / (1 / Math.tan(rad(b)) - 1 / Math.tan(rad(a))), near = h / Math.tan(rad(a)), far = near + d, P = fit(far, h);
+  const D = P(0, 0), C = P(d, 0), B = P(far, 0), A = P(far, h);
+  E('twoSvg').innerHTML = line(D, B, '#4b635f') + line(B, A, '#0f766e') + line(D, A, '#d9772b', true) + line(C, A, '#d9772b', true)
+    + arc(D, 0, b, 30) + arc(C, 0, a, 18)
+    + text(D[0], 220, 'দূরের', 'middle') + text(C[0], 234, 'কাছের', 'middle') + text(B[0] + 4, (A[1] + B[1]) / 2, 'h', 'start');
+  E('twoOut').textContent = 'h = d ÷ (1/tan ' + b + '° − 1/tan ' + a + '°) ≈ ' + fix(h) + ' মিটার। গোড়া থেকে কাছের স্থান ≈ ' + fix(near) + ' মিটার, দূরের স্থান ≈ ' + fix(far) + ' মিটার।';
+}
+
+function broken() {
+  const L = +E('bL').value, t = +E('bT').value, part = L / (1 + Math.sin(rad(t))), stand = L - part, d = part * Math.cos(rad(t)), P = fit(d, L);
+  const tip = P(0, 0), foot = P(d, 0), cut = P(d, stand), top = P(d, L);
+  E('brokenSvg').innerHTML = line(tip, foot, '#4b635f') + line(foot, cut, '#0f766e') + line(tip, cut, '#d9772b') + line(cut, top, '#9bb0ac', true) + arc(tip, 0, t, 24)
+    + text(foot[0] + 6, (foot[1] + cut[1]) / 2, fix(stand) + ' মি.', 'start') + text((tip[0] + cut[0]) / 2 - 6, (tip[1] + cut[1]) / 2 - 6, fix(part) + ' মি.', 'end') + text((tip[0] + foot[0]) / 2, 224, fix(d) + ' মিটার');
+  E('bLv').textContent = L + ' মিটার';
+  E('bTv').textContent = t + '°';
+  E('brokenOut').textContent = 'দাঁড়ানো অংশ ≈ ' + fix(stand) + ' মিটার, ভাঙা অংশ ≈ ' + fix(part) + ' মিটার, যোগফল ' + L + ' মিটার। গোড়া থেকে চূড়ার দূরত্ব ≈ ' + fix(d) + ' মিটার। দাঁড়ানো অংশের সঙ্গে ভাঙা অংশের কোণ ' + (90 - t) + '°।';
+}
+
+[[angle, ['aT']], [height, ['hD', 'hT']], [two, ['tA', 'tB', 'tD']], [broken, ['bL', 'bT']]].forEach(([draw, ids]) => {
+  ids.forEach(i => { E(i).oninput = draw; });
+  draw();
+});
+fromHash();
+</script>
+</body></html>

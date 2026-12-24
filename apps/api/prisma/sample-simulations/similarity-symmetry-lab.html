@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অনুপাত, সদৃশতা ও প্রতিসমতা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>অনুপাত, সদৃশতা ও প্রতিসমতা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="ratio">ক্ষেত্রফলের অনুপাত</button>
+  <button role="tab" data-lab-tab="parallel">সমান্তরাল ও সমদ্বিখণ্ডক</button>
+  <button role="tab" data-lab-tab="similar">সদৃশতা</button>
+  <button role="tab" data-lab-tab="area">ক্ষেত্রফল ও বিভক্তি</button>
+  <button role="tab" data-lab-tab="symmetry">প্রতিসমতা</button>
+</div>
+
+<section class="panel" id="p-ratio">
+<p class="lbl">দুটি ত্রিভুজের ভূমি ও উচ্চতা বদলাও (সে.মি.)। কোনো একটি মাপ সমান করলে কী হয় দেখো।</p>
+<div class="card" id="aCtl"></div>
+<div class="card"><svg id="aSvg" viewBox="0 0 360 170" role="img" aria-label="দুটি ত্রিভুজ"></svg></div>
+<p class="note" id="aOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-parallel">
+<p class="lbl">D বিন্দু সরাও। DE সবসময় BC এর সমান্তরাল। AB = 10, AC = 15 সে.মি.।</p>
+<div class="card" id="bCtl"></div>
+<div class="card"><svg id="bSvg" viewBox="0 0 360 220" role="img" aria-label="ত্রিভুজে সমান্তরাল রেখা"></svg></div>
+<p class="note" id="bOut" role="status"></p>
+<p class="lbl">এবার A কোণের সমদ্বিখণ্ডক: তিন বাহু বদলাও।</p>
+<div class="card" id="cCtl"></div>
+<div class="card"><svg id="cSvg" viewBox="0 0 360 220" role="img" aria-label="কোণের সমদ্বিখণ্ডক"></svg></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-similar">
+<p class="lbl">ছোট ত্রিভুজের বাহু 6, 5, 4 সে.মি.। গুণক k বদলাও। তারপর দেখো, প্রতিটি বাহুতে সমান সংখ্যা যোগ করলে কী হয়।</p>
+<div class="row card" id="dPick"></div>
+<div class="card" id="dCtl"></div>
+<div class="card"><svg id="dSvg" viewBox="0 0 360 200" role="img" aria-label="দুটি ত্রিভুজের তুলনা"></svg></div>
+<div class="card scroll" id="dTable"></div>
+<p class="note" id="dOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-area">
+<p class="lbl">বাহু k গুণ করলে কয়টি ছোট ত্রিভুজ লাগে গুনে দেখো।</p>
+<div class="card" id="eCtl"></div>
+<div class="card"><svg id="eSvg" viewBox="0 0 360 250" role="img" aria-label="ছোট ত্রিভুজ দিয়ে বড় ত্রিভুজ"></svg></div>
+<p class="note" id="eOut" role="status"></p>
+<p class="lbl">রেখাংশ AB কে m : n অনুপাতে ভাগ করার অঙ্কন।</p>
+<div class="card" id="fCtl"></div>
+<div class="card"><svg id="fSvg" viewBox="0 0 360 210" role="img" aria-label="রেখাংশ বিভক্তির অঙ্কন"></svg></div>
+<p class="note" id="fOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-symmetry">
+<p class="lbl">চিত্র বেছে নাও, ঘোরাও, আর প্রতিসাম্য রেখা দেখো। ধূসর রেখা আদি অবস্থান।</p>
+<div class="row card" id="gPick"></div>
+<div class="card" id="gCtl"></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 260" role="img" aria-label="প্রতিসম চিত্র"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const fix = v => String(Math.round(v * 100) / 100);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const ratio = (a, b) => a / gcd(a, b) + ' : ' + b / gcd(a, b);
+function sliders(box, defs, change) {
+  const val = {};
+  defs.forEach(([key, label, min, max, start, step]) => {
+    val[key] = start;
+    const l = document.createElement('label');
+    l.className = 'lbl'; l.style.display = 'block';
+    l.innerHTML = label + ' = <b>' + start + '</b><input type="range" min="' + min + '" max="' + max + '" step="' + (step || 1) + '" value="' + start + '">';
+    l.querySelector('input').oninput = e => { val[key] = +e.target.value; l.querySelector('b').textContent = e.target.value; change(val); };
+    E(box).appendChild(l);
+  });
+  change(val);
+  return val;
+}
+const line = (p, q, extra) => '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#24433e" stroke-width="1.6" ' + (extra || '') + '/>';
+const poly = (pts, fill) => '<polygon points="' + pts.join(' ') + '" fill="' + (fill || '#e6f4f1') + '" stroke="#24433e" stroke-width="1.6"/>';
+const label = (p, t, dx, dy) => '<text x="' + (p[0] + (dx || 0)) + '" y="' + (p[1] + (dy || 0)) + '" text-anchor="middle">' + t + '</text>';
+const mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+
+/* ---------- Area ratio of two triangles ---------- */
+sliders('aCtl', [['a', 'প্রথম ভূমি', 2, 12, 6], ['h', 'প্রথম উচ্চতা', 2, 10, 6], ['b', 'দ্বিতীয় ভূমি', 2, 12, 9], ['k', 'দ্বিতীয় উচ্চতা', 2, 10, 6]], v => {
+  const tri = (x, w, h, name) => {
+    const s = 12, B = [x, 145], C = [x + w * s, 145], A = [x + w * s * .4, 145 - h * s];
+    return poly([A, B, C]) + line(A, [A[0], 145], 'stroke-dasharray="4 3"') + label([x + w * s / 2, 163], name + ': ' + w + ' × ' + h);
+  };
+  E('aSvg').innerHTML = tri(12, v.a, v.h, 'প্রথম') + tri(196, v.b, v.k, 'দ্বিতীয়');
+  const p = v.a * v.h, q = v.b * v.k;
+  E('aOut').textContent = 'ক্ষেত্রফল ' + fix(p / 2) + ' ও ' + fix(q / 2) + ' বর্গ সে.মি.। অনুপাত ' + ratio(p, q) + '। ' +
+    (v.h === v.k && v.a === v.b ? 'ভূমি ও উচ্চতা দুটোই সমান, তাই ক্ষেত্রফল সমান।' :
+     v.h === v.k ? 'উচ্চতা সমান, তাই এটি ভূমির অনুপাত ' + ratio(v.a, v.b) + ' এর সমান।' :
+     v.a === v.b ? 'ভূমি সমান, তাই এটি উচ্চতার অনুপাত ' + ratio(v.h, v.k) + ' এর সমান।' :
+     'ভূমি ও উচ্চতা দুটোই আলাদা, তাই শুধু ভূমি বা শুধু উচ্চতার অনুপাত যথেষ্ট নয়।');
+});
+
+/* ---------- Parallel line ---------- */
+sliders('bCtl', [['d', 'AD (সে.মি.)', 1, 9, 4]], v => {
+  const A = [150, 20], B = [40, 190], C = [320, 190], D = mix(A, B, v.d / 10), F = mix(A, C, v.d / 10);
+  E('bSvg').innerHTML = poly([A, B, C], '#fff') + line(D, F, 'stroke-width="3"') + label(A, 'A', 0, -6) + label(B, 'B', -10, 8) + label(C, 'C', 10, 8) + label(D, 'D', -12, 4) + label(F, 'E', 12, 4);
+  const ae = 1.5 * v.d;
+  E('bOut').textContent = 'AD : DB = ' + v.d + ' : ' + (10 - v.d) + ' = ' + ratio(v.d, 10 - v.d) + '। AE = ' + fix(ae) + ', EC = ' + fix(15 - ae) + ', তাই AE : EC = ' + ratio(v.d, 10 - v.d) + '। দুই অনুপাত সমান।';
+});
+
+/* ---------- Angle bisector ---------- */
+sliders('cCtl', [['c', 'AB (সে.মি.)', 3, 12, 8], ['b', 'AC (সে.মি.)', 3, 12, 6], ['a', 'BC (সে.মি.)', 3, 12, 7]], v => {
+  const { a, b, c } = v;
+  if (a + b <= c || b + c <= a || c + a <= b) {
+    E('cSvg').innerHTML = label([180, 110], 'এই মাপে ত্রিভুজ হয় না');
+    E('cOut').textContent = 'যেকোনো দুই বাহুর যোগফল তৃতীয় বাহুর চেয়ে বড় হতে হবে।';
+    return;
+  }
+  const x = (c * c + a * a - b * b) / (2 * a), y = Math.sqrt(Math.max(c * c - x * x, 0));
+  const raw = [[x, y], [0, 0], [a, 0]];
+  const xs = raw.map(p => p[0]), lo = Math.min(...xs), w = Math.max(...xs) - lo, s = Math.min(300 / w, 165 / y);
+  const at = p => [180 + (p[0] - lo - w / 2) * s, 190 - p[1] * s];
+  const [A, B, C] = raw.map(at), bd = a * c / (b + c), D = at([bd, 0]);
+  E('cSvg').innerHTML = poly([A, B, C], '#fff') + line(A, D, 'stroke-width="3"') + label(A, 'A', 0, -6) + label(B, 'B', -10, 12) + label(C, 'C', 10, 12) + label(D, 'D', 0, 18);
+  E('cOut').textContent = 'BD ≈ ' + fix(bd) + ', DC ≈ ' + fix(a - bd) + ' সে.মি.। BD : DC = ' + ratio(c, b) + ' = AB : AC।';
+});
+
+/* ---------- Similarity ---------- */
+let mode = 0, dVal = null;
+function similar() {
+  if (!dVal) return;
+  const k = dVal.k, base = [6, 5, 4];
+  const big = base.map(s => mode ? s + 2 * (k - 1) : s * k);
+  const angles = ([a, b, c]) => {
+    const f = (p, q, r) => Math.acos((q * q + r * r - p * p) / (2 * q * r)) * 180 / Math.PI;
+    return [f(a, b, c), f(b, c, a), f(c, a, b)];
+  };
+  const draw = ([a, b, c], x0) => {
+    const x = (c * c + a * a - b * b) / (2 * a), y = Math.sqrt(c * c - x * x), s = 9;
+    return poly([[x0 + x * s, 175 - y * s], [x0, 175], [x0 + a * s, 175]]);
+  };
+  E('dSvg').innerHTML = draw(base, 14) + draw(big, 14 + 6 * 9 + 24) + label([41, 193], 'ছোট') + label([92 + big[0] * 4.5, 193], 'নতুন');
+  const p = angles(base), q = angles(big);
+  E('dTable').innerHTML = '<table><tr><th>ছোট বাহু</th><th>নতুন বাহু</th><th>অনুপাত</th><th>ছোট কোণ</th><th>নতুন কোণ</th></tr>' +
+    base.map((s, i) => '<tr><td>' + s + '</td><td>' + fix(big[i]) + '</td><td>' + fix(big[i] / s) + '</td><td>' + p[i].toFixed(1) + '°</td><td>' + q[i].toFixed(1) + '°</td></tr>').join('') + '</table>';
+  E('dOut').textContent = k === 1 ? 'k = 1: ত্রিভুজ দুটি সর্বসম, তাই সদৃশও।' :
+    mode ? 'প্রতিটি বাহুতে ' + fix(2 * (k - 1)) + ' যোগ হয়েছে। অনুপাত সমান নয়, কোণও বদলে গেছে: সদৃশ নয়।' :
+    'সব বাহু ' + k + ' গুণ। কোণ অপরিবর্তিত: ত্রিভুজ দুটি সদৃশ।';
+}
+chips('dPick', ['k দিয়ে গুণ', 'সমান সংখ্যা যোগ'], i => { mode = i; similar(); }, 0);
+sliders('dCtl', [['k', 'k', 1, 3, 2, .5]], v => { dVal = v; similar(); });
+
+/* ---------- Area of similar triangles ---------- */
+sliders('eCtl', [['k', 'k', 1, 6, 3]], v => {
+  const k = v.k, s = 48 * 5 / Math.max(k, 5), h = s * Math.sqrt(3) / 2;
+  const P = (row, i) => [180 - row * s / 2 + i * s, 8 + row * h];
+  let out = '';
+  for (let row = 0; row < k; row++) {
+    for (let i = 0; i <= row; i++) out += poly([P(row, i), P(row + 1, i), P(row + 1, i + 1)], '#7dd3c0');
+    for (let i = 0; i < row; i++) out += poly([P(row, i), P(row, i + 1), P(row + 1, i + 1)], '#fff');
+  }
+  E('eSvg').innerHTML = out;
+  E('eOut').textContent = 'বাহুর অনুপাত 1 : ' + k + ', ছোট ত্রিভুজ লাগে ' + k * k + 'টি। ক্ষেত্রফলের অনুপাত 1 : ' + k * k + '।';
+});
+
+/* ---------- Divide a segment ---------- */
+sliders('fCtl', [['m', 'm', 1, 6, 3], ['n', 'n', 1, 6, 2]], ({ m, n }) => {
+  const A = [30, 180], B = [320, 180], total = m + n, C = [260, 40], Q = mix(A, C, m / total), D = mix(A, B, m / total);
+  E('fSvg').innerHTML = line(A, B) + line(A, mix(A, C, 1.12)) + line(C, B) + line(Q, D, 'stroke-width="3"') +
+    label(A, 'A', -10, 6) + label(B, 'B', 12, 6) + label(C, 'C', -10, -4) + label(Q, 'E', -12, -2) + label(D, 'D', 0, 18) + label(mix(A, C, 1.12), 'X', 10, 4);
+  E('fOut').textContent = 'AE = ' + m + ', EC = ' + n + ' এবং ED ∥ CB, তাই AD : DB = ' + m + ' : ' + n + '। অর্থাৎ AD = AB এর ' + m + '/' + total + ' অংশ।';
+});
+
+/* ---------- Symmetry ---------- */
+const regular = n => Array.from({ length: n }, (_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [180 + 100 * Math.cos(t), 130 + 100 * Math.sin(t)]; });
+const through = deg => { const t = deg * Math.PI / 180, dx = 118 * Math.cos(t), dy = 118 * Math.sin(t); return line([180 - dx, 130 - dy], [180 + dx, 130 + dy], 'stroke-dasharray="5 4" style="stroke:#b45309"'); };
+// name, points, order of rotation, directions of the lines of symmetry in degrees.
+const SHAPES = [
+  ['সুষম বহুভুজ', null, 0, null],
+  ['আয়ত', [[80, 75], [280, 75], [280, 185], [80, 185]], 2, [0, 90]],
+  ['রম্বস', [[180, 40], [240, 130], [180, 220], [120, 130]], 2, [0, 90]],
+  ['সামান্তরিক', [[125, 80], [305, 80], [235, 180], [55, 180]], 2, []],
+  ['সমদ্বিবাহু ত্রিভুজ', [[180, 40], [250, 210], [110, 210]], 1, [90]]
+];
+let shape = 0, gVal = null;
+function symmetry() {
+  if (!gVal) return;
+  let [name, pts, order, axes] = SHAPES[shape];
+  if (!pts) {
+    const n = gVal.n;
+    pts = regular(n); order = n; name = 'সুষম ' + n + ' ভুজ';
+    axes = Array.from({ length: n }, (_, i) => 90 + i * 180 / n);
+  }
+  const t = gVal.a, matches = Math.abs(t * order / 360 - Math.round(t * order / 360)) < 1e-4;
+  E('gCtl').children[0].style.display = shape ? 'none' : 'block';
+  E('gSvg').innerHTML = poly(pts, 'none').replace('stroke="#24433e"', 'stroke="#9db5b0"') +
+    '<g transform="rotate(' + -t + ' 180 130)">' + poly(pts, matches ? '#7dd3c0' : '#e6f4f1') + '<circle cx="' + pts[0][0] + '" cy="' + pts[0][1] + '" r="6" fill="#0f766e"/></g>' +
+    axes.map(through).join('') + '<circle cx="180" cy="130" r="3" fill="#24433e"/>';
+  E('gOut').textContent = name + ': প্রতিসাম্য রেখা ' + axes.length + 'টি, ঘূর্ণন মাত্রা ' + order +
+    (order > 1 ? ', ক্ষুদ্রতম ঘূর্ণন কোণ ' + fix(360 / order) + '°। ' : ' (শুধু পূর্ণ পাকে মেলে)। ') +
+    fix(t) + '° ঘোরানোয় চিত্রটি আদি অবস্থানের সাথে ' + (matches ? 'মিলেছে।' : 'মেলেনি।');
+}
+chips('gPick', SHAPES.map(x => x[0]), i => { shape = i; symmetry(); }, 0);
+sliders('gCtl', [['n', 'বাহু সংখ্যা n', 3, 10, 6], ['a', 'ঘূর্ণন কোণ (ঘড়ির বিপরীতে, ডিগ্রি)', 0, 360, 0, 5]], v => { gVal = v; symmetry(); });
+{
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = 'পরের মিলের কোণে ঘোরাও';
+  b.onclick = () => {
+    const step = 360 / (SHAPES[shape][1] ? SHAPES[shape][2] : gVal.n);
+    const next = (Math.floor(gVal.a / step + 1e-6) + 1) * step;
+    const t = next > 360 + 1e-6 ? step : next;
+    const input = E('gCtl').children[1].querySelector('input');
+    gVal.a = Math.round(t * 1000) / 1000;
+    input.value = gVal.a; E('gCtl').children[1].querySelector('b').textContent = fix(gVal.a);
+    symmetry();
+  };
+  E('gCtl').appendChild(b);
+}
+fromHash();
+</script>
+</body>
+</html>

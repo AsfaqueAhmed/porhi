@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রেখা, কোণ ও ত্রিভুজ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>রেখা, কোণ ও ত্রিভুজ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="basics">দূরত্ব</button>
+  <button role="tab" data-lab-tab="angles">কোণ</button>
+  <button role="tab" data-lab-tab="parallel">সমান্তরাল রেখা</button>
+  <button role="tab" data-lab-tab="triangle">ত্রিভুজের কোণ</button>
+  <button role="tab" data-lab-tab="congruence">সর্বসমতা</button>
+  <button role="tab" data-lab-tab="sides">ত্রিভুজের বাহু</button>
+</div>
+
+<section class="panel" id="p-basics">
+<p class="lbl">সংখ্যারেখায় P, Q, R বিন্দু সরাও। দূরত্ব = স্থানাঙ্কের অন্তরের পরমমান।</p>
+<div class="card"><label class="lbl">P = <b id="bPv"></b><input type="range" id="bP" min="-10" max="10" value="-5" step="1"></label><label class="lbl">Q = <b id="bQv"></b><input type="range" id="bQ" min="-10" max="10" value="1" step="1"></label><label class="lbl">R = <b id="bRv"></b><input type="range" id="bR" min="-10" max="10" value="4" step="1"></label></div>
+<div class="card"><svg id="bSvg" viewBox="0 0 360 80" role="img" aria-label="সংখ্যারেখায় তিনটি বিন্দু"></svg></div>
+<p class="note" id="basicsOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-angles">
+<p class="lbl">OC রশ্মি ঘোরাও। সন্নিহিত, বিপ্রতীপ, পূরক ও সম্পূরক কোণ দেখো।</p>
+<div class="card"><label class="lbl">∠AOC = <b id="aTv"></b><input type="range" id="aT" min="1" max="359" value="50" step="1"></label></div>
+<div class="card"><svg id="aSvg" viewBox="0 0 360 240" role="img" aria-label="OA ও OC রশ্মির কোণ"></svg></div>
+<p class="note" id="anglesOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-parallel">
+<p class="lbl">দুটি রেখা সমান্তরাল। ছেদকের ঢাল বদলাও এবং একটি কোণ-জোড়া বেছে নাও।</p>
+<div class="card"><label class="lbl">∠EPB = <b id="lTv"></b><input type="range" id="lT" min="30" max="150" value="65" step="1"></label></div>
+<div class="row card" id="lPick"></div>
+<div class="card"><svg id="lSvg" viewBox="0 0 360 220" role="img" aria-label="সমান্তরাল রেখা ও ছেদক"></svg></div>
+<p class="note" id="parallelOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-triangle">
+<p class="lbl">∠A ও ∠B বদলাও। তৃতীয় কোণ ও C এর বহিঃস্থ কোণ নিজে থেকে বের হবে।</p>
+<div class="card"><label class="lbl">∠A = <b id="tAv"></b><input type="range" id="tA" min="10" max="150" value="60" step="1"></label><label class="lbl">∠B = <b id="tBv"></b><input type="range" id="tB" min="10" max="150" value="50" step="1"></label></div>
+<div class="card"><svg id="tSvg" viewBox="0 0 360 220" role="img" aria-label="ত্রিভুজ ও বহিঃস্থ কোণ"></svg></div>
+<p class="note" id="triangleOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-congruence">
+<p class="lbl">কোন তথ্যগুলো সমান জানা আছে, বেছে নাও। দেখো তাতে একটিই ত্রিভুজ হয় কি না।</p>
+<div class="row card" id="cPick"></div>
+<div class="card"><svg id="cSvg" viewBox="0 0 360 180" role="img" aria-label="প্রদত্ত তথ্যে সম্ভাব্য ত্রিভুজ"></svg></div>
+<p class="note" id="congruenceOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-sides">
+<p class="lbl">তিন বাহুর দৈর্ঘ্য (একক) বদলাও। ত্রিভুজ হলে মধ্যবিন্দু যোগ করা রেখাংশ DE দেখা যাবে।</p>
+<div class="card"><label class="lbl">a = BC = <b id="sAv"></b><input type="range" id="sA" min="1" max="15" value="8" step="1"></label><label class="lbl">b = CA = <b id="sBv"></b><input type="range" id="sB" min="1" max="15" value="6" step="1"></label><label class="lbl">c = AB = <b id="sCv"></b><input type="range" id="sC" min="1" max="15" value="10" step="1"></label></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 220" role="img" aria-label="তিন বাহুর ত্রিভুজ"></svg></div>
+<p class="note" id="sidesOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const num = v => String(v).replace('-', '−');
+const fx = v => num(Math.round(v * 100) / 100);
+const rad = d => d * Math.PI / 180;
+const line = (p, q, c, w, extra) => '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '" stroke="' + (c || '#24433e') + '" stroke-width="' + (w || 1.6) + '" fill="none" ' + (extra || '') + '/>';
+const label = (x, y, t) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + t + '</text>';
+const dot = (p, c) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + (c || '#0f766e') + '"/>';
+function slide(ids, draw) {
+  const run = () => { const v = ids.map(i => +E(i).value); ids.forEach((i, k) => E(i + 'v').textContent = num(v[k]) + (i[0] === 'a' || i[0] === 'l' || i[0] === 't' ? '°' : '')); draw(...v); };
+  ids.forEach(i => E(i).oninput = run);
+  run();
+}
+
+/* ---------- Number line ---------- */
+slide(['bP', 'bQ', 'bR'], (p, q, r) => {
+  const X = v => 180 + v * 16;
+  let s = line([10, 45], [350, 45]);
+  for (let v = -10; v <= 10; v++) { s += line([X(v), 41], [X(v), 49]); if (v % 5 === 0) s += label(X(v), 68, num(v)); }
+  [['P', p, 12, '#0f766e'], ['Q', q, 24, '#d9772b'], ['R', r, 36, '#7c3aed']].forEach(([n, v, y, c]) => { s += dot([X(v), 45], c) + label(X(v), y, n); });
+  E('bSvg').innerHTML = s;
+  const d = (a, b) => Math.abs(a - b);
+  let between = '';
+  if (p === q || q === r || p === r) between = 'অন্তত দুটি বিন্দু মিলে গেছে, তাই অন্তর্বর্তিতার প্রশ্ন নেই।';
+  else {
+    const [, mid] = [['P', p], ['Q', q], ['R', r]].sort((a, b) => a[1] - b[1]);
+    between = mid[0] + ' বিন্দুটি অপর দুটির অন্তর্বর্তী, কারণ দুই অংশের যোগফল পুরো দূরত্বের সমান।';
+  }
+  E('basicsOut').textContent = 'PQ = ' + d(p, q) + ', QR = ' + d(q, r) + ', PR = ' + d(p, r) + ' একক। ' + between;
+});
+
+/* ---------- Angles ---------- */
+slide(['aT'], t => {
+  const O = [180, 120], at = (d, r) => [180 + r * Math.cos(rad(d)), 120 - r * Math.sin(rad(d))];
+  const arc = 'M' + at(0, 30).join(' ') + 'A30 30 0 ' + (t > 180 ? 1 : 0) + ' 0 ' + at(t, 30).join(' ');
+  E('aSvg').innerHTML = line(at(180, 110), at(0, 110)) + line(O, at(t, 96), '#0f766e', 2.5) + line(O, at(t + 180, 96), '#0f766e', 1.5, 'stroke-dasharray="5 4"') +
+    '<path d="' + arc + '" fill="none" stroke="#d9772b" stroke-width="2.5"/>' + dot(O) + label(...at(0, 130), 'A') + label(...at(180, 130), 'B') + label(...at(t, 108), 'C') + label(...at(t + 180, 108), 'D') + label(195, 137, 'O');
+  const type = t < 90 ? 'সূক্ষ্মকোণ' : t === 90 ? 'সমকোণ' : t < 180 ? 'স্থূলকোণ' : t === 180 ? 'সরলকোণ' : 'প্রবৃদ্ধ কোণ';
+  let out = '∠AOC = ' + t + '° (' + type + ')। ';
+  if (t < 180) out += 'সন্নিহিত ∠COB = ' + (180 - t) + '°। বিপ্রতীপ ∠BOD = ' + t + '°, ∠AOD = ' + (180 - t) + '°। সম্পূরক কোণ ' + (180 - t) + '°। ';
+  else out += 'ঘড়ির উল্টো দিকে মাপা হয়েছে; অপর পাশের কোণ ' + (360 - t) + '°। ';
+  out += t < 90 ? 'পূরক কোণ ' + (90 - t) + '°।' : 'এর পূরক কোণ নেই।';
+  E('anglesOut').textContent = out;
+});
+
+/* ---------- Parallel lines ---------- */
+const PAIRS = [['অনুরূপ', ['EPB', 'PQD']], ['একান্তর', ['APQ', 'PQD']], ['একই পাশের অন্তঃস্থ', ['BPQ', 'PQD']], ['বিপ্রতীপ', ['EPB', 'APQ']]];
+let pair = 0;
+function parallel() {
+  const t = +E('lT').value;
+  E('lTv').textContent = t + '°';
+  const dx = 50 / Math.tan(rad(t)), P = [180 + dx, 60], Q = [180 - dx, 160];
+  const ux = Math.cos(rad(t)), uy = -Math.sin(rad(t));
+  const ang = { EPB: [P, 0, t], APQ: [P, 180, 180 + t], BPQ: [P, 180 + t, 360], PQD: [Q, 0, t] };
+  const sector = ([C, a, b], c) => {
+    const at = d => [C[0] + 22 * Math.cos(rad(d)), C[1] - 22 * Math.sin(rad(d))];
+    return '<path d="M' + C.join(' ') + 'L' + at(a).join(' ') + 'A22 22 0 ' + (b - a > 180 ? 1 : 0) + ' 0 ' + at(b).join(' ') + 'Z" fill="' + c + '" fill-opacity=".55"/>';
+  };
+  const E1 = [P[0] + 40 * ux, P[1] + 40 * uy], F = [Q[0] - 40 * ux, Q[1] - 40 * uy];
+  const names = PAIRS[pair][1];
+  E('lSvg').innerHTML = sector(ang[names[0]], '#5eead4') + sector(ang[names[1]], '#fbbf24') + line([20, 60], [340, 60]) + line([20, 160], [340, 160]) + line(E1, F, '#0f766e', 2) +
+    label(14, 52, 'A') + label(346, 52, 'B') + label(14, 176, 'C') + label(346, 176, 'D') + label(E1[0] + 12, E1[1] + 6, 'E') + label(F[0] - 12, F[1], 'F') + label(P[0] - 12, 52, 'P') + label(Q[0] + 12, 176, 'Q');
+  const val = n => ang[n][2] - ang[n][1];
+  E('parallelOut').textContent = PAIRS[pair][0] + ' কোণ: ∠' + names[0] + ' = ' + val(names[0]) + '°, ∠' + names[1] + ' = ' + val(names[1]) + '°। ' +
+    (pair === 2 ? 'সমষ্টি 180°।' : pair === 3 ? 'একই শীর্ষে বিপরীত কোণ, তাই সমান।' : 'রেখা দুটি সমান্তরাল বলে সমান।');
+}
+E('lT').oninput = parallel;
+chips('lPick', PAIRS.map(p => p[0]), i => { pair = i; parallel(); }, 0);
+
+/* ---------- Triangle angles ---------- */
+function fit(pts, w, h, pad) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.min((w - 2 * pad) / (x1 - x0 || 1), (h - 2 * pad) / (y1 - y0 || 1));
+  return pts.map(p => [(w - k * (x1 - x0)) / 2 + k * (p[0] - x0), (h + k * (y1 - y0)) / 2 - k * (p[1] - y0)]);
+}
+slide(['tA', 'tB'], (a, b) => {
+  const c = 180 - a - b;
+  if (c <= 0) { E('tSvg').innerHTML = ''; E('triangleOut').textContent = '∠A + ∠B = ' + (a + b) + '°, যা 180° বা তার বেশি। এমন ত্রিভুজ হয় না।'; return; }
+  const AB = Math.sin(rad(c)), BC = Math.sin(rad(a)), A = [AB * Math.cos(rad(b)), AB * Math.sin(rad(b))];
+  const [p, q, r, d] = fit([A, [0, 0], [BC, 0], [BC * 1.3 + 0.1, 0]], 360, 220, 28);
+  E('tSvg').innerHTML = line(p, q) + line(q, r) + line(r, p) + line(r, d, '#d9772b', 2.5) + label(p[0], p[1] - 8, 'A') + label(q[0] - 10, q[1] + 16, 'B') + label(r[0], r[1] + 16, 'C') + label(d[0] + 10, d[1] + 16, 'D');
+  const big = Math.max(a, b, c);
+  const sides = a === b && b === c ? 'সমবাহু' : a === b || b === c || a === c ? 'সমদ্বিবাহু' : 'বিষমবাহু';
+  E('triangleOut').textContent = '∠ACB = 180° − ' + a + '° − ' + b + '° = ' + c + '°। বহিঃস্থ ∠ACD = ∠A + ∠B = ' + (a + b) + '°। কোণভেদে ' + (big > 90 ? 'স্থূলকোণী' : big === 90 ? 'সমকোণী' : 'সূক্ষ্মকোণী') + ', বাহুভেদে ' + sides + '।';
+});
+
+/* ---------- Congruence ---------- */
+const tri = (pts, ox, c) => '<path d="M' + pts.map(p => (p[0] + ox) + ' ' + p[1]).join('L') + 'Z" fill="none" stroke="' + (c || '#24433e') + '" stroke-width="2"/>';
+const BASE = [[20, 140], [140, 140], [60, 50]];
+const CASES = [
+  ['বাহু-বাহু-বাহু', true, 'তিন বাহু জানা থাকলে ত্রিভুজের আকার ও মাপ একটিই হয়। সর্বসম।'],
+  ['বাহু-কোণ-বাহু', true, 'দুই বাহু ও মাঝের কোণ জানা থাকলে তৃতীয় বাহু নির্দিষ্ট হয়ে যায়। সর্বসম।'],
+  ['কোণ-বাহু-কোণ', true, 'একটি বাহুর দুই প্রান্তের কোণ জানা থাকলে রশ্মি দুটি একটিই বিন্দুতে মেলে। সর্বসম।'],
+  ['অতিভুজ-বাহু', true, 'সমকোণী ত্রিভুজে অতিভুজ ও এক বাহু জানলে পিথাগোরাস থেকে তৃতীয় বাহু পাওয়া যায়। সর্বসম।'],
+  ['কোণ-কোণ-কোণ', false, 'কোণ একই হলেও ত্রিভুজ ছোট বা বড় হতে পারে। সর্বসম নাও হতে পারে।'],
+  ['বাহু-বাহু-কোণ', false, 'কোণটি দুই বাহুর মাঝে না হলে দুটি ভিন্ন ত্রিভুজ পাওয়া যেতে পারে। সর্বসম নাও হতে পারে।']
+];
+chips('cPick', CASES.map(x => x[0]), i => {
+  let s;
+  if (i === 3) { const t = [[20, 140], [140, 140], [20, 50]]; s = tri(t, 0) + tri(t, 190) + '<path d="M20 128h12v12M210 128h12v12" fill="none" stroke="#d9772b" stroke-width="2"/>'; }
+  else if (i === 4) s = tri(BASE, 0) + tri([[20, 140], [92, 140], [44, 86]], 190, '#d9772b');
+  else if (i === 5) {
+    // Same angle at B, same BA and same length AC, but C lands in two places.
+    const A = [100, 50], B = [20, 140];
+    s = tri([B, [150, 140], A], 0) + tri([B, [50, 140], A], 190, '#d9772b') + line(A, [50, 140], '#d9772b', 1.5, 'stroke-dasharray="5 4"');
+  } else s = tri(BASE, 0) + tri(BASE, 190);
+  E('cSvg').innerHTML = s + label(85, 168, 'ত্রিভুজ ১') + label(270, 168, 'ত্রিভুজ ২');
+  E('congruenceOut').textContent = CASES[i][2];
+}, 0);
+
+/* ---------- Triangle sides ---------- */
+slide(['sA', 'sB', 'sC'], (a, b, c) => {
+  const longest = Math.max(a, b, c), rest = a + b + c - longest;
+  if (rest <= longest) {
+    E('sSvg').innerHTML = '';
+    E('sidesOut').textContent = 'ত্রিভুজ হয় না: ছোট দুই বাহুর সমষ্টি ' + rest + (rest === longest ? ' বৃহত্তম বাহুর সমান, বিন্দু তিনটি এক রেখায় পড়ে।' : ' বৃহত্তম বাহু ' + longest + ' এর চেয়ে ছোট।');
+    return;
+  }
+  const x = (c * c + a * a - b * b) / (2 * a), y = Math.sqrt(Math.max(0, c * c - x * x));
+  const [A, B, C] = fit([[x, y], [0, 0], [a, 0]], 360, 220, 28);
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], D = mid(A, B), F = mid(A, C);
+  E('sSvg').innerHTML = line(A, B) + line(B, C) + line(C, A) + line(D, F, '#d9772b', 2.5) + label(A[0], A[1] - 8, 'A') + label(B[0] - 10, B[1] + 14, 'B') + label(C[0] + 10, C[1] + 14, 'C') + label(D[0] - 12, D[1], 'D') + label(F[0] + 12, F[1], 'E');
+  const l2 = longest * longest, other = a * a + b * b + c * c - l2;
+  const kind = l2 === other ? 'সমকোণী (পিথাগোরাস খাটে)' : l2 > other ? 'স্থূলকোণী' : 'সূক্ষ্মকোণী';
+  const bigs = [['∠A', a], ['∠B', b], ['∠C', c]].filter(v => v[1] === longest).map(v => v[0]).join(' ও ');
+  E('sidesOut').textContent = 'ত্রিভুজ হয়। বৃহত্তম কোণ ' + bigs + '। DE ∥ BC এবং DE = ' + fx(a / 2) + ' একক। বড় বাহুর বর্গ ' + l2 + ', অপর দুটির বর্গের যোগফল ' + other + ': ' + kind + '।';
+});
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সরল সহসমীকরণ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সরল সহসমীকরণ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="consistency">সমাধান যোগ্যতা</button>
+  <button role="tab" data-lab-tab="solve">অপনয়ন</button>
+  <button role="tab" data-lab-tab="cross">আড়গুণন</button>
+  <button role="tab" data-lab-tab="graph">লেখচিত্র</button>
+  <button role="tab" data-lab-tab="word">বাস্তব সমস্যা</button>
+</div>
+
+<section class="panel" id="p-consistency">
+<p class="lbl">জোট: a₁x + b₁y = c₁ এবং a₂x + b₂y = c₂। সহগ বদলাও, অনুপাত ও রেখার অবস্থান দেখো।</p>
+<div class="card" id="kIn"></div>
+<div class="card"><svg id="kSvg" viewBox="0 0 360 360" role="img" aria-label="দুই সমীকরণের রেখা"></svg></div>
+<p class="note" id="kOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-solve">
+<p class="lbl">অপনয়ন পদ্ধতির ধাপ দেখো। আগে y সরানো হয়।</p>
+<div class="card" id="sIn"></div>
+<div class="card" id="sOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-cross">
+<p class="lbl">আদর্শ আকার: a₁x + b₁y + c₁ = 0 এবং a₂x + b₂y + c₂ = 0।</p>
+<div class="card" id="cIn"></div>
+<div class="card" id="cOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-graph">
+<p class="lbl">দুই রেখা y = mx + k। ঢাল m ও ধ্রুবক k সরাও; কমলা বিন্দুটি সমাধান।</p>
+<div class="card" id="gIn"></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 360" role="img" aria-label="ছক কাগজে দুই রেখা"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-word">
+<p class="lbl">সমস্যার ধরন বেছে নাও, তারপর তথ্য বদলে দেখো।</p>
+<div class="row card" id="wPick"></div>
+<div class="card" id="wIn"></div>
+<div class="card" id="wOut" role="status"></div>
+</section>
+</div>
+<script>
+
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, initial) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === initial);
+  });
+  pick(initial);
+}
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const num = v => String(v).replace('-', '−');
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const frac = (n, d) => { if (!n) return '0'; const g = gcd(n, d), s = d < 0 ? -1 : 1; n = s * n / g; d = s * d / g; return d === 1 ? num(n) : num(n) + '/' + d; };
+const par = v => v < 0 ? '(' + num(v) + ')' : String(v);
+const term = (a, v, first) => {
+  if (!a) return '';
+  const sign = first ? (a < 0 ? '−' : '') : (a < 0 ? ' − ' : ' + ');
+  return sign + (Math.abs(a) === 1 && v ? '' : Math.abs(a)) + v;
+};
+const lhs = (a, b) => (term(a, 'x', true) + term(b, 'y', !a)) || '0';
+const eq = (a, b, c) => lhs(a, b) + ' = ' + num(c);
+
+/* Labelled sliders; returns a reader of the current values. */
+function sliders(box, list, change) {
+  E(box).innerHTML = list.map(([id, label, min, max, value]) => '<label class="lbl" style="display:block">' + label + ' = <b id="' + id + 'v"></b><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" value="' + value + '"></label>').join('');
+  const run = () => {
+    const v = list.map(([id]) => +E(id).value);
+    list.forEach(([id], i) => { E(id + 'v').textContent = num(v[i]); });
+    change(v);
+  };
+  list.forEach(([id]) => { E(id).oninput = run; });
+  run();
+}
+
+/* kind: one, many, none or bad (an equation with both coefficients zero) */
+function solve(a1, b1, c1, a2, b2, c2) {
+  if ((!a1 && !b1) || (!a2 && !b2)) return { kind: 'bad' };
+  const D = a1 * b2 - a2 * b1, Dx = c1 * b2 - c2 * b1, Dy = a1 * c2 - a2 * c1;
+  if (D) return { kind: 'one', D, Dx, Dy };
+  return { kind: Dx || Dy ? 'none' : 'many' };
+}
+const BAD = 'একটি সমীকরণে x ও y দুটির সহগই 0। অন্তত একটি সহগ অশূন্য নাও।';
+
+/* Grid from −10 to 10 and lines ax + by = c clipped to it. */
+function draw(box, lines, point) {
+  const P = v => 180 + v * 16, Q = v => 180 - v * 16;
+  let s = '<defs><clipPath id="' + box + 'c"><rect x="20" y="20" width="320" height="320"/></clipPath></defs>';
+  range(-10, 10).forEach(v => { s += '<path d="M' + P(v) + ' 20V340M20 ' + Q(v) + 'H340" stroke="#d5e3e0"/>'; });
+  s += '<path d="M12 180H348M180 12V348" stroke="#24433e" stroke-width="1.6"/><text x="347" y="173">X</text><text x="186" y="16">Y</text><text x="168" y="194">O</text>';
+  [-8, -4, 4, 8].forEach(v => { s += '<text x="' + P(v) + '" y="194" text-anchor="middle">' + num(v) + '</text><text x="175" y="' + (Q(v) + 4) + '" text-anchor="end">' + num(v) + '</text>'; });
+  s += '<g clip-path="url(#' + box + 'c)">';
+  lines.forEach(([a, b, c], i) => {
+    if (!a && !b) return;
+    const d = b ? 'M' + P(-10) + ' ' + Q((c + 10 * a) / b) + 'L' + P(10) + ' ' + Q((c - 10 * a) / b) : 'M' + P(c / a) + ' 20V340';
+    s += '<path d="' + d + '" fill="none" stroke="' + (i ? '#7c3aed' : '#0f766e') + '" stroke-width="' + (i ? 2.5 : 4.5) + '"' + (i ? ' stroke-dasharray="8 5"' : '') + '/>';
+  });
+  if (point) s += '<circle cx="' + P(point[0]) + '" cy="' + Q(point[1]) + '" r="6" fill="#d9772b"/>';
+  E(box).innerHTML = s + '</g>';
+}
+const shown = p => Math.abs(p[0]) <= 10 && Math.abs(p[1]) <= 10;
+
+/* ---------- Consistency ---------- */
+const six = v => [['a1', 'a₁', v[0]], ['b1', 'b₁', v[1]], ['c1', 'c₁', v[2]], ['a2', 'a₂', v[3]], ['b2', 'b₂', v[4]], ['c2', 'c₂', v[5]]];
+const sixSliders = (box, prefix, init, change) => sliders(box, six(init).map(([id, l, v]) => [prefix + id, l, -8, 8, v]), change);
+sixSliders('kIn', 'k', [1, 1, 5, 2, -1, 4], ([a1, b1, c1, a2, b2, c2]) => {
+  const s = solve(a1, b1, c1, a2, b2, c2);
+  const ratio = (p, q) => q ? frac(p, q) : 'অসংজ্ঞায়িত';
+  let out = eq(a1, b1, c1) + ' (সবুজ), ' + eq(a2, b2, c2) + ' (বেগুনি)। ';
+  let point = null;
+  if (s.kind === 'bad') out = BAD;
+  else {
+    out += 'a₁/a₂ = ' + ratio(a1, a2) + ', b₁/b₂ = ' + ratio(b1, b2) + ', c₁/c₂ = ' + ratio(c1, c2) + '। ';
+    if (!a2 || !b2 || !c2) out += 'হর 0 হলে অনুপাতের বদলে আড়গুণফল a₁b₂ − a₂b₁ = ' + num(a1 * b2 - a2 * b1) + ' দেখো। ';
+    if (s.kind === 'one') {
+      point = [s.Dx / s.D, s.Dy / s.D];
+      out += 'সমঞ্জস্য ও অনির্ভরশীল, একটিমাত্র সমাধান (' + frac(s.Dx, s.D) + ', ' + frac(s.Dy, s.D) + ')' + (shown(point) ? '।' : ', যা ছবির বাইরে।');
+    } else if (s.kind === 'many') out += 'সমঞ্জস্য ও নির্ভরশীল, অসংখ্য সমাধান। রেখা দুটি সমাপতিত।';
+    else out += 'অসমঞ্জস্য ও অনির্ভরশীল, কোনো সমাধান নেই। রেখা দুটি সমান্তরাল।';
+  }
+  draw('kSvg', [[a1, b1, c1], [a2, b2, c2]], point);
+  E('kOut').textContent = out;
+});
+
+/* ---------- Elimination ---------- */
+sixSliders('sIn', 's', [3, 2, 12, 2, -3, -5], ([a1, b1, c1, a2, b2, c2]) => {
+  const s = solve(a1, b1, c1, a2, b2, c2), steps = [eq(a1, b1, c1) + ' … (১)', eq(a2, b2, c2) + ' … (২)'];
+  if (s.kind === 'bad') steps.push(BAD);
+  else if (s.kind === 'many') steps.push('একটি সমীকরণ অন্যটির গুণিতক। অসংখ্য সমাধান।');
+  else if (s.kind === 'none') steps.push('চলক সরালে একটি অসম্ভব উক্তি পাওয়া যায়। কোনো সমাধান নেই।');
+  else {
+    if (b1 && b2) {
+      const l = Math.abs(b1 * b2) / gcd(b1, b2), m = l / Math.abs(b1), n = l / Math.abs(b2), sg = b1 * b2 > 0 ? -1 : 1;
+      const A = m * a1 + sg * n * a2, C = m * c1 + sg * n * c2;
+      steps.push('(১) × ' + m + ': ' + eq(m * a1, m * b1, m * c1), '(২) × ' + n + ': ' + eq(n * a2, n * b2, n * c2),
+        (sg > 0 ? 'যোগ করে: ' : 'বিয়োগ করে: ') + eq(A, 0, C), 'x = ' + frac(C, A));
+    } else {
+      const [a, c, no] = b1 ? [a2, c2, '২'] : [a1, c1, '১'];
+      steps.push('(' + no + ') এ y নেই, তাই সরাসরি x = ' + frac(c, a));
+    }
+    const [a, b, c] = b1 ? [a1, b1, c1] : [a2, b2, c2];
+    steps.push('x এর মান বসিয়ে ' + lhs(0, b) + ' = ' + num(c) + ' − ' + par(a) + ' × ' + (s.Dx * s.D < 0 ? '(' + frac(s.Dx, s.D) + ')' : frac(s.Dx, s.D)), 'y = ' + frac(s.Dy, s.D),
+      '<b class="num">(x, y) = (' + frac(s.Dx, s.D) + ', ' + frac(s.Dy, s.D) + ')</b>');
+  }
+  E('sOut').innerHTML = steps.map(t => '<p class="step">' + t + '</p>').join('');
+});
+
+/* ---------- Cross multiplication ---------- */
+sixSliders('cIn', 'c', [2, 3, -13, 4, -1, -5], ([a1, b1, c1, a2, b2, c2]) => {
+  const p = b1 * c2 - b2 * c1, q = c1 * a2 - c2 * a1, D = a1 * b2 - a2 * b1;
+  const steps = [eq0(a1, b1, c1), eq0(a2, b2, c2)];
+  if ((!a1 && !b1) || (!a2 && !b2)) steps.push(BAD);
+  else {
+    steps.push('b₁c₂ − b₂c₁ = ' + par(b1) + '×' + par(c2) + ' − ' + par(b2) + '×' + par(c1) + ' = ' + num(p),
+      'c₁a₂ − c₂a₁ = ' + par(c1) + '×' + par(a2) + ' − ' + par(c2) + '×' + par(a1) + ' = ' + num(q),
+      'a₁b₂ − a₂b₁ = ' + par(a1) + '×' + par(b2) + ' − ' + par(a2) + '×' + par(b1) + ' = ' + num(D));
+    if (D) steps.push('x/' + par(p) + ' = y/' + par(q) + ' = 1/' + par(D), '<b class="num">(x, y) = (' + frac(p, D) + ', ' + frac(q, D) + ')</b>');
+    else steps.push('a₁b₂ − a₂b₁ = 0, তাই অনন্য সমাধান নেই। ' + (p || q ? 'জোটটির কোনো সমাধান নেই।' : 'জোটটির অসংখ্য সমাধান।'));
+  }
+  E('cOut').innerHTML = steps.map(t => '<p class="step">' + t + '</p>').join('');
+});
+function eq0(a, b, c) { return (lhs(a, b) === '0' ? num(c) : lhs(a, b) + term(c, '', false)) + ' = 0'; }
+
+/* ---------- Graph ---------- */
+sliders('gIn', [['gm', 'প্রথম রেখার m', -4, 4, 2], ['gk', 'প্রথম রেখার k', -6, 6, -1], ['gn', 'দ্বিতীয় রেখার m', -4, 4, -1], ['gl', 'দ্বিতীয় রেখার k', -6, 6, 5]], ([m, k, n, l]) => {
+  const line = (m, k) => 'y = ' + ((term(m, 'x', true) + term(k, '', !m)) || '0');
+  let out = line(m, k) + ' (সবুজ), ' + line(n, l) + ' (বেগুনি)। ', point = null;
+  if (m === n) out += k === l ? 'রেখা দুটি সমাপতিত: অসংখ্য সমাধান।' : 'রেখা দুটি সমান্তরাল: কোনো সমাধান নেই।';
+  else {
+    const xn = l - k, d = m - n, yn = m * l - n * k;
+    point = [xn / d, yn / d];
+    out += 'ছেদবিন্দু (' + frac(xn, d) + ', ' + frac(yn, d) + ')' + (shown(point) ? '।' : ', যা ছবির বাইরে।');
+  }
+  draw('gSvg', [[-m, 1, k], [-n, 1, l]], point);
+  E('gOut').textContent = out;
+});
+
+/* ---------- Word problems ---------- */
+const lines = list => { E('wOut').innerHTML = list.map(t => '<p class="step">' + t + '</p>').join(''); };
+const WORD = [
+  () => sliders('wIn', [['wa', 'অঙ্কদ্বয়ের যোগফল', 1, 18, 11], ['wb', 'বিনিময়ে যত বাড়ে (ঋণাত্মক হলে কমে)', -72, 72, 27]], ([S, d]) => {
+    const head = ['দশক x, একক y: x + y = ' + S, '(10y + x) − (10x + y) = ' + num(d) + ', অর্থাৎ 9(y − x) = ' + num(d)];
+    const x = (S - d / 9) / 2, y = S - x;
+    if (d % 9 || !Number.isInteger(x) || x < 1 || x > 9 || y < 0 || y > 9) lines([...head, 'এই তথ্যে কোনো দুই অঙ্কের সংখ্যা হয় না। পার্থক্য 9 এর গুণিতক এবং অঙ্ক দুটি 0 থেকে 9 (দশক অন্তত 1) হতে হবে।']);
+    else lines([...head, 'x = ' + x + ', y = ' + y, '<b class="num">সংখ্যাটি ' + (10 * x + y) + '</b>']);
+  }),
+  () => sliders('wIn', [['wa', 'এখন পিতা পুত্রের কত গুণ', 2, 8, 3], ['wb', 'কত বছর পর', 1, 30, 12], ['wc', 'তখন কত গুণ হবে', 2, 8, 2]], ([m, n, k]) => {
+    const head = ['পিতা x, পুত্র y বছর: x = ' + m + 'y', 'x + ' + n + ' = ' + k + '(y + ' + n + ')'];
+    if (m <= k) lines([...head, 'ভবিষ্যতে গুণিতকটি কমে যায়। তাই "তখন কত গুণ" এখনকার চেয়ে ছোট হতে হবে।']);
+    else { const p = n * (k - 1), d = m - k; lines([...head, 'y = ' + frac(p, d) + ', x = ' + frac(m * p, d), '<b class="num">পিতা ' + frac(m * p, d) + ' বছর, পুত্র ' + frac(p, d) + ' বছর</b>']); }
+  }),
+  () => sliders('wIn', [['wa', 'অনুকূলে বেগ (কি.মি./ঘণ্টা)', 1, 30, 15], ['wb', 'প্রতিকূলে বেগ (কি.মি./ঘণ্টা)', 1, 30, 5]], ([p, q]) => {
+    const head = ['স্থির পানিতে নৌকা u, স্রোত v: u + v = ' + p, 'u − v = ' + q];
+    if (q > p) lines([...head, 'প্রতিকূলের বেগ অনুকূলের চেয়ে বেশি হতে পারে না।']);
+    else lines([...head, '<b class="num">u = ' + frac(p + q, 2) + ', v = ' + frac(p - q, 2) + ' কি.মি./ঘণ্টা</b>']);
+  }),
+  () => sliders('wIn', [['wa', 'কয়টার পরে', 0, 11, 3]], ([h]) => {
+    const n = 60 * h, m = Math.floor(n / 11), rest = n % 11, hour = h || 12;
+    const head = [hour + ' টা বেজে y মিনিটে কাঁটা দুটি মিললে: 5 × ' + h + ' + y/12 = y', 'y = ' + frac(n, 11)];
+    if (h === 11) lines([...head, 'y = 60 মিনিট মানে ঠিক 12 টা। এটি পরের ঘরের (12 টা) মিলন, নতুন কোনো সময় নয়।']);
+    else lines([...head, '<b class="num">' + hour + ' টা ' + m + (rest ? ' পূর্ণ ' + rest + '/11' : '') + ' মিনিট</b>']);
+  })
+];
+chips('wPick', ['সংখ্যা', 'বয়স', 'নৌকা ও স্রোত', 'ঘড়ি'], i => WORD[i](), 0);
+fromHash();
+</script>
+</body></html>

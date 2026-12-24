@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ব্যবহারিক জ্যামিতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ব্যবহারিক জ্যামিতি ল্যাব</h1>
+<p class="lbl">মাপ বদলাও, তারপর ধাপের স্লাইডার টেনে অঙ্কনটি একটু একটু করে দেখো। দৈর্ঘ্য সে.মি. এককে, কোণ ডিগ্রিতে; ফল দুই দশমিক স্থান পর্যন্ত।</p>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="basic">মৌলিক অঙ্কন</button>
+  <button role="tab" data-lab-tab="sumdiff">সমষ্টি ও অন্তর</button>
+  <button role="tab" data-lab-tab="perimeter">পরিসীমা</button>
+  <button role="tab" data-lab-tab="quad">চতুর্ভুজ</button>
+  <button role="tab" data-lab-tab="para">বিশেষ চতুর্ভুজ</button>
+</div>
+<section class="panel" id="p-basic"></section>
+<section class="panel" id="p-sumdiff"></section>
+<section class="panel" id="p-perimeter"></section>
+<section class="panel" id="p-quad"></section>
+<section class="panel" id="p-para"></section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+/* ---------- Exact geometry (y axis points up) ---------- */
+const rad = d => d * Math.PI / 180;
+const P = (x, y) => ({ x, y });
+const polar = (o, r, deg) => P(o.x + r * Math.cos(rad(deg)), o.y + r * Math.sin(rad(deg)));
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const mid = (a, b) => P((a.x + b.x) / 2, (a.y + b.y) / 2);
+const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+/* Where ray from p (direction a) meets ray from q (direction b): distances along each, or null if parallel. */
+function meet(p, a, q, b) {
+  const u = polar(P(0, 0), 1, a), v = polar(P(0, 0), 1, b), den = u.x * v.y - u.y * v.x;
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((q.x - p.x) * v.y - (q.y - p.y) * v.x) / den, w = ((q.x - p.x) * u.y - (q.y - p.y) * u.x) / den;
+  return { p: P(p.x + t * u.x, p.y + t * u.y), t, w };
+}
+/* Third vertex at distance r from p and s from q, to the left of p→q (side = 1) or the right (-1). */
+function third(p, r, q, s, side) {
+  const d = dist(p, q);
+  if (d < 1e-9 || r + s <= d + 1e-9 || Math.abs(r - s) >= d - 1e-9) return null;
+  const k = (r * r - s * s + d * d) / (2 * d), h = Math.sqrt(Math.max(0, r * r - k * k));
+  const ux = (q.x - p.x) / d, uy = (q.y - p.y) / d;
+  return P(p.x + k * ux - side * h * uy, p.y + k * uy + side * h * ux);
+}
+const convex = q => { const s = q.map((p, i) => Math.sign(cross(p, q[(i + 1) % 4], q[(i + 2) % 4]))); return s.every(v => v === s[0] && v !== 0); };
+const dirOf = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+const angleAt = (v, a, b) => Math.abs(((dirOf(v, a) - dirOf(v, b)) % 360 + 540) % 360 - 180);
+const f = v => String(Math.round(v * 100) / 100).replace('-', '−');
+
+/* ---------- Drawing items; the last argument is the step that adds the item ---------- */
+const seg = (a, b, s, k) => ({ t: 'seg', a, b, s, k });
+const pt = (p, n, s) => ({ t: 'pt', p, n, s });
+const arc = (o, p, s) => ({ t: 'arc', o, p, s });
+const ang = (v, a, b, n, s) => ({ t: 'ang', v, a, b, n, s });
+const sides = (names, p, s) => p.map((a, i) => seg(a, p[(i + 1) % p.length], s, 'main'));
+
+function svg(items, step, label) {
+  const all = [];
+  items.forEach(i => { if (i.t === 'seg') all.push(i.a, i.b); else if (i.t === 'pt') all.push(i.p); else if (i.t === 'arc') all.push(i.p); });
+  const xs = all.map(p => p.x), ys = all.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.min(312 / Math.max(x1 - x0, .001), 232 / Math.max(y1 - y0, .001));
+  const X = p => 180 + (p.x - (x0 + x1) / 2) * k, Y = p => 140 - (p.y - (y0 + y1) / 2) * k;
+  const at = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+  const pts = items.filter(i => i.t === 'pt'), cx = pts.reduce((s, i) => s + X(i.p), 0) / pts.length, cy = pts.reduce((s, i) => s + Y(i.p), 0) / pts.length;
+  let out = '';
+  items.filter(i => i.s <= step).forEach(i => {
+    const now = i.s === step;
+    if (i.t === 'seg') out += '<path d="M' + at(X(i.a), Y(i.a)) + 'L' + at(X(i.b), Y(i.b)) + '" fill="none" stroke="' + (i.k === 'main' ? '#0f766e' : now ? '#d9772b' : '#7c938f') + '" stroke-width="' + (i.k === 'main' ? 2.6 : 1.4) + '"' + (i.k === 'dash' ? ' stroke-dasharray="5 4"' : '') + '/>';
+    if (i.t === 'arc') {
+      const r = dist(i.o, i.p) * k, mx = X(i.o), my = Y(i.o), a = Math.atan2(Y(i.p) - my, X(i.p) - mx), w = Math.min(.5, 16 / Math.max(r, 1));
+      out += '<path d="M' + at(mx + r * Math.cos(a - w), my + r * Math.sin(a - w)) + 'A' + at(r, r) + ' 0 0 1 ' + at(mx + r * Math.cos(a + w), my + r * Math.sin(a + w)) + '" fill="none" stroke="' + (now ? '#d9772b' : '#b08050') + '" stroke-width="1.6"/>';
+    }
+    if (i.t === 'ang') {
+      const vx = X(i.v), vy = Y(i.v), a = Math.atan2(Y(i.a) - vy, X(i.a) - vx), b = Math.atan2(Y(i.b) - vy, X(i.b) - vx);
+      let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      out += '<path d="M' + at(vx + 17 * Math.cos(a), vy + 17 * Math.sin(a)) + 'A17 17 0 0 ' + (d > 0 ? 1 : 0) + ' ' + at(vx + 17 * Math.cos(a + d), vy + 17 * Math.sin(a + d)) + '" fill="none" stroke="#9a3412" stroke-width="1.3"/>';
+      if (i.n) out += '<text x="' + (vx + 31 * Math.cos(a + d / 2)).toFixed(1) + '" y="' + (vy + 31 * Math.sin(a + d / 2) + 4).toFixed(1) + '" text-anchor="middle">' + i.n + '</text>';
+    }
+  });
+  pts.filter(i => i.s <= step).forEach(i => {
+    const x = X(i.p), y = Y(i.p), d = Math.hypot(x - cx, y - cy) || 1;
+    out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="#12302c"/><text x="' + (x + 13 * (x - cx) / d).toFixed(1) + '" y="' + (y + 13 * (y - cy) / d + 4).toFixed(1) + '" text-anchor="middle">' + i.n + '</text>';
+  });
+  return '<svg viewBox="0 0 360 280" role="img" aria-label="' + label + '">' + out + '</svg>';
+}
+
+/* ---------- Constructions ---------- */
+const bad = msg => ({ error: msg });
+const len = (k, label, value, min = 1, max = 12) => ({ k, label, value, min, max, step: .5 });
+const deg = (k, label, value, min = 15, max = 150) => ({ k, label, value, min, max, step: 5 });
+
+function sss({ a, b, c }) {
+  const B = P(0, 0), C = P(a, 0), A = third(B, c, C, b, 1);
+  if (!A) return bad('ত্রিভুজ হয় না: যেকোনো দুই বাহুর যোগফল তৃতীয় বাহুর চেয়ে বড় হতে হবে।');
+  return {
+    items: [seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), arc(B, A, 2), arc(C, A, 3), seg(A, B, 4, 'main'), seg(A, C, 4, 'main'), pt(A, 'A', 4)],
+    steps: ['BC = ' + f(a) + ' রেখাংশ নাও।', 'B কে কেন্দ্র করে ' + f(c) + ' ব্যাসার্ধে চাপ আঁকো।', 'C কে কেন্দ্র করে ' + f(b) + ' ব্যাসার্ধে চাপ আঁকো।', 'ছেদবিন্দু A; AB ও AC যোগ করো।'],
+    out: 'একটিমাত্র ত্রিভুজ। ∠A = ' + f(angleAt(A, B, C)) + '°, ∠B = ' + f(angleAt(B, A, C)) + '°, ∠C = ' + f(angleAt(C, A, B)) + '°'
+  };
+}
+function sas({ c, a, x }) {
+  const B = P(0, 0), C = P(a, 0), A = polar(B, c, x), R = polar(B, c + 1.2, x);
+  return {
+    items: [seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), seg(B, R, 2), ang(B, C, A, f(x) + '°', 2), arc(B, A, 3), pt(A, 'A', 3), seg(B, A, 3, 'main'), seg(A, C, 4, 'main')],
+    steps: ['BC = ' + f(a) + ' নাও।', 'B বিন্দুতে ' + f(x) + '° কোণ আঁকো।', 'কোণের রশ্মি থেকে BA = ' + f(c) + ' কাটো।', 'A, C যোগ করো।'],
+    out: 'তৃতীয় বাহু AC = ' + f(dist(A, C))
+  };
+}
+function asa({ a, x, y }) {
+  if (x + y >= 180) return bad('দুই কোণের যোগফল 180° এর কম হতে হবে।');
+  const B = P(0, 0), C = P(a, 0), A = meet(B, x, C, 180 - y).p;
+  return {
+    items: [seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), seg(B, polar(B, dist(B, A) * 1.15, x), 2), ang(B, C, A, f(x) + '°', 2), seg(C, polar(C, dist(C, A) * 1.15, 180 - y), 3), ang(C, B, A, f(y) + '°', 3), seg(A, B, 4, 'main'), seg(A, C, 4, 'main'), pt(A, 'A', 4)],
+    steps: ['BC = ' + f(a) + ' নাও।', 'B বিন্দুতে ' + f(x) + '° কোণ আঁকো।', 'C বিন্দুতে ' + f(y) + '° কোণ আঁকো।', 'রশ্মি দুটির ছেদবিন্দুই A।'],
+    out: '∠A = ' + f(180 - x - y) + '°, AB = ' + f(dist(A, B)) + ', AC = ' + f(dist(A, C))
+  };
+}
+function ssa({ c, b, x }) {
+  const B = P(0, 0), A = polar(B, c, x), h = c * Math.sin(rad(x)), m = c * Math.cos(rad(x));
+  let roots = [];
+  if (b > h - 1e-9) {
+    const r = Math.sqrt(Math.max(0, b * b - h * h));
+    roots = (r < 1e-6 ? [m] : [m + r, m - r]).filter(v => v > 1e-6);
+  }
+  const C = roots.map(v => P(v, 0)), names = ['C', 'C′'], end = P(Math.max(m, 1, ...roots) + 1.2, 0);
+  const items = [seg(B, end, 1), pt(B, 'B', 1), seg(B, polar(B, c + 1, x), 2), ang(B, end, A, f(x) + '°', 2), pt(A, 'A', 2)];
+  if (C.length) C.forEach((q, i) => items.push(arc(A, q, 3), pt(q, names[i], 3), seg(A, q, 4, 'main'), seg(B, q, 4, 'main')));
+  else items.push(arc(A, polar(A, b, 270), 3));
+  items.push(seg(A, B, 4, C.length ? 'main' : ''));
+  return {
+    items,
+    steps: ['B থেকে একটি রশ্মি নাও।', 'B বিন্দুতে ' + f(x) + '° কোণ এঁকে BA = ' + f(c) + ' কাটো।', 'A কে কেন্দ্র করে ' + f(b) + ' ব্যাসার্ধে চাপ আঁকো।', 'চাপ ভূমি রশ্মিকে যেখানে কাটে সেগুলো যোগ করো।'],
+    out: 'A থেকে লম্ব দূরত্ব ' + f(h) + '। ত্রিভুজ পাওয়া যায় ' + C.length + 'টি।' + C.map((q, i) => ' B' + names[i] + ' = ' + f(q.x)).join(';')
+  };
+}
+function rhs({ h, s }) {
+  if (h <= s) return bad('অতিভুজ অবশ্যই অপর বাহুর চেয়ে বড় হবে।');
+  const B = P(0, 0), A = P(0, s), C = P(Math.sqrt(h * h - s * s), 0);
+  return {
+    items: [seg(B, P(C.x + 1, 0), 1), pt(B, 'B', 1), seg(B, P(0, s + 1), 2), ang(B, C, A, '90°', 2), arc(B, A, 3), pt(A, 'A', 3), seg(B, A, 3, 'main'), arc(A, C, 4), pt(C, 'C', 4), seg(A, C, 4, 'main'), seg(B, C, 4, 'main')],
+    steps: ['B থেকে একটি রশ্মি নাও।', 'B বিন্দুতে লম্ব আঁকো।', 'লম্ব থেকে BA = ' + f(s) + ' কাটো।', 'A কেন্দ্র, ' + f(h) + ' ব্যাসার্ধের চাপ রশ্মিকে C তে কাটে।'],
+    out: 'অপর বাহু BC = ' + f(C.x)
+  };
+}
+function sum({ a, x, s }) {
+  if (s <= a) return bad('সমষ্টি ভূমির চেয়ে বড় হতে হবে।');
+  const c = (s * s - a * a) / (2 * (s - a * Math.cos(rad(x))));
+  const B = P(0, 0), C = P(a, 0), D = polar(B, s, x), A = polar(B, c, x);
+  return {
+    items: [seg(B, P(a + 1.5, 0), 1), seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), seg(B, polar(B, s + 1, x), 1), ang(B, C, D, f(x) + '°', 1), arc(B, D, 2), pt(D, 'D', 2), seg(C, D, 3), ang(D, B, C, '', 3), ang(C, D, A, '', 3), seg(C, A, 4, 'main'), seg(A, B, 4, 'main'), pt(A, 'A', 4)],
+    steps: ['BC = ' + f(a) + ' নাও ও B তে ' + f(x) + '° কোণ আঁকো।', 'কোণের রশ্মি থেকে BD = ' + f(s) + ' কাটো।', 'C, D যোগ করো; C তে ∠DCA = ∠BDC আঁকো।', 'রশ্মিটি BD কে A তে কাটে।'],
+    out: 'AB = ' + f(c) + ', AC = AD = ' + f(s - c) + '; AB + AC = ' + f(s)
+  };
+}
+function diff({ a, x, d }) {
+  const k = Math.cos(rad(x)), acute = x < 90;
+  if (d >= a) return bad('অন্তর ভূমির চেয়ে ছোট হতে হবে।');
+  if (acute && d >= a * k - 1e-9) return bad('এই কোণে AB − AC অবশ্যই ' + f(a * k) + ' এর কম হতে হবে।');
+  if (!acute && d + a * k <= 1e-9) return bad('এই কোণে AC − AB অবশ্যই ' + f(-a * k) + ' এর বেশি হতে হবে।');
+  const c = (a * a - d * d) / (2 * (acute ? a * k - d : d + a * k));
+  const B = P(0, 0), C = P(a, 0), A = polar(B, c, x), D = polar(B, acute ? d : -d, x);
+  const items = [seg(B, P(a + 1.5, 0), 1), seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), seg(B, polar(B, c + 1, x), 1), ang(B, C, A, f(x) + '°', 1), arc(B, D, 2), pt(D, 'D', 2), seg(C, D, 3), ang(D, A, C, '', 3), ang(C, D, A, '', 3), seg(C, A, 4, 'main'), seg(A, B, 4, 'main'), pt(A, 'A', 4)];
+  if (!acute) items.push(seg(B, D, 2));
+  return {
+    items,
+    steps: ['BC = ' + f(a) + ' নাও ও B তে ' + f(x) + '° কোণ আঁকো।', (acute ? 'কোণের রশ্মি' : 'কোণের রশ্মির বিপরীত রশ্মি') + ' থেকে BD = ' + f(d) + ' কাটো।', 'C, D যোগ করো; C তে ∠DCA = ∠CDA আঁকো।', 'রশ্মিটি কোণের রশ্মিকে A তে কাটে।'],
+    out: 'AB = ' + f(c) + ', AC = AD = ' + f(dist(A, C)) + '; ' + (acute ? 'AB − AC' : 'AC − AB') + ' = ' + f(d)
+  };
+}
+function perimeter({ p, x, y }) {
+  if (x + y >= 180) return bad('ভূমি সংলগ্ন দুই কোণের যোগফল 180° এর কম হতে হবে।');
+  const D = P(0, 0), F = P(p, 0), A = meet(D, x / 2, F, 180 - y / 2).p;
+  const B = P((A.x * A.x + A.y * A.y) / (2 * A.x), 0), C = P(p - ((p - A.x) ** 2 + A.y * A.y) / (2 * (p - A.x)), 0);
+  const q = polar(D, dist(D, A) * .7, x), r = polar(F, dist(F, A) * .7, 180 - y);
+  const bis = (u, hit) => seg(hit, P(2 * mid(u, A).x - hit.x, 2 * mid(u, A).y - hit.y), 4, 'dash');
+  return {
+    items: [seg(D, F, 1), pt(D, 'D', 1), pt(F, 'E', 1), seg(D, q, 2), ang(D, F, q, '', 2), seg(F, r, 2), ang(F, D, r, '', 2), seg(D, A, 3), seg(F, A, 3), pt(A, 'A', 3), bis(D, B), bis(F, C), pt(B, 'B', 4), pt(C, 'C', 4), seg(A, B, 5, 'main'), seg(A, C, 5, 'main'), seg(B, C, 5, 'main')],
+    steps: ['DE = ' + f(p) + ' (পরিসীমা) নাও।', 'D তে ' + f(x) + '° ও E তে ' + f(y) + '° কোণ আঁকো।', 'কোণ দুটির সমদ্বিখণ্ডক A তে ছেদ করে।', 'DA ও EA এর লম্বদ্বিখণ্ডক DE কে B ও C তে কাটে।', 'AB ও AC যোগ করো।'],
+    out: 'AB = ' + f(dist(A, B)) + ', BC = ' + f(dist(B, C)) + ', CA = ' + f(dist(C, A)) + '; ∠B = ' + f(angleAt(B, A, C)) + '°, ∠C = ' + f(angleAt(C, A, B)) + '°'
+  };
+}
+const quadOut = q => (convex(q) ? '' : 'এটি অবতল চতুর্ভুজ। ');
+function diagonal({ a, b, c, d, e }) {
+  const A = P(0, 0), C = P(e, 0), B = third(A, a, C, b, -1), D = third(A, d, C, c, 1);
+  if (!B || !D) return bad('চতুর্ভুজ হয় না: কর্ণের দুই পাশের ত্রিভুজ দুটিতেই বাহুর শর্ত মানতে হবে।');
+  return {
+    items: [seg(A, C, 1, 'dash'), pt(A, 'A', 1), pt(C, 'C', 1), arc(A, B, 2), arc(C, B, 2), pt(B, 'B', 2), arc(A, D, 3), arc(C, D, 3), pt(D, 'D', 3), ...sides('', [A, B, C, D], 4)],
+    steps: ['কর্ণ AC = ' + f(e) + ' নাও।', 'এক পাশে A থেকে ' + f(a) + ' ও C থেকে ' + f(b) + ' চাপ: B।', 'অপর পাশে C থেকে ' + f(c) + ' ও A থেকে ' + f(d) + ' চাপ: D।', 'চারটি বাহু যোগ করো।'],
+    out: quadOut([A, B, C, D]) + 'কর্ণ BD = ' + f(dist(B, D))
+  };
+}
+function angles3({ a, b, w, x, y }) {
+  const z = 360 - w - x - y;
+  if (z <= 0 || z >= 180) return bad('চতুর্থ কোণ ∠D = 360° − (∠A + ∠B + ∠C) কে 0° ও 180° এর মাঝে থাকতে হবে। এখন ' + f(z) + '°।');
+  const B = P(0, 0), C = P(b, 0), A = polar(B, a, x), m = meet(A, x + 180 + w, C, 180 - y);
+  if (!m || m.t <= 1e-6 || m.w <= 1e-6) return bad('রশ্মি দুটি ঠিক দিকে ছেদ করে না, তাই এই মাপে চতুর্ভুজ হয় না।');
+  const D = m.p;
+  return {
+    items: [seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), ang(B, C, A, f(x) + '°', 2), seg(B, A, 2, 'main'), pt(A, 'A', 2), seg(A, D, 3), ang(A, B, D, f(w) + '°', 3), seg(C, D, 4), ang(C, B, D, f(y) + '°', 4), pt(D, 'D', 5), ...sides('', [A, B, C, D], 5)],
+    steps: ['BC = ' + f(b) + ' নাও।', 'B তে ' + f(x) + '° কোণ এঁকে BA = ' + f(a) + ' কাটো।', 'A তে ' + f(w) + '° কোণ আঁকো।', 'C তে ' + f(y) + '° কোণ আঁকো।', 'রশ্মি দুটির ছেদবিন্দু D।'],
+    out: '∠D = ' + f(z) + '°, CD = ' + f(dist(C, D)) + ', DA = ' + f(dist(D, A))
+  };
+}
+function sides3({ a, b, c, x, y }) {
+  const B = P(0, 0), C = P(b, 0), A = polar(B, a, x), D = polar(C, c, 180 - y);
+  if (!convex([A, B, C, D])) return bad('এই মাপে উত্তল চতুর্ভুজ হয় না। কোণ বা বাহু বদলাও।');
+  return {
+    items: [seg(B, C, 1, 'main'), pt(B, 'B', 1), pt(C, 'C', 1), ang(B, C, A, f(x) + '°', 2), seg(B, A, 2, 'main'), pt(A, 'A', 2), ang(C, B, D, f(y) + '°', 3), seg(C, D, 3, 'main'), pt(D, 'D', 3), ...sides('', [A, B, C, D], 4)],
+    steps: ['BC = ' + f(b) + ' নাও।', 'B তে ' + f(x) + '° কোণ এঁকে BA = ' + f(a) + ' কাটো।', 'C তে ' + f(y) + '° কোণ এঁকে CD = ' + f(c) + ' কাটো।', 'A, D যোগ করো।'],
+    out: 'চতুর্থ বাহু DA = ' + f(dist(D, A)) + ', ∠A = ' + f(angleAt(A, B, D)) + '°, ∠D = ' + f(angleAt(D, A, C)) + '°'
+  };
+}
+function diagAngle({ a, b, x }) {
+  const O = P(0, 0), A = P(-a / 2, 0), C = P(a / 2, 0), B = polar(O, b / 2, 180 - x), D = polar(O, b / 2, -x);
+  return {
+    items: [seg(A, C, 1, 'dash'), pt(A, 'A', 1), pt(C, 'C', 1), pt(O, 'O', 1), seg(B, D, 2, 'dash'), ang(O, A, B, f(x) + '°', 2), arc(O, B, 3), arc(O, D, 3), pt(B, 'B', 3), pt(D, 'D', 3), ...sides('', [A, B, C, D], 4)],
+    steps: ['কর্ণ AC = ' + f(a) + ' নাও, মধ্যবিন্দু O।', 'O তে ' + f(x) + '° কোণে একটি রেখা আঁকো।', 'দুই দিকে OB = OD = ' + f(b / 2) + ' কাটো।', 'A, B, C, D যোগ করো।'],
+    out: 'AB = ' + f(dist(A, B)) + ', AD = ' + f(dist(A, D)) + ', ক্ষেত্রফল = ' + f(a * b * Math.sin(rad(x)) / 2) + ' বর্গ সে.মি.'
+  };
+}
+function diagSide({ a, b, c }) {
+  const A = P(0, 0), B = P(c, 0), O = third(A, a / 2, B, b / 2, 1);
+  if (!O) return bad('আঁকা যায় না: কর্ণ দুটির অর্ধেক ও বাহুটি দিয়ে ত্রিভুজ হতে হবে।');
+  const C = P(2 * O.x, 2 * O.y), D = P(2 * O.x - c, 2 * O.y);
+  return {
+    items: [seg(A, B, 1, 'main'), pt(A, 'A', 1), pt(B, 'B', 1), arc(A, O, 2), arc(B, O, 2), pt(O, 'O', 2), seg(A, C, 3, 'dash'), seg(B, D, 3, 'dash'), pt(C, 'C', 3), pt(D, 'D', 3), ...sides('', [A, B, C, D], 4)],
+    steps: ['AB = ' + f(c) + ' নাও।', 'A থেকে ' + f(a / 2) + ' ও B থেকে ' + f(b / 2) + ' চাপ: O।', 'AO, BO বাড়িয়ে OC = ' + f(a / 2) + ', OD = ' + f(b / 2) + ' কাটো।', 'A, D; D, C ও B, C যোগ করো।'],
+    out: 'AC = ' + f(a) + ', BD = ' + f(b) + ', AD = ' + f(dist(A, D))
+  };
+}
+function rhombus({ a, b }) {
+  const r = diagAngle({ a, b, x: 90 });
+  r.steps[1] = 'O তে AC এর লম্ব আঁকো।';
+  r.out = 'প্রতিটি বাহু = ' + f(Math.hypot(a, b) / 2) + ', ক্ষেত্রফল = ' + f(a * b / 2) + ' বর্গ সে.মি.';
+  return r;
+}
+function square({ p }) {
+  const s = p / 4, A = P(0, 0), B = P(s, 0), C = P(s, s), D = P(0, s);
+  return {
+    items: [seg(A, B, 1, 'main'), pt(A, 'A', 1), pt(B, 'B', 1), seg(A, P(0, s * 1.3), 2), ang(A, B, D, '90°', 2), arc(A, D, 3), pt(D, 'D', 3), arc(B, C, 4), arc(D, C, 4), pt(C, 'C', 4), ...sides('', [A, B, C, D], 4)],
+    steps: ['AB = ' + f(p) + ' ÷ 4 = ' + f(s) + ' নাও।', 'A তে লম্ব আঁকো।', 'লম্ব থেকে AD = ' + f(s) + ' কাটো।', 'B ও D থেকে ' + f(s) + ' চাপ: C; যোগ করো।'],
+    out: 'বাহু = ' + f(s) + ', কর্ণ = ' + f(s * Math.SQRT2) + ', ক্ষেত্রফল = ' + f(s * s) + ' বর্গ সে.মি.'
+  };
+}
+function trapezium({ a, b, x, y }) {
+  if (b >= a) return bad('ছোট সমান্তরাল বাহু b কে a এর চেয়ে ছোট নাও।');
+  if (x + y >= 180) return bad('বড় বাহু সংলগ্ন দুই কোণের যোগফল 180° এর কম হতে হবে।');
+  const A = P(0, 0), B = P(a, 0), F = P(b, 0), C = meet(F, x, B, 180 - y).p, D = P(C.x - b, C.y);
+  return {
+    items: [seg(A, B, 1, 'main'), pt(A, 'A', 1), pt(B, 'B', 1), seg(A, polar(A, dist(A, D) * 1.2, x), 2), ang(A, B, D, f(x) + '°', 2), seg(B, polar(B, dist(B, C) * 1.2, 180 - y), 2), ang(B, A, C, f(y) + '°', 2), pt(F, 'E', 3), seg(F, C, 4, 'dash'), pt(C, 'C', 4), pt(D, 'D', 5), ...sides('', [A, B, C, D], 5)],
+    steps: ['AB = a = ' + f(a) + ' নাও।', 'A তে ' + f(x) + '° ও B তে ' + f(y) + '° কোণ আঁকো।', 'AE = b = ' + f(b) + ' কাটো।', 'E দিয়ে AD রশ্মির সমান্তরাল রেখা: C।', 'C দিয়ে AB এর সমান্তরাল রেখা: D; যোগ করো।'],
+    out: 'AD = ' + f(dist(A, D)) + ', BC = ' + f(dist(B, C)) + ', CD = ' + f(dist(C, D)) + ', ক্ষেত্রফল = ' + f((a + b) * C.y / 2) + ' বর্গ সে.মি.'
+  };
+}
+
+const TABS = {
+  basic: [
+    ['তিন বাহু', sss, [len('a', 'BC', 6), len('b', 'CA', 5), len('c', 'AB', 4)]],
+    ['দুই বাহু ও মাঝের কোণ', sas, [len('c', 'AB', 4), len('a', 'BC', 5), deg('x', '∠B', 60)]],
+    ['দুই কোণ ও বাহু', asa, [len('a', 'BC', 5), deg('x', '∠B', 60, 15, 120), deg('y', '∠C', 45, 15, 120)]],
+    ['দুই বাহু ও বিপরীত কোণ', ssa, [len('c', 'AB', 6), len('b', 'AC', 4), deg('x', '∠B', 30, 15, 120)]],
+    ['অতিভুজ ও বাহু', rhs, [len('h', 'অতিভুজ AC', 10, 2), len('s', 'বাহু AB', 6)]]
+  ],
+  sumdiff: [
+    ['সমষ্টি AB + AC', sum, [len('a', 'ভূমি BC', 6), deg('x', '∠B', 60), len('s', 'সমষ্টি s', 9, 2, 20)]],
+    ['দুই বাহুর অন্তর', diff, [len('a', 'ভূমি BC', 8), deg('x', '∠B', 60), len('d', 'অন্তর d', 2, .5)]]
+  ],
+  perimeter: [['দুই কোণ ও পরিসীমা', perimeter, [len('p', 'পরিসীমা p', 12, 6, 24), deg('x', '∠B', 60, 20), deg('y', '∠C', 45, 20)]]],
+  quad: [
+    ['চার বাহু ও কর্ণ', diagonal, [len('a', 'AB', 3.5), len('b', 'BC', 4), len('c', 'CD', 2.5), len('d', 'DA', 3.5), len('e', 'কর্ণ AC', 5)]],
+    ['দুই বাহু ও তিন কোণ', angles3, [len('a', 'AB', 4), len('b', 'BC', 5), deg('w', '∠A', 85, 30), deg('x', '∠B', 80, 30), deg('y', '∠C', 95, 30)]],
+    ['তিন বাহু ও দুই কোণ', sides3, [len('a', 'AB', 4), len('b', 'BC', 5), len('c', 'CD', 3.5), deg('x', '∠B', 75, 30), deg('y', '∠C', 80, 30)]]
+  ],
+  para: [
+    ['দুই কর্ণ ও কোণ', diagAngle, [len('a', 'কর্ণ AC', 8, 2), len('b', 'কর্ণ BD', 6, 2), deg('x', '∠AOB', 60)]],
+    ['দুই কর্ণ ও বাহু', diagSide, [len('a', 'কর্ণ AC', 8, 2), len('b', 'কর্ণ BD', 6, 2), len('c', 'বাহু AB', 4)]],
+    ['রম্বস', rhombus, [len('a', 'কর্ণ AC', 8, 2), len('b', 'কর্ণ BD', 6, 2)]],
+    ['বর্গ', square, [len('p', 'পরিসীমা', 20, 4, 40)]],
+    ['ট্রাপিজিয়াম', trapezium, [len('a', 'বড় বাহু a', 6, 2), len('b', 'ছোট বাহু b', 4), deg('x', '∠A', 60, 30, 120), deg('y', '∠B', 50, 30, 120)]]
+  ]
+};
+
+Object.entries(TABS).forEach(([tab, modes]) => {
+  const panel = E('p-' + tab);
+  panel.innerHTML = '<div class="row card" id="' + tab + '-modes"></div><div class="card" id="' + tab + '-ctl"></div><div class="card"><div id="' + tab + '-fig"></div><label class="lbl" for="' + tab + '-step" id="' + tab + '-sl"></label><input type="range" id="' + tab + '-step" min="1"></div><div class="card" id="' + tab + '-steps"></div><p class="note" id="' + tab + '-out" role="status"></p>';
+  let mode, result;
+  const values = {};
+  function draw() {
+    const step = +E(tab + '-step').value;
+    if (result.error) {
+      E(tab + '-fig').innerHTML = '';
+      E(tab + '-steps').innerHTML = '';
+      E(tab + '-sl').textContent = '';
+      E(tab + '-out').textContent = result.error;
+      return;
+    }
+    E(tab + '-fig').innerHTML = svg(result.items, step, mode[0] + ' অঙ্কন');
+    E(tab + '-sl').textContent = 'ধাপ ' + step + ' / ' + result.steps.length;
+    E(tab + '-steps').innerHTML = result.steps.map((t, i) => '<div class="step" style="opacity:' + (i < step ? 1 : .4) + ';font-weight:' + (i === step - 1 ? 700 : 400) + '">' + (i + 1) + '. ' + t + '</div>').join('');
+    E(tab + '-out').textContent = step === result.steps.length ? result.out : 'শেষ ধাপে ফল দেখা যাবে।';
+  }
+  function run() {
+    result = mode[1](values);
+    const input = E(tab + '-step');
+    input.disabled = !!result.error;
+    if (!result.error) { input.max = result.steps.length; input.value = result.steps.length; }
+    draw();
+  }
+  function choose(i) {
+    mode = modes[i];
+    [...E(tab + '-modes').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    E(tab + '-ctl').innerHTML = mode[2].map(c => '<label class="lbl" for="' + tab + '-' + c.k + '">' + c.label + ' = <b id="' + tab + '-' + c.k + 'v">' + c.value + '</b></label><input type="range" id="' + tab + '-' + c.k + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '">').join('');
+    mode[2].forEach(c => {
+      values[c.k] = c.value;
+      E(tab + '-' + c.k).oninput = e => { values[c.k] = +e.target.value; E(tab + '-' + c.k + 'v').textContent = e.target.value; run(); };
+    });
+    run();
+  }
+  modes.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = m[0]; b.onclick = () => choose(i);
+    E(tab + '-modes').appendChild(b);
+  });
+  E(tab + '-step').oninput = draw;
+  choose(0);
+});
+fromHash();
+</script>
+</body></html>

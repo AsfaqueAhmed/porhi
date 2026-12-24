@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>এক চলকের সমীকরণ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>এক চলকের সমীকরণ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="identity">সমীকরণ ও অভেদ</button>
+  <button role="tab" data-lab-tab="balance">একঘাত সমাধান</button>
+  <button role="tab" data-lab-tab="word">মুদ্রার সমস্যা</button>
+  <button role="tab" data-lab-tab="quad">দ্বিঘাত সমাধান</button>
+  <button role="tab" data-lab-tab="path">রাস্তার সমস্যা</button>
+</div>
+
+<section class="panel" id="p-identity">
+<p class="lbl">একটি সমতা বেছে নাও, তারপর x বদলে দেখো কখন দুই পক্ষ সমান হয়।</p>
+<div class="row card" id="iPick"></div>
+<div class="card"><label class="lbl">x = <b id="iXv"></b><input type="range" id="iX" min="-10" max="10" value="1"></label></div>
+<p class="note" id="iOut" role="status"></p>
+<div class="card" id="iAll"></div>
+</section>
+
+<section class="panel" id="p-balance">
+<p class="lbl">ax + b = cx + d সমীকরণের a, b, c, d বদলাও। ধাপগুলো নিজে থেকে হবে।</p>
+<div class="card" id="bCtl"></div>
+<div class="card" id="bOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-word">
+<p class="lbl">2 টাকা ও 5 টাকার মুদ্রা। মোট সংখ্যা ও মোট টাকা ঠিক করো, 5 টাকার মুদ্রা কয়টি তা বের হবে।</p>
+<div class="card" id="wCtl"></div>
+<div class="card" id="wOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-quad">
+<p class="lbl">x² + px + q = 0 এর p ও q বদলাও। লেখচিত্র যেখানে x অক্ষকে ছোঁয়, সেখানেই মূল।</p>
+<div class="card" id="qCtl"></div>
+<div class="card"><svg id="qSvg" viewBox="0 0 360 240" role="img" aria-label="দ্বিঘাত রাশির লেখচিত্র"></svg></div>
+<div class="card" id="qOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-path">
+<p class="lbl">বাগানের ভিতরে চারদিকে সমান চওড়া রাস্তা। মাপ বদলে বাকি ক্ষেত্রফল দেখো।</p>
+<div class="card" id="rCtl"></div>
+<div class="card"><svg id="rSvg" viewBox="0 0 360 260" role="img" aria-label="রাস্তাসহ আয়তাকার বাগান"></svg></div>
+<div class="card" id="rOut" role="status"></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+const num = v => String(+(+v).toFixed(2)).replace('-', '−');
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const frac = (n, d) => { const g = gcd(n, d) || 1, s = d < 0 ? -1 : 1; n = s * n / g; d = s * d / g; return num(n) + (d === 1 ? '' : '/' + d); };
+const term = (v, unit) => (v < 0 ? ' − ' : ' + ') + Math.abs(v) + (unit || '');
+const step = t => '<p class="step">' + t + '</p>';
+
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function sliders(box, list, run) {
+  E(box).innerHTML = list.map(([id, name, min, max, val]) => '<label class="lbl">' + name + ' = <b id="' + id + 'v"></b><input type="range" id="' + id + '" min="' + min + '" max="' + max + '" value="' + val + '"></label>').join('');
+  list.forEach(([id]) => E(id).oninput = run);
+}
+const val = id => { const v = +E(id).value; E(id + 'v').textContent = num(v); return v; };
+
+/* ---------- Identity ---------- */
+const EQS = [
+  ['(x+1)² − (x−1)² = 4x', x => (x + 1) ** 2 - (x - 1) ** 2, x => 4 * x],
+  ['(x+3)² = x² + 9', x => (x + 3) ** 2, x => x * x + 9],
+  ['2x + 1 = 7', x => 2 * x + 1, () => 7],
+  ['x² = x + 6', x => x * x, x => x + 6]
+];
+let eq = 0;
+function identity() {
+  const [name, L, R] = EQS[eq], x = val('iX');
+  E('iOut').textContent = 'বামপক্ষ = ' + num(L(x)) + ', ডানপক্ষ = ' + num(R(x)) + '। ' + (L(x) === R(x) ? 'দুই পক্ষ সমান ✓' : 'দুই পক্ষ সমান নয় ✗');
+  const hit = [];
+  for (let v = -10; v <= 10; v++) if (L(v) === R(v)) hit.push(v);
+  E('iAll').innerHTML = step('<b>' + name + '</b>') + step(hit.length === 21 ? '−10 থেকে 10 এর সব পূর্ণসংখ্যায় সত্য। সরল করলে দুই পক্ষ একই, তাই এটি অভেদ।' : 'এই সীমার পূর্ণসংখ্যার মধ্যে সত্য কেবল x = ' + hit.map(num).join(', ') + ' এ। তাই এটি সমীকরণ, অভেদ নয়।');
+}
+E('iPick').innerHTML = EQS.map((e, i) => '<button class="btn" aria-pressed="' + (i === 0) + '">' + e[0] + '</button>').join('');
+[...E('iPick').children].forEach((b, i) => b.onclick = () => { eq = i; [...E('iPick').children].forEach((c, j) => c.setAttribute('aria-pressed', i === j)); identity(); });
+E('iX').oninput = identity;
+
+/* ---------- Linear ---------- */
+function balance() {
+  const a = val('bA'), b = val('bB'), c = val('bC'), d = val('bD');
+  const side = (m, k) => m === 0 ? num(k) : (m === 1 ? '' : m === -1 ? '−' : num(m)) + 'x' + (k ? term(k) : '');
+  const k = a - c, n = d - b;
+  let s = step('<b>' + side(a, b) + ' = ' + side(c, d) + '</b>') + step('চলকের পদ বামে, ধ্রুবক ডানে: ' + side(k, 0) + ' = ' + num(n));
+  if (k === 0) s += step(n === 0 ? 'দুই পক্ষ হুবহু একই। সকল x এর জন্য সত্য, অর্থাৎ অভেদ।' : 'x এর সহগ 0 অথচ 0 ≠ ' + num(n) + '। তাই কোনো সমাধান নেই, সমাধান সেট ∅।');
+  else s += step('দুই পক্ষকে ' + num(k) + ' দিয়ে ভাগ করে x = <span class="num">' + frac(n, k) + '</span>') + step('সমাধান সেট {' + frac(n, k) + '}');
+  E('bOut').innerHTML = s;
+}
+sliders('bCtl', [['bA', 'a', -9, 9, 5], ['bB', 'b', -20, 20, -7], ['bC', 'c', -9, 9, 2], ['bD', 'd', -20, 20, 8]], balance);
+
+/* ---------- Coins ---------- */
+function word() {
+  const n = val('wN'), t = val('wT'), extra = t - 2 * n;
+  let s = step('5 টাকার মুদ্রা x টি হলে 2 টাকার মুদ্রা (' + n + ' − x) টি।') + step('5x + 2(' + n + ' − x) = ' + t) + step('3x = ' + num(extra) + ', তাই x = ' + frac(extra, 3));
+  if (extra >= 0 && extra <= 3 * n && extra % 3 === 0) s += step('5 টাকার মুদ্রা <span class="num">' + extra / 3 + '</span> টি, 2 টাকার মুদ্রা ' + (n - extra / 3) + ' টি।');
+  else s += step('মুদ্রার সংখ্যা 0 থেকে ' + n + ' এর মধ্যে পূর্ণসংখ্যা হতে হবে। তাই এই মান দিয়ে সমস্যাটি অসম্ভব।');
+  E('wOut').innerHTML = s;
+}
+sliders('wCtl', [['wN', 'মোট মুদ্রা', 1, 60, 40], ['wT', 'মোট টাকা', 2, 300, 155]], word);
+
+/* ---------- Quadratic ---------- */
+function quad() {
+  const p = val('qP'), q = val('qQ'), D = p * p - 4 * q, f = x => x * x + p * x + q;
+  const factor = r => r === 0 ? 'x' : '(x' + term(-r) + ')';
+  const eqn = 'x²' + (p ? term(p, 'x') : '') + (q ? term(q) : '') + ' = 0';
+  let s = step('<b>' + eqn + '</b>');
+  if (D < 0) s += step('কোনো বাস্তব x এ রাশিটি শূন্য হয় না। বাস্তব মূল নেই।');
+  else if (Number.isInteger(Math.sqrt(D))) {
+    const r1 = (-p - Math.sqrt(D)) / 2, r2 = (-p + Math.sqrt(D)) / 2;
+    s += step('উৎপাদক: ' + factor(r1) + factor(r2) + ' = 0') + step(D === 0 ? 'সমান দুই মূল: <span class="num">' + num(r1) + ', ' + num(r2) + '</span>' : 'মূল: <span class="num">' + num(r1) + ' ও ' + num(r2) + '</span>') + step('যোগফল ' + num(r1 + r2) + ' = −p, গুণফল ' + num(r1 * r2) + ' = q');
+  } else s += step('পূর্ণসংখ্যা দিয়ে উৎপাদকে ভাঙা যায় না। মূল দুটি আনুমানিক (দুই দশমিক পর্যন্ত) ' + num((-p - Math.sqrt(D)) / 2) + ' ও ' + num((-p + Math.sqrt(D)) / 2) + '।');
+  E('qOut').innerHTML = s;
+  const h = -p / 2, half = Math.max(5, Math.sqrt(Math.max(D, 0)) / 2 + 2);
+  const lo = Math.min(f(h), 0) - 4, hi = Math.max(f(h + half), 4);
+  const X = x => 10 + (x - h + half) / (2 * half) * 340, Y = y => 225 - (y - lo) / (hi - lo) * 210;
+  let g = '<path d="M8 ' + Y(0) + 'H352" stroke="#24433e" stroke-width="1.5"/><text x="340" y="' + (Y(0) - 6) + '">x</text>';
+  if (Math.abs(h) < half) g += '<path d="M' + X(0) + ' 8V232" stroke="#24433e" stroke-width="1.5"/>';
+  g += '<path d="M' + Array.from({ length: 81 }, (_, i) => { const x = h - half + i * half / 40; return X(x) + ' ' + Y(f(x)); }).join('L') + '" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
+  if (D >= 0) [(-p - Math.sqrt(D)) / 2, (-p + Math.sqrt(D)) / 2].forEach((r, i) => { g += '<circle cx="' + X(r) + '" cy="' + Y(0) + '" r="6" fill="#d9772b"/><text x="' + X(r) + '" y="' + (Y(0) + (i && D === 0 ? 30 : 18)) + '" text-anchor="middle">' + (i && D === 0 ? '' : num(r)) + '</text>'; });
+  E('qSvg').innerHTML = g;
+}
+sliders('qCtl', [['qP', 'p', -10, 10, -7], ['qQ', 'q', -24, 24, 10]], quad);
+
+/* ---------- Path ---------- */
+function path() {
+  const L = val('rL'), W = val('rW'), max = Math.floor((Math.min(L, W) - 1) / 2);
+  E('rX').max = max;
+  const x = val('rX'), a = L - 2 * x, b = W - 2 * x, k = Math.min(320 / L, 220 / W);
+  const ox = (360 - L * k) / 2, oy = 10;
+  E('rSvg').innerHTML = '<rect x="' + ox + '" y="' + oy + '" width="' + L * k + '" height="' + W * k + '" fill="#e2c9a6" stroke="#24433e"/><rect x="' + (ox + x * k) + '" y="' + (oy + x * k) + '" width="' + a * k + '" height="' + b * k + '" fill="#bfe3c8" stroke="#24433e"/><text x="180" y="' + (oy + W * k + 18) + '" text-anchor="middle">দৈর্ঘ্য ' + L + ' মি., প্রস্থ ' + W + ' মি., রাস্তা ' + x + ' মি.</text>';
+  E('rOut').innerHTML = step('বাকি অংশ: দৈর্ঘ্য ' + a + ' মি., প্রস্থ ' + b + ' মি.') + step('(' + L + ' − 2 × ' + x + ')(' + W + ' − 2 × ' + x + ') = <span class="num">' + a * b + '</span> বর্গমিটার') + step('রাস্তার ক্ষেত্রফল = ' + L * W + ' − ' + a * b + ' = ' + (L * W - a * b) + ' বর্গমিটার') + step('বাকি ক্ষেত্রফল ' + a * b + ' দেওয়া থাকলে সমীকরণের অপর মূল ' + num((L + W) / 2 - x) + '। রাস্তার প্রস্থ ' + num(Math.min(L, W) / 2) + ' মি. এর কম হতে হবে, তাই সেটি অগ্রহণযোগ্য।');
+}
+sliders('rCtl', [['rL', 'দৈর্ঘ্য (মি.)', 20, 60, 30], ['rW', 'প্রস্থ (মি.)', 10, 40, 20], ['rX', 'রাস্তার প্রস্থ (মি.)', 0, 9, 3]], path);
+
+identity(); balance(); word(); quad(); path();
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সূচক ও লগারিদম ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.ov{text-decoration:overline}
+sup{line-height:0}
+.wr{overflow-wrap:anywhere}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সূচক ও লগারিদম ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="laws">সূচকের সূত্র</button>
+  <button role="tab" data-lab-tab="root">মূল ও সমীকরণ</button>
+  <button role="tab" data-lab-tab="log">লগারিদম</button>
+  <button role="tab" data-lab-tab="sci">বৈজ্ঞানিক রূপ</button>
+  <button role="tab" data-lab-tab="char">পূর্ণক ও অংশক</button>
+</div>
+
+<section class="panel" id="p-laws">
+<p class="lbl">ভিত্তি a ও সূচক m, n বদলাও। গুণ, ভাগ ও ঘাতের ঘাতে সূচক কী হয় দেখো।</p>
+<div class="card">
+<label class="lbl">ভিত্তি a = <b id="aV"></b><input type="range" id="aR" min="2" max="5" value="2"></label>
+<label class="lbl">সূচক m = <b id="mV"></b><input type="range" id="mR" min="-4" max="4" value="3"></label>
+<label class="lbl">সূচক n = <b id="nV"></b><input type="range" id="nR" min="-4" max="4" value="2"></label>
+</div>
+<div class="card wr" id="lawOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-root">
+<p class="lbl">ভিত্তি হলো একটি সংখ্যার n তম ঘাত। সূচক m/n দিলে আগে n তম মূল, তারপর m ঘাত।</p>
+<div class="card">
+<label class="lbl">মূলের ক্রম n = <b id="rnV"></b><input type="range" id="rnR" min="2" max="4" value="3"></label>
+<label class="lbl">মূলের মান k = <b id="rkV"></b><input type="range" id="rkR" min="2" max="4" value="2"></label>
+<label class="lbl">লব m = <b id="rmV"></b><input type="range" id="rmR" min="-4" max="4" value="2"></label>
+</div>
+<div class="card wr" id="rootOut" role="status"></div>
+<p class="lbl">সূচকীয় সমীকরণ: ভিত্তি মিলিয়ে সমাধান।</p>
+<div class="card">
+<label class="lbl">বামপক্ষে 2 এর ঘাতে ভিত্তি: p = <b id="ePV"></b><input type="range" id="ePR" min="1" max="5" value="2"></label>
+<label class="lbl">ডানপক্ষে 2 এর ঘাত: q = <b id="eQV"></b><input type="range" id="eQR" min="-6" max="10" value="5"></label>
+</div>
+<div class="card wr" id="eqOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-log">
+<p class="lbl">ভিত্তি b এবং ঘাত x, y বেছে নাও। M ও N তৈরি হবে, আর লগের সূত্র মিলিয়ে দেখো।</p>
+<div class="card">
+<label class="lbl">ভিত্তি b = <b id="bV"></b><input type="range" id="bR" min="2" max="10" value="2"></label>
+<label class="lbl">x = <b id="xV"></b><input type="range" id="xR" min="-3" max="4" value="3"></label>
+<label class="lbl">y = <b id="yV"></b><input type="range" id="yR" min="-3" max="4" value="2"></label>
+</div>
+<div class="card wr" id="logOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-sci">
+<p class="lbl">একটি ধনাত্মক দশমিক সংখ্যা লেখো (ইংরেজি অঙ্কে) অথবা উদাহরণ বেছে নাও।</p>
+<div class="card"><input type="text" id="sIn" inputmode="decimal" maxlength="20" value="0.000512" aria-label="সংখ্যা"><div class="row" id="sEx" style="margin-top:8px"></div></div>
+<div class="card wr" id="sOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-char">
+<p class="lbl">একই অঙ্ক রেখে দশমিক বিন্দু সরাও। পূর্ণক বদলায়, অংশক একই থাকে।</p>
+<div class="card">
+<label class="lbl">সার্থক অঙ্ক<select id="cSel"></select></label>
+<label class="lbl" style="display:block">10 এর ঘাত n = <b id="cV"></b><input type="range" id="cR" min="-5" max="5" value="-3"></label>
+</div>
+<div class="card wr" id="cOut" role="status"></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+const sg = v => String(v).replace('-', '−');
+const pw = (a, k) => a + '<sup>' + sg(k) + '</sup>';
+const step = h => '<div class="step">' + h + '</div>';
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const frac = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; }
+  return d === 1 ? sg(n) : (n < 0 ? '−' : '') + '<span class="fr"><span>' + Math.abs(n) + '</span><span>' + d + '</span></span>'; };
+const val = (a, k) => k >= 0 ? String(a ** k) : frac(1, a ** -k);
+const pr = k => k < 0 ? '(' + sg(k) + ')' : String(k);
+function bind(ids, fn) { ids.forEach(i => E(i + 'R').addEventListener('input', fn)); fn(); }
+const get = i => { const v = +E(i + 'R').value; E(i + 'V').textContent = sg(v); return v; };
+
+bind(['a', 'm', 'n'], () => {
+  const a = get('a'), m = get('m'), n = get('n');
+  E('lawOut').innerHTML =
+    step(pw(a, m) + ' = ' + val(a, m) + ' , ' + pw(a, n) + ' = ' + val(a, n)) +
+    step('<b>গুণ:</b> ' + pw(a, m) + ' × ' + pw(a, n) + ' = ' + a + '<sup>' + sg(m) + ' + ' + pr(n) + '</sup> = ' + pw(a, m + n) + ' = <span class="num">' + val(a, m + n) + '</span>') +
+    step('<b>ভাগ:</b> ' + pw(a, m) + ' ÷ ' + pw(a, n) + ' = ' + a + '<sup>' + sg(m) + ' − ' + pr(n) + '</sup> = ' + pw(a, m - n) + ' = <span class="num">' + val(a, m - n) + '</span>') +
+    step('<b>ঘাতের ঘাত:</b> (' + pw(a, m) + ')<sup>' + sg(n) + '</sup> = ' + pw(a, m * n) + ' = <span class="num">' + val(a, m * n) + '</span>') +
+    (m === 0 || n === 0 ? '<p class="note">শূন্য নয় এমন ভিত্তির শূন্য ঘাতের মান 1।</p>' : '') +
+    (m < 0 || n < 0 ? '<p class="note">ঋণাত্মক সূচক মানে বিপরীত সংখ্যা, ঋণাত্মক সংখ্যা নয়।</p>' : '');
+});
+
+bind(['rn', 'rk', 'rm'], () => {
+  const n = get('rn'), k = get('rk'), m = get('rm'), a = k ** n;
+  E('rootOut').innerHTML =
+    step(a + ' = ' + pw(k, n) + ', তাই ' + a + '<sup>1/' + n + '</sup> = <sup>' + n + '</sup>√' + a + ' = ' + k) +
+    step(a + '<sup>' + sg(m) + '/' + n + '</sup> = (' + pw(k, n) + ')<sup>' + sg(m) + '/' + n + '</sup> = ' + pw(k, m) + ' = <span class="num">' + val(k, m) + '</span>');
+});
+
+bind(['eP', 'eQ'], () => {
+  const p = get('eP'), q = get('eQ'), base = 2 ** p;
+  E('eqOut').innerHTML =
+    step('<b>সমীকরণ:</b> ' + base + '<sup>x</sup> = ' + pw(2, q)) +
+    step('2<sup>' + p + 'x</sup> = ' + pw(2, q)) +
+    step('ভিত্তি সমান, তাই ' + p + 'x = ' + sg(q)) +
+    step('<span class="num">x = ' + frac(q, p) + '</span>');
+});
+
+bind(['b', 'x', 'y'], () => {
+  const b = get('b'), x = get('x'), y = get('y'), M = val(b, x), N = val(b, y), sub = '<sub>' + b + '</sub>';
+  E('logOut').innerHTML =
+    step('M = ' + pw(b, x) + ' = ' + M + ' ⇒ log' + sub + ' M = <b>' + sg(x) + '</b>') +
+    step('N = ' + pw(b, y) + ' = ' + N + ' ⇒ log' + sub + ' N = <b>' + sg(y) + '</b>') +
+    step('<b>গুণ:</b> MN = ' + pw(b, x + y) + ', তাই log' + sub + '(MN) = <span class="num">' + sg(x + y) + '</span> = ' + sg(x) + ' + ' + pr(y)) +
+    step('<b>ভাগ:</b> M/N = ' + pw(b, x - y) + ', তাই log' + sub + '(M/N) = <span class="num">' + sg(x - y) + '</span> = ' + sg(x) + ' − ' + pr(y)) +
+    step('<b>ঘাত:</b> log' + sub + '(M²) = <span class="num">' + sg(2 * x) + '</span> = 2 × ' + pr(x));
+});
+
+// Reads the decimal text itself, so no floating point rounding creeps in.
+function parts(text) {
+  const t = text.trim();
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(t)) return null;
+  const [i, f = ''] = t.split('.'), all = i + f, first = all.search(/[1-9]/);
+  if (first < 0) return null;
+  const digits = all.slice(first).replace(/0+$/, '');
+  return { n: i.length - first - 1, a: digits[0] + (digits.length > 1 ? '.' + digits.slice(1) : '') };
+}
+function sci() {
+  const s = parts(E('sIn').value);
+  if (!s) { E('sOut').innerHTML = '<p class="note">শূন্যের বড় একটি সংখ্যা লেখো, যেমন 4500 বা 0.0072।</p>'; return; }
+  const k = Math.abs(s.n);
+  E('sOut').innerHTML = step('<span class="num">' + s.a + ' × ' + pw(10, s.n) + '</span>') +
+    step('a = ' + s.a + ' (1 ≤ a < 10), n = ' + sg(s.n)) +
+    step(s.n > 0 ? 'দশমিক বিন্দু বামে ' + k + ' ঘর সরেছে।' : s.n < 0 ? 'দশমিক বিন্দু ডানে ' + k + ' ঘর সরেছে।' : 'বিন্দু সরাতে হয়নি।');
+}
+E('sIn').addEventListener('input', sci);
+['300000000', '0.000512', '123.000512', '7.3'].forEach(v => {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = v; b.onclick = () => { E('sIn').value = v; sci(); };
+  E('sEx').appendChild(b);
+});
+sci();
+
+const SIG = ['6237', '2717', '836', '512', '2', '1'];
+SIG.forEach(d => E('cSel').add(new Option(d, d)));
+function plain(d, n) {
+  if (n < 0) return '0.' + '0'.repeat(-n - 1) + d;
+  if (d.length <= n + 1) return d + '0'.repeat(n + 1 - d.length);
+  return d.slice(0, n + 1) + '.' + d.slice(n + 1);
+}
+function chr() {
+  const d = E('cSel').value, n = get('c'), a = d[0] + (d.length > 1 ? '.' + d.slice(1) : '');
+  const man = Math.log10(+a).toFixed(5), N = plain(d, n);
+  const total = (n + +man).toFixed(5);
+  const bar = n < 0 ? '<span class="ov">' + -n + '</span>' + man.slice(1) : total;
+  E('cOut').innerHTML =
+    step('N = <b>' + N + '</b> = ' + a + ' × ' + pw(10, n)) +
+    step('পূর্ণক = <span class="num">' + sg(n) + '</span> , অংশক = <span class="num">' + man.slice(1) + '</span>') +
+    step('log<sub>10</sub> N = ' + pr(n) + ' + ' + man + ' = <b>' + bar + '</b>' + (n < 0 ? ' (ক্যালকুলেটরে ' + sg(total) + ')' : '')) +
+    step('ln N = log<sub>10</sub> N × 2.302585 ≈ ' + sg(Math.log(+N).toFixed(5))) +
+    '<p class="note">অংশক ও লগের মান পাঁচ দশমিক স্থান পর্যন্ত আসন্ন। অংশক কখনো ঋণাত্মক হয় না।</p>';
+}
+E('cSel').addEventListener('change', chr);
+bind(['c'], chr);
+fromHash();
+</script>
+</body>
+</html>
