@@ -258,6 +258,7 @@ export type MarkdownBlock =
   | { type: 'unordered_list'; items: string[] }
   | { type: 'ordered_list'; items: { num: string; text: string }[] }
   | { type: 'math_block'; math: string }
+  | { type: 'code'; code: string }
   | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'paragraph'; text: string };
 
@@ -272,6 +273,19 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
     // Blank line
     if (!line.trim()) {
       i++;
+      continue;
+    }
+
+    // Fenced code: keep line breaks and indentation exactly
+    if (line.trim().startsWith('```')) {
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      i++;
+      blocks.push({ type: 'code', code: codeLines.join('\n') });
       continue;
     }
 
@@ -382,6 +396,7 @@ export function parseMarkdownBlocks(raw: string): MarkdownBlock[] {
       if (!cur.trim()) break;
       if (
         cur.trim().startsWith('$$') ||
+        cur.trim().startsWith('```') ||
         /^(\s*[-*_]\s*){3,}$/.test(cur) ||
         /^(#{1,4})\s+/.test(cur) ||
         cur.trim().startsWith('>') ||
@@ -559,6 +574,14 @@ export const MarkdownBlockView: React.FC<{ block: MarkdownBlock }> = ({ block })
     );
   }
 
+  if (block.type === 'code') {
+    return (
+      <pre className="my-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:text-sm leading-relaxed text-slate-800">
+        <code className="font-mono">{block.code}</code>
+      </pre>
+    );
+  }
+
   if (block.type === 'table') {
     return (
       <div className="my-3 sm:my-4 overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
@@ -703,9 +726,9 @@ export const RichContentRenderer: React.FC<RichContentRendererProps> = ({
   );
 };
 
-/** Question or answer text. Text with a data table needs the block renderer; all other text stays inline. */
+/** Question or answer text. Text with a data table or code needs the block renderer; all other text stays inline. */
 export const QuestionText: React.FC<{ content?: string | null }> = ({ content }) =>
-  /^\s*\|.*\|\s*$/m.test(content ?? '') ? (
+  /^\s*(?:\|.*\|\s*$|```)/m.test(content ?? '') ? (
     <RichContentRenderer content={content} />
   ) : (
     <LatexRenderer content={content} />

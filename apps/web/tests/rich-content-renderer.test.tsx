@@ -103,6 +103,22 @@ describe('RichContentRenderer', () => {
   });
 });
 
+describe('code blocks', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('keeps line breaks, indentation and symbols in fenced code', () => {
+    const code = 'for i in range(3):\n    print(i * 2)  # $x$\n\nprint("|end|")';
+    const { container } = render(
+      <RichContentRenderer content={`প্রোগ্রাম:\n\`\`\`python\n${code}\n\`\`\`\nআউটপুট দেখো।`} />,
+    );
+    expect(container.querySelector('pre')?.textContent).toBe(code);
+    expect(container.textContent).not.toContain('```');
+    expect(container.textContent).toContain('আউটপুট দেখো।');
+  });
+});
+
 describe('QuestionText', () => {
   afterEach(() => {
     cleanup();
