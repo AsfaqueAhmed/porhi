@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বল ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>বল ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="inertia">প্রথম সূত্র ও জড়তা</button>
+  <button role="tab" data-lab-tab="second">দ্বিতীয় সূত্র</button>
+  <button role="tab" data-lab-tab="action">ক্রিয়া-প্রতিক্রিয়া</button>
+  <button role="tab" data-lab-tab="four">মৌলিক বল</button>
+  <button role="tab" data-lab-tab="friction">ঘর্ষণ</button>
+</div>
+
+<section class="panel" id="p-inertia">
+<p class="lbl">বস্তুর আগের অবস্থা ও লব্ধি বল বেছে নাও।</p>
+<div class="card"><p class="lbl">আগের অবস্থা</p><div class="row" id="iState"></div>
+<p class="lbl">লব্ধি বল</p><div class="row" id="iForce"></div></div>
+<p class="note" id="iOut" role="status"></p>
+<div class="card"><p class="lbl">বাসযাত্রী: একটি ঘটনা বেছে নাও।</p><div class="row" id="iBus"></div></div>
+<p class="note" id="iBusOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-second">
+<p class="lbl">ভর, আদিবেগ, শেষবেগ ও সময় বদলাও।</p>
+<div class="card"><label class="lbl">ভর m = <b id="mv"></b> কেজি<input type="range" id="m" min="1" max="100" value="20"></label>
+<label class="lbl">আদিবেগ u = <b id="uv"></b> মিটার/সেকেন্ড<input type="range" id="u" min="0" max="30" value="0"></label>
+<label class="lbl">শেষবেগ v = <b id="vv"></b> মিটার/সেকেন্ড<input type="range" id="v" min="0" max="30" value="10"></label>
+<label class="lbl">সময় t = <b id="tv"></b> সেকেন্ড<input type="range" id="t" min="1" max="20" value="5"></label></div>
+<div class="note" id="sOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-action">
+<p class="lbl">ঘটনা বেছে নাও, তারপর বল জোড়া দেখো।</p>
+<div class="card"><div class="row" id="aPick"></div></div>
+<div class="note" id="aOut" role="status"></div>
+<div class="card"><p id="qQ"></p><div class="row" id="qBtns"></div></div>
+<p class="note" id="qOut" role="status"></p>
+<button class="btn" id="qNext">পরের প্রশ্ন</button>
+</section>
+
+<section class="panel" id="p-four">
+<p class="lbl">ঘটনাটি কোন মৌলিক বলের? সঠিক বোতাম চাপো।</p>
+<div class="card"><p class="num" id="fQ"></p><div class="row" id="fBtns"></div></div>
+<p class="note" id="fOut" role="status"></p>
+<button class="btn" id="fNext">পরের ঘটনা</button>
+<div class="card" style="margin-top:12px"><p class="lbl">শক্তি ও পাল্লা (বেশি শক্তিশালী থেকে কম)</p><div class="scroll"><table>
+<tr><th>বল</th><th>তুলনা</th><th>পাল্লা</th></tr>
+<tr><td>সবল নিউক্লীয়</td><td>তড়িৎ চৌম্বকের প্রায় ১০০ গুণ</td><td>প্রায় ১০<sup>-১৫</sup> মিটার</td></tr>
+<tr><td>তড়িৎ চৌম্বক</td><td>মাধ্যাকর্ষণের প্রায় ১০<sup>৩৬</sup> গুণ</td><td>যেকোনো দূরত্ব</td></tr>
+<tr><td>দুর্বল নিউক্লীয়</td><td>তড়িৎ চৌম্বকের চেয়ে প্রায় ট্রিলিয়ন গুণ দুর্বল</td><td>প্রায় ১০<sup>-১৮</sup> মিটার</td></tr>
+<tr><td>মহাকর্ষ</td><td>সবচেয়ে দুর্বল</td><td>যেকোনো দূরত্ব</td></tr>
+</table></div></div>
+</section>
+
+<section class="panel" id="p-friction">
+<p class="lbl">স্থির বাক্সকে টানো। মেঝে ও বাক্সের ঘর্ষণের মান এখানে কাল্পনিক, কেবল ধারণা বোঝার জন্য।</p>
+<div class="card"><label class="lbl">টানার বল = <b id="pv"></b> নিউটন<input type="range" id="p" min="0" max="80" value="20"></label>
+<label class="lbl">তলের লম্ব বরাবর বল = <b id="nv"></b> নিউটন<input type="range" id="n" min="10" max="100" step="10" value="60"></label></div>
+<div class="card"><svg id="pSvg" viewBox="0 0 360 140" role="img" aria-label="বাক্সের উপর টানার বল ও ঘর্ষণ বল"></svg></div>
+<p class="note" id="pOut" role="status"></p>
+<div class="card"><p class="lbl">এতে ঘর্ষণ বাড়বে, না কমবে?</p><p class="num" id="wQ"></p><div class="row" id="wBtns"></div></div>
+<p class="note" id="wOut" role="status"></p>
+<button class="btn" id="wNext">পরের উপায়</button>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+const bn = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const num = x => bn(Math.round(x * 100) / 100);
+const near = x => Math.abs(Math.round(x * 100) / 100 - x) < 1e-9 ? '= ' : '≈ ';
+function chips(box, labels, pick) {
+  const el = E(box);
+  el.textContent = '';
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+  });
+}
+const press = (box, i) => E(box).children[i].click();
+
+let iS = 0, iF = 0;
+const iText = [
+  ['স্থির বস্তু স্থিরই থাকবে (প্রথম সূত্র, স্থিতি জড়তা)।', 'স্থির বস্তুটি বলের দিকে চলতে শুরু করবে।'],
+  ['বস্তুটি একই বেগে একই দিকে চলতে থাকবে (প্রথম সূত্র, গতি জড়তা)।', 'বেগ বাড়তে থাকবে।', 'বেগ কমতে থাকবে; বল চলতে থাকলে থেমে উল্টো দিকে চলতে পারে। ঘর্ষণের মতো বাধা হলে থেমেই যাবে।']
+];
+function iShow() {
+  chips('iForce', iS ? ['নেই', 'গতির দিকে', 'গতির বিপরীতে'] : ['নেই', 'ডান দিকে'], i => { iF = i; E('iOut').textContent = iText[iS][i]; });
+  press('iForce', 0);
+}
+chips('iState', ['স্থির', 'সমবেগে গতিশীল'], i => { iS = i; iShow(); });
+press('iState', 0);
+const bus = ['যাত্রী পিছনে হেলে পড়ে। পা বাসের সাথে চলতে শুরু করে, কিন্তু শরীরের উপরের অংশ স্থির থাকতে চায় (স্থিতি জড়তা)।', 'যাত্রী সামনে ঝুঁকে পড়ে। পা থামে, কিন্তু উপরের অংশ চলতে চায় (গতি জড়তা)।', 'যাত্রী ডান দিকে হেলে পড়ে, কারণ শরীর আগের দিকেই চলতে চায়।', 'যাত্রী বাম দিকে হেলে পড়ে, কারণ শরীর আগের দিকেই চলতে চায়।'];
+chips('iBus', ['হঠাৎ চালু', 'হঠাৎ ব্রেক', 'হঠাৎ বামে বাঁক', 'হঠাৎ ডানে বাঁক'], i => E('iBusOut').textContent = bus[i]);
+press('iBus', 0);
+
+function second() {
+  const m = +E('m').value, u = +E('u').value, v = +E('v').value, t = +E('t').value;
+  ['m', 'u', 'v', 't'].forEach(k => E(k + 'v').textContent = bn(E(k).value));
+  const a = (v - u) / t, F = m * (v - u) / t;
+  E('sOut').innerHTML = '<p>আদি ভরবেগ = ' + num(m * u) + ', শেষ ভরবেগ = ' + num(m * v) + ' কেজি-মিটার/সেকেন্ড</p>' +
+    '<p>ত্বরণ a = (' + bn(v) + ' − ' + bn(u) + ') ÷ ' + bn(t) + ' ' + near(a) + num(a) + ' মিটার/সেকেন্ড²</p>' +
+    '<p class="num">বল F ' + near(F) + num(Math.abs(F)) + ' নিউটন</p><p>' +
+    (F > 0 ? 'বল গতির দিকে কাজ করছে, বেগ বাড়ছে।' : F < 0 ? 'বল গতির বিপরীত দিকে কাজ করছে, বেগ কমছে।' : 'বেগ বদলায়নি, তাই লব্ধি বল শূন্য।') + '</p>';
+}
+['m', 'u', 'v', 't'].forEach(k => E(k).oninput = second);
+second();
+
+const acts = [
+  ['হাঁটা', 'পা মাটিকে পিছনে ঠেলে', 'মাটি মানুষকে সামনে ঠেলে'],
+  ['নৌকা', 'লগি নদীর তলার মাটিকে পিছনে ঠেলে', 'মাটি লগিকে সামনে ঠেলে'],
+  ['বেলুন', 'বেলুন বাতাসকে পিছনে ঠেলে বের করে', 'বাতাস বেলুনকে সামনে ঠেলে'],
+  ['দেওয়ালে ঘুসি', 'হাত দেওয়ালে বল দেয়', 'দেওয়াল হাতে বল দেয়'],
+  ['ঝোলানো বই', 'বই রাবার ব্যান্ডকে নিচে টানে', 'ব্যান্ড বইকে উপরে টানে']
+];
+chips('aPick', acts.map(a => a[0]), i => E('aOut').innerHTML = '<p><b>ক্রিয়া:</b> ' + acts[i][1] + '</p><p><b>প্রতিক্রিয়া:</b> ' + acts[i][2] + '</p><p>দুটি বল সমান মানের, বিপরীতমুখী এবং ভিন্ন বস্তুর ওপর।</p>');
+press('aPick', 0);
+
+function quiz(qId, box, outId, nextId, labels, items) {
+  let k = 0;
+  const show = () => {
+    E(qId).textContent = items[k][0];
+    E(outId).textContent = 'একটি উত্তর বেছে নাও।';
+    chips(box, labels, i => E(outId).textContent = (i === items[k][1] ? 'ঠিক হয়েছে। ' : 'হয়নি। সঠিক উত্তর: ' + labels[items[k][1]] + '। ') + items[k][2]);
+  };
+  E(nextId).onclick = () => { k = (k + 1) % items.length; show(); };
+  show();
+}
+quiz('qQ', 'qBtns', 'qOut', 'qNext', ['জোড়া', 'জোড়া নয়'], [
+  ['টেবিলের বইয়ে পৃথিবীর টান ও টেবিলের ঊর্ধ্বমুখী বল: ক্রিয়া-প্রতিক্রিয়া জোড়া?', 1, 'দুটি বলই একই বস্তু অর্থাৎ বইয়ের ওপর।'],
+  ['পৃথিবী বইকে টানে ও বই পৃথিবীকে টানে: জোড়া?', 0, 'দুটি ভিন্ন বস্তুর ওপর সমান ও বিপরীত বল।'],
+  ['পা মাটিকে ঠেলে ও মাটি পা-কে ঠেলে: জোড়া?', 0, 'দুই বস্তুর নাম অদলবদল হয়েছে।'],
+  ['ঝোলানো বইয়ে ব্যান্ডের টান ও পৃথিবীর টান: জোড়া?', 1, 'দুটিই বইয়ের ওপর, তাই এরা একে অন্যকে নিষ্ক্রিয় করে।']
+]);
+quiz('fQ', 'fBtns', 'fOut', 'fNext', ['মহাকর্ষ', 'তড়িৎ চৌম্বক', 'দুর্বল নিউক্লীয়', 'সবল নিউক্লীয়'], [
+  ['গাছ থেকে আম মাটিতে পড়ে', 0, 'পৃথিবী ভরের কারণে আমকে টানে।'],
+  ['চিরুনি কাগজের টুকরো টেনে নেয়', 1, 'ঘষায় চিরুনিতে আধান জমে।'],
+  ['প্রোটন ও নিউট্রন নিউক্লিয়াসে আটকে থাকে', 3, 'অতি অল্প দূরত্বের সবচেয়ে শক্তিশালী বল।'],
+  ['তেজস্ক্রিয় নিউক্লিয়াস থেকে বেটা রশ্মি বের হয়', 2, 'বেটা নির্গমনের কারণ দুর্বল বল।'],
+  ['চাঁদ পৃথিবীকে ঘিরে ঘোরে', 0, 'দূর থেকেও মহাকর্ষ কাজ করে।'],
+  ['চুম্বক অন্য চুম্বককে বিকর্ষণ করে', 1, 'তড়িৎ ও চৌম্বক একই বলের দুই রূপ।']
+]);
+quiz('wQ', 'wBtns', 'wOut', 'wNext', ['বাড়বে', 'কমবে'], [
+  ['দুই তলের মাঝে গ্রিজ দেওয়া', 1, 'লুব্রিকেন্ট তল দুটিকে পিচ্ছিল করে।'],
+  ['টায়ারে খাঁজ কাটা', 0, 'খাঁজ তলকে আঁকড়ে ধরে।'],
+  ['ঘুরন্ত অক্ষে বল বিয়ারিং বসানো', 1, 'পিছলানোর বদলে গড়ানো হয়।'],
+  ['তল দুটি আরও জোরে চেপে ধরা', 0, 'খাঁজগুলো গভীরে আটকায়।'],
+  ['গাড়িকে স্ট্রিম লাইন আকৃতি দেওয়া', 1, 'বাতাসের বাধা কম হয়।'],
+  ['মসৃণ তলকে খসখসে করা', 0, 'অমসৃণ অংশ বেশি আটকায়।']
+]);
+
+function arrow(x1, x2, y, color) {
+  if (Math.abs(x2 - x1) < 1) return '';
+  const d = x2 > x1 ? -1 : 1, h = Math.min(8, Math.abs(x2 - x1));
+  return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + (x2 + d * h) + ' ' + (y - 6) + 'L' + x2 + ' ' + y + 'L' + (x2 + d * h) + ' ' + (y + 6) + '" fill="none" stroke="' + color + '" stroke-width="3"/>';
+}
+function friction() {
+  const P = +E('p').value, N = +E('n').value;
+  E('pv').textContent = bn(P); E('nv').textContent = bn(N);
+  const max = N * 5 / 10, kin = N * 4 / 10, moving = P > max, f = moving ? kin : P;
+  E('pSvg').innerHTML = '<path d="M10 110H350" stroke="#4b635f" stroke-width="3"/><rect x="150" y="60" width="60" height="50" rx="4" fill="#e6f4f1" stroke="#0f766e" stroke-width="2"/>' +
+    arrow(210, 210 + P * 1.6, 80, '#0f766e') + arrow(150, 150 - f * 1.6, 105, '#b91c1c') +
+    '<text x="240" y="40">টান ' + bn(P) + '</text><text x="40" y="40">ঘর্ষণ ' + num(f) + '</text><text x="180" y="132" text-anchor="middle">' + (moving ? 'বাক্স চলছে' : 'বাক্স স্থির') + '</text>';
+  E('pOut').textContent = 'সর্বোচ্চ স্থিতি ঘর্ষণ ' + num(max) + ' নিউটন, গতি ঘর্ষণ ' + num(kin) + ' নিউটন। ' + (moving
+    ? 'টান সর্বোচ্চ স্থিতি ঘর্ষণের চেয়ে বেশি, তাই বাক্স চলছে। লব্ধি বল ' + num(P - kin) + ' নিউটন।'
+    : P === 0 ? 'টান নেই, তাই ঘর্ষণও শূন্য।' : 'বাক্স স্থির। স্থিতি ঘর্ষণ টানের সমান, ' + num(P) + ' নিউটন; লব্ধি বল শূন্য।');
+}
+E('p').oninput = E('n').oninput = friction;
+friction();
+fromHash();
+</script>
+</body>
+</html>

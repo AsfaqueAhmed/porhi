@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দুর্যোগ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px;flex:0 1 auto;max-width:100%;text-align:left}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>দুর্যোগ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="climate">সমুদ্র ও লবণ</button>
+  <button role="tab" data-lab-tab="population">জনসংখ্যা</button>
+  <button role="tab" data-lab-tab="water">বন্যা ও খরা</button>
+  <button role="tab" data-lab-tab="storm">ঝড় ও সুনামি</button>
+  <button role="tab" data-lab-tab="quake">ভূমিকম্প</button>
+  <button role="tab" data-lab-tab="conserve">সংরক্ষণ</button>
+</div>
+
+<section class="panel" id="p-climate">
+<p class="lbl">সমুদ্রের পানি কতটা বাড়ল, বেছে নাও (পাঠ্যবইয়ের অনুমান)।</p>
+<div class="card"><div class="row" id="sPick"></div></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 180" role="img" aria-label="সুন্দরবনের কতটা ডুববে"></svg></div>
+<p class="note" id="sOut" role="status"></p>
+<p class="lbl">বাগেরহাট, খুলনা ও সাতক্ষীরার লবণাক্ত কৃষিজমি</p>
+<div class="card"><div class="row" id="yPick"></div></div>
+<p class="note" id="yOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-population">
+<p class="lbl">এক বছরে একটি এলাকার ঘটনাগুলো বদলাও।</p>
+<div class="card">
+<label class="lbl">জন্ম = <b id="bv"></b> জন<input type="range" id="b" min="0" max="500" step="10" value="300"></label>
+<label class="lbl">মৃত্যু = <b id="dv"></b> জন<input type="range" id="d" min="0" max="500" step="10" value="150"></label>
+<label class="lbl">বহিরাগমন (এলাকায় আসা) = <b id="iv"></b> জন<input type="range" id="i" min="0" max="500" step="10" value="50"></label>
+<label class="lbl">বহির্গমন (এলাকা ছাড়া) = <b id="ev"></b> জন<input type="range" id="e" min="0" max="500" step="10" value="40"></label></div>
+<p class="note" id="popOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-water"><p class="lbl">প্রতিটি ঘটনা বা কাজ কোনটির সাথে যায়?</p><div id="wq"></div></section>
+<section class="panel" id="p-storm"><p class="lbl">দুর্যোগ চেনো আর নিরাপদ কাজ বেছে নাও।</p><div id="tq"></div></section>
+<section class="panel" id="p-quake">
+<p class="lbl">দুটি ভূমিকম্পের শক্তি তুলনা করো (প্রতি মাত্রায় প্রায় ৩০ গুণ)।</p>
+<div class="card"><label class="lbl">ছোট মাত্রা = <b id="m1v"></b><input type="range" id="m1" min="4" max="8" value="5"></label>
+<label class="lbl">বড় মাত্রা = <b id="m2v"></b><input type="range" id="m2" min="4" max="8" value="7"></label></div>
+<p class="note" id="mOut" role="status"></p>
+<p class="lbl">তুমি কী করবে?</p><div id="eq"></div>
+</section>
+<section class="panel" id="p-conserve"><p class="lbl">কাজটি সংরক্ষণের কোন কৌশল?</p><div id="cq"></div></section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+/* One question at a time; every choice gets feedback. */
+function quiz(box, items) {
+  const el = E(box);
+  let at = 0;
+  const draw = () => {
+    const [q, choices, answer, why] = items[at];
+    el.innerHTML = '<div class="card"><p class="lbl">' + bn(at + 1) + ' / ' + bn(items.length) + '</p><p><b>' + q + '</b></p><div class="row"></div></div><p class="note" role="status">একটি উত্তর বেছে নাও।</p><button class="btn">পরেরটি</button>';
+    const row = el.querySelector('.row'), note = el.querySelector('.note');
+    choices.forEach((text, i) => {
+      const b = document.createElement('button');
+      b.className = 'btn'; b.textContent = text; b.style.maxWidth = '100%';
+      b.setAttribute('aria-pressed', false);
+      b.onclick = () => {
+        [...row.children].forEach(c => c.setAttribute('aria-pressed', c === b));
+        note.textContent = (i === answer ? 'ঠিক! ' : 'ঠিক হয়নি। সঠিক: ' + choices[answer] + '। ') + why;
+      };
+      row.appendChild(b);
+    });
+    el.lastChild.onclick = () => { at = (at + 1) % items.length; draw(); };
+  };
+  draw();
+}
+
+/* ---------- Sea level and salinity ---------- */
+const seas = [
+  ['এখনকার অবস্থা', 0, 'তুলনার শুরু। সুন্দরবন সাইক্লোন থেকে উপকূলকে রক্ষা করে।'],
+  ['৪৫ সেমি বাড়লে', 75, 'গবেষণা অনুযায়ী সুন্দরবনের প্রায় ৭৫% তলিয়ে যাবে।'],
+  ['১ মিটার বাড়লে', 100, 'প্রায় পুরো সুন্দরবন ও তার জীববৈচিত্র্য ধ্বংস হবে।']
+];
+function sea(i) {
+  const [, pct, text] = seas[i];
+  let trees = '';
+  for (let k = 0; k < 8; k++) {
+    const x = 24 + k * 44, under = k < Math.round(pct * 8 / 100);
+    trees += '<g opacity="' + (under ? 0.3 : 1) + '"><rect x="' + (x - 3) + '" y="100" width="6" height="40" fill="#8a5a2b"/><circle cx="' + x + '" cy="92" r="18" fill="#2f855a"/></g>';
+    if (under) trees += '<rect x="' + (x - 22) + '" y="70" width="44" height="80" fill="#3182ce" opacity="0.55"/>';
+  }
+  E('sSvg').innerHTML = trees + '<rect x="0" y="140" width="360" height="12" fill="#a0845c"/><text x="180" y="172" text-anchor="middle">নীল অংশ = ডুবে যাওয়া বন (আনুমানিক ছবি)</text>';
+  E('sOut').textContent = text;
+}
+chips('sPick', seas.map(s => s[0]), sea);
+const salt = [['বর্তমান (বই)', 13], ['২০৫০ (অনুমান)', 16], ['২১০০ (অনুমান)', 18]];
+function year(i) {
+  const [name, pct] = salt[i];
+  E('yOut').textContent = name + ': প্রায় ' + bn(pct) + '% কৃষিজমি লবণাক্ত।' + (i ? ' শুরুর চেয়ে ' + bn(pct - 13) + ' শতাংশ-বিন্দু বেশি।' : '');
+}
+chips('yPick', salt.map(s => s[0]), year);
+sea(0); year(0);
+
+/* ---------- Population ---------- */
+function population() {
+  const v = id => +E(id).value;
+  ['b', 'd', 'i', 'e'].forEach(id => E(id + 'v').textContent = bn(v(id)));
+  const natural = v('b') - v('d'), move = v('i') - v('e'), total = natural + move;
+  const signed = n => (n < 0 ? '−' : '+') + bn(Math.abs(n));
+  E('popOut').textContent = 'জন্ম − মৃত্যু = ' + signed(natural) + ', আগমন − বহির্গমন = ' + signed(move) + '। ' +
+    (total > 0 ? 'জনসংখ্যা ' + bn(total) + ' জন বাড়ল।' : total < 0 ? 'জনসংখ্যা ' + bn(-total) + ' জন কমল।' : 'জনসংখ্যা অপরিবর্তিত থাকল।');
+}
+['b', 'd', 'i', 'e'].forEach(id => E(id).oninput = population);
+population();
+
+/* ---------- Earthquake energy ---------- */
+function energy() {
+  const a = +E('m1').value, b = +E('m2').value, gap = Math.abs(b - a);
+  E('m1v').textContent = bn(a); E('m2v').textContent = bn(b);
+  E('mOut').textContent = gap ? 'মাত্রার পার্থক্য ' + bn(gap) + '। মাত্রা ' + bn(Math.max(a, b)) + '-এ শক্তি মাত্রা ' + bn(Math.min(a, b)) + '-এর প্রায় ' + bn(Math.pow(30, gap)) + ' গুণ।' : 'দুটি মাত্রা সমান, তাই শক্তিও প্রায় সমান।';
+}
+E('m1').oninput = E('m2').oninput = energy;
+energy();
+
+const FD = ['বন্যা', 'খরা'];
+quiz('wq', [
+  ['নদী ভরাট হয়ে পানি ধারণক্ষমতা কমে গেছে।', FD, 0, 'ভরাট নদীর পানি উপচে পড়ে।'],
+  ['বাষ্পীভবন ও প্রস্বেদন বৃষ্টিপাতের চেয়ে বেশি।', FD, 1, 'পানির ঘাটতি জমতে থাকে।'],
+  ['নদীর পাড়ে ব্লক ফেলা ও স্লুইস গেট তৈরি।', FD, 0, 'এগুলো নদীশাসনের অংশ।'],
+  ['ইরি ধানের বদলে গম ও কাউন চাষ।', FD, 1, 'এ ফসলে পানি কম লাগে।'],
+  ['ভূগর্ভের পানি অতিরিক্ত তুলে ফেলা।', FD, 1, 'পানির স্তর নেমে যায়।'],
+  ['মেইন সুইচ বন্ধ করে উঁচু আশ্রয়ে যাওয়া।', FD, 0, 'পানি ঘরে ঢোকার আগে শুকনো হাতে সুইচ বন্ধ করো; ভেজা অবস্থায় ছোঁবে না।']
+]);
+const ST = ['সাইক্লোন', 'কালবৈশাখী', 'টর্নেডো', 'সুনামি'];
+quiz('tq', [
+  ['সমুদ্রতলে প্রবল ভূমিকম্পের পর বিশাল ঢেউ উপকূলে এল।', ST, 3, 'সমুদ্রতলের আকস্মিক নড়াচড়া থেকে সুনামি হয়।'],
+  ['উষ্ণ সাগরে নিম্নচাপ থেকে বিশাল ঘূর্ণিঝড় উপকূলে আঘাত হানল।', ST, 0, 'সাইক্লোন সাগরে তৈরি হয়।'],
+  ['স্থলভাগে হঠাৎ সরু এক প্রচণ্ড ঘূর্ণি কয়েক মিনিটে পথের সব ভেঙে দিল।', ST, 2, 'টর্নেডো সরু ও আকস্মিক।'],
+  ['এপ্রিলের বিকেলে মেঘ জমে বজ্রসহ দমকা ঝড় শুরু হলো।', ST, 1, 'এপ্রিল-মে মাসের পরিচিত ঝড়। বজ্রপাতের সময় পাকা ঘরে থাকো।'],
+  ['ঘূর্ণিঝড়ের মধ্যে হঠাৎ বাতাস থেমে গেল। কী করবে?', ['বাইরে ঘুরে দেখব', 'আশ্রয়েই থাকব'], 1, 'ঝড়ের কেন্দ্র পার হচ্ছে, বাতাস আবার প্রবল হতে পারে।'],
+  ['সাগরতীরে পানি হঠাৎ অনেক দূরে সরে গেল। কী করবে?', ['মাছ কুড়াতে নামব', 'উঁচু জায়গায় চলে যাব'], 1, 'এটি সুনামির লক্ষণ হতে পারে; ঘোষণার অপেক্ষা করবে না।']
+]);
+quiz('eq', [
+  ['ক্লাসে থাকতে কম্পন শুরু হলো।', ['দৌড়ে সিঁড়িতে যাব', 'বেঞ্চের নিচে বসে ধরে থাকব'], 1, 'নিচু হও, আড়াল নাও, ধরে থাকো।'],
+  ['আটতলায় আছ, বাসা থেকে নামতে চাও।', ['লিফটে নামব', 'কম্পন থামলে সিঁড়ি দিয়ে নামব'], 1, 'লিফট আটকে যেতে পারে; কম্পনের সময় সিঁড়িও বিপজ্জনক।'],
+  ['রাস্তায় আছ, মাটি কাঁপছে।', ['খোলা জায়গায় সরে যাব', 'কাছের ভবনে ঢুকব'], 0, 'ভবন, খুঁটি ও তার থেকে দূরে থাকো।'],
+  ['পরে ঘরে গ্যাসের গন্ধ পেলে।', ['ম্যাচ জ্বেলে দেখব', 'দরজা খুলে বেরিয়ে যাব'], 1, 'আগুন বা সুইচের স্ফুলিঙ্গে বিস্ফোরণ হতে পারে।'],
+  ['ধ্বংসস্তূপে আটকা পড়লে।', ['কিছুতে টোকা দিয়ে সংকেত দেব', 'জোরে ঠেলে সব সরাব'], 0, 'ঠেললে আরও ধস নামতে পারে; শক্তি বাঁচাও।']
+]);
+const CS = ['ব্যবহার কমানো', 'বারবার ব্যবহার', 'নতুন জিনিস তৈরি', 'দূষণ থেকে রক্ষা', 'সম্পদ অক্ষত রাখা'];
+quiz('cq', [
+  ['অপ্রয়োজনে টিস্যু না নেওয়া।', CS, 0, 'শুরুতেই সম্পদ কম খরচ হয়।'],
+  ['বাজারের একই ব্যাগ বারবার নেওয়া।', CS, 1, 'জিনিসটি একই থাকে, বারবার কাজে লাগে।'],
+  ['পুরোনো শাড়ি দিয়ে কাঁথা বানানো।', CS, 2, 'পুরোনো জিনিস নতুন রূপ পায়।'],
+  ['কারখানার বর্জ্য শোধন না করে নদীতে ফেলা বন্ধ করা।', CS, 3, 'নদীর পানি ব্যবহারযোগ্য থাকে।'],
+  ['সুন্দরবনে হরিণ শিকার বন্ধ করা।', CS, 4, 'প্রকৃতিতে ক্ষতিকর হস্তক্ষেপ থামে।']
+]);
+fromHash();
+</script>
+</body>
+</html>

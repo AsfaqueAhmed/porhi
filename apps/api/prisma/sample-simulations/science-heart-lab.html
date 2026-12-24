@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হৃদ্‌যন্ত্র ও রক্ত ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+
+.opt{display:grid;gap:8px}
+.q{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ok{color:var(--teal-d);font-weight:700}.no{color:#a4461b;font-weight:700}
+input[type=number]{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>হৃদ্‌যন্ত্র ও রক্ত ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="blood">রক্তের উপাদান</button>
+  <button role="tab" data-lab-tab="group">রক্তের গ্রুপ</button>
+  <button role="tab" data-lab-tab="flow">রক্তের পথ ও পালস</button>
+  <button role="tab" data-lab-tab="pressure">রক্তচাপ ও কোলেস্টেরল</button>
+  <button role="tab" data-lab-tab="habit">হৃদয়ের অভ্যাস</button>
+  <button role="tab" data-lab-tab="diabetes">ডায়াবেটিস</button>
+</div>
+
+<section class="panel" id="p-blood">
+<p class="lbl">একটি কাজ বা বৈশিষ্ট্য পড়ে বলো, এটি রক্তের কোন উপাদানের।</p>
+<div class="card"><p class="num" id="bQ"></p><div class="row" id="bPick"></div></div>
+<p class="note" id="bOut" role="status"></p>
+<button class="btn" id="bNext">পরের প্রশ্ন</button>
+<div class="card" style="margin-top:12px"><label class="lbl">মোট রক্ত = <b id="bVv"></b> লিটার<input type="range" id="bV" min="4" max="6" step="0.5" value="5"></label><p class="note" id="bVol" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-group">
+<p class="lbl">দাতা ও গ্রহীতার গ্রুপ বেছে দেখো রক্ত দেওয়া যাবে কি না।</p>
+<div class="card"><p class="lbl">দাতা</p><div class="row" id="gDon"></div><p class="lbl">গ্রহীতা</p><div class="row" id="gRec"></div></div>
+<p class="note" id="gOut" role="status"></p>
+<div class="card" style="margin-top:12px"><div class="scroll" id="gTable"></div></div>
+</section>
+
+<section class="panel" id="p-flow">
+<p class="lbl">এক ফোঁটা রক্তকে ধাপে ধাপে হৃৎপিণ্ডের ভিতর দিয়ে চালাও।</p>
+<div class="card"><p class="num" id="fName"></p><p id="fText"></p><div class="row"><button class="btn" id="fPrev">আগের ধাপ</button><button class="btn" id="fNext">পরের ধাপ</button></div></div>
+<p class="note" id="fOut" role="status"></p>
+<div class="card" style="margin-top:12px"><label class="lbl">১৫ সেকেন্ডে গোনা স্পন্দন = <b id="pNv"></b><input type="range" id="pN" min="8" max="40" value="18"></label><p class="note" id="pOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-pressure">
+<p class="lbl">বিশ্রামে বারবার মেপে প্রাপ্তবয়স্কের যে মান পাওয়া গেল তা বসাও।</p>
+<div class="card"><label class="lbl">সিস্টোলিক = <b id="sv"></b> mm Hg<input type="range" id="s" min="80" max="200" step="5" value="120"></label>
+<label class="lbl">ডায়াস্টোলিক = <b id="dv"></b> mm Hg<input type="range" id="d" min="40" max="120" step="5" value="80"></label>
+<p class="note" id="prOut" role="status"></p></div>
+<div class="card"><label class="lbl">মোট কোলেস্টেরল = <b id="cv"></b> mg/dL<input type="range" id="c" min="120" max="320" step="10" value="180"></label>
+<label class="lbl">LDL = <b id="lv"></b> mg/dL<input type="range" id="l" min="60" max="220" step="10" value="100"></label>
+<svg id="art" viewBox="0 0 360 150" role="img" aria-label="ধমনির প্রস্থচ্ছেদ"></svg>
+<p class="note" id="chOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-habit">
+<p class="lbl">প্রতিটি অভ্যাসে চাপ দাও যদি তুমি সেটি দিনের পরিকল্পনায় রাখতে চাও। ফল নিচে দেখো।</p>
+<div class="card"><div class="opt" id="hPick"></div></div>
+<p class="note" id="hOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-diabetes">
+<p class="lbl">আহারের আগে রক্তের গ্লুকোজ বদলাও।</p>
+<div class="card"><label class="lbl">গ্লুকোজ = <b id="mv"></b> mmol/L<input type="range" id="m" min="2.5" max="15" step="0.1" value="4.8"></label><p class="note" id="mOut" role="status"></p></div>
+<p class="lbl">ডায়াবেটিস নিয়ন্ত্রণের কোন উপায়ের উদাহরণ এটি?</p>
+<div class="card"><p class="num" id="kQ"></p><div class="row" id="kPick"></div></div>
+<p class="note" id="kOut" role="status"></p>
+<button class="btn" id="kNext">পরের উদাহরণ</button>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const round = v => Math.round(v * 1000) / 1000;
+function buttons(box, labels, pick) {
+  const el = E(box); el.textContent = '';
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.setAttribute('aria-pressed', false);
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+  });
+}
+function quiz(qId, pickId, outId, nextId, choices, items) {
+  let n = 0;
+  function draw() {
+    E(qId).textContent = items[n][0];
+    E(outId).textContent = 'প্রশ্ন ' + bn(n + 1) + '/' + bn(items.length) + ': একটি উত্তর বেছে নাও।';
+    buttons(pickId, choices, i => {
+      E(outId).textContent = (i === items[n][1] ? 'ঠিক! ' : 'ঠিক হয়নি। সঠিক উত্তর: ' + choices[items[n][1]] + '। ') + items[n][2];
+    });
+  }
+  E(nextId).onclick = () => { n = (n + 1) % items.length; draw(); };
+  draw();
+}
+
+/* ---------- Blood ---------- */
+quiz('bQ', 'bPick', 'bOut', 'bNext', ['রক্তরস', 'লোহিত কোষ', 'শ্বেত কোষ', 'অণুচক্রিকা'], [
+  ['হিমোগ্লোবিন দিয়ে অক্সিজেন বহন করে', 1, 'হিমোগ্লোবিন অক্সিজেনের সাথে যুক্ত হয়ে অক্সিহিমোগ্লোবিন গঠন করে।'],
+  ['থ্রম্বোপ্লাস্টিন তৈরি করে জমাট বাঁধা শুরু করে', 3, 'ক্ষতস্থানে অণুচক্রিকা সক্রিয় হয়।'],
+  ['ফ্যাগোসাইটোসিস প্রক্রিয়ায় জীবাণু গ্রাস করে', 2, 'নিউট্রোফিল ও মনোসাইট এ কাজ করে।'],
+  ['প্রায় ৯০% পানি, খাদ্যসার ও হরমোন বহন করে', 0, 'রক্তের তরল অংশই রক্তরস।'],
+  ['গড় আয়ু প্রায় ১২০ দিন', 1, 'শ্বেত কোষ ১ থেকে ১৫ দিন, অণুচক্রিকা ৫ থেকে ১০ দিন বাঁচে।'],
+  ['অ্যান্টিবডি তৈরি করে', 2, 'লিম্ফোসাইট নামের শ্বেত কোষ অ্যান্টিবডি গড়ে।']
+]);
+function volume() {
+  const v = +E('bV').value, plasma = v * 0.55;
+  E('bVv').textContent = bn(v);
+  E('bVol').textContent = 'রক্তরস ৫৫% = ' + bn(round(plasma)) + ' লিটার, রক্তকোষ ৪৫% = ' + bn(round(v * 0.45)) + ' লিটার। রক্তরসের পানি (৯০%) = ' + bn(round(plasma * 0.9)) + ' লিটার।';
+}
+E('bV').oninput = volume; volume();
+
+/* ---------- Groups ---------- */
+const G = ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'];
+const antigens = g => [...g.slice(0, -1).replace('O', ''), ...(g.endsWith('+') ? ['Rh'] : [])];
+const bad = (d, r) => antigens(d).filter(a => !antigens(r).includes(a));
+let don = 0, rec = 3;
+function group() {
+  const d = G[don], r = G[rec], x = bad(d, r), list = G.filter(g => !bad(g, r).length);
+  E('gOut').innerHTML = '<span class="' + (x.length ? 'no">দেওয়া যাবে না।' : 'ok">দেওয়া যাবে।') + '</span> দাতা ' + d + ', গ্রহীতা ' + r + '। ' +
+    (x.length ? 'দাতার রক্তের ' + x.join(', ') + ' অ্যান্টিজেন গ্রহীতার নেই, তাই অ্যান্টিবডির বিক্রিয়ার ঝুঁকি আছে।' : 'দাতার রক্তে এমন অ্যান্টিজেন নেই যা গ্রহীতার নেই।') +
+    ' ' + r + ' যাদের থেকে নিতে পারে: ' + list.join(', ') + '। বাস্তবে ক্রস ম্যাচিং ও জীবাণু পরীক্ষাও করতে হয়।';
+  E('gTable').innerHTML = '<table><tr><th>গ্রহীতা \\ দাতা</th>' + G.map(g => '<th>' + g + '</th>').join('') + '</tr>' +
+    G.map((q, i) => '<tr><th>' + q + '</th>' + G.map((p, j) => '<td' + (i === rec && j === don ? ' style="outline:3px solid #d9772b"' : '') + '>' + (bad(p, q).length ? '·' : '✓') + '</td>').join('') + '</tr>').join('') + '</table>';
+}
+buttons('gDon', G, i => { don = i; group(); });
+buttons('gRec', G, i => { rec = i; group(); });
+E('gDon').children[don].setAttribute('aria-pressed', true);
+E('gRec').children[rec].setAttribute('aria-pressed', true);
+group();
+
+/* ---------- Flow ---------- */
+const S = [
+  ['মহাশিরা', 'সারা দেহ থেকে CO₂ বেশি থাকা রক্ত ঊর্ধ্ব ও নিম্ন মহাশিরা দিয়ে ফেরে।', 0],
+  ['ডান অলিন্দ', 'অলিন্দ রক্তে ভরে, তারপর সংকুচিত হয়ে রক্ত ডান নিলয়ে পাঠায়।', 0],
+  ['ডান নিলয়', 'সংকোচনের সময় ট্রাইকাসপিড কপাটিকা বন্ধ হয়, রক্ত ফুসফুসীয় ধমনিতে যায়।', 0],
+  ['ফুসফুসীয় ধমনি', 'এটি ধমনি, কিন্তু এর রক্তে CO₂ বেশি।', 0],
+  ['ফুসফুস', 'রক্ত CO₂ ছাড়ে এবং অক্সিজেন গ্রহণ করে।', 1],
+  ['ফুসফুসীয় শিরা', 'অক্সিজেনসমৃদ্ধ রক্ত হৃৎপিণ্ডে ফেরে।', 1],
+  ['বাম অলিন্দ', 'রক্ত জমা হয়ে বাম নিলয়ে যায়।', 1],
+  ['বাম নিলয়', 'পুরু প্রাচীর জোরে সংকুচিত হয়, বাইকাসপিড কপাটিকা তখন বন্ধ।', 1],
+  ['মহাধমনি', 'অক্সিজেনসমৃদ্ধ রক্ত সারা দেহের দিকে যায়।', 1],
+  ['দেহের কৈশিক জালিকা', 'ব্যাপনে কোষ অক্সিজেন ও পুষ্টি পায়, রক্ত CO₂ নেয়। এরপর আবার মহাশিরা।', 0]
+];
+let step = 0;
+function flow() {
+  E('fName').textContent = bn(step + 1) + '. ' + S[step][0];
+  E('fText').textContent = S[step][1];
+  E('fOut').textContent = S[step][2] ? 'এই অবস্থানে রক্তে অক্সিজেন বেশি।' : (step === S.length - 1 ? 'এখানে রক্ত অক্সিজেন দিয়ে CO₂ বেশি নিয়ে ফেরে।' : 'এই অবস্থানে রক্তে CO₂ বেশি।');
+}
+E('fNext').onclick = () => { step = (step + 1) % S.length; flow(); };
+E('fPrev').onclick = () => { step = (step + S.length - 1) % S.length; flow(); };
+flow();
+function pulse() {
+  const n = +E('pN').value, rate = n * 4;
+  E('pNv').textContent = bn(n);
+  E('pOut').textContent = 'পালস রেট = ' + bn(n) + ' × ৪ = ' + bn(rate) + ' বার/মিনিট। ' +
+    (rate < 60 ? 'জেগে থাকা প্রাপ্তবয়স্কের ৬০-১০০ সীমার নিচে (ঘুমে এমন হতে পারে)।' : rate > 100 ? 'বিশ্রামের ৬০-১০০ সীমার ওপরে; পরিশ্রম, ভয় বা জ্বরে বাড়তে পারে।' : 'প্রাপ্তবয়স্কের স্বাভাবিক সীমা ৬০-১০০-এর মধ্যে।');
+}
+E('pN').oninput = pulse; pulse();
+
+/* ---------- Pressure and cholesterol ---------- */
+function pressure() {
+  const s = +E('s').value, d = +E('d').value;
+  E('sv').textContent = bn(s); E('dv').textContent = bn(d);
+  let t;
+  if (s <= d) t = 'সিস্টোলিক চাপ ডায়াস্টোলিকের চেয়ে বেশি হতে হবে। মান দুটি আবার দেখো।';
+  else if (s >= 140 && d >= 90) t = 'দুটি মানই সীমায় বা ওপরে (১৪০/৯০): উচ্চ রক্তচাপ নির্দেশ করে। চিকিৎসকের পরামর্শ দরকার।';
+  else if (s >= 140 || d >= 90) t = 'একটি মান ১৪০/৯০ সীমায় বা ওপরে। চিকিৎসকের পরামর্শ নেওয়া উচিত।';
+  else if (s < 110 || d < 60) t = 'পাঠ্যবইয়ের স্বাভাবিক সীমার (১১০-১৪০ / ৬০-৯০) নিচের মান আছে। অসুবিধা হলে চিকিৎসককে দেখাও।';
+  else t = 'পাঠ্যবইয়ের স্বাভাবিক সীমার মধ্যে আছে।';
+  E('prOut').textContent = bn(s) + '/' + bn(d) + ' mm Hg। ' + t;
+}
+function cholesterol() {
+  const c = +E('c').value, max = Math.min(220, c);
+  E('l').max = max;
+  const l = +E('l').value;
+  E('cv').textContent = bn(c); E('lv').textContent = bn(l);
+  const fat = Math.max(0, c - 190) / 130 * 30, hole = 45 - fat;
+  E('art').innerHTML = '<circle cx="180" cy="75" r="68" fill="#e8a39b"/><circle cx="180" cy="75" r="52" fill="#f2cf6b"/><circle cx="180" cy="75" r="' + hole + '" fill="#8f2a2a"/>' +
+    '<text x="6" y="20">ধমনি</text><text x="354" y="140" text-anchor="end">গহ্বর (প্রতীকী)</text>';
+  E('chOut').textContent = (c < 200 ? 'মোট কোলেস্টেরল স্বাভাবিক (২০০-এর কম)। ' : 'মোট কোলেস্টেরল ২০০-এর কম নয়: হৃদ্‌রোগের আশঙ্কা বাড়ে, ধমনির গায়ে জমতে পারে। ') +
+    (l > 150 ? 'LDL ১৫০-এর বেশি: ডাক্তারের পরামর্শ আবশ্যক।' : 'LDL ১৫০-এর বেশি নয়।');
+}
+E('s').oninput = E('d').oninput = pressure;
+E('c').oninput = E('l').oninput = cholesterol;
+pressure(); cholesterol();
+
+/* ---------- Habits ---------- */
+const H = [
+  ['প্রতিবেলা শাকসবজি', 1, 'আঁশযুক্ত খাবার উপকারী।'],
+  ['পাতে বাড়তি লবণ', 0, 'রক্তচাপের ঝুঁকি বাড়ায়।'],
+  ['নিয়মিত হাঁটা', 1, 'দেহ সচল ও ওজন নিয়ন্ত্রণে থাকে।'],
+  ['ধূমপান', 0, 'হৃদ্‌রোগের ঝুঁকি বাড়ায়।'],
+  ['সামুদ্রিক মাছ', 1, 'এর তেল কোলেস্টেরল কমায়।'],
+  ['রোজ ঘি-মাখনে ভাজা খাবার', 0, 'চর্বি ও কোলেস্টেরল বাড়ায়।'],
+  ['সময়মতো ৭-৮ ঘণ্টা ঘুম', 1, 'দেহ বিশ্রাম পায়।'],
+  ['অতিভোজন', 0, 'ওজন বাড়ায়।']
+];
+const chosen = new Set();
+function habit() {
+  if (!chosen.size) { E('hOut').textContent = 'এখনো কিছু বাছোনি। অন্তত একটি অভ্যাসে চাপ দাও।'; return; }
+  const list = [...chosen], good = list.filter(i => H[i][1]).length, harm = list.filter(i => !H[i][1]);
+  E('hOut').textContent = 'উপকারী অভ্যাস ' + bn(good) + '/৪, ক্ষতিকর ' + bn(harm.length) + 'টি। ' +
+    (harm.length ? 'বাদ দাও: ' + harm.map(i => H[i][0] + ' (' + H[i][2] + ')').join(' ') : good === 4 ? 'চমৎকার পরিকল্পনা!' : 'আরও উপকারী অভ্যাস যোগ করো।');
+}
+H.forEach((h, i) => {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = h[0]; b.setAttribute('aria-pressed', false);
+  b.onclick = () => { chosen.has(i) ? chosen.delete(i) : chosen.add(i); b.setAttribute('aria-pressed', chosen.has(i)); habit(); };
+  E('hPick').appendChild(b);
+});
+habit();
+
+/* ---------- Diabetes ---------- */
+function glucose() {
+  const m = +E('m').value;
+  E('mv').textContent = bn(m.toFixed(1));
+  E('mOut').textContent = m < 3.9 ? 'স্বাভাবিক সীমার (৩.৯-৫.৬) নিচে। হঠাৎ খুব কমে গেলে বিপদ হতে পারে; তখন অল্প মিষ্টি খেতে হয় ও চিকিৎসা নিতে হয়।'
+    : m <= 5.6 ? 'আহারের আগের স্বাভাবিক সীমা ৩.৯-৫.৬ mmol/L-এর মধ্যে।'
+    : 'স্বাভাবিক সীমার ওপরে। একবারের মানে রোগ নির্ণয় নয়; চিকিৎসকের কাছে পরীক্ষা করাও।';
+}
+E('m').oninput = glucose; glucose();
+quiz('kQ', 'kPick', 'kOut', 'kNext', ['খাদ্য নিয়ন্ত্রণ', 'ওষুধ সেবন', 'জীবন-শৃঙ্খলা'], [
+  ['চিনি-মিষ্টি বাদ দিয়ে শাকসবজি খাওয়া', 0, 'খাবার বেছে খেলে রক্তে শর্করা বাড়ে না।'],
+  ['ডাক্তারের পরামর্শে ইনসুলিন ইনজেকশন', 1, 'ইনসুলিননির্ভর রোগীর এটি দরকার।'],
+  ['নিয়মিত প্রয়োজনমতো ব্যায়াম', 2, 'নিয়ম মেনে চলাই শৃঙ্খলা।'],
+  ['নিয়মিত রক্তের গ্লুকোজ মেপে ফলাফল দেখা', 2, 'পরিমাপ করলে নিয়ন্ত্রণ হচ্ছে কি না বোঝা যায়।'],
+  ['ভাতের মতো শ্বেতসার পরিমাণে কমানো', 0, 'শ্বেতসার থেকে গ্লুকোজ আসে।']
+]);
+fromHash();
+</script>
+</body>
+</html>

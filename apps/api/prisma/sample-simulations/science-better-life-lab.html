@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>উন্নততর জীবনধারা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>উন্নততর জীবনধারা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="energy">খাবারের শক্তি</button>
+  <button role="tab" data-lab-tab="deficiency">অভাব চেনো</button>
+  <button role="tab" data-lab-tab="bmi">বিএমআই ও থালা</button>
+  <button role="tab" data-lab-tab="preserve">সংরক্ষণ</button>
+  <button role="tab" data-lab-tab="spread">HIV: সত্য জানো</button>
+  <button role="tab" data-lab-tab="rest">ঘুমের হিসাব</button>
+</div>
+
+<section class="panel" id="p-energy">
+<p class="lbl">তিন উপাদানের পরিমাণ বদলে মোট শক্তি দেখো।</p>
+<div class="card"><label class="lbl">শর্করা <b id="ecv"></b> গ্রাম<input type="range" id="ec" min="0" max="150" step="5" value="60"></label>
+<label class="lbl">আমিষ <b id="epv"></b> গ্রাম<input type="range" id="ep" min="0" max="80" step="5" value="20"></label>
+<label class="lbl">স্নেহ <b id="efv"></b> গ্রাম<input type="range" id="ef" min="0" max="80" step="5" value="10"></label></div>
+<div class="card" id="eBars"></div>
+<p class="note" id="eOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-deficiency">
+<p class="lbl">লক্ষণ দেখে কোন উপাদানের অভাব, বেছে নাও।</p>
+<div class="card"><p class="num" id="dQ"></p><div class="row" id="dOpts"></div></div>
+<p class="note" id="dOut" role="status"></p>
+<button class="btn" id="dNext">পরের লক্ষণ</button>
+</section>
+
+<section class="panel" id="p-bmi">
+<p class="lbl">প্রাপ্তবয়স্কের ওজন ও উচ্চতা বদলাও। বিএমআই একটি সূচক মাত্র।</p>
+<div class="card"><label class="lbl">ওজন <b id="bwv"></b> কেজি<input type="range" id="bw" min="35" max="130" value="60"></label>
+<label class="lbl">উচ্চতা <b id="bhv"></b> মিটার<input type="range" id="bh" min="1.3" max="2" step="0.01" value="1.65"></label></div>
+<p class="note" id="bOut" role="status"></p>
+<div class="card"><label class="lbl">দৈনিক শক্তি <b id="bkv"></b> kcal<input type="range" id="bk" min="1500" max="3000" step="100" value="2000"></label>
+<div class="scroll"><table id="bTable"></table></div></div>
+</section>
+
+<section class="panel" id="p-preserve">
+<p class="lbl">একটি পদ্ধতি বেছে দেখো কেন কাজ করে।</p>
+<div class="card"><div class="row" id="pPick"></div></div>
+<p class="note" id="pOut" role="status"></p>
+<div class="card"><label class="lbl">তাপমাত্রা <b id="ptv"></b> °C<input type="range" id="pt" min="-25" max="40" value="30"></label></div>
+<p class="note" id="ptOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-spread">
+<p class="lbl">ঘটনাটিতে HIV ছড়াতে পারে কি?</p>
+<div class="card"><p class="num" id="sQ"></p><div class="row"><button class="btn" id="sYes">ছড়াতে পারে</button><button class="btn" id="sNo">ছড়ায় না</button></div></div>
+<p class="note" id="sOut" role="status"></p>
+<button class="btn" id="sNext">পরের ঘটনা</button>
+</section>
+
+<section class="panel" id="p-rest">
+<p class="lbl">বয়সের দল, ঘুমাতে যাওয়ার ও ওঠার সময় বেছে নাও।</p>
+<div class="card"><div class="row" id="rPick"></div>
+<label class="lbl">ঘুমাতে যাও: <b id="rav"></b><input type="range" id="ra" min="0" max="14" value="8"></label>
+<label class="lbl">ঘুম থেকে ওঠো: <b id="rbv"></b><input type="range" id="rb" min="0" max="14" value="4"></label></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const n1 = v => bn(Math.round(v * 10) / 10);
+
+/* Energy */
+function energy() {
+  const g = ['ec', 'ep', 'ef'].map(i => +E(i).value), k = [g[0] * 4, g[1] * 4, g[2] * 9], total = k[0] + k[1] + k[2];
+  ['ecv', 'epv', 'efv'].forEach((id, i) => E(id).textContent = bn(g[i]));
+  E('eBars').innerHTML = ['শর্করা', 'আমিষ', 'স্নেহ'].map((name, i) => {
+    const pc = total ? k[i] / total * 100 : 0;
+    return '<div class="lbl">' + name + ': ' + bn(g[i]) + ' × ' + bn([4, 4, 9][i]) + ' = ' + bn(k[i]) + ' kcal (' + n1(pc) + '%)</div><div style="background:var(--teal-l);border-radius:6px"><div style="height:12px;border-radius:6px;background:var(--teal);width:' + pc + '%"></div></div>';
+  }).join('');
+  E('eOut').textContent = total ? 'মোট শক্তি ' + bn(total) + ' kcal। সমান ভরে স্নেহ থেকে সবচেয়ে বেশি শক্তি আসে।' : 'মোট শক্তি ০ kcal। কোনো উপাদান যোগ করো।';
+}
+['ec', 'ep', 'ef'].forEach(i => E(i).oninput = energy);
+
+/* Deficiency matcher */
+const D = [
+  ['সন্ধ্যার পর দেখতে কষ্ট (রাতকানা)', 'ভিটামিন A', 'A-এর অভাবে জেরোফথ্যালমিয়া হয়, শুরুতে রাতকানা।'],
+  ['মাড়ি দিয়ে রক্ত পড়া (স্কার্ভি)', 'ভিটামিন C', 'C কোষগুলোর গাঁথুনি মজবুত রাখে।'],
+  ['শিশুর হাড় নরম ও বাঁকা (রিকেটস)', 'ভিটামিন D', 'D ক্যালসিয়াম শোষণে সাহায্য করে। ক্যালসিয়াম বা ফসফরাসের অভাবেও রিকেটস হতে পারে।'],
+  ['স্নায়ুর দুর্বলতা ও বেরিবেরি', 'ভিটামিন B1', 'থায়ামিনের চরম অভাবে বেরিবেরি হয়।'],
+  ['ত্বকে প্রদাহ, ডায়রিয়া, স্মৃতিভ্রংশ (পেলেগ্রা)', 'নিয়াসিন', 'নিয়াসিন বা ভিটামিন B3-এর অভাবে পেলেগ্রা হয়।'],
+  ['হিমোগ্লোবিন কমে রক্তশূন্যতা, চোখ ফ্যাকাশে', 'লৌহ', 'লৌহ হিমোগ্লোবিন গঠনে সহায়তা করে।']
+];
+const names = ['ভিটামিন A', 'ভিটামিন B1', 'ভিটামিন C', 'ভিটামিন D', 'নিয়াসিন', 'লৌহ'];
+let di = 0;
+function deficiency() {
+  E('dQ').textContent = D[di][0];
+  E('dOut').textContent = 'লক্ষণ ' + bn(di + 1) + '/' + bn(D.length) + '। একটি উত্তর বেছে নাও।';
+  E('dOpts').innerHTML = '';
+  names.forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = n;
+    b.onclick = () => {
+      [...E('dOpts').children].forEach(c => c.setAttribute('aria-pressed', c === b));
+      E('dOut').textContent = n === D[di][1] ? 'ঠিক! ' + D[di][2] : 'এটি নয়। আবার ভাবো।';
+    };
+    E('dOpts').appendChild(b);
+  });
+}
+E('dNext').onclick = () => { di = (di + 1) % D.length; deficiency(); };
+
+/* BMI and plate */
+function bmi() {
+  const w = +E('bw').value, h = +E('bh').value, v = w / (h * h), s = Math.round(v * 10) / 10;
+  E('bwv').textContent = bn(w); E('bhv').textContent = bn(h.toFixed(2));
+  const cat = s < 18.5 ? 'কম ওজন' : s < 25 ? 'স্বাভাবিক' : s < 30 ? 'বেশি ওজন' : 'স্থূল';
+  E('bOut').textContent = 'বিএমআই = ' + bn(w) + ' ÷ (' + bn(h.toFixed(2)) + ')² ≈ ' + bn(s.toFixed(1)) + '। পাঠ্যবইয়ের সীমায় শ্রেণি: ' + cat + '। এটি কেবল প্রাপ্তবয়স্কের জন্য প্রাথমিক সূচক; পেশি-চর্বি আলাদা করে না এবং কারো মূল্য মাপে না।';
+  const k = +E('bk').value;
+  E('bkv').textContent = bn(k);
+  E('bTable').innerHTML = '<tr><th>উপাদান</th><th>ভাগ</th><th>kcal</th><th>গ্রাম</th></tr>' +
+    [['শর্করা', 60, 4], ['প্রোটিন', 15, 4], ['অসম্পৃক্ত স্নেহ', 20, 9], ['সম্পৃক্ত স্নেহ', 5, 9]].map(([n, p, q]) =>
+      '<tr><td>' + n + '</td><td>' + bn(p) + '%</td><td>' + bn(k * p / 100) + '</td><td>' + n1(k * p / 100 / q) + '</td></tr>').join('');
+}
+['bw', 'bh', 'bk'].forEach(i => E(i).oninput = bmi);
+
+/* Preservation */
+const P = [
+  ['শুকানো', 'পানি সরিয়ে ফেলা হয়, তাই ছত্রাক-ব্যাকটেরিয়া বাড়তে ও এনজাইম কাজ করতে পারে না। যেমন শুঁটকি।'],
+  ['চিনি বা লবণ', 'ঘন দ্রবণ বহিঃঅভিস্রবণে জীবাণুর কোষ থেকে পানি টেনে নেয়। যেমন জ্যাম, জেলি।'],
+  ['ভিনেগার', 'এসেটিক এসিডের ৪-১০% দ্রবণ জীবাণুর বৃদ্ধি রোধ করে। যেমন আচার, সস।'],
+  ['বেনজোয়েট', 'সোডিয়াম বেনজোয়েট ছত্রাক ও ইস্টের বৃদ্ধি রোধ করে। যেমন ফলের রস। মাত্রা মানতে হয়।'],
+  ['ফরমালিন', 'এটি সংরক্ষণের বৈধ পদ্ধতি নয়। খাদ্যে নিষিদ্ধ ও বিষাক্ত।']
+];
+const pick = i => E('pOut').textContent = P[i][1];
+chips('pPick', P.map(p => p[0]), pick);
+function temp() {
+  const t = +E('pt').value;
+  E('ptv').textContent = bn(t);
+  E('ptOut').textContent = t <= -18 ? 'ফ্রিজিং: জীবাণু ও এনজাইমের ক্রিয়া প্রায় থেমে থাকে, খাবার দীর্ঘদিন টেকে।'
+    : t <= 0 ? 'হিমশীতল, তবে পাঠ্যবইয়ের ফ্রিজিং তাপমাত্রা (−১৮°C বা নিচে) নয়।'
+    : t <= 8 ? 'রেফ্রিজারেশন: বৃদ্ধি ধীর হয়, কিছুদিন রাখা যায়।'
+    : 'উষ্ণ পরিবেশ: জীবাণু ও উৎসেচক দ্রুত কাজ করে, খাবার তাড়াতাড়ি নষ্ট হতে পারে।';
+}
+E('pt').oninput = temp;
+
+/* HIV */
+const S = [
+  ['আক্রান্ত ব্যক্তির রক্ত সঞ্চালন', true, 'রক্তের মাধ্যমে ভাইরাস সরাসরি যায়।'],
+  ['মশার কামড়', false, 'মশা বা কীটপতঙ্গের মাধ্যমে ছড়ায় না।'],
+  ['একই সিরিঞ্জ কয়েকজনের ব্যবহার', true, 'সিরিঞ্জে লেগে থাকা রক্তে ভাইরাস থাকতে পারে।'],
+  ['একই বেঞ্চে বসে পড়া', false, 'সাধারণ মেলামেশায় ছড়ায় না।'],
+  ['আক্রান্ত মায়ের বুকের দুধ', true, 'মা থেকে শিশুতে যেতে পারে; চিকিৎসকের পরামর্শ জরুরি।'],
+  ['একসাথে খাবার খাওয়া', false, 'খাদ্য বা পানিতে ছড়ায় না।']
+];
+let si = 0;
+function spread() {
+  E('sQ').textContent = S[si][0];
+  E('sOut').textContent = 'ঘটনা ' + bn(si + 1) + '/' + bn(S.length) + '। তোমার উত্তর বেছে নাও।';
+  ['sYes', 'sNo'].forEach(i => E(i).setAttribute('aria-pressed', false));
+}
+const answer = (yes, id) => {
+  E('sYes').setAttribute('aria-pressed', id === 'sYes'); E('sNo').setAttribute('aria-pressed', id === 'sNo');
+  E('sOut').textContent = (yes === S[si][1] ? 'ঠিক! ' : 'ঠিক হয়নি। ') + (S[si][1] ? 'ছড়াতে পারে। ' : 'ছড়ায় না। ') + S[si][2];
+};
+E('sYes').onclick = () => answer(true, 'sYes');
+E('sNo').onclick = () => answer(false, 'sNo');
+E('sNext').onclick = () => { si = (si + 1) % S.length; spread(); };
+
+/* Sleep: bed 8 pm to 3 am, wake 4 am to 11 am, half hour steps. */
+const G = [['বালক-বালিকা', 8, 9], ['শিশু', 10, 12]];
+let gi = 0;
+const clock = h => { const x = ((h % 24) + 24) % 24, hh = Math.floor(x), m = x % 1 ? '৩০' : '০০';
+  const part = hh < 4 ? 'রাত' : hh < 12 ? 'সকাল' : hh < 18 ? 'বিকাল' : 'রাত';
+  return part + ' ' + bn(hh % 12 || 12) + ':' + m; };
+function rest() {
+  const bed = 20 + (+E('ra').value) / 2, wake = 4 + (+E('rb').value) / 2, hours = wake + 24 - bed, [name, lo, hi] = G[gi];
+  E('rav').textContent = clock(bed); E('rbv').textContent = clock(wake);
+  E('rOut').textContent = 'ঘুম ' + bn(hours) + ' ঘণ্টা। ' + name + ' দলের জন্য পাঠ্যবই অনুযায়ী ' + bn(lo) + '-' + bn(hi) + ' ঘণ্টা। ' +
+    (hours < lo ? 'ঘাটতি ' + bn(lo - hours) + ' ঘণ্টা; আগে ঘুমাতে যাও।' : hours > hi ? 'সীমার চেয়ে ' + bn(hours - hi) + ' ঘণ্টা বেশি।' : 'প্রয়োজনের সীমায় আছে।');
+}
+E('ra').oninput = E('rb').oninput = rest;
+chips('rPick', G.map(g => g[0]), i => { gi = i; rest(); });
+
+energy(); deficiency(); bmi(); pick(0); temp(); spread(); rest();
+fromHash();
+</script>
+</body></html>

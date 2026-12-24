@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সূচক ও লগারিদম ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সূচক ও লগারিদম ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="laws">সূচকের সূত্র</button>
+  <button role="tab" data-lab-tab="root">মূল ও ভগ্নাংশ সূচক</button>
+  <button role="tab" data-lab-tab="equation">সূচকীয় সমীকরণ</button>
+  <button role="tab" data-lab-tab="log">লগারিদম</button>
+  <button role="tab" data-lab-tab="function">ফাংশন চেনা</button>
+  <button role="tab" data-lab-tab="graph">লেখচিত্র</button>
+</div>
+
+<section class="panel" id="p-laws">
+<p class="lbl">ভিত্তি a এবং সূচক m, n বদলাও। গুণনীয়ক গুনে সূত্রগুলো মিলিয়ে দেখো।</p>
+<div class="card"><label class="lbl">a = <b id="eAv"></b><input type="range" id="eA" min="2" max="5" value="2"></label>
+<label class="lbl">m = <b id="eMv"></b><input type="range" id="eM" min="-4" max="5" value="3"></label>
+<label class="lbl">n = <b id="eNv"></b><input type="range" id="eN" min="-4" max="5" value="2"></label></div>
+<div class="card" id="eOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-root">
+<p class="lbl">সংখ্যা ও মূলের ক্রম বেছে নাও। কয়টি বাস্তব মূল আছে দেখো।</p>
+<div class="card"><label class="lbl">সংখ্যা a<select id="rA"></select></label>
+<label class="lbl">মূলের ক্রম n = <b id="rNv"></b><input type="range" id="rN" min="2" max="6" value="3"></label>
+<label class="lbl">ঘাত m = <b id="rMv"></b><input type="range" id="rM" min="-3" max="3" value="2"></label></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-equation">
+<p class="lbl">দুটি মূল বেছে সমীকরণ বানাও, ধাপে ধাপে সমাধান দেখো, তারপর x বসিয়ে যাচাই করো।</p>
+<div class="card"><label class="lbl">প্রথম সমাধান<input type="range" id="qP" min="0" max="4" value="2"></label>
+<label class="lbl">দ্বিতীয় সমাধান<input type="range" id="qQ" min="0" max="4" value="3"></label>
+<div class="num" id="qEq"></div>
+<div id="qSteps"></div>
+<div class="row"><button class="btn" id="qNext">পরের ধাপ</button><button class="btn" id="qReset">আবার শুরু</button></div></div>
+<div class="card"><label class="lbl">যাচাই: x = <b id="qXv"></b><input type="range" id="qX" min="-2" max="5" value="0"></label><p class="note" id="qOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-log">
+<p class="lbl">ভিত্তি a এবং M, N বদলাও। লগ কোন ঘাত খুঁজছে দেখো।</p>
+<div class="card"><div class="row" id="gPick"></div>
+<label class="lbl">M<select id="gM"></select></label>
+<label class="lbl">N<select id="gN"></select></label></div>
+<div class="card" id="gOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-function">
+<p class="lbl">একটি ফাংশন বেছে নাও। পরপর অন্তর ও অনুপাত দেখে ধরন চেনো।</p>
+<div class="card"><div class="row" id="fPick"></div></div>
+<div class="card scroll" id="fTable"></div>
+<p class="note" id="fOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-graph">
+<p class="lbl">ভিত্তি ও ফাংশন বদলাও। বিন্দু সরিয়ে y = x রেখায় প্রতিফলন দেখো।</p>
+<div class="card"><div class="row" id="hBase"></div><p class="lbl">লেখ বেছে নাও</p><div class="row" id="hKind"></div>
+<label class="lbl">বিন্দু সরাও: t = <b id="hTv"></b><input type="range" id="hT" min="-2" max="2" step="0.5" value="1"></label></div>
+<div class="card"><svg id="hSvg" viewBox="0 0 360 360" role="img" aria-label="সূচকীয়, লগ ও পরমমান লেখচিত্র"></svg></div>
+<p class="note" id="hOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, start) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+  });
+  el.children[start || 0].click();
+}
+const fr = (p, q) => '<span class="fr"><span>' + p + '</span><span>' + q + '</span></span>';
+const num = v => String(Math.round(v * 10000) / 10000);
+const pw = (b, e) => b + '<sup>' + e + '</sup>';
+/* a^k for integer k, written exactly */
+const exact = (a, k) => k >= 0 ? String(a ** k) : fr(1, a ** -k);
+
+function laws() {
+  const a = +E('eA').value, m = +E('eM').value, n = +E('eN').value;
+  E('eAv').textContent = a; E('eMv').textContent = m; E('eNv').textContent = n;
+  const row = (left, e) => '<div class="step">' + left + ' = ' + pw(a, e) + ' = <b>' + (Math.abs(e) > 12 ? (e > 0 ? (BigInt(a) ** BigInt(e)).toString() : fr(1, (BigInt(a) ** BigInt(-e)).toString())) : exact(a, e)) + '</b></div>';
+  const expand = k => k === 0 ? '1' : k > 0 ? Array(k).fill(a).join('×') : fr(1, Array(-k).fill(a).join('×'));
+  E('eOut').innerHTML = '<div class="step">' + pw(a, m) + ' = ' + expand(m) + '</div><div class="step">' + pw(a, n) + ' = ' + expand(n) + '</div>' +
+    row(pw(a, m) + ' × ' + pw(a, n), m + n) + row(pw(a, m) + ' ÷ ' + pw(a, n), m - n) + row('(' + pw(a, m) + ')<sup>' + n + '</sup>', m * n) +
+    (m === 0 || n === 0 ? '<p class="note">শূন্য সূচকের মান ১।</p>' : m < 0 || n < 0 ? '<p class="note">ঋণাত্মক সূচক মানে গুণাত্মক বিপরীত, ঋণাত্মক সংখ্যা নয়।</p>' : '<p class="note">গুণে সূচক যোগ, ভাগে বিয়োগ, ঘাতের ঘাতে গুণ।</p>');
+}
+
+[-64, -32, -27, -8, -1, 0, 1, 4, 8, 16, 27, 32, 64, 81].forEach(v => E('rA').add(new Option(v, v)));
+E('rA').value = '64';
+function root() {
+  const a = +E('rA').value, n = +E('rN').value, m = +E('rM').value;
+  E('rNv').textContent = n; E('rMv').textContent = m;
+  let v = Math.pow(Math.abs(a), 1 / n);
+  if (Math.abs(v - Math.round(v)) < 1e-9) v = Math.round(v);
+  const txt = Number.isInteger(v) ? String(v) : '≈ ' + num(v);
+  const neg = x => x.startsWith('≈ ') ? '≈ −' + x.slice(2) : '−' + x;
+  const sym = (n === 2 ? '' : '<sup>' + n + '</sup>') + '√';
+  let out;
+  if (a === 0) out = '<b>0</b> এর ' + n + ' তম মূল শুধু 0।';
+  else if (a > 0 && n % 2 === 0) out = 'বাস্তব মূল দুটি: <b>' + txt + '</b> এবং <b>' + neg(txt) + '</b>। মুখ্য মূল ' + sym + a + ' = ' + txt + '।';
+  else if (a > 0) out = 'বাস্তব মূল একটি: ' + sym + a + ' = <b>' + txt + '</b>।';
+  else if (n % 2) out = 'বাস্তব মূল একটি, ঋণাত্মক: ' + sym + '(' + a + ') = <b>' + neg(txt) + '</b>।';
+  else out = '<b>কোনো বাস্তব মূল নেই।</b> কোনো বাস্তব সংখ্যার জোড় ঘাত ঋণাত্মক হয় না।';
+  if (a > 0) {
+    const p = Math.pow(a, m / n), whole = Math.abs(p - Math.round(p)) < 1e-9 && Math.round(p) !== 0;
+    out += '<div class="step">' + a + '<sup>' + m + '/' + n + '</sup> = (' + sym + a + ')<sup>' + m + '</sup> ' + (whole ? '= ' + Math.round(p) : '≈ ' + num(p)) + '</div>';
+  } else out += '<div class="step">ভগ্নাংশ সূচকের সূত্র এখানে ভিত্তি ধনাত্মক হলে প্রয়োগ করা হয়।</div>';
+  E('rOut').innerHTML = out;
+}
+
+let shown = 1;
+function equation() {
+  const p = +E('qP').value, q = +E('qQ').value, u = 2 ** p, v = 2 ** q, s = u + v, t = u * v;
+  E('qEq').innerHTML = '4<sup>x</sup> − ' + s + '·2<sup>x</sup> + ' + t + ' = 0';
+  const steps = ['4<sup>x</sup> = (2<sup>x</sup>)<sup>2</sup>, তাই 2<sup>x</sup> = y ধরি।',
+    'y<sup>2</sup> − ' + s + 'y + ' + t + ' = 0',
+    '(y − ' + u + ')(y − ' + v + ') = 0, তাই y = ' + (u === v ? u : u + ' বা ' + v),
+    u === v ? '2<sup>x</sup> = ' + pw(2, p) + ', তাই x = ' + p + ' (দুই মূল সমান)।' : '2<sup>x</sup> = ' + pw(2, p) + ' বা ' + pw(2, q) + ', তাই x = ' + p + ' বা ' + q + '।'];
+  E('qSteps').innerHTML = steps.slice(0, shown).map((x, i) => '<div class="step">ধাপ ' + (i + 1) + ': ' + x + '</div>').join('');
+  E('qNext').disabled = shown >= steps.length;
+  const x = +E('qX').value, y = 2 ** x, val = y * y - s * y + t;
+  E('qXv').textContent = x;
+  E('qOut').innerHTML = 'বামপক্ষ = <b>' + num(val) + '</b> ' + (val === 0 ? 'অর্থাৎ x = ' + x + ' একটি সমাধান।' : 'যা 0 নয়, তাই x = ' + x + ' সমাধান নয়।');
+}
+['qP', 'qQ'].forEach(i => E(i).addEventListener('input', () => { shown = 1; equation(); }));
+E('qX').addEventListener('input', equation);
+E('qNext').onclick = () => { shown++; equation(); };
+E('qReset').onclick = () => { shown = 1; equation(); };
+
+let base = 2;
+function fillLog() {
+  ['gM', 'gN'].forEach((id, i) => {
+    E(id).innerHTML = '';
+    for (let k = -2; k <= 4; k++) E(id).add(new Option(k < 0 ? '1/' + base ** -k : String(base ** k), k));
+    E(id).value = i ? '1' : '3';
+  });
+}
+function log() {
+  const m = +E('gM').value, n = +E('gN').value, lg = v => 'log<sub>' + base + '</sub>' + v;
+  const M = exact(base, m), N = exact(base, n);
+  E('gOut').innerHTML = '<div class="step">' + lg(M) + ' = <b>' + m + '</b>, কারণ ' + pw(base, m) + ' = ' + M + '</div>' +
+    '<div class="step">' + lg(N) + ' = <b>' + n + '</b>, কারণ ' + pw(base, n) + ' = ' + N + '</div>' +
+    '<div class="step">log(M×N) = ' + lg(exact(base, m + n)) + ' = ' + (m + n) + ' = ' + m + ' + (' + n + ')</div>' +
+    '<div class="step">log(M÷N) = ' + lg(exact(base, m - n)) + ' = ' + (m - n) + ' = ' + m + ' − (' + n + ')</div>' +
+    '<p class="note">M > 1 হলে লগ ধনাত্মক, M = 1 হলে 0, আর 0 < M < 1 হলে ঋণাত্মক (ভিত্তি > 1)। শূন্য বা ঋণাত্মক সংখ্যার লগ নেই।</p>';
+}
+['gM', 'gN'].forEach(i => E(i).onchange = log);
+
+const funcs = [
+  ['y = 2x', x => 2 * x, 'সরলরৈখিক ফাংশন: অন্তর সবসময় সমান। ডোমেন R, রেঞ্জ R।'],
+  ['y = x²', x => x * x, 'দ্বিঘাত ফাংশন: অন্তর বা অনুপাত কোনোটিই সমান নয়। ডোমেন R, রেঞ্জ [0, ∞)।'],
+  ['y = 2^x', x => 2 ** x, 'সূচকীয় ফাংশন: অনুপাত সবসময় 2। ডোমেন R, রেঞ্জ (0, ∞)।'],
+  ['y = (1/2)^x', x => 0.5 ** x, 'সূচকীয় ফাংশন (ক্ষয়): অনুপাত সবসময় 0.5। ডোমেন R, রেঞ্জ (0, ∞)।'],
+  ['y = |x|', x => Math.abs(x), 'পরমমান ফাংশন: ঋণাত্মক মান হয় না। ডোমেন R, রেঞ্জ [0, ∞)।']
+];
+function func(i) {
+  const f = funcs[i][1], xs = [-2, -1, 0, 1, 2, 3];
+  const cells = fn => xs.map((x, k) => '<td>' + fn(x, k) + '</td>').join('');
+  E('fTable').innerHTML = '<table><tr><th>x</th>' + cells(x => x) + '</tr><tr><th>y</th>' + cells(x => num(f(x))) +
+    '</tr><tr><th>অন্তর</th>' + cells((x, k) => k ? num(f(x) - f(x - 1)) : '—') +
+    '</tr><tr><th>অনুপাত</th>' + cells((x, k) => k ? (f(x - 1) === 0 ? 'নেই' : num(f(x) / f(x - 1))) : '—') + '</tr></table>';
+  E('fOut').textContent = funcs[i][2];
+}
+
+let hb = 2, hk = 0;
+const X = x => 180 + x * 30, Y = y => 180 - y * 30;
+function graph() {
+  const t = +E('hT').value;
+  E('hTv').textContent = t;
+  const lb = x => Math.log(x) / Math.log(hb);
+  const path = (fn, from, to, color) => {
+    let d = '', pen = false;
+    for (let i = 0; i <= 600; i++) {
+      const x = from + (to - from) * i / 600, y = fn(x);
+      if (Math.abs(y) > 6) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true;
+    }
+    return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>';
+  };
+  let s = '';
+  for (let k = -6; k <= 6; k++) s += '<path d="M' + X(k) + ' 0V360M0 ' + Y(k) + 'H360" stroke="#d5e3e0" fill="none"/>';
+  s += '<path d="M180 0V360M0 180H360" stroke="#24433e" stroke-width="1.5" fill="none"/><text x="346" y="174">X</text><text x="186" y="12">Y</text><text x="184" y="' + (Y(1) + 4) + '">1</text><text x="' + (X(1) - 3) + '" y="195">1</text>';
+  const dot = (x, y, c) => Math.abs(x) <= 6 && Math.abs(y) <= 6 ? '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="5" fill="' + c + '"/>' : '';
+  const pt = (x, y) => '(' + num(x) + ', ' + num(y) + ')';
+  let out;
+  if (hk === 0) {
+    const y = hb ** t;
+    s += '<path d="M0 360L360 0" stroke="#9ab" stroke-dasharray="5 4"/>' + path(x => hb ** x, -6, 6, '#0f766e') + path(lb, 0.0001, 6, '#c2410c') + dot(t, y, '#0f766e') + dot(y, t, '#c2410c');
+    out = 'সবুজ: সূচকীয় লেখ, বিন্দু ' + pt(t, y) + '। কমলা: লগের লেখ, বিন্দু ' + pt(y, t) + '। স্থানাঙ্ক অদলবদল হয়েছে, তাই রেখা দুটি y = x এ প্রতিসম। ভিত্তি ' + (hb > 1 ? '1 এর বড়: দুটি রেখাই ওপরে ওঠে।' : '1 এর ছোট: দুটি রেখাই নিচে নামে।') + (Math.abs(y) > 6 ? ' বিন্দুটি ছকের বাইরে।' : '');
+  } else {
+    s += path(Math.abs, -6, 6, '#0f766e') + dot(t, Math.abs(t), '#c2410c') + dot(-t, Math.abs(t), '#0f766e');
+    out = 'y = |x|: বিন্দু ' + pt(t, Math.abs(t)) + ' ও ' + pt(-t, Math.abs(t)) + ' y-অক্ষের দুই পাশে প্রতিসম। ডোমেন R, রেঞ্জ [0, ∞)। এই লেখে ভিত্তির কোনো ভূমিকা নেই।';
+  }
+  E('hSvg').innerHTML = s;
+  E('hOut').textContent = out;
+}
+E('hT').oninput = graph;
+
+['eA', 'eM', 'eN'].forEach(i => E(i).oninput = laws);
+['rA', 'rN', 'rM'].forEach(i => E(i).oninput = root);
+chips('gPick', ['ভিত্তি 2', 'ভিত্তি 3', 'ভিত্তি 5', 'ভিত্তি 10'], i => { base = [2, 3, 5, 10][i]; fillLog(); log(); });
+chips('fPick', funcs.map(f => f[0]), func, 2);
+chips('hBase', ['a = 2', 'a = 3', 'a = 1/2', 'a = 1/3'], i => { hb = [2, 3, 0.5, 1 / 3][i]; graph(); });
+chips('hKind', ['সূচক ও লগ', 'পরমমান'], i => { hk = i; graph(); });
+laws(); root(); equation();
+fromHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সরকার ও প্রশাসন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.opts .btn{flex:1 1 130px}.tog{display:flex;flex-direction:column;gap:8px}.tog .btn{text-align:left}.q{font-weight:700;overflow-wrap:anywhere}.ladder{list-style:none;margin:0;padding:0}.ladder li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0;background:#fff}.ladder li.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সরকার ও প্রশাসন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="president">রাষ্ট্রপতি</button>
+  <button role="tab" data-lab-tab="pm">প্রধানমন্ত্রী</button>
+  <button role="tab" data-lab-tab="parliament">জাতীয় সংসদ</button>
+  <button role="tab" data-lab-tab="judiciary">বিচারবিভাগ</button>
+  <button role="tab" data-lab-tab="admin">প্রশাসন</button>
+  <button role="tab" data-lab-tab="local">স্থানীয় সরকার</button>
+</div>
+
+<section class="panel" id="p-president">
+<p class="lbl">ঘটনাটি রাষ্ট্রপতির কোন ক্ষমতা?</p>
+</section>
+
+<section class="panel" id="p-pm">
+<p class="lbl">কাজটি কে করেন: রাষ্ট্রপতি নাকি প্রধানমন্ত্রী?</p>
+</section>
+
+<section class="panel" id="p-parliament">
+<p class="lbl">বিল থেকে আইন হওয়ার ধাপ দেখো এবং আসনের হিসাব করো।</p>
+</section>
+
+<section class="panel" id="p-judiciary">
+<p class="lbl">ঘটনাটি বিচারবিভাগের কোন কাজ?</p>
+</section>
+
+<section class="panel" id="p-admin">
+<p class="lbl">ধাপে ধাপে দেখো; কোনো ধাপে চাপ দিলেও হবে।</p>
+</section>
+
+<section class="panel" id="p-local">
+<p class="lbl">প্রতিনিধির হিসাব করো, তারপর প্রতিষ্ঠান চিনে নাও।</p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; }
+
+/* Sort one card at a time into a category; the reason is shown after each choice. */
+function sorter(box, d) {
+  const count = el('p', 'lbl'), q = el('p', 'q'), opts = el('div', 'opts'), out = el('p', 'note'), next = el('button', 'btn', 'পরের ঘটনা');
+  const card = el('div', 'card'); card.append(count, q, opts); box.append(card, out, next);
+  out.setAttribute('role', 'status');
+  let i = 0, right = 0, done = false;
+  function draw() {
+    done = false;
+    const [text, answer, why] = d.items[i];
+    count.textContent = 'ঘটনা ' + bn(i + 1) + '/' + bn(d.items.length) + ' · ঠিক হয়েছে ' + bn(right);
+    q.textContent = text; out.textContent = 'একটি শ্রেণি বেছে নাও।'; opts.textContent = '';
+    d.cats.forEach((c, k) => {
+      const b = el('button', 'btn', c);
+      b.onclick = () => {
+        [...opts.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+        if (!done && k === answer) right++;
+        done = true;
+        count.textContent = 'ঘটনা ' + bn(i + 1) + '/' + bn(d.items.length) + ' · ঠিক হয়েছে ' + bn(right);
+        out.textContent = (k === answer ? '✓ ঠিক। ' : '✗ ঠিক হয়নি। সঠিক: ' + d.cats[answer] + '। ') + why;
+      };
+      opts.append(b);
+    });
+    next.textContent = i + 1 < d.items.length ? 'পরের ঘটনা' : 'আবার শুরু';
+  }
+  next.onclick = () => { if (++i >= d.items.length) { i = 0; right = 0; } draw(); };
+  draw();
+}
+
+/* Walk through ordered steps. */
+function stepper(box, d) {
+  const card = el('div', 'card'), list = el('ol', 'ladder'), out = el('p', 'note'), row = el('div', 'row'), prev = el('button', 'btn', 'আগের ধাপ'), next = el('button', 'btn', 'পরের ধাপ');
+  out.setAttribute('role', 'status'); row.append(prev, next); card.append(el('p', 'q', d.title), list); box.append(card, out, row);
+  let i = 0;
+  const items = d.steps.map(([name], k) => { const li = el('li', '', name); li.onclick = () => { i = k; draw(); }; list.append(li); return li; });
+  function draw() {
+    items.forEach((li, k) => li.classList.toggle('on', k === i));
+    out.textContent = 'ধাপ ' + bn(i + 1) + '/' + bn(items.length) + ': ' + d.steps[i][1];
+    prev.disabled = i === 0; next.disabled = i === items.length - 1;
+  }
+  prev.onclick = () => { i--; draw(); }; next.onclick = () => { i++; draw(); };
+  draw();
+}
+
+/* Switch the four elements on and off. */
+function builder(box) {
+  const names = ['জনসমষ্টি', 'নির্দিষ্ট ভূখণ্ড', 'সরকার', 'সার্বভৌমত্ব'];
+  const why = ['মানুষ ছাড়া রাষ্ট্রের প্রশ্নই ওঠে না।', 'কর্তৃত্ব খাটানোর নির্দিষ্ট জায়গা নেই।', 'রাষ্ট্রের ক্ষমতা পরিচালনার কেউ নেই।', 'চূড়ান্ত ক্ষমতা নেই, অন্যের নিয়ন্ত্রণে থাকতে হয়।'];
+  const card = el('div', 'card'), list = el('div', 'tog'), out = el('p', 'note');
+  out.setAttribute('role', 'status'); card.append(el('p', 'q', 'উপাদানগুলো চালু বা বন্ধ করো।'), list); box.append(card, out);
+  const state = names.map(() => true);
+  function draw() {
+    const missing = names.map((n, k) => k).filter(k => !state[k]);
+    [...list.children].forEach((b, k) => { b.textContent = names[k] + (state[k] ? ': আছে' : ': নেই'); b.setAttribute('aria-pressed', state[k]); });
+    out.textContent = missing.length ? '✗ রাষ্ট্র নয়। অনুপস্থিত: ' + missing.map(k => names[k] + ' — ' + why[k]).join(' ') : '✓ চারটি উপাদানই আছে, তাই এটি রাষ্ট্র।';
+  }
+  names.forEach((n, k) => { const b = el('button', 'btn'); b.onclick = () => { state[k] = !state[k]; draw(); }; list.append(b); });
+  draw();
+}
+
+/* Sliders whose result is recalculated on every move. */
+function calc(box, d) {
+  const card = el('div', 'card'), out = el('p', 'note');
+  out.setAttribute('role', 'status'); card.append(el('p', 'q', d.title));
+  const inputs = d.sliders.map(([text, min, max, value]) => {
+    const l = el('label', 'lbl', text + ' = '), b = el('b'), r = el('input');
+    r.type = 'range'; r.min = min; r.max = max; r.value = value; l.append(b, r); card.append(l);
+    r.oninput = draw; r.out = b; return r;
+  });
+  function draw() { inputs.forEach(r => r.out.textContent = bn(r.value)); out.textContent = d.run(...inputs.map(r => +r.value)); }
+  box.append(card, out); draw();
+}
+
+sorter(E('p-president'), {"cats": ["নিয়োগ", "সংসদবিষয়ক", "অধ্যাদেশ", "ক্ষমা", "প্রতিরক্ষা", "জরুরি অবস্থা"], "items": [["রাষ্ট্রপতি অ্যাটর্নি জেনারেল পদে একজনকে দায়িত্ব দিলেন।", 0, "বিভিন্ন সাংবিধানিক পদে রাষ্ট্রপতি নিয়োগ দেন।"], ["নতুন বছরের অধিবেশনের শুরুতে রাষ্ট্রপতি ভাষণ দিলেন।", 1, "সংসদ আহ্বান ও ভাষণ সংসদবিষয়ক ক্ষমতা।"], ["অধিবেশন না থাকায় জরুরি প্রয়োজনে আইন জারি হলো।", 2, "অধ্যাদেশ সংসদ প্রণীত আইনের মতো ক্ষমতাসম্পন্ন।"], ["একজনের সাজা কমিয়ে দেওয়া হলো।", 3, "দণ্ড মওকুফ, স্থগিত বা হ্রাস ক্ষমা প্রদর্শন।"], ["বহিরাক্রমণ মোকাবিলায় সর্বাধিনায়ক হিসেবে ব্যবস্থা নিলেন।", 4, "রাষ্ট্রপতি প্রতিরক্ষা বিভাগের সর্বাধিনায়ক।"], ["যুদ্ধের বিপদে অনধিক ১২০ দিনের বিশেষ অবস্থা ঘোষণা হলো।", 5, "সংবিধানের ১৪১ক অনুচ্ছেদ।"]]});
+sorter(E('p-pm'), {"cats": ["রাষ্ট্রপতি", "প্রধানমন্ত্রী"], "items": [["আন্তঃমন্ত্রণালয় সভায় সভাপতিত্ব", 1, "সমন্বয়কারী হিসেবে প্রধানমন্ত্রীর কাজ।"], ["দণ্ডিত ব্যক্তিকে ক্ষমা", 0, "ক্ষমা প্রদর্শন রাষ্ট্রপতির ক্ষমতা।"], ["সংসদে সরকারি দলের নেতৃত্ব", 1, "প্রধানমন্ত্রী সংসদ নেতা।"], ["প্রধান বিচারপতি নিয়োগ", 0, "রাষ্ট্রপতি কারও পরামর্শ ছাড়া নিয়োগ দেন।"], ["সংকটে জাতির মুখপাত্র হিসেবে ভাষণ", 1, "দেশবাসীকে অবহিত করেন প্রধানমন্ত্রী।"], ["অধ্যাদেশ জারি", 0, "অধিবেশন না থাকলে রাষ্ট্রপতি জারি করেন।"]]});
+stepper(E('p-parliament'), {"title": "একটি বিল কীভাবে আইন হয়", "steps": [["বিল উত্থাপন", "আইনের খসড়া সংসদে উত্থাপিত হয়।"], ["আলোচনা", "সদস্যরা আলোচনা করেন, প্রয়োজনে সংশোধন প্রস্তাব দেন।"], ["সংসদে পাস", "সংসদ বিলটি গ্রহণ করে।"], ["রাষ্ট্রপতির সম্মতি", "রাষ্ট্রপতি ১৫ দিনের মধ্যে সম্মতি দেবেন।"], ["কার্যকর আইন", "সম্মতি লাভের পর আইন কার্যকর হয়।"]]});
+calc(E('p-parliament'), {title:'নারী সদস্যের হিসাব', sliders:[['সাধারণ আসনে জয়ী নারী',0,300,20]], run:w=>'সংরক্ষিত ৫০ + সাধারণ আসনের '+bn(w)+' = মোট নারী সদস্য '+bn(50+w)+' জন। মোট সদস্য ৩৫০, তাই অন্য সদস্য '+bn(300-w)+' জন।'});
+sorter(E('p-judiciary'), {"cats": ["ন্যায়বিচার", "আইন তৈরি", "অধিকার রক্ষা", "সংবিধান রক্ষা", "পরামর্শ"], "items": [["চুরির মামলায় প্রমাণ দেখে অপরাধীকে সাজা দেওয়া হলো।", 0, "আইন অনুযায়ী বিচার করা প্রধান কাজ।"], ["উপযুক্ত আইন না পেয়ে বিচারকের রায় পরে আইন হিসেবে গণ্য হলো।", 1, "রায়ের মাধ্যমে আইন সৃষ্টি।"], ["অবৈধভাবে আটক ব্যক্তিকে হাজির করতে রিট জারি হলো।", 2, "রিট মৌলিক অধিকার রক্ষা করে।"], ["সংবিধানের সঙ্গে সাংঘর্ষিক বিধান অবৈধ ঘোষিত হলো।", 3, "আদালত সংবিধানের অভিভাবক।"], ["শাসনবিভাগের অনুরোধে আদালত আইনি মত দিল।", 4, "অনুরোধে পরামর্শ দেওয়া বিচারবিভাগের কাজ।"]]});
+stepper(E('p-admin'), {"title": "সচিবালয়ের পদসোপান (নিচ থেকে ওপরে)", "steps": [["সহকারী সচিব", "প্রশাসনিক কর্মকর্তার সর্বনিম্ন স্তর।"], ["সিনিয়র সহকারী সচিব", "সহকারী সচিবের ওপরের পদ।"], ["উপসচিব", "জেলা প্রশাসক এই মর্যাদার কর্মকর্তা।"], ["যুগ্ম সচিব", "উপসচিবের ওপরের পদ।"], ["অতিরিক্ত সচিব", "বিভাগীয় কমিশনার এই মর্যাদার কর্মকর্তা।"], ["সচিব", "মন্ত্রণালয়ের প্রধান প্রশাসনিক কর্মকর্তা।"], ["সিনিয়র সচিব", "সচিবের ওপরের পদ।"], ["মন্ত্রী", "রাজনৈতিক ব্যক্তি ও মন্ত্রণালয়ের প্রধান।"]]});
+stepper(E('p-admin'), {"title": "কেন্দ্র থেকে মাঠ পর্যায়", "steps": [["কেন্দ্র", "সচিবালয়ে সরকারি সিদ্ধান্ত গৃহীত হয়।"], ["বিভাগ (৮টি)", "বিভাগীয় কমিশনার জেলা প্রশাসন তদারকি করেন।"], ["জেলা (৬৪টি)", "জেলা প্রশাসক কেন্দ্রীয় সিদ্ধান্ত অনুযায়ী প্রশাসন চালান।"], ["উপজেলা (পাঠ্যবই অনুযায়ী ৪৯৫টি)", "উপজেলা নির্বাহী অফিসার বাস্তবায়ন ও সমন্বয় করেন।"]]});
+calc(E('p-local'), {title:'ইউনিয়ন পরিষদের নির্বাচিত প্রতিনিধি', sliders:[['ইউনিয়নের সংখ্যা',1,20,1]], run:n=>'প্রতিটিতে ১ চেয়ারম্যান + ৯ সদস্য + ৩ মহিলা সদস্য = ১৩ জন। '+bn(n)+'টি ইউনিয়নে মোট '+bn(13*n)+' জন, যার মধ্যে সংরক্ষিত আসনের মহিলা সদস্য '+bn(3*n)+' জন।'});
+sorter(E('p-local'), {"cats": ["ইউনিয়ন পরিষদ", "উপজেলা পরিষদ", "জেলা পরিষদ", "পৌরসভা", "সিটি কর্পোরেশন"], "items": [["৯টি ওয়ার্ড থেকে ৯ জন সাধারণ সদস্য", 0, "গ্রাম এলাকার প্রাচীনতম স্থানীয় প্রতিষ্ঠান।"], ["একজন চেয়ারম্যান ও দুজন ভাইস চেয়ারম্যান", 1, "দুই ভাইস চেয়ারম্যানের একজন নারী।"], ["১৫ জন সদস্য ও সংরক্ষিত আসনের ৫ জন নারী সদস্য", 2, "২০০০ সালের আইনে গঠিত।"], ["ছোট বা বড় শহরের মেয়র ও কাউন্সিলর; দেশে ৩৩১টি", 3, "শহর এলাকার স্থানীয় শাসন সংস্থা।"], ["ঢাকা উত্তর ও ঢাকা দক্ষিণ", 4, "দেশে ১২টি সিটি কর্পোরেশন।"]]});
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>

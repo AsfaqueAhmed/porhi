@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নবজীবনের সূচনা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.item{display:block;width:100%;text-align:left;border-radius:10px;margin:0 0 8px;line-height:1.5}
+.ok{border-color:var(--teal);background:var(--teal-l)}
+.no{border-color:#c2410c;background:#fff1e8}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;background:#3f9b46}
+.dots i.b{background:#7a4a1e}
+ol{padding-left:22px;margin:6px 0}
+</style>
+</head>
+<body><div class="wrap">
+<h1>নবজীবনের সূচনা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="change">পরিবর্তন বাছাই</button>
+  <button role="tab" data-lab-tab="health">স্বাস্থ্য ও বিয়ের বয়স</button>
+  <button role="tab" data-lab-tab="chromosome">ক্রোমোজোম</button>
+  <button role="tab" data-lab-tab="origin">জীবনের সময়রেখা</button>
+  <button role="tab" data-lab-tab="evidence">প্রমাণ মিলাও</button>
+  <button role="tab" data-lab-tab="selection">প্রাকৃতিক নির্বাচন</button>
+</div>
+
+<section class="panel" id="p-change">
+<p class="lbl">প্রতিটি পরিবর্তন কোন ধরনের, বেছে নাও।</p>
+<div id="s1"></div>
+<p class="note" id="s1o" role="status"></p>
+</section>
+
+<section class="panel" id="p-health">
+<div class="card"><p><b>আইন ও ঝুঁকি যাচাই</b></p>
+<div class="row" id="hPick"></div>
+<label class="lbl">বয়স = <b id="hAv"></b> বছর<input type="range" id="hA" min="12" max="30" value="16"></label>
+<p class="note" id="hOut" role="status"></p></div>
+<p class="lbl">অপরিণত বয়সে গর্ভধারণের কোনটি কোন ধরনের সমস্যা?</p>
+<div id="s2"></div>
+<p class="note" id="s2o" role="status"></p>
+</section>
+
+<section class="panel" id="p-chromosome">
+<p class="lbl">ডিম্বাণুর সাথে কোন শুক্রাণু মিলবে, বেছে নাও।</p>
+<div class="card"><p>ডিম্বাণু: ২২টি অটোজোম + <b>X</b> (সবসময়)</p><div class="row" id="gPick"></div></div>
+<p class="note" id="gOut" role="status"></p>
+<p class="lbl">টেস্টটিউব বেবির ধাপগুলো ক্রমানুসারে চাপো।</p>
+<div class="card"><div id="vBtns"></div><ol id="vList"></ol><button class="btn" id="vReset">আবার শুরু</button></div>
+<p class="note" id="vOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-origin">
+<p class="lbl">স্লাইডার সরিয়ে পৃথিবী থেকে জীবজগৎ পর্যন্ত ধাপগুলো দেখো।</p>
+<div class="card"><label class="lbl">ধাপ <b id="oNv"></b><input type="range" id="oN" min="1" max="9" value="1"></label>
+<div class="row"><button class="btn" id="oPrev">আগের ধাপ</button><button class="btn" id="oNext">পরের ধাপ</button></div></div>
+<div class="card"><p class="num" id="oHead"></p><p id="oBody"></p></div>
+<p class="note" id="oOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-evidence">
+<p class="lbl">প্রতিটি উদাহরণ কোন প্রমাণের সাথে যায়, মিলাও।</p>
+<div id="s3"></div>
+<p class="note" id="s3o" role="status"></p>
+</section>
+
+<section class="panel" id="p-selection">
+<p class="lbl">বাদামি মাটিতে ১০০টি বিটল। পাখির চোখে সবুজ বেশি ধরা পড়ে। মান বদলে দেখো প্রজন্ম ধরে কী হয়। এটি একটি সরল মডেল।</p>
+<div class="card">
+<label class="lbl">শুরুতে বাদামি = <b id="nBv"></b>%<input type="range" id="nB" min="0" max="100" step="5" value="30"></label>
+<label class="lbl">পাখি সবুজ বিটল খায় = <b id="nGv"></b>%<input type="range" id="nG" min="0" max="90" step="5" value="50"></label>
+<label class="lbl">পাখি বাদামি বিটল খায় = <b id="nKv"></b>%<input type="range" id="nK" min="0" max="90" step="5" value="10"></label>
+<label class="lbl">প্রজন্ম = <b id="nNv"></b><input type="range" id="nN" min="0" max="15" value="3"></label></div>
+<div class="card"><div class="dots" id="nDots" role="img" aria-label="বিটলের অনুপাত"></div></div>
+<p class="note" id="nOut" role="status"></p>
+</section>
+</div>
+<script>
+
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const rad = a => a * Math.PI / 180;
+// Angle measured counter-clockwise on screen, 270 is the bottom of the circle.
+const on = (cx, cy, r, a) => [cx + r * Math.cos(rad(a)), cy - r * Math.sin(rad(a))];
+const line = (p, q, color = '#24433e', w = 1.6) => '<path d="M' + p + 'L' + q + '" stroke="' + color + '" stroke-width="' + w + '" fill="none"/>';
+const circle = (p, r, color = '#24433e') => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.6"/>';
+const dot = p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#0f766e"/>';
+const label = (p, t, dx = 0, dy = 0) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy + 4) + '" text-anchor="middle">' + t + '</text>';
+const outer = (c, p, t) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return label(p, t, (p[0] - c[0]) / d * 14, (p[1] - c[1]) / d * 14); };
+
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+// Each item: [text, index of the right category, reason].
+function sorter(box, out, cats, items) {
+  const got = new Array(items.length).fill(false);
+  const score = () => { const n = got.filter(Boolean).length; E(out).textContent = 'ঠিক হয়েছে ' + bn(n) + ' / ' + bn(items.length) + (n === items.length ? '। সব ঠিক, চমৎকার!' : '। প্রতিটিতে একটি করে ধরন বেছে নাও।'); };
+  items.forEach(([text, right, why], i) => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<p><b>' + text + '</b></p><div class="opts"></div><p class="lbl"></p>';
+    const msg = card.lastChild;
+    cats.forEach((cat, c) => {
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = cat;
+      b.onclick = () => {
+        [...b.parentNode.children].forEach(x => x.classList.remove('ok', 'no'));
+        got[i] = c === right;
+        b.classList.add(got[i] ? 'ok' : 'no');
+        msg.textContent = got[i] ? 'ঠিক। ' + why : 'ঠিক হয়নি, আবার ভাবো।';
+        score();
+      };
+      card.children[1].appendChild(b);
+    });
+    E(box).appendChild(card);
+  });
+  score();
+}
+
+sorter('s1', 's1o', ['শারীরিক', 'মানসিক', 'আচরণগত'], [
+  ['দ্রুত লম্বা হয়ে ওঠা', 0, 'শরীরে দেখা যায়।'],
+  ['আবেগ দ্বারা চালিত হওয়ার প্রবণতা', 1, 'এটি মনের অবস্থা।'],
+  ['নিজের মতামত প্রতিষ্ঠার চেষ্টা', 2, 'এটি বাইরের আচরণ।'],
+  ['গলার স্বর ভারী হওয়া', 0, 'হরমোনের প্রভাবে শরীরে ঘটে।'],
+  ['ভালোবাসা ও মনোযোগ পাওয়ার ইচ্ছা', 1, 'এটি মনের চাওয়া।'],
+  ['প্রাপ্তবয়স্কদের মতো আচরণ করা', 2, 'এটি আচরণে প্রকাশ পায়।'],
+  ['মাসিক শুরু হওয়া', 0, 'এটি শরীরের পরিবর্তন।']
+]);
+sorter('s2', 's2o', ['স্বাস্থ্যগত', 'শিক্ষাগত', 'পারিবারিক', 'আর্থিক'], [
+  ['কম ওজনের শিশু জন্ম', 0, 'মা ও শিশুর শরীরের সাথে যুক্ত।'],
+  ['বিদ্যালয়ে যাওয়া বন্ধ', 1, 'লেখাপড়া বাধা পায়।'],
+  ['চিকিৎসা ও ওষুধের বাড়তি খরচ', 3, 'টাকার চাপ পড়ে।'],
+  ['সংসারে অশান্তি ও বিচ্ছেদ', 2, 'পরিবারের সম্পর্কে প্রভাব।'],
+  ['গর্ভাবস্থায় রক্তক্ষরণ', 0, 'এটি স্বাস্থ্যঝুঁকি।']
+]);
+sorter('s3', 's3o', ['অঙ্গসংস্থান', 'সংযোজক জীব', 'ভ্রূণতত্ত্ব', 'জীবাশ্ম', 'জীবন্ত জীবাশ্ম', 'আণবিক'], [
+  ['মানুষের হাত ও তিমির ফ্লিপারের অস্থিবিন্যাস এক ধরনের', 0, 'এরা সমসংস্থ অঙ্গ।'],
+  ['প্লাটিপাস ডিম পাড়ে, আবার স্তন্য পান করায়', 1, 'দুই গোষ্ঠীর বৈশিষ্ট্য আছে। প্লাটিপাস জীবন্ত জীবাশ্মেরও উদাহরণ।'],
+  ['মেরুদণ্ডী প্রাণীর প্রাথমিক ভ্রূণে ফুলকা ছিদ্র ও লেজ', 2, 'ভ্রূণের সাদৃশ্য।'],
+  ['শিলাস্তরে পাওয়া আর্কিওপটেরিক্সের ছাপ', 3, 'প্রস্তরীভূত নিদর্শন।'],
+  ['লিমুলাস বহু কোটি বছর ধরে প্রায় অপরিবর্তিত', 4, 'প্রাচীন জীব আজও বেঁচে আছে।'],
+  ['দুটি জীবের DNA ক্রম মিলিয়ে দেখা', 5, 'জিনগত সম্পর্ক বোঝা যায়।']
+]);
+
+/* ---------- Marriage age ---------- */
+let girl = true;
+function age() {
+  const a = +E('hA').value, min = girl ? 18 : 21;
+  E('hAv').textContent = bn(a);
+  let t = (girl ? 'মেয়ের' : 'ছেলের') + ' বিয়ের ন্যূনতম আইনি বয়স ' + bn(min) + ' বছর। ' + (a < min ? bn(a) + ' বছরে বিয়ে আইনবিরোধী।' : bn(a) + ' বছর আইনি সীমার নিচে নয়।');
+  if (girl) t += a < 20 ? ' ২০ বছরের আগে গর্ভধারণে মা ও শিশুর ঝুঁকি থাকে।' : ' ২০ বা তার বেশি বয়সেও গর্ভাবস্থায় ডাক্তারের পরামর্শ ও পর্যবেক্ষণ দরকার।';
+  E('hOut').textContent = t;
+}
+chips('hPick', ['মেয়ে', 'ছেলে'], i => { girl = i === 0; age(); });
+E('hA').oninput = age; age();
+
+/* ---------- Chromosomes and IVF ---------- */
+function sperm(i) {
+  const c = i ? 'Y' : 'X';
+  E('gOut').textContent = 'শুক্রাণু: ২২টি অটোজোম + ' + c + '। সন্তান: ২২ জোড়া অটোজোম + X' + c + ' = মোট ৪৬টি ক্রোমোজোম, ' + (i ? 'পুত্র।' : 'কন্যা।') + ' লিঙ্গ নির্ভর করে শুক্রাণুর ওপর, মা দায়ী নন।';
+}
+chips('gPick', ['X-বাহী শুক্রাণু', 'Y-বাহী শুক্রাণু'], sperm); sperm(0);
+
+const steps = ['ডিম্বাণু ও শুক্রাণু সংগ্রহ করে পালন মাধ্যমে মিলন', 'প্রাথমিক ভ্রূণ উৎপাদন', 'জরায়ুতে ভ্রূণ প্রতিস্থাপন', 'প্রসূতির পরিচর্যা ও সন্তান লাভ'];
+let next = 0;
+function ivfReset() {
+  next = 0; E('vList').innerHTML = ''; E('vBtns').innerHTML = '';
+  E('vOut').textContent = 'প্রথম ধাপটি বেছে নাও।';
+  [2, 0, 3, 1].forEach(i => {
+    const b = document.createElement('button'); b.className = 'btn item'; b.textContent = steps[i];
+    b.onclick = () => {
+      if (i !== next) { E('vOut').textContent = 'এটি এখনই নয়। আগে কী ঘটতে হবে ভাবো।'; return; }
+      const li = document.createElement('li'); li.textContent = steps[i]; E('vList').appendChild(li); b.remove(); next++;
+      E('vOut').textContent = next === 4 ? 'ক্রম ঠিক হয়েছে। মিলন দেহের বাইরে, কিন্তু শিশু বড় হয় জরায়ুতে।' : 'ঠিক। এবার পরের ধাপ।';
+    };
+    E('vBtns').appendChild(b);
+  });
+}
+E('vReset').onclick = ivfReset; ivfReset();
+
+/* ---------- Timeline ---------- */
+const line2 = [
+  ['উত্তপ্ত গ্যাসপিণ্ড', 'প্রায় ৪৫০ কোটি বছর আগে পৃথিবী ছিল উত্তপ্ত গ্যাসপিণ্ড।', 'তাপ বিকিরণ করে ঠান্ডা হতে থাকে।'],
+  ['সমুদ্রের আবির্ভাব', 'পৃথিবী কঠিন হয়; মেঘ থেকে বৃষ্টি হয়ে সমুদ্র তৈরি হয়।', 'প্রথম প্রাণের জায়গা হলো পানি।'],
+  ['অ্যামাইনো ও নিউক্লিক এসিড', 'বজ্রপাত ও অতিবেগুনি রশ্মির প্রভাবে সরল গ্যাস থেকে এগুলো তৈরি হয় বলে ধারণা।', 'তখন বায়ুতে অক্সিজেন ছিল না।'],
+  ['নিউক্লিওপ্রোটিন', 'নিউক্লিক এসিড ও প্রোটিন মিলে অণুটি হয় এবং প্রতিরূপ গড়ার ক্ষমতা পায়।', 'এখান থেকেই জীবনের সূত্রপাত।'],
+  ['প্রোটোভাইরাস ও ভাইরাস', 'নিউক্লিওপ্রোটিন থেকে প্রোটোভাইরাস, তা থেকে ভাইরাস।', 'ভাইরাস জীব ও জড়ের মধ্যবর্তী।'],
+  ['ব্যাকটেরিয়া ও প্রোটোজোয়া', 'আগে আদি কোষের ব্যাকটেরিয়া, পরে সুগঠিত নিউক্লিয়াসের প্রোটোজোয়া।', 'ধাপটি সম্ভাব্য ক্রম।'],
+  ['ক্লোরোফিল ও অক্সিজেন', 'কিছু এককোষী জীব খাদ্য সংশ্লেষ শুরু করে।', 'উপজাত হিসেবে অক্সিজেন আসে।'],
+  ['বহুকোষী জীব', 'সবাত শ্বসনকারী জীব বাড়ে; এককোষী থেকে বহুকোষী জীব আসে।', 'অক্সিজেন এতে সহায়ক।'],
+  ['উদ্ভিদ ও প্রাণী', 'দুটি ধারায় অভিব্যক্তি চলতে থাকে।', 'আজকের বৈচিত্র্যময় জীবজগৎ।']
+];
+function origin() {
+  const n = +E('oN').value, s = line2[n - 1];
+  E('oNv').textContent = bn(n) + ' / ৯'; E('oHead').textContent = s[0]; E('oBody').textContent = s[1]; E('oOut').textContent = s[2];
+}
+E('oN').oninput = origin;
+E('oPrev').onclick = () => { E('oN').value = +E('oN').value - 1; origin(); };
+E('oNext').onclick = () => { E('oN').value = +E('oN').value + 1; origin(); };
+origin();
+
+/* ---------- Natural selection ---------- */
+function select() {
+  const start = +E('nB').value, g = +E('nG').value, k = +E('nK').value, n = +E('nN').value;
+  let p = start / 100;
+  // Survivors breed true to colour and the field refills to 100 beetles.
+  for (let i = 0; i < n; i++) { const b = p * (1 - k / 100), s = b + (1 - p) * (1 - g / 100); p = b / s; }
+  const brown = Math.round(p * 100);
+  E('nBv').textContent = bn(start); E('nGv').textContent = bn(g); E('nKv').textContent = bn(k); E('nNv').textContent = bn(n);
+  E('nDots').innerHTML = Array.from({ length: 100 }, (_, i) => '<i' + (i < brown ? ' class="b"' : '') + '></i>').join('');
+  let why;
+  if (start === 0 || start === 100) why = 'শুরুতে কোনো প্রকরণ নেই, তাই নির্বাচনের কিছু নেই।';
+  else if (n === 0) why = 'এটি শুরুর অবস্থা।';
+  else if (g === k) why = 'দুই রং সমান হারে ধরা পড়ে, তাই অনুপাত বদলায় না।';
+  else why = g > k ? 'বাদামি রং অনুকূল প্রকরণ, তাই তার অনুপাত বাড়ে।' : 'এখানে সবুজ রং অনুকূল প্রকরণ, তাই সবুজের অনুপাত বাড়ে।';
+  E('nOut').textContent = bn(n) + ' প্রজন্ম পরে প্রায় ' + bn(brown) + 'টি বাদামি ও ' + bn(100 - brown) + 'টি সবুজ। ' + why;
+}
+['nB', 'nG', 'nK', 'nN'].forEach(id => E(id).oninput = select); select();
+fromHash();
+</script>
+</body>
+</html>

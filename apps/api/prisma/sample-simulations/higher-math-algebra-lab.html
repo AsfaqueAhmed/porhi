@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বীজগাণিতিক রাশি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.fields.five{grid-template-columns:repeat(5,1fr)}
+.fields.five label{text-align:center}
+.fields.five input,.fields.five select{padding:4px 2px;text-align:center;width:100%;min-width:0}
+.fields select{width:100%}
+</style>
+</head>
+<body><div class="wrap">
+<h1>বীজগাণিতিক রাশি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="poly">বহুপদী</button>
+  <button role="tab" data-lab-tab="divide">ভাগ</button>
+  <button role="tab" data-lab-tab="factor">উৎপাদক খোঁজা</button>
+  <button role="tab" data-lab-tab="symmetry">প্রতিসম ও চক্র</button>
+  <button role="tab" data-lab-tab="fraction">মূলদ ভগ্নাংশ</button>
+  <button role="tab" data-lab-tab="partial">আংশিক ভগ্নাংশ</button>
+</div>
+
+<section class="panel" id="p-poly">
+<p class="lbl">সহগ ও x এর মান বাছাই করো; মাত্রা, মুখ্যসহগ, ধ্রুবপদ ও P(a) দেখো।</p>
+<div class="card"><div class="fields five" id="pC"></div>
+<label class="lbl">x = a = <b id="pAv"></b><input type="range" id="pA" min="-5" max="5" value="2"></label></div>
+<div class="card" id="pOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-divide">
+<p class="lbl">ভাজ্য P(x) এর সহগ এবং ভাজক বাছাই করো। প্রতিটি ধাপ দেখো।</p>
+<div class="card"><div class="lbl">ভাজ্যের সহগ</div><div class="fields" style="grid-template-columns:repeat(4,1fr)" id="dC"></div>
+<div class="lbl">ভাজক</div><div class="row" id="dPick"></div></div>
+<div class="card" id="dOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-factor">
+<p class="lbl">একটি বহুপদী বেছে নিয়ে সম্ভাব্য মানগুলো চাপো। P(a) = 0 হলে উৎপাদক পাওয়া গেল।</p>
+<div class="card"><div class="row" id="fPick"></div></div>
+<div class="card"><div class="num" id="fPoly"></div><div class="grid" id="fCand"></div></div>
+<div class="note" id="fOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-symmetry">
+<p class="lbl">একটি রাশি ও একটি অদলবদল বেছে নাও। নতুন রাশিটি আগেরটির সমান কি না দেখো।</p>
+<div class="card"><div class="row" id="sPick"></div></div>
+<div class="card"><div class="row" id="sOp"></div></div>
+<div class="card" id="sOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-fraction">
+<p class="lbl">a, b, c বদলাও এবং লব বেছে নাও। পদগুলো আলাদা হলেও যোগফল কী থাকে দেখো।</p>
+<div class="card"><label class="lbl">a = <b id="rAv"></b><input type="range" id="rA" min="-5" max="5" value="3"></label>
+<label class="lbl">b = <b id="rBv"></b><input type="range" id="rB" min="-5" max="5" value="1"></label>
+<label class="lbl">c = <b id="rCv"></b><input type="range" id="rC" min="-5" max="5" value="-2"></label>
+<div class="lbl">প্রথম পদের লব (বাকি দুটি চক্রাকারে)</div><div class="row" id="rPick"></div></div>
+<div class="card" id="rOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-partial">
+<p class="lbl">লব ও হরের দুটি মূল বেছে নাও। শূন্য-করা মান বসিয়ে A ও B বের হয়।</p>
+<div class="card"><div class="lbl">লব = p·x² + q·x + s</div><div class="fields" id="mN"></div>
+<div class="lbl">হর = (x − m)(x − n)</div><div class="fields" style="grid-template-columns:repeat(2,1fr)" id="mD"></div></div>
+<div class="card" id="mOut" role="status"></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick, start) {
+  const el = E(box);
+  el.textContent = '';
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    b.setAttribute('aria-pressed', i === (start || 0));
+    el.appendChild(b);
+  });
+}
+function selects(box, names, values, from, to, onchange) {
+  E(box).innerHTML = names.map((n, i) => {
+    let o = '';
+    for (let v = from; v <= to; v++) o += '<option value="' + v + '"' + (v === values[i] ? ' selected' : '') + '>' + v + '</option>';
+    return '<label>' + n + '<select id="' + box + i + '">' + o + '</select></label>';
+  }).join('');
+  names.forEach((n, i) => E(box + i).onchange = onchange);
+  return () => names.map((n, i) => Number(E(box + i).value));
+}
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+function fr(n, d) {
+  if (d < 0) { n = -n; d = -d; }
+  const g = gcd(n, d) || 1;
+  return d / g === 1 ? String(n / g) : (n / g) + '/' + (d / g);
+}
+const SUP = ['', '', '²', '³', '⁴'];
+// coefficients from the highest power down
+function poly(c, v = 'x') {
+  let s = '';
+  c.forEach((k, i) => {
+    const p = c.length - 1 - i;
+    if (!k) return;
+    const m = Math.abs(k), t = (m === 1 && p ? '' : m) + (p ? v + SUP[p] : '');
+    s += s ? (k < 0 ? ' − ' : ' + ') + t : (k < 0 ? '−' : '') + t;
+  });
+  return s || '0';
+}
+const value = (c, x) => c.reduce((s, k) => s * x + k, 0);
+const par = n => n < 0 ? '(' + n + ')' : String(n);
+
+const pGet = selects('pC', ['x⁴', 'x³', 'x²', 'x', 'ধ্রুব'], [0, 2, -3, 0, 5], -9, 9, polyLab);
+function polyLab() {
+  const c = pGet(), a = Number(E('pA').value), first = c.findIndex(k => k !== 0);
+  E('pAv').textContent = a;
+  const terms = c.map((k, i) => k ? '(' + k + ')' + (4 - i ? '·' + par(a) + SUP[4 - i] : '') : '').filter(Boolean);
+  E('pOut').innerHTML = '<div class="num">P(x) = ' + poly(c) + '</div>' +
+    '<p>মাত্রা: <b>' + (first < 0 ? 'অসংজ্ঞায়িত (শূন্য বহুপদী)' : 4 - first) + '</b></p>' +
+    '<p>মুখ্যসহগ: <b>' + (first < 0 ? 'নেই' : c[first]) + '</b></p>' +
+    '<p>ধ্রুবপদ: <b>' + c[4] + '</b></p>' +
+    '<p>P(' + a + ') = ' + (terms.join(' + ') || '0') + ' = <b>' + value(c, a) + '</b></p>' +
+    '<p class="note">ভাগশেষ উপপাদ্য: P(x) কে ' + (a === 0 ? 'x' : a > 0 ? 'x − ' + a : 'x + ' + -a) + ' দিয়ে ভাগ করলে ভাগশেষ ' + value(c, a) + (first < 0 || first === 4 ? ' (উপপাদ্যটি ধনাত্মক মাত্রার জন্য; এখানে ভাগশেষ ধ্রুবকটিই)।' : '।') + '</p>';
+}
+E('pA').oninput = polyLab;
+
+const DIVISORS = [[1, -1], [1, 1], [1, -2], [1, 2], [1, -3], [1, 0, 1], [1, -1, 1]];
+let dv = 2;
+const dGet = selects('dC', ['x³', 'x²', 'x', 'ধ্রুব'], [2, -3, 4, 1], -9, 9, divide);
+function divide() {
+  const c = dGet(), q = DIVISORS[dv], rem = c.slice(), quo = [];
+  let steps = '';
+  // every divisor has leading coefficient 1, so the quotient stays integral
+  for (let i = 0; i + q.length <= c.length; i++) {
+    const k = rem[i];
+    quo.push(k);
+    if (!k) continue;
+    q.forEach((d, j) => rem[i + j] -= k * d);
+    const power = c.length - i - q.length;
+    const t = Array(power + 1).fill(0); t[0] = k;
+    steps += '<p class="step">(' + poly(t) + ')·(' + poly(q) + ') বিয়োগ → থাকে <b>' + poly(rem.slice(i + 1)) + '</b></p>';
+  }
+  const r = rem.slice(quo.length);
+  E('dOut').innerHTML = '<p>P(x) = ' + poly(c) + ', ভাজক = ' + poly(q) + '</p>' + (steps || '<p class="step">ভাজ্যের মাত্রা ভাজকের চেয়ে কম (বা ভাজ্য শূন্য), তাই ভাগফল 0।</p>') +
+    '<div class="num">ভাগফল: ' + poly(quo) + '</div><div class="num">ভাগশেষ: ' + poly(r) + '</div>' +
+    '<p class="note">যাচাই: P(x) = (' + poly(quo) + ')(' + poly(q) + ') + (' + poly(r) + ')' +
+    (q.length === 2 ? '। আবার P(' + -q[1] + ') = ' + value(c, -q[1]) + ', যা ভাগশেষের সমান।' : '। ভাগশেষের মাত্রা 2 এর কম।') + '</p>';
+}
+chips('dPick', DIVISORS.map(d => poly(d)), i => { dv = i; divide(); }, dv);
+
+const FACT = [
+  { c: [1, -2, -5, 6], done: '(x − 1)(x + 2)(x − 3)', roots: [1, -2, 3] },
+  { c: [1, 4, 1, -6], done: '(x − 1)(x + 2)(x + 3)', roots: [1, -2, -3] },
+  { c: [2, 3, -11, -6], done: '(x − 2)(2x + 1)(x + 3)', roots: [2, -0.5, -3] },
+  { c: [6, 5, -3, -2], done: '(x + 1)(2x + 1)(3x − 2)', roots: [-1, -0.5, 2 / 3] }
+];
+let fi = 0, tried = new Set();
+const divs = n => { const out = []; for (let i = 1; i <= Math.abs(n); i++) if (n % i === 0) out.push(i); return out; };
+function factorLab() {
+  const f = FACT[fi], list = [];
+  divs(f.c[3]).forEach(p => divs(f.c[0]).forEach(q => {
+    if (gcd(p, q) === 1) list.push([p, q], [-p, q]);
+  }));
+  E('fPoly').textContent = 'P(x) = ' + poly(f.c);
+  const el = E('fCand'); el.textContent = '';
+  list.forEach(([p, q]) => {
+    const key = fr(p, q), b = document.createElement('button');
+    b.type = 'button'; b.className = 'cell'; b.textContent = key;
+    b.setAttribute('aria-pressed', tried.has(key));
+    b.onclick = () => { tried.add(key); factorShow(p, q); b.setAttribute('aria-pressed', true); };
+    el.appendChild(b);
+  });
+  E('fOut').textContent = 'মূল হতে পারে এমন মান r/s: r হলো ' + Math.abs(f.c[3]) + ' এর এবং s হলো ' + f.c[0] + ' এর উৎপাদক। একটি মান চাপো।';
+}
+function factorShow(p, q) {
+  const f = FACT[fi], c = f.c;
+  const num = c[0] * p ** 3 + c[1] * p ** 2 * q + c[2] * p * q * q + c[3] * q ** 3;
+  const factor = q === 1 ? (p > 0 ? 'x − ' + p : 'x + ' + -p) : q + 'x ' + (p > 0 ? '− ' + p : '+ ' + -p);
+  const found = f.roots.filter(x => [...tried].some(t => { const [a, b] = t.split('/'); return Math.abs(a / (b || 1) - x) < 1e-9; })).length;
+  E('fOut').innerHTML = '<p>P(' + fr(p, q) + ') = <b>' + fr(num, q ** 3) + '</b></p><p>' +
+    (num === 0 ? 'শূন্য, তাই <b>' + factor + '</b> একটি উৎপাদক।' : 'শূন্য নয়, তাই ' + factor + ' উৎপাদক নয়।') + '</p>' +
+    '<p>পাওয়া উৎপাদক: ' + found + ' / 3</p>' + (found === 3 ? '<p class="num">P(x) = ' + f.done + '</p>' : '');
+}
+chips('fPick', FACT.map(f => poly(f.c)), i => { fi = i; tried = new Set(); factorLab(); });
+
+const EXPR = [
+  ['ab + bc + ca', (a, b, c) => a * b + b * c + c * a, (a, b, c) => a + b + ' + ' + b + c + ' + ' + c + a],
+  ['a²b + b²c + c²a', (a, b, c) => a * a * b + b * b * c + c * c * a, (a, b, c) => a + '²' + b + ' + ' + b + '²' + c + ' + ' + c + '²' + a],
+  ['a² − b² + c²', (a, b, c) => a * a - b * b + c * c, (a, b, c) => a + '² − ' + b + '² + ' + c + '²'],
+  ['a + b + c', (a, b, c) => a + b + c, (a, b, c) => a + ' + ' + b + ' + ' + c],
+  ['a²(b−c) + b²(c−a) + c²(a−b)', (a, b, c) => a * a * (b - c) + b * b * (c - a) + c * c * (a - b), (a, b, c) => a + '²(' + b + '−' + c + ') + ' + b + '²(' + c + '−' + a + ') + ' + c + '²(' + a + '−' + b + ')']
+];
+const OPS = [['a ↔ b', ['b', 'a', 'c']], ['b ↔ c', ['a', 'c', 'b']], ['c ↔ a', ['c', 'b', 'a']], ['চক্র a→b→c→a', ['b', 'c', 'a']]];
+let se = 0, so = 0;
+// equal at every small integer triple means equal polynomials for these low degrees
+function same(f, order) {
+  for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) for (let c = -3; c <= 3; c++) {
+    const v = { a, b, c };
+    if (f(a, b, c) !== f(v[order[0]], v[order[1]], v[order[2]])) return false;
+  }
+  return true;
+}
+function symLab() {
+  const [name, f, text] = EXPR[se], [op, order] = OPS[so], n = { a: 4, b: 2, c: 1 };
+  const sym = OPS.slice(0, 3).every(o => same(f, o[1])), cyc = same(f, OPS[3][1]);
+  E('sOut').innerHTML = '<p>আগে: <b>' + name + '</b></p><p>' + op + ' এর পরে: <b>' + text(...order) + '</b></p>' +
+    '<p>a=4, b=2, c=1 ধরলে আগে ' + f(4, 2, 1) + ', পরে ' + f(n[order[0]], n[order[1]], n[order[2]]) + '</p>' +
+    '<p class="num">' + (same(f, order) ? 'এই অদলবদলে রাশিটি একই থাকে' : 'এই অদলবদলে রাশিটি বদলে যায়') + '</p>' +
+    '<p class="note">প্রতিসম: ' + (sym ? 'হ্যাঁ' : 'না') + '। চক্রক্রমিক: ' + (cyc ? 'হ্যাঁ' : 'না') + '।</p>';
+}
+chips('sPick', EXPR.map(e => e[0]), i => { se = i; symLab(); });
+chips('sOp', OPS.map(o => o[0]), i => { so = i; symLab(); });
+
+const NUMS = [
+  ['1', () => 1, '0'], ['a', a => a, '0'], ['a²', a => a * a, '1'],
+  ['a³', a => a * a * a, 'a + b + c'], ['bc', (a, b, c) => b * c, '1']
+];
+let rn = 2;
+function fracLab() {
+  const v = ['rA', 'rB', 'rC'].map(id => Number(E(id).value)), [a, b, c] = v;
+  ['rAv', 'rBv', 'rCv'].forEach((id, i) => E(id).textContent = v[i]);
+  if (a === b || b === c || c === a) {
+    E('rOut').innerHTML = '<p class="num">অসংজ্ঞায়িত</p><p>দুটি মান সমান হলে একটি হর শূন্য হয়। a, b, c পরস্পর অসমান করো।</p>';
+    return;
+  }
+  const f = NUMS[rn][1];
+  const terms = [[f(a, b, c), (a - b) * (a - c)], [f(b, c, a), (b - c) * (b - a)], [f(c, a, b), (c - a) * (c - b)]];
+  const den = terms.reduce((s, t) => s * t[1], 1);
+  const num = terms.reduce((s, t) => s + t[0] * (den / t[1]), 0);
+  E('rOut').innerHTML = terms.map((t, i) => '<p class="step">পদ ' + (i + 1) + ' = ' + t[0] + ' ÷ ' + par(t[1]) + ' = ' + fr(t[0], t[1]) + '</p>').join('') +
+    '<p class="num">যোগফল = ' + fr(num, den) + '</p><p class="note">এই লবের জন্য সাধারণ সূত্র: যোগফল = ' + NUMS[rn][2] + '।</p>';
+}
+['rA', 'rB', 'rC'].forEach(id => E(id).oninput = fracLab);
+chips('rPick', NUMS.map(n => n[0]), i => { rn = i; fracLab(); }, rn);
+
+const nGet = selects('mN', ['p', 'q', 's'], [0, 5, -7], -9, 9, partLab);
+const rGet = selects('mD', ['m', 'n'], [1, 2], -6, 6, partLab);
+const fac = m => m === 0 ? 'x' : m > 0 ? '(x − ' + m + ')' : '(x + ' + -m + ')';
+function partLab() {
+  const c = nGet(), [m, n] = rGet(), p = c[0];
+  const head = '<p>ভগ্নাংশ: (' + poly(c) + ') ÷ ' + fac(m) + fac(n) + '</p>';
+  if (m === n) {
+    E('mOut').innerHTML = head + '<p class="num">m ও n আলাদা নাও</p><p>সমান হলে হরের উৎপাদক পুনরাবৃত্ত হয়; তখন আকার A/(x − m) + B/(x − m)²।</p>';
+    return;
+  }
+  const A = value(c, m), B = value(c, n), da = m - n, db = n - m;
+  const term = (num, den, root, sym) => '<p class="step">x = ' + root + ' বসালে: ' + value(c, root) + ' = ' + sym + '·(' + den + '), তাই ' + sym + ' = <b>' + fr(num, den) + '</b></p>';
+  const part = (num, den, root) => {
+    if (!num) return '';
+    const v = fr(num, den), neg = v[0] === '-';
+    return (neg ? ' − ' : ' + ') + '(' + (neg ? v.slice(1) : v) + ')/' + fac(root);
+  };
+  let out = (p ? String(p) : '') + part(A, da, m) + part(B, db, n);
+  out = out.replace(/^ \+ /, '').replace(/^ − /, '−') || '0';
+  E('mOut').innerHTML = head +
+    (p ? '<p>লব ও হরের মাত্রা সমান (অপ্রকৃত), তাই আগে ধ্রুব ভাগফল ' + p + ' আলাদা হবে।</p>' : '<p>লবের মাত্রা হরের চেয়ে ছোট (প্রকৃত)।</p>') +
+    '<p>আকার: ' + (p ? p + ' + ' : '') + 'A/' + fac(m) + ' + B/' + fac(n) + '</p>' +
+    term(A, da, m, 'A') + term(B, db, n, 'B') +
+    '<p class="num">= ' + out + '</p>' +
+    (A === 0 || B === 0 ? '<p class="note">কোনো সহগ শূন্য: লব ও হরে সাধারণ উৎপাদক আছে, যা কেটে যায় (মূল ভগ্নাংশ x = ' + [A === 0 ? m : null, B === 0 ? n : null].filter(x => x !== null).join(', ') + ' এ অসংজ্ঞায়িত)।</p>' : '');
+}
+
+polyLab(); divide(); factorLab(); symLab(); fracLab(); partLab();
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সমীকরণ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সমীকরণ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="disc">নিশ্চায়ক</button>
+  <button role="tab" data-lab-tab="radical">অবান্তর মূল</button>
+  <button role="tab" data-lab-tab="index">সূচক সমীকরণ</button>
+  <button role="tab" data-lab-tab="system">সমীকরণ জোট</button>
+  <button role="tab" data-lab-tab="expsys">সূচক জোট</button>
+  <button role="tab" data-lab-tab="graph">লেখচিত্র</button>
+</div>
+
+<section class="panel" id="p-disc">
+<p class="lbl">a, b, c বদলে দেখো নিশ্চায়ক কীভাবে মূলের ধরন ঠিক করে।</p>
+<div class="card"><label class="lbl">a = <b id="dAv"></b><input type="range" id="dA" min="-5" max="5" value="1"></label>
+<label class="lbl">b = <b id="dBv"></b><input type="range" id="dB" min="-10" max="10" value="-5"></label>
+<label class="lbl">c = <b id="dCv"></b><input type="range" id="dC" min="-10" max="10" value="6"></label></div>
+<div class="card"><div class="num" id="dEq"></div><div class="step" id="dD"></div></div>
+<p class="note" id="dOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-radical">
+<p class="lbl">বর্গ করার পর যে মানগুলো পাওয়া যায়, সেগুলো দেওয়া সমীকরণে বসিয়ে পরীক্ষা করো।</p>
+<div class="card"><div class="row" id="rPick"></div></div>
+<div class="card"><div class="num" id="rEq"></div><p class="lbl">বর্গ করে পাওয়া মান বেছে নাও:</p><div class="row" id="rCand"></div></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-index">
+<p class="lbl">সমীকরণ বেছে নিয়ে x বদলাও। কখন দুই পক্ষ সমান হয়?</p>
+<div class="card"><div class="row" id="iPick"></div></div>
+<div class="card"><div class="num" id="iEq"></div><label class="lbl">x = <b id="iXv"></b><input type="range" id="iX" min="-2" max="10" value="0"></label>
+<div class="step" id="iVal"></div></div>
+<p class="note" id="iOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-system">
+<p class="lbl">জোট: x² + y² = S এবং xy = P। S ও P বদলে সমাধান দেখো।</p>
+<div class="card"><label class="lbl">S = <b id="sSv"></b><input type="range" id="sS" min="1" max="100" value="25"></label>
+<label class="lbl">P = <b id="sPv"></b><input type="range" id="sP" min="-50" max="50" value="12"></label></div>
+<div class="card"><div class="step" id="sStep"></div></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-expsys">
+<p class="lbl">একটি জোট বেছে নাও এবং ধাপে ধাপে এগোও।</p>
+<div class="card"><div class="row" id="ePick"></div></div>
+<div class="card"><div class="num" id="eEq"></div><div id="eSteps"></div>
+<div class="row"><button class="btn" id="ePrev">আগের ধাপ</button><button class="btn" id="eNext">পরের ধাপ</button></div></div>
+<p class="note" id="eOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-graph">
+<p class="lbl">y = ax² + bx + c এর লেখ। x-অক্ষের ছেদবিন্দুই মূল।</p>
+<div class="card"><label class="lbl">a = <b id="gAv"></b><input type="range" id="gA" min="-2" max="2" value="1"></label>
+<label class="lbl">b = <b id="gBv"></b><input type="range" id="gB" min="-6" max="6" value="-2"></label>
+<label class="lbl">c = <b id="gCv"></b><input type="range" id="gC" min="-8" max="8" value="-3"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 360" role="img" aria-label="দ্বিঘাত রাশির লেখচিত্র"></svg></div>
+<div class="card scroll"><table id="gTab"></table></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const par = v => v < 0 ? '(' + v + ')' : String(v);
+function poly(a, b, c) {
+  let s = '';
+  [[a, 'x²'], [b, 'x'], [c, '']].forEach(([k, v]) => {
+    if (!k) return;
+    const n = Math.abs(k) === 1 && v ? '' : Math.abs(k);
+    s += (s ? (k < 0 ? ' − ' : ' + ') : (k < 0 ? '−' : '')) + n + v;
+  });
+  return s || '0';
+}
+
+/* ---------- Discriminant ---------- */
+function disc() {
+  const a = +E('dA').value, b = +E('dB').value, c = +E('dC').value;
+  E('dAv').textContent = a; E('dBv').textContent = b; E('dCv').textContent = c;
+  E('dEq').textContent = poly(a, b, c) + ' = 0';
+  if (!a) {
+    E('dD').textContent = 'a = 0, তাই x² পদ নেই।';
+    E('dOut').textContent = 'এটি দ্বিঘাত সমীকরণ নয়; দ্বিঘাত সূত্র খাটবে না।';
+    return;
+  }
+  const D = b * b - 4 * a * c, root = Math.sqrt(Math.abs(D));
+  E('dD').textContent = 'D = ' + par(b) + '² − 4 × ' + par(a) + ' × ' + par(c) + ' = ' + D;
+  if (D < 0) E('dOut').textContent = 'D < 0: কোনো বাস্তব মূল নেই।';
+  else if (D === 0) E('dOut').textContent = 'D = 0: মূল দুটি বাস্তব ও সমান। প্রতিটি x = −b/2a = ' + f(-b / (2 * a) + 0) + '।';
+  else {
+    const square = Number.isInteger(root);
+    const x1 = (-b + root) / (2 * a) + 0, x2 = (-b - root) / (2 * a) + 0;
+    E('dOut').textContent = square
+      ? 'D > 0 ও পূর্ণবর্গ: মূল বাস্তব, অসমান, মূলদ। x = ' + f(x1) + ', ' + f(x2) + ' (দুই দশমিক স্থান পর্যন্ত)।'
+      : 'D > 0 কিন্তু পূর্ণবর্গ নয়: মূল বাস্তব, অসমান, অমূলদ। x ≈ ' + f(x1) + ', ' + f(x2) + '।';
+  }
+}
+E('dA').oninput = E('dB').oninput = E('dC').oninput = disc;
+
+/* ---------- Radical equations ---------- */
+const rEqs = [
+  { name: 'ক', eq: '√(x + 7) = x + 1', c: [2, -3], l: x => Math.sqrt(x + 7), r: x => x + 1 },
+  { name: 'খ', eq: '√(2x + 3) = x', c: [3, -1], l: x => Math.sqrt(2 * x + 3), r: x => x },
+  { name: 'গ', eq: '√(2x + 9) − √(x − 4) = √(x + 1)', c: [8, -5], l: x => Math.sqrt(2 * x + 9) - Math.sqrt(x - 4), r: x => Math.sqrt(x + 1) },
+  { name: 'ঘ', eq: '√(2x + 8) − 2√(x + 5) + 2 = 0', c: [4, -4], l: x => Math.sqrt(2 * x + 8) - 2 * Math.sqrt(x + 5) + 2, r: () => 0 }
+];
+function radical(i) {
+  const q = rEqs[i];
+  E('rEq').textContent = q.eq;
+  E('rCand').textContent = '';
+  chips('rCand', q.c.map(x => 'x = ' + x), j => check(q, q.c[j]));
+  check(q, q.c[0]);
+}
+function check(q, x) {
+  const l = q.l(x), r = q.r(x);
+  E('rOut').textContent = Number.isNaN(l) || Number.isNaN(r)
+    ? 'x = ' + x + ' বসালে বর্গমূলের ভিতরে ঋণাত্মক সংখ্যা আসে। এটি অবান্তর মূল।'
+    : 'x = ' + x + ': বামপক্ষ = ' + f(l) + ', ডানপক্ষ = ' + f(r) + '। ' + (Math.abs(l - r) < 1e-9 ? 'দুই পক্ষ সমান, তাই এটি সঠিক মূল।' : 'দুই পক্ষ সমান নয়, তাই এটি অবান্তর মূল।');
+}
+chips('rPick', rEqs.map(q => 'সমীকরণ ' + q.name), radical);
+
+/* ---------- Indicial equations ---------- */
+const iEqs = [
+  { name: 'ক', eq: '2^(x+7) = 4^(x+2)', l: x => 2 ** (x + 7), r: x => 4 ** (x + 2), sol: [3], hint: 'ভিত্তি 2 ধরলে x + 7 = 2x + 4।' },
+  { name: 'খ', eq: '3 × 27^x = 9^(x+4)', l: x => 3 * 27 ** x, r: x => 9 ** (x + 4), sol: [7], hint: 'ভিত্তি 3 ধরলে 3x + 1 = 2x + 8।' },
+  { name: 'গ', eq: '4^x + 4 = 5 × 2^x', l: x => 4 ** x + 4, r: x => 5 * 2 ** x, sol: [0, 2], hint: 'y = 2^x ধরলে y² − 5y + 4 = 0, তাই y = 1 বা 4।' },
+  { name: 'ঘ', eq: '3^(x+5) = 3^(x+3) + 8/3', l: x => 3 ** (x + 5), r: x => 3 ** (x + 3) + 8 / 3, sol: [-4], hint: '3^(x+4) = 1 পাওয়া যায়।' }
+];
+let iNow = 0;
+const big = v => v >= 1e6 ? v.toExponential(2) : v >= 0.01 ? String(Math.round(v * 10000) / 10000) : v.toExponential(2);
+function index() {
+  const q = iEqs[iNow], slider = E('iX');
+  const x = +slider.value, l = q.l(x), r = q.r(x), same = q.sol.includes(x);
+  E('iEq').textContent = q.eq;
+  E('iXv').textContent = x;
+  E('iVal').textContent = 'বামপক্ষ ≈ ' + big(l) + ' | ডানপক্ষ ≈ ' + big(r);
+  E('iOut').textContent = same ? 'দুই পক্ষ সমান: x = ' + x + ' একটি সমাধান। ' + q.hint + (q.sol.length > 1 ? ' আরও একটি সমাধান খুঁজে দেখো।' : '')
+    : (l > r ? 'বামপক্ষ বড়।' : 'ডানপক্ষ বড়।') + ' x বদলে দেখো।';
+}
+E('iX').oninput = index;
+chips('iPick', iEqs.map(q => 'সমীকরণ ' + q.name), i => { iNow = i; E('iX').min = i === 3 ? -6 : -2; E('iX').value = 1; index(); });
+
+/* ---------- Simultaneous quadratics ---------- */
+function system() {
+  const S = +E('sS').value, P = +E('sP').value, u = S + 2 * P, v = S - 2 * P;
+  E('sSv').textContent = S; E('sPv').textContent = P;
+  E('sStep').textContent = '(x + y)² = S + 2P = ' + u + '  |  (x − y)² = S − 2P = ' + v;
+  if (u < 0 || v < 0) { E('sOut').textContent = 'কোনো বাস্তব সমাধান নেই, কারণ বাস্তব সংখ্যার বর্গ ঋণাত্মক হয় না।'; return; }
+  const p = Math.sqrt(u), m = Math.sqrt(v), seen = new Set();
+  [p, -p].forEach(s => [m, -m].forEach(d => seen.add('(' + f((s + d) / 2 + 0) + ', ' + f((s - d) / 2 + 0) + ')')));
+  const exact = Number.isInteger(p) && Number.isInteger(m);
+  E('sOut').textContent = 'x + y = ±√' + u + ', x − y = ±√' + v + '। সমাধান ' + seen.size + 'টি: ' + [...seen].join(', ') + (exact ? '।' : ' (দশমিকে আসন্ন মান)।');
+}
+E('sS').oninput = E('sP').oninput = system;
+
+/* ---------- Indicial systems ---------- */
+const eSets = [
+  { name: 'ক', eq: 'a^(x+2) × a^(2y+1) = a^10, a^(2x) × a^(y+1) = a^9 (a > 0, a ≠ 1)', ans: '(x, y) = (3, 2)',
+    steps: ['গুণে সূচক যোগ হয়: x + 2y + 3 = 10', 'দ্বিতীয়টি থেকে: 2x + y + 1 = 9', 'অর্থাৎ x + 2y = 7 এবং 2x + y = 8', 'সমাধান করে x = 3, y = 2'] },
+  { name: 'খ', eq: '3^(3y−1) = 9^(x+y), 4^(x+3y) = 16^(2x+3)', ans: '(x, y) = (1, 3)',
+    steps: ['ভিত্তি 3: 3y − 1 = 2x + 2y, তাই 2x − y + 1 = 0', 'ভিত্তি 4: x + 3y = 4x + 6', 'সরল করে: x − y + 2 = 0', 'বিয়োগ করে x = 1, তারপর y = 3'] },
+  { name: 'গ', eq: '18y^x − y^(2x) = 81, 3^x = y²', ans: '(2, 3), (2, −3), (−2, 1/3), (−2, −1/3)',
+    steps: ['প্রথমটি: (y^x − 9)² = 0, তাই y^x = 9', 'দ্বিতীয়টি থেকে: 3^(x²) = y^(2x)', 'y^(2x) = 81 = 3^4, তাই x² = 4 এবং x = ±2', 'x = 2 হলে y = ±3; x = −2 হলে y = ±1/3'] }
+];
+let eNow = 0, eStep = 1;
+function expsys() {
+  const q = eSets[eNow];
+  E('eEq').textContent = q.eq;
+  E('eSteps').textContent = '';
+  q.steps.slice(0, eStep).forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'step'; d.textContent = 'ধাপ ' + (i + 1) + ': ' + t;
+    E('eSteps').appendChild(d);
+  });
+  E('ePrev').disabled = eStep === 1; E('eNext').disabled = eStep === q.steps.length;
+  E('eOut').textContent = eStep === q.steps.length ? 'নির্ণেয় সমাধান ' + q.ans + '। দেওয়া সমীকরণে বসিয়ে যাচাই করো।' : 'পরের ধাপটি আগে নিজে ভেবে নাও।';
+}
+E('ePrev').onclick = () => { eStep--; expsys(); };
+E('eNext').onclick = () => { eStep++; expsys(); };
+chips('ePick', eSets.map(q => 'জোট ' + q.name), i => { eNow = i; eStep = 1; expsys(); });
+
+/* ---------- Graph ---------- */
+function graph() {
+  const a = +E('gA').value, b = +E('gB').value, c = +E('gC').value;
+  const y = x => a * x * x + b * x + c;
+  E('gAv').textContent = a; E('gBv').textContent = b; E('gCv').textContent = c;
+  const X = x => 180 + x * 20, Y = v => 180 - v * 10;
+  let s = '<defs><clipPath id="gClip"><rect x="0" y="0" width="360" height="360"/></clipPath></defs>';
+  for (let i = -8; i <= 8; i += 2) s += '<path d="M' + X(i) + ',0V360M0,' + Y(i * 2) + 'H360" stroke="#d5e3e0" fill="none"/>' + (i ? '<text x="' + X(i) + '" y="194" text-anchor="middle">' + i + '</text><text x="174" y="' + (Y(i * 2) + 4) + '" text-anchor="end">' + i * 2 + '</text>' : '');
+  s += '<path d="M0,180H360M180,0V360" stroke="#24433e" stroke-width="1.5" fill="none"/><text x="350" y="172">X</text><text x="186" y="12">Y</text>';
+  const pts = [];
+  for (let x = -9; x <= 9.001; x += 0.1) pts.push(X(x).toFixed(1) + ',' + Y(y(x)).toFixed(1));
+  s += '<path d="M' + pts.join('L') + '" stroke="#0f766e" stroke-width="2.5" fill="none" clip-path="url(#gClip)"/>';
+  let roots = [], text;
+  if (!a) {
+    if (b) roots = [-c / b + 0];
+    text = 'a = 0, তাই লেখটি সরলরেখা; সমীকরণটি দ্বিঘাত নয়।' + (b ? ' রেখাটি x ≈ ' + f(roots[0]) + ' এ x-অক্ষ ছেদ করে।' : '');
+  } else {
+    const D = b * b - 4 * a * c, vx = -b / (2 * a) + 0;
+    if (D > 0) { roots = [(-b - Math.sqrt(D)) / (2 * a) + 0, (-b + Math.sqrt(D)) / (2 * a) + 0].sort((p, q) => p - q); text = 'লেখ x-অক্ষকে দুই বিন্দুতে ছেদ করে। মূল ' + (Number.isInteger(roots[0] * 4) && Number.isInteger(roots[1] * 4) ? '= ' : '≈ ') + f(roots[0]) + ' ও ' + f(roots[1]) + '।'; }
+    else if (D === 0) { roots = [vx]; text = 'লেখ x-অক্ষকে স্পর্শ করে। দুটি সমান মূল x = ' + f(vx) + '।'; }
+    else text = 'লেখ x-অক্ষকে ছোঁয় না, তাই বাস্তব মূল নেই।';
+    text += ' শীর্ষবিন্দু (' + f(vx) + ', ' + f(y(vx) + 0) + ')।';
+  }
+  roots.forEach(x => { if (Math.abs(x) <= 9) s += '<circle cx="' + X(x) + '" cy="180" r="5" fill="#d9772b"/>'; });
+  E('gSvg').innerHTML = s;
+  const xs = [-3, -2, -1, 0, 1, 2, 3];
+  E('gTab').innerHTML = '<tr><th>x</th>' + xs.map(x => '<td>' + x + '</td>').join('') + '</tr><tr><th>y</th>' + xs.map(x => '<td>' + (y(x) + 0) + '</td>').join('') + '</tr>';
+  E('gOut').textContent = text;
+}
+E('gA').oninput = E('gB').oninput = E('gC').oninput = graph;
+
+disc(); radical(0); index(); system(); expsys(); graph();
+fromHash();
+</script>
+</body></html>

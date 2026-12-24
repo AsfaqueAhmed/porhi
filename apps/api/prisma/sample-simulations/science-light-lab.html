@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আলো ও চোখ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>আলো ও চোখ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="mirror">দর্পণ</button>
+  <button role="tab" data-lab-tab="refraction">প্রতিসরণ</button>
+  <button role="tab" data-lab-tab="lens">লেন্স</button>
+  <button role="tab" data-lab-tab="eye">দেখা</button>
+  <button role="tab" data-lab-tab="defect">ত্রুটি</button>
+  <button role="tab" data-lab-tab="care">যত্ন</button>
+</div>
+
+<section class="panel" id="p-mirror">
+<p class="lbl">পাহাড়ি বাঁকে ওপাশ থেকে গাড়ি আসছে। দর্পণ বসিয়ে ও সরিয়ে দেখো।</p>
+<div class="card"><div class="row" id="mPick"></div><label class="lbl">ওপাশের গাড়িকে বাঁকের দিকে আনো<input type="range" id="mPos" min="0" max="100" value="20"></label></div>
+<div class="card"><svg id="mSvg" viewBox="0 0 360 260" role="img" aria-label="পাহাড়ি রাস্তার বাঁক ও দর্পণ"></svg></div>
+<p class="note" id="mOut" role="status"></p>
+<div class="card"><p class="lbl">চালক কোন কাজ করবেন?</p><div class="row" id="cPick2"></div><p class="note" id="carOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-refraction">
+<p class="lbl">বাতাস থেকে আলো নিচের মাধ্যমে ঢুকছে। আপতন কোণ বদলাও।</p>
+<div class="card"><div class="row" id="rPick"></div><label class="lbl">আপতন কোণ θ = <b id="rAv"></b><input type="range" id="rA" min="0" max="80" step="5" value="45"></label></div>
+<div class="card"><svg id="rSvg" viewBox="0 0 360 300" role="img" aria-label="আলোর প্রতিসরণ"></svg></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-lens">
+<p class="lbl">লেন্সের ধরন ও ফোকাস দূরত্ব বদলাও।</p>
+<div class="card"><div class="row" id="lPick"></div><label class="lbl">ফোকাস দূরত্ব = <b id="lFv"></b> সেমি<input type="range" id="lF" min="20" max="200" step="5" value="50"></label></div>
+<div class="card"><svg id="lSvg" viewBox="0 0 360 240" role="img" aria-label="লেন্সে রশ্মির পথ"></svg></div>
+<p class="note" id="lOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-eye">
+<p class="lbl">স্বাভাবিক চোখ। কে দেখছে, আলো কেমন আর বস্তু কত দূরে তা বদলাও।</p>
+<div class="card"><div class="row" id="eWho"></div><div class="row" style="margin-top:8px" id="eLight"></div><label class="lbl">বস্তুর দূরত্ব = <b id="eDv"></b> সেমি<input type="range" id="eD" min="2" max="60" value="30"></label></div>
+<p class="note" id="eOut" role="status"></p>
+<div class="card" id="eSteps"></div>
+<button class="btn" id="eNext">পরের ধাপ</button>
+</section>
+
+<section class="panel" id="p-defect">
+<p class="lbl">চোখ ও চশমার লেন্স বেছে নিয়ে রশ্মি কোথায় মেলে দেখো।</p>
+<div class="card"><div class="row" id="dEye"></div><div class="row" style="margin-top:8px" id="dLens"></div></div>
+<div class="card"><svg id="dSvg" viewBox="0 0 390 220" role="img" aria-label="চোখে রশ্মির মিলনবিন্দু"></svg></div>
+<p class="note" id="dOut" role="status"></p>
+<div class="card"><label class="lbl">হ্রস্বদৃষ্টির দূর বিন্দু = <b id="dFv"></b> সেমি<input type="range" id="dF" min="25" max="500" step="5" value="200"></label><p class="note" id="dPow" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-care">
+<p class="lbl">অভ্যাসটি চোখের জন্য ভালো না ক্ষতিকর?</p>
+<div class="card"><p class="num" id="qText"></p><div class="row"><button class="btn" id="qGood">ভালো</button><button class="btn" id="qBad">ক্ষতিকর</button><button class="btn" id="qNext">পরেরটি</button></div><p class="note" id="qOut" role="status"></p></div>
+<div class="card"><label class="lbl">স্ক্রিনে টানা কাজ = <b id="sv"></b> মিনিট<input type="range" id="sm" min="0" max="240" step="5" value="60"></label><p class="note" id="sOut" role="status"></p></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const rad = a => a * Math.PI / 180;
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const line = (p, q, color = '#24433e', w = 1.8, dash = '') => '<path d="M' + p + 'L' + q + '" stroke="' + color + '" stroke-width="' + w + '" fill="none"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+const text = (x, y, t, a = 'middle') => '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '">' + t + '</text>';
+
+/* ---------- Mirror ---------- */
+let mirrorOn = 1;
+// The road runs up from the bottom (our car) and turns right behind the hill.
+function mirror() {
+  const t = +E('mPos').value, x = 340 - t * 1.6;
+  let s = '<path d="M60 260L60 40L360 40L360 100L120 100L120 260Z" fill="#cfd8d6"/>' +
+    '<path d="M122 102L360 102L360 260L122 260Z" fill="#b7c9a8"/>' + text(240, 185, 'পাহাড়') +
+    '<rect x="72" y="200" width="36" height="46" rx="6" fill="#0f766e"/>' + text(90, 190, 'তুমি') +
+    '<rect x="' + (x - 22) + '" y="54" width="44" height="32" rx="6" fill="#d9772b"/>' + text(x, 30, 'ওপাশের গাড়ি');
+  if (mirrorOn) s += line([45, 63], [75, 33], '#1d4ed8', 7) + text(32, 22, 'দর্পণ') + line([x, 70], [60, 48], '#eab308', 2) + line([60, 48], [90, 200], '#eab308', 2);
+  else s += line([x, 70], [x + (90 - x) * 32 / 130, 102], '#dc2626', 2, '5 4') + text(150, 125, 'আড়াল', 'start');
+  E('mSvg').innerHTML = s;
+  E('mOut').textContent = mirrorOn
+    ? 'গাড়ির আলো দর্পণে প্রতিফলিত হয়ে তোমার চোখে আসছে। গোলীয় দর্পণে গাড়িটি ছোট দেখায়, কিন্তু অনেক বেশি এলাকা দেখা যায়। গতি কমিয়ে সাবধানে এগোও।'
+    : 'আলো সরলরেখায় চলে, আর মাঝে পাহাড়। তাই ওপাশের গাড়ি দেখা যাচ্ছে না। বাঁকটি বিপজ্জনক।';
+}
+E('mPos').oninput = mirror;
+chips('mPick', ['দর্পণ আছে', 'দর্পণ নেই'], i => { mirrorOn = !i; mirror(); });
+const CARS = [
+  'চালানো শুরুর আগে: সিটে বসে তিনটি আয়না ঠিক অবস্থানে ঘুরিয়ে পরিষ্কার করে নাও।',
+  'গাড়ি পিছানো: প্রথমে তিনটি আয়নায় চোখ বুলাও, গাড়ি না থামা পর্যন্ত নজর রাখো।',
+  'লেন বদল: বদলানোর আগে তিনটি আয়না দেখে পিছনের গাড়ির অবস্থান বুঝে নাও।'
+];
+chips('cPick2', ['যাত্রা শুরু', 'পিছানো', 'লেন বদল'], i => E('carOut').textContent = CARS[i]);
+E('carOut').textContent = CARS[0];
+
+/* ---------- Refraction ---------- */
+let medium = 0;
+const MEDIA = [['পানি', 1.33, 'পানির'], ['কাচ', 1.5, 'কাচের']];
+function refraction() {
+  const a = +E('rA').value, [name, n, of] = MEDIA[medium], s1 = Math.sin(rad(a)), s2 = s1 / n, b = Math.asin(s2) * 180 / Math.PI, O = [180, 150], L = 130;
+  E('rAv').textContent = bn(a) + '°';
+  E('rSvg').innerHTML = '<rect x="0" y="150" width="360" height="150" fill="#dbeafe"/>' + line([0, 150], [360, 150]) + line([180, 10], [180, 290], '#64748b', 1.2, '5 4') +
+    line([180 - L * s1, 150 - L * Math.cos(rad(a))], O, '#d9772b', 3) +
+    (a ? line(O, [180 + L * s1, 150 + L * Math.cos(rad(a))], '#94a3b8', 1.2, '4 4') : '') +
+    line(O, [180 + L * s2, 150 + L * Math.cos(rad(b))], '#0f766e', 3) +
+    text(196, 16, 'N') + text(196, 292, 'N′') + text(166, 168, 'O') + text(352, 140, 'বাতাস', 'end') + text(352, 170, name, 'end');
+  E('rOut').textContent = a === 0
+    ? 'রশ্মি অভিলম্ব বরাবর পড়েছে, তাই দিক না বদলে সোজা চলে যাচ্ছে। θ = θ′ = ০°।'
+    : of + ' প্রতিসরণাঙ্ক n = ' + bn(n) + '। sin θ = ' + bn(s1.toFixed(3)) + ', sin θ′ = sin θ ÷ n = ' + bn(s2.toFixed(3)) + '। প্রতিসরণ কোণ θ′ ≈ ' + bn(b.toFixed(1)) + '°। রশ্মি অভিলম্বের দিকে সরে এসেছে।';
+}
+E('rA').oninput = refraction;
+chips('rPick', ['পানি (n = ১.৩৩)', 'কাচ (n = ১.৫ ধরে)'], i => { medium = i; refraction(); });
+
+/* ---------- Lens ---------- */
+let concave = 0;
+function lens() {
+  const cm = +E('lF').value, p = 100 / cm, f = 30 + (cm - 20) * 100 / 180;
+  E('lFv').textContent = bn(cm);
+  let s = line([0, 120], [360, 120], '#94a3b8', 1, '6 4') + '<path d="' + (concave ? 'M163 30H197Q180 120 197 210H163Q180 120 163 30Z' : 'M180 30Q212 120 180 210Q148 120 180 30Z') + '" fill="#dbeafe" stroke="#24433e"/>';
+  [-60, -30, 0, 30, 60].forEach(h => {
+    const y = 120 + h, k = h / f, end = concave ? y + k * 170 : y - k * 170;
+    s += line([10, y], [180, y], '#d9772b') + line([180, y], [350, end], '#d9772b');
+    if (concave && h) s += line([180, y], [180 - f, 120], '#64748b', 1, '4 4');
+  });
+  const x = concave ? 180 - f : 180 + f;
+  s += '<circle cx="' + x + '" cy="120" r="4" fill="#0f766e"/>' + text(x, 138, 'F');
+  E('lSvg').innerHTML = s;
+  const exact = Math.abs(p * 100 - Math.round(p * 100)) < 1e-9;
+  E('lOut').textContent = (concave ? 'অবতল (অপসারী) লেন্স: রশ্মি ছড়িয়ে যায় এবং F থেকে আসছে বলে মনে হয়। ' : 'উত্তল (অভিসারী) লেন্স: রশ্মি F বিন্দুতে মেলে। ') +
+    'f = ' + bn(cm / 100) + ' মিটার। ক্ষমতা P ' + (exact ? '= ' : '≈ ') + (concave ? '−' : '+') + bn(f2(p)) + ' D। ফোকাস দূরত্ব যত ছোট, ক্ষমতার মান তত বড়। (ছবি মাপমতো আঁকা নয়।)';
+}
+const f2 = v => String(Math.round(v * 100) / 100);
+E('lF').oninput = lens;
+chips('lPick', ['উত্তল', 'অবতল'], i => { concave = i; lens(); });
+
+/* ---------- Seeing ---------- */
+let who = 0, dim = 0, step = 0;
+const STEPS = ['বস্তু থেকে আলো চোখে ঢোকে।', 'চোখের অভিসারী লেন্স আলো প্রতিসরিত করে।', 'রেটিনায় উল্টো প্রতিবিম্ব তৈরি হয়।', 'রড ও কোণ কোষ আলোকে বিদ্যুৎ সংকেতে বদলায়।', 'অপটিক নার্ভ সংকেত মস্তিষ্কে পাঠায়।', 'মস্তিষ্ক সোজা করে নেয়, আমরা বস্তুটি দেখি।'];
+function eye() {
+  const d = +E('eD').value, near = who ? 5 : 25;
+  E('eDv').textContent = bn(d);
+  E('eOut').textContent = (d < near
+    ? 'ঝাপসা: বস্তুটি নিকট বিন্দুর (' + bn(near) + ' সেমি) চেয়ে কাছে।'
+    : 'স্পষ্ট: বস্তুটি নিকট বিন্দু (' + bn(near) + ' সেমি) ও অসীমের মধ্যে।') + ' ' +
+    (dim ? 'অল্প আলো: রড কোষ কাজ করছে, রং বোঝা যায় না।' : 'উজ্জ্বল আলো: কোণ কোষ রঙের অনুভূতি দিচ্ছে।');
+}
+function steps() {
+  E('eSteps').innerHTML = STEPS.slice(0, step + 1).map((t, i) => '<p class="step">' + bn(i + 1) + '. ' + t + '</p>').join('');
+  E('eNext').textContent = step === STEPS.length - 1 ? 'আবার শুরু' : 'পরের ধাপ';
+}
+E('eD').oninput = eye;
+E('eNext').onclick = () => { step = (step + 1) % STEPS.length; steps(); };
+chips('eWho', ['বয়স্ক', 'শিশু'], i => { who = i; eye(); });
+chips('eLight', ['উজ্জ্বল আলো', 'অল্প আলো'], i => { dim = i; eye(); });
+
+/* ---------- Defects ---------- */
+let kind = 0, glass = 0;
+function defect() {
+  // Where the rays meet, as an x position; the retina is at 310.
+  const base = [310, 280, 340][kind];
+  const shift = [0, 30, -30][glass];
+  const F = base + shift, far = kind !== 2, src = far ? 10 : 30;
+  let s = '<circle cx="245" cy="110" r="65" fill="#fff" stroke="#24433e" stroke-width="2"/>' + line([310, 80], [310, 140], '#0f766e', 5) +
+    '<ellipse cx="197" cy="110" rx="9" ry="34" fill="#fca5a5"/>' + text(312, 195, 'রেটিনা');
+  if (glass) s += '<path d="' + (glass === 1 ? 'M140 65H164Q152 110 164 155H140Q152 110 140 65Z' : 'M152 65Q176 110 152 155Q128 110 152 65Z') + '" fill="#bfdbfe" stroke="#24433e"/>' + text(152, 180, 'চশমা');
+  // A concave lens spreads the rays before they enter the eye, a convex lens draws them in.
+  [-24, 24].forEach(h => {
+    const H = h * [1, 1.2, 0.8][glass], start = far ? [src, 110 + h] : [src, 110];
+    const front = [152, far ? 110 + h : 110 + h * (152 - src) / (197 - src)], at = [197, 110 + H], k = (380 - 197) / (F - 197);
+    s += line(start, front, '#d9772b') + line(front, at, '#d9772b') + line(at, [380, 110 + H - H * k], '#d9772b');
+  });
+  s += '<circle cx="' + F + '" cy="110" r="4" fill="#dc2626"/>' + text(F, 100, 'F') + text(60, 40, far ? 'দূরের বস্তু' : 'কাছের বস্তু');
+  E('dSvg').innerHTML = s;
+  const where = F === 310 ? 'রশ্মি ঠিক রেটিনায় মিলছে: স্পষ্ট দেখা যায়।' : F < 310 ? 'রশ্মি রেটিনার সামনে মিলছে: ঝাপসা।' : 'রশ্মি রেটিনার পিছনে মিলতে চাইছে: ঝাপসা।';
+  const why = [
+    ['স্বাভাবিক চোখে চশমা লাগে না।'],
+    ['হ্রস্বদৃষ্টি: অভিসারী ক্রিয়া বেশি বা অক্ষিগোলক লম্বা।', 'অবতল লেন্স রশ্মি ছড়িয়ে মিলনবিন্দু রেটিনায় আনে। এটিই প্রতিকার।', 'উত্তল লেন্স সমস্যা আরও বাড়ায়।'],
+    ['দীর্ঘদৃষ্টি: অভিসারী ক্রিয়া কম বা অক্ষিগোলক ছোট।', 'অবতল লেন্স সমস্যা আরও বাড়ায়।', 'উত্তল লেন্স বাড়তি অভিসারী করে মিলনবিন্দু রেটিনায় আনে। এটিই প্রতিকার।']
+  ][kind][glass];
+  E('dOut').textContent = where + ' ' + why;
+  // A healthy eye is not given glasses here.
+  E('dLens').style.display = kind ? '' : 'none';
+}
+chips('dLens', ['চশমা নেই', 'অবতল লেন্স', 'উত্তল লেন্স'], i => { glass = i; defect(); });
+chips('dEye', ['স্বাভাবিক', 'হ্রস্বদৃষ্টি', 'দীর্ঘদৃষ্টি'], i => {
+  kind = i; glass = 0;
+  [...E('dLens').children].forEach((c, j) => c.setAttribute('aria-pressed', j === 0));
+  defect();
+});
+function power() {
+  const d = +E('dF').value, p = 100 / d, exact = Math.abs(p * 100 - Math.round(p * 100)) < 1e-9;
+  E('dFv').textContent = bn(d);
+  E('dPow').textContent = 'অবতল লেন্সের ফোকাস দূরত্ব = ' + bn(d / 100) + ' মিটার। চশমার ক্ষমতা ' + (exact ? '= ' : '≈ ') + '−' + bn(f2(p)) + ' D।';
+}
+E('dF').oninput = power;
+
+/* ---------- Care ---------- */
+const HABITS = [
+  ['আবছা আলোতে বই পড়া', 0, 'বই খুব কাছে আনতে হয়, চোখে চাপ পড়ে।'],
+  ['২০ মিনিট পরপর দূরে তাকানো', 1, 'কাছে ফোকাস ধরে রাখার চাপ কমে।'],
+  ['রাত জেগে মোবাইল দেখা', 0, 'ঘুম কম হয় আর চোখ বিশ্রাম পায় না।'],
+  ['গাঢ় সবুজ শাকসবজি খাওয়া', 1, 'দরকারি পুষ্টি পাওয়া যায়।'],
+  ['ধূমপান করা', 0, 'ধূমপান চোখের ক্ষতি করে।'],
+  ['কেমিক্যাল নিয়ে কাজে সেফটি গ্লাস পরা', 1, 'ছিটকে আসা পদার্থ থেকে চোখ বাঁচে।']
+];
+let q = 0;
+function quiz() { E('qText').textContent = HABITS[q][0]; E('qOut').textContent = 'তোমার উত্তর বেছে নাও।'; }
+const answer = v => E('qOut').textContent = (v === HABITS[q][1] ? 'ঠিক বলেছ। ' : 'আবার ভাবো। এটি ' + (HABITS[q][1] ? 'ভালো' : 'ক্ষতিকর') + ' অভ্যাস। ') + HABITS[q][2];
+E('qGood').onclick = () => answer(1);
+E('qBad').onclick = () => answer(0);
+E('qNext').onclick = () => { q = (q + 1) % HABITS.length; quiz(); };
+function screen20() {
+  const m = +E('sm').value, n = Math.floor(m / 20);
+  E('sv').textContent = bn(m);
+  E('sOut').textContent = n ? 'এ সময়ে ' + bn(n) + ' বার, প্রতিবার ২০ সেকেন্ড করে মোট ' + bn(n * 20) + ' সেকেন্ড দূরে তাকাবে।' : '২০ মিনিট পূর্ণ হয়নি, এখনও বিরতির সময় আসেনি।';
+}
+E('sm').oninput = screen20;
+
+mirror(); refraction(); lens(); eye(); steps(); defect(); power(); quiz(); screen20();
+fromHash();
+</script>
+</body></html>

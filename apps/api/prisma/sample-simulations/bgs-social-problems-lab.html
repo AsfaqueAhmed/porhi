@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সামাজিক সমস্যা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px;flex:1 1 auto;white-space:normal;max-width:100%}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সামাজিক সমস্যা ও প্রতিকার ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="anarchy">নৈরাজ্য</button>
+  <button role="tab" data-lab-tab="violence">সহিংসতা</button>
+  <button role="tab" data-lab-tab="law">আইন</button>
+  <button role="tab" data-lab-tab="child">শিশুর অধিকার</button>
+  <button role="tab" data-lab-tab="road">সড়ক</button>
+  <button role="tab" data-lab-tab="corruption">দুর্নীতি</button>
+</div>
+<section class="panel" id="p-anarchy">
+<div class="card"><p class="lbl">নৈরাজ্য কীভাবে তৈরি হয়? ধাপ সরিয়ে দেখো।</p><input type="range" id="step" min="1" max="5" value="1" aria-label="ধাপ"><p class="num" id="stepT"></p><p class="note" id="stepD" role="status"></p></div>
+<p class="lbl">এবার প্রতিটি আচরণ সঠিক দলে রাখো।</p>
+<div class="card"><p class="lbl" id="anarchyPos"></p><p class="num" id="anarchyQ"></p><div class="row" id="anarchyBtns"></div></div>
+<p class="note" id="anarchyOut" role="status"></p>
+<div class="row"><button class="btn" id="anarchyPrev">আগেরটি</button><button class="btn" id="anarchyNext">পরেরটি</button></div>
+</section>
+<section class="panel" id="p-violence">
+<p class="lbl">ঘটনাটি কোন ধরনের? মনে রাখো, দায় অপরাধীর, ভুক্তভোগীর নয়। সাহায্য: আইন ও সালিশ কেন্দ্র, পুলিশের ভিকটিম সাপোর্ট সেন্টার।</p>
+<div class="card"><p class="lbl" id="violencePos"></p><p class="num" id="violenceQ"></p><div class="row" id="violenceBtns"></div></div>
+<p class="note" id="violenceOut" role="status"></p>
+<div class="row"><button class="btn" id="violencePrev">আগেরটি</button><button class="btn" id="violenceNext">পরেরটি</button></div>
+</section>
+<section class="panel" id="p-law">
+<p class="lbl">ঘটনার সঙ্গে সঠিক আইন মেলাও।</p>
+<div class="card"><p class="lbl" id="lawPos"></p><p class="num" id="lawQ"></p><div class="row" id="lawBtns"></div></div>
+<p class="note" id="lawOut" role="status"></p>
+<div class="row"><button class="btn" id="lawPrev">আগেরটি</button><button class="btn" id="lawNext">পরেরটি</button></div>
+</section>
+<section class="panel" id="p-child">
+<p class="lbl">বয়স ও কাজের ধরন বদলে দেখো, পাঠ্যবইয়ে বর্ণিত শ্রম আইন কী বলে।</p>
+<div class="card"><label class="lbl">বয়স: <b id="ageV"></b> বছর<input type="range" id="age" min="8" max="20" value="13"></label>
+<label class="lbl">দৈনিক কাজ: <b id="hrV"></b> ঘণ্টা<input type="range" id="hr" min="1" max="10" value="5"></label>
+<p><label><input type="checkbox" id="night"> সন্ধ্যা ৭টা থেকে ভোর ৭টার মধ্যে কাজ আছে</label></p>
+<p><label><input type="checkbox" id="risk"> কাজটি ঝুঁকিপূর্ণ বা বিপজ্জনক</label></p>
+<p><label><input type="checkbox" id="cert"> ডাক্তারের ফিটনেস সনদ আছে</label></p></div>
+<p class="note" id="childOut" role="status"></p>
+</section>
+<section class="panel" id="p-road">
+<p class="lbl">দুর্ঘটনার ঝুঁকিটি মূলত কোন দিকের?</p>
+<div class="card"><p class="lbl" id="roadPos"></p><p class="num" id="roadQ"></p><div class="row" id="roadBtns"></div></div>
+<p class="note" id="roadOut" role="status"></p>
+<div class="row"><button class="btn" id="roadPrev">আগেরটি</button><button class="btn" id="roadNext">পরেরটি</button></div>
+</section>
+<section class="panel" id="p-corruption">
+<p class="lbl">কারণ, প্রভাব নাকি প্রতিরোধ?</p>
+<div class="card"><p class="lbl" id="corruptionPos"></p><p class="num" id="corruptionQ"></p><div class="row" id="corruptionBtns"></div></div>
+<p class="note" id="corruptionOut" role="status"></p>
+<div class="row"><button class="btn" id="corruptionPrev">আগেরটি</button><button class="btn" id="corruptionNext">পরেরটি</button></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+
+const S = {
+anarchy: { cats: ['মূল্যবোধ', 'বিশৃঙ্খলার লক্ষণ', 'প্রতিরোধের পদক্ষেপ'], items: [
+['অতিথিকে সম্মান করা', 0, 'এটি কাঙ্ক্ষিত আচরণ, সমাজের মূল্যবোধ।'],
+['চাঁদাবাজি', 1, 'নিয়ন্ত্রণ দুর্বল হলে এমন অপরাধ বাড়ে।'],
+['আইনের শাসন প্রতিষ্ঠা', 2, 'অপরাধীর শাস্তি নিশ্চিত হলে বিশৃঙ্খলা কমে।'],
+['ছোটদের স্নেহ করা', 0, 'স্নেহ ও মায়া-মমতা মূল্যবোধ।'],
+['স্বজনপ্রীতি', 1, 'এতে যোগ্যরা বঞ্চিত হয়।'],
+['নৈতিক শিক্ষার প্রসার', 2, 'মূল্যবোধ ভেতর থেকে গড়ে ওঠে।']] },
+violence: { cats: ['পারিবারিক সহিংসতা', 'যৌন হয়রানি', 'মনগড়া ফতোয়া', 'পাচার'], items: [
+['যৌতুকের জন্য বাড়িতে বউকে খোঁটা ও মারধর', 0, 'পরিবারের ভেতরের নির্যাতন। আইনি সহায়তা পাওয়া যায়।'],
+['স্কুলের পথে কিশোরীকে নিয়মিত উত্ত্যক্ত করা', 1, 'এটি ঠাট্টা নয়। বিশ্বস্ত বড়দের ও পুলিশকে জানাও।'],
+['গ্রামের প্রভাবশালীদের আইনবিরোধী বিচারে নারীকে শাস্তি', 2, 'বিচারের অধিকার আদালতের।'],
+['চাকরির লোভ দেখিয়ে সীমান্ত পার করে বিক্রি', 3, 'প্রস্তাব যাচাই করো, সন্দেহ হলে দ্রুত জানাও।'],
+['পরিবারে কন্যাকে সম্পত্তি ও শিক্ষার অধিকার থেকে বঞ্চনা', 0, 'বঞ্চনাও পারিবারিক সহিংসতা।']] },
+law: { cats: ['নারী ও শিশু নির্যাতন দমন আইন', 'অ্যাসিড অপরাধ দমন আইন', 'অ্যাসিড নিয়ন্ত্রণ আইন', 'মানবপাচার দমন আইন'], items: [
+['অ্যাসিড ছুড়ে কারও মুখমণ্ডল বিকৃত করা', 1, '২০০২ সালের আইন; শাস্তি মৃত্যুদণ্ড বা যাবজ্জীবন, সঙ্গে অর্থদণ্ড।'],
+['অ্যাসিডের মজুদ ও বহন নিয়ন্ত্রণ', 2, 'সরবরাহ নিয়ন্ত্রণ করলে অপরাধের সুযোগ কমে। আইনটি ২০১০ সালে সংশোধিত।'],
+['যৌতুকের জন্য মৃত্যু ঘটানো', 0, '২০০০ সালের আইন, ২০০৩ এ সংশোধিত।'],
+['বিক্রির উদ্দেশ্যে মানুষ পাচার', 3, '২০১২ সালের আইন। পাঠ্যবই অনুযায়ী সর্বোচ্চ শাস্তি মৃত্যুদণ্ডসহ ৫ লক্ষ টাকা।'],
+['মুক্তিপণের জন্য শিশু অপহরণ', 0, 'পাঠ্যবই অনুযায়ী এটিও ২০০০ সালের আইনের আওতায়।']] },
+road: { cats: ['চালক', 'মালিক', 'সড়ক', 'পথচারী'], items: [
+['প্রতিযোগিতা করে গাড়ি চালানো', 0, 'প্রতিকার: প্রশিক্ষণ ও আইন প্রয়োগ।'],
+['বেশি লাভের আশায় ত্রুটিপূর্ণ গাড়ি রাস্তায় নামাতে দেওয়া', 1, 'প্রতিকার: ফিটনেস ছাড়া চলাচল বন্ধ।'],
+['রাস্তার নকশায় ত্রুটি', 2, 'প্রতিকার: সংস্কার ও পুনর্নির্মাণ।'],
+['ওভারব্রিজ থাকতেও নিচ দিয়ে পার হওয়া', 3, 'প্রতিকার: সচেতনতা ও নির্ধারিত পথ ব্যবহার।'],
+['নেশাগ্রস্ত অবস্থায় গাড়ি চালানো', 0, 'প্রতিকার: রক্ত পরীক্ষা ও লাইসেন্স প্রত্যাহার।'],
+['মহাসড়কে ধান শুকানো', 2, 'সড়কের ঝুঁকিপূর্ণ অবস্থা। যারা শুকান তাদের সচেতন করতে হবে।']] },
+corruption: { cats: ['কারণ', 'প্রভাব', 'প্রতিরোধ'], items: [
+['লোভ ও রাতারাতি ধনী হওয়ার আশা', 0, 'এই মনোভাব মানুষকে অবৈধ পথে টানে।'],
+['যোগ্য প্রার্থী চাকরি না পাওয়া', 1, 'ঘুষ ও স্বজনপ্রীতির ফল।'],
+['আয় ও সম্পদের হিসাব নেওয়া', 2, 'অমিল থাকলে অনিয়ম ধরা পড়ে।'],
+['দুর্নীতি করেও শাস্তি না পাওয়া', 0, 'এতে অন্যরা উৎসাহিত হয়।'],
+['আইনের প্রতি মানুষের শ্রদ্ধা কমা', 1, 'দুর্নীতিপ্রবণ সমাজের ফল।'],
+['গণমাধ্যমে তথ্য প্রচার', 2, 'সচেতনতা গড়ে ওঠে।']] }
+};
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+Object.keys(S).forEach(k => {
+  const { cats, items } = S[k]; let i = 0; const picked = [];
+  const draw = () => {
+    const [text, ans, why] = items[i], p = picked[i];
+    E(k + 'Pos').textContent = 'প্রশ্ন ' + bn(i + 1) + '/' + bn(items.length) + ' · সঠিক হয়েছে ' + bn(picked.filter((v, j) => v === items[j][1]).length) + 'টি';
+    E(k + 'Q').textContent = text;
+    [...E(k + 'Btns').children].forEach((b, j) => b.setAttribute('aria-pressed', p === j));
+    E(k + 'Out').textContent = p === undefined ? 'কোন দলে পড়ে? একটি বোতাম চাপো।' : (p === ans ? 'ঠিক! ' : 'আবার ভাবো। ') + (p === ans ? why : 'অন্য একটি দল বেছে দেখো।');
+  };
+  cats.forEach((c, j) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = c; b.onclick = () => { picked[i] = j; draw(); }; E(k + 'Btns').appendChild(b); });
+  E(k + 'Prev').onclick = () => { i = (i + items.length - 1) % items.length; draw(); };
+  E(k + 'Next').onclick = () => { i = (i + 1) % items.length; draw(); };
+  draw();
+});
+const chain = [
+['রীতিনীতির নিয়ন্ত্রণ দুর্বল', 'ব্যক্তির ওপর সামাজিক রীতিনীতির প্রভাব কমে যায়।'],
+['নৈতিক অবনতি', 'আচরণ নিয়ন্ত্রণে না থাকায় মানুষের নৈতিকতা নামতে থাকে।'],
+['প্রতিষ্ঠানের ভাঙন', 'অবনতি ব্যাপক হলে সামাজিক প্রতিষ্ঠান কাজ করতে পারে না।'],
+['সামাজিক বিশৃঙ্খলা', 'অপরাধ, ঘুষ, ছিনতাই, সন্ত্রাসের মতো লক্ষণ বাড়ে।'],
+['সামাজিক নৈরাজ্য', 'বিশৃঙ্খলার চরম রূপ: শাসনযন্ত্র আর আচরণ নিয়ন্ত্রণ করতে পারে না।']];
+const showStep = () => { const n = +E('step').value; E('stepT').textContent = 'ধাপ ' + bn(n) + ': ' + chain[n - 1][0]; E('stepD').textContent = chain[n - 1][1]; };
+E('step').oninput = showStep;
+showStep();
+function child() {
+  const a = +E('age').value, h = +E('hr').value, night = E('night').checked, risk = E('risk').checked, cert = E('cert').checked;
+  E('ageV').textContent = bn(a); E('hrV').textContent = bn(h);
+  let out;
+  if (a < 14) out = 'নিয়োগ করা যাবে না। ১৪ বছরের কম বয়সী শিশু; তার স্কুলে থাকা দরকার। (পাঠ্যবইয়ে ১২ বছরে হালকা কাজের একটি বিধানের উল্লেখ আছে; আইন পরে সংশোধিত হয়েছে।)';
+  else if (a < 18) {
+    const bad = [];
+    if (!cert) bad.push('মালিকের খরচে ফিটনেস সনদ নেওয়া হয়নি');
+    if (h > 5) bad.push('দৈনিক ৫ ঘণ্টার বেশি কাজ');
+    if (night) bad.push('রাতের নিষিদ্ধ সময়ে কাজ');
+    if (risk) bad.push('ঝুঁকিপূর্ণ কাজ');
+    out = 'কিশোর শ্রমিক। ' + (bad.length ? 'আইন ভঙ্গ হচ্ছে: ' + bad.join('; ') + '।' : 'দেওয়া শর্তগুলো মানা হয়েছে।');
+  } else out = 'প্রাপ্তবয়স্ক; কিশোর শ্রমিকের বিশেষ শর্ত প্রযোজ্য নয়।';
+  if (a < 18) out += ' শিশু আইন, ২০১৩ অনুযায়ী সে এখনও শিশু।';
+  else out += ' শিশু আইনেও সে আর শিশু নয়।';
+  E('childOut').textContent = out;
+}
+['age', 'hr', 'night', 'risk', 'cert'].forEach(id => E(id).oninput = child);
+child();
+fromHash();
+addEventListener('hashchange', fromHash);
+</script>
+</body></html>

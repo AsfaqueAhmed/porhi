@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সম্ভাবনা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সম্ভাবনা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="events">ঘটনা চেনো</button>
+  <button role="tab" data-lab-tab="bag">যুক্তিভিত্তিক</button>
+  <button role="tab" data-lab-tab="freq">তথ্যভিত্তিক</button>
+  <button role="tab" data-lab-tab="tree">Probability Tree</button>
+  <button role="tab" data-lab-tab="branch">ধাপে ধাপে তোলা</button>
+</div>
+
+<section class="panel" id="p-events">
+<p class="lbl">একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ। দুটি ঘটনা বেছে নিয়ে তাদের সম্পর্ক দেখো।</p>
+<div class="card"><p class="lbl">ঘটনা A</p><div class="row" id="eA"></div><p class="lbl">ঘটনা B</p><div class="row" id="eB"></div></div>
+<div class="card"><div class="grid" id="eDie" style="grid-template-columns:repeat(6,1fr)"></div></div>
+<p class="note" id="eOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-bag">
+<p class="lbl">থলেতে একই রকম বল আছে। সংখ্যা বদলাও, তারপর দৈবভাবে একটি বল তোলার ঘটনা বেছে নাও।</p>
+<div class="card"><label class="lbl">লাল = <b id="bRv"></b><input type="range" id="bR" min="0" max="10" step="1" value="4"></label><label class="lbl">সাদা = <b id="bWv"></b><input type="range" id="bW" min="0" max="10" step="1" value="5"></label><label class="lbl">কালো = <b id="bKv"></b><input type="range" id="bK" min="0" max="10" step="1" value="3"></label><div class="row" id="bPick"></div></div>
+<div class="card"><div class="row" id="bBalls"></div></div>
+<p class="note" id="bOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-freq">
+<p class="lbl">মুদ্রা নিক্ষেপ করে দেখো আপেক্ষিক গণসংখ্যা কীভাবে বদলায়।</p>
+<div class="card"><div class="row" id="fPick"></div><div class="row"><button class="btn" id="f1">১ বার</button><button class="btn" id="f10">১০ বার</button><button class="btn" id="f100">১০০ বার</button><button class="btn" id="f1000">১০০০ বার</button><button class="btn" id="f0">নতুন করে</button></div></div>
+<div class="card"><svg id="fSvg" viewBox="0 0 360 220" role="img" aria-label="হেডের আপেক্ষিক গণসংখ্যার লেখ"></svg></div>
+<p class="note" id="fOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-tree">
+<p class="lbl">নিরপেক্ষ মুদ্রা ও ছক্কা। পরীক্ষা ও ঘটনা বেছে নাও; রঙিন পাতাগুলো অনুকূল ফল।</p>
+<div class="card"><div class="row" id="tExp"></div><p class="lbl">ঘটনা</p><div class="row" id="tEv"></div></div>
+<div class="card"><div class="scroll"><table id="tTab"></table></div></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-branch">
+<p class="lbl">থলে থেকে দৈবভাবে পরপর দুটি বল। প্রতিস্থাপন করা বা না করা বেছে নাও।</p>
+<div class="card"><label class="lbl">লাল = <b id="mRv"></b><input type="range" id="mR" min="1" max="8" step="1" value="3"></label><label class="lbl">সাদা = <b id="mWv"></b><input type="range" id="mW" min="1" max="8" step="1" value="2"></label><div class="row" id="mPick"></div><p class="lbl">ঘটনা</p><div class="row" id="mEv"></div></div>
+<div class="card"><div class="scroll"><table id="mTab"></table></div></div>
+<p class="note" id="mOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const fr = (a, b) => { if (!a) return '0'; const g = gcd(a, b); return b / g === 1 ? String(a / g) : (a / g) + '/' + (b / g); };
+const eq = (a, b) => a + '/' + b + (fr(a, b) === a + '/' + b ? '' : ' = ' + fr(a, b));
+const dec = v => String(Math.round(v * 1000) / 1000);
+
+/* ---------- Events ---------- */
+const EV = [['জোড়', n => n % 2 === 0], ['বিজোড়', n => n % 2 === 1], ['মৌলিক', n => [2, 3, 5].includes(n)], ['৩ এর গুণিতক', n => n % 3 === 0], ['৪ এর বড়', n => n > 4], ['১ ওঠা', n => n === 1], ['৭ ওঠা', () => false], ['৭ এর ছোট', n => n < 7]];
+let ea = 0, eb = 1;
+function events() {
+  const D = [1, 2, 3, 4, 5, 6], A = D.filter(EV[ea][1]), B = D.filter(EV[eb][1]), both = A.filter(n => B.includes(n));
+  E('eDie').innerHTML = D.map(n => '<div class="cell" style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:' + (both.includes(n) ? '#fde68a' : A.includes(n) ? '#99f6e4' : B.includes(n) ? '#ddd6fe' : '#fff') + '">' + n + '<small>' + (both.includes(n) ? 'A, B' : A.includes(n) ? 'A' : B.includes(n) ? 'B' : '–') + '</small></div>').join('');
+  const set = s => s.length ? '{' + s.join(', ') + '}' : '{ } (ফাঁকা)';
+  const kind = s => !s.length ? 'অসম্ভব ঘটনা' : s.length === 6 ? 'নিশ্চিত ঘটনা' : 'অনিশ্চিত ঘটনা';
+  E('eOut').innerHTML = 'A = ' + set(A) + ', P(A) = ' + fr(A.length, 6) + ' (' + kind(A) + ')<br>B = ' + set(B) + ', P(B) = ' + fr(B.length, 6) + ' (' + kind(B) + ')<br>' +
+    (both.length ? 'সাধারণ ফল ' + set(both) + ', তাই A ও B পরস্পর বিচ্ছিন্ন নয়।' : 'সাধারণ ফল নেই, তাই A ও B পরস্পর বিচ্ছিন্ন।') + '<br>' +
+    (A.length === B.length ? 'অনুকূল ফল সমান সংখ্যক, তাই সমসম্ভাব্য।' : 'অনুকূল ফলের সংখ্যা আলাদা, তাই সমসম্ভাব্য নয়।');
+}
+chips('eA', EV.map(e => e[0]), i => { ea = i; events(); });
+chips('eB', EV.map(e => e[0]), i => { eb = i; events(); });
+[...E('eB').children].forEach((c, i) => c.setAttribute('aria-pressed', i === 1));
+
+/* ---------- Bag ---------- */
+const BE = [['লাল', [1, 0, 0]], ['সাদা', [0, 1, 0]], ['কালো', [0, 0, 1]], ['লাল নয়', [0, 1, 1]], ['কালো নয়', [1, 1, 0]], ['লাল অথবা কালো', [1, 0, 1]]];
+let be = 0;
+function bag() {
+  const c = [+E('bR').value, +E('bW').value, +E('bK').value], n = c[0] + c[1] + c[2], use = BE[be][1];
+  ['bR', 'bW', 'bK'].forEach((id, i) => E(id + 'v').textContent = c[i] + 'টি');
+  const fill = ['#dc2626', '#ffffff', '#1f2937'];
+  E('bBalls').innerHTML = c.map((k, i) => Array(k).fill('<span style="width:22px;height:22px;border-radius:50%;border:1px solid #64748b;background:' + fill[i] + ';opacity:' + (use[i] ? 1 : .25) + '"></span>').join('')).join('') || '<span class="lbl">থলে খালি</span>';
+  const m = c.reduce((s, k, i) => s + k * use[i], 0);
+  E('bOut').textContent = !n ? 'থলে খালি, তাই কোনো বল তোলার পরীক্ষাই করা যায় না। অন্তত একটি বল রাখো।' :
+    'অনুকূল ফল ' + m + ', মোট ফল ' + n + '। P(' + BE[be][0] + ') = ' + eq(m, n) + (m === 0 ? '। এটি অসম্ভব ঘটনা।' : m === n ? '। এটি নিশ্চিত ঘটনা।' : '। না ঘটার সম্ভাবনা ' + fr(n - m, n) + '।');
+}
+['bR', 'bW', 'bK'].forEach(id => E(id).oninput = bag);
+chips('bPick', BE.map(e => e[0]), i => { be = i; bag(); });
+
+/* ---------- Relative frequency ---------- */
+let coinP = 0.5, tosses = 0, heads = 0, path = [];
+function freq() {
+  const x = i => 40 + 305 * (tosses < 2 ? 0 : i / tosses), y = v => 190 - 170 * v;
+  let g = '';
+  [0, 0.5, 1].forEach(v => g += '<path d="M40 ' + y(v) + 'H345" stroke="#d5e3e0" fill="none"/><text x="30" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>');
+  if (path.length) g += '<path d="M' + path.map(p => x(p[0] - 1).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('L') + '" stroke="#0f766e" stroke-width="2" fill="none"/><circle cx="' + x(tosses - 1) + '" cy="' + y(heads / tosses) + '" r="3.5" fill="#0f766e"/>';
+  g += '<text x="192" y="212" text-anchor="middle">নিক্ষেপের সংখ্যা</text>';
+  E('fSvg').innerHTML = g;
+  E('fOut').textContent = !tosses ? 'এখনো কোনো নিক্ষেপ হয়নি। উপরের যেকোনো বোতাম চাপো।' :
+    'মোট ' + tosses + ' বার, হেড ' + heads + ' বার, টেল ' + (tosses - heads) + ' বার। হেডের আপেক্ষিক গণসংখ্যা = ' + heads + '/' + tosses + ' ≈ ' + dec(heads / tosses) + '। ' +
+    (coinP === 0.5 ? 'নিরপেক্ষ মুদ্রায় যুক্তিভিত্তিক মান 0.5।' : 'এই মুদ্রা পক্ষপাতদুষ্ট: হেডের আসল সম্ভাবনা 0.7 ধরা হয়েছে।') + (tosses < 100 ? ' চেষ্টা কম, মান অনেক ওঠানামা করতে পারে।' : '');
+}
+function toss(k) {
+  // Stop growing at a size the graph can still draw quickly.
+  for (let i = 0; i < k && tosses < 20000; i++) {
+    tosses++; if (Math.random() < coinP) heads++;
+    if (tosses <= 200 || tosses % 20 === 0 || i === k - 1) path.push([tosses, heads / tosses]);
+  }
+  freq();
+}
+const reset = () => { tosses = heads = 0; path = []; freq(); };
+[1, 10, 100, 1000].forEach(k => E('f' + k).onclick = () => toss(k));
+E('f0').onclick = reset;
+chips('fPick', ['নিরপেক্ষ মুদ্রা', 'পক্ষপাতদুষ্ট মুদ্রা'], i => { coinP = i ? 0.7 : 0.5; reset(); });
+
+/* ---------- Tree ---------- */
+const coin = ['H', 'T'], die = ['1', '2', '3', '4', '5', '6'];
+const count = (p, s) => p.filter(v => v === s).length;
+const coinEv = [['ঠিক একটি T', p => count(p, 'T') === 1], ['কমপক্ষে একটি T', p => count(p, 'T') >= 1], ['বড়জোর একটি T', p => count(p, 'T') <= 1], ['সবগুলো H', p => count(p, 'H') === p.length], ['সব একই পিঠ', p => new Set(p).size === 1]];
+const dieEv = [['ছক্কায় 5 ও H', p => p[0] === '5' && p[1] === 'H'], ['জোড় ও T', p => +p[0] % 2 === 0 && p[1] === 'T'], ['4 এর বড় অথবা T', p => +p[0] > 4 || p[1] === 'T']];
+const EXP = [['২টি মুদ্রা', [coin, coin], ['১ম মুদ্রা', '২য় মুদ্রা'], coinEv], ['৩টি মুদ্রা', [coin, coin, coin], ['১ম', '২য়', '৩য়'], coinEv], ['৪ বার মুদ্রা', [coin, coin, coin, coin], ['১ম', '২য়', '৩য়', '৪র্থ'], coinEv], ['ছক্কা ও মুদ্রা', [die, coin], ['ছক্কা', 'মুদ্রা'], dieEv]];
+let tx = 0, tv = 0;
+function tree() {
+  const [, steps, heads2, evs] = EXP[tx];
+  const leaves = steps.reduce((all, s) => all.flatMap(p => s.map(v => [...p, v])), [[]]);
+  const hit = leaves.filter(evs[tv][1]);
+  let html = '<tr>' + heads2.map(h => '<th>' + h + '</th>').join('') + '<th>ফল</th></tr>';
+  leaves.forEach((p, i) => {
+    html += '<tr>';
+    // A branch cell spans all the leaves that grow from it.
+    let span = leaves.length;
+    p.forEach((v, d) => { span /= steps[d].length; if (i % span === 0) html += '<td rowspan="' + span + '"><b>' + v + '</b></td>'; });
+    const ok = evs[tv][1](p);
+    html += '<td style="background:' + (ok ? '#99f6e4' : '#fff') + '">' + p.join('') + (ok ? ' ✓' : '') + '</td></tr>';
+  });
+  E('tTab').innerHTML = html;
+  E('tOut').textContent = 'মোট নমুনা বিন্দু ' + steps.map(s => s.length).join(' × ') + ' = ' + leaves.length + '। অনুকূল ' + hit.length + 'টি। P(' + evs[tv][0] + ') = ' + eq(hit.length, leaves.length) + '।';
+}
+function eventChips() {
+  E('tEv').innerHTML = ''; tv = 0;
+  chips('tEv', EXP[tx][3].map(e => e[0]), i => { tv = i; tree(); });
+  tree();
+}
+chips('tExp', EXP.map(e => e[0]), i => { tx = i; eventChips(); });
+eventChips();
+
+/* ---------- Two draws ---------- */
+const ME = [['দুটিই লাল', p => p === 'RR'], ['দুটিই সাদা', p => p === 'WW'], ['একই রং', p => p[0] === p[1]], ['ভিন্ন রং', p => p[0] !== p[1]], ['অন্তত একটি লাল', p => p.includes('R')]];
+let repl = true, me = 0;
+function branch() {
+  const red = +E('mR').value, white = +E('mW').value, n = red + white, total = repl ? n * n : n * (n - 1);
+  E('mRv').textContent = red + 'টি'; E('mWv').textContent = white + 'টি';
+  const name = { R: 'লাল', W: 'সাদা' };
+  let sum = 0, html = '<tr><th>১ম</th><th>২য়</th><th>গুণ</th><th>পথের মান</th></tr>';
+  ['R', 'W'].forEach(a => ['R', 'W'].forEach((b, j) => {
+    const first = a === 'R' ? red : white;
+    const second = (b === 'R' ? red : white) - (!repl && a === b ? 1 : 0), left = repl ? n : n - 1;
+    const ok = ME[me][1](a + b);
+    if (ok) sum += first * second;
+    html += '<tr style="background:' + (ok ? '#99f6e4' : '#fff') + '">' + (j ? '' : '<td rowspan="2" style="background:#fff">' + name[a] + '<br>' + first + '/' + n + '</td>') +
+      '<td>' + name[b] + ' ' + second + '/' + left + (ok ? ' ✓' : '') + '</td><td>' + first + '/' + n + ' × ' + second + '/' + left + '</td><td>' + fr(first * second, total) + '</td></tr>';
+  }));
+  E('mTab').innerHTML = html;
+  E('mOut').textContent = (repl ? 'প্রতিস্থাপন করে: ২য় বারেও মোট ' + n + 'টি বল। ' : 'প্রতিস্থাপন না করে: ২য় বারে মোট ' + (n - 1) + 'টি বল। ') + 'রঙিন পথগুলো যোগ করে P(' + ME[me][0] + ') = ' + fr(sum, total) + '। চারটি পথের যোগফল 1।';
+}
+['mR', 'mW'].forEach(id => E(id).oninput = branch);
+chips('mPick', ['প্রতিস্থাপন করে', 'প্রতিস্থাপন না করে'], i => { repl = !i; branch(); });
+chips('mEv', ME.map(e => e[0]), i => { me = i; branch(); });
+
+events(); bag(); freq(); branch();
+fromHash();
+</script>
+</body>
+</html>

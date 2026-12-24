@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লেখালেখি ও হিসাব ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+<style>.opt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.opt .btn{white-space:normal;text-align:left;max-width:100%}.big{font-size:17px;font-weight:700;margin:6px 0;overflow-wrap:anywhere}ol{margin:6px 0;padding-left:22px}.page{background:#fff;border:1px solid var(--line);min-height:190px;overflow-wrap:anywhere;position:relative}</style>
+</head>
+<body><div class="wrap">
+<h1>লেখালেখি ও হিসাব ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="word">অফিস বাটন</button>
+  <button role="tab" data-lab-tab="format">সাজসজ্জা</button>
+  <button role="tab" data-lab-tab="page">পৃষ্ঠা ও বানান</button>
+  <button role="tab" data-lab-tab="sheet">সেল ও রেঞ্জ</button>
+  <button role="tab" data-lab-tab="formula">সূত্র</button>
+</div>
+<section class="panel" id="p-word">
+<p class="lbl">কোন কাজে কোন অপশন লাগবে?</p>
+<div class="card"><p class="big" id="wordQ"></p><div class="opt" id="wordOpts"></div><button class="btn" id="wordNext">পরের ঘটনা</button></div>
+<p class="note" id="wordOut" role="status"></p>
+</section>
+<section class="panel" id="p-format">
+<p class="lbl">বোতাম চেপে লেখার সাজ বদলাও। নিচে দেখো ওয়ার্ডে কাজটি কোথায়।</p>
+<div class="card"><label class="lbl">ফন্ট সাইজ = <b id="tSv"></b><input type="range" id="tS" min="10" max="32" step="2" value="16"></label>
+<p class="lbl">রং</p><div class="opt" id="tC"></div><p class="lbl">স্টাইল</p><div class="opt" id="tB"></div><p class="lbl">তালিকা</p><div class="opt" id="tL"></div></div>
+<div class="card" id="tView"></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+<section class="panel" id="p-page">
+<p class="lbl">মার্জিন ও লাইনের ফাঁক বদলে পাতার চেহারা দেখো।</p>
+<div class="card"><label class="lbl">বাম মার্জিন (ইঞ্চি) = <b id="mLv"></b><input type="range" id="mL" min="0.5" max="2.5" step="0.25" value="1"></label>
+<label class="lbl">ডান মার্জিন (ইঞ্চি) = <b id="mRv"></b><input type="range" id="mR" min="0.5" max="2.5" step="0.25" value="1"></label>
+<label class="lbl">লাইনের ব্যবধান = <b id="mSv"></b><input type="range" id="mS" min="1" max="2" step="0.5" value="1"></label>
+<div class="opt" id="mN"></div></div>
+<div class="page" id="mView"></div>
+<p class="note" id="mOut" role="status"></p>
+<div class="card"><p class="lbl">অভিধানের ভাষা বেছে বানান পরীক্ষার ফল দেখো।</p><div class="opt" id="dLang"></div><div class="opt" id="dWord"></div><p class="note" id="dOut" role="status"></p></div>
+</section>
+<section class="panel" id="p-sheet">
+<p class="lbl">দুটি কোণের সেল বেছে ঠিকানা ও রেঞ্জ দেখো। প্রথম চাপে শুরু, দ্বিতীয় চাপে শেষ।</p>
+<div class="card"><div class="grid" id="sGrid"></div></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+<section class="panel" id="p-formula">
+<p class="lbl">কাজ বেছে সেলের মান বদলাও। সূত্র একই থাকে, ফল নিজে বদলায়।</p>
+<div class="card"><div class="opt" id="xPick"></div><div class="fields" id="xFields">
+<label><span id="l1"></span><input type="text" inputmode="decimal" id="x1"></label>
+<label><span id="l2"></span><input type="text" inputmode="decimal" id="x2"></label>
+<label><span id="l3"></span><input type="text" inputmode="decimal" id="x3"></label></div></div>
+<p class="note" id="xOut" role="status"></p>
+</section>
+
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const f = v => String(Math.round(v * 100) / 100);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function buttons(box, labels, pick, start) {
+  const el = E(box);
+  el.innerHTML = '';
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.setAttribute('aria-pressed', i === start);
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+  });
+}
+// One card at a time: choose a category, read why, move to the next card.
+function sorter(id, cats, items) {
+  let n = 0, right = 0, done = false;
+  function draw() {
+    E(id + 'Q').textContent = bn(n + 1) + '/' + bn(items.length) + '. ' + items[n][0];
+    E(id + 'Out').textContent = 'উপরের ঘটনাটি পড়ে একটি উত্তর বেছে নাও।';
+    done = false;
+    buttons(id + 'Opts', cats, i => {
+      const ok = i === items[n][1];
+      if (!done && ok) right++;
+      done = true;
+      E(id + 'Out').textContent = (ok ? 'ঠিক। ' : 'ঠিক হয়নি, সঠিক উত্তর: ' + cats[items[n][1]] + '। ') + items[n][2] + ' (প্রথম চেষ্টায় ঠিক: ' + bn(right) + ')';
+    }, -1);
+  }
+  E(id + 'Next').onclick = () => { n = (n + 1) % items.length; if (!n) right = 0; draw(); };
+  draw();
+}
+// Pick a task, then walk through its steps one by one.
+function stepper(id, tasks) {
+  let t = 0, s = 1;
+  function draw() {
+    const steps = tasks[t][1];
+    E(id + 'List').innerHTML = steps.slice(0, s).map(x => '<li>' + esc(x) + '</li>').join('');
+    E(id + 'Out').textContent = 'ধাপ ' + bn(s) + '/' + bn(steps.length) + (s === steps.length ? '। সব ধাপ শেষ।' : '। পরের ধাপটি আগে নিজে ভাবো।');
+    E(id + 'Next').disabled = s === steps.length;
+    E(id + 'Back').disabled = s === 1;
+  }
+  buttons(id + 'Pick', tasks.map(x => x[0]), i => { t = i; s = 1; draw(); }, 0);
+  E(id + 'Next').onclick = () => { s++; draw(); };
+  E(id + 'Back').onclick = () => { s--; draw(); };
+  draw();
+}
+
+sorter('word', ['New', 'Open', 'Save', 'Save As', 'Close'], [
+  ['ফাঁকা একটি নতুন ডকুমেন্টে চিঠি লেখা শুরু করবে।', 0, 'New নতুন ডকুমেন্ট খোলে।'],
+  ['গত সপ্তাহে সংরক্ষিত রচনাটি আবার দেখবে।', 1, 'Open সংরক্ষিত ফাইল খোলে।'],
+  ['একই ফাইলে কাজের নতুন পরিবর্তনগুলো রেখে দেবে।', 2, 'Save ঐ ফাইলেই সংরক্ষণ করে।'],
+  ['মূল ফাইল অক্ষত রেখে অন্য নামে কপি রাখবে।', 3, 'Save As আলাদা ফাইল বানায়।'],
+  ['কাজ শেষ, খোলা ডকুমেন্টটি বন্ধ করবে।', 4, 'Close ডকুমেন্ট বন্ধ করে।']
+]);
+const colors = ['#12302c', '#b91c1c', '#1d4ed8'];
+let color = 0, style = 0, list = 0;
+function format() {
+  const size = +E('tS').value, items = ['পদ্মা', 'মেঘনা', 'যমুনা'];
+  E('tSv').textContent = size;
+  const css = 'font-size:' + size + 'px;color:' + colors[color] + ';font-weight:' + (style === 1 ? 700 : 400) + ';font-style:' + (style === 2 ? 'italic' : 'normal') + ';text-decoration:' + (style === 3 ? 'underline' : 'none');
+  const tag = list === 2 ? 'ol' : 'ul';
+  const body = items.map(x => (list ? '<li>' + x + '</li>' : '<p>' + x + '</p>')).join('');
+  E('tView').innerHTML = '<div style="' + css + '"><p>আমাদের নদী</p>' + (list ? '<' + tag + '>' + body + '</' + tag + '>' : body) + '</div>';
+  E('tOut').textContent = 'ফন্ট সাইজ ও রং: Home ট্যাবের Font গ্রুপ। বুলেট ও নম্বর: Home ট্যাবের Paragraph গ্রুপ। ' + ['এখন সাধারণ অনুচ্ছেদ।', 'বুলেট তালিকায় ক্রম বোঝায় না।', 'নম্বর তালিকায় ক্রম বোঝায়।'][list];
+}
+E('tS').oninput = format;
+buttons('tC', ['কালো', 'লাল', 'নীল'], i => { color = i; format(); }, 0);
+buttons('tB', ['সাধারণ', 'মোটা', 'বাঁকা', 'নিচে দাগ'], i => { style = i; format(); }, 0);
+buttons('tL', ['তালিকা নেই', 'বুলেট', 'নম্বর'], i => { list = i; format(); }, 0);
+let number = 0;
+function page() {
+  const l = +E('mL').value, r = +E('mR').value, s = +E('mS').value;
+  E('mLv').textContent = l; E('mRv').textContent = r; E('mSv').textContent = s;
+  const w = 8.27, mark = number ? '<div style="position:absolute;left:0;right:0;' + (number === 1 ? 'top' : 'bottom') + ':4px;text-align:center;font-weight:700">১</div>' : '';
+  E('mView').innerHTML = mark + '<div style="padding:28px ' + f(r / w * 100) + '% 28px ' + f(l / w * 100) + '%;line-height:' + f(1.5 * s) + '">বিজ্ঞান মেলায় আমাদের দল একটি পানি শোধন যন্ত্র দেখিয়েছে। দর্শকেরা যন্ত্রটি আগ্রহ নিয়ে দেখেছেন এবং নানা প্রশ্ন করেছেন।</div>';
+  E('mOut').textContent = 'A4 কাগজের প্রস্থ 8.27 ইঞ্চি। লেখার প্রস্থ = 8.27 − ' + l + ' − ' + r + ' = ' + f(w - l - r) + ' ইঞ্চি। মার্জিন: Page Layout; পৃষ্ঠা নম্বর: Insert; লাইনের ফাঁক: Home।';
+}
+E('mL').oninput = E('mR').oninput = E('mS').oninput = page;
+buttons('mN', ['নম্বর নেই', 'উপরে নম্বর', 'নিচে নম্বর'], i => { number = i; page(); }, 0);
+let lang = 0, word = 0;
+const words = ['colour', 'color', 'facilaty'];
+function spell() {
+  const ok = word === 2 ? false : (word === 0) === (lang === 1);
+  E('dOut').textContent = words[word] + ' (' + (lang ? 'British' : 'American') + ' English): ' + (ok ? 'শুদ্ধ হিসেবে ধরা হবে।' : 'ভুল হিসেবে চিহ্নিত হবে। প্রস্তাব: ' + (word === 2 ? 'facility' : words[lang ? 0 : 1]) + '।');
+}
+buttons('dLang', ['American', 'British'], i => { lang = i; spell(); }, 0);
+buttons('dWord', words, i => { word = i; spell(); }, 0);
+let start = null, end = null, picking = false;
+const cells = [];
+function sheet() {
+  const c1 = Math.min(start[0], end[0]), c2 = Math.max(start[0], end[0]), r1 = Math.min(start[1], end[1]), r2 = Math.max(start[1], end[1]);
+  cells.forEach(x => x.b.setAttribute('aria-pressed', x.c >= c1 && x.c <= c2 && x.r >= r1 && x.r <= r2));
+  const a = 'ABCDE'[c1] + (r1 + 1), z = 'ABCDE'[c2] + (r2 + 1), n = (c2 - c1 + 1) * (r2 - r1 + 1);
+  E('sOut').textContent = n === 1 ? 'সেল ' + a + ': কলাম ' + 'ABCDE'[c1] + ', সারি ' + (r1 + 1) + '।' : 'রেঞ্জ ' + a + ':' + z + ' = ' + (c2 - c1 + 1) + 'টি কলাম × ' + (r2 - r1 + 1) + 'টি সারি = ' + n + 'টি সেল।';
+}
+for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+  const b = document.createElement('button');
+  b.className = 'cell'; b.textContent = 'ABCDE'[c] + (r + 1);
+  b.onclick = () => { if (picking) { end = [c, r]; picking = false; } else { start = end = [c, r]; picking = true; } sheet(); };
+  E('sGrid').appendChild(b);
+  cells.push({ b, c, r });
+}
+start = [1, 2]; end = [1, 2];
+const tasks = [
+  ['গুণ', ['A3', 'B3'], [44, 40], '=A3*B3', v => v[0] * v[1]],
+  ['PRODUCT', ['A3', 'B3', 'C3'], [40, 15, 14], '=PRODUCT(A3:C3)', v => v[0] * v[1] * v[2]],
+  ['ভাগ', ['A3', 'B3'], [36000, 15], '=A3/B3', v => v[1] === 0 ? null : v[0] / v[1]],
+  ['শতকরা', ['A3', 'B3 (হার)'], [400, 15], '=A3*B3%', v => v[0] * v[1] / 100],
+  ['লাভে বিক্রয়', ['A3 (ক্রয়)', 'B3 (লাভ %)'], [1200, 16], '=A3*B3%+A3', v => v[0] * v[1] / 100 + v[0]]
+];
+let task = 0;
+function formula() {
+  const t = tasks[task], raw = t[1].map((_, i) => E('x' + (i + 1)).value.trim()), v = raw.map(Number);
+  if (raw.some((x, i) => x === '' || !Number.isFinite(v[i]) || Math.abs(v[i]) > 1e9)) { E('xOut').textContent = 'সব ঘরে ইংরেজি অঙ্কে একটি সংখ্যা লেখো (সর্বোচ্চ ১০০ কোটি)।'; return; }
+  const out = t[4](v);
+  E('xOut').textContent = 'সূত্র: ' + t[3] + ' । ' + (out === null ? 'ফল: #DIV/0! কারণ শূন্য দিয়ে ভাগ করা যায় না।' : 'ফল = ' + (Number.isInteger(Math.round(out * 1e6) / 1e6) ? '' : '(প্রায়) ') + f(out));
+}
+function load(i) {
+  task = i;
+  const t = tasks[i];
+  for (let k = 0; k < 3; k++) {
+    E('x' + (k + 1)).parentNode && (E('x' + (k + 1)).parentNode.style.display = k < t[1].length ? '' : 'none');
+    E('l' + (k + 1)).textContent = t[1][k] || '';
+    E('x' + (k + 1)).value = k < t[1].length ? String(t[2][k]) : '';
+  }
+  formula();
+}
+E('x1').oninput = E('x2').oninput = E('x3').oninput = formula;
+buttons('xPick', tasks.map(t => t[0]), load, 0);
+format(); page(); spell(); sheet(); load(0);
+
+fromHash();
+</script>
+</body></html>

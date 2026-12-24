@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রাষ্ট্র ও আইন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.opts .btn{flex:1 1 130px}.tog{display:flex;flex-direction:column;gap:8px}.tog .btn{text-align:left}.q{font-weight:700;overflow-wrap:anywhere}.ladder{list-style:none;margin:0;padding:0}.ladder li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0;background:#fff}.ladder li.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>রাষ্ট্র ও আইন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="elements">রাষ্ট্রের উপাদান</button>
+  <button role="tab" data-lab-tab="functions">রাষ্ট্রের কাজ</button>
+  <button role="tab" data-lab-tab="duties">নাগরিকের কর্তব্য</button>
+  <button role="tab" data-lab-tab="sources">আইনের উৎস</button>
+  <button role="tab" data-lab-tab="rule">আইনের শাসন</button>
+</div>
+
+<section class="panel" id="p-elements">
+<p class="lbl">উপাদান সরিয়ে দেখো রাষ্ট্র থাকে কি না, তারপর ঘটনাগুলো বিচার করো।</p>
+</section>
+
+<section class="panel" id="p-functions">
+<p class="lbl">প্রতিটি কাজ কোন শ্রেণির তা বেছে নাও।</p>
+</section>
+
+<section class="panel" id="p-duties">
+<p class="lbl">ঘটনাটিতে কোন কর্তব্যটি প্রধানভাবে দেখা যাচ্ছে?</p>
+</section>
+
+<section class="panel" id="p-sources">
+<p class="lbl">ঘটনাটি আইনের কোন উৎস দেখায়?</p>
+</section>
+
+<section class="panel" id="p-rule">
+<p class="lbl">ঘটনাটি কী দেখায়?</p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; }
+
+/* Sort one card at a time into a category; the reason is shown after each choice. */
+function sorter(box, d) {
+  const count = el('p', 'lbl'), q = el('p', 'q'), opts = el('div', 'opts'), out = el('p', 'note'), next = el('button', 'btn', 'পরের ঘটনা');
+  const card = el('div', 'card'); card.append(count, q, opts); box.append(card, out, next);
+  out.setAttribute('role', 'status');
+  let i = 0, right = 0, done = false;
+  function draw() {
+    done = false;
+    const [text, answer, why] = d.items[i];
+    count.textContent = 'ঘটনা ' + bn(i + 1) + '/' + bn(d.items.length) + ' · ঠিক হয়েছে ' + bn(right);
+    q.textContent = text; out.textContent = 'একটি শ্রেণি বেছে নাও।'; opts.textContent = '';
+    d.cats.forEach((c, k) => {
+      const b = el('button', 'btn', c);
+      b.onclick = () => {
+        [...opts.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+        if (!done && k === answer) right++;
+        done = true;
+        count.textContent = 'ঘটনা ' + bn(i + 1) + '/' + bn(d.items.length) + ' · ঠিক হয়েছে ' + bn(right);
+        out.textContent = (k === answer ? '✓ ঠিক। ' : '✗ ঠিক হয়নি। সঠিক: ' + d.cats[answer] + '। ') + why;
+      };
+      opts.append(b);
+    });
+    next.textContent = i + 1 < d.items.length ? 'পরের ঘটনা' : 'আবার শুরু';
+  }
+  next.onclick = () => { if (++i >= d.items.length) { i = 0; right = 0; } draw(); };
+  draw();
+}
+
+/* Walk through ordered steps. */
+function stepper(box, d) {
+  const card = el('div', 'card'), list = el('ol', 'ladder'), out = el('p', 'note'), row = el('div', 'row'), prev = el('button', 'btn', 'আগের ধাপ'), next = el('button', 'btn', 'পরের ধাপ');
+  out.setAttribute('role', 'status'); row.append(prev, next); card.append(el('p', 'q', d.title), list); box.append(card, out, row);
+  let i = 0;
+  const items = d.steps.map(([name], k) => { const li = el('li', '', name); li.onclick = () => { i = k; draw(); }; list.append(li); return li; });
+  function draw() {
+    items.forEach((li, k) => li.classList.toggle('on', k === i));
+    out.textContent = 'ধাপ ' + bn(i + 1) + '/' + bn(items.length) + ': ' + d.steps[i][1];
+    prev.disabled = i === 0; next.disabled = i === items.length - 1;
+  }
+  prev.onclick = () => { i--; draw(); }; next.onclick = () => { i++; draw(); };
+  draw();
+}
+
+/* Switch the four elements on and off. */
+function builder(box) {
+  const names = ['জনসমষ্টি', 'নির্দিষ্ট ভূখণ্ড', 'সরকার', 'সার্বভৌমত্ব'];
+  const why = ['মানুষ ছাড়া রাষ্ট্রের প্রশ্নই ওঠে না।', 'কর্তৃত্ব খাটানোর নির্দিষ্ট জায়গা নেই।', 'রাষ্ট্রের ক্ষমতা পরিচালনার কেউ নেই।', 'চূড়ান্ত ক্ষমতা নেই, অন্যের নিয়ন্ত্রণে থাকতে হয়।'];
+  const card = el('div', 'card'), list = el('div', 'tog'), out = el('p', 'note');
+  out.setAttribute('role', 'status'); card.append(el('p', 'q', 'উপাদানগুলো চালু বা বন্ধ করো।'), list); box.append(card, out);
+  const state = names.map(() => true);
+  function draw() {
+    const missing = names.map((n, k) => k).filter(k => !state[k]);
+    [...list.children].forEach((b, k) => { b.textContent = names[k] + (state[k] ? ': আছে' : ': নেই'); b.setAttribute('aria-pressed', state[k]); });
+    out.textContent = missing.length ? '✗ রাষ্ট্র নয়। অনুপস্থিত: ' + missing.map(k => names[k] + ' — ' + why[k]).join(' ') : '✓ চারটি উপাদানই আছে, তাই এটি রাষ্ট্র।';
+  }
+  names.forEach((n, k) => { const b = el('button', 'btn'); b.onclick = () => { state[k] = !state[k]; draw(); }; list.append(b); });
+  draw();
+}
+
+/* Sliders whose result is recalculated on every move. */
+function calc(box, d) {
+  const card = el('div', 'card'), out = el('p', 'note');
+  out.setAttribute('role', 'status'); card.append(el('p', 'q', d.title));
+  const inputs = d.sliders.map(([text, min, max, value]) => {
+    const l = el('label', 'lbl', text + ' = '), b = el('b'), r = el('input');
+    r.type = 'range'; r.min = min; r.max = max; r.value = value; l.append(b, r); card.append(l);
+    r.oninput = draw; r.out = b; return r;
+  });
+  function draw() { inputs.forEach(r => r.out.textContent = bn(r.value)); out.textContent = d.run(...inputs.map(r => +r.value)); }
+  box.append(card, out); draw();
+}
+
+builder(E('p-elements'));
+sorter(E('p-elements'), {"cats": ["জনসমষ্টি", "ভূখণ্ড", "সরকার", "সার্বভৌমত্ব"], "items": [["একটি অঞ্চলের আইন কার্যকর করতে অন্য দেশের অনুমতি লাগে। কোন উপাদান নেই?", 3, "বহিঃশক্তির নিয়ন্ত্রণমুক্ত না হলে সার্বভৌমত্ব থাকে না।"], ["আইন, শাসন ও বিচার বিভাগ কোন উপাদানের অংশ?", 2, "তিন বিভাগ নিয়ে সরকার।"], ["সমুদ্রসীমা ও আকাশসীমা কোন উপাদানের মধ্যে পড়ে?", 1, "ভূখণ্ড বলতে স্থল, সমুদ্র ও আকাশসীমা বোঝায়।"], ["রাষ্ট্রের প্রাথমিক উপাদান কোনটি?", 0, "রাজনৈতিকভাবে সংগঠিত জনগণ ছাড়া রাষ্ট্র গঠিত হয় না।"]]});
+sorter(E('p-functions'), {"cats": ["অপরিহার্য", "কল্যাণমূলক"], "items": [["প্রতিরক্ষা বাহিনী গঠন", 0, "দেশ রক্ষা না হলে রাষ্ট্র টেকে না।"], ["জাদুঘর প্রতিষ্ঠা", 1, "ঐতিহ্য রক্ষা ও জাতীয়তাবোধ সৃষ্টির কাজ।"], ["বয়স্ক ভাতা প্রদান", 1, "সামাজিক নিরাপত্তার কাজ।"], ["বাজেট প্রণয়ন ও কর আদায়", 0, "অর্থ ছাড়া রাষ্ট্র পরিচালনা অসম্ভব।"], ["কূটনৈতিক সম্পর্ক স্থাপন", 0, "পররাষ্ট্র বিষয়ক অপরিহার্য কাজ।"], ["হাসপাতাল ও টিকাদান", 1, "জনস্বাস্থ্য রক্ষার কল্যাণমূলক কাজ।"], ["আইন-শৃঙ্খলা রক্ষা", 0, "ম্যাকাইভারের মতে রাষ্ট্রের প্রাথমিক কাজ।"]]});
+sorter(E('p-duties'), {"cats": ["আইন মানা", "কর প্রদান", "সৎ ভোটদান", "সন্তান গড়া", "সহনশীলতা"], "items": [["শফিক বছর শেষে সময়মতো আয়কর দিলেন।", 1, "কর রাষ্ট্রীয় আয়ের প্রধান উৎস।"], ["মিনা উপহার ফিরিয়ে দিয়ে যোগ্য প্রার্থীকে ভোট দিলেন।", 2, "সততা ও বিবেচনার সঙ্গে ভোট দেওয়া কর্তব্য।"], ["রিকশাচালক লাল বাতিতে থামলেন।", 0, "আইন মানলে শৃঙ্খলা থাকে।"], ["বাবা-মা মেয়েকে টিকা দিয়ে স্কুলে ভর্তি করালেন।", 3, "সন্তানকে সুস্থ ও শিক্ষিত করা পিতামাতার দায়িত্ব।"], ["রাতুল ভিন্ন মতের সহপাঠীর কথা সম্মান দিয়ে শুনল।", 4, "এতে জাতীয় সংহতি বাড়ে।"]]});
+sorter(E('p-sources'), {"cats": ["প্রথা", "ধর্ম", "বিচারের রায়", "বিজ্ঞানসম্মত আলোচনা", "ন্যায়বোধ", "আইনসভা"], "items": [["সংসদ জনস্বার্থে নতুন আইন পাস করল।", 5, "আধুনিক রাষ্ট্রের প্রধান উৎস আইনসভা।"], ["বহুদিনের সামাজিক রীতি রাষ্ট্রের স্বীকৃতি পেল।", 0, "প্রথা আইনের প্রাচীনতম উৎস।"], ["উত্তরাধিকারে ধর্মগ্রন্থের বিধান অনুসরণ করা হলো।", 1, "ধর্মীয় অনুশাসন আইনের উৎস।"], ["আইনবিদের লেখা ব্যাখ্যাগ্রন্থ থেকে আইনের সন্ধান মিলল।", 3, "আইনবিদদের আলোচনা ও গ্রন্থ।"], ["বিচারকের দেওয়া নতুন ব্যাখ্যা পরের মামলার দৃষ্টান্ত হলো।", 2, "রায় দৃষ্টান্ত হয়ে আইনে পরিণত হয়।"], ["উপযুক্ত আইন না থাকায় বিচারক নিজের নীতিবোধে ন্যায্য রায় দিলেন।", 4, "আইনের অভাবে ন্যায়বোধ কাজ করে।"]]});
+sorter(E('p-rule'), {"cats": ["আইনের প্রাধান্য", "দৃষ্টিতে সাম্য", "শাসনের পরিপন্থি"], "items": [["ধনী ও দরিদ্র একই অপরাধে একই আইনে বিচার পেল।", 1, "সবার জন্য একই আইন।"], ["সরকার চাইলেও আইনের বাইরে গিয়ে ক্ষমতা খাটাতে পারল না।", 0, "আইন সবার ওপরে, তাই স্বেচ্ছাচার চলে না।"], ["একজনকে বিচার ছাড়াই মাসের পর মাস আটকে রাখা হলো।", 2, "বিনা বিচারে আটক ব্যক্তিস্বাধীনতা খর্ব করে।"], ["ধর্ম বা বর্ণ দেখে কেউ বাড়তি সুবিধা পেল না।", 1, "আইনের চোখে সবাই সমান।"], ["অপরাধ না করেও একজনকে গ্রেফতার করা হলো।", 2, "বিনা অপরাধে গ্রেফতার আইনের শাসনের বিরোধী।"]]});
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>

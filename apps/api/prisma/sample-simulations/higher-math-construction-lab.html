@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জ্যামিতিক অঙ্কন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>জ্যামিতিক অঙ্কন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="base">উচ্চতা ও মধ্যমা</button>
+  <button role="tab" data-lab-tab="vertex">শিরঃকোণ</button>
+  <button role="tab" data-lab-tab="angle">ভূমিসংলগ্ন কোণ</button>
+  <button role="tab" data-lab-tab="circle">দুই বিন্দুগামী বৃত্ত</button>
+  <button role="tab" data-lab-tab="tangent">স্পর্শকারী বৃত্ত</button>
+</div>
+<section class="panel" id="p-base">
+<div class="row" id="basePick"></div>
+<p class="lbl" id="baseHint"></p>
+<div class="card">
+<label class="lbl" id="base1box"><span id="base1t"></span> <b id="base1v"></b><input type="range" id="base1"></label>
+<label class="lbl" id="base2box"><span id="base2t"></span> <b id="base2v"></b><input type="range" id="base2"></label>
+<label class="lbl" id="base3box"><span id="base3t"></span> <b id="base3v"></b><input type="range" id="base3"></label>
+<label class="lbl" id="base4box"><span id="base4t"></span> <b id="base4v"></b><input type="range" id="base4"></label>
+<label class="lbl">অঙ্কনের ধাপ <b id="baseSv"></b><input type="range" id="baseS" min="1" max="5" value="5"></label></div>
+<div class="card"><svg id="baseSvg" viewBox="0 0 360 320" role="img" aria-label="উচ্চতা ও মধ্যমা: ধাপে ধাপে অঙ্কন"></svg></div>
+<p class="note" id="baseStep" role="status"></p>
+<p class="note" id="baseOut" role="status"></p>
+</section>
+<section class="panel" id="p-vertex">
+<div class="row" id="vertexPick"></div>
+<p class="lbl" id="vertexHint"></p>
+<div class="card">
+<label class="lbl" id="vertex1box"><span id="vertex1t"></span> <b id="vertex1v"></b><input type="range" id="vertex1"></label>
+<label class="lbl" id="vertex2box"><span id="vertex2t"></span> <b id="vertex2v"></b><input type="range" id="vertex2"></label>
+<label class="lbl" id="vertex3box"><span id="vertex3t"></span> <b id="vertex3v"></b><input type="range" id="vertex3"></label>
+<label class="lbl" id="vertex4box"><span id="vertex4t"></span> <b id="vertex4v"></b><input type="range" id="vertex4"></label>
+<label class="lbl">অঙ্কনের ধাপ <b id="vertexSv"></b><input type="range" id="vertexS" min="1" max="5" value="5"></label></div>
+<div class="card"><svg id="vertexSvg" viewBox="0 0 360 320" role="img" aria-label="শিরঃকোণ: ধাপে ধাপে অঙ্কন"></svg></div>
+<p class="note" id="vertexStep" role="status"></p>
+<p class="note" id="vertexOut" role="status"></p>
+</section>
+<section class="panel" id="p-angle">
+<div class="row" id="anglePick"></div>
+<p class="lbl" id="angleHint"></p>
+<div class="card">
+<label class="lbl" id="angle1box"><span id="angle1t"></span> <b id="angle1v"></b><input type="range" id="angle1"></label>
+<label class="lbl" id="angle2box"><span id="angle2t"></span> <b id="angle2v"></b><input type="range" id="angle2"></label>
+<label class="lbl" id="angle3box"><span id="angle3t"></span> <b id="angle3v"></b><input type="range" id="angle3"></label>
+<label class="lbl" id="angle4box"><span id="angle4t"></span> <b id="angle4v"></b><input type="range" id="angle4"></label>
+<label class="lbl">অঙ্কনের ধাপ <b id="angleSv"></b><input type="range" id="angleS" min="1" max="5" value="5"></label></div>
+<div class="card"><svg id="angleSvg" viewBox="0 0 360 320" role="img" aria-label="ভূমিসংলগ্ন কোণ: ধাপে ধাপে অঙ্কন"></svg></div>
+<p class="note" id="angleStep" role="status"></p>
+<p class="note" id="angleOut" role="status"></p>
+</section>
+<section class="panel" id="p-circle">
+<div class="row" id="circlePick"></div>
+<p class="lbl" id="circleHint"></p>
+<div class="card">
+<label class="lbl" id="circle1box"><span id="circle1t"></span> <b id="circle1v"></b><input type="range" id="circle1"></label>
+<label class="lbl" id="circle2box"><span id="circle2t"></span> <b id="circle2v"></b><input type="range" id="circle2"></label>
+<label class="lbl" id="circle3box"><span id="circle3t"></span> <b id="circle3v"></b><input type="range" id="circle3"></label>
+<label class="lbl" id="circle4box"><span id="circle4t"></span> <b id="circle4v"></b><input type="range" id="circle4"></label>
+<label class="lbl">অঙ্কনের ধাপ <b id="circleSv"></b><input type="range" id="circleS" min="1" max="5" value="5"></label></div>
+<div class="card"><svg id="circleSvg" viewBox="0 0 360 320" role="img" aria-label="দুই বিন্দুগামী বৃত্ত: ধাপে ধাপে অঙ্কন"></svg></div>
+<p class="note" id="circleStep" role="status"></p>
+<p class="note" id="circleOut" role="status"></p>
+</section>
+<section class="panel" id="p-tangent">
+<div class="row" id="tangentPick"></div>
+<p class="lbl" id="tangentHint"></p>
+<div class="card">
+<label class="lbl" id="tangent1box"><span id="tangent1t"></span> <b id="tangent1v"></b><input type="range" id="tangent1"></label>
+<label class="lbl" id="tangent2box"><span id="tangent2t"></span> <b id="tangent2v"></b><input type="range" id="tangent2"></label>
+<label class="lbl" id="tangent3box"><span id="tangent3t"></span> <b id="tangent3v"></b><input type="range" id="tangent3"></label>
+<label class="lbl" id="tangent4box"><span id="tangent4t"></span> <b id="tangent4v"></b><input type="range" id="tangent4"></label>
+<label class="lbl">অঙ্কনের ধাপ <b id="tangentSv"></b><input type="range" id="tangentS" min="1" max="5" value="5"></label></div>
+<div class="card"><svg id="tangentSvg" viewBox="0 0 360 320" role="img" aria-label="স্পর্শকারী বৃত্ত: ধাপে ধাপে অঙ্কন"></svg></div>
+<p class="note" id="tangentStep" role="status"></p>
+<p class="note" id="tangentOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const rad = a => a * Math.PI / 180;
+// Angle measured counter-clockwise on screen, 270 is the bottom of the circle.
+const on = (cx, cy, r, a) => [cx + r * Math.cos(rad(a)), cy - r * Math.sin(rad(a))];
+const line = (p, q, color = '#24433e', w = 1.6) => '<path d="M' + p + 'L' + q + '" stroke="' + color + '" stroke-width="' + w + '" fill="none"/>';
+const circle = (p, r, color = '#24433e') => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.6"/>';
+const dot = p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#0f766e"/>';
+const label = (p, t, dx = 0, dy = 0) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy + 4) + '" text-anchor="middle">' + t + '</text>';
+const outer = (c, p, t) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return label(p, t, (p[0] - c[0]) / d * 14, (p[1] - c[1]) / d * 14); };
+
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const add = (p, a, t) => [p[0] + t * Math.cos(rad(a)), p[1] + t * Math.sin(rad(a))];
+const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+const angleAt = (v, p, q) => { const a = [p[0] - v[0], p[1] - v[1]], b = [q[0] - v[0], q[1] - v[1]]; return Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1]) / Math.hypot(...a) / Math.hypot(...b)))) * 180 / Math.PI; };
+// Intersection of line a-b with line c-d.
+function meet(a, b, c, d) {
+  const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]], den = r[0] * s[1] - r[1] * s[0];
+  const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den;
+  return [a[0] + t * r[0], a[1] + t * r[1]];
+}
+// Points where the circle (o, r) cuts the line through p in direction a, as distances from p.
+function cuts(o, r, p, a) {
+  const u = [Math.cos(rad(a)), Math.sin(rad(a))], w = [p[0] - o[0], p[1] - o[1]];
+  const b = w[0] * u[0] + w[1] * u[1], disc = b * b - (w[0] * w[0] + w[1] * w[1] - r * r);
+  if (disc < -1e-9) return [];
+  const q = Math.sqrt(Math.max(0, disc));
+  return q < 1e-6 ? [-b] : [-b + q, -b - q];
+}
+// Two points on the perpendicular bisector of pq.
+const bisector = (p, q) => { const m = mid(p, q); return [m, [m[0] - (q[1] - p[1]), m[1] + (q[0] - p[0])]]; };
+
+// Drawing items in maths coordinates (y upwards).
+const G = '#24433e', T = '#0f766e', OR = '#d9772b';
+const seg = (a, b, color = G, w = 1.6) => ({ k: 'l', a, b, color, w });
+const ring = (c, r, color = T) => ({ k: 'c', c, r, color });
+const pt = (p, t, dx = 0, dy = -13) => ({ k: 'p', p, t, dx, dy });
+function render(id, items) {
+  const pts = [];
+  items.forEach(i => { if (i.k === 'l') pts.push(i.a, i.b); else if (i.k === 'p') pts.push(i.p); else pts.push([i.c[0] - i.r, i.c[1] - i.r], [i.c[0] + i.r, i.c[1] + i.r]); });
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = Math.min(310 / (x1 - x0 || 1), 270 / (y1 - y0 || 1));
+  const m = p => [180 + (p[0] - (x0 + x1) / 2) * s, 160 - (p[1] - (y0 + y1) / 2) * s];
+  E(id).innerHTML = items.map(i => i.k === 'l' ? line(m(i.a), m(i.b), i.color, i.w) : i.k === 'c' ? circle(m(i.c), i.r * s, i.color) : dot(m(i.p)) + label(m(i.p), i.t, i.dx, i.dy)).join('');
+}
+const tri = (A, B, C) => [seg(A, B, T, 2.6), seg(B, C, T, 2.6), seg(C, A, T, 2.6), pt(A, 'A'), pt(B, 'B', -11, 13), pt(C, 'C', 11, 13)];
+const sides = (A, B, C) => 'AB ≈ ' + f(dist(A, B)) + ', AC ≈ ' + f(dist(A, C)) + ', BC ≈ ' + f(dist(B, C));
+
+/* Every construction returns { steps: [[text, items]], out }. An impossible one has one step and says why. */
+const fail = (items, why) => ({ steps: [['শর্তগুলো আঁকা হলো।', items]], out: 'অঙ্কন সম্ভব নয়: ' + why });
+
+function byHeight(a, h, x) {
+  const B = [0, 0], C = [a, 0], M = [0, h], ray = add(B, x, 1), A = meet(B, ray, M, [1, h]);
+  const far = [Math.max(a, A[0]) + 1, h], left = [Math.min(0, A[0]) - 1, h];
+  const s1 = [seg(B, [a + 1.5, 0]), pt(B, 'B', -11, 13), pt(C, 'C', 0, 13)];
+  return { steps: [
+    ['BC = a = ' + a + ' কেটে নিই।', s1],
+    ['B তে BC এর ওপর লম্ব তুলে BM = h = ' + h + ' কেটে নিই।', [seg(B, [0, h + 1], OR), pt(M, 'M', -12, -6)]],
+    ['M দিয়ে BC এর সমান্তরাল MN আঁকি।', [seg(left, far, OR)]],
+    ['B তে ∠CBE = x = ' + x + '° আঁকি। BE, MN কে A তে ছেদ করে।', [seg(B, add(B, x, dist(B, A) + 1.2)), pt(A, 'A')]],
+    ['A, C যোগ করি।', tri(A, B, C)]],
+    out: 'মেপে পাই: ∠ABC = ' + f(angleAt(B, A, C)) + '°, উচ্চতা = ' + f(A[1]) + ', ' + sides(A, B, C) + '।' };
+}
+function byMedian(d, h, x) {
+  const B = [0, 0], A = meet(B, add(B, x, 1), [0, h], [1, h]);
+  const base = [seg([Math.min(0, A[0]) - 1, 0], [Math.max(0, A[0]) + d + 1, 0]), pt(B, 'B', -11, 13), seg(B, add(B, x, dist(B, A) + 1), G), seg(B, [0, h + 1], OR), pt([0, h], 'M', -12, -6)];
+  // D must lie on the side of B where the angle x was drawn, otherwise the angle of the triangle changes.
+  const found = cuts(A, d, [0, 0], 0).filter(t => t > 1e-6);
+  if (!found.length) return fail([...base, pt(A, 'A'), ring(A, d, OR)], d < h ? 'মধ্যমা উচ্চতার চেয়ে ছোট, তাই চাপটি ভূমিরেখায় পৌঁছায় না।' : 'চাপটি B এর যে পাশে কোণ আঁকা হয়েছে সে পাশে ভূমিরেখাকে কাটে না।');
+  const D = [found[0], 0], C = [2 * found[0], 0];
+  return { steps: [
+    ['BE রেখার B তে ∠x = ' + x + '° আঁকি এবং লম্ব থেকে BM = h = ' + h + ' কাটি।', base],
+    ['M দিয়ে MN ∥ BE আঁকি, যা কোণের বাহুকে A তে ছেদ করে।', [seg([Math.min(0, A[0]) - 1, h], [Math.max(0, A[0]) + 1, h], OR), pt(A, 'A')]],
+    ['A কেন্দ্র, মধ্যমা d = ' + d + ' ব্যাসার্ধের চাপ BE কে D তে কাটে।', [ring(A, d, OR), pt(D, 'D', 0, 13)]],
+    ['DC = BD কেটে C পাই।', [seg(B, C), pt(C, 'C', 11, 13)]],
+    ['A, C ও A, D যোগ করি।', [...tri(A, B, C), seg(A, D, OR, 2)]]],
+    out: 'মেপে পাই: AD = ' + f(dist(A, D)) + ', BD = ' + f(dist(B, D)) + ' = DC, ∠ABC = ' + f(angleAt(B, A, C)) + '°, ' + sides(A, B, C) + '।' +
+      (found.length > 1 ? ' D এর আরেকটি অবস্থানও আছে: BC ≈ ' + f(2 * found[1]) + ' হলে দ্বিতীয় ত্রিভুজ।' : '') };
+}
+function bySum(a, s, x) {
+  const D = [0, 0], B = [s, 0], half = x / 2;
+  const base = [seg(D, [s + 1, 0]), pt(D, 'D', -10, 13), pt(B, 'B', 8, 13), seg(D, add(D, half, s + 1))];
+  if (a >= s) return fail(base, 'ভূমি a অপর দুই বাহুর সমষ্টি s এর চেয়ে ছোট হতে হবে।');
+  const t = cuts(B, a, D, half);
+  if (!t.length) return fail([...base, ring(B, a, OR)], 'B থেকে a ব্যাসার্ধের চাপ DF কে ছোঁয় না। a বাড়াও বা ∠x কমাও।');
+  const C = add(D, half, t[0]), A = meet(D, B, ...bisector(D, C));
+  return { steps: [
+    ['DB = s = ' + s + ' কেটে নিই।', base.slice(0, 3)],
+    ['D তে ∠BDF = ∠x এর অর্ধেক = ' + f(half) + '° আঁকি।', [base[3]]],
+    ['B কেন্দ্র, a = ' + a + ' ব্যাসার্ধের চাপ DF কে C তে কাটে।', [ring(B, a, OR), pt(C, 'C', -10, -8)]],
+    ['C তে ∠DCA = ' + f(half) + '° আঁকি, রেখাটি DB কে A তে কাটে।', [seg(C, A, OR), pt(A, 'A', 0, 13)]],
+    ['ABC ত্রিভুজ পাওয়া গেল।', tri(A, B, C)]],
+    out: 'মেপে পাই: ∠BAC = ' + f(angleAt(A, B, C)) + '°, BC = ' + f(dist(B, C)) + ', CA + AB = ' + f(dist(C, A) + dist(A, B)) + '; ' + sides(A, B, C) + '।' +
+      (t.length > 1 ? ' চাপটি DF কে আরেক বিন্দুতেও কাটে; সেটি থেকে পাওয়া ত্রিভুজ এর প্রতিবিম্বের মতো সর্বসম।' : '') };
+}
+function byDifference(a, d, x) {
+  const B = [0, 0], P = [d, 0], phi = (180 - x) / 2;
+  const base = [seg(B, [d + 2, 0]), pt(B, 'B', -11, 13), pt(P, 'P', 0, 13)];
+  if (a <= d) return fail([...base, ring(B, a, OR)], 'দুই বাহুর অন্তর d ভূমি a এর চেয়ে ছোট হতে হবে।');
+  const t = cuts(B, a, P, phi).filter(v => v > 1e-6)[0];
+  const C = add(P, phi, t), A = meet(B, P, ...bisector(P, C));
+  return { steps: [
+    ['BP = d = ' + d + ' কেটে নিই।', base],
+    ['P তে ∠DPM = (180° − x) এর অর্ধেক = ' + f(phi) + '° আঁকি।', [seg(P, add(P, phi, t + 1))]],
+    ['B কেন্দ্র, a = ' + a + ' ব্যাসার্ধের চাপ PM কে C তে কাটে।', [ring(B, a, OR), seg(B, C), pt(C, 'C', -10, -8)]],
+    ['C তে ∠PCA = ∠DPC আঁকি, রেখাটি BD কে A তে কাটে।', [seg(P, A), seg(C, A, OR), pt(A, 'A', 8, 13)]],
+    ['ABC ত্রিভুজ পাওয়া গেল।', tri(A, B, C)]],
+    out: 'মেপে পাই: ∠BAC = ' + f(angleAt(A, B, C)) + '°, BC = ' + f(dist(B, C)) + ', AB − AC = ' + f(dist(A, B) - dist(A, C)) + '; ' + sides(A, B, C) + '।' };
+}
+// sign: +1 means D is on ray BY (sum, or AB − AC), -1 means D is on the opposite side of B (AC − AB).
+function byBaseAngle(a, v, beta, kind) {
+  const B = [0, 0], C = [a, 0], sign = kind === 2 ? -1 : 1, D = add(B, beta, sign * v);
+  const word = ['AB + AC', 'AB − AC', 'AC − AB'][kind];
+  const base = [seg(B, [a + 1, 0]), pt(B, 'B', -11, 13), pt(C, 'C', 8, 13), seg(B, add(B, beta, a))];
+  if (kind === 0 && v <= a) return fail(base, 'সমষ্টি ভূমির চেয়ে বড় হতে হবে।');
+  if (kind > 0 && v >= a) return fail(base, 'অন্তর ভূমির চেয়ে ছোট হতে হবে।');
+  const A = meet(B, add(B, beta, 1), ...bisector(C, D));
+  const t = A[0] * Math.cos(rad(beta)) + A[1] * Math.sin(rad(beta));
+  if (!isFinite(t) || t <= (kind === 1 ? v : 0) + 1e-6 || t > 1e6) return fail([...base, pt(D, 'D'), seg(C, D, OR)], 'CD এর লম্বদ্বিখণ্ডক BY রশ্মিকে ঠিক জায়গায় কাটে না। এই কোণে ' + word + ' এত বড় হতে পারে না।');
+  return { steps: [
+    ['BC = ' + a + ' কেটে নিই এবং ∠YBC = ' + beta + '° আঁকি।', base],
+    [(kind === 2 ? 'BY এর বিপরীত দিকে' : 'BY থেকে') + ' BD = ' + v + ' কেটে নিই।', [seg(B, D), pt(D, 'D', -11, 0)]],
+    ['C, D যোগ করি।', [seg(C, D, OR)]],
+    ['CD এর লম্বদ্বিখণ্ডক BY কে A তে কাটে, তাই AD = AC।', [seg(mid(C, D), A, OR), seg(B, A), pt(A, 'A')]],
+    ['A, C যোগ করি।', tri(A, B, C)]],
+    out: 'মেপে পাই: ∠ABC = ' + f(angleAt(B, A, C)) + '°, ' + word + ' = ' + f(kind === 0 ? dist(A, B) + dist(A, C) : sign * (dist(A, B) - dist(A, C))) + '; ' + sides(A, B, C) + '।' };
+}
+function onLine(ab, up, tilt, shift) {
+  const A = [-ab / 2, 0], B = [ab / 2, 0], Q = [shift, up];
+  const pq = [seg(add(Q, tilt, -7), add(Q, tilt, 7), OR), pt(add(Q, tilt, 7), 'Q'), pt(A, 'A', -11, 13), pt(B, 'B', 11, 13)];
+  const cd = seg([0, -5], [0, 5], G, 1);
+  if (tilt === 90) {
+    return shift ? fail([...pq, cd], 'PQ রেখা AB এর লম্বদ্বিখণ্ডকের সমান্তরাল, তাই কেন্দ্র পাওয়া যায় না।')
+      : { steps: [['PQ নিজেই AB এর লম্বদ্বিখণ্ডক।', [...pq, ring([0, up], dist([0, up], A))]]], out: 'PQ এর প্রতিটি বিন্দু কেন্দ্র হতে পারে, তাই অসংখ্য বৃত্ত।' };
+  }
+  const O = meet([0, 0], [0, 1], Q, add(Q, tilt, 1)), r = dist(O, A);
+  return { steps: [
+    ['PQ রেখা আর A, B বিন্দু দেওয়া আছে। A, B যোগ করি।', [...pq, seg(A, B)]],
+    ['AB এর লম্বদ্বিখণ্ডক CD আঁকি।', [seg([0, Math.min(-3, O[1] - 1)], [0, Math.max(3, O[1] + 1)], G, 1)]],
+    ['CD, PQ কে O তে ছেদ করে।', [seg(Q, O, OR), pt(O, 'O', 10, -10)]],
+    ['O কেন্দ্র, OA ব্যাসার্ধে বৃত্ত আঁকি।', [ring(O, r), seg(O, A), seg(O, B)]]],
+    out: 'OA ≈ ' + f(dist(O, A)) + ', OB ≈ ' + f(dist(O, B)) + '। সমান, তাই বৃত্তটি A ও B দুটি দিয়েই যায়।' };
+}
+function byRadius(ab, r) {
+  const A = [-ab / 2, 0], B = [ab / 2, 0], half = ab / 2;
+  const base = [seg(A, B), pt(A, 'A', -11, 0), pt(B, 'B', 11, 0)];
+  if (r < half) return fail([...base, ring(A, r, OR), ring(B, r, OR)], 'ব্যাসার্ধ AB এর অর্ধেকের চেয়ে ছোট, তাই দুই চাপ মেলে না।');
+  const y = Math.sqrt(r * r - half * half), P = [0, y], Q = [0, -y], one = y < 1e-6;
+  return { steps: [
+    ['A, B যোগ করি।', base],
+    ['A ও B কেন্দ্র করে r = ' + r + ' ব্যাসার্ধের চাপ আঁকি।', [ring(A, r, OR), ring(B, r, OR)]],
+    [one ? 'চাপ দুটি AB এর মধ্যবিন্দুতে ছোঁয়: এটিই P।' : 'চাপগুলো দুই পাশে P ও Q তে মেলে।', one ? [pt(P, 'P')] : [pt(P, 'P'), pt(Q, 'Q', 0, 13)]],
+    [one ? 'P কেন্দ্র করে বৃত্ত আঁকি।' : 'P ও Q কেন্দ্র করে দুটি বৃত্ত আঁকি।', one ? [ring(P, r)] : [ring(P, r), ring(Q, r)]]],
+    out: 'PA ≈ ' + f(dist(P, A)) + ', PB ≈ ' + f(dist(P, B)) + '। ' + (one ? 'r = AB এর অর্ধেক: ঠিক 1টি বৃত্ত।' : '2টি বৃত্ত, কেন্দ্র দুটির দূরত্ব ≈ ' + f(2 * y) + '।') };
+}
+function touchCircle(R, qx, qy) {
+  const C = [0, 0], P = [R, 0], Q = [qx, qy];
+  const base = [ring(C, R, G), pt(C, 'C', -10, 0), pt(P, 'P', -8, -10), pt(Q, 'Q', 10, -8)];
+  if (dist(C, Q) <= R + 1e-9) return fail(base, 'Q বৃত্তের বাইরে থাকতে হবে।');
+  if (Math.abs(qx - R) < 1e-9) return fail([...base, seg(P, Q)], 'Q, P বিন্দুর স্পর্শকের ওপর আছে। PQ এর লম্বদ্বিখণ্ডক CP রেখার সমান্তরাল হয়।');
+  const O = meet(C, P, ...bisector(P, Q)), r = dist(O, P);
+  return { steps: [
+    ['P, Q যোগ করি।', [...base, seg(P, Q)]],
+    ['PQ এর লম্বদ্বিখণ্ডক আঁকি।', [seg(mid(P, Q), O, OR)]],
+    ['C, P যোগ করে বাড়াই; লম্বদ্বিখণ্ডককে O তে কাটে।', [seg(O[0] < 0 ? O : C, O[0] < 0 ? P : O), pt(O, 'O', 0, 13)]],
+    ['O কেন্দ্র, OP ব্যাসার্ধে বৃত্ত আঁকি।', [ring(O, r), seg(O, Q)]]],
+    out: 'OP ≈ ' + f(dist(O, P)) + ' = OQ ≈ ' + f(dist(O, Q)) + '। কেন্দ্রের দূরত্ব CO ≈ ' + f(dist(C, O)) + (O[0] >= R ? ' = দুই ব্যাসার্ধের যোগ, তাই বহিঃস্পর্শ।' : ' = দুই ব্যাসার্ধের অন্তর, তাই অন্তঃস্পর্শ।') };
+}
+function touchLine(px, py) {
+  const A = [0, 0], P = [px, py];
+  const base = [seg([-3, 0], [Math.max(3, px + 1), 0]), pt(A, 'A', 0, 13), pt(P, 'P', 11, -8)];
+  if (py === 0) return fail(base, 'P রেখার বাইরে থাকতে হবে।');
+  const O = meet(A, [0, 1], ...bisector(A, P)), r = dist(O, A);
+  return { steps: [
+    ['রেখা, তার ওপর A আর বাইরে P দেওয়া আছে।', base],
+    ['A তে রেখার ওপর লম্ব AC তুলি।', [seg(A, [0, Math.max(py, O[1]) + 1], G, 1)]],
+    ['PA যোগ করে তার লম্বদ্বিখণ্ডক আঁকি, যা AC কে O তে কাটে।', [seg(A, P), seg(mid(A, P), O, OR), pt(O, 'O', -12, 0)]],
+    ['O কেন্দ্র, OA ব্যাসার্ধে বৃত্ত আঁকি।', [ring(O, r), seg(O, P)]]],
+    out: 'OA ≈ ' + f(r) + ' = OP ≈ ' + f(dist(O, P)) + ', আর OA রেখার ওপর লম্ব। তাই বৃত্তটি A তে রেখাকে স্পর্শ করে ও P দিয়ে যায়।' };
+}
+function tangents(r, d) {
+  const O = [0, 0], P = [d, 0], M = [d / 2, 0];
+  const base = [ring(O, r, G), pt(O, 'O', -11, 0), pt(P, 'P', 11, 0)];
+  if (d < r) return fail(base, 'P বৃত্তের ভিতরে, তাই কোনো স্পর্শক নেই।');
+  if (d === r) return { steps: [['P বৃত্তের ওপর। OP এর ওপর P তে লম্ব আঁকি।', [...base, seg(O, P), seg([d, -r], [d, r], T, 2.6)]]], out: 'ঠিক 1টি স্পর্শক।' };
+  const x = r * r / d, y = r * Math.sqrt(1 - x * x / r / r), Q = [x, y], R = [x, -y];
+  return { steps: [
+    ['O, P যোগ করি।', [...base, seg(O, P)]],
+    ['OP এর মধ্যবিন্দু M নির্ণয় করি।', [pt(M, 'M', 0, 13)]],
+    ['M কেন্দ্র, MO ব্যাসার্ধে বৃত্ত আঁকি, যা দেওয়া বৃত্তকে Q ও R এ কাটে।', [ring(M, d / 2, OR), pt(Q, 'Q'), pt(R, 'R', 0, 13)]],
+    ['PQ ও PR যোগ করি।', [seg(P, Q, T, 2.6), seg(P, R, T, 2.6), seg(O, Q), seg(O, R)]]],
+    out: 'মেপে পাই: PQ ≈ ' + f(dist(P, Q)) + ', PR ≈ ' + f(dist(P, R)) + ', ∠OQP = ' + f(angleAt(Q, O, P)) + '°।' };
+}
+
+/* Each control: [label, min, max, step, start]. */
+const LAB = {
+  base: { modes: [
+    ['উচ্চতা', 'ভূমি, ভূমিসংলগ্ন কোণ ও উচ্চতা দেওয়া।', [['ভূমি a =', 3, 10, 1, 6], ['উচ্চতা h =', 2, 7, 1, 4], ['∠x (°) =', 30, 130, 5, 60]], byHeight],
+    ['মধ্যমা', 'উচ্চতা, ভূমির ওপর মধ্যমা ও ভূমিসংলগ্ন কোণ দেওয়া।', [['মধ্যমা d =', 2, 9, 1, 5], ['উচ্চতা h =', 2, 7, 1, 4], ['∠x (°) =', 30, 130, 5, 45]], byMedian]] },
+  vertex: { modes: [
+    ['সমষ্টি', 'ভূমি, শিরঃকোণ ও অপর দুই বাহুর সমষ্টি দেওয়া।', [['ভূমি a =', 3, 12, 1, 7], ['সমষ্টি s =', 5, 18, 1, 13], ['∠x (°) =', 30, 120, 5, 60]], bySum],
+    ['অন্তর', 'ভূমি, শিরঃকোণ ও অপর দুই বাহুর অন্তর দেওয়া।', [['ভূমি a =', 3, 12, 1, 7], ['অন্তর d =', 1, 8, 1, 2], ['∠x (°) =', 30, 120, 5, 120]], byDifference]] },
+  angle: { modes: [0, 1, 2].map(kind => [['AB + AC', 'AB − AC', 'AC − AB'][kind], 'ভূমি, ভূমিসংলগ্ন ∠B আর অপর দুই বাহুর সম্পর্ক দেওয়া।',
+    [['ভূমি BC =', 3, 10, 0.5, kind ? 7.5 : 5], [kind ? 'অন্তর =' : 'সমষ্টি =', kind ? 0.5 : 4, kind ? 8 : 16, 0.5, kind ? 2.5 : 7], ['∠B (°) =', 30, 120, 5, kind ? 45 : 60]],
+    (a, v, beta) => byBaseAngle(a, v, beta, kind)]) },
+  circle: { modes: [
+    ['কেন্দ্র রেখায়', 'বৃত্তটি A, B দিয়ে যাবে এবং কেন্দ্র থাকবে PQ রেখায়।', [['AB =', 2, 8, 1, 6], ['PQ এর উচ্চতা =', -4, 4, 1, 2], ['PQ এর নতি (°) =', 0, 90, 5, 15], ['PQ এর পাশে সরণ =', -3, 3, 1, 0]], onLine],
+    ['ব্যাসার্ধ দেওয়া', 'বৃত্তটি A, B দিয়ে যাবে এবং ব্যাসার্ধ হবে r।', [['AB =', 2, 10, 1, 8], ['ব্যাসার্ধ r =', 1, 8, 1, 5]], byRadius]] },
+  tangent: { modes: [
+    ['বৃত্তকে স্পর্শ', 'দেওয়া বৃত্তকে P তে স্পর্শ করবে, বাইরের Q দিয়ে যাবে।', [['দেওয়া ব্যাসার্ধ =', 2, 5, 1, 3], ['Q এর অনুভূমিক অবস্থান =', -8, 10, 1, 7], ['Q এর উচ্চতা =', -6, 6, 1, 3]], touchCircle],
+    ['রেখাকে স্পর্শ', 'রেখাকে A তে স্পর্শ করবে, বাইরের P দিয়ে যাবে।', [['A থেকে P এর পাদবিন্দু =', 0, 8, 1, 4], ['রেখা থেকে P এর উচ্চতা =', 0, 8, 1, 2]], touchLine],
+    ['স্পর্শক আঁকা', 'বহিঃস্থ P থেকে বৃত্তে স্পর্শক।', [['ব্যাসার্ধ =', 1, 5, 1, 2], ['OP =', 1, 10, 1, 5]], tangents]] }
+};
+function draw(id) {
+  const lab = LAB[id], [, , controls, build] = lab.modes[lab.mode];
+  const values = controls.map((c, i) => { const v = +E(id + (i + 1)).value; E(id + (i + 1) + 'v').textContent = v; return v; });
+  const made = build(...values), total = made.steps.length;
+  const el = E(id + 'S');
+  el.max = total;
+  if (lab.full) el.value = total;
+  const step = Math.min(total, +el.value);
+  lab.full = step === total;
+  E(id + 'Sv').textContent = step + ' / ' + total;
+  render(id + 'Svg', made.steps.slice(0, step).flatMap(s => s[1]));
+  E(id + 'Step').textContent = 'ধাপ ' + step + ': ' + made.steps[step - 1][0];
+  E(id + 'Out').textContent = step === total ? made.out : 'শেষ ধাপে গেলে মাপ যাচাই দেখাবে।';
+}
+function setMode(id, i) {
+  const lab = LAB[id], [, hint, controls] = lab.modes[i];
+  lab.mode = i; lab.full = true;
+  E(id + 'Hint').textContent = hint;
+  [1, 2, 3, 4].forEach(k => {
+    const c = controls[k - 1], el = E(id + k);
+    E(id + k + 'box').style.display = c ? '' : 'none';
+    if (c) { E(id + k + 't').textContent = c[0]; el.min = c[1]; el.max = c[2]; el.step = c[3]; el.value = c[4]; }
+  });
+  draw(id);
+}
+Object.keys(LAB).forEach(id => {
+  [1, 2, 3, 4].forEach(k => E(id + k).oninput = () => draw(id));
+  E(id + 'S').oninput = () => { LAB[id].full = false; draw(id); };
+  chips(id + 'Pick', LAB[id].modes.map(m => m[0]), i => setMode(id, i));
+  setMode(id, 0);
+});
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অম্ল, ক্ষারক ও লবণ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>অম্ল, ক্ষারক ও লবণ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="ionise">শক্তিশালী ও দুর্বল</button>
+  <button role="tab" data-lab-tab="safety">নিরাপত্তা ও আইন</button>
+  <button role="tab" data-lab-tab="indicator">নির্দেশক</button>
+  <button role="tab" data-lab-tab="ph">pH স্কেল</button>
+  <button role="tab" data-lab-tab="neutral">প্রশমন</button>
+  <button role="tab" data-lab-tab="salt">লবণ তৈরি</button>
+</div>
+
+<section class="panel" id="p-ionise">
+<p class="lbl">একটি এসিড বেছে নাও এবং পানিতে তার অণুগুলোর কী হয় দেখো। ছবিটি ধারণা বোঝানোর জন্য, প্রকৃত অনুপাত নয়।</p>
+<div class="card"><div class="row" id="iPick"></div></div>
+<div class="card"><svg id="iSvg" viewBox="0 0 360 190" role="img" aria-label="এসিডের অণু ও আয়ন"></svg></div>
+<p class="note" id="iOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-safety">
+<p class="lbl">ঘটনাটি পড়ো এবং সঠিক কাজটি বেছে নাও।</p>
+<div class="card"><p id="sQ"></p><div id="sPick"></div></div>
+<p class="note" id="sOut" role="status"></p>
+<div class="row"><button class="btn" id="sNext">পরের ঘটনা</button></div>
+</section>
+
+<section class="panel" id="p-indicator">
+<p class="lbl">বস্তু ও নির্দেশক বেছে নাও।</p>
+<div class="card"><p class="lbl">বস্তু</p><div class="row" id="nSub"></div><p class="lbl">নির্দেশক</p><div class="row" id="nInd"></div></div>
+<div class="card"><svg id="nSvg" viewBox="0 0 360 130" role="img" aria-label="নির্দেশকের রং পরিবর্তন"></svg></div>
+<p class="note" id="nOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-ph">
+<p class="lbl">pH এর মান বদলাও।</p>
+<div class="card"><label class="lbl">pH = <b id="hv"></b><input type="range" id="h" min="0" max="14" step="0.2" value="7"></label></div>
+<div class="card"><svg id="hSvg" viewBox="0 0 360 90" role="img" aria-label="pH স্কেল"></svg></div>
+<p class="note" id="hOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-neutral">
+<p class="lbl">একটি বিক্রিয়া বেছে নাও, তারপর ক্ষারকের 6টি কণা প্রশমিত করতে একটু একটু করে এসিড দাও।</p>
+<div class="card"><div class="row" id="rPick"></div>
+<label class="lbl">যোগ করা এসিডের কণা = <b id="rv"></b><input type="range" id="rA" min="0" max="24" value="0"></label></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-salt">
+<p class="lbl">একটি এসিড ও একটি পদার্থ বেছে নিয়ে কোন লবণ হয় দেখো।</p>
+<div class="card"><p class="lbl">এসিড</p><div class="row" id="tAcid"></div><p class="lbl">পদার্থ</p><div class="row" id="tBase"></div></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const text = (x, y, t, size = 12) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" style="font-size:' + size + 'px">' + t + '</text>';
+
+/* ---------- Ionisation ---------- */
+const acids = [
+  ['HCl', 'হাইড্রোক্লোরিক', 12, 'HCl → H⁺ + Cl⁻'],
+  ['HNO₃', 'নাইট্রিক', 12, 'HNO₃ → H⁺ + NO₃⁻'],
+  ['H₂SO₄', 'সালফিউরিক', 12, 'H₂SO₄ → 2H⁺ + SO₄²⁻'],
+  ['CH₃COOH', 'এসিটিক', 1, 'CH₃COOH ⇌ CH₃COO⁻ + H⁺'],
+  ['H₂CO₃', 'কার্বোনিক', 1, 'H₂CO₃ ⇌ 2H⁺ + CO₃²⁻'],
+];
+function ionise(i) {
+  const [formula, name, broken, eq] = acids[i], strong = broken === 12;
+  let s = '';
+  for (let k = 0; k < 12; k++) {
+    const x = 45 + (k % 4) * 90, y = 35 + Math.floor(k / 4) * 60;
+    if (strong || k === 5) {
+      s += '<circle cx="' + (x - 18) + '" cy="' + y + '" r="14" fill="#fde2c8"/>' + text(x - 18, y + 4, 'H⁺') +
+        '<circle cx="' + (x + 18) + '" cy="' + y + '" r="14" fill="#cfe3fb"/>' + text(x + 18, y + 4, '−');
+    } else s += '<rect x="' + (x - 40) + '" y="' + (y - 15) + '" width="80" height="30" rx="15" fill="#e6f4f1" stroke="#0f766e"/>' + text(x, y + 4, formula, 11);
+  }
+  E('iSvg').innerHTML = s;
+  E('iOut').textContent = name + ' এসিড ' + (strong ? 'শক্তিশালী: প্রায় সব অণু ভেঙে আয়ন হয়।' : 'দুর্বল: অল্প কিছু অণু ভাঙে, বাকিগুলো অণুই থাকে।') + ' সমীকরণ: ' + eq;
+}
+chips('iPick', acids.map(a => a[0]), ionise);
+
+/* ---------- Safety and law: first option is correct, shown in a mixed order ---------- */
+const cases = [
+  ['পরীক্ষাগারে তোমার বন্ধুর হাতে এসিড পড়ল। প্রথম কাজ কী?', ['প্রচুর পানি দিয়ে অনেকক্ষণ ধোয়া', 'ক্ষার ঢেলে দেওয়া', 'মলম লাগিয়ে বেঁধে রাখা'], 'পানি এসিডকে পাতলা করে সরিয়ে দেয়। ক্ষার বা মলম ক্ষতি বাড়ায়।'],
+  ['এসিড লাগা জামা গায়ে লেগে আছে। কী করবে?', ['ধুতে ধুতে সাবধানে খুলে ফেলা', 'পরে থাকতে দেওয়া', 'শুকনো কাপড় দিয়ে ঘষা'], 'ভেজা কাপড় এসিড ধরে রাখে। ঘষলে চামড়ার ক্ষতি হয়। সাহায্যকারীর হাতে যেন এসিড না লাগে।'],
+  ['পানি ঢালার পর আক্রান্তকে কী করবে?', ['দ্রুত হাসপাতালে নেওয়া, দরকারে ৯৯৯ এ ফোন', 'ঘরে রেখে কয়েক দিন দেখা', 'ঘটনাটি গোপন রাখা'], 'ক্ষত গভীর হতে পারে, তাই চিকিৎসা জরুরি।'],
+  ['এক দোকানে অনুমতি ছাড়া এসিড বিক্রি হতে দেখলে কী করবে?', ['বড়দের ও পুলিশকে জানানো', 'চুপ করে থাকা', 'নিজেও কিনে রাখা'], 'এসিড নিয়ন্ত্রণ আইন, ২০০২ অনুযায়ী অনুমতি ছাড়া বিক্রি দণ্ডনীয়।'],
+  ['এসিড-সন্ত্রাসের বিচার এখন প্রধানত কোন বিশেষ আইনে হয়?', ['এসিড অপরাধ দমন আইন, ২০০২', 'কোনো আইন নেই', 'শুধু গ্রাম্য সালিশ'], 'গুরুতর ক্ষেত্রে মৃত্যুদণ্ড পর্যন্ত শাস্তি আছে। সালিশে মীমাংসা করার বিষয় এটি নয়।'],
+  ['আক্রান্ত সহপাঠী সুস্থ হয়ে স্কুলে ফিরেছে। তোমার আচরণ কেমন হবে?', ['সম্মান দিয়ে পাশে থাকা ও পড়ায় সাহায্য করা', 'এড়িয়ে চলা', 'বারবার ঘটনাটি জিজ্ঞেস করা'], 'দোষ আক্রান্তের নয়। সামাজিক সমর্থন তার স্বাভাবিক জীবনে ফেরা সহজ করে।'],
+  ['বাড়িতে টয়লেট পরিষ্কারকের বোতল কোথায় রাখবে?', ['বন্ধ করে শিশুদের নাগালের বাইরে', 'খাবারের তাকে', 'পানীয়ের বোতলে ঢেলে'], 'এতে শক্তিশালী এসিড থাকে; ভুলে খেলে বা ছিটকে পড়লে বড় ক্ষতি হয়।'],
+];
+let sNo = 0;
+function safety() {
+  const [q, options, why] = cases[sNo];
+  E('sQ').textContent = q;
+  E('sPick').innerHTML = '';
+  E('sOut').textContent = 'ঘটনা ' + (sNo + 1) + '/' + cases.length + '। একটি উত্তর বেছে নাও।';
+  options.map((_, i) => (i + sNo) % options.length).forEach(i => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = options[i];
+    b.style.cssText = 'display:block;width:100%;margin:6px 0';
+    b.onclick = () => { [...E('sPick').children].forEach(c => c.setAttribute('aria-pressed', c === b)); E('sOut').textContent = (i ? 'ঠিক হয়নি, আবার ভাবো। ' : 'ঠিক! ' + why); };
+    E('sPick').appendChild(b);
+  });
+}
+E('sNext').onclick = () => { sNo = (sNo + 1) % cases.length; safety(); };
+safety();
+
+/* ---------- Indicators ---------- */
+const subs = [['লেবুর রস', 'a'], ['ভিনেগার', 'a'], ['চুনের পানি', 'b'], ['সোডিয়াম হাইড্রোক্সাইড', 'b'], ['বিশুদ্ধ পানি', 'n']];
+const RED = ['লাল', '#dc2626'], BLUE = ['নীল', '#2563eb'], ORANGE = ['কমলা', '#f97316'], YELLOW = ['হলুদ', '#facc15'], PINK = ['গোলাপি', '#ec4899'], NONE = ['বর্ণহীন', '#ffffff'], PURPLE = ['বেগুনি', '#8b5cf6'];
+// Colours in acid, neutral water and base.
+const inds = [
+  ['লাল লিটমাস', { a: RED, n: RED, b: BLUE }, RED],
+  ['নীল লিটমাস', { a: RED, n: BLUE, b: BLUE }, BLUE],
+  ['ফেনলফথেলিন', { a: NONE, n: NONE, b: PINK }, NONE],
+  ['মিথাইল অরেঞ্জ', { a: RED, n: YELLOW, b: YELLOW }, ORANGE],
+  ['মিথাইল রেড', { a: RED, n: YELLOW, b: YELLOW }, RED],
+];
+let nS = 0, nI = 0;
+function indicator() {
+  const [sName, kind] = subs[nS], [iName, map, own] = inds[nI], c = map[kind];
+  const box = (x, col, t) => '<rect x="' + x + '" y="15" width="120" height="75" rx="12" fill="' + col[1] + '" stroke="#24433e"/>' + text(x + 60, 115, t + ': ' + col[0]);
+  E('nSvg').innerHTML = box(30, own, 'আগে') + text(180, 58, '→', 22) + box(210, c, 'পরে');
+  const nature = { a: 'অম্লীয়', b: 'ক্ষারীয়', n: 'নিরপেক্ষ' }[kind];
+  E('nOut').textContent = sName + ' ' + nature + '। এতে ' + iName + (c === own ? ' এর রং বদলায় না (' + c[0] + ')।' : ' দিলে রং হয় ' + c[0] + '।');
+}
+chips('nSub', subs.map(s => s[0]), i => { nS = i; indicator(); });
+chips('nInd', inds.map(s => s[0]), i => { nI = i; indicator(); });
+indicator();
+
+/* ---------- pH ---------- */
+const colours = ['#dc2626', '#ea580c', '#f59e0b', '#facc15', '#bef264', '#84cc16', '#4ade80', '#22c55e', '#10b981', '#14b8a6', '#3b82f6', '#4f46e5', '#6d28d9', '#5b21b6', '#4c1d95'];
+function ph() {
+  const v = +E('h').value;
+  let s = colours.map((c, i) => '<rect x="' + (5 + i * 23.3) + '" y="25" width="23.3" height="36" fill="' + c + '"/>' + text(16.6 + i * 23.3, 78, i, 10)).join('');
+  const x = 16.6 + v * 23.3;
+  s += '<path d="M' + (x - 7) + ',8 L' + (x + 7) + ',8 L' + x + ',24 Z" fill="#12302c"/>';
+  E('hSvg').innerHTML = s;
+  E('hv').textContent = v.toFixed(1);
+  const kind = v < 7 ? (v < 3 ? 'তীব্র অম্লীয়' : 'অম্লীয়') : v > 7 ? (v > 11 ? 'তীব্র ক্ষারীয়' : 'ক্ষারীয়') : 'নিরপেক্ষ';
+  const litmus = v < 7 ? 'নীল লিটমাস লাল হবে।' : v > 7 ? 'লাল লিটমাস নীল হবে।' : 'লিটমাসের রং বদলাবে না।';
+  const examples = [[2, 'পাকস্থলীতে হজমের উপযোগী মান 2 এর মতো।'], [5.4, 'ত্বকের সাধারণ পরিসর 4 থেকে 6।'], [6.6, 'জিহ্বার লালার উপযোগী মান 6.6 এর কাছাকাছি।'], [7.4, 'ধমনির রক্তের pH প্রায় 7.4।'], [10, 'পাঠ্যবই অনুযায়ী টুথপেস্টের pH 9 থেকে 11।']];
+  const near = examples.find(e => Math.abs(e[0] - v) < 0.11);
+  const soil = v < 4 ? ' মাটির জন্য এটি অতি অম্লীয়।' : v > 9.5 ? ' মাটির জন্য এটি অতি ক্ষারীয়।' : '';
+  E('hOut').textContent = 'দ্রবণটি ' + kind + '। ' + litmus + soil + (near ? ' ' + near[1] : '');
+}
+E('h').oninput = ph;
+ph();
+
+/* ---------- Neutralisation: [label, acid per base, equation, salt] ---------- */
+const reactions = [
+  ['NaOH + HCl', 1, 'HCl + NaOH → NaCl + H₂O', 'NaCl'],
+  ['Mg(OH)₂ + HCl', 2, '2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O', 'MgCl₂'],
+  ['Al(OH)₃ + HCl', 3, '3HCl + Al(OH)₃ → AlCl₃ + 3H₂O', 'AlCl₃'],
+  ['Ca(OH)₂ + H₂SO₄', 1, 'Ca(OH)₂ + H₂SO₄ → CaSO₄ + 2H₂O', 'CaSO₄'],
+];
+let rI = 0;
+function neutral() {
+  const [, per, eq, salt] = reactions[rI], need = 6 * per;
+  E('rA').max = need + 6;
+  const a = +E('rA').value, done = Math.min(6, Math.floor(a / per));
+  E('rv').textContent = a;
+  const state = a < need ? 'ক্ষারক এখনো বাকি আছে (মিশ্রণ পুরো প্রশমিত হয়নি)। আর ' + (need - a) + 'টি এসিড কণা লাগবে।' :
+    a === need ? 'ঠিক প্রশমন হয়েছে: বাড়তি এসিড বা ক্ষারক নেই।' : 'বাড়তি এসিড ' + (a - need) + 'টি, মিশ্রণ এখন অম্লীয়।';
+  E('rOut').textContent = eq + '। ' + state + ' সম্পূর্ণ প্রশমিত ক্ষারক কণা: ' + done + '/6, তৈরি ' + salt + ': ' + done + 'টি।';
+}
+chips('rPick', reactions.map(x => x[0]), i => { rI = i; E('rA').value = 0; neutral(); });
+E('rA').oninput = neutral;
+neutral();
+
+/* ---------- Salts ---------- */
+const bases = ['Mg ধাতু', 'NaOH', 'CaO', 'Na₂CO₃', 'CaCO₃'];
+const salts = [
+  ['HCl', [
+    ['Mg + 2HCl → MgCl₂ + H₂', 'ম্যাগনেসিয়াম ক্লোরাইড'],
+    ['NaOH + HCl → NaCl + H₂O', 'সোডিয়াম ক্লোরাইড'],
+    ['CaO + 2HCl → CaCl₂ + H₂O', 'ক্যালসিয়াম ক্লোরাইড'],
+    ['Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂', 'সোডিয়াম ক্লোরাইড'],
+    ['CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂', 'ক্যালসিয়াম ক্লোরাইড'],
+  ]],
+  ['H₂SO₄', [
+    ['Mg + H₂SO₄ → MgSO₄ + H₂', 'ম্যাগনেসিয়াম সালফেট'],
+    ['2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O', 'সোডিয়াম সালফেট'],
+    ['CaO + H₂SO₄ → CaSO₄ + H₂O', 'ক্যালসিয়াম সালফেট'],
+    ['Na₂CO₃ + H₂SO₄ → Na₂SO₄ + H₂O + CO₂', 'সোডিয়াম সালফেট'],
+    ['CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂', 'ক্যালসিয়াম সালফেট'],
+  ]],
+];
+let tA = 0, tB = 0;
+function salt() {
+  const [eq, name] = salts[tA][1][tB];
+  const gas = eq.endsWith('CO₂') ? 'কার্বন ডাই-অক্সাইডের বুদবুদ ওঠে।' : tB === 0 ? 'হাইড্রোজেনের বুদবুদ ওঠে।' : 'কোনো গ্যাস হয় না; এটি প্রশমন।';
+  E('tOut').textContent = 'সমীকরণ: ' + eq + '। উৎপন্ন লবণ: ' + name + '। ' + gas;
+}
+chips('tAcid', salts.map(s => s[0]), i => { tA = i; salt(); });
+chips('tBase', bases, i => { tB = i; salt(); });
+salt();
+ionise(0);
+fromHash();
+</script>
+</body>
+</html>

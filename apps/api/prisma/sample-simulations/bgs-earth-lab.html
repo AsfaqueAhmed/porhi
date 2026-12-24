@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সৌরজগৎ ও ভূমণ্ডল ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সৌরজগৎ ও ভূমণ্ডল ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="planet">গ্রহ</button>
+  <button role="tab" data-lab-tab="layer">ভূ-অভ্যন্তর</button>
+  <button role="tab" data-lab-tab="grid">অক্ষ ও দ্রাঘিমা</button>
+  <button role="tab" data-lab-tab="time">সময় নির্ণয়</button>
+  <button role="tab" data-lab-tab="season">ঋতু ও দিনরাত</button>
+  <button role="tab" data-lab-tab="tide">জোয়ার-ভাটা</button>
+</div>
+
+<section class="panel" id="p-planet">
+<p class="lbl">একটি গ্রহ বেছে নাও।</p>
+<div class="card"><div class="row" id="pPick"></div></div>
+<p class="note" id="pOut" role="status"></p>
+<div class="card"><p class="lbl">খেলা: সূর্যের কাছের গ্রহ থেকে শুরু করে ক্রমানুসারে চাপো।</p>
+<div class="row" id="oPick"></div>
+<p id="oOut" role="status"></p><button class="btn" id="oReset">আবার শুরু</button></div>
+</section>
+
+<section class="panel" id="p-layer">
+<p class="lbl">ভূপৃষ্ঠ থেকে গভীরতা বদলাও (মান পাঠ্যবই অনুযায়ী)।</p>
+<div class="card"><label class="lbl">গভীরতা = <b id="lDv"></b> কি.মি.<input type="range" id="lD" min="0" max="6371" value="1500"></label>
+<div class="row" id="lPick"></div></div>
+<div class="card"><svg id="lSvg" viewBox="0 0 360 330" role="img" aria-label="পৃথিবীর স্তর"></svg></div>
+<p class="note" id="lOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-grid">
+<p class="lbl">স্থানের অক্ষাংশ ও দ্রাঘিমা বদলাও। প্রতিপাদ স্থান নিজে ভেবে মিলিয়ে দেখো।</p>
+<div class="card"><label class="lbl">অক্ষাংশ: <b id="gAv"></b><input type="range" id="gA" min="-90" max="90" step="0.5" value="23.5"></label>
+<label class="lbl">দ্রাঘিমা: <b id="gOv"></b><input type="range" id="gO" min="-180" max="180" value="90"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 200" role="img" aria-label="সমতল মানচিত্রে স্থান ও প্রতিপাদ স্থান"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-time">
+<p class="lbl">ক স্থানের দ্রাঘিমা ও সময় দিয়ে খ স্থানের সময় বের করো। এখানে প্রমাণ সময় নয়, স্থানীয় সময় হিসাব হয়।</p>
+<div class="card"><label class="lbl">ক এর দ্রাঘিমা: <b id="tAv"></b><input type="range" id="tA" min="-180" max="180" value="90"></label>
+<label class="lbl">ক এর সময়: <b id="tTv"></b><input type="range" id="tT" min="0" max="1439" step="5" value="720"></label>
+<label class="lbl">খ এর দ্রাঘিমা: <b id="tBv"></b><input type="range" id="tB" min="-180" max="180" value="0"></label></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-season">
+<p class="lbl">তারিখ বেছে অক্ষাংশ বদলাও। দিনের দৈর্ঘ্য আনুমানিক।</p>
+<div class="card"><div class="row" id="sPick"></div>
+<label class="lbl">অক্ষাংশ: <b id="sAv"></b><input type="range" id="sA" min="-90" max="90" step="0.5" value="23.5"></label></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 260" role="img" aria-label="হেলানো পৃথিবী ও সূর্যরশ্মি"></svg></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-tide">
+<p class="lbl">তিথি বেছে নাও, চাঁদ ও পানির ফোলা দেখো।</p>
+<div class="card"><div class="row" id="mPick"></div></div>
+<div class="card"><svg id="mSvg" viewBox="0 0 360 260" role="img" aria-label="সূর্য, চাঁদ ও পৃথিবীর অবস্থান"></svg></div>
+<p class="note" id="mOut" role="status"></p>
+<div class="card"><label class="lbl">প্রথম মুখ্য জোয়ারের সময়: <b id="mTv"></b><input type="range" id="mT" min="0" max="1435" step="5" value="420"></label>
+<p id="mList" role="status"></p></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const rad = d => d * Math.PI / 180;
+const txt = (x, y, s, a) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '">' + s + '</text>';
+const dot = (x, y, r, f) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>';
+const ln = (a, b, c, d, s, dash) => '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' + s + '" stroke-width="1.6"' + (dash ? ' stroke-dasharray="4 4"' : '') + '/>';
+const pick = (box, i) => E(box).children[i].click();
+
+// name, distance (crore km), period, note
+const planets = [
+  ['বুধ', '৫.৮', '৮৮ দিন', 'ক্ষুদ্রতম ও সূর্যের নিকটতম; উপগ্রহ নেই।'],
+  ['শুক্র', '১০.৮', '২২৫ দিন', 'পৃথিবীর নিকটতম; শুকতারা ও সন্ধ্যাতারা; উপগ্রহ নেই।'],
+  ['পৃথিবী', '১৫', '৩৬৫ দিন', 'জীবনের উপযোগী; একমাত্র উপগ্রহ চাঁদ।'],
+  ['মঙ্গল', '২২.৮', '৬৮৭ দিন', 'লালচে; উপগ্রহ ডিমোস ও ফেবোস।'],
+  ['বৃহস্পতি', '৭৭.৮', '১২ বছর', 'বৃহত্তম; গ্যানিমেড, ইউরোপা ইত্যাদি উপগ্রহ।'],
+  ['শনি', '১৪৩', '২৯ বছর ৫ মাস', 'দ্বিতীয় বৃহত্তম; উজ্জ্বল বলয়; উপগ্রহ টাইটান।'],
+  ['ইউরেনাস', '২৮৭', '৮৪ বছর', 'তৃতীয় বৃহত্তম; বলয় ও মিথেন; উপগ্রহ এরিয়েল।'],
+  ['নেপচুন', '৪৫০', '১৬৫ বছর', 'দূরতম ও নীলাভ; উপগ্রহ ট্রাইটন, নেরাইড।']];
+chips('pPick', planets.map(p => p[0]), i => {
+  const [n, d, t, x] = planets[i];
+  E('pOut').textContent = n + ': সূর্য থেকে ' + bn(i + 1) + ' নম্বর। দূরত্ব ' + d + ' কোটি কি.মি., পরিক্রমণকাল ' + t + '। ' + x;
+});
+let next = 0;
+function order() {
+  next = 0;
+  E('oPick').innerHTML = '';
+  const mix = [4, 2, 7, 0, 5, 3, 6, 1];
+  chips('oPick', mix.map(i => planets[i][0]), k => {
+    const b = E('oPick').children[k];
+    [...E('oPick').children].forEach((c, j) => c.setAttribute('aria-pressed', mix[j] < next));
+    if (mix[k] === next) { next++; b.setAttribute('aria-pressed', true); E('oOut').textContent = next === 8 ? 'সবগুলো ঠিক হয়েছে।' : 'ঠিক! এবার ' + bn(next + 1) + ' নম্বর গ্রহ।'; }
+    else E('oOut').textContent = mix[k] < next ? 'এটি আগেই বসেছে।' : planets[mix[k]][0] + ' এখন নয়, আবার ভাবো।';
+  });
+  E('oOut').textContent = '১ নম্বর গ্রহ কোনটি?';
+}
+E('oReset').onclick = order;
+
+function layer() {
+  const d = +E('lD').value;
+  E('lDv').textContent = bn(d);
+  const k = d <= 64 ? 0 : d <= 2885 ? 1 : d <= 5155 ? 2 : 3;
+  const info = [
+    'অশ্মমণ্ডল (স্থানভেদে ৩০-৬৪ কি.মি.): নানা শিলা ও খনিজ; সিলিকন ও অ্যালুমিনিয়াম বেশি (সিয়াল)।' + (d <= 17 ? ' গড় ভূত্বকের (১৭ কি.মি.) ভিতরে আছ।' : ''),
+    'গুরুমণ্ডল: সিলিকন, ম্যাগনেসিয়াম প্রভৃতি ভারী উপাদান (সিমা)।',
+    'কেন্দ্রমণ্ডলের বাইরের অংশ: লোহা ও নিকেল বেশি; তরল বলে অনুমান করা হয়।',
+    'কেন্দ্রমণ্ডলের ভিতরের অংশ: কেন্দ্র থেকে প্রায় ১,২১৬ কি.মি. ব্যাসার্ধ; কঠিন।'];
+  E('lOut').textContent = 'কেন্দ্র থেকে ' + bn(6371 - d) + ' কি.মি.। ' + info[k];
+  const R = [150, 147, 82, 29], col = ['#8d6e63', '#e0a458', '#e8743b', '#c2410c'];
+  const pr = 150 * (6371 - d) / 6371;
+  E('lSvg').innerHTML = R.map((r, i) => '<circle cx="180" cy="165" r="' + r + '" fill="' + col[i] + '"' + (i === k ? ' stroke="#0f766e" stroke-width="3"' : '') + '/>').join('') +
+    '<circle cx="180" cy="165" r="' + pr + '" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>' + dot(180, 165 - pr, 6, '#0f766e');
+}
+E('lD').oninput = layer;
+chips('lPick', ['ভূত্বক', 'গুরুমণ্ডল', 'বাইরের কেন্দ্র', 'ভিতরের কেন্দ্র'], i => { E('lD').value = [10, 1500, 4000, 6000][i]; layer(); });
+
+const lat = v => v === 0 ? '০° (নিরক্ষরেখা)' : bn(Math.abs(v)) + '° ' + (v > 0 ? 'উত্তর' : 'দক্ষিণ');
+const lon = v => v === 0 ? '০° (মূল মধ্যরেখা)' : Math.abs(v) === 180 ? '১৮০°' : bn(Math.abs(v)) + '° ' + (v > 0 ? 'পূর্ব' : 'পশ্চিম');
+function grid() {
+  const a = +E('gA').value, o = +E('gO').value, ao = o > 0 ? o - 180 : o + 180;
+  E('gAv').textContent = lat(a); E('gOv').textContent = lon(o);
+  const m = Math.abs(a);
+  let s = m <= 30 ? 'নিম্ন অক্ষাংশ' : m <= 60 ? 'মধ্য অক্ষাংশ' : 'উচ্চ অক্ষাংশ';
+  if (m === 23.5) s += ', ' + (a > 0 ? 'কর্কটক্রান্তি' : 'মকরক্রান্তি');
+  if (m === 66.5) s += ', ' + (a > 0 ? 'সুমেরুবৃত্ত' : 'কুমেরুবৃত্ত');
+  if (m === 90) s = a > 0 ? 'উত্তর মেরু' : 'দক্ষিণ মেরু';
+  E('gOut').textContent = s + '। প্রতিপাদ স্থান: অক্ষাংশ ' + lat(-a) + ', দ্রাঘিমা ' + (m === 90 ? 'মেরুতে সব দ্রাঘিমা মিলে যায়' : lon(ao)) + '।';
+  const X = v => 180 + v * 0.9, Y = v => 100 - v * 0.9;
+  let g = '<rect x="18" y="19" width="324" height="162" fill="#e6f4f1" stroke="#24433e"/>';
+  [-66.5, -23.5, 23.5, 66.5].forEach(v => g += ln(18, Y(v), 342, Y(v), '#9bbab4', true));
+  g += ln(18, Y(0), 342, Y(0), '#0f766e') + ln(180, 19, 180, 181, '#0f766e') + txt(180, 14, '০° দ্রাঘিমা') + txt(22, 96, 'নিরক্ষরেখা', 'start') + txt(30, 196, 'পশ্চিম', 'start') + txt(330, 196, 'পূর্ব', 'end');
+  g += dot(X(o), Y(a), 6, '#d9772b') + dot(X(ao), Y(-a), 6, '#7c3aed') + txt(Math.min(330, Math.max(30, X(o))), Y(a) + (a > 70 ? 18 : -9), 'স্থান') + txt(Math.min(320, Math.max(40, X(ao))), Y(-a) + (-a > 70 ? 18 : -9), 'প্রতিপাদ');
+  E('gSvg').innerHTML = g;
+}
+E('gA').oninput = E('gO').oninput = grid;
+
+const clock = m => {
+  const h = Math.floor(m / 60), part = h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকাল' : h < 20 ? 'সন্ধ্যা' : 'রাত';
+  return part + ' ' + bn(h % 12 || 12) + ':' + bn(String(m % 60).padStart(2, '0'));
+};
+const span = m => (m >= 60 ? bn(Math.floor(m / 60)) + ' ঘণ্টা ' : '') + bn(m % 60) + ' মিনিট';
+function time() {
+  const a = +E('tA').value, t = +E('tT').value, b = +E('tB').value;
+  E('tAv').textContent = lon(a); E('tTv').textContent = clock(t); E('tBv').textContent = lon(b);
+  const diff = b - a, raw = t + 4 * diff, day = Math.floor(raw / 1440), m = ((raw % 1440) + 1440) % 1440;
+  E('tOut').textContent = 'দ্রাঘিমার পার্থক্য (পূর্ব-পশ্চিম হিসাব করে) ' + bn(Math.abs(diff)) + '°। সময়ের পার্থক্য ' + bn(Math.abs(diff)) + ' × ৪ = ' + bn(Math.abs(diff) * 4) + ' মিনিট = ' + span(Math.abs(diff) * 4) + '। ' +
+    (diff === 0 ? 'একই দ্রাঘিমা, তাই সময় একই' : diff > 0 ? 'খ পূর্বে, তাই যোগ' : 'খ পশ্চিমে, তাই বিয়োগ') + '। খ এর সময়: ' + clock(m) + (day > 0 ? ' (ক এর পরের দিন)' : day < 0 ? ' (ক এর আগের দিন)' : ' (একই দিন)') + '।';
+}
+E('tA').oninput = E('tT').oninput = E('tB').oninput = time;
+
+const dates = [['২১শে মার্চ', 0, 'বসন্ত', 'শরৎ'], ['২১শে জুন', 23.5, 'গ্রীষ্ম', 'শীত'], ['২৩শে সেপ্টে.', 0, 'শরৎ', 'বসন্ত'], ['২২শে ডিসে.', -23.5, 'শীত', 'গ্রীষ্ম']];
+let when = 1;
+function season() {
+  const a = +E('sA').value, [name, dec, north, south] = dates[when];
+  E('sAv').textContent = lat(a);
+  const x = -Math.tan(rad(a)) * Math.tan(rad(dec));
+  const hours = dec === 0 ? 12 : x <= -0.9999 ? 24 : x >= 0.9999 ? 0 : Math.acos(x) * 24 / Math.PI;
+  const mins = Math.round(hours * 60);
+  const place = a === 0 ? 'নিরক্ষরেখায় সারা বছর দিন-রাত প্রায় সমান।' : 'এই স্থানের গোলার্ধে এখন ' + (a > 0 ? north : south) + '।';
+  const angle = Math.abs(a - dec);
+  E('sOut').textContent = name + ': লম্ব রশ্মি ' + (dec === 0 ? 'নিরক্ষরেখায়' : dec > 0 ? 'কর্কটক্রান্তিতে' : 'মকরক্রান্তিতে') + '। দিন প্রায় ' + span(mins) + ', রাত ' + span(1440 - mins) + '। ' +
+    (angle < 90 ? 'দুপুরে সূর্যের উচ্চতা ' + bn(90 - angle) + '°। ' : angle === 90 ? 'দুপুরে সূর্য দিগন্তে থাকে। ' : 'দুপুরেও সূর্য দিগন্তের নিচে। ') + place;
+  // Sun on the right; the north pole leans toward it by the declination.
+  const cx = 160, cy = 132, r = 92, t = rad(dec);
+  const P = (phi, side) => { const u = Math.cos(rad(phi)) * side, v = Math.sin(rad(phi)); return [cx + r * (u * Math.cos(t) + v * Math.sin(t)), cy - r * (-u * Math.sin(t) + v * Math.cos(t))]; };
+  const par = (phi, c, w) => { const p = P(phi, -1), q = P(phi, 1); return '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="' + c + '" stroke-width="' + w + '"/>'; };
+  const n = P(90, 1), s = P(-90, 1);
+  let g = dot(cx, cy, r, '#cfe8e3') + '<path d="M' + cx + ' ' + (cy - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + cx + ' ' + (cy + r) + 'Z" fill="rgba(18,48,44,.45)"/>';
+  g += par(0, '#0f766e', 1.8) + par(23.5, '#d9772b', 1) + par(-23.5, '#d9772b', 1) + par(a, '#7c3aed', 3);
+  g += ln(n[0], n[1], s[0], s[1], '#24433e', true) + txt(n[0], n[1] - 7, 'উত্তর') + txt(s[0], s[1] + 16, 'দক্ষিণ');
+  [80, 132, 184].forEach(y => g += ln(345, y, 265, y, '#eab308') + '<path d="M265 ' + y + 'l9 -5v10z" fill="#eab308"/>');
+  E('sSvg').innerHTML = g + txt(320, 66, 'সূর্যরশ্মি');
+}
+E('sA').oninput = season;
+chips('sPick', dates.map(d => d[0]), i => { when = i; season(); });
+
+const phases = [['অমাবস্যা', 0], ['শুক্ল অষ্টমী', 90], ['পূর্ণিমা', 180], ['কৃষ্ণ অষ্টমী', 270]];
+chips('mPick', phases.map(p => p[0]), i => {
+  const [name, ang] = phases[i], spring = ang % 180 === 0;
+  // Sun on the left; angle 0 puts the moon between the sun and the earth.
+  const cx = 210, cy = 132, mx = cx - 100 * Math.cos(rad(ang)), my = cy - 100 * Math.sin(rad(ang));
+  E('mSvg').innerHTML = dot(30, cy, 24, '#eab308') + txt(30, cy + 42, 'সূর্য') +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="100" fill="none" stroke="#9bbab4" stroke-dasharray="4 4"/>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (spring ? 66 : 50) + '" ry="38" fill="#7cc4e8" transform="rotate(' + (ang % 180) + ' ' + cx + ' ' + cy + ')"/>' +
+    dot(cx, cy, 34, '#2f855a') + '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" style="fill:#fff">পৃথিবী</text>' +
+    dot(mx, my, 13, '#94a3b8') + txt(mx, my + (ang === 90 ? -18 : 29), 'চাঁদ');
+  E('mOut').textContent = name + ': ' + (spring ? 'চাঁদ ও সূর্য সমসূত্রে' + (ang ? ' (পৃথিবীর দুই পাশে)' : ' (পৃথিবীর একই পাশে)') + '; দুই আকর্ষণের প্রভাব মিলে ভরা (তেজ) কটাল।' : 'চাঁদ ও সূর্য সমকোণে; চাঁদের দিকে জোয়ার হলেও তত প্রবল নয়, তাই মরা কটাল।');
+});
+function tideTimes() {
+  const t = +E('mT').value;
+  E('mTv').textContent = clock(t);
+  E('mList').innerHTML = [['ভাটা', 373], ['গৌণ জোয়ার', 746], ['ভাটা', 1119], ['পরের মুখ্য জোয়ার', 1492]]
+    .map(([n, add]) => n + ': ' + clock((t + add) % 1440) + (t + add >= 1440 ? ' (পরের দিন)' : '') + ' — ' + span(add) + ' পরে').join('<br>');
+}
+E('mT').oninput = tideTimes;
+
+order(); layer(); grid(); time(); season(); tideTimes();
+pick('pPick', 0); pick('sPick', 1); pick('mPick', 0);
+fromHash();
+</script>
+</body></html>

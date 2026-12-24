@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পানি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.btn{white-space:normal;text-align:left}
+.bar{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--teal)}
+.check{display:flex;gap:8px;align-items:center;min-height:40px}
+.check input{width:20px;height:20px;flex:0 0 auto}
+ul{margin:6px 0;padding-left:20px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>পানি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="property">ধর্ম ও উৎস</button>
+  <button role="tab" data-lab-tab="quality">পানির মান</button>
+  <button role="tab" data-lab-tab="purify">বিশুদ্ধকরণ</button>
+  <button role="tab" data-lab-tab="pollution">দূষণ</button>
+  <button role="tab" data-lab-tab="warming">উষ্ণতা ও প্রতিরোধ</button>
+  <button role="tab" data-lab-tab="rights">হুমকি ও নিয়ম</button>
+</div>
+
+<section class="panel" id="p-property">
+<div class="card"><label class="lbl">তাপমাত্রা = <b id="tv"></b>° সেলসিয়াস (বায়ুমণ্ডলীয় চাপে বিশুদ্ধ পানি)<input type="range" id="temp" min="-20" max="120" value="25"></label></div>
+<p class="note" id="tOut" role="status"></p>
+<div class="card"><p class="lbl">পানিতে কী মেশাবে?</p><div class="row" id="solPick"></div></div>
+<p class="note" id="solOut" role="status"></p>
+<div class="card"><p class="lbl">পৃথিবীর পানি কোথায়? একটি উৎস বেছে নাও।</p><div class="row" id="srcPick"></div><div class="bar"><i id="srcBar"></i></div></div>
+<p class="note" id="srcOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-quality">
+<p class="lbl">একটি নদীর পানি বানাও, দেখো জলজ জীব টিকবে কি না।</p>
+<div class="card"><label class="lbl">pH = <b id="phv"></b><input type="range" id="ph" min="0" max="14" step="0.5" value="7"></label>
+<label class="lbl">দ্রবীভূত অক্সিজেন = <b id="dov"></b> মিলিগ্রাম/লিটার<input type="range" id="do" min="0" max="10" step="0.5" value="6"></label>
+<label class="check"><input type="checkbox" id="mud"> পানি ঘোলা</label>
+<label class="check"><input type="checkbox" id="hot"> তাপমাত্রা স্বাভাবিকের চেয়ে বেশি</label>
+<label class="check"><input type="checkbox" id="trash"> ময়লা-আবর্জনা আছে</label>
+<label class="check"><input type="checkbox" id="radio"> তেজস্ক্রিয় পদার্থ আছে</label></div>
+<div class="note" id="qOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-purify">
+<p class="lbl">নমুনা পানিতে বালি, রোগজীবাণু, দ্রবীভূত লবণ আর আর্সেনিক আছে। প্রক্রিয়া বেছে নাও (একাধিক চলবে)।</p>
+<div class="card"><label class="check"><input type="checkbox" class="pr" value="0"> পরিস্রাবণ (বালির স্তর)</label>
+<label class="check"><input type="checkbox" class="pr" value="1"> ক্লোরিনেশন</label>
+<label class="check"><input type="checkbox" class="pr" value="2"> স্ফুটন (১৫-২০ মিনিট)</label>
+<label class="check"><input type="checkbox" class="pr" value="3"> পাতন</label></div>
+<div class="note" id="pOut" role="status"></div>
+</section>
+
+<section class="panel" id="p-pollution">
+<div class="card"><p class="lbl">দূষক বেছে নাও।</p><div class="row" id="poPick"></div></div>
+<p class="note" id="poOut" role="status"></p>
+<div class="card"><p class="lbl">সার ধুয়ে পুকুরে এলে কী হয়? ধাপে ধাপে দেখো।</p>
+<div class="row"><button class="btn" id="prev">আগের ধাপ</button><button class="btn" id="next">পরের ধাপ</button></div>
+<p class="lbl">দ্রবীভূত অক্সিজেনের তুলনামূলক অবস্থা</p><div class="bar"><i id="oxBar"></i></div>
+<p id="stepOut" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-warming">
+<div class="card"><p class="lbl">উষ্ণতার ধাপগুলো ক্রমে দেখো।</p><div class="row" id="wPick"></div></div>
+<p class="note" id="wOut" role="status"></p>
+<div class="card"><p id="mQ"></p><div class="row" id="mPick"></div></div>
+<p class="note" id="mOut" role="status"></p>
+<button class="btn" id="mNext">পরের সমস্যা</button>
+</section>
+
+<section class="panel" id="p-rights">
+<div class="card"><p class="lbl">সময়রেখা: একটি সাল বেছে নাও।</p><div class="row" id="yPick"></div></div>
+<p class="note" id="yOut" role="status"></p>
+<div class="card"><p class="lbl">হুমকি বেছে নিয়ে ফল দেখো।</p><div class="row" id="hPick"></div></div>
+<p class="note" id="hOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function pickList(box, out, items) {
+  const show = i => { E(out).textContent = items[i][1]; };
+  chips(box, items.map(x => x[0]), show);
+  show(0);
+}
+
+function temp() {
+  const t = Number(E('temp').value);
+  E('tv').textContent = bn(t);
+  let s;
+  if (t < 0) s = 'অবস্থা: কঠিন (বরফ)।';
+  else if (t === 0) s = 'গলনাঙ্ক: বরফ ও তরল পানি একসাথে থাকতে পারে।';
+  else if (t < 4) s = 'অবস্থা: তরল। ৪° এর দিকে গেলে ঘনত্ব বাড়ে।';
+  else if (t === 4) s = 'অবস্থা: তরল। ঘনত্ব সবচেয়ে বেশি: ১ গ্রাম/সি.সি বা ১০০০ কেজি/ঘনমিটার।';
+  else if (t < 100) s = 'অবস্থা: তরল। ৪° থেকে তাপমাত্রা যত বাড়ে, ঘনত্ব তত কমে।';
+  else if (t === 100) s = 'স্ফুটনাঙ্ক (৯৯.৯৮°, প্রায় ১০০°): পানি ফুটে বাষ্প হচ্ছে।';
+  else s = 'অবস্থা: বাষ্প।';
+  E('tOut').textContent = s;
+}
+E('temp').oninput = temp;
+pickList('solPick', 'solOut', [
+  ['কিছু না', 'বিশুদ্ধ পানি: তড়িৎ পরিবহন করে না, নিরপেক্ষ (pH ৭)।'],
+  ['লবণ', 'লবণ তড়িৎ বিশ্লেষ্য, তাই দ্রবণ তড়িৎ পরিবহন করে।'],
+  ['এসিড', 'তড়িৎ পরিবহন করে। পানি এখানে ক্ষার হিসেবে কাজ করে, দ্রবণের pH ৭-এর কম।'],
+  ['ক্ষার', 'তড়িৎ পরিবহন করে। পানি এখানে এসিড হিসেবে কাজ করে, দ্রবণের pH ৭-এর বেশি।']
+]);
+const src = [
+  ['সাগর-মহাসাগর', 97, 'লবণাক্ত পানি প্রায় ৯৭ ভাগ। পান করা যায় না।'],
+  ['হিমবাহ', 2, 'প্রায় ২ ভাগ, বরফ হয়ে আছে; সরাসরি ব্যবহারযোগ্য নয়।'],
+  ['ব্যবহারযোগ্য', 1, 'প্রায় ১ ভাগ: নদী, খাল-বিল, হ্রদ, পুকুর ও ভূগর্ভের পানি।']
+];
+const source = i => { E('srcBar').style.width = src[i][1] + '%'; E('srcOut').textContent = src[i][2]; };
+chips('srcPick', src.map(x => x[0]), source);
+source(0);
+
+function quality() {
+  const ph = Number(E('ph').value), ox = Number(E('do').value), bad = [];
+  E('phv').textContent = bn(ph); E('dov').textContent = bn(ox);
+  if (ph < 6) bad.push('পানি বেশি এসিডিক: খনিজ বেরিয়ে যায়, ডিম ও পোনা মরে।');
+  if (ph > 8) bad.push('পানি বেশি ক্ষারীয়: জলজ জীবের ক্ষতি হয়।');
+  if (ox === 0) bad.push('অক্সিজেন নেই: প্রাণী বাঁচতে পারবে না।');
+  else if (ox < 5) bad.push('অক্সিজেন ৫ মিলিগ্রামের কম: প্রাণীর সমস্যা হবে।');
+  if (E('mud').checked) bad.push('ঘোলা: আলো ঢোকে না, সালোকসংশ্লেষণ কমে।');
+  if (E('hot').checked) bad.push('বেশি তাপমাত্রা: অক্সিজেন কমে, প্রজনন বাধা পায়।');
+  if (E('trash').checked) bad.push('আবর্জনা: ক্ষতিকর জীবাণু জন্মে।');
+  if (E('radio').checked) bad.push('তেজস্ক্রিয়তা: ক্যান্সারের মতো রোগ হতে পারে।');
+  E('qOut').innerHTML = bad.length
+    ? '<b>পানি উপযুক্ত নয়।</b><ul>' + bad.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+    : '<b>পানি উপযুক্ত।</b> নেওয়া সব মানদণ্ড ঠিক আছে।';
+}
+['ph', 'do', 'mud', 'hot', 'trash', 'radio'].forEach(id => E(id).oninput = quality);
+
+function purify() {
+  const on = [...document.querySelectorAll('.pr')].map(x => x.checked);
+  const [fil, chl, boil, dis] = on;
+  const left = [];
+  if (!fil && !dis) left.push('বালি');
+  if (!chl && !boil && !dis) left.push('রোগজীবাণু');
+  if (!dis) left.push('দ্রবীভূত লবণ', 'আর্সেনিক');
+  let s = left.length ? 'এখনো রয়ে গেছে: <b>' + left.join(', ') + '</b>।' : '<b>তালিকার সব অপদ্রব্য আলাদা হয়েছে।</b>';
+  if (dis) s += ' পাতনে পানি বাষ্প হয়ে উঠে যায়, বাকি পদার্থ পাত্রে পড়ে থাকে।';
+  else if (boil) s += ' ফোটালে দ্রবীভূত আর্সেনিক বা লবণ দূর হয় না।';
+  if (!on.some(Boolean)) s += ' কোনো প্রক্রিয়া করা হয়নি।';
+  E('pOut').innerHTML = s;
+}
+document.querySelectorAll('.pr').forEach(x => x.onchange = purify);
+
+pickList('poPick', 'poOut', [
+  ['রোগজীবাণু', 'উৎস: মলমূত্র, পচা জিনিস। ফল: টাইফয়েড, কলেরা, আমাশয়।'],
+  ['পচনশীল জৈব বর্জ্য', 'উৎস: গোবর, গাছের অংশ, খাদ্যবর্জ্য। ফল: দ্রবীভূত অক্সিজেন কমে, মাছ মরে।'],
+  ['ফসফেট', 'উৎস: সার, ডিটারজেন্ট কারখানার বর্জ্য। ফল: অতিরিক্ত শ্যাওলা, পরে অক্সিজেনের অভাব।'],
+  ['পারদ', 'ফল: মস্তিষ্ক বিকল, বিকলাঙ্গতা।'],
+  ['সিসা', 'ফল: খিটখিটে মেজাজ, রক্তশূন্যতা, কিডনি বিকল।'],
+  ['আর্সেনিক', 'উৎস: ভূগর্ভের পানি। ফল: আর্সেনিকোসিস, ত্বক ও ফুসফুসের ক্যান্সার।'],
+  ['তেজস্ক্রিয় পদার্থ', 'যেমন ইউরেনিয়াম, রেডন। উৎসের উদাহরণ: ফুকুশিমা দুর্ঘটনা। ফল: ক্যান্সার ও শ্বাসরোগ।']
+]);
+const steps = [
+  ['সার বৃষ্টির পানিতে ধুয়ে পুকুরে আসে; নাইট্রেট ও ফসফেট বাড়ে।', 90],
+  ['পুষ্টি পেয়ে প্রচুর শ্যাওলা জন্মে, পানি সবুজ দেখায়।', 80],
+  ['শ্যাওলা মরে পচতে শুরু করে।', 50],
+  ['পচনে দ্রবীভূত অক্সিজেন খরচ হয়ে খুব কমে যায়।', 20],
+  ['অক্সিজেনের অভাবে মাছসহ প্রাণী মরে; পুকুর "মৃত" হতে থাকে।', 8]
+];
+let at = 0;
+function step() {
+  E('stepOut').textContent = 'ধাপ ' + bn(at + 1) + '/' + bn(steps.length) + ': ' + steps[at][0];
+  E('oxBar').style.width = steps[at][1] + '%';
+  E('prev').disabled = at === 0; E('next').disabled = at === steps.length - 1;
+}
+E('prev').onclick = () => { at--; step(); };
+E('next').onclick = () => { at++; step(); };
+
+pickList('wPick', 'wOut', [
+  ['১. তাপ বাড়ে', 'প্রায় ১০০ বছরে গড় তাপমাত্রা প্রায় ১° সেলসিয়াস বেড়েছে।'],
+  ['২. বরফ গলে', 'মেরু অঞ্চলসহ নানা জায়গার সঞ্চিত বরফ গলে সাগরে যায়।'],
+  ['৩. সাগর উঁচু হয়', 'নিচু এলাকা তলিয়ে যাওয়ার ঝুঁকি তৈরি হয়।'],
+  ['৪. লোনা পানি ঢোকে', 'নদী, পুকুর ও ভূগর্ভের পানি লোনা হয়; দ্রবীভূত অক্সিজেন কমে।'],
+  ['৫. জীব ও মানুষ', 'জীববৈচিত্র্য হুমকিতে পড়ে, পানযোগ্য পানির সংকট হয়।']
+]);
+const cures = ['ETP-তে পরিশোধন', 'ছাদের বৃষ্টির পানি সংগ্রহ', 'ঠিক সময়ে সার ও জৈব সার', 'জলাভূমি রক্ষা', 'জনসচেতনতা'];
+const problems = [
+  ['কারখানার বর্জ্যপানি সরাসরি নদীতে পড়ছে।', 0],
+  ['শহরের পাকা রাস্তার বৃষ্টির পানি ময়লা নিয়ে নদীতে যাচ্ছে।', 1],
+  ['বৃষ্টিতে জমির সার ও মাটি ধুয়ে নদীতে পড়ছে।', 2],
+  ['নিচু জলাশয় ভরাট করায় বন্যা ও দূষণ বাড়ছে।', 3],
+  ['মানুষ রং ও কীটনাশকের খালি কৌটা যেখানে-সেখানে ফেলছে।', 4]
+];
+let p = 0;
+function match() {
+  E('mQ').textContent = 'সমস্যা ' + bn(p + 1) + ': ' + problems[p][0] + ' সবচেয়ে সরাসরি কৌশল কোনটি?';
+  E('mPick').innerHTML = '';
+  cures.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = c;
+    b.onclick = () => {
+      [...E('mPick').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+      E('mOut').textContent = i === problems[p][1] ? 'ঠিক হয়েছে।' : 'এটি উপকারী হতে পারে, তবে সবচেয়ে সরাসরি নয়। আবার চেষ্টা করো।';
+    };
+    E('mPick').appendChild(b);
+  });
+  E('mOut').textContent = 'একটি কৌশল বেছে নাও।';
+}
+E('mNext').onclick = () => { p = (p + 1) % problems.length; match(); };
+
+pickList('yPick', 'yOut', [
+  ['১৯৬৬', 'হেলসিংকি নিয়ম: আন্তর্জাতিক নদীর পানি ব্যবহার বিষয়ে আন্তর্জাতিক আইন সমিতি গ্রহণ করে।'],
+  ['১৯৭১', 'রামসার কনভেনশন: ইরানের রামসারে জলাভূমি বিষয়ক সিদ্ধান্ত।'],
+  ['১৯৭৫', 'ভারত ফারাক্কা বাঁধ দিয়ে গঙ্গার পানির গতিপথ পরিবর্তন করে।'],
+  ['১৯৭৭', 'গঙ্গার পানি বণ্টন নিয়ে বাংলাদেশ ও ভারতের চুক্তি।'],
+  ['১৯৯৬', 'পানির ন্যায্য হিস্যার জন্য আরেকটি গঙ্গা চুক্তি।'],
+  ['১৯৯৭', 'জাতিসংঘ সাধারণ সভায় আন্তর্জাতিক নদী কনভেনশন গৃহীত।']
+]);
+pickList('hPick', 'hOut', [
+  ['নদী দখল', 'নদী সরু হয়, ধারণক্ষমতা কমে, অল্প ভারী বৃষ্টিতে বন্যা হয়।'],
+  ['মাটির ক্ষয়', 'মাটি তলায় জমে নদী ভরাট হয়, গতিপথ বদলায় বা নদী মরে যায়।'],
+  ['বন্যা নিয়ন্ত্রণ বাঁধ', 'শাখা-প্রশাখায় পানির প্রবাহ বাধা পেয়ে নদী শুকিয়ে যেতে পারে।'],
+  ['অপরিকল্পিত বর্জ্য', 'কঠিন ও শিল্পবর্জ্যে নদীর পানি বিষাক্ত হয়।'],
+  ['গতিপথ পরিবর্তন', 'ভাটির নদী পানিশূন্য হয়, পরিবেশ বিপর্যয় ঘটে।'],
+  ['জলবায়ু পরিবর্তন', 'লবণাক্ততা, অসময়ে বন্যা ও খরা দেখা দেয়।']
+]);
+
+temp(); quality(); purify(); step(); match();
+fromHash();
+</script>
+</body></html>

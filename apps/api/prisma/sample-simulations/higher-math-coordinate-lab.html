@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্থানাঙ্ক জ্যামিতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>স্থানাঙ্ক জ্যামিতি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="point">চতুর্ভাগ</button>
+  <button role="tab" data-lab-tab="distance">দূরত্ব</button>
+  <button role="tab" data-lab-tab="heron">বাহু থেকে ক্ষেত্রফল</button>
+  <button role="tab" data-lab-tab="vertex">শীর্ষ থেকে ক্ষেত্রফল</button>
+  <button role="tab" data-lab-tab="slope">ঢাল</button>
+  <button role="tab" data-lab-tab="line">রেখার সমীকরণ</button>
+</div>
+<section class="panel" id="p-point">
+<p class="lbl">বিন্দুটি সরাও। ভুজ, কোটি ও চতুর্ভাগ কীভাবে বদলায় দেখো।</p>
+<div class="card"><div class="fields" style="grid-template-columns:1fr 1fr"><label class="lbl">P এর ভুজ = <b id="oPxv"></b><input type="range" id="oPx" min="-8" max="8" step="1" value="3"></label>
+<label class="lbl">P এর কোটি = <b id="oPyv"></b><input type="range" id="oPy" min="-8" max="8" step="1" value="4"></label>
+</div></div>
+<div class="card"><svg id="pointSvg" viewBox="0 0 360 360" role="img" aria-label="স্থানাঙ্ক সমতল"></svg></div>
+<p class="note" id="pointOut" role="status"></p>
+</section>
+<section class="panel" id="p-distance">
+<p class="lbl">দুটি বিন্দু সরাও। সমকোণী ত্রিভুজ থেকে দূরত্ব বেরিয়ে আসে।</p>
+<div class="card"><div class="fields" style="grid-template-columns:1fr 1fr"><label class="lbl">P এর ভুজ = <b id="dPxv"></b><input type="range" id="dPx" min="-8" max="8" step="1" value="-3"></label>
+<label class="lbl">P এর কোটি = <b id="dPyv"></b><input type="range" id="dPy" min="-8" max="8" step="1" value="-2"></label>
+<label class="lbl">Q এর ভুজ = <b id="dQxv"></b><input type="range" id="dQx" min="-8" max="8" step="1" value="3"></label>
+<label class="lbl">Q এর কোটি = <b id="dQyv"></b><input type="range" id="dQy" min="-8" max="8" step="1" value="6"></label>
+</div></div>
+<div class="card"><svg id="distanceSvg" viewBox="0 0 360 360" role="img" aria-label="স্থানাঙ্ক সমতল"></svg></div>
+<p class="note" id="distanceOut" role="status"></p>
+</section>
+<section class="panel" id="p-heron">
+<p class="lbl">তিনটি শীর্ষ সরাও। বাহুর দৈর্ঘ্য থেকে ক্ষেত্রফল ও ত্রিভুজের ধরন দেখো।</p>
+<div class="card"><div class="fields" style="grid-template-columns:1fr 1fr"><label class="lbl">A এর ভুজ = <b id="hAxv"></b><input type="range" id="hAx" min="-8" max="8" step="1" value="2"></label>
+<label class="lbl">A এর কোটি = <b id="hAyv"></b><input type="range" id="hAy" min="-8" max="8" step="1" value="5"></label>
+<label class="lbl">B এর ভুজ = <b id="hBxv"></b><input type="range" id="hBx" min="-8" max="8" step="1" value="-1"></label>
+<label class="lbl">B এর কোটি = <b id="hByv"></b><input type="range" id="hBy" min="-8" max="8" step="1" value="1"></label>
+<label class="lbl">C এর ভুজ = <b id="hCxv"></b><input type="range" id="hCx" min="-8" max="8" step="1" value="2"></label>
+<label class="lbl">C এর কোটি = <b id="hCyv"></b><input type="range" id="hCy" min="-8" max="8" step="1" value="1"></label>
+</div></div>
+<div class="card"><svg id="heronSvg" viewBox="0 0 360 360" role="img" aria-label="স্থানাঙ্ক সমতল"></svg></div>
+<p class="note" id="heronOut" role="status"></p>
+</section>
+<section class="panel" id="p-vertex">
+<p class="lbl">শীর্ষ সরাও। ক্রম উল্টে দিলে বা বাহু কেটে গেলে কী হয় দেখো।</p>
+<div class="card"><div class="row" id="vPick"></div><div class="row" id="vDir"></div><div class="fields" style="grid-template-columns:1fr 1fr"><label class="lbl">A এর ভুজ = <b id="vAxv"></b><input type="range" id="vAx" min="-8" max="8" step="1" value="-3"></label>
+<label class="lbl">A এর কোটি = <b id="vAyv"></b><input type="range" id="vAy" min="-8" max="8" step="1" value="-2"></label>
+<label class="lbl">B এর ভুজ = <b id="vBxv"></b><input type="range" id="vBx" min="-8" max="8" step="1" value="3"></label>
+<label class="lbl">B এর কোটি = <b id="vByv"></b><input type="range" id="vBy" min="-8" max="8" step="1" value="-2"></label>
+<label class="lbl">C এর ভুজ = <b id="vCxv"></b><input type="range" id="vCx" min="-8" max="8" step="1" value="5"></label>
+<label class="lbl">C এর কোটি = <b id="vCyv"></b><input type="range" id="vCy" min="-8" max="8" step="1" value="4"></label>
+<label class="lbl">D এর ভুজ = <b id="vDxv"></b><input type="range" id="vDx" min="-8" max="8" step="1" value="-1"></label>
+<label class="lbl">D এর কোটি = <b id="vDyv"></b><input type="range" id="vDy" min="-8" max="8" step="1" value="4"></label>
+</div></div>
+<div class="card"><svg id="vertexSvg" viewBox="0 0 360 360" role="img" aria-label="স্থানাঙ্ক সমতল"></svg></div>
+<p class="note" id="vertexOut" role="status"></p>
+</section>
+<section class="panel" id="p-slope">
+<p class="lbl">দুটি বিন্দু সরাও। ওঠা, হাঁটা ও ঢাল মিলিয়ে দেখো।</p>
+<div class="card"><div class="fields" style="grid-template-columns:1fr 1fr"><label class="lbl">A এর ভুজ = <b id="sAxv"></b><input type="range" id="sAx" min="-8" max="8" step="1" value="-2"></label>
+<label class="lbl">A এর কোটি = <b id="sAyv"></b><input type="range" id="sAy" min="-8" max="8" step="1" value="-1"></label>
+<label class="lbl">B এর ভুজ = <b id="sBxv"></b><input type="range" id="sBx" min="-8" max="8" step="1" value="4"></label>
+<label class="lbl">B এর কোটি = <b id="sByv"></b><input type="range" id="sBy" min="-8" max="8" step="1" value="3"></label>
+</div></div>
+<div class="card"><svg id="slopeSvg" viewBox="0 0 360 360" role="img" aria-label="স্থানাঙ্ক সমতল"></svg></div>
+<p class="note" id="slopeOut" role="status"></p>
+</section>
+<section class="panel" id="p-line">
+<p class="lbl">রেখার ধরন বেছে ঢাল ও ছেদক বদলাও।</p>
+<div class="card"><div class="row" id="lPick"></div><div id="lSlant"><label class="lbl">ঢাল m = <b id="lmv"></b><input type="range" id="lm" min="-4" max="4" step="0.5" value="1"></label>
+<label class="lbl">y ছেদক c = <b id="lcv"></b><input type="range" id="lc" min="-6" max="6" step="1" value="2"></label>
+</div><div id="lUp"><label class="lbl">ভুজ a = <b id="lav"></b><input type="range" id="la" min="-8" max="8" step="1" value="3"></label>
+</div></div>
+<div class="card"><svg id="lineSvg" viewBox="0 0 360 360" role="img" aria-label="স্থানাঙ্ক সমতল"></svg></div>
+<p class="note" id="lineOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 1000) / 1000).replace('-', '−');
+const paren = v => v < 0 ? '(' + f(v) + ')' : f(v);
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const frac = (n, d) => { const g = gcd(n, d) || 1; let a = n / g, b = d / g; if (b < 0) { a = -a; b = -b; } return b === 1 ? f(a) : f(a) + '/' + b; };
+// Square root of a whole number as k√m.
+function root(n) {
+  let k = 1;
+  for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { n /= i * i; k *= i; }
+  return n === 0 ? '0' : n === 1 ? String(k) : (k > 1 ? k : '') + '√' + n;
+}
+const exact = n => { const t = root(n); return t.includes('√') ? t + ' ≈ ' + f(Math.sqrt(n)) : t; };
+const M = p => [180 + p[0] * 19, 180 - p[1] * 19];
+const seg = (p, q, color, w, dash) => '<path d="M' + M(p) + 'L' + M(q) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '" fill="none"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
+const txt = (x, y, t) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + t + '</text>';
+const dot = (p, name, i) => {
+  const q = M(p);
+  return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="#0f766e"/>' + txt(Math.min(348, Math.max(12, q[0] + 9)), Math.max(14, q[1] - 7 + (i || 0) * 20), name);
+};
+function grid() {
+  let s = '';
+  for (let i = -9; i <= 9; i++) s += seg([i, -9], [i, 9], '#e3eeec', 1) + seg([-9, i], [9, i], '#e3eeec', 1);
+  s += seg([-9, 0], [9, 0], '#6b8580', 1.4) + seg([0, -9], [0, 9], '#6b8580', 1.4) + txt(350, 196, 'X') + txt(192, 14, 'Y') + txt(171, 193, 'O');
+  for (let i = -8; i <= 8; i += 4) if (i) s += txt(M([i, 0])[0], 194, f(i)) + txt(168, M([0, i])[1] + 4, f(i));
+  return s;
+}
+const shape = list => '<path d="M' + list.map(M).join('L') + 'Z" fill="rgba(15,118,110,.14)" stroke="#24433e" stroke-width="2"/>';
+const val = id => { const v = +E(id).value; E(id + 'v').textContent = f(v); return v; };
+const pt = (pref, name) => [val(pref + name + 'x'), val(pref + name + 'y')];
+const xy = p => '(' + f(p[0]) + ', ' + f(p[1]) + ')';
+const sq = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+const draw = (tab, svg, out) => { E(tab + 'Svg').innerHTML = grid() + svg; E(tab + 'Out').innerHTML = out; };
+
+function point() {
+  const p = pt('o', 'P'), x = p[0], y = p[1];
+  const where = !x && !y ? 'P মূলবিন্দুতে আছে।' : !y ? 'P আছে x অক্ষের উপর (কোটি শূন্য), কোনো চতুর্ভাগে নয়।' : !x ? 'P আছে y অক্ষের উপর (ভুজ শূন্য), কোনো চতুর্ভাগে নয়।' : 'P আছে <b>' + (y > 0 ? (x > 0 ? 'প্রথম' : 'দ্বিতীয়') : (x < 0 ? 'তৃতীয়' : 'চতুর্থ')) + ' চতুর্ভাগে</b>।';
+  draw('point', seg(p, [x, 0], '#d9772b', 2, 1) + seg(p, [0, y], '#d9772b', 2, 1) + dot(p, 'P'),
+    'P' + xy(p) + ': ভুজ ' + f(x) + ', কোটি ' + f(y) + '।<br>' + where + '<br>y অক্ষ থেকে দূরত্ব ' + f(Math.abs(x)) + ', x অক্ষ থেকে দূরত্ব ' + f(Math.abs(y)) + ' একক।');
+}
+
+function distance() {
+  const p = pt('d', 'P'), q = pt('d', 'Q'), c = [q[0], p[1]], dx = q[0] - p[0], dy = q[1] - p[1], n = dx * dx + dy * dy;
+  draw('distance', seg(p, c, '#d9772b', 2, 1) + seg(c, q, '#d9772b', 2, 1) + seg(p, q, '#0f766e', 3) + dot(p, 'P') + dot(q, 'Q', n ? 0 : 1),
+    'ভুজের অন্তর = ' + f(dx) + ', কোটির অন্তর = ' + f(dy) + '<br>PQ² = ' + paren(dx) + '² + ' + paren(dy) + '² = ' + n + '<br><span class="num">PQ = ' + exact(n) + ' একক</span>' + (n ? '' : '<br>দুটি বিন্দু একই জায়গায়, তাই দূরত্ব শূন্য।'));
+}
+
+function heron() {
+  const A = pt('h', 'A'), B = pt('h', 'B'), C = pt('h', 'C');
+  const a2 = sq(B, C), b2 = sq(C, A), c2 = sq(A, B), a = Math.sqrt(a2), b = Math.sqrt(b2), c = Math.sqrt(c2);
+  const cross = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]);
+  const s = (a + b + c) / 2;
+  let out = 'a = BC = ' + exact(a2) + '<br>b = CA = ' + exact(b2) + '<br>c = AB = ' + exact(c2) + '<br>';
+  if (!cross) out += '<b>বিন্দু তিনটি সমরেখ বা একই জায়গায়, তাই ত্রিভুজ হয় না। ক্ষেত্রফল 0।</b>';
+  else {
+    const same = (a2 === b2) + (b2 === c2) + (c2 === a2);
+    const big = Math.max(a2, b2, c2), rest = a2 + b2 + c2 - big;
+    out += 's = ' + f(s) + '<br><span class="num">ক্ষেত্রফল = √[s(s−a)(s−b)(s−c)] = ' + f(Math.abs(cross) / 2) + ' বর্গ একক</span><br>ধরন: ' + (same ? 'সমদ্বিবাহু' : 'বিষমবাহু') + ', ' + (big === rest ? 'সমকোণী' : big > rest ? 'স্থূলকোণী' : 'সূক্ষ্মকোণী') + '।';
+  }
+  draw('heron', shape([A, B, C]) + dot(A, 'A') + dot(B, 'B', 1) + dot(C, 'C', 2), out);
+}
+
+let sides = 3, back = false;
+function crosses(a, b, c, d) {
+  const o = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  const on = (p, q, r) => !o(p, q, r) && Math.min(p[0], q[0]) <= r[0] && r[0] <= Math.max(p[0], q[0]) && Math.min(p[1], q[1]) <= r[1] && r[1] <= Math.max(p[1], q[1]);
+  return (o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0) || on(a, b, c) || on(a, b, d) || on(c, d, a) || on(c, d, b);
+}
+function vertex() {
+  const names = 'ABCD'.slice(0, sides).split('');
+  ['x', 'y'].forEach(k => { E('vD' + k).closest('label').style.display = sides === 4 ? '' : 'none'; val('vD' + k); });
+  const P = names.map(n => pt('v', n));
+  const order = names.map((n, i) => i);
+  if (back) order.reverse();
+  const list = order.concat(order[0]);
+  let plus = 0, minus = 0;
+  const up = [], down = [];
+  for (let i = 0; i < sides; i++) {
+    const p = P[list[i]], q = P[list[i + 1]];
+    plus += p[0] * q[1]; minus += q[0] * p[1];
+    up.push(paren(p[0]) + '×' + paren(q[1])); down.push(paren(q[0]) + '×' + paren(p[1]));
+  }
+  const bad = sides === 4 && (crosses(P[0], P[1], P[2], P[3]) || crosses(P[1], P[2], P[3], P[0]));
+  const v = (plus - minus) / 2;
+  let out = '<div class="scroll"><table><tr><th></th>' + list.map(i => '<th>' + names[i] + '</th>').join('') + '</tr><tr><th>ভুজ</th>' + list.map(i => '<td>' + f(P[i][0]) + '</td>').join('') + '</tr><tr><th>কোটি</th>' + list.map(i => '<td>' + f(P[i][1]) + '</td>').join('') + '</tr></table></div>' +
+    'যোগের গুণ: ' + up.join(' + ') + ' = ' + f(plus) + '<br>বিয়োগের গুণ: ' + down.join(' + ') + ' = ' + f(minus) + '<br>½(' + f(plus) + ' − ' + paren(minus) + ') = ' + f(v) + '<br>';
+  if (bad) out += '<b>বাহুগুলো কেটে বা ছুঁয়ে গেছে, তাই এটি সরল চতুর্ভুজ নয়। এই মান ক্ষেত্রফল নয়।</b>';
+  else if (!v) out += '<b>বিন্দুগুলো সমরেখ বা মিলে গেছে, ক্ষেত্রফল 0।</b>';
+  else out += '<span class="num">ক্ষেত্রফল = ' + f(Math.abs(v)) + ' বর্গ একক</span><br>' + (v > 0 ? 'ক্রমটি ঘড়ির কাঁটার বিপরীতে, তাই মান ধনাত্মক।' : 'ক্রমটি ঘড়ির কাঁটার দিকে, তাই মান ঋণাত্মক। ক্ষেত্রফল হলো পরমমান।');
+  draw('vertex', shape(P) + P.map((p, i) => dot(p, names[i], i % 2)).join(''), out);
+}
+
+function slope() {
+  const A = pt('s', 'A'), B = pt('s', 'B'), dx = B[0] - A[0], dy = B[1] - A[1];
+  let svg = '', out = 'ওঠা = ' + f(dy) + ', হাঁটা = ' + f(dx) + '<br>';
+  if (!dx && !dy) out += '<b>A ও B একই বিন্দু। একটি বিন্দু দিয়ে রেখা ঠিক হয় না।</b>';
+  else {
+    const k = 40 / Math.hypot(dx, dy), C = [B[0], A[1]];
+    // The svg viewport clips the long line at the edges.
+    svg = seg([A[0] - dx * k, A[1] - dy * k], [A[0] + dx * k, A[1] + dy * k], '#0f766e', 2) + seg(A, C, '#d9772b', 2.5, 1) + seg(C, B, '#d9772b', 2.5, 1);
+    if (!dx) out += '<b>রেখাটি খাড়া (y অক্ষের সমান্তরাল)। হাঁটা শূন্য, তাই ঢাল নির্ণয় করা যায় না। কোণ 90°।</b>';
+    else {
+      const angle = (Math.atan(dy / dx) * 180 / Math.PI + 180) % 180;
+      out += '<span class="num">m = ' + frac(dy, dx) + '</span><br>কোণ θ ≈ ' + f(Math.round(angle * 100) / 100) + '°: ' + (!dy ? 'রেখাটি x অক্ষের সমান্তরাল।' : dy / dx > 0 ? 'ঢাল ধনাত্মক, কোণ সূক্ষ্ম।' : 'ঢাল ঋণাত্মক, কোণ স্থূল।');
+    }
+  }
+  draw('slope', svg + dot(A, 'A') + dot(B, 'B', 1), out);
+}
+
+let upright = false;
+function line() {
+  E('lSlant').style.display = upright ? 'none' : '';
+  E('lUp').style.display = upright ? '' : 'none';
+  const m = val('lm'), c = val('lc'), a = val('la');
+  if (upright) {
+    draw('line', seg([a, -9], [a, 9], '#0f766e', 3) + dot([a, 0], '(' + f(a) + ', 0)'),
+      '<span class="num">x = ' + f(a) + '</span><br>' + (a ? 'রেখাটি y অক্ষের সমান্তরাল। x অক্ষকে (' + f(a) + ', 0) বিন্দুতে কাটে, y অক্ষকে কাটে না।' : 'এটিই y অক্ষ।') + '<br>ঢাল নির্ণয় করা যায় না, তাই y = mx + c আকারে লেখা যায় না।');
+    return;
+  }
+  const mx = m === 1 ? 'x' : m === -1 ? '−x' : f(m) + 'x';
+  const eq = !m ? 'y = ' + f(c) : 'y = ' + mx + (c > 0 ? ' + ' + f(c) : c < 0 ? ' − ' + f(-c) : '');
+  let cut;
+  if (m) cut = 'x অক্ষের ছেদবিন্দু (' + frac(-2 * c, 2 * m) + ', 0)';
+  else cut = c ? 'x অক্ষের সমান্তরাল, তাই x অক্ষকে কাটে না' : 'এটিই x অক্ষ';
+  const quad = [];
+  const has = ['প্রথম', 'দ্বিতীয়', 'তৃতীয়', 'চতুর্থ'];
+  // A line meets a quadrant when some x of the required sign gives a y of the required sign.
+  [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach((q, i) => {
+    const slopeSign = Math.sign(m) * q[0] * q[1], level = c * q[1];
+    if (level > 0 || slopeSign > 0) quad.push(has[i]);
+  });
+  draw('line', seg([-20, -20 * m + c], [20, 20 * m + c], '#0f766e', 3) + dot([0, c], '(0, ' + f(c) + ')'),
+    '<span class="num">' + eq + '</span><br>y অক্ষের ছেদবিন্দু (0, ' + f(c) + ')।<br>' + cut + '।<br>' + (quad.length ? 'যে চতুর্ভাগ দিয়ে যায়: ' + quad.join(', ') + '।' : 'কোনো চতুর্ভাগের ভিতর দিয়ে যায় না।'));
+}
+
+const bind = (prefix, fn) => document.querySelectorAll('input[id^="' + prefix + '"]').forEach(i => i.oninput = fn);
+bind('o', point); bind('d', distance); bind('h', heron); bind('v', vertex); bind('s', slope); bind('l', line);
+chips('vPick', ['ত্রিভুজ', 'চতুর্ভুজ'], i => { sides = i + 3; vertex(); });
+chips('vDir', ['A থেকে পরপর', 'উল্টো ক্রমে'], i => { back = i === 1; vertex(); });
+chips('lPick', ['হেলানো বা আনুভূমিক', 'খাড়া (x = a)'], i => { upright = i === 1; line(); });
+
+point(); distance(); heron(); vertex(); slope(); line();
+fromHash();
+</script>
+</body></html>

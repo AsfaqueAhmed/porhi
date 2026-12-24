@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সামাজিক পরিবর্তন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সামাজিক পরিবর্তন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="base">দুই কাঠামো</button>
+  <button role="tab" data-lab-tab="factor">পরিবর্তনের উপাদান</button>
+  <button role="tab" data-lab-tab="tech">সুফল না সমস্যা</button>
+  <button role="tab" data-lab-tab="women">নারীর ভূমিকা</button>
+</div>
+<section class="panel" id="p-base"></section>
+<section class="panel" id="p-factor"></section>
+<section class="panel" id="p-tech"></section>
+<section class="panel" id="p-women"></section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+function sorter(d) {
+  const box = E('p-' + d.tab);
+  box.innerHTML = '<p class="lbl">' + d.intro + '</p><div class="card"><p class="lbl" data-n></p><p data-q class="num"></p><div class="row" data-c></div></div><p class="note" data-o role="status"></p><div class="row"><button class="btn" data-next>পরেরটি</button></div>';
+  const q = s => box.querySelector(s);
+  let i = 0, done = {};
+  const bn = n => String(n).replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
+  function show(picked) {
+    const [text, ans, why] = d.items[i];
+    q('[data-n]').textContent = 'উদাহরণ ' + bn(i + 1) + '/' + bn(d.items.length) + ' · প্রথম চেষ্টায় সঠিক ' + bn(Object.values(done).filter(Boolean).length);
+    q('[data-q]').textContent = text;
+    [...q('[data-c]').children].forEach((b, k) => b.setAttribute('aria-pressed', k === picked));
+    q('[data-o]').textContent = picked === undefined ? 'একটি উত্তর বেছে নাও।' : picked === ans ? 'ঠিক। ' + why : 'আবার ভাবো: এটি “' + d.cats[picked] + '” নয়।';
+  }
+  d.cats.forEach((c, k) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = c;
+    b.onclick = () => { if (!(i in done)) done[i] = k === d.items[i][1]; show(k); };
+    q('[data-c]').appendChild(b);
+  });
+  q('[data-next]').onclick = () => { i = (i + 1) % d.items.length; if (!i) done = {}; show(); };
+  show();
+}
+const DATA = [{"tab": "base", "title": "দুই কাঠামো", "intro": "উদাহরণটি মৌল কাঠামো, না উপরি কাঠামো?", "cats": ["মৌল কাঠামো", "উপরি কাঠামো"], "items": [["ফসল উৎপাদনের পদ্ধতি", 0, "উৎপাদন ব্যবস্থা মৌল কাঠামো।"], ["দেশের আইন-কানুন", 1, "আইন উপরি কাঠামো।"], ["শ্রমিক ও কারখানা-মালিকের উৎপাদন সম্পর্ক", 0, "উৎপাদনের সাথে যুক্ত সম্পর্ক মৌল কাঠামো।"], ["রাজনীতি", 1, "রাজনীতি উপরি কাঠামো।"], ["সংস্কৃতি", 1, "সংস্কৃতি উপরি কাঠামো।"]]}, {"tab": "factor", "title": "পরিবর্তনের উপাদান", "intro": "ঘটনাটি কোন উপাদানের উদাহরণ?", "cats": ["প্রাকৃতিক", "জৈবিক", "সাংস্কৃতিক", "অর্থনৈতিক", "শিক্ষা"], "items": [["নদীভাঙনে মানুষ ঘর ছেড়ে শহরে আসেন।", 0, "নদীভাঙন প্রাকৃতিক উপাদান।"], ["জন্ম ও মৃত্যুহার কমে যায়।", 1, "জনসংখ্যার হার জৈবিক উপাদান।"], ["বিদেশ ভ্রমণে নতুন আচার ও ধারণা আসে।", 2, "সংস্কৃতির আদান-প্রদান সাংস্কৃতিক উপাদান।"], ["বন্দর ও অবকাঠামোর উন্নয়ন হয়।", 3, "অবকাঠামো অর্থনৈতিক উপাদান।"], ["বিজ্ঞান ও বাণিজ্য বিষয়ে পড়াশোনা ছড়ায়।", 4, "শিক্ষার প্রসার পরিবর্তনের বিশেষ উপাদান।"]]}, {"tab": "tech", "title": "সুফল না সমস্যা", "intro": "প্রযুক্তি ও শিল্পায়নের ফলটি কোন দিকের?", "cats": ["সুফল", "সমস্যা"], "items": [["কারখানায় বহু মানুষের কর্মসংস্থান", 0, "শিল্পায়ন কাজ ও আয় বাড়ায়।"], ["শিল্পনগরীতে বস্তির বিস্তার", 1, "বাসস্থান ও নাগরিক সুবিধার অভাব থেকে বস্তি হয়।"], ["উন্নত বীজ ও সেচে বেশি ফলন", 0, "প্রযুক্তি কৃষি উৎপাদন বাড়িয়েছে।"], ["প্রবাসী স্বজনের সাথে মুহূর্তে কথা", 0, "যোগাযোগ প্রযুক্তি দূরত্ব কমায়।"], ["কিশোর অপরাধ বৃদ্ধি", 1, "নগরজীবনের অন্যতম সামাজিক সমস্যা।"], ["প্রযুক্তির পরোক্ষ প্রভাবে বেকারত্ব", 1, "যন্ত্র ও প্রযুক্তি কিছু কাজ কমাতে পারে।"]]}, {"tab": "women", "title": "নারীর ভূমিকা", "intro": "বাক্যটি পরিবর্তনের কারণ, না ফলাফল?", "cats": ["কারণ", "ফলাফল"], "items": [["মেয়েদের জন্য উপবৃত্তি চালু", 0, "উপবৃত্তি পড়ার সুযোগ বাড়িয়েছে।"], ["বোর্ড পরীক্ষায় মেয়েদের ভালো ফল", 1, "শিক্ষার সুযোগ ও গুরুত্ব বাড়ার ফল।"], ["শিল্পের প্রসার", 0, "শিল্প নারীকে বাইরের কর্মজগতে এনেছে।"], ["নারীর আয়ে সন্তানের পড়া ও চিকিৎসা", 1, "কর্মসংস্থানের ফল।"], ["অবৈতনিক শিক্ষা", 0, "খরচের বাধা কমিয়েছে।"], ["নারীর মর্যাদা ও ক্ষমতায়ন বৃদ্ধি", 1, "ভূমিকা পরিবর্তনের ফল।"]]}];
+DATA.forEach(sorter);
+fromHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নদ-নদী ও প্রাকৃতিক সম্পদ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+<style>.row .btn{flex:0 1 auto;max-width:100%}.num{font-size:17px}</style>
+</head>
+<body><div class="wrap">
+<h1>নদ-নদী ও প্রাকৃতিক সম্পদ ল্যাব</h1>
+<div class="tabs" role="tablist"><button role="tab" data-lab-tab="route">নদীর পথ</button><button role="tab" data-lab-tab="match">নদী চেনো</button><button role="tab" data-lab-tab="water">পানির সংকট</button><button role="tab" data-lab-tab="waterway">নদীপথ</button><button role="tab" data-lab-tab="manage">সম্পদ ও পানি</button><button role="tab" data-lab-tab="forest">বনভূমি</button></div>
+<section class="panel" id="p-route"></section><section class="panel" id="p-match"></section><section class="panel" id="p-water"></section><section class="panel" id="p-waterway"></section><section class="panel" id="p-manage"></section><section class="panel" id="p-forest"></section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function add(box, tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; box.appendChild(e); return e; }
+function note(box) { const n = add(box, 'p', 'note'); n.setAttribute('role', 'status'); return n; }
+function pick(box, items) {
+  const row = add(box, 'div', 'row card'), out = note(box);
+  const show = i => { [...row.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); out.textContent = items[i][1]; };
+  items.forEach((it, i) => { add(row, 'button', 'btn', it[0]).onclick = () => show(i); });
+  show(0);
+}
+function sorter(box, cats, items) {
+  const card = add(box, 'div', 'card'), count = add(card, 'p', 'lbl'), q = add(card, 'p', 'num'), row = add(card, 'div', 'row'), out = note(box);
+  const next = add(box, 'button', 'btn');
+  let i = 0, score = 0, done = false;
+  function draw() {
+    done = false;
+    count.textContent = 'প্রশ্ন ' + bn(i + 1) + ' / ' + bn(items.length) + ' · সঠিক ' + bn(score);
+    q.textContent = items[i][0];
+    out.textContent = 'ওপরের বিষয়টি কোন ঘরে পড়ে? একটি বোতাম চাপো।';
+    [...row.children].forEach(b => b.setAttribute('aria-pressed', 'false'));
+    next.textContent = 'বাদ দিয়ে পরেরটি';
+  }
+  cats.forEach((c, k) => {
+    const b = add(row, 'button', 'btn', c);
+    b.onclick = () => {
+      if (done) return;
+      done = true;
+      const ok = k === items[i][1];
+      if (ok) score++;
+      b.setAttribute('aria-pressed', 'true');
+      out.textContent = (ok ? 'ঠিক হয়েছে। ' : 'হয়নি। সঠিক ঘর: ' + cats[items[i][1]] + '। ') + items[i][2];
+      count.textContent = 'প্রশ্ন ' + bn(i + 1) + ' / ' + bn(items.length) + ' · সঠিক ' + bn(score);
+      next.textContent = i === items.length - 1 ? 'আবার শুরু' : 'পরেরটি';
+    };
+  });
+  next.onclick = () => { i++; if (i === items.length) { i = 0; score = 0; } draw(); };
+  draw();
+}
+function slider(box, label, min, max, value, render) {
+  const card = add(box, 'div', 'card'), l = add(card, 'label', 'lbl'), t = add(l, 'b'), input = add(l, 'input'), out = note(box);
+  input.type = 'range'; input.min = min; input.max = max; input.value = value;
+  const draw = () => { const [head, body] = render(+input.value); t.textContent = label + ': ' + head; out.textContent = body; };
+  input.oninput = draw; draw();
+}
+const panel = (id, intro) => { const p = E('p-' + id); add(p, 'p', 'lbl', intro); return p; };
+
+
+let p = panel('route', 'নদী বেছে নাও, তারপর স্লাইডার সরিয়ে উৎস থেকে সাগর পর্যন্ত চলো।');
+const R = {
+  'পদ্মা': ['হিমালয়ের গাঙ্গোত্রী হিমবাহে গঙ্গার উৎপত্তি।', 'উত্তর ভারতের কয়েকটি রাজ্য অতিক্রম করে।', 'চাঁপাইনবাবগঞ্জ দিয়ে পদ্মা নামে বাংলাদেশে ঢোকে।', 'গোয়ালন্দের কাছে যমুনার সঙ্গে মেলে।', 'চাঁদপুরে মেঘনার সঙ্গে মিলে বঙ্গোপসাগরে যায়।'],
+  'ব্রহ্মপুত্র-যমুনা': ['তিব্বতের মানস সরোবরে উৎপত্তি।', 'আসাম হয়ে এগোয়।', 'কুড়িগ্রাম দিয়ে বাংলাদেশে ঢোকে।', '১৭৮৭ সালের ভূমিকম্পের পর নতুন ধারা যমুনা সৃষ্টি হয়।', 'যমুনা গোয়ালন্দে পদ্মার সঙ্গে মেলে।'],
+  'মেঘনা': ['নাগা-মণিপুর অঞ্চলে বরাকের উৎপত্তি।', 'সিলেটে সুরমা ও কুশিয়ারার সঙ্গে মেলে।', 'আজমিরিগঞ্জের কাছে কালনী নামে দক্ষিণ-পশ্চিমে যায়, পরে মেঘনা নাম নেয়।', 'ভৈরব বাজার পেরিয়ে পুরাতন ব্রহ্মপুত্রের সঙ্গে মেলে।', 'চাঁদপুরে পদ্মার সঙ্গে মিলে সাগরে যায়।']
+};
+const row = add(p, 'div', 'row card'), holder = add(p, 'div');
+function river(name) {
+  holder.textContent = '';
+  [...row.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === name));
+  slider(holder, 'ধাপ', 1, 5, 1, s => [bn(s) + ' / ৫', name + ': ' + R[name][s - 1]]);
+}
+Object.keys(R).forEach(n => { add(row, 'button', 'btn', n).onclick = () => river(n); });
+river('পদ্মা');
+
+p = panel('match', 'বর্ণনা পড়ে সঠিক নদীটি বেছে নাও।');
+sorter(p, ['কর্ণফুলী', 'তিস্তা', 'পশুর', 'সাঙ্গু', 'নাফ', 'মাতামুহুরী'], [['সিকিম থেকে এসে নীলফামারী দিয়ে প্রবেশ', 1, 'দৈর্ঘ্য ১৭৭ কি.মি.।'], ['এর তীরে চট্টগ্রাম সমুদ্রবন্দর', 0, 'উৎস লুসাই পাহাড়।'], ['মংলা বন্দরে জাহাজ যাওয়ার গভীর নদী', 2, 'সুন্দরবনের ভেতর দিয়ে সাগরে পড়ে।'], ['মিয়ানমার সীমান্তের নদী', 4, 'দৈর্ঘ্য প্রায় ৫৬ কি.মি.।'], ['থানচি দিয়ে প্রবেশ, দৈর্ঘ্য ২৯৪ কি.মি.', 3, 'উৎস উত্তর আরাকান পাহাড়।'], ['মাইভার পর্বতে উৎপত্তি', 5, 'চকরিয়ার পাশ দিয়ে সাগরে পড়ে।']]);
+
+p = panel('water', 'প্রতিটি কাজ নদীর প্রবাহ রক্ষা করে, না ক্ষতি করে?');
+sorter(p, ['রক্ষা করে', 'ক্ষতি করে'], [['প্রয়োজনমতো তলদেশের পলি খনন', 0, 'গভীরতা ও প্রবাহ ফেরে।'], ['নদী ভরাট করে স্থাপনা নির্মাণ', 1, 'দখলে প্রবাহ বাধা পায়।'], ['পাম্পে অতিরিক্ত পানি তোলা', 1, 'মূল নদীর পানি কমে।'], ['বর্ষার পানি ধরে রাখতে জলাধার', 0, 'শুষ্ক মৌসুমে পানি মেলে।'], ['নিয়ম না মেনে যত্রতত্র কালভার্ট', 1, 'নদী স্বাভাবিক গতি হারায়।'], ['শিল্পবর্জ্য সরাসরি নদীতে ফেলা', 1, 'পানি দূষিত হয়।']]);
+
+p = panel('waterway', 'মোট ৯,৮৩৩ কি.মি. নদীপথের কতটুকু হিসাবে ধরবে, স্লাইডারে বেছে নাও।');
+slider(p, 'নদীপথ', 0, 1, 1, v => v ? ['সারা বছর সচল', '৩,৮৬৫ কি.মি., অর্থাৎ মোটের প্রায় ৩৯%। বাকি ৫,৯৬৮ কি.মি. সারা বছর সচল থাকে না।'] : ['মোট', '৯,৮৩৩ কি.মি. (পাঠ্যবই অনুযায়ী প্রায়)।']);
+sorter(p, ['যাতায়াত ও বাণিজ্য', 'জলবিদ্যুৎ', 'সেচ'], [['কাপ্তাই বাঁধে টারবাইন ঘোরানো', 1, 'পানির বেগে বিদ্যুৎ হয়।'], ['কার্গো জাহাজে পণ্য পাঠানো', 0, 'কম খরচে অনেক পণ্য যায়।'], ['গঙ্গা-কপোতাক্ষের পানি জমিতে দেওয়া', 2, 'কুষ্টিয়া, যশোর, খুলনার চাষ উপকৃত।'], ['লঞ্চে যাত্রী পারাপার', 0, 'দক্ষিণাঞ্চলের গুরুত্বপূর্ণ যোগাযোগ।'], ['মেঘনার পানিতে কুমিল্লার চাষ', 2, 'ফলন বাড়ে।']]);
+
+p = panel('manage', 'সমস্যা বেছে সমাধান দেখো, তারপর সম্পদ চেনো।');
+pick(p, [['নাব্যতা সংকট', 'বন্যা নিয়ন্ত্রণ ও শুকিয়ে যাওয়া নদী খনন করতে হবে।'], ['শুষ্ক মৌসুমে অভাব', 'সংযোগ খাল ও রিজার্ভার খনন করে বর্ষার পানি ধরে রাখতে হবে।'], ['লবণাক্ততা', 'উজান থেকে মিঠা পানির প্রবাহ এবং অভিন্ন নদী কমিশন কার্যকর করা দরকার।'], ['দখল ও দূষণ', 'নেতৃত্ব, শিক্ষক, শিক্ষার্থী ও নাগরিক সমাজের সক্রিয় ভূমিকা দরকার।'], ['রাসায়নিক দূষণ', 'সার ও কীটনাশক পরিমিত ব্যবহার করতে হবে।']]);
+sorter(p, ['কৃষিজ', 'বনজ', 'মৎস্য', 'খনিজ', 'সৌর'], [['ধান ও পাট', 0, 'চাষ করে পাওয়া যায়।'], ['কয়লা ও চুনাপাথর', 3, 'মাটির নিচের সম্পদ।'], ['কাঠ, মধু ও মোম', 1, 'বন থেকে আসে।'], ['হাওড় ও সাগরের মাছ', 2, 'জলাশয়ের সম্পদ।'], ['রোদ থেকে বিদ্যুৎ', 4, 'সূর্যের শক্তি।'], ['প্রাকৃতিক গ্যাস', 3, 'খনি থেকে তোলা হয়।']]);
+
+p = panel('forest', 'বনভূমির হার বদলে প্রয়োজনের সঙ্গে তুলনা করো, তারপর গাছ সাজাও।');
+slider(p, 'বনভূমি (শতাংশ)', 0, 30, 17, v => [bn(v) + '%', (v < 20 ? 'প্রয়োজনের চেয়ে কম। ২০% হতে আরও ' + bn(20 - v) + ' শতাংশ বিন্দু দরকার।' : v <= 25 ? 'প্রয়োজনীয় ২০-২৫% সীমার মধ্যে।' : 'ন্যূনতম চাহিদা পূরণ হয়ে ২৫% ছাড়িয়েছে।') + (v === 17 ? ' পাঠ্যবই অনুযায়ী এটিই বাংলাদেশের হার।' : '')]);
+sorter(p, ['চিরহরিৎ ও পত্রপতনশীল', 'পাতাঝরা শালবন', 'ম্যানগ্রোভ'], [['গর্জন', 0, 'পাহাড়ি বনের গাছ।'], ['সুন্দরী', 2, 'লোনা ভেজা মাটির গাছ।'], ['গজারি', 1, 'শালেরই আরেক নাম।'], ['গোলপাতা', 2, 'সুন্দরবনে জন্মে।'], ['চাপালিশ', 0, 'চট্টগ্রাম-সিলেটের বনে।'], ['বহেড়া', 1, 'শালবনে জন্মে।']]);
+
+fromHash();
+</script>
+</body>
+</html>

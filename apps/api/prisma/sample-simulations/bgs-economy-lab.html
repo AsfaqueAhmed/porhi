@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অর্থনীতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>অর্থনীতি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="gnp">জাতীয় উৎপাদন</button>
+  <button role="tab" data-lab-tab="percap">GDP ও মাথাপিছু আয়</button>
+  <button role="tab" data-lab-tab="sector">খাত বাছাই</button>
+  <button role="tab" data-lab-tab="problem">দারিদ্র্যের চক্র</button>
+  <button role="tab" data-lab-tab="develop">উন্নয়ন হলো কি?</button>
+  <button role="tab" data-lab-tab="trade">বৈদেশিক সম্পর্ক</button>
+</div>
+
+<section class="panel" id="p-gnp">
+<p class="lbl">প্রতিটি ধাপের বিক্রয়মূল্য (টাকা) বদলাও। আগের ধাপের দামের চেয়ে কম দাম ধরা হবে না।</p>
+<div class="card"><label class="lbl">তুলা = <b id="g0v"></b><input type="range" id="g0" min="100" max="600" step="50" value="500"></label>
+<label class="lbl">সুতায় যোগ হওয়া মূল্য = <b id="g1v"></b><input type="range" id="g1" min="0" max="600" step="50" value="300"></label>
+<label class="lbl">কাপড়ে যোগ হওয়া মূল্য = <b id="g2v"></b><input type="range" id="g2" min="0" max="600" step="50" value="400"></label>
+<label class="lbl">শার্টে যোগ হওয়া মূল্য = <b id="g3v"></b><input type="range" id="g3" min="0" max="1000" step="50" value="800"></label></div>
+<div class="card scroll"><table id="gTab"></table></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-percap">
+<p class="lbl">কল্পিত দেশ। আয় কোটি ডলারে, জনসংখ্যা কোটিতে।</p>
+<div class="card"><label class="lbl">GDP = <b id="pGv"></b><input type="range" id="pG" min="2000" max="20000" step="500" value="7000"></label>
+<label class="lbl">বিদেশে থাকা নাগরিকের আয় X = <b id="pXv"></b><input type="range" id="pX" min="0" max="3000" step="100" value="500"></label>
+<label class="lbl">দেশে থাকা বিদেশির আয় M = <b id="pMv"></b><input type="range" id="pM" min="0" max="3000" step="100" value="500"></label>
+<label class="lbl">জনসংখ্যা = <b id="pPv"></b><input type="range" id="pP" min="1" max="20" value="14"></label></div>
+<p class="note" id="pOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-sector">
+<p class="lbl">কাজটি কোন খাতে পড়ে? (পাঠ্যবইয়ের সারণি অনুযায়ী)</p>
+<div class="card"><p class="num" id="sQ"></p><div class="row" id="sPick"></div></div>
+<p class="note" id="sOut" role="status"></p>
+<div class="row"><button class="btn" id="sNext">পরেরটি</button></div>
+</section>
+
+<section class="panel" id="p-problem">
+<p class="lbl">ধাপে ধাপে চক্রটি দেখো, তারপর কোথায় ভাঙা যায় ভাবো।</p>
+<div class="card"><ol id="cList"></ol><div class="row"><button class="btn" id="cNext">পরের ধাপ</button><button class="btn" id="cReset">আবার শুরু</button></div></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-develop">
+<p class="lbl">এক বছরের বৃদ্ধির হার বদলাও।</p>
+<div class="card"><label class="lbl">জাতীয় আয় বৃদ্ধি = <b id="dYv"></b>%<input type="range" id="dY" min="0" max="10" value="6"></label>
+<label class="lbl">জনসংখ্যা বৃদ্ধি = <b id="dNv"></b>%<input type="range" id="dN" min="0" max="5" value="2"></label>
+<label class="lbl">দ্রব্যমূল্য বৃদ্ধি = <b id="dPv"></b>%<input type="range" id="dP" min="0" max="10" value="0"></label></div>
+<p class="note" id="dOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-trade">
+<p class="lbl">রপ্তানি আয় ও আমদানি ব্যয় (বিলিয়ন ডলার, কল্পিত) বদলাও।</p>
+<div class="card"><label class="lbl">রপ্তানি আয় = <b id="tXv"></b><input type="range" id="tX" min="10" max="100" value="40"></label>
+<label class="lbl">আমদানি ব্যয় = <b id="tMv"></b><input type="range" id="tM" min="10" max="100" value="60"></label></div>
+<p class="note" id="tOut" role="status"></p>
+<div class="card"><p class="num" id="aQ"></p><div class="row" id="aPick"></div><p id="aOut" role="status"></p><button class="btn" id="aNext">পরেরটি</button></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const two = n => bn(Number(n.toFixed(2)));
+function bind(ids, draw) {
+  ids.forEach(id => E(id).oninput = draw);
+  draw();
+}
+function values(ids) {
+  return ids.map(id => { const v = Number(E(id).value); E(id + 'v').textContent = bn(v); return v; });
+}
+
+bind(['g0', 'g1', 'g2', 'g3'], () => {
+  const add = values(['g0', 'g1', 'g2', 'g3']);
+  let price = 0, all = 0;
+  const rows = ['তুলা', 'সুতা', 'কাপড়', 'শার্ট'].map((name, i) => {
+    price += add[i]; all += price;
+    return `<tr><td>${name}</td><td>${bn(price)}</td><td>${bn(add[i])}</td></tr>`;
+  });
+  E('gTab').innerHTML = '<tr><th>ধাপ</th><th>বিক্রয়মূল্য</th><th>নতুন যোগ</th></tr>' + rows.join('');
+  E('gOut').innerHTML = `জাতীয় উৎপাদনে ধরা হবে শুধু চূড়ান্ত দ্রব্য শার্টের দাম <b>${bn(price)} টাকা</b>। সব ধাপের দাম যোগ করলে হতো ${bn(all)} টাকা, অর্থাৎ ${bn(all - price)} টাকা বারবার গণনা।`;
+});
+
+bind(['pG', 'pX', 'pM', 'pP'], () => {
+  const [g, x, m, p] = values(['pG', 'pX', 'pM', 'pP']);
+  const n = g + x - m;
+  const cmp = x > m ? 'X বেশি, তাই GNP, GDP-এর চেয়ে বড়।' : x < m ? 'M বেশি, তাই GNP, GDP-এর চেয়ে ছোট।' : 'X ও M সমান, তাই GNP = GDP।';
+  E('pOut').innerHTML = `GNP = ${bn(g)} + (${bn(x)} − ${bn(m)}) = <b>${bn(n)}</b> কোটি ডলার। ${cmp}<br>মাথাপিছু আয় = ${bn(n)} ÷ ${bn(p)} = <b>${two(n / p)}</b> ডলার (GNP-কে জাতীয় আয় ধরে)।`;
+});
+
+function chips(box, labels, pick) {
+  E(box).innerHTML = '';
+  return labels.map((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...E(box).children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    E(box).appendChild(b);
+    return b;
+  });
+}
+function quiz(q, box, out, next, names, items, hint) {
+  let i = 0;
+  const show = () => {
+    const [text, answer, why] = items[i];
+    E(q).textContent = `${bn(i + 1)}/${bn(items.length)}: ${text}`;
+    E(out).textContent = hint;
+    chips(box, names, k => { E(out).textContent = (k === answer ? 'ঠিক! ' : 'হলো না, আবার ভাবো। ') + (k === answer ? why : ''); });
+  };
+  E(next).onclick = () => { i = (i + 1) % items.length; show(); };
+  show();
+}
+quiz('sQ', 'sPick', 'sOut', 'sNext', ['কৃষি', 'শিল্প', 'সেবা'], [
+  ['নদীতে মাছ ধরা', 0, 'মৎস্য সম্পদ কৃষিখাতে।'],
+  ['বাড়ি ও সেতু নির্মাণ', 1, 'সব নির্মাণ শিল্পখাতে।'],
+  ['বিদ্যালয়ে পড়ানো', 2, 'শিক্ষা সেবাখাতে।'],
+  ['প্রাকৃতিক গ্যাস উত্তোলন', 1, 'খনিজ ও খনন শিল্পখাতে।'],
+  ['ব্যাংক ও বিমার কাজ', 2, 'আর্থিক ও বিমা কার্যক্রম সেবাখাতে।'],
+  ['বন থেকে কাঠ সংগ্রহ', 0, 'বনজ সম্পদ কৃষিখাতে।'],
+  ['কারখানায় কাপড় তৈরি', 1, 'ম্যানুফ্যাকচারিং শিল্পখাতে।'],
+  ['পাইকারি ও খুচরা ব্যবসা', 2, 'সারণিতে এটি সেবাখাতে।']
+], 'একটি খাত বেছে নাও।');
+
+const cycle = [
+  ['মাথাপিছু আয় কম', 'আয়ের বেশির ভাগ নিত্যপ্রয়োজনে খরচ হয়। ভাঙার উপায়: দক্ষতা প্রশিক্ষণ।'],
+  ['সঞ্চয় কম', 'হাতে উদ্বৃত্ত থাকে না। ভাঙার উপায়: আয় বাড়ানো ও সঞ্চয়ের সুযোগ।'],
+  ['মূলধন গঠন ও বিনিয়োগ কম', 'নতুন শিল্প গড়ার অর্থ থাকে না। ভাঙার উপায়: সহজ ঋণ, অবকাঠামো, সুশাসন।'],
+  ['নতুন কর্মসংস্থান কম', 'বেকারত্ব থাকে। ভাঙার উপায়: শিল্পায়ন ও উদ্যোক্তা তৈরি।']
+];
+let step = 1;
+function drawCycle() {
+  E('cList').innerHTML = cycle.slice(0, step).map(c => `<li>${c[0]}</li>`).join('');
+  E('cOut').textContent = cycle[step - 1][1] + (step === cycle.length ? ' এরপর আয় আবার কম থাকে, চক্র ঘুরতে থাকে।' : '');
+  E('cNext').disabled = step === cycle.length;
+}
+E('cNext').onclick = () => { if (step < cycle.length) step++; drawCycle(); };
+E('cReset').onclick = () => { step = 1; drawCycle(); };
+drawCycle();
+
+bind(['dY', 'dN', 'dP'], () => {
+  const [y, n, p] = values(['dY', 'dN', 'dP']);
+  const money = (100 + y) / (100 + n);
+  const real = money / (1 + p / 100);
+  const change = Math.round((real - 1) * 10000) / 100;
+  const verdict = change > 0 ? 'মাথাপিছু প্রকৃত আয় বেড়েছে। দীর্ঘদিন চললে ও সুষম বণ্টন হলে উন্নয়ন বলা যাবে।' : change < 0 ? 'প্রকৃত আয় কমেছে, জীবনযাত্রার মান নামবে।' : 'প্রকৃত আয় প্রায় একই; উন্নয়ন হয়নি।';
+  E('dOut').innerHTML = `আগের মাথাপিছু আয় ১০০ হলে এখন আর্থিক ${two(money * 100)}, দাম বাদ দিয়ে প্রকৃত <b>${two(real * 100)}</b>। ${verdict}<br><span class="lbl">ধরা হয়েছে, দেওয়া হারে দেশের আর্থিক জাতীয় আয় বেড়েছে।</span>`;
+});
+
+bind(['tX', 'tM'], () => {
+  const [x, m] = values(['tX', 'tM']);
+  E('tOut').innerHTML = x < m ? `<b>${bn(m - x)}</b> বিলিয়ন ডলার বাণিজ্য ঘাটতি।` : x > m ? `<b>${bn(x - m)}</b> বিলিয়ন ডলার বাণিজ্য উদ্বৃত্ত।` : 'রপ্তানি ও আমদানি সমান; ঘাটতি বা উদ্বৃত্ত নেই।';
+});
+quiz('aQ', 'aPick', 'aOut', 'aNext', ['রপ্তানি', 'আমদানি', 'ঋণ', 'অনুদান'], [
+  ['বাংলাদেশ বিদেশে তৈরি পোশাক বিক্রি করল', 0, 'পোশাক প্রধান রপ্তানি পণ্য।'],
+  ['বিদেশ থেকে পেট্রোলিয়াম কেনা হলো', 1, 'জ্বালানি আমদানি পণ্য।'],
+  ['সুদসহ শোধযোগ্য অর্থ নেওয়া হলো', 2, 'ঋণ শোধ করতে হয়।'],
+  ['ফেরত দিতে হবে না এমন সহায়তা এল', 3, 'অনুদান শোধ করতে হয় না।'],
+  ['বিদেশ থেকে সার কেনা হলো', 1, 'সার আমদানি পণ্য।'],
+  ['হিমায়িত চিংড়ি বিদেশে পাঠানো হলো', 0, 'চিংড়ি রপ্তানি পণ্য।']
+], 'ধরনটি বেছে নাও।');
+fromHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আন্দোলন ও জাতীয়তাবাদ ল্যাব</title>
+<style>
+
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.opts .btn{flex:1 1 130px;text-align:left}.q{font-weight:700;margin:0 0 4px;overflow-wrap:anywhere}.bar{height:16px;border-radius:8px;background:var(--teal);min-width:2px}.bar.b{background:#b45309}ol{margin:6px 0;padding-left:22px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>আন্দোলন ও জাতীয়তাবাদ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="order">ভাষার সময়রেখা</button>
+  <button role="tab" data-lab-tab="match">কার সৃষ্টি, কী ঘটনা</button>
+  <button role="tab" data-lab-tab="seats54">১৯৫৪ এর আসন</button>
+  <button role="tab" data-lab-tab="gap">বৈষম্য</button>
+  <button role="tab" data-lab-tab="six">৬ দফা মেলাও</button>
+  <button role="tab" data-lab-tab="seats70">১৯৭০ এর ফল</button>
+</div>
+<section class="panel" id="p-order"></section>
+<section class="panel" id="p-match"></section>
+<section class="panel" id="p-seats54"></section>
+<section class="panel" id="p-gap"></section>
+<section class="panel" id="p-six"></section>
+<section class="panel" id="p-seats70"></section>
+</div>
+<script>
+const TABS = [
+  ["order", "ভাষার সময়রেখা", "১৯৪৭-১৯৪৮ সালের ঘটনা সাজাও।", "order", [["২ সেপ্টেম্বর ১৯৪৭", "তমদ্দুন মজলিস গঠন"], ["২৫ ফেব্রুয়ারি ১৯৪৮", "গণপরিষদে বাংলার দাবি"], ["১১ মার্চ ১৯৪৮", "বাংলা ভাষা দাবি দিবস"], ["১৫ মার্চ ১৯৪৮", "৮ দফা চুক্তি"], ["২১ মার্চ ১৯৪৮", "জিন্নাহর উর্দু ঘোষণা"]]],
+  ["match", "কার সৃষ্টি, কী ঘটনা", "প্রতিটি কার্ড কার সঙ্গে যায়?", "sorter", ["গাফ্ফার চৌধুরী", "আবদুল লতিফ", "মুনীর চৌধুরী", "আলাউদ্দিন আল আজাদ", "জহির রায়হান"], [["আমার ভাইয়ের রক্তে রাঙানো একুশে ফেব্রুয়ারি", 0, "গানটির রচয়িতা আবদুল গাফ্ফার চৌধুরী।"], ["ওরা আমার মুখের ভাষা কাইড়া নিতে চায়", 1, "আবদুল লতিফ রচনা ও সুর করেন।"], ["নাটক ‘কবর’", 2, "জেলে বসে লেখা।"], ["কবিতা ‘স্মৃতির মিনার’", 3, "কবিতাটি আলাউদ্দিন আল আজাদের লেখা।"], ["উপন্যাস ‘আরেক ফাল্গুন’", 4, "প্রকাশের সাল হিসেবে বই ১৯৬৯ বলেছে।"]]],
+  ["seats54", "১৯৫৪ এর আসন", "২৩৭টি মুসলিম আসনের ভাগ দেখো।", "bars", [["যুক্তফ্রন্ট ও মুসলিম লীগ", "যুক্তফ্রন্ট", 223, "মুসলিম লীগ", 9, "টি", "বাকি ২৩৭ − ২২৩ − ৯ = ৫টি আসন অন্যরা পায়।"], ["যুক্তফ্রন্ট ও বাকি সবাই", "যুক্তফ্রন্ট", 223, "অন্য সবাই", 14, "টি", "যুক্তফ্রন্ট প্রায় ৯৪% মুসলিম আসন পায়।"]]],
+  ["gap", "বৈষম্য", "একটি ক্ষেত্র বেছে দুই অঞ্চল তুলনা করো।", "bars", [["বাজেট ১৯৫৫-৬০", "পশ্চিম", 500, "পূর্ব (প্রায়)", 113, " কোটি টাকা", "পশ্চিম পায় প্রায় ৪.৪ গুণ।"], ["দেশরক্ষা ১৯৬৬", "পশ্চিম", 91.9, "পূর্ব", 8.1, "%", "সারণির সবচেয়ে বড় ব্যবধান।"], ["শিল্প ১৯৬৬", "পশ্চিম", 74.3, "পূর্ব", 25.7, "%", "ব্যবধান ৪৮.৬ শতাংশ বিন্দু।"], ["শিক্ষা ১৯৬৬", "পশ্চিম", 72.7, "পূর্ব", 27.3, "%", "ব্যবধান ৪৫.৪ শতাংশ বিন্দু।"], ["মেজর ১৯৫৬", "পশ্চিম", 590, "পূর্ব", 10, " জন", "সেনাবাহিনীতে মেজর পদের চিত্র।"]]],
+  ["six", "৬ দফা মেলাও", "ঘটনাটি কোন দফার বিষয়?", "sorter", ["১ম", "২য়", "৩য়", "৪র্থ", "৫ম", "৬ষ্ঠ"], [["অঞ্চল নিজেই কর বসাবে।", 3, "চতুর্থ দফা: কর ধার্যের ক্ষমতা আঞ্চলিক সরকারের।"], ["সর্বজনীন ভোটে সংসদীয় সরকার।", 0, "প্রথম দফা শাসনব্যবস্থা নিয়ে।"], ["কেন্দ্রে থাকবে শুধু প্রতিরক্ষা ও পররাষ্ট্র।", 1, "দ্বিতীয় দফা কেন্দ্রের ক্ষমতা নিয়ে।"], ["রপ্তানির ডলারের মালিক অঙ্গরাজ্য।", 4, "পঞ্চম দফা বৈদেশিক মুদ্রা নিয়ে।"], ["দুই অঞ্চলের আলাদা বিনিয়োগযোগ্য মুদ্রা।", 2, "তৃতীয় দফা মুদ্রা নিয়ে।"], ["আঞ্চলিক নিরাপত্তায় আধা সামরিক বাহিনী।", 5, "ষষ্ঠ দফা।"]]],
+  ["seats70", "১৯৭০ এর ফল", "আসন ও ভোটার তুলনা করো।", "bars", [["জাতীয় পরিষদ (পূর্ব, সাধারণ)", "মোট আসন", 162, "আওয়ামী লীগ", 160, "টি", "মাত্র ২টি আসন বাকি। মহিলা আসনসহ দলটির মোট ১৬৭।"], ["প্রাদেশিক পরিষদ", "মোট আসন", 310, "আওয়ামী লীগ", 298, "টি", "১০টি মহিলা আসনসহ হিসাব।"], ["ভোটার", "পূর্ব পাকিস্তান", 322, "পশ্চিম পাকিস্তান", 242, " লাখ", "মোট ৫৬৪ লাখ। পশ্চিমের সংখ্যাটি বিয়োগ করে পাওয়া।"]]],
+];
+
+const E = id => document.getElementById(id);
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+/* Put events in date order by tapping them. items are given in the correct order. */
+function order(box, items) {
+  const card = el('div', 'card'), list = el('ol'), opts = el('div', 'opts'), note = el('p', 'note'), again = el('button', 'btn', 'আবার শুরু');
+  note.setAttribute('role', 'status');
+  card.append(el('p', 'q', 'কোনটি আগে ঘটেছিল? ক্রমানুসারে ট্যাপ করো।'), list, opts);
+  box.append(card, note, again);
+  function start() {
+    let next = 0; list.textContent = ''; opts.textContent = '';
+    note.textContent = 'প্রথম ঘটনাটি বেছে নাও।';
+    items.map((it, i) => i).sort((a, b) => (a * 3 + 2) % items.length - (b * 3 + 2) % items.length || b - a).forEach(i => {
+      const b = el('button', 'btn', items[i][1]);
+      b.onclick = () => {
+        if (i !== next) { note.textContent = '✗ এর আগে আরও ঘটনা আছে।'; return; }
+        list.append(el('li', '', items[i][0] + ': ' + items[i][1])); b.remove(); next++;
+        note.textContent = next === items.length ? '✓ সব ঘটনা সঠিক ক্রমে সাজানো হয়েছে।' : '✓ ঠিক। ' + items[i][0] + '। এবার পরেরটি।';
+      };
+      opts.append(b);
+    });
+  }
+  again.onclick = start; start();
+}
+/* One question at a time: pick the group each card belongs to. */
+function sorter(box, groups, cards) {
+  const card = el('div', 'card'), q = el('p', 'q'), count = el('p', 'lbl'), opts = el('div', 'opts'), note = el('p', 'note'), next = el('button', 'btn', 'পরেরটি');
+  note.setAttribute('role', 'status');
+  card.append(count, q, opts); box.append(card, note, next);
+  let n = 0, right = 0, done = false;
+  function show() {
+    done = false; q.textContent = cards[n][0]; count.textContent = 'কার্ড ' + bn(n + 1) + '/' + bn(cards.length) + ' · প্রথম চেষ্টায় ঠিক: ' + bn(right);
+    note.textContent = 'একটি উত্তর বেছে নাও।'; opts.textContent = ''; let tried = false;
+    groups.forEach((g, i) => {
+      const b = el('button', 'btn', g);
+      b.onclick = () => {
+        if (done) return;
+        if (i === cards[n][1]) { done = true; if (!tried) right++; b.setAttribute('aria-pressed', 'true'); note.textContent = '✓ ঠিক। ' + cards[n][2]; count.textContent = 'কার্ড ' + bn(n + 1) + '/' + bn(cards.length) + ' · প্রথম চেষ্টায় ঠিক: ' + bn(right); }
+        else { tried = true; note.textContent = '✗ এটি নয়, আবার ভাবো।'; }
+      };
+      opts.append(b);
+    });
+  }
+  next.onclick = () => { n = (n + 1) % cards.length; if (!n) right = 0; show(); };
+  show();
+}
+/* Pick a case and compare two shares as bars. rows: [label, aName, a, bName, b, unit, note] */
+function bars(box, rows) {
+  const pick = el('div', 'opts'), card = el('div', 'card'), note = el('p', 'note');
+  note.setAttribute('role', 'status'); box.append(pick, card, note);
+  const show = i => {
+    const [label, an, a, bName, b, unit, extra] = rows[i];
+    [...pick.children].forEach((c, k) => c.setAttribute('aria-pressed', k === i));
+    card.textContent = ''; card.append(el('p', 'q', label));
+    [[an, a, ''], [bName, b, ' b']].forEach(([name, v, cls]) => {
+      card.append(el('p', 'lbl', name + ': ' + bn(v) + unit));
+      const bar = el('div', 'bar' + cls); bar.style.width = (v / Math.max(a, b) * 100) + '%'; card.append(bar);
+    });
+    note.textContent = extra;
+  };
+  rows.forEach((r, i) => { const b = el('button', 'btn', r[0]); b.onclick = () => show(i); pick.append(b); });
+  show(0);
+}
+const KIND = { order, sorter, bars };
+TABS.forEach(([id, label, intro, kind, ...args]) => {
+  const tab = document.querySelector('[data-lab-tab="' + id + '"]');
+  tab.onclick = () => showTab(id, true);
+  const box = E('p-' + id); box.append(el('p', 'lbl', intro)); KIND[kind](box, ...args);
+});
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ইন্টারনেট ও ওয়েব ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.q{margin:0 0 10px}.q b{display:block;margin-bottom:6px;overflow-wrap:anywhere}.btn{max-width:100%;overflow-wrap:anywhere}.on2{background:var(--teal-l);border-color:var(--teal)}.bar{height:14px;background:var(--teal);border-radius:7px}label.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ইন্টারনেট ও ওয়েব ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="content">কনটেন্ট বাছাই</button>
+  <button role="tab" data-lab-tab="ebook">ই-বুকের প্রকার</button>
+  <button role="tab" data-lab-tab="study">পড়ার প্রস্তুতি</button>
+  <button role="tab" data-lab-tab="site">পেইজ, সাইট, পোর্টাল</button>
+  <button role="tab" data-lab-tab="server">অনুরোধ ও জবাব</button>
+  <button role="tab" data-lab-tab="url">URL ভাঙো</button>
+</div>
+
+<section class="panel" id="p-content">
+<p class="lbl">প্রতিটি কনটেন্ট কোন ধরনের?</p>
+<div id="s1"></div>
+</section>
+
+<section class="panel" id="p-ebook">
+<p class="lbl">বর্ণনা দেখে ই-বুকের প্রকার বেছে নাও।</p>
+<div id="s2"></div>
+</section>
+
+<section class="panel" id="p-study">
+<p class="lbl">একজন শিক্ষার্থীর কাছে কী কী আছে তা টিক দাও।</p>
+<div class="card" id="need"></div><p class="note" id="needOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-site">
+<p class="lbl">উদাহরণটি কী?</p>
+<div id="s4"></div>
+</section>
+
+<section class="panel" id="p-server">
+<p class="lbl">আগে ধাপগুলো দেখো, তারপর ডাউনলোড আর আপলোড আলাদা করো।</p>
+<div id="t5"></div><div id="s5"></div>
+</section>
+
+<section class="panel" id="p-url">
+<p class="lbl">একটি ঠিকানা বেছে নাও বা নিজে লেখো।</p>
+<div class="card"><div class="row" id="uPick"></div><p><label class="lbl">ঠিকানা<br><input type="text" id="uIn" autocomplete="off" autocapitalize="off"></label></p></div><p class="note" id="uOut" role="status" style="white-space:pre-line"></p><p class="lbl">কোন কমান্ড লাগবে?</p><div id="s6"></div>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+// Sort each item into a group; items are [text, group index, reason].
+function sorter(id, groups, items) {
+  const box = E(id), list = el('div'), out = el('p', 'note'), picks = {};
+  out.setAttribute('role', 'status');
+  const score = last => { const done = Object.keys(picks).length, ok = Object.keys(picks).filter(i => picks[i] === items[i][1]).length;
+    out.textContent = (last ? last + ' ' : 'প্রতিটির জন্য একটি ঘর বেছে নাও। ') + 'সঠিক ' + bn(ok) + '/' + bn(done) + ', মোট ' + bn(items.length) + 'টি।'; };
+  items.forEach(([text, right, why], i) => {
+    const card = el('div', 'card q'), row = el('div', 'row'), fb = el('p', 'lbl', 'এখনো বাছোনি।');
+    card.append(el('b', '', text), row, fb);
+    groups.forEach((g, k) => { const b = el('button', 'btn', g); b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { picks[i] = k; [...row.children].forEach(c => c.setAttribute('aria-pressed', c === b));
+        fb.textContent = (k === right ? '✓ ঠিক। ' : '✗ হয়নি। ') + (k === right ? why : 'আবার ভাবো।'); score(text + (k === right ? ': ঠিক।' : ': ভুল।')); };
+      row.append(b); });
+    list.append(card);
+  });
+  const reset = el('button', 'btn', 'আবার শুরু');
+  reset.onclick = () => { box.textContent = ''; sorter(id, groups, items); };
+  box.append(out, list, reset); score('');
+}
+// Walk through [heading, detail] steps.
+function stepper(id, steps) {
+  const box = E(id), head = el('p', 'num'), body = el('p', 'note'), row = el('div', 'row'), prev = el('button', 'btn', 'আগের ধাপ'), next = el('button', 'btn', 'পরের ধাপ'), card = el('div', 'card');
+  let i = 0; body.setAttribute('role', 'status');
+  const draw = () => { head.textContent = 'ধাপ ' + bn(i + 1) + '/' + bn(steps.length) + ': ' + steps[i][0]; body.textContent = steps[i][1]; prev.disabled = i === 0; next.disabled = i === steps.length - 1; };
+  prev.onclick = () => { i--; draw(); }; next.onclick = () => { i++; draw(); };
+  row.append(prev, next); card.append(head, body, row); box.append(card); draw();
+}
+sorter("s1", ["টেক্সট", "ছবি", "অডিও", "ভিডিও"], [["ব্লগ পোস্ট", 0, "লিখিত কনটেন্ট।"], ["ইনফো-গ্রাফিক্স", 1, "বই একে ছবির ভাগে রেখেছে।"], ["রেকর্ড করা গান", 2, "শোনার কনটেন্ট।"], ["খেলার সরাসরি সম্প্রচার ভিডিও", 3, "ভিডিও স্ট্রিমিং।"], ["পণ্যের লিখিত বর্ণনা", 0, "পড়ে জানা যায়।"], ["স্থির ছবি থেকে বানানো অ্যানিমেশন চলচ্চিত্র", 3, "ভিডিও ও অ্যানিমেশন ভাগ।"]]);
+sorter("s2", ["হুবহু (PDF)", "অনলাইন (HTML)", "EPUB", "স্মার্ট", "অ্যাপ"], [["ছাপা বইয়ের পৃষ্ঠার মতোই", 0, "চেহারা অপরিবর্তিত।"], ["কেবল ইন্টারনেটে ওয়েবসাইটের মতো পড়া", 1, "বইয়ের ওয়েবসাইট।"], ["নোট লেখা ও শব্দার্থ দেখা যায়", 2, "পাঠকের বাড়তি সুবিধা।"], ["কুইজের উত্তর যাচাই হয়", 3, "মাল্টিমিডিয়া সমৃদ্ধ।"], ["বইটি নিজেই ডাউনলোড করা অ্যাপ", 4, "অ্যাপ আকারে প্রকাশিত।"]]);
+const NEEDS = [['কম্পিউটার বা স্মার্ট ডিভাইস', 'যন্ত্র'], ['ইন্টারনেট সংযোগ', 'সংযোগ'], ['দ্রুত গতি', 'গতি'], ['সামর্থ্যের মধ্যে খরচ', 'কম খরচ'], ['উপযোগী কনটেন্ট', 'কনটেন্ট'], ['পড়ার কাজে ব্যবহারের ইচ্ছা', 'নিজের চেষ্টা']];
+function need() {
+  const miss = NEEDS.filter((n, i) => !E('n' + i).checked).map(n => n[1]);
+  E('needOut').textContent = 'প্রস্তুতি ' + bn(NEEDS.length - miss.length) + '/' + bn(NEEDS.length) + '। ' + (miss.length ? 'ঘাটতি: ' + miss.join(', ') + '।' : 'সব আছে; ইন্টারনেট থেকে ভালোভাবে শেখা সম্ভব।');
+}
+NEEDS.forEach(([t], i) => { const l = el('label', 'chk'), c = el('input'); c.type = 'checkbox'; c.id = 'n' + i; c.onchange = need; l.append(c, el('span', '', t)); E('need').append(l); });
+need();
+sorter("s4", ["ওয়েব পেইজ", "ওয়েবসাইট", "ওয়েব পোর্টাল"], [["ভর্তি নোটিশের একটি HTML ডকুমেন্ট", 0, "একটি ডকুমেন্ট।"], ["একটি স্কুলের অনেক পাতা রাখার বরাদ্দ স্থান", 1, "পেইজের সংগ্রহস্থল।"], ["বাংলাদেশ জাতীয় তথ্য বাতায়ন", 2, "নানা সেবা ও লিংক একসাথে।"], ["ফ্লাইটের সময়, বুকিং ও বাইরের উৎসের তথ্য এক দরজায়", 2, "সমন্বিত সেবা।"]]);
+stepper("t5", [["ঠিকানা লেখা", "ব্যবহারকারী ব্রাউজারে (ক্লায়েন্ট) ঠিকানা লেখেন।"], ["রিকোয়েস্ট", "ব্রাউজার থেকে ওয়েব সার্ভারে HTTP বা HTTPS অনুরোধ যায়।"], ["প্রক্রিয়া", "সার্ভার অনুরোধ অনুযায়ী ফাইল বা ডেটা খোঁজে।"], ["রেসপন্স", "সার্ভার থেকে ব্রাউজারে জবাব আসে।"], ["প্রদর্শন", "ব্রাউজার পেইজটি পর্দায় দেখায়।"]]);
+sorter("s5", ["ডাউনলোড", "আপলোড"], [["সার্ভার থেকে ফরম ফোনে সেভ", 0, "দূর থেকে নিজের যন্ত্রে।"], ["নিজের ভিডিও ওয়েবসাইটে দেওয়া", 1, "নিজের যন্ত্র থেকে দূরে।"], ["ইমেইলে ফাইল সংযুক্ত করে পাঠানো", 1, "ফাইল ইমেইল সার্ভারে যায়।"], ["ইমেইলে আসা ছবি সেভ", 0, "নিজের যন্ত্রে সংরক্ষণ।"]]);
+const URLS = ['http://www.google.com/maps', 'https://forms.gov.bd', 'www.shikkha.com'];
+function split() {
+  const v = E('uIn').value.trim(), m = v.match(/^([a-z][a-z0-9+.-]*):\/\/([^\/\s?#]+)(\/\S*)?$/i);
+  E('uOut').textContent = m
+    ? 'প্রোটোকল: ' + m[1] + '\nহোস্টনেইম: ' + m[2] + '\nফাইলের অবস্থান: ' + (m[3] && m[3] !== '/' ? m[3] : 'আলাদা করে লেখা নেই (মূল পেইজ)')
+    : !v ? 'একটি ঠিকানা লেখো।' : v.includes('://') ? 'ঠিকানাটি ঠিকমতো লেখা হয়নি। :// এর পরে হোস্টনেইম দাও, ফাঁকা জায়গা রেখো না।' : 'প্রোটোকলের নাম (যেমন http://) নেই, তাই বই অনুযায়ী এটি পূর্ণ URL নয়।';
+}
+URLS.forEach((u, i) => { const b = el('button', 'btn', 'উদাহরণ ' + bn(i + 1)); b.onclick = () => { E('uIn').value = u; split(); }; E('uPick').append(b); });
+E('uIn').oninput = split; E('uIn').value = URLS[0]; split();
+sorter("s6", ["Bookmark", "Reload", "Stop"], [["পছন্দের পাতা পরে সহজে খুলতে চাই", 0, "তালিকায় রেখে দাও।"], ["স্কোর বদলেছে কিনা দেখতে চাই", 1, "পেইজ আবার আনা।"], ["লোড হতে থাকা পাতাটি আর দেখতে চাই না", 2, "ডাউনলোড বন্ধ।"]]);
+
+fromHash();
+</script>
+</body>
+</html>

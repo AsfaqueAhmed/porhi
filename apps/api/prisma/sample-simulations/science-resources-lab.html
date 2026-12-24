@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমাদের সম্পদ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>আমাদের সম্পদ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="soil">মাটির গঠন</button>
+  <button role="tab" data-lab-tab="type">মাটি ও pH</button>
+  <button role="tab" data-lab-tab="save">দূষণ ও সংরক্ষণ</button>
+  <button role="tab" data-lab-tab="mineral">খনিজ</button>
+  <button role="tab" data-lab-tab="gas">গ্যাস শোধন</button>
+  <button role="tab" data-lab-tab="coal">কয়লা</button>
+</div>
+
+<section class="panel" id="p-soil">
+<div class="card"><label class="lbl">মাটির নমুনার আয়তন = <b id="sVv"></b> ঘন সেমি<input type="range" id="sV" min="100" max="1000" step="20" value="400"></label>
+<label class="lbl">রন্ধ্রে পানি (মোট আয়তনের) = <b id="sWv"></b>%<input type="range" id="sW" min="0" max="50" value="25"></label></div>
+<div class="card scroll"><table id="sTab"></table></div>
+<p class="note" id="sOut" role="status"></p>
+<div class="card"><p class="lbl">একটি স্তর বেছে নাও (উপর থেকে নিচে)।</p><div class="row" id="hPick"></div></div>
+<p class="note" id="hOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-type">
+<div class="card"><p class="lbl">মাটি বেছে নাও।</p><div class="row" id="tPick"></div></div>
+<p class="note" id="tOut" role="status"></p>
+<div class="card"><label class="lbl">মাটির pH = <b id="phv"></b><input type="range" id="ph" min="4" max="9" step="0.5" value="7"></label></div>
+<p class="note" id="phOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-save">
+<div class="card"><p class="lbl">সমস্যা বেছে নাও, তারপর সঠিক ব্যবস্থা খুঁজে বের করো।</p><div class="row" id="vPick"></div></div>
+<div class="card"><p id="vQ"></p><div class="row" id="vAns"></div></div>
+<p class="note" id="vOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-mineral">
+<div class="card"><p class="lbl">খনিজ বেছে নাও।</p><div class="row" id="mPick"></div></div>
+<p class="note" id="mOut" role="status"></p>
+<div class="card"><p class="lbl">আঁচড় পরীক্ষা: দুটি বস্তু বেছে নাও।</p>
+<div class="row"><select id="kA" aria-label="যা দিয়ে ঘষবে"></select><span>দিয়ে</span><select id="kB" aria-label="যার ওপর ঘষবে"></select><span>ঘষো</span></div></div>
+<p class="note" id="kOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-gas">
+<div class="card"><div class="row"><button class="btn" id="gPrev">আগের ধাপ</button><button class="btn" id="gNext">পরের ধাপ</button></div></div>
+<p class="note" id="gOut" role="status"></p>
+<div class="card"><p class="lbl">গ্যাস প্রবাহে এখনও মিশে আছে:</p><p class="num" id="gLeft"></p></div>
+</section>
+
+<section class="panel" id="p-coal">
+<div class="card"><p class="lbl">কয়লার ধরন বেছে নাও।</p><div class="row" id="cPick"></div>
+<label class="lbl">কয়লার ভর = <b id="cMv"></b> কেজি<input type="range" id="cM" min="100" max="1000" step="20" value="200"></label>
+<label class="lbl">কার্বনের হার = <b id="cPv"></b>%<input type="range" id="cP"></label></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const num = v => bn(Math.round(v * 100) / 100);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+function chips(box, labels, pick) {
+  const el = E(box);
+  el.innerHTML = '';
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+
+function soil() {
+  const v = +E('sV').value, w = +E('sW').value, air = 50 - w;
+  E('sVv').textContent = bn(v); E('sWv').textContent = bn(w);
+  E('sTab').innerHTML = '<tr><th>উপাদান</th><th>শতকরা</th><th>আয়তন (ঘন সেমি)</th></tr>' +
+    [['খনিজ', 45], ['জৈব (হিউমাস)', 5], ['পানি', w], ['বায়ু', air]].map(([n, p]) => '<tr><td>' + n + '</td><td>' + bn(p) + '%</td><td>' + num(v * p / 100) + '</td></tr>').join('');
+  E('sOut').textContent = 'কঠিন অংশ ৫০% ধরে রাখা হয়েছে, তাই পানি ও বায়ু মিলে ৫০%। ' + (w === 25 ? 'এটি পাঠ্যবইয়ের গঠন।' : w > 25 ? (air === 0 ? 'সব রন্ধ্র পানিতে ভরা: বাতাস নেই, অক্সিজেন-নির্ভর অণুজীব বিপদে পড়বে।' : 'পানি বেশি হওয়ায় বায়ু কমেছে।') : 'পানি কম, রন্ধ্রে বাতাস বেশি। গাছ পানির অভাবে পড়তে পারে।');
+}
+E('sV').oninput = E('sW').oninput = soil;
+const HZ = [['A', 'টপ সয়েল: হিউমাস ও জৈব পদার্থ থাকে, মৃতদেহে পচন শুরু হয়। খনিজ পানির সাথে নিচে চলে যায়।'],
+  ['B', 'সাবসয়েল: হিউমাস সামান্য, উপর থেকে আসা খনিজে ভরা।'],
+  ['C', 'নরম শিলা: মূল শিলার চেয়ে নরম, মাটির কণার চেয়ে অনেক শক্ত।'],
+  ['D', 'মূল শিলা: খুব শক্ত। এখান থেকেই ধীরে ধীরে মাটি তৈরি হয়।']];
+const hz = i => E('hOut').textContent = 'হরাইজোন ' + HZ[i][0] + '। ' + HZ[i][1];
+chips('hPick', HZ.map(h => h[0]), hz);
+
+const TY = [['বালু', 'সবচেয়ে বড় কণা। পানি ধরে না, বায়বায়ন বেশি। বল বানানো যায় না।'],
+  ['পলি', 'বালুর চেয়ে ছোট কণা, পানি বেশি ধরে। ঘষলে মসৃণ লাগে, খুব উর্বর।'],
+  ['কাদা', 'খুব সূক্ষ্ম কণা, প্রচুর পানি ধরে, আঠালো। সহজে জলাবদ্ধ হয়।'],
+  ['দোআঁশ', 'বালু, পলি ও কাদার মিশ্রণ। পানি ধরে আবার নিষ্কাশনও হয়। বেশিরভাগ ফসলের জন্য খুব উপযোগী।'],
+  ['পিটি', 'প্রধানত জৈব পদার্থ। ডোবা ও আর্দ্র এলাকায়। পুষ্টি কম।'],
+  ['খড়িমাটি', 'ক্ষারীয় ও পাথুরে, দ্রুত শুকায়। আয়রন ও ম্যাগনেসিয়ামের ঘাটতি।']];
+const ty = i => E('tOut').textContent = TY[i][1];
+chips('tPick', TY.map(t => t[0]), ty);
+function ph() {
+  const v = +E('ph').value;
+  E('phv').textContent = bn(v);
+  const kind = v < 7 ? 'অম্লীয়' : v > 7 ? 'ক্ষারীয়' : 'নিরপেক্ষ';
+  const crop = v >= 5 && v <= 6 ? 'আলু ও গম সর্বোচ্চ ফলন দেয়।' : v === 8 ? 'যবের ভালো ফলন হয়।' : v === 7 ? 'বেশিরভাগ ফসলের সর্বোচ্চ উৎপাদন হয়।' : v === 6.5 || v === 7.5 ? '৭ এর কাছাকাছি, বেশিরভাগ ফসলের জন্য ভালো।' : 'পাঠ্যবইয়ের উদাহরণের কোনো ফসলের জন্য আদর্শ নয়; মাটি সংশোধন দরকার হতে পারে।';
+  E('phOut').textContent = 'মাটি ' + kind + '। ' + crop;
+}
+E('ph').oninput = ph;
+
+const SV = [['ঢালে ক্ষয়', 'পাহাড়ি ঢালের মাটি বৃষ্টিতে ধুয়ে যাচ্ছে।', 'ঘাস ও ধনচে লাগানো', 'ঘাস গোড়াসহ তুলে ফেলা', 'শিকড় মাটি আটকে রাখে, আচ্ছাদন বৃষ্টির আঘাত কমায়।'],
+  ['খরস্রোতা নদী', 'অত্যধিক স্রোতে নদীর পাড় ভাঙছে।', 'বালুর বস্তা বা কংক্রিট ব্লক', 'পাড়ের গাছ কেটে ফেলা', 'খুব তীব্র স্রোতে শক্ত বাধা ছাড়া উপায় থাকে না।'],
+  ['ফসল তোলার পর', 'জমি খালি পড়ে থাকবে।', 'গোড়া জমিতে রেখে দেওয়া', 'গোড়া উপড়ে ফেলা', 'গোড়া ক্ষয় কমায় ও উর্বরতা বাড়ায়।'],
+  ['অণুজীব কমছে', 'বেশি রাসায়নিক সারে উপকারী অণুজীব মরছে।', 'যথাসম্ভব জৈব সার', 'রাসায়নিক সার দ্বিগুণ করা', 'জৈব সারের হিউমাস পানি ধরে রাখে ও অণুজীবের সহায়ক।'],
+  ['কারখানার বর্জ্য', 'মার্কারিযুক্ত বর্জ্য জমিতে পড়ছে।', 'জমিতে ফেলা বন্ধ করে শোধন করা', 'বর্জ্য সারা জমিতে ছড়ানো', 'ভারী ধাতু অণুজীব মারে ও খাদ্যের মাধ্যমে দেহে ঢোকে।']];
+function sv(i) {
+  const s = SV[i], opts = i % 2 ? [s[3], s[2]] : [s[2], s[3]];
+  E('vQ').textContent = s[1] + ' কী করবে?';
+  E('vOut').textContent = 'একটি ব্যবস্থা বেছে নাও।';
+  chips('vAns', opts, j => E('vOut').textContent = (opts[j] === s[2] ? 'সঠিক। ' : 'ভুল, এতে ক্ষতি বাড়বে। সঠিক: ' + s[2] + '। ') + s[4]);
+  [...E('vAns').children].forEach(c => c.setAttribute('aria-pressed', false));
+}
+chips('vPick', SV.map(s => s[0]), sv);
+
+const MN = [['ম্যাগনেটাইট', 'সংকেত Fe₃O₄। লোহা তৈরিতে।'], ['চুনাপাথর', 'সংকেত CaCO₃। সিমেন্ট, সোডা, গ্লাস, লোহা ও স্টিল; অম্লীয় মাটি প্রশমন।'], ['কোয়ার্টজ', 'সংকেত SiO₂। কাচ, শিরিষ কাগজ, রেডিও, ঘড়ি। স্বচ্ছ খনিজ।'], ['রুপা', 'সংকেত Ag। গহনা ও ধাতব মুদ্রা।'], ['মাইকা', 'বৈদ্যুতিক যন্ত্রে বিদ্যুৎ নিরোধক।'], ['জিপসাম', 'সংকেত CaSO₄·2H₂O। সিমেন্ট ও প্লাস্টার অব প্যারিস।'], ['পাইরাইটস', 'সালফার ও নানা ধাতু তৈরিতে। ধাতুর মতো চকচকে।'], ['হীরা', 'কার্বন; সবচেয়ে কঠিন খনিজ। গহনায়।']];
+const mn = i => E('mOut').textContent = MN[i][0] + ': ' + MN[i][1];
+chips('mPick', MN.map(m => m[0]), mn);
+const KN = ['ট্যালক', 'কাচ', 'হীরা'];
+['kA', 'kB'].forEach((id, n) => { E(id).innerHTML = KN.map((k, i) => '<option value="' + i + '">' + k + '</option>').join(''); E(id).value = n ? 1 : 2; E(id).onchange = scratch; });
+function scratch() {
+  const a = +E('kA').value, b = +E('kB').value;
+  E('kOut').textContent = a > b ? KN[a] + ' বেশি কঠিন, তাই ' + KN[b] + '-এর গায়ে দাগ পড়বে।' : a < b ? KN[a] + ' কম কঠিন, তাই ' + KN[b] + '-এর গায়ে দাগ কাটতে পারবে না।' : 'একই বস্তু: কাঠিন্য সমান, তুলনা করতে ভিন্ন দুটি বস্তু বেছে নাও।';
+}
+
+const ALL = ['তেল', 'বেনজিন ও বিউটেন', 'পানি', 'H₂S ও CO₂', 'নাইট্রোজেন'];
+const ST = ['কূপ থেকে গ্যাস উঠল; সব অপদ্রব্য মিশে আছে।', 'ধাপ ১: তেলকে গ্যাস থেকে আলাদা করা হলো।', 'ধাপ ২: বেনজিন ও বিউটেন ঘনীভূত করে আলাদা করা হলো।', 'ধাপ ৩: নিরুদকের মধ্য দিয়ে চালিয়ে পানি দূর করা হলো।', 'ধাপ ৪: দূষক H₂S ও CO₂ পৃথক করা হলো।', 'ধাপ ৫: নাইট্রোজেন আলাদা করা হলো। বিশুদ্ধ মিথেন পাইপলাইনে যাবে।'];
+let g = 0;
+function gas(d) {
+  g = Math.max(0, Math.min(5, g + d));
+  E('gOut').textContent = ST[g];
+  E('gLeft').textContent = ALL.slice(g).join(', ') || 'কিছু নেই: বিশুদ্ধ মিথেন';
+  E('gPrev').disabled = g === 0; E('gNext').disabled = g === 5;
+}
+E('gPrev').onclick = () => gas(-1); E('gNext').onclick = () => gas(1);
+
+const CO = [['অ্যানথ্রাসাইট', 95, 95, 95, 'সবচেয়ে পুরোনো ও শক্ত, প্রায় ৩৫০ মিলিয়ন বছর।'], ['বিটুমিনাস', 50, 80, 70, 'প্রায় ৩০০ মিলিয়ন বছরের পুরোনো।'], ['লিগনাইট', 30, 50, 45, 'প্রায় ১৫০ মিলিয়ন বছরের পুরোনো; কার্বন সর্বোচ্চ ৫০% পর্যন্ত।']];
+let ct = 0;
+function coal() {
+  const m = +E('cM').value, p = +E('cP').value;
+  E('cMv').textContent = bn(m); E('cPv').textContent = bn(p);
+  E('cOut').textContent = CO[ct][0] + ': ' + CO[ct][4] + ' কার্বন = ' + bn(m) + ' × ' + bn(p) + '% = ' + num(m * p / 100) + ' কেজি।';
+}
+function coalPick(i) {
+  ct = i;
+  const s = E('cP');
+  s.min = CO[i][1]; s.max = CO[i][2]; s.value = CO[i][3]; s.disabled = CO[i][1] === CO[i][2];
+  coal();
+}
+E('cM').oninput = E('cP').oninput = coal;
+chips('cPick', CO.map(c => c[0]), coalPick);
+
+soil(); hz(0); ty(0); ph(); sv(0); mn(0); scratch(); gas(0); coalPick(0);
+fromHash();
+</script>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অসমতা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>অসমতা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="solve">সমাধান ও সংখ্যারেখা</button>
+  <button role="tab" data-lab-tab="budget">বাজেট সমস্যা</button>
+  <button role="tab" data-lab-tab="side">রেখার কোন পাশে</button>
+  <button role="tab" data-lab-tab="graph">অসমতার লেখচিত্র</button>
+</div>
+
+<section class="panel" id="p-solve">
+<p class="lbl">ax + b এর সাথে c এর সম্পর্ক বদলে দেখো, ঋণাত্মক a দিয়ে ভাগ করলে চিহ্ন কী হয়।</p>
+<div class="card"><label class="lbl">a = <b id="sAv"></b><input type="range" id="sA" min="-5" max="5" value="-2"></label>
+<label class="lbl">b = <b id="sBv"></b><input type="range" id="sB" min="-10" max="10" value="4"></label>
+<label class="lbl">c = <b id="sCv"></b><input type="range" id="sC" min="-10" max="10" value="10"></label>
+<label class="lbl">চিহ্ন <select id="sR"><option>&lt;</option><option>≤</option><option>&gt;</option><option>≥</option></select></label></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 70" role="img" aria-label="সংখ্যারেখায় সমাধান"></svg></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-budget">
+<p class="lbl">5 টাকার x টি পেনসিল ও 8 টাকার (x + 4) টি খাতা। বাজেট আর পেনসিলের সংখ্যা বদলাও।</p>
+<div class="card"><label class="lbl">বাজেট = <b id="bMv"></b> টাকা<input type="range" id="bM" min="20" max="200" value="97"></label>
+<label class="lbl">পেনসিল x = <b id="bXv"></b><input type="range" id="bX" min="0" max="14" value="3"></label></div>
+<p class="note" id="bOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-side">
+<p class="lbl">রেখা x + y − 3 = 0। বিন্দু P সরিয়ে রাশির চিহ্ন দেখো।</p>
+<div class="card"><label class="lbl">P এর ভুজ x = <b id="pXv"></b><input type="range" id="pX" min="-5" max="5" value="4"></label>
+<label class="lbl">P এর কোটি y = <b id="pYv"></b><input type="range" id="pY" min="-5" max="5" value="1"></label></div>
+<div class="card"><svg id="pSvg" viewBox="0 0 360 360" role="img" aria-label="রেখা ও বিন্দু"></svg></div>
+<p class="note" id="pOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-graph">
+<p class="lbl">ax + by + c এর সাথে 0 এর সম্পর্ক বেছে ছায়াচিত্র দেখো।</p>
+<div class="card"><label class="lbl">a = <b id="gAv"></b><input type="range" id="gA" min="-4" max="4" value="2"></label>
+<label class="lbl">b = <b id="gBv"></b><input type="range" id="gB" min="-4" max="4" value="-3"></label>
+<label class="lbl">c = <b id="gCv"></b><input type="range" id="gC" min="-10" max="10" value="6"></label>
+<label class="lbl">চিহ্ন <select id="gR"><option>≥</option><option>&gt;</option><option>≤</option><option>&lt;</option></select></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 360" role="img" aria-label="অসমতার ছায়াচিত্র"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const n = v => String(v < 0 ? '−' + Math.abs(v) : v);
+const f = v => n(Math.round(v * 100) / 100);
+const holds = (v, rel) => rel === '<' ? v < 0 : rel === '≤' ? v <= 0 : rel === '>' ? v > 0 : v >= 0;
+const flip = { '<': '>', '≤': '≥', '>': '<', '≥': '≤' };
+const line = (x1, y1, x2, y2, color, w, dash) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/>';
+const text = (x, y, t) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + t + '</text>';
+const signed = v => (v < 0 ? ' − ' : ' + ') + Math.abs(v);
+const frac = (p, q) => { let a = Math.abs(p), b = Math.abs(q); while (b) [a, b] = [b, a % b]; const g = a || 1, s = q < 0 ? -1 : 1, num = s * p / g, den = s * q / g; return den === 1 ? n(num) : n(num) + '/' + den; };
+
+/* ---------- One variable ---------- */
+function solve() {
+  const a = +E('sA').value, b = +E('sB').value, c = +E('sC').value, rel = E('sR').value;
+  E('sAv').textContent = n(a); E('sBv').textContent = n(b); E('sCv').textContent = n(c);
+  const start = (a === 1 ? 'x' : a === -1 ? '−x' : n(a) + 'x') + signed(b) + ' ' + rel + ' ' + n(c);
+  const X = v => 180 + v * 7.8;
+  let svg = line(5, 35, 355, 35, '#9bb5b0', 1.5);
+  for (let v = -20; v <= 20; v += 5) svg += line(X(v), 30, X(v), 40, '#24433e', 1) + text(X(v), 58, n(v));
+  let out;
+  if (a === 0) {
+    const all = holds(b - c, rel);
+    if (all) svg += line(5, 35, 355, 35, '#0f766e', 5);
+    out = 'অসমতা: ' + n(b) + ' ' + rel + ' ' + n(c) + '। a = 0 হওয়ায় x নেই। বাক্যটি ' + (all ? 'সত্য, তাই সব বাস্তব সংখ্যাই সমাধান।' : 'মিথ্যা, তাই কোনো সমাধান নেই।');
+  } else {
+    const k = (c - b) / a, r = a < 0 ? flip[rel] : rel, left = r === '<' || r === '≤', closed = r === '≤' || r === '≥';
+    svg += line(X(k), 35, left ? 5 : 355, 35, '#0f766e', 5) + '<circle cx="' + X(k) + '" cy="35" r="6" fill="' + (closed ? '#0f766e' : '#fff') + '" stroke="#0f766e" stroke-width="2"/>' + text(X(k), 18, frac(c - b, a));
+    out = start + ' থেকে ' + (a === 1 ? 'x' : a === -1 ? '−x' : n(a) + 'x') + ' ' + rel + ' ' + n(c - b) + '। ' +
+      (a === 1 ? '' : (a < 0 ? 'ঋণাত্মক ' : 'ধনাত্মক ') + n(a) + ' দিয়ে ভাগ করায় দিক ' + (a < 0 ? 'উল্টে গেল' : 'একই থাকল') + '। ') +
+      'সমাধান: x ' + r + ' ' + frac(c - b, a) + '। প্রান্তবিন্দু ' + (closed ? 'ভরাট (অন্তর্ভুক্ত)।' : 'ফাঁপা (বাদ)।');
+  }
+  E('sSvg').innerHTML = svg;
+  E('sOut').textContent = out;
+}
+
+/* ---------- Budget ---------- */
+function budget() {
+  const m = +E('bM').value, x = +E('bX').value, cost = 5 * x + 8 * (x + 4), best = Math.floor((m - 32) / 13);
+  E('bMv').textContent = m; E('bXv').textContent = x;
+  E('bOut').textContent = 'খরচ = 5×' + x + ' + 8×' + (x + 4) + ' = ' + cost + ' টাকা। ' + (cost <= m ? 'শর্ত পূরণ হয়, বাকি থাকে ' + (m - cost) + ' টাকা। ' : 'বাজেট ছাড়িয়ে যায় ' + (cost - m) + ' টাকা। ') +
+    'অসমতা: 13x + 32 ≤ ' + m + '। ' + (best < 0 ? 'শুধু 4টি খাতার দামই 32 টাকা, তাই এই বাজেটে সম্ভব নয়।' : 'সর্বাধিক পেনসিল x = ' + best + '।');
+}
+
+/* ---------- Plane ---------- */
+const S = 30, PX = x => 180 + x * S, PY = y => 180 - y * S;
+function grid() {
+  let s = '';
+  for (let v = -5; v <= 5; v++) s += line(PX(v), 30, PX(v), 330, '#e3ecea', 1) + line(30, PY(v), 330, PY(v), '#e3ecea', 1);
+  return s + line(20, 180, 340, 180, '#24433e', 1.4) + line(180, 20, 180, 340, '#24433e', 1.4) + text(348, 184, 'X') + text(180, 14, 'Y') + text(170, 195, 'O') + text(PX(5), 195, '5') + text(167, PY(5) + 4, '5');
+}
+// Keeps the part of the square window where sign * (ax + by + c) >= 0.
+function clip(a, b, c, sign) {
+  const box = [[-5, -5], [5, -5], [5, 5], [-5, 5]], val = p => sign * (a * p[0] + b * p[1] + c), out = [];
+  box.forEach((p, i) => {
+    const q = box[(i + 1) % 4], u = val(p), v = val(q);
+    if (u >= 0) out.push(p);
+    if (u * v < 0) { const t = u / (u - v); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+  });
+  return out;
+}
+const poly = (pts, color) => pts.length > 2 ? '<polygon points="' + pts.map(p => PX(p[0]) + ',' + PY(p[1])).join(' ') + '" fill="' + color + '" fill-opacity="0.22"/>' : '';
+function boundary(a, b, c, dash) {
+  const on = clip(a, b, c, 1).filter(p => Math.abs(a * p[0] + b * p[1] + c) < 1e-9);
+  return on.length > 1 ? line(PX(on[0][0]), PY(on[0][1]), PX(on[on.length - 1][0]), PY(on[on.length - 1][1]), '#0f766e', 2.5, dash) : '';
+}
+function side() {
+  const x = +E('pX').value, y = +E('pY').value, v = x + y - 3;
+  E('pXv').textContent = n(x); E('pYv').textContent = n(y);
+  E('pSvg').innerHTML = poly(clip(1, 1, -3, 1), '#d9772b') + poly(clip(1, 1, -3, -1), '#0f766e') + grid() + boundary(1, 1, -3) +
+    '<circle cx="' + PX(x) + '" cy="' + PY(y) + '" r="6" fill="#12302c"/>' + text(PX(x) + 14, PY(y) - 8, 'P');
+  E('pOut').textContent = 'f(P) = (' + n(x) + ') + (' + n(y) + ') − 3 = ' + n(v) + '। ' + (v > 0 ? 'ধনাত্মক: P মূলবিন্দুর বিপরীত পাশে (কমলা অঞ্চল)।' : v < 0 ? 'ঋণাত্মক: P মূলবিন্দুর পাশে (সবুজ অঞ্চল)।' : 'শূন্য: P রেখার ওপর।');
+}
+function graph() {
+  const a = +E('gA').value, b = +E('gB').value, c = +E('gC').value, rel = E('gR').value;
+  const closed = rel === '≤' || rel === '≥', greater = rel === '≥' || rel === '>';
+  E('gAv').textContent = n(a); E('gBv').textContent = n(b); E('gCv').textContent = n(c);
+  const expr = n(a) + 'x' + signed(b) + 'y' + signed(c) + ' ' + rel + ' 0';
+  let svg = grid(), out = 'অসমতা: ' + expr + '। ';
+  if (a === 0 && b === 0) {
+    const all = holds(c, rel);
+    if (all) svg = poly([[-5, -5], [5, -5], [5, 5], [-5, 5]], '#0f766e') + svg;
+    out += 'a ও b শূন্য, তাই কোনো সীমারেখা নেই। ' + (all ? 'পুরো সমতলই সমাধান।' : 'কোনো সমাধান নেই।');
+  } else {
+    svg = poly(clip(a, b, c, greater ? 1 : -1), '#0f766e') + svg + boundary(a, b, c, !closed);
+    const test = c !== 0 ? [0, 0] : a !== 0 ? [1, 0] : [0, 1], v = a * test[0] + b * test[1] + c, yes = holds(v, rel);
+    out += 'পরীক্ষাবিন্দু (' + test + ') তে রাশির মান ' + n(v) + ', ' + n(v) + ' ' + rel + ' 0 ' + (yes ? 'সত্য, তাই এই বিন্দুর পাশটি সমাধান। ' : 'মিথ্যা, তাই বিপরীত পাশটি সমাধান। ') +
+      (closed ? 'রেখাটি অন্তর্ভুক্ত।' : 'রেখাটি বাদ (ভাঙা রেখা)।');
+    if (!clip(a, b, c, 1).some(p => Math.abs(a * p[0] + b * p[1] + c) < 1e-9)) out += ' সীমারেখাটি এই ছবির সীমার বাইরে।';
+  }
+  E('gSvg').innerHTML = svg;
+  E('gOut').textContent = out;
+}
+for (const [ids, fn] of [[['sA', 'sB', 'sC', 'sR'], solve], [['bM', 'bX'], budget], [['pX', 'pY'], side], [['gA', 'gB', 'gC', 'gR'], graph]]) {
+  ids.forEach(id => E(id).oninput = fn);
+  fn();
+}
+fromHash();
+</script>
+</body></html>

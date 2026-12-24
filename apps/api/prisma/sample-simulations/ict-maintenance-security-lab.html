@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+<style>.opt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.opt .btn{white-space:normal;text-align:left;max-width:100%}.big{font-size:17px;font-weight:700;margin:6px 0;overflow-wrap:anywhere}ol{margin:6px 0;padding-left:22px}.page{background:#fff;border:1px solid var(--line);min-height:190px;overflow-wrap:anywhere;position:relative}</style>
+</head>
+<body><div class="wrap">
+<h1>রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="maintenance">রক্ষণাবেক্ষণ</button>
+  <button role="tab" data-lab-tab="software">সফটওয়্যার</button>
+  <button role="tab" data-lab-tab="crime">সাইবার অপরাধ</button>
+  <button role="tab" data-lab-tab="safety">নিরাপত্তা</button>
+  <button role="tab" data-lab-tab="habit">আসক্তি ও অধিকার</button>
+  <button role="tab" data-lab-tab="trouble">ট্রাবলশ্যুটিং</button>
+</div>
+<section class="panel" id="p-maintenance">
+<p class="lbl">কাজটি কোন ধরনের রক্ষণাবেক্ষণ?</p>
+<div class="card"><p class="big" id="maintenanceQ"></p><div class="opt" id="maintenanceOpts"></div><button class="btn" id="maintenanceNext">পরের ঘটনা</button></div>
+<p class="note" id="maintenanceOut" role="status"></p>
+</section>
+<section class="panel" id="p-software">
+<p class="lbl">একটি কাজ বেছে ধাপগুলো ক্রমে দেখো।</p>
+<div class="card"><div class="opt" id="softwarePick"></div><ol id="softwareList"></ol><div class="row"><button class="btn" id="softwareBack">আগের ধাপ</button><button class="btn" id="softwareNext">পরের ধাপ</button></div></div>
+<p class="note" id="softwareOut" role="status"></p>
+</section>
+<section class="panel" id="p-crime">
+<p class="lbl">ঘটনাটি পড়ে বিপদটি চেনো।</p>
+<div class="card"><p class="big" id="crimeQ"></p><div class="opt" id="crimeOpts"></div><button class="btn" id="crimeNext">পরের ঘটনা</button></div>
+<p class="note" id="crimeOut" role="status"></p>
+</section>
+<section class="panel" id="p-safety">
+<p class="lbl">আসল পাসওয়ার্ড লিখতে হবে না। শুধু দৈর্ঘ্য ও অক্ষরের ধরন বদলে দেখো কতগুলো সম্ভাবনা তৈরি হয়।</p>
+<div class="card"><label class="lbl">দৈর্ঘ্য = <b id="pLv"></b><input type="range" id="pL" min="4" max="16" value="6"></label>
+<div class="opt" id="pSets"></div></div>
+<p class="note" id="pOut" role="status"></p>
+<div class="card"><p class="lbl">ধরো তোমার পাসওয়ার্ড ফাঁস হয়ে গেছে। 2FA চালু বা বন্ধ করে ফল দেখো।</p><div class="opt" id="fOpts"></div><p class="note" id="fOut" role="status"></p></div>
+</section>
+<section class="panel" id="p-habit">
+<p class="lbl">দিনে কত ঘণ্টা গেম বা সামাজিক মাধ্যমে যায়?</p>
+<div class="card"><label class="lbl">দিনে <b id="hHv"></b> ঘণ্টা<input type="range" id="hH" min="0" max="10" step="0.5" value="3"></label></div>
+<p class="note" id="hOut" role="status"></p>
+<div class="card"><p class="big" id="rQ"></p><div class="opt" id="rOpts"></div><button class="btn" id="rNext">পরের ঘটনা</button><p class="note" id="rOut" role="status"></p></div>
+</section>
+<section class="panel" id="p-trouble">
+<p class="lbl">একটি সমস্যা বেছে নাও। সহজ পরীক্ষা থেকে শুরু হবে।</p>
+<div class="card"><div class="opt" id="troublePick"></div><ol id="troubleList"></ol><div class="row"><button class="btn" id="troubleBack">আগের ধাপ</button><button class="btn" id="troubleNext">পরের ধাপ</button></div></div>
+<p class="note" id="troubleOut" role="status"></p>
+</section>
+
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const f = v => String(Math.round(v * 100) / 100);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function buttons(box, labels, pick, start) {
+  const el = E(box);
+  el.innerHTML = '';
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.setAttribute('aria-pressed', i === start);
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+  });
+}
+// One card at a time: choose a category, read why, move to the next card.
+function sorter(id, cats, items) {
+  let n = 0, right = 0, done = false;
+  function draw() {
+    E(id + 'Q').textContent = bn(n + 1) + '/' + bn(items.length) + '. ' + items[n][0];
+    E(id + 'Out').textContent = 'উপরের ঘটনাটি পড়ে একটি উত্তর বেছে নাও।';
+    done = false;
+    buttons(id + 'Opts', cats, i => {
+      const ok = i === items[n][1];
+      if (!done && ok) right++;
+      done = true;
+      E(id + 'Out').textContent = (ok ? 'ঠিক। ' : 'ঠিক হয়নি, সঠিক উত্তর: ' + cats[items[n][1]] + '। ') + items[n][2] + ' (প্রথম চেষ্টায় ঠিক: ' + bn(right) + ')';
+    }, -1);
+  }
+  E(id + 'Next').onclick = () => { n = (n + 1) % items.length; if (!n) right = 0; draw(); };
+  draw();
+}
+// Pick a task, then walk through its steps one by one.
+function stepper(id, tasks) {
+  let t = 0, s = 1;
+  function draw() {
+    const steps = tasks[t][1];
+    E(id + 'List').innerHTML = steps.slice(0, s).map(x => '<li>' + esc(x) + '</li>').join('');
+    E(id + 'Out').textContent = 'ধাপ ' + bn(s) + '/' + bn(steps.length) + (s === steps.length ? '। সব ধাপ শেষ।' : '। পরের ধাপটি আগে নিজে ভাবো।');
+    E(id + 'Next').disabled = s === steps.length;
+    E(id + 'Back').disabled = s === 1;
+  }
+  buttons(id + 'Pick', tasks.map(x => x[0]), i => { t = i; s = 1; draw(); }, 0);
+  E(id + 'Next').onclick = () => { s++; draw(); };
+  E(id + 'Back').onclick = () => { s--; draw(); };
+  draw();
+}
+
+sorter('maintenance', ['প্রতিরোধমূলক', 'সংশোধনমূলক'], [
+  ['প্রতি সপ্তাহে ভাইরাস স্ক্যান করা।', 0, 'সমস্যা হওয়ার আগেই ব্যবস্থা।'],
+  ['নষ্ট হয়ে যাওয়া পাওয়ার সাপ্লাই বদলানো।', 1, 'ফল্ট হওয়ার পর পরিবর্তন।'],
+  ['ডিস্ক ডিফ্র্যাগমেন্টার চালানো।', 0, 'গতি কমে যাওয়া ঠেকায়।'],
+  ['বিকল কিবোর্ডের জায়গায় নতুন কিবোর্ড লাগানো।', 1, 'নষ্ট হওয়ার পরের কাজ।'],
+  ['অ্যান্টিভাইরাস আপডেট করে রাখা।', 0, 'নতুন আক্রমণ আসার আগের প্রস্তুতি।'],
+  ['চালু না হওয়া কম্পিউটার সার্ভিস সেন্টারে সারানো।', 1, 'মেরামত করে সচল করা।']
+]);
+stepper('software', [
+  ['ইনস্টল', ['হার্ডওয়্যার সাপোর্ট করে কিনা ও অ্যাডমিনিস্ট্রেটরের অনুমতি আছে কিনা দেখো।', 'Read me ফাইল পড়ো এবং অন্য কাজ বন্ধ করো।', 'বিশ্বস্ত উৎসের সেটআপ ফাইল চালাও (সিডি বা পেনড্রাইভে Auto run অনুমতি চাইবে)।', 'অনুমতি দিয়ে পর্দার ধাপ অনুসরণ করো।', 'রিস্টার্ট করো। অ্যান্টিভাইরাস বন্ধ করে থাকলে আবার চালু করো।']],
+  ['আনইনস্টল', ['Start বাটন থেকে Control Panel খোলো।', 'Uninstall a program বা Add or Remove অংশে যাও।', 'সঠিক সফটওয়্যারটি বেছে নাম মিলিয়ে নাও।', 'Uninstall ক্লিক করো।', 'কম্পিউটার রিস্টার্ট করো।']],
+  ['সম্পূর্ণ ডিলিট', ['আগে সফটওয়্যারটি আনইনস্টল করো।', 'উইন্ডোজ কী ও R চেপে regedit লিখে OK করো।', 'File থেকে Export দিয়ে রেজিস্ট্রির ব্যাকআপ সেভ করো।', 'Edit থেকে Find-এ গিয়ে সফটওয়্যারের নাম খোঁজো।', 'নিশ্চিত হয়ে ডান ক্লিক করে Delete করো।', 'F3 চেপে বাকিগুলো খুঁজে দেখো। বুঝতে না পারলে অভিজ্ঞ কারও সাহায্য নাও।']]
+]);
+sorter('crime', ['হ্যাকিং', 'ব্রুট ফোর্স', 'ডেটা ইন্টারসেপশন', 'ডি ডস', 'ম্যালওয়্যার', 'সাইবার বুলিং', 'ফেইক নিউজ'], [
+  ['একটি অ্যাকাউন্টে অসংখ্য অনুমানভিত্তিক পাসওয়ার্ড একে একে চেষ্টা করা হচ্ছে।', 1, 'প্রতিরক্ষা: লম্বা পাসওয়ার্ড ও 2FA।'],
+  ['বহু যন্ত্রের ট্রাফিকে একটি সাইট অচল হয়ে গেল।', 3, 'প্রকৃত ব্যবহারকারী সেবা পায় না।'],
+  ['পাঠানো বার্তা মাঝপথে কেউ গোপনে পড়ে নিচ্ছে।', 2, 'প্রতিরক্ষা: এন্ড টু এন্ড এনক্রিপশন।'],
+  ['অচেনা একটি প্রোগ্রাম ফাইল আটকে রেখে টাকা দাবি করছে।', 4, 'এটি র‍্যানসমওয়্যার, এক ধরনের ম্যালওয়্যার। ব্যাকআপ রাখা ভালো প্রস্তুতি।'],
+  ['একজনকে অনলাইনে বারবার অপমান করা হচ্ছে।', 5, 'জানাও, প্রমাণ রাখো, অভিযোগ করো।'],
+  ['সংবাদের মতো সাজিয়ে মিথ্যা খবর ছড়ানো হচ্ছে।', 6, 'শেয়ারের আগে যাচাই করো।'],
+  ['অনুমতি ছাড়া কেউ একটি প্রতিষ্ঠানের সার্ভারে ঢুকে নিয়ন্ত্রণ নিল।', 0, 'অনুমতি ছাড়া প্রবেশ অবৈধ হ্যাকিং।']
+]);
+const sets = [['ছোট হাতের অক্ষর (26)', 26, true], ['বড় হাতের অক্ষর (26)', 26, false], ['অঙ্ক (10)', 10, false], ['চিহ্ন (32)', 32, false]];
+function password() {
+  const len = +E('pL').value, size = sets.reduce((a, s) => a + (s[2] ? s[1] : 0), 0);
+  E('pLv').textContent = len;
+  if (!size) { E('pOut').textContent = 'অন্তত এক ধরনের অক্ষর বেছে নাও।'; return; }
+  const total = BigInt(size) ** BigInt(len), digits = String(total).length;
+  E('pOut').textContent = 'মোট সম্ভাবনা = ' + size + ' এর ঘাত ' + len + ' = ' + (digits <= 15 ? Number(total).toLocaleString('en-IN') : digits + ' অঙ্কের একটি সংখ্যা') + '। সম্ভাবনা যত বেশি, অনুমান করা তত কঠিন। তবে নাম, জন্মসাল বা সাধারণ শব্দ দিলে এই হিসাব খাটে না, কারণ সেগুলো আগে অনুমান করা যায়।';
+}
+sets.forEach(s => {
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = s[0]; b.setAttribute('aria-pressed', s[2]);
+  b.onclick = () => { s[2] = !s[2]; b.setAttribute('aria-pressed', s[2]); password(); };
+  E('pSets').appendChild(b);
+});
+E('pL').oninput = password;
+function twoFactor(i) {
+  E('fOut').textContent = i ? '2FA চালু: পাসওয়ার্ড মিলেছে, কিন্তু OTP গেছে তোমার ফোনে। অন্যজন OTP না পেলে ঢুকতে পারে না। এখনই পাসওয়ার্ড বদলাও এবং OTP কাউকে বলো না।' : '2FA বন্ধ: ফাঁস হওয়া পাসওয়ার্ড দিয়েই অন্যজন অ্যাকাউন্টে ঢুকে যেতে পারে।';
+}
+buttons('fOpts', ['2FA বন্ধ', '2FA চালু'], twoFactor, 0);
+function habit() {
+  const h = +E('hH').value;
+  E('hHv').textContent = h;
+  E('hOut').textContent = h ? 'সপ্তাহে ' + f(h * 7) + ' ঘণ্টা, 30 দিনে ' + f(h * 30) + ' ঘণ্টা, 365 দিনে ' + f(h * 365) + ' ঘণ্টা। বছরে টানা প্রায় ' + f(h * 365 / 24) + ' দিনের সমান। এই সময়ে কী কী করতে পারতে, তার তালিকা করো।' : 'এই হিসাবে কোনো সময় যাচ্ছে না। খেলার মাঠ, বই ও পরিবারকে সময় দাও।';
+}
+E('hH').oninput = habit;
+sorter('r', ['পাইরেসি', 'বৈধ ব্যবহার', 'প্রকাশ বাধ্যতামূলক নয়'], [
+  ['অনুমতি ছাড়া সফটওয়্যার কপি করে বন্ধুদের দেওয়া।', 0, 'কপিরাইটধারীর অধিকার ক্ষুণ্ন হয়।'],
+  ['নির্মাতা বিনামূল্যে ব্যবহারের অনুমতি দিয়েছেন, এমন সফটওয়্যার নামানো।', 1, 'অনুমতি আছে, তাই বৈধ।'],
+  ['পরীক্ষার আগে তথ্য অধিকার আইনে প্রশ্নপত্র চাওয়া।', 2, 'এতে পরীক্ষা পদ্ধতি প্রশ্নবিদ্ধ হয়।'],
+  ['অন্যের বানানো অ্যানিমেশন অনুমতি ছাড়া বদলে নিজের নামে বিক্রি করা।', 0, 'অনুমতি ছাড়া পরিবর্তন ও বিক্রি অবৈধ।'],
+  ['দেশের নিরাপত্তায় হুমকি হয় এমন তথ্য চাওয়া।', 2, 'আইনের আওতায় প্রকাশযোগ্য নয়।']
+]);
+stepper('trouble', [
+  ['চালু হয় না', ['মেইন পাওয়ার ক্যাবল ঢিলা কিনা দেখো।', 'মেইন বোর্ডে বিদ্যুৎ আসছে কিনা পরীক্ষা করাও।', 'বিদ্যুৎ না এলে পাওয়ার সাপ্লাই ইউনিট বদলাতে হবে।', 'নিজে না পারলে সার্ভিস সেন্টারে নাও।']],
+  ['পর্দা ফাঁকা', ['মনিটরের বাতি জ্বলছে কিনা দেখো।', 'ডেটা ক্যাবল ঠিকমতো লাগাও।', 'কম্পিউটার বন্ধ করে পাওয়ার ক্যাবল খোলো।', 'র‍্যাম ও স্লট সাবধানে পরিষ্কার করো।', 'র‍্যাম ছাড়া চালু করে beep শোনো, তারপর বন্ধ করে র‍্যাম লাগাও।', 'সমাধান না হলে অন্য র‍্যাম দিয়ে দেখো বা সার্ভিস সেন্টারে নাও।']],
+  ['খুব গরম', ['বিদ্যুৎ বিচ্ছিন্ন করে কেসিং খোলো।', 'সাবধানে CPU ফ্যান সরাও; প্রসেসর সরাবে না।', 'হিট সিঙ্ক ও ফ্যানের ধুলা পরিষ্কার করো।', 'আবার লাগিয়ে কেসিং বন্ধ করে চালু করো।', 'তবু গরম হলে অভিজ্ঞ কাউকে দেখাও।']],
+  ['প্রিন্ট হয় না', ['সঠিক প্রিন্টার নির্বাচন করা আছে কিনা দেখো।', 'পাওয়ার ক্যাবল, সুইচ ও ডেটা ক্যাবল দেখো।', 'ভেতরে কাগজ আটকেছে কিনা ও কালি আছে কিনা দেখো।', 'লাল বা মিটমিটে হলুদ বাতি থাকলে রিসেট চাপো।', 'ড্রাইভার আবার ইনস্টল করো।', 'তবু না হলে অভিজ্ঞ কারও পরামর্শ নাও।']],
+  ['সময় ভুল', ['তারিখ ও সময় বারবার ভুল হচ্ছে কিনা লক্ষ করো।', 'বিদ্যুৎ বিচ্ছিন্ন করে মাদারবোর্ডের CMOS ব্যাটারি দেখো।', 'একই ধরনের নতুন ব্যাটারি লাগাও (বড়দের সাহায্যে)।']]
+]);
+password(); twoFactor(0); habit();
+
+fromHash();
+</script>
+</body></html>

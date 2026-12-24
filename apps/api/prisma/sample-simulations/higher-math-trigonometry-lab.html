@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ত্রিকোণমিতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ত্রিকোণমিতি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="angle">কোণ ও চতুর্ভাগ</button>
+  <button role="tab" data-lab-tab="radian">রেডিয়ান ও চাপ</button>
+  <button role="tab" data-lab-tab="ratio">অনুপাত ও চিহ্ন</button>
+  <button role="tab" data-lab-tab="allied">কোণ রূপান্তর</button>
+  <button role="tab" data-lab-tab="equation">সমীকরণ</button>
+</div>
+
+<section class="panel" id="p-angle">
+<p class="lbl">স্লাইডার ডানে নিলে রশ্মি ঘড়ির কাঁটার বিপরীতে, বাঁয়ে নিলে ঘড়ির দিকে ঘোরে।</p>
+<div class="card"><label class="lbl">কোণ = <b id="gVv"></b>°<input type="range" id="gV" min="-1080" max="1080" step="5" value="430"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 320 300" role="img" aria-label="ঘূর্ণায়মান রশ্মি"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-radian">
+<p class="lbl">কোণ ও ব্যাসার্ধ বদলে চাপের দৈর্ঘ্য দেখো। π = 3.1416 ধরা হয়েছে।</p>
+<div class="card"><label class="lbl">কোণ = <b id="rAv"></b>°<input type="range" id="rA" min="1" max="360" value="57"></label>
+<label class="lbl">ব্যাসার্ধ r = <b id="rRv"></b> সে.মি.<input type="range" id="rR" min="1" max="20" value="7"></label></div>
+<div class="card"><svg id="rSvg" viewBox="0 0 320 300" role="img" aria-label="বৃত্তচাপ"></svg></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-ratio">
+<p class="lbl">প্রান্তিক বাহু ঘোরাও। x ও y এর চিহ্ন থেকে অনুপাতের চিহ্ন আসে।</p>
+<div class="card"><label class="lbl">θ = <b id="tAv"></b>°<input type="range" id="tA" min="0" max="360" value="150"></label></div>
+<div class="card"><svg id="tSvg" viewBox="0 0 320 300" role="img" aria-label="একক বৃত্তে বিন্দু P"></svg></div>
+<div class="card scroll"><table id="tTab"></table></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-allied">
+<p class="lbl">কোণটি n × 90° + θ বা n × 90° − θ আকারে সাজাও।</p>
+<div class="card"><label class="lbl">n = <b id="lNv"></b><input type="range" id="lN" min="0" max="9" value="3"></label>
+<label class="lbl">সূক্ষ্মকোণ θ = <b id="lTv"></b>°<input type="range" id="lT" min="1" max="89" value="30"></label>
+<div class="row" id="lSign"></div><p class="lbl">অনুপাত</p><div class="row" id="lFn"></div></div>
+<div class="card" id="lSteps" role="status"></div>
+<p class="note" id="lOut"></p>
+</section>
+
+<section class="panel" id="p-equation">
+<p class="lbl">একটি সমীকরণ বেছে নাও, তারপর স্লাইডার ঘুরিয়ে সব সমাধান খুঁজে বের করো।</p>
+<div class="card"><div class="row" id="eq"></div></div>
+<div class="card"><p class="num" id="eName"></p><label class="lbl">কোণ = <b id="eAv"></b>°<input type="range" id="eA" min="0" max="360" step="5" value="0"></label>
+<p id="eVal"></p><button class="btn" id="eShow" type="button">সব সমাধান দেখাও</button></div>
+<p class="note" id="eOut" role="status"></p>
+</section>
+</div>
+
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+function chips(box, labels, pick, first = 0) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === first);
+  });
+}
+const PI = 3.1416;
+const rad = a => a * Math.PI / 180;
+const fx = (v, n = 4) => String(Number(v.toFixed(n)) || 0);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const on = (r, a) => [160 + r * Math.cos(rad(a)), 150 - r * Math.sin(rad(a))];
+const line = (p, q, c = '#24433e', w = 1.6) => '<path d="M' + p + 'L' + q + '" stroke="' + c + '" stroke-width="' + w + '" fill="none"/>';
+const dot = p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#0f766e"/>';
+const text = (p, t) => '<text x="' + p[0] + '" y="' + p[1] + '" text-anchor="middle">' + t + '</text>';
+const axes = () => line([15, 150], [305, 150], '#9bb5b0') + line([160, 12], [160, 288], '#9bb5b0') +
+  text([297, 166], 'X') + text([22, 166], "X'") + text([172, 20], 'Y') + text([172, 286], "Y'");
+const names = ['প্রথম', 'দ্বিতীয়', 'তৃতীয়', 'চতুর্থ'];
+const axisName = ['OX', 'OY', "OX'", "OY'"];
+const mod = a => ((a % 360) + 360) % 360;
+
+function angle() {
+  const a = +E('gV').value, m = mod(a);
+  let path = 'M' + on(30, 0);
+  const n = Math.max(1, Math.ceil(Math.abs(a) / 5));
+  for (let i = 1; i <= n; i++) path += 'L' + on(30 + 60 * i / n, a * i / n);
+  E('gSvg').innerHTML = axes() + text([235, 70], '১ম') + text([85, 70], '২য়') + text([85, 240], '৩য়') + text([235, 240], '৪র্থ') +
+    (a ? '<path d="' + path + '" fill="none" stroke="#d9772b" stroke-width="1.8"/>' : '') + line([160, 150], on(120, a), '#0f766e', 3) + text(on(134, a), 'A');
+  E('gVv').textContent = a;
+  const turns = Math.trunc(a / 360);
+  const where = m % 90 === 0 ? 'প্রান্তিক বাহু ' + axisName[m / 90] + ' বরাবর; কোনো চতুর্ভাগের ভিতরে নয়।' : names[Math.floor(m / 90)] + ' চতুর্ভাগ।';
+  E('gOut').textContent = (a > 0 ? 'ধনাত্মক কোণ। ' : a < 0 ? 'ঋণাত্মক কোণ। ' : 'শূন্য কোণ। ') +
+    'পূর্ণ পাক ' + Math.abs(turns) + 'টি। ' + a + '° এর সমতুল্য কোণ ' + m + '° (0° থেকে 360° এর মধ্যে)। ' + where;
+}
+
+function radian() {
+  const d = +E('rA').value, r = +E('rR').value, g = gcd(d, 180), p = d / g, q = 180 / g;
+  const exact = (p === 1 ? '' : p) + 'π' + (q === 1 ? '' : '/' + q);
+  const theta = d * PI / 180;
+  let path = 'M' + on(105, 0);
+  for (let i = 1; i <= d; i++) path += 'L' + on(105, i);
+  E('rSvg').innerHTML = '<circle cx="160" cy="150" r="105" fill="none" stroke="#9bb5b0" stroke-width="1.5"/>' +
+    line([160, 150], on(105, 0)) + line([160, 150], on(105, d)) + '<path d="' + path + '" fill="none" stroke="#d9772b" stroke-width="5"/>' +
+    dot([160, 150]) + text([212, 166], 'r') + text(on(126, d / 2), 's');
+  E('rAv').textContent = d; E('rRv').textContent = r;
+  E('rOut').textContent = d + '° = ' + exact + ' ≈ ' + fx(theta) + ' রেডিয়ান। চাপ s = r × θ ≈ ' + r + ' × ' + fx(theta) + ' = ' + fx(r * theta, 2) +
+    ' সে.মি. (প্রায়)। s ÷ r = ' + fx(theta) + ', ব্যাসার্ধ বদলালেও কোণ বদলায় না।';
+}
+
+function ratio() {
+  const a = +E('tA').value, m = a % 360;
+  const x = m === 90 || m === 270 ? 0 : Math.cos(rad(a));
+  const y = m % 180 === 0 ? 0 : Math.sin(rad(a));
+  const P = on(105, a), foot = [P[0], 150];
+  E('tSvg').innerHTML = axes() + '<circle cx="160" cy="150" r="105" fill="none" stroke="#9bb5b0"/>' +
+    line([160, 150], foot, '#2563a8', 3) + line(foot, P, '#d9772b', 3) + line([160, 150], P, '#0f766e', 2.5) + dot(P) + text(on(122, a), 'P');
+  const show = (top, bot) => bot === 0 ? 'অসংজ্ঞায়িত' : fx(top / bot);
+  const rows = [['sin θ = y/r', show(y, 1), 'cosec θ = r/y', show(1, y)], ['cos θ = x/r', show(x, 1), 'sec θ = r/x', show(1, x)], ['tan θ = y/x', show(y, x), 'cot θ = x/y', show(x, y)]];
+  E('tTab').innerHTML = rows.map(c => '<tr><th>' + c[0] + '</th><td>' + c[1] + '</td><th>' + c[2] + '</th><td>' + c[3] + '</td></tr>').join('');
+  E('tAv').textContent = a;
+  const where = m % 90 === 0 ? 'P আছে ' + axisName[m / 90] + ' অক্ষে।'
+    : names[Math.floor(m / 90)] + ' চতুর্ভাগ: ' + ['সব অনুপাত', 'sin ও cosec', 'tan ও cot', 'cos ও sec'][Math.floor(m / 90)] + ' ধনাত্মক।';
+  E('tOut').textContent = 'r = 1 ধরলে P(' + fx(x) + ', ' + fx(y) + ')। ' + where + ' যাচাই: sin²θ + cos²θ = ' + fx(x * x + y * y) + '।';
+}
+
+const fns = ['sin', 'cos', 'tan', 'cot', 'sec', 'cosec'];
+const co = { sin: 'cos', cos: 'sin', tan: 'cot', cot: 'tan', sec: 'cosec', cosec: 'sec' };
+const val = (f, a) => {
+  const s = Math.sin(rad(a)), c = Math.cos(rad(a));
+  return { sin: s, cos: c, tan: s / c, cot: c / s, sec: 1 / c, cosec: 1 / s }[f];
+};
+let sign = 1, fn = 0;
+function allied() {
+  const n = +E('lN').value, t = +E('lT').value, A = n * 90 + sign * t, m = mod(A), quad = Math.floor(m / 90);
+  const f = fns[fn], to = n % 2 ? co[f] : f, s = val(f, A) < 0 ? '−' : '';
+  E('lNv').textContent = n; E('lTv').textContent = t;
+  const form = n + ' × 90° ' + (sign > 0 ? '+' : '−') + ' ' + t + '°';
+  E('lSteps').innerHTML = '<p class="step">ধাপ ১: কোণ = ' + form + ' = ' + A + '°</p>' +
+    '<p class="step">ধাপ ২: n = ' + n + (n % 2 ? ' বিজোড়, তাই ' + f + ' বদলে ' + to : ' জোড়, তাই ' + f + ' ই থাকে') + '</p>' +
+    '<p class="step">ধাপ ৩: ' + A + '° আছে ' + names[quad] + ' চতুর্ভাগে, সেখানে ' + f + (s ? ' ঋণাত্মক' : ' ধনাত্মক') + '</p>';
+  E('lOut').textContent = f + '(' + A + '°) = ' + s + to + ' ' + t + '° ≈ ' + fx(val(f, A));
+}
+
+const eqs = [
+  { name: 'sin θ = 1/2', range: '0° < θ < 360°', L: a => Math.sin(rad(a)), R: () => 0.5, sol: [30, 150] },
+  { name: 'tan θ = −1', range: '0° < θ < 360°', L: a => (a % 180 === 90 ? NaN : Math.tan(rad(a))), R: () => -1, sol: [135, 315] },
+  { name: '4(cos²θ + sin θ) = 5', range: '0° < θ < 360°', L: a => 4 * (Math.cos(rad(a)) ** 2 + Math.sin(rad(a))), R: () => 5, sol: [30, 150] },
+  { name: '2 sin x cos x = sin x', range: '0° ≤ x ≤ 360°', L: a => 2 * Math.sin(rad(a)) * Math.cos(rad(a)), R: a => Math.sin(rad(a)), sol: [0, 60, 180, 300, 360] },
+  { name: 'sin θ + cos θ = 1', range: '0° ≤ θ ≤ 360°', L: a => Math.sin(rad(a)) + Math.cos(rad(a)), R: () => 1, sol: [0, 90, 360] }
+];
+let cur = 0, found = new Set(), shown = false;
+function equation() {
+  const q = eqs[cur], a = +E('eA').value, l = q.L(a), r = q.R(a), hit = q.sol.includes(a);
+  if (hit) found.add(a);
+  E('eName').textContent = q.name + ' ; ' + q.range;
+  E('eAv').textContent = a;
+  E('eVal').textContent = 'বামপক্ষ = ' + (Number.isNaN(l) ? 'অসংজ্ঞায়িত' : fx(l, 3)) + ' , ডানপক্ষ = ' + fx(r, 3) + (hit ? ' : মিলেছে, এটি সমাধান।' : ' : মেলেনি।');
+  const list = [...(shown ? q.sol : found)].sort((x, y) => x - y).map(x => x + '°').join(', ');
+  E('eOut').textContent = (shown ? 'সব সমাধান: ' + list : 'পাওয়া গেছে ' + found.size + '/' + q.sol.length + (list ? ': ' + list : '। স্লাইডার সরাও।'));
+}
+
+E('gV').oninput = angle;
+E('rA').oninput = E('rR').oninput = radian;
+E('tA').oninput = ratio;
+E('lN').oninput = E('lT').oninput = allied;
+chips('lSign', ['+ θ', '− θ'], i => { sign = i ? -1 : 1; allied(); });
+chips('lFn', fns, i => { fn = i; allied(); });
+chips('eq', eqs.map(q => q.name), i => { cur = i; found = new Set(); shown = false; E('eA').value = i < 3 ? 5 : 30; equation(); });
+E('eA').oninput = equation;
+E('eShow').onclick = () => { shown = true; equation(); };
+E('eA').value = 5;
+
+angle(); radian(); ratio(); allied(); equation();
+fromHash();
+</script>
+</body></html>

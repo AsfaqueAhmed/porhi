@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গণতন্ত্র ও নির্বাচন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}
+.row .btn{white-space:normal;flex:0 1 auto}
+.ok{color:var(--teal-d);font-weight:700}.no{color:#b42318;font-weight:700}
+</style>
+</head>
+<body><div class="wrap">
+<h1>গণতন্ত্র ও নির্বাচন ল্যাব</h1>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-lab-tab="type">প্রত্যক্ষ না পরোক্ষ</button><button type="button" role="tab" data-lab-tab="party">দলের ভূমিকা</button><button type="button" role="tab" data-lab-tab="steps">নির্বাচনের ধাপ</button><button type="button" role="tab" data-lab-tab="code">আচরণবিধি</button></div>
+<section class="panel" id="p-type"><p class="lbl">প্রতিটি পরিস্থিতি কোন গণতন্ত্রের মতো?</p><div class="card" id="sType"></div></section>
+<section class="panel" id="p-party"><p class="lbl">কাজটি সাধারণত কোন দলের ভূমিকা?</p><div class="card" id="sParty"></div></section>
+<section class="panel" id="p-steps"><p class="lbl">ধাপগুলো সঠিক ক্রমে চাপো।</p><div class="card"><div id="stPool"></div><div class="note" id="stOut"></div><p><button type="button" class="btn" id="stReset">আবার শুরু</button></p></div></section>
+<section class="panel" id="p-code"><div class="card"><label class="lbl">মাইক বাজানোর সময়: <b id="mv"></b><input type="range" id="mt" min="0" max="23" value="15"></label><div class="note" id="mOut"></div></div><p class="lbl">নিচের কাজগুলো বিধিসম্মত কি না বিচার করো।</p><div class="card" id="sCode"></div></section>
+</div>
+<script>
+const E=id=>document.getElementById(id);
+function showTab(id,push){
+  const btns=[...document.querySelectorAll('[data-lab-tab]')];
+  if(!btns.some(b=>b.dataset.labTab===id))id=btns[0].dataset.labTab;
+  btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  {const b=btns.find(b=>b.dataset.labTab===id),t=b.parentNode,r=b.getBoundingClientRect(),q=t.getBoundingClientRect();t.scrollLeft+=r.left-q.left-(q.width-r.width)/2;}
+  if(push)history.replaceState(null,'','#tab='+id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.labTab,true));
+const fromHash=()=>showTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+addEventListener('hashchange',fromHash);
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function chips(box,labels,pick){
+  const el=E(box);
+  labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;
+    b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));pick(i);};
+    el.appendChild(b);b.setAttribute('aria-pressed',i===0);});
+}
+/* Sorter: each card goes into one of the groups; feedback explains why. */
+function sorter(id,groups,cards){
+  let i=0,score=0,done=false;const box=E(id);
+  function draw(){
+    if(i>=cards.length){box.innerHTML='<p class="num">স্কোর '+bn(score)+'/'+bn(cards.length)+'</p><button type="button" class="btn">আবার শুরু</button>';box.querySelector('button').onclick=()=>{i=0;score=0;draw();};return;}
+    done=false;
+    box.innerHTML='<p class="lbl">কার্ড '+bn(i+1)+'/'+bn(cards.length)+'</p><p class="num">'+cards[i][0]+'</p><div class="row"></div><div class="note">একটি ঘর বেছে নাও।</div><p><button type="button" class="btn nx">পরের কার্ড</button></p>';
+    const row=box.querySelector('.row'),note=box.querySelector('.note'),nx=box.querySelector('.nx');nx.disabled=true;
+    groups.forEach((g,k)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=g;row.appendChild(b);
+      b.onclick=()=>{if(done)return;done=true;const ok=k===cards[i][1];if(ok)score++;b.setAttribute('aria-pressed',true);
+        note.innerHTML='<span class="'+(ok?'ok':'no')+'">'+(ok?'ঠিক হয়েছে।':'ঠিক হয়নি; সঠিক ঘর: '+groups[cards[i][1]]+'।')+'</span> '+cards[i][2];nx.disabled=false;};});
+    nx.onclick=()=>{i++;draw();};
+  }
+  draw();
+}
+
+sorter('sType',['প্রত্যক্ষ','পরোক্ষ'],[
+['গ্রামের সব সদস্য এক সভায় বসে সরাসরি নিয়ম পাস করে।',0,'কোনো প্রতিনিধি নেই।'],
+['ভোটাররা সংসদ সদস্য বাছেন, সদস্যরা আইন পাস করেন।',1,'আইন করেন প্রতিনিধি।'],
+['প্রাচীন এথেন্সের নাগরিকরা নিজেরাই রাষ্ট্রীয় সিদ্ধান্ত নেয়।',0,'ছোট নগররাষ্ট্রে সরাসরি অংশগ্রহণ সম্ভব ছিল।'],
+['বিশাল রাষ্ট্রে জনগণ পাঁচ বছরের জন্য প্রতিনিধি পাঠায়।',1,'আয়তন ও জনসংখ্যা বেশি বলে প্রতিনিধি লাগে।']]);
+sorter('sParty',['ক্ষমতাসীন দল','বিরোধী দল'],[
+['সংখ্যাগরিষ্ঠতার ভিত্তিতে সরকার গঠন করা',0,'নির্বাচনে সংখ্যাগরিষ্ঠ দল সরকার গঠন করে।'],
+['সংসদে মুলতবি প্রস্তাব তোলা',1,'এভাবে সরকারের দৃষ্টি আকর্ষণ করা হয়।'],
+['নিজ কর্মসূচি অনুযায়ী শাসনকাজ চালানো',0,'ক্ষমতায় থাকা দল নীতি বাস্তবায়ন করে।'],
+['সরকারের পাশাপাশি বিকল্প কর্মসূচি তুলে ধরা',1,'তাই একে বিকল্প সরকার বলা হয়।']]);
+const STEPS=['নির্বাচনি তফসিল ঘোষণা','মনোনয়নপত্র জমা ও বাছাই','প্রতীক বরাদ্দ','ভোটগ্রহণ','ভোট গণনা','ফলাফল ঘোষণা'];
+let next=0;
+function steps(){
+  next=0;const pool=E('stPool');pool.innerHTML='';
+  [3,0,5,2,4,1].forEach(k=>{const b=document.createElement('button');b.type='button';b.className='btn opt';b.textContent=STEPS[k];pool.appendChild(b);
+    b.onclick=()=>{if(k!==next){E('stOut').textContent='এটি এখন নয়। আগের কোন কাজটি বাকি আছে ভাবো।';return;}
+      next++;b.disabled=true;b.textContent=bn(next)+'. '+STEPS[k];b.setAttribute('aria-pressed',true);
+      E('stOut').textContent=next===STEPS.length?'সব ধাপ ঠিক ক্রমে সাজানো হয়েছে। পুরো প্রক্রিয়া নির্বাচন কমিশনের তত্ত্বাবধানে হয়।':'ঠিক। পরের ধাপ বেছে নাও।';};});
+  E('stOut').textContent='প্রথম ধাপ কোনটি?';
+}
+E('stReset').onclick=steps;steps();
+function mic(){
+  const h=+E('mt').value,part=h<4?'রাত':h<6?'ভোর':h<12?'সকাল':h<16?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত';
+  E('mv').textContent=part+' '+bn(h%12||12)+'টা';
+  const ok=h>=14&&h<=20;
+  E('mOut').innerHTML='<span class="'+(ok?'ok':'no')+'">'+(ok?'বিধিসম্মত সময়।':'এ সময় মাইক বাজানো যাবে না।')+'</span> অনুমোদিত সময় দুপুর ২টা থেকে রাত ৮টা।';
+}
+E('mt').oninput=mic;mic();
+sorter('sCode',['বিধিসম্মত','লঙ্ঘন'],[
+['তফসিল ঘোষণার পর স্থানীয় স্কুলে অনুদান দেওয়া',1,'ভোটের দিন পর্যন্ত চাঁদা ও অনুদান নিষিদ্ধ।'],
+['সভায় বাধা পেয়ে পুলিশের কাছে অভিযোগ করা',0,'আইন নিজের হাতে নেওয়া যায় না।'],
+['সরকারি গাড়িতে প্রচারণা চালানো',1,'রাষ্ট্রীয় সুবিধা প্রচারে ব্যবহার করা যায় না।'],
+['নির্বাচনি এজেন্টের ভোটকেন্দ্রে প্রবেশ',0,'এজেন্টের প্রবেশাধিকার আছে।'],
+['দেয়ালে প্রতীক এঁকে ভোট চাওয়া',1,'সব ধরনের দেয়াল লিখন নিষেধ।']]);
+
+fromHash();
+</script>
+</body></html>

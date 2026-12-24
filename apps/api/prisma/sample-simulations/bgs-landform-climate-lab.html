@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভূপ্রকৃতি ও জলবায়ু ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+<style>.row .btn{flex:0 1 auto;max-width:100%}.num{font-size:17px}</style>
+</head>
+<body><div class="wrap">
+<h1>ভূপ্রকৃতি ও জলবায়ু ল্যাব</h1>
+<div class="tabs" role="tablist"><button role="tab" data-lab-tab="hill">পাহাড়</button><button role="tab" data-lab-tab="terrace">সোপান ও সমভূমি</button><button role="tab" data-lab-tab="people">জনবসতি</button><button role="tab" data-lab-tab="climate">জলবায়ু</button><button role="tab" data-lab-tab="lightning">বজ্রপাত</button><button role="tab" data-lab-tab="quake">ভূমিকম্প</button></div>
+<section class="panel" id="p-hill"></section><section class="panel" id="p-terrace"></section><section class="panel" id="p-people"></section><section class="panel" id="p-climate"></section><section class="panel" id="p-lightning"></section><section class="panel" id="p-quake"></section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function add(box, tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; box.appendChild(e); return e; }
+function note(box) { const n = add(box, 'p', 'note'); n.setAttribute('role', 'status'); return n; }
+function pick(box, items) {
+  const row = add(box, 'div', 'row card'), out = note(box);
+  const show = i => { [...row.children].forEach((b, j) => b.setAttribute('aria-pressed', i === j)); out.textContent = items[i][1]; };
+  items.forEach((it, i) => { add(row, 'button', 'btn', it[0]).onclick = () => show(i); });
+  show(0);
+}
+function sorter(box, cats, items) {
+  const card = add(box, 'div', 'card'), count = add(card, 'p', 'lbl'), q = add(card, 'p', 'num'), row = add(card, 'div', 'row'), out = note(box);
+  const next = add(box, 'button', 'btn');
+  let i = 0, score = 0, done = false;
+  function draw() {
+    done = false;
+    count.textContent = 'প্রশ্ন ' + bn(i + 1) + ' / ' + bn(items.length) + ' · সঠিক ' + bn(score);
+    q.textContent = items[i][0];
+    out.textContent = 'ওপরের বিষয়টি কোন ঘরে পড়ে? একটি বোতাম চাপো।';
+    [...row.children].forEach(b => b.setAttribute('aria-pressed', 'false'));
+    next.textContent = 'বাদ দিয়ে পরেরটি';
+  }
+  cats.forEach((c, k) => {
+    const b = add(row, 'button', 'btn', c);
+    b.onclick = () => {
+      if (done) return;
+      done = true;
+      const ok = k === items[i][1];
+      if (ok) score++;
+      b.setAttribute('aria-pressed', 'true');
+      out.textContent = (ok ? 'ঠিক হয়েছে। ' : 'হয়নি। সঠিক ঘর: ' + cats[items[i][1]] + '। ') + items[i][2];
+      count.textContent = 'প্রশ্ন ' + bn(i + 1) + ' / ' + bn(items.length) + ' · সঠিক ' + bn(score);
+      next.textContent = i === items.length - 1 ? 'আবার শুরু' : 'পরেরটি';
+    };
+  });
+  next.onclick = () => { i++; if (i === items.length) { i = 0; score = 0; } draw(); };
+  draw();
+}
+function slider(box, label, min, max, value, render) {
+  const card = add(box, 'div', 'card'), l = add(card, 'label', 'lbl'), t = add(l, 'b'), input = add(l, 'input'), out = note(box);
+  input.type = 'range'; input.min = min; input.max = max; input.value = value;
+  const draw = () => { const [head, body] = render(+input.value); t.textContent = label + ': ' + head; out.textContent = body; };
+  input.oninput = draw; draw();
+}
+const panel = (id, intro) => { const p = E('p-' + id); add(p, 'p', 'lbl', intro); return p; };
+
+
+let p = panel('hill', 'একটি বোতাম চেপে চূড়া বা পাহাড় সম্পর্কে জানো (পাঠ্যবই অনুযায়ী)।');
+pick(p, [['তাজিওডং', 'তাজিওডং (বিজয়): ১,২৩১ মিটার, বান্দরবান। দক্ষিণ-পূর্বাঞ্চল; বইয়ের মতে সর্বোচ্চ।'], ['কিওক্রাডং', 'কিওক্রাডং: ১,২৩০ মিটার, দ্বিতীয় সর্বোচ্চ। তাজিওডং থেকে মাত্র ১ মিটার কম।'], ['মোদকমুয়াল', 'মোদকমুয়াল: ১,০০০ মিটার। সর্বোচ্চ শৃঙ্গ থেকে ২৩১ মিটার কম।'], ['পিরামিড', 'পিরামিড: ৯১৫ মিটার। সর্বোচ্চ শৃঙ্গ থেকে ৩১৬ মিটার কম।'], ['উত্তরের টিলা', 'টিলা: ৩০ থেকে ৯০ মিটার। উত্তর ও উত্তর-পূর্বের কোনো পাহাড় ২৪৪ মিটারের বেশি উঁচু নয়।']]);
+add(p, 'p', 'lbl', 'এবার অঞ্চল বাছাই করো।');
+sorter(p, ['দক্ষিণ-পূর্ব পাহাড়', 'উত্তর ও উত্তর-পূর্ব পাহাড়'], [['বান্দরবান', 0, 'তাজিওডং এই জেলায়।'], ['জয়ন্তিয়া পাহাড়', 1, 'উত্তর-পূর্বের প্রধান পাহাড়গুলোর একটি।'], ['রাঙ্গামাটি', 0, 'পার্বত্য চট্টগ্রামের জেলা।'], ['নেত্রকোনার উত্তরাংশ', 1, 'উত্তরের টিলা অঞ্চল।'], ['চিকনাগুল', 1, 'সিলেট অঞ্চলের পাহাড়।']]);
+
+p = panel('terrace', 'প্রতিটি এলাকা বা বৈশিষ্ট্য সঠিক ভূমিরূপে সাজাও।');
+sorter(p, ['বরেন্দ্রভূমি', 'মধুপুর ও ভাওয়াল', 'লালমাই', 'প্লাবন সমভূমি'], [['আয়তন ৯,৩২০ বর্গ কি.মি.', 0, 'তিন সোপানের মধ্যে সবচেয়ে বড়।'], ['কুমিল্লা শহরের পশ্চিমে, গড় উচ্চতা ২১ মিটার', 2, 'আয়তন মাত্র ৩৪ বর্গ কি.মি.।'], ['টাঙ্গাইল ও গাজীপুরের লালচে উঁচু ভূমি', 1, 'আয়তন ৪,১০৩ বর্গ কি.মি.।'], ['বন্যার পলিতে গড়া, দেশের প্রায় ৮০%', 3, 'মাটি গভীর ও উর্বর।'], ['নওগাঁ ও জয়পুরহাটের অংশ', 0, 'উত্তর-পশ্চিমের সোপান।'], ['ফরিদপুর ও যশোরের ব-দ্বীপ অংশ', 3, 'ব-দ্বীপ সমভূমি প্লাবন সমভূমিরই ভাগ।']]);
+
+p = panel('people', 'স্লাইডার সরিয়ে দুই শুমারির তথ্য দেখো, তারপর বসতির ঘনত্ব বিচার করো।');
+slider(p, 'শুমারি', 0, 1, 1, v => v ? [bn(2022), 'জনসংখ্যা প্রায় ১৬.৯৮ কোটি, ঘনত্ব ১১১৯ জন, বৃদ্ধির হার ১.১২%। ২০১১ থেকে ঘনত্ব ১০৪ জন বেড়েছে, যদিও বৃদ্ধির হার কমেছে।'] : [bn(2011), 'জনসংখ্যা প্রায় ১৪.৯৭ কোটি, ঘনত্ব ১০১৫ জন, বৃদ্ধির হার ১.৩৭%।']);
+sorter(p, ['বসতি ঘন', 'বসতি বিরল'], [['উর্বর নদী অববাহিকা', 0, 'চাষ সহজ, জীবিকা মেলে।'], ['সুন্দরবন', 1, 'বনভূমি, যাতায়াত ও জীবিকা কঠিন।'], ['শিল্প শহর টঙ্গী', 0, 'কারখানায় কাজের সুযোগ।'], ['দুর্গম পার্বত্য এলাকা', 1, 'রাস্তা ও রেল সংযোগ কম।'], ['নাব্য নদীর পাশে বন্দর', 0, 'যোগাযোগ ও বাণিজ্যের সুবিধা।']]);
+
+p = panel('climate', 'দেশ বেছে নাও, তারপর মাস বদলে ঋতু দেখো।');
+const C = {
+  'বাংলাদেশ': m => m >= 3 && m <= 5 ? ['গ্রীষ্ম', 'উষ্ণতম ঋতু। এপ্রিল উষ্ণতম মাস; কালবৈশাখি হয়।'] : m >= 6 && m <= 10 ? ['বর্ষা', 'মোট বৃষ্টির পাঁচ ভাগের চার ভাগ এ সময়ে।'] : ['শীত', 'সূর্য দক্ষিণ গোলার্ধে, রশ্মি তির্যক। জানুয়ারি শীতলতম।'],
+  'ভারত': m => m >= 3 && m <= 5 ? ['গ্রীষ্ম', 'উত্তর-পশ্চিমের মরু অঞ্চলে তাপ ৪৮° সে. পর্যন্ত ওঠে।'] : m >= 6 && m <= 9 ? ['বর্ষা', 'মোট বৃষ্টির প্রায় ৭৫% এ ঋতুতে।'] : m === 10 || m === 11 ? ['শরৎ ও হেমন্ত', 'মৌসুমি বায়ু দিক বদলায়; পশ্চিমবঙ্গে আশ্বিনা ঝড় হয়।'] : ['শীত', 'হিমালয় উত্তরের ঠান্ডা বায়ু আটকায়।'],
+  'মিয়ানমার': m => m >= 3 && m <= 5 ? ['গ্রীষ্ম', 'গড় তাপমাত্রা প্রায় ২৯° সে.।'] : m >= 6 && m <= 10 ? ['বর্ষা', 'আরাকান ও টেনাসেরিম উপকূলে ২০০ সে.মি. পর্যন্ত বৃষ্টি।'] : ['শীত', 'উত্তর-পূর্ব আয়ন বায়ু বয়; উত্তরের উঁচু পাহাড়ে তুষারপাত।'],
+  'নেপাল': m => m >= 6 && m <= 9 ? ['বর্ষা', 'বছরের প্রায় সব বৃষ্টি এ সময়ে। জুলাইয়ে কাঠমান্ডু ২৪.৪° সে.।'] : m >= 11 || m === 1 ? ['শীত', 'শুষ্ক ও ঠান্ডা। জানুয়ারিতে কাঠমান্ডু প্রায় ১০° সে.।'] : ['দুই প্রধান ঋতুর মাঝের সময়', 'বইয়ে এ মাসকে বর্ষা বা শীত কোনোটিতে ধরা হয়নি।']
+};
+const M = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+const row = add(p, 'div', 'row card');
+let country = 'বাংলাদেশ', month = 1;
+const holder = add(p, 'div');
+function climate() {
+  holder.textContent = '';
+  [...row.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === country));
+  slider(holder, 'মাস', 1, 12, month, m => { month = m; const [s, t] = C[country](m); return [M[m - 1], country + ': ' + s + '। ' + t]; });
+}
+Object.keys(C).forEach(c => { add(row, 'button', 'btn', c).onclick = () => { country = c; climate(); }; });
+climate();
+
+p = panel('lightning', 'বজ্রঝড়ের সময় কাজটি নিরাপদ না বিপজ্জনক?');
+sorter(p, ['নিরাপদ', 'বিপজ্জনক'], [['বড় গাছের নিচে দাঁড়ানো', 1, 'গাছের নিচ নিরাপদ নয়।'], ['ঘরের ভেতরে থাকা', 0, 'ঝড় পুরো শেষ না হওয়া পর্যন্ত ঘরে থাকো।'], ['মাঠে আশ্রয় না পেয়ে গুটিশুটি হয়ে বসা', 0, 'ঘর না পেলে এটাই করণীয়।'], ['খোলা মাঠে সটান শুয়ে পড়া', 1, 'কোনো অবস্থাতেই মাটিতে শোয়া যাবে না।'], ['নৌকায় মাছ ধরা চালিয়ে যাওয়া', 1, 'মাছ ধরা বন্ধ করে ছইয়ের নিচে যাও।'], ['আহত ব্যক্তিকে ধরে হাসপাতালে নেওয়া', 0, 'আহতকে ছোঁয়া নিরাপদ।']]);
+
+p = panel('quake', 'জেলা বেছে বলয় দেখো (১৯৮৯ সালের মানচিত্র), তারপর করণীয় সাজাও।');
+const z = (n, k) => [n, n + ': ' + k + ' বলয়।'];
+pick(p, [z('সিলেট', 'প্রলয়ঙ্করী'), z('চট্টগ্রাম', 'প্রলয়ঙ্করী'), z('রংপুর', 'প্রলয়ঙ্করী'), z('ঢাকা', 'বিপজ্জনক'), z('কুমিল্লা', 'বিপজ্জনক'), z('রাঙ্গামাটি', 'বিপজ্জনক'), z('খুলনা', 'লঘু')]);
+sorter(p, ['আগে', 'চলাকালে', 'পরে'], [['টর্চ ও ব্যাটারির রেডিও ঘরে রাখা', 0, 'আগাম প্রস্তুতি।'], ['টেবিল বা খাটের নিচে ঢোকা', 1, 'ওপর থেকে পড়া জিনিস থেকে বাঁচায়।'], ['নিজের ও অন্যের আঘাত পরীক্ষা করা', 2, 'প্রয়োজনে প্রাথমিক চিকিৎসা দাও।'], ['বিল্ডিং কোড মেনে বাড়ি তৈরি', 0, 'ভবন ধসের ঝুঁকি কমে।'], ['কাচের জানালা থেকে দূরে থাকা', 1, 'কাচ ভেঙে আঘাত করতে পারে।'], ['খালি পায়ে চলাফেরা না করা', 2, 'ভাঙা কাচ ও ধারালো জিনিস থাকতে পারে।']]);
+
+fromHash();
+</script>
+</body>
+</html>

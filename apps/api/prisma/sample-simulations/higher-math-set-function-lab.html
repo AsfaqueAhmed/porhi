@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সেট ও ফাংশন ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.arrows{display:grid;gap:6px}.arrows .row{gap:6px}
+.tag{font-weight:700;min-width:24px}
+.venns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.venns figure{margin:0;min-width:0}.venns figcaption{text-align:center;font-weight:700;font-size:13px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>সেট ও ফাংশন ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="subset">উপসেট</button>
+  <button role="tab" data-lab-tab="ops">সেট প্রক্রিয়া</button>
+  <button role="tab" data-lab-tab="count">সমতুল ও গণনা</button>
+  <button role="tab" data-lab-tab="relation">ফাংশন কি না</button>
+  <button role="tab" data-lab-tab="mapping">এক-এক ও সার্বিক</button>
+  <button role="tab" data-lab-tab="graph">লেখচিত্র</button>
+</div>
+
+<section class="panel" id="p-subset">
+<p class="lbl">সেটের উপাদান সংখ্যা বদলাও এবং সব উপসেট দেখো।</p>
+<div class="card"><label class="lbl">উপাদান সংখ্যা n = <b id="sNv"></b><input type="range" id="sN" min="0" max="5" value="3"></label></div>
+<div class="card"><p id="sSet" class="num"></p><div id="sList"></div></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-ops">
+<p class="lbl">একটি সূত্র বেছে নাও। দুই পাশের রং করা অঞ্চল মিলিয়ে দেখো।</p>
+<div class="card"><select id="oPick" aria-label="সূত্র"></select></div>
+<div class="card"><div class="venns"><figure><figcaption id="oL"></figcaption><svg id="oS1" viewBox="0 0 200 180" role="img" aria-label="বাম পাশের ভেনচিত্র"></svg></figure>
+<figure><figcaption id="oR"></figcaption><svg id="oS2" viewBox="0 0 200 180" role="img" aria-label="ডান পাশের ভেনচিত্র"></svg></figure></div></div>
+<p class="note" id="oOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-count">
+<p class="lbl">একটি নিয়ম বেছে n বদলাও: N এর সাথে এক-এক মিল।</p>
+<div class="card"><select id="mRule" aria-label="মিলের নিয়ম"></select>
+<label class="lbl">কতটি জোড়া দেখবে: <b id="mNv"></b><input type="range" id="mN" min="1" max="10" value="5"></label>
+<p id="mList" class="step"></p></div>
+<p class="note" id="mOut" role="status"></p>
+<p class="lbl">ভেনচিত্রে গণনা: A ও B এর উপাদান সংখ্যা বদলাও।</p>
+<div class="card"><label class="lbl">n(U) = <b id="vUv"></b><input type="range" id="vU" min="20" max="60" value="50"></label>
+<label class="lbl">n(A) = <b id="vAv"></b><input type="range" id="vA" min="0" max="50" value="35"></label>
+<label class="lbl">n(B) = <b id="vBv"></b><input type="range" id="vB" min="0" max="50" value="30"></label>
+<label class="lbl">n(A∩B) = <b id="vIv"></b><input type="range" id="vI" min="0" max="50" value="20"></label></div>
+<div class="card"><svg id="vSvg" viewBox="0 0 360 200" role="img" aria-label="দুই সেটের ভেনচিত্র"></svg></div>
+<p class="note" id="vOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-relation">
+<p class="lbl">বোতাম চেপে ক্রমজোড় যোগ করো বা সরাও।</p>
+<div class="card"><div class="arrows" id="rGrid"></div></div>
+<div class="card"><svg id="rSvg" viewBox="0 0 360 220" role="img" aria-label="অন্বয়ের তীরচিত্র"></svg></div>
+<p class="note" id="rOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-mapping">
+<p class="lbl">কোডোমেনের আকার ঠিক করো, তারপর প্রতিটি সদস্যের প্রতিবিম্ব বেছে নাও।</p>
+<div class="card"><label class="lbl">কোডোমেনে উপাদান = <b id="fNv"></b><input type="range" id="fN" min="2" max="4" value="3"></label><div class="arrows" id="fGrid"></div></div>
+<div class="card"><svg id="fSvg" viewBox="0 0 360 220" role="img" aria-label="ফাংশনের তীরচিত্র"></svg></div>
+<p class="note" id="fOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-graph">
+<p class="lbl">লেখ বেছে নাও। খাড়া রেখা x = k সরিয়ে ফাংশন যাচাই করো।</p>
+<div class="card"><div class="row" id="gPick"></div>
+<label class="lbl"><span id="gPl"></span> = <b id="gPv"></b><input type="range" id="gP"></label>
+<label class="lbl"><span id="gQl"></span> = <b id="gQv"></b><input type="range" id="gQ"></label>
+<label class="lbl">খাড়া রেখা k = <b id="gKv"></b><input type="range" id="gK" min="-6" max="6" step="1" value="2"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 360" role="img" aria-label="লেখচিত্র ও খাড়া রেখা"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const rad = a => a * Math.PI / 180;
+// Angle measured counter-clockwise on screen, 270 is the bottom of the circle.
+const on = (cx, cy, r, a) => [cx + r * Math.cos(rad(a)), cy - r * Math.sin(rad(a))];
+const line = (p, q, color = '#24433e', w = 1.6) => '<path d="M' + p + 'L' + q + '" stroke="' + color + '" stroke-width="' + w + '" fill="none"/>';
+const circle = (p, r, color = '#24433e') => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.6"/>';
+const dot = p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#0f766e"/>';
+const label = (p, t, dx = 0, dy = 0) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy + 4) + '" text-anchor="middle">' + t + '</text>';
+const outer = (c, p, t) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return label(p, t, (p[0] - c[0]) / d * 14, (p[1] - c[1]) / d * 14); };
+
+const num = v => String(v).replace('-', '−');
+const setText = a => a.length ? '{' + a.join(', ') + '}' : '∅';
+
+/* ---------- Power set ---------- */
+function subset() {
+  const n = +E('sN').value, items = [...'abcde'].slice(0, n);
+  E('sNv').textContent = n;
+  E('sSet').textContent = 'A = ' + setText(items);
+  const all = [];
+  for (let m = 0; m < 2 ** n; m++) all.push(items.filter((_, i) => m >> i & 1));
+  let html = '';
+  for (let k = 0; k <= n; k++) {
+    const group = all.filter(s => s.length === k);
+    html += '<p class="step"><span class="lbl">' + k + ' উপাদানের (' + group.length + 'টি):</span> ' + group.map(setText).join(', ') + '</p>';
+  }
+  E('sList').innerHTML = html;
+  E('sOut').textContent = 'P(A) এর উপাদান 2^' + n + ' = ' + all.length + 'টি। প্রকৃত উপসেট ' + (all.length - 1) + 'টি, কারণ A নিজে বাদ।';
+}
+E('sN').oninput = subset;
+
+/* ---------- Set identities ---------- */
+// A region is a bit mask: 1 inside A, 2 inside B, 4 inside C.
+const a = m => !!(m & 1), b = m => !!(m & 2), c = m => !!(m & 4);
+const LAWS = [
+  ["(A∪B)′", "A′∩B′", m => !(a(m) || b(m)), m => !a(m) && !b(m), 2],
+  ["(A∩B)′", "A′∪B′", m => !(a(m) && b(m)), m => !a(m) || !b(m), 2],
+  ["A∖B", "A∩B′", m => a(m) && !b(m), m => a(m) && !b(m), 2],
+  ["A∪(B∩C)", "(A∪B)∩(A∪C)", m => a(m) || (b(m) && c(m)), m => (a(m) || b(m)) && (a(m) || c(m)), 3],
+  ["A∩(B∪C)", "(A∩B)∪(A∩C)", m => a(m) && (b(m) || c(m)), m => (a(m) && b(m)) || (a(m) && c(m)), 3],
+  ["(A∪B)′", "A′∪B′ (ভুল সূত্র)", m => !(a(m) || b(m)), m => !a(m) || !b(m), 2],
+];
+function venn(id, test, sets) {
+  const C = sets === 3 ? [[80, 75], [120, 75], [100, 110]] : [[80, 90], [120, 90]], R = 48;
+  let s = '';
+  // Paint small squares so every region, including outside, is coloured exactly.
+  for (let x = 2; x < 198; x += 3) for (let y = 2; y < 178; y += 3) {
+    let m = 0;
+    C.forEach((p, i) => { if (Math.hypot(x + 1.5 - p[0], y + 1.5 - p[1]) < R) m |= 1 << i; });
+    if (test(m)) s += 'M' + x + ' ' + y + 'h3v3h-3z';
+  }
+  E(id).innerHTML = '<path d="' + s + '" fill="#7cc4b8"/>' + C.map(p => circle(p, R)).join('') +
+    '<rect x="2" y="2" width="196" height="176" fill="none" stroke="#24433e"/>' +
+    (sets === 3 ? label([30, 45], 'A') + label([170, 45], 'B') + label([100, 168], 'C') : label([24, 40], 'A') + label([176, 40], 'B')) + label([186, 16], 'U');
+}
+function ops() {
+  const [l, r, f, g, sets] = LAWS[+E('oPick').value];
+  E('oL').textContent = l; E('oR').textContent = r;
+  venn('oS1', f, sets); venn('oS2', g, sets);
+  const names = m => ['A', 'B', 'C'].slice(0, sets).map((x, i) => m >> i & 1 ? x : x + '′').join('∩');
+  const diff = [...Array(2 ** sets).keys()].filter(m => f(m) !== g(m));
+  E('oOut').textContent = diff.length
+    ? 'দুই পাশ সমান নয়। যে অঞ্চলে অমিল: ' + diff.map(names).join(', ') + '।'
+    : 'দুই পাশে একই অঞ্চল রং হয়েছে। এটি যাচাই; প্রমাণের জন্য দুই দিকে উপসেট দেখাতে হয়।';
+}
+LAWS.forEach((law, i) => E('oPick').add(new Option(law[0] + ' = ' + law[1], i)));
+E('oPick').onchange = ops;
+
+/* ---------- Correspondence and counting ---------- */
+const RULES = [
+  ['n ↔ 2n (জোড় সংখ্যা)', n => 2 * n, true],
+  ['n ↔ 2n − 1 (বিজোড় সংখ্যা)', n => 2 * n - 1, true],
+  ['n ↔ n² (বর্গ সংখ্যা)', n => n * n, true],
+  ['n ↔ 2ⁿ⁻¹ (2 এর ঘাত)', n => 2 ** (n - 1), true],
+  ['n ↔ n (N নিজেই)', n => n, false],
+];
+function match() {
+  const [, f, proper] = RULES[+E('mRule').value], n = +E('mN').value;
+  E('mNv').textContent = n;
+  E('mList').textContent = Array.from({ length: n }, (_, i) => (i + 1) + ' ↔ ' + f(i + 1)).join(',  ') + ', …';
+  E('mOut').textContent = 'প্রতিটি n এর একটিই সঙ্গী, আর কোনো সঙ্গী দুবার আসে না। ' + (proper
+    ? 'ডান পাশের সেটটি N এর প্রকৃত উপসেট, তবু N এর সমতুল। তাই N অনন্ত।'
+    : 'এটি দেখায় প্রত্যেক সেট নিজের সমতুল।');
+}
+RULES.forEach((rule, i) => E('mRule').add(new Option(rule[0], i)));
+E('mRule').onchange = E('mN').oninput = match;
+
+function count() {
+  const u = +E('vU').value;
+  E('vA').max = E('vB').max = u;
+  const x = +E('vA').value, y = +E('vB').value;
+  // The overlap must fit inside both sets and the union must fit inside U.
+  const lo = Math.max(0, x + y - u), hi = Math.min(x, y);
+  E('vI').min = lo; E('vI').max = hi;
+  const i = Math.min(hi, Math.max(lo, +E('vI').value));
+  E('vI').value = i;
+  const union = x + y - i;
+  E('vUv').textContent = u; E('vAv').textContent = x; E('vBv').textContent = y; E('vIv').textContent = i;
+  E('vSvg').innerHTML = '<rect x="4" y="4" width="352" height="192" fill="none" stroke="#24433e"/>' + circle([140, 100], 80, '#0f766e') + circle([220, 100], 80, '#d9772b') +
+    label([72, 24], 'A') + label([288, 24], 'B') + label([100, 100], x - i) + label([180, 100], i) + label([260, 100], y - i) + label([325, 178], u - union);
+  E('vOut').textContent = 'n(A∪B) = ' + x + ' + ' + y + ' − ' + i + ' = ' + union + '। কেবল A: ' + (x - i) + ', কেবল B: ' + (y - i) + ', কোনোটিতে নয়: ' + (u - union) + '। এখানে n(A∩B) এর সম্ভাব্য মান ' + lo + ' থেকে ' + hi + '।';
+}
+E('vU').oninput = E('vA').oninput = E('vB').oninput = E('vI').oninput = count;
+
+/* ---------- Arrow diagrams ---------- */
+const X = ['a', 'b', 'c'];
+const yPos = (i, n) => 110 + (i - (n - 1) / 2) * 46;
+function arrows(id, pairs, n) {
+  let s = '<ellipse cx="80" cy="110" rx="48" ry="104" fill="none" stroke="#d5e3e0"/><ellipse cx="280" cy="110" rx="48" ry="104" fill="none" stroke="#d5e3e0"/>';
+  pairs.forEach(([i, j]) => {
+    const p = [95, yPos(i, 3)], q = [262, yPos(j, n)], t = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    const h = d => [q[0] - 10 * Math.cos(t + d), q[1] - 10 * Math.sin(t + d)];
+    s += line(p, q, '#0f766e', 2) + line(h(0.45), q, '#0f766e', 2) + line(h(-0.45), q, '#0f766e', 2);
+  });
+  X.forEach((x, i) => s += label([78, yPos(i, 3)], x));
+  for (let j = 0; j < n; j++) s += label([282, yPos(j, n)], j + 1);
+  E(id).innerHTML = s;
+}
+function grid(box, n, pressed, pick) {
+  const el = E(box);
+  el.innerHTML = '';
+  X.forEach((x, i) => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<span class="tag">' + x + ' →</span>';
+    for (let j = 0; j < n; j++) {
+      const btn = document.createElement('button');
+      btn.className = 'btn'; btn.textContent = j + 1;
+      btn.setAttribute('aria-pressed', pressed(i, j));
+      btn.onclick = () => pick(i, j);
+      row.appendChild(btn);
+    }
+    el.appendChild(row);
+  });
+}
+const rel = new Set(['0,0', '1,1', '2,1']);
+function relation() {
+  grid('rGrid', 3, (i, j) => rel.has(i + ',' + j), (i, j) => { const k = i + ',' + j; rel.has(k) ? rel.delete(k) : rel.add(k); relation(); });
+  const pairs = [...rel].sort().map(k => k.split(',').map(Number));
+  arrows('rSvg', pairs, 3);
+  const many = X.filter((_, i) => pairs.filter(p => p[0] === i).length > 1), none = X.filter((_, i) => !pairs.some(p => p[0] === i));
+  const dom = X.filter((_, i) => pairs.some(p => p[0] === i)), ran = [1, 2, 3].filter(v => pairs.some(p => p[1] === v - 1));
+  let text = 'অন্বয় = ' + setText(pairs.map(([i, j]) => '(' + X[i] + ',' + (j + 1) + ')')) + '। ডোমেন ' + setText(dom) + ', রেঞ্জ ' + setText(ran) + '। ';
+  if (many.length) text += many.join(', ') + ' এর একাধিক প্রতিবিম্ব, তাই ফাংশন নয়।';
+  else if (none.length) text += none.join(', ') + ' এর কোনো প্রতিবিম্ব নেই, তাই {a, b, c} থেকে {1, 2, 3} এ ফাংশন নয়।';
+  else text += 'প্রত্যেকের ঠিক একটি প্রতিবিম্ব, তাই এটি ফাংশন।';
+  E('rOut').textContent = text;
+}
+const image = [0, 1, 2];
+function mapping() {
+  const n = +E('fN').value;
+  image.forEach((v, i) => { if (v >= n) image[i] = n - 1; });
+  E('fNv').textContent = n;
+  grid('fGrid', n, (i, j) => image[i] === j, (i, j) => { image[i] = j; mapping(); });
+  arrows('fSvg', image.map((j, i) => [i, j]), n);
+  const one = new Set(image).size === 3, free = [...Array(n).keys()].filter(j => !image.includes(j)).map(j => j + 1), onto = !free.length;
+  E('fOut').textContent = (one ? 'এক-এক: হ্যাঁ। ' : 'এক-এক: না, একাধিক সদস্যের একই প্রতিবিম্ব। ') +
+    (onto ? 'সার্বিক: হ্যাঁ। ' : 'সার্বিক: না, ' + free.join(', ') + ' এর প্রাক প্রতিবিম্ব নেই। ') +
+    (one && onto ? 'বিপরীত ফাংশন আছে: ' + image.map((j, i) => [j + 1, X[i]]).sort().map(p => p[0] + ' → ' + p[1]).join(', ') + '।' : 'বিপরীত ফাংশন নেই।');
+}
+E('fN').oninput = mapping;
+
+/* ---------- Graphs ---------- */
+let kind = 0;
+const GRAPHS = [
+  { name: 'সরলরেখা', p: ['m', -3, 3, 2], q: ['b', -4, 4, 1] },
+  { name: 'পরাবৃত্ত', p: ['b', -4, 4, -2], q: ['c', -4, 4, -3] },
+  { name: 'বৃত্ত', p: ['r', 1, 6, 5], q: null },
+];
+function setup() {
+  const g = GRAPHS[kind];
+  [['gP', g.p], ['gQ', g.q]].forEach(([id, v]) => {
+    E(id).parentNode.style.display = v ? '' : 'none';
+    if (!v) return;
+    E(id + 'l').textContent = v[0]; E(id).min = v[1]; E(id).max = v[2]; E(id).step = 1; E(id).value = v[3];
+  });
+  graph();
+}
+function graph() {
+  const p = +E('gP').value, q = +E('gQ').value, k = +E('gK').value;
+  E('gPv').textContent = num(p); E('gQv').textContent = num(q); E('gKv').textContent = num(k);
+  // One unit is 25 px; the window runs from -7 to 7.
+  const M = (x, y) => [180 + x * 25, 180 - y * 25];
+  let s = '<defs><clipPath id="box"><rect x="5" y="5" width="350" height="350"/></clipPath></defs>';
+  for (let i = -7; i <= 7; i++) s += line(M(i, -7), M(i, 7), '#e3eeec', 1) + line(M(-7, i), M(7, i), '#e3eeec', 1);
+  s += line(M(-7, 0), M(7, 0)) + line(M(0, -7), M(0, 7)) + label(M(6.7, -0.5), 'X') + label(M(-0.5, 6.6), 'Y');
+  [-5, 5].forEach(i => s += label(M(i, -0.5), num(i)) + label(M(-0.55, i), num(i)));
+  let ys, curve = '', text;
+  if (kind === 2) {
+    curve = circle(M(0, 0), p * 25, '#0f766e');
+    const d = p * p - k * k;
+    ys = d > 0 ? [Math.sqrt(d), -Math.sqrt(d)] : d === 0 ? [0] : [];
+    text = 'x² + y² = ' + p * p + '। ';
+  } else {
+    const fn = kind === 0 ? x => p * x + q : x => x * x + p * x + q;
+    const pts = [];
+    for (let x = -7; x <= 7.001; x += 0.1) pts.push(M(x, Math.max(-20, Math.min(20, fn(x)))));
+    curve = '<path d="M' + pts.join('L') + '" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
+    ys = [fn(k)];
+    text = kind === 0 ? 'y = mx + b, যেখানে ঢাল m = ' + num(p) + ', y অক্ষের ছেদক b = ' + num(q) + '। ' : 'y = x² + bx + c; প্রতিসাম্য অক্ষ x = ' + num(-p / 2) + ', সর্বনিম্ন মান ' + num(q - p * p / 4) + '। ';
+  }
+  s += '<g clip-path="url(#box)">' + curve + line(M(k, -7), M(k, 7), '#d9772b', 2) + ys.filter(y => Math.abs(y) <= 7).map(y => dot(M(k, y))).join('') + '</g>';
+  E('gSvg').innerHTML = s;
+  const shown = ys.map(y => (Number.isInteger(y) ? '' : '≈ ') + num(f(y))).join(' ও ');
+  text += 'x = ' + num(k) + ' রেখা লেখকে ' + ys.length + 'টি বিন্দুতে ছেদ করে' + (ys.length ? ' (y ' + (Number.isInteger(ys[0]) ? '= ' : '') + shown + ')' : '') + '। ';
+  if (ys.some(y => Math.abs(y) > 7)) text += 'বিন্দুটি ছবির সীমার বাইরে। ';
+  if (kind === 2) text += 'বৃত্তের কিছু খাড়া রেখা দুই বিন্দুতে ছেদ করে, তাই অন্বয়টি ফাংশন নয়।';
+  else if (kind === 1) text += 'প্রতিটি খাড়া রেখা একবারই ছেদ করে, তাই ফাংশন; তবে অনুভূমিক রেখা দুবার ছেদ করতে পারে বলে R এ এক-এক নয়।';
+  else text += 'প্রতিটি খাড়া রেখা একবারই ছেদ করে, তাই ফাংশন। ' + (p ? 'ঢাল শূন্য নয়, তাই এক-এক ও সার্বিক।' : 'ঢাল শূন্য, তাই ধ্রুব ফাংশন; এক-এক নয়।');
+  E('gOut').textContent = text;
+}
+E('gP').oninput = E('gQ').oninput = E('gK').oninput = graph;
+chips('gPick', GRAPHS.map(g => g.name), i => { kind = i; setup(); });
+
+subset(); ops(); match(); count(); relation(); mapping(); setup();
+fromHash();
+</script>
+</body></html>

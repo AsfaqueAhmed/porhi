@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জাতিসংঘ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;white-space:normal}
+.row .btn{white-space:normal;flex:0 1 auto}
+.ok{color:var(--teal-d);font-weight:700}.no{color:#b42318;font-weight:700}
+</style>
+</head>
+<body><div class="wrap">
+<h1>জাতিসংঘ ল্যাব</h1>
+<div class="tabs" role="tablist"><button type="button" role="tab" data-lab-tab="veto">ভেটো পরীক্ষা</button><button type="button" role="tab" data-lab-tab="agency">কোন সংস্থা</button><button type="button" role="tab" data-lab-tab="women">নারীর অধিকার</button><button type="button" role="tab" data-lab-tab="sdg">১৭টি অভীষ্ট</button></div>
+<section class="panel" id="p-veto"><p class="lbl">বোতাম চেপে ভোট বদলাও। সবুজ ভরা বোতাম মানে পক্ষে।</p><div class="card"><p><b>স্থায়ী সদস্য (৫)</b></p><div class="row" id="perm"></div><label class="lbl">১০ অস্থায়ী সদস্যের মধ্যে পক্ষে: <b id="nv"></b><input type="range" id="np" min="0" max="10" value="6"></label><div class="note" id="vOut"></div></div><p class="lbl">সনদ অনুযায়ী গুরুত্বপূর্ণ প্রস্তাবে অন্তত ৯টি পক্ষ ভোট লাগে এবং কোনো স্থায়ী সদস্য বিপক্ষে থাকা চলে না। এখানে সবাই হয় পক্ষে, নয় বিপক্ষে ভোট দিচ্ছে ধরা হয়েছে।</p></section>
+<section class="panel" id="p-agency"><p class="lbl">কাজটির জন্য কোন সংস্থা সবচেয়ে উপযুক্ত?</p><div class="card" id="sAg"></div></section>
+<section class="panel" id="p-women"><p class="lbl">স্লাইডার টেনে সময়রেখা দেখো।</p><div class="card"><input type="range" id="tl" min="0" max="8" value="0" aria-label="সময়রেখা"><p class="num" id="ty"></p><div class="note" id="tOut"></div></div></section>
+<section class="panel" id="p-sdg"><p class="lbl">নম্বর চেপে অভীষ্টের নাম দেখো।</p><div class="card"><div class="grid" id="sg"></div><p class="note" id="sOut"></p></div></section>
+</div>
+<script>
+const E=id=>document.getElementById(id);
+function showTab(id,push){
+  const btns=[...document.querySelectorAll('[data-lab-tab]')];
+  if(!btns.some(b=>b.dataset.labTab===id))id=btns[0].dataset.labTab;
+  btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.labTab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  {const b=btns.find(b=>b.dataset.labTab===id),t=b.parentNode,r=b.getBoundingClientRect(),q=t.getBoundingClientRect();t.scrollLeft+=r.left-q.left-(q.width-r.width)/2;}
+  if(push)history.replaceState(null,'','#tab='+id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.labTab,true));
+const fromHash=()=>showTab((location.hash.match(/tab=([\w-]+)/)||[])[1]);
+addEventListener('hashchange',fromHash);
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function chips(box,labels,pick){
+  const el=E(box);
+  labels.forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;
+    b.onclick=()=>{[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));pick(i);};
+    el.appendChild(b);b.setAttribute('aria-pressed',i===0);});
+}
+/* Sorter: each card goes into one of the groups; feedback explains why. */
+function sorter(id,groups,cards){
+  let i=0,score=0,done=false;const box=E(id);
+  function draw(){
+    if(i>=cards.length){box.innerHTML='<p class="num">স্কোর '+bn(score)+'/'+bn(cards.length)+'</p><button type="button" class="btn">আবার শুরু</button>';box.querySelector('button').onclick=()=>{i=0;score=0;draw();};return;}
+    done=false;
+    box.innerHTML='<p class="lbl">কার্ড '+bn(i+1)+'/'+bn(cards.length)+'</p><p class="num">'+cards[i][0]+'</p><div class="row"></div><div class="note">একটি ঘর বেছে নাও।</div><p><button type="button" class="btn nx">পরের কার্ড</button></p>';
+    const row=box.querySelector('.row'),note=box.querySelector('.note'),nx=box.querySelector('.nx');nx.disabled=true;
+    groups.forEach((g,k)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=g;row.appendChild(b);
+      b.onclick=()=>{if(done)return;done=true;const ok=k===cards[i][1];if(ok)score++;b.setAttribute('aria-pressed',true);
+        note.innerHTML='<span class="'+(ok?'ok':'no')+'">'+(ok?'ঠিক হয়েছে।':'ঠিক হয়নি; সঠিক ঘর: '+groups[cards[i][1]]+'।')+'</span> '+cards[i][2];nx.disabled=false;};});
+    nx.onclick=()=>{i++;draw();};
+  }
+  draw();
+}
+
+const P=['যুক্তরাষ্ট্র','ব্রিটেন','ফ্রান্স','রাশিয়া','চীন'],yes=[true,true,true,true,true];
+function veto(){
+  const n=+E('np').value,p=yes.filter(Boolean).length,t=p+n,v=P.filter((_,i)=>!yes[i]);
+  E('nv').textContent=bn(n);
+  const pass=!v.length&&t>=9;
+  E('vOut').innerHTML='মোট পক্ষে '+bn(t)+', বিপক্ষে '+bn(15-t)+'। <span class="'+(pass?'ok':'no')+'">'+(pass?'প্রস্তাব গৃহীত।':v.length?'ভেটো: '+v.join(', ')+'। প্রস্তাব বাতিল।':'৯টির কম ভোট, প্রস্তাব গৃহীত হয়নি।')+'</span>';
+}
+P.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=name+': পক্ষে';b.setAttribute('aria-pressed',true);
+  b.onclick=()=>{yes[i]=!yes[i];b.setAttribute('aria-pressed',yes[i]);b.textContent=name+(yes[i]?': পক্ষে':': বিপক্ষে');veto();};E('perm').appendChild(b);});
+E('np').oninput=veto;veto();
+const AG=['UNICEF','UNHCR','FAO','WHO','UNDP'];
+const cards=[
+['সুবিধাবঞ্চিত শিশুর শিক্ষা',0,'UNICEF জাতিসংঘ শিশু তহবিল।'],
+['আশ্রয় নেওয়া শরণার্থীদের সহায়তা',1,'UNHCR শরণার্থী বিষয়ে কাজ করে।'],
+['কৃষি উৎপাদন ও খাদ্য নিশ্চিত করা',2,'FAO খাদ্য ও কৃষি সংস্থা।'],
+['দেশকে পোলিওমুক্ত ঘোষণা করা',3,'২০১৪ সালে WHO এ ঘোষণা দেয়।'],
+['দেশব্যাপী উন্নয়ন কর্মসূচি ও দারিদ্র্য হ্রাস',4,'UNDP উন্নয়ন কর্মসূচি।']];
+sorter('sAg',AG,cards);
+const TL=[['১৯৫১','আন্তর্জাতিক শ্রম সংস্থা: একই কাজে নারী-পুরুষের একই বেতন।'],['১৯৭৫','বিশ্ব নারী বছর; মেক্সিকোতে প্রথম বিশ্ব নারী সম্মেলন।'],['১৯৭৯','সিডও সনদ সাধারণ পরিষদে গৃহীত।'],['১৯৮০','কোপেনহেগেনে দ্বিতীয় বিশ্ব নারী সম্মেলন।'],['১৯৮১','সিডও সনদ কার্যকর।'],['১৯৮৪','বাংলাদেশ সিডও সনদে যুক্ত হয়।'],['১৯৮৫','নাইরোবিতে তৃতীয় বিশ্ব নারী সম্মেলন।'],['১৯৯৩','ভিয়েনা সম্মেলন: নারীর অধিকার মানবাধিকার হিসেবে স্বীকৃত।'],['১৯৯৫','বেইজিংয়ে চতুর্থ বিশ্ব নারী সম্মেলন।']];
+function tl(){const t=TL[+E('tl').value];E('ty').textContent=t[0]+' সাল';E('tOut').textContent=t[1];}
+E('tl').oninput=tl;tl();
+const G=['দারিদ্র্য বিলোপ','ক্ষুধা মুক্তি','সুস্বাস্থ্য ও কল্যাণ','গুণগত শিক্ষা','জেন্ডার সমতা','নিরাপদ পানি ও পয়ঃনিষ্কাশন','সাশ্রয়ী ও দূষণমুক্ত জ্বালানি','শোভন কাজ ও অর্থনৈতিক প্রবৃদ্ধি','শিল্প, উদ্ভাবন ও অবকাঠামো','অসমতা হ্রাস','টেকসই নগর ও জনপদ','পরিমিত ভোগ ও টেকসই উৎপাদন','জলবায়ু কার্যক্রম','জলজ জীবন','স্থলজ জীবন','শান্তি, ন্যায়বিচার ও কার্যকর প্রতিষ্ঠান','অভীষ্ট অর্জনে অংশীদারিত্ব'];
+function goal(i){[...E('sg').children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i));E('sOut').textContent='অভীষ্ট '+bn(i+1)+': '+G[i];}
+G.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.className='cell';b.textContent=bn(i+1);b.onclick=()=>goal(i);E('sg').appendChild(b);});goal(0);
+
+fromHash();
+</script>
+</body></html>

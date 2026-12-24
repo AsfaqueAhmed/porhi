@@ -47,6 +47,7 @@ import { seedMathChapter14 } from './seed-math-chapter-14';
 import { seedMathChapter15 } from './seed-math-chapter-15';
 import { seedMathChapter16 } from './seed-math-chapter-16';
 import { seedMathChapter17 } from './seed-math-chapter-17';
+import { SSC_SUBJECTS, seedSscSubject, type SscSubjectSlug } from './ssc-chapter-kit';
 import { seedChemistryChapter1 } from './seed-chemistry-chapter-1';
 import { seedChemistryChapter2 } from './seed-chemistry-chapter-2';
 import { seedChemistryChapter3 } from './seed-chemistry-chapter-3';
@@ -545,6 +546,11 @@ export async function seed(prisma: PrismaClient) {
   await seedMathChapter15(prisma);
   await seedMathChapter16(prisma);
   await seedMathChapter17(prisma);
+
+  // SSC Higher Math, Science, ICT, and Bangladesh and Global Studies
+  for (const slug of Object.keys(SSC_SUBJECTS) as SscSubjectSlug[]) {
+    await seedSscSubject(prisma, slug);
+  }
 
   // 20. Seed SSC Chemistry Chapters 1 to 12 full curriculum and question bank
   await seedChemistryChapter1(prisma);

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জাতীয় সম্পদ ও অর্থনীতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border-top:0;padding-top:0}
+.item .btn{min-height:40px;padding:6px 11px;font-size:13.5px}
+.why{font-size:13.5px;margin:6px 0 0;color:var(--mut)}.why.ok{color:var(--teal-d);font-weight:600}.why.no{color:#9a3412;font-weight:600}
+</style>
+</head>
+<body><div class="wrap">
+<h1>জাতীয় সম্পদ ও অর্থনীতি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="sompod">সম্পদ</button>
+  <button role="tab" data-lab-tab="songrokkhon">সংরক্ষণ</button>
+  <button role="tab" data-lab-tab="babostha">অর্থব্যবস্থা</button>
+  <button role="tab" data-lab-tab="mishro">মিশ্র ও ইসলামি</button>
+  <button role="tab" data-lab-tab="aay">জাতীয় আয়</button>
+</div>
+
+<section class="panel" id="p-sompod">
+<p class="lbl">প্রতিটি সম্পদ কোন শ্রেণির? পাঠ্যবইয়ের শ্রেণিবিভাগ অনুযায়ী বেছে নাও।</p>
+<div class="card" id="sompodList"></div>
+<p class="note" id="sompodScore" role="status"></p>
+<p class="lbl">এবার দেখো: অর্থনীতিতে সম্পদ হওয়ার কোন বৈশিষ্ট্যটি এখানে অনুপস্থিত?</p>
+<div class="card" id="dhormoList"></div>
+<p class="note" id="dhormoScore" role="status"></p>
+</section>
+
+<section class="panel" id="p-songrokkhon">
+<p class="lbl">প্রতিটি কাজ জাতীয় সম্পদ রক্ষা করে, নাকি ক্ষতি করে?</p>
+<div class="card" id="songrokkhonList"></div>
+<p class="note" id="songrokkhonScore" role="status"></p>
+</section>
+
+<section class="panel" id="p-babostha">
+<p class="lbl">চেয়ার তৈরির উদাহরণে অভাব থেকে ভোগ পর্যন্ত ধাপগুলো দেখো।</p>
+<div class="card"><div class="row" id="utpadonPick"></div></div>
+<p class="note" id="utpadonOut" role="status"></p>
+<div class="row" style="margin-top:10px"><button type="button" class="btn" id="utpadonPrev">আগের ধাপ</button><button type="button" class="btn" id="utpadonNext">পরের ধাপ</button></div>
+<p class="lbl">বৈশিষ্ট্যটি কোন অর্থব্যবস্থার?</p>
+<div class="card" id="babosthaList"></div>
+<p class="note" id="babosthaScore" role="status"></p>
+</section>
+
+<section class="panel" id="p-mishro">
+<p class="lbl">বক্তব্যটি মিশ্র, নাকি ইসলামি অর্থব্যবস্থার সঙ্গে বেশি সম্পর্কিত?</p>
+<div class="card" id="mishroList"></div>
+<p class="note" id="mishroScore" role="status"></p>
+</section>
+
+<section class="panel" id="p-aay">
+<p class="lbl">একটি কাল্পনিক অর্থনীতির চার উপাদানের আয় বদলাও (কোটি টাকা)।</p>
+<div class="card"><label class="lbl">খাজনা (ভূমি): <b id="iRv"></b><input type="range" id="iR" min="0" max="500" step="10" value="100"></label>
+<label class="lbl">মজুরি (শ্রম): <b id="iWv"></b><input type="range" id="iW" min="0" max="500" step="10" value="200"></label>
+<label class="lbl">সুদ (মূলধন): <b id="iIv"></b><input type="range" id="iI" min="0" max="500" step="10" value="300"></label>
+<label class="lbl">মুনাফা (সংগঠন): <b id="iPv"></b><input type="range" id="iP" min="0" max="500" step="10" value="400"></label></div>
+<p class="note" id="iOut" role="status"></p>
+</section>
+</div>
+<script>
+
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+function sorter(id, cats, items) {
+  const host = E(id + 'List'), out = E(id + 'Score'), state = items.map(() => null);
+  const score = () => {
+    const done = state.filter(s => s !== null).length, ok = state.filter((s, i) => s === items[i][1]).length;
+    out.textContent = done === 0 ? 'মোট ' + bn(items.length) + 'টি। প্রতিটির জন্য একটি ঘর বেছে নাও।'
+      : bn(done) + 'টির উত্তর দিয়েছ, ঠিক হয়েছে ' + bn(ok) + 'টি।' + (done === items.length ? (ok === done ? ' সব ঠিক!' : ' ভুলগুলো আবার চেষ্টা করো।') : '');
+  };
+  items.forEach(([text, answer, why], i) => {
+    const box = document.createElement('div'); box.className = 'item';
+    const p = document.createElement('p'); p.textContent = bn(i + 1) + '. ' + text;
+    const row = document.createElement('div'); row.className = 'row';
+    const res = document.createElement('p'); res.className = 'why'; res.textContent = 'এখনো বাছাই করোনি।';
+    cats.forEach((cat, c) => {
+      const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = cat; b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => {
+        state[i] = c;
+        [...row.children].forEach((x, j) => x.setAttribute('aria-pressed', j === c));
+        res.className = 'why ' + (c === answer ? 'ok' : 'no');
+        res.textContent = c === answer ? 'ঠিক। ' + why : 'ঠিক হয়নি, আবার ভাবো।';
+        score();
+      };
+      row.appendChild(b);
+    });
+    box.append(p, row, res); host.appendChild(box);
+  });
+  score();
+}
+function stepper(id, steps) {
+  let i = 0;
+  const host = E(id + 'Pick');
+  const show = () => {
+    [...host.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    E(id + 'Out').textContent = 'ধাপ ' + bn(i + 1) + '/' + bn(steps.length) + ': ' + steps[i][1];
+    E(id + 'Prev').disabled = i === 0; E(id + 'Next').disabled = i === steps.length - 1;
+  };
+  steps.forEach(([name], j) => {
+    const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = bn(j + 1) + '. ' + name;
+    b.onclick = () => { i = j; show(); }; host.appendChild(b);
+  });
+  E(id + 'Prev').onclick = () => { if (i > 0) { i--; show(); } };
+  E(id + 'Next').onclick = () => { if (i < steps.length - 1) { i++; show(); } };
+  show();
+}
+
+sorter("sompod", ["ব্যক্তিগত", "একান্ত ব্যক্তিগত", "সমষ্টিগত", "আন্তর্জাতিক"], [["নিজের বাড়ি", 0, "বাড়িঘর ব্যক্তিমালিকানার সম্পদ।"], ["একজন শিল্পীর নিজস্ব প্রতিভা", 1, "হস্তান্তর করা যায় না, কিন্তু তা দিয়ে সম্পদ সৃষ্টি করা যায়।"], ["রেলপথ", 2, "সমাজের সবাই মিলে ভোগ করে।"], ["মহাসাগর", 3, "বিশেষ কোনো রাষ্ট্রের মালিকানাধীন নয়।"], ["রাষ্ট্রের মালিকানাধীন বনাঞ্চল", 2, "রাষ্ট্রের প্রাকৃতিক সম্পদ সমষ্টিগত সম্পদ।"], ["পেটেন্টবিহীন বৈজ্ঞানিক আবিষ্কার", 3, "বিশ্বের সব জাতি তা ভোগ করতে পারে।"], ["নিজের গাড়ি", 0, "গাড়ি ব্যক্তিগত সম্পদ।"]]);
+sorter("dhormo", ["অপ্রাচুর্য নেই", "হস্তান্তরযোগ্যতা নেই", "সব আছে"], [["প্রকৃতির মুক্ত বাতাস", 0, "প্রয়োজনের তুলনায় সরবরাহ বেশি, তাই দাম দিতে হয় না।"], ["মানুষের সুস্বাস্থ্য (সাধারণ অবস্থায়)", 1, "উপযোগ ও অপ্রাচুর্য আছে, কিন্তু বাহ্যিকতা ও হস্তান্তরযোগ্যতা নেই।"], ["বাজার থেকে কেনা চাল", 2, "উপযোগ, অপ্রাচুর্য, বাহ্যিকতা ও হস্তান্তরযোগ্যতা সবই আছে।"]]);
+sorter("songrokkhon", ["রক্ষা করে", "ক্ষতি করে"], [["সংরক্ষিত বন থেকে অবৈধভাবে গাছ কাটা", 1, "পাঠ্যবই একে জাতীয় সম্পদের ক্ষতিসাধন বলেছে।"], ["সেতু অরক্ষিত দেখলে কর্তৃপক্ষকে জানানো", 0, "রাষ্ট্রীয় রক্ষণাবেক্ষণ ব্যবস্থা সচল থাকে।"], ["কাজ শেষেও সরকারি অফিসের বাতি জ্বালিয়ে রাখা", 1, "বিদ্যুতের অপচয় হয়।"], ["সম্পদের পুনর্ব্যবহার ও পুনরুৎপাদন", 0, "এটি সম্পদের টেকসই ব্যবহার।"], ["পশুপাখি শিকার করা", 1, "প্রাণিবৈচিত্র্য নষ্ট হয়।"], ["গণমাধ্যমে নাগরিকের করণীয় প্রচার", 0, "নাগরিক সচেতন হলে অপচয় কমে।"]]);
+stepper("utpadon", [["অভাব", "বসার জন্য চেয়ার পাওয়ার ইচ্ছা বা আকাঙ্ক্ষা তৈরি হলো।"], ["প্রচেষ্টা", "অভাব পূরণের জন্য ভূমি, শ্রম, মূলধন ও সংগঠন জোগাড় করা হলো।"], ["উৎপাদন", "কাঠ এক অবস্থা থেকে অন্য অবস্থায় রূপান্তরিত হয়ে চেয়ার হলো।"], ["বণ্টন", "আয় ভাগ হলো: ভূমির খাজনা, শ্রমিকের মজুরি, মূলধনের সুদ, সংগঠকের মুনাফা।"], ["ভোগ", "চেয়ার ব্যবহার করে অভাব পূরণ হলো।"]]);
+sorter("babostha", ["ধনতান্ত্রিক", "সমাজতান্ত্রিক"], [["উৎপাদনের উপাদান ব্যক্তিমালিকানায়", 0, "ব্যক্তি নিজেই সিদ্ধান্ত নেয়।"], ["কী ও কতটা উৎপাদন হবে তা কেন্দ্রীয় পরিকল্পনায় ঠিক হয়", 1, "সরকার মৌলিক সিদ্ধান্ত নেয়।"], ["বহু বিক্রেতার অবাধ প্রতিযোগিতা", 0, "প্রতিযোগিতায় দাম নির্ধারিত হয়।"], ["খাজনা ও সুদ রাষ্ট্রের কোষাগারে জমা হয়", 1, "ভূমি ও মূলধনের মালিক সরকার।"], ["সর্বাধিক মুনাফাই উৎপাদনের উদ্দেশ্য", 0, "বেশি মুনাফার দ্রব্যে বেশি বিনিয়োগ হয়।"]]);
+sorter("mishro", ["মিশ্র", "ইসলামি"], [["সরকারি ও বেসরকারি খাতের সহাবস্থান মূল পরিচয়", 0, "ধনতন্ত্র ও সমাজতন্ত্রের কিছু বৈশিষ্ট্যের সমন্বয়।"], ["সুদ নিষিদ্ধ, বদলে মুনাফার অংশীদারিত্ব", 1, "এটি শরিয়ার বিধান।"], ["সম্পদশালীর জন্য যাকাত বাধ্যতামূলক", 1, "যাকাত দরিদ্রদের মধ্যে বণ্টিত হয়।"], ["টেলিযোগাযোগ ও পরিবহনে মুনাফা নিয়ন্ত্রণের ব্যবস্থা", 0, "জনকল্যাণমূলক খাতে নিয়ন্ত্রণ রাখা হয়।"], ["কেবল হালাল দ্রব্য ও সেবা উৎপাদন", 1, "উৎপাদনের লক্ষ্য শরিয়াসম্মত দ্রব্য।"]]);
+function income() {
+  const [R, W, I, P] = ['iR', 'iW', 'iI', 'iP'].map(k => { const v = +E(k).value; E(k + 'v').textContent = bn(v); return v; });
+  const total = R + W + I + P;
+  if (!total) { E('iOut').textContent = 'চারটি আয়ই শূন্য, তাই জাতীয় আয় শূন্য।'; return; }
+  const pc = v => bn(Math.round(v * 1000 / total) / 10) + '%';
+  E('iOut').textContent = 'জাতীয় আয় = খাজনা + মজুরি + সুদ + মুনাফা = ' + bn(total) + ' কোটি টাকা। খাজনা ' + pc(R) + ', মজুরি ' + pc(W) + ', সুদ ' + pc(I) + ', মুনাফা ' + pc(P) + '। ' +
+    (W < I + P ? 'সুদ ও মুনাফা মিলে মজুরির চেয়ে বেশি: আয়ের বড় অংশ মূলধনের মালিক ও উদ্যোক্তার হাতে যাচ্ছে।' : W > I + P ? 'মজুরি সুদ ও মুনাফার যোগফলের চেয়ে বেশি: শ্রমিকের অংশ তুলনামূলক বড়।' : 'মজুরি এবং সুদ ও মুনাফার যোগফল সমান।');
+}
+['iR', 'iW', 'iI', 'iP'].forEach(k => E(k).oninput = income);
+income();
+fromHash();
+</script>
+</body></html>

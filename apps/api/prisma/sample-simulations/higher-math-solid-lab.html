@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ঘন জ্যামিতি ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>ঘন জ্যামিতি ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="lines">রেখার সম্পর্ক</button>
+  <button role="tab" data-lab-tab="box">ঘনবস্তু</button>
+  <button role="tab" data-lab-tab="pyramid">প্রিজম-পিরামিড</button>
+  <button role="tab" data-lab-tab="round">কোণক-গোলক</button>
+  <button role="tab" data-lab-tab="melt">গলানো</button>
+</div>
+
+<section class="panel" id="p-lines">
+<p class="lbl">ঘনকের দুটি ধার বেছে নাও। প্রথমটি সবুজ, দ্বিতীয়টি কমলা।</p>
+<div class="card"><label class="lbl">প্রথম ধারের নম্বর = <b id="e1v"></b><input type="range" id="e1" min="1" max="12" step="1" value="1"></label>
+<label class="lbl">দ্বিতীয় ধারের নম্বর = <b id="e2v"></b><input type="range" id="e2" min="1" max="12" step="1" value="7"></label>
+</div>
+<div class="card"><svg id="linesSvg" viewBox="0 0 360 270" role="img" aria-label="ঘনকের দুটি ধার"></svg></div>
+<p class="note" id="linesOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-box">
+<p class="lbl">দৈর্ঘ্য, প্রস্থ ও উচ্চতা বদলাও।</p>
+<div class="card"><label class="lbl">দৈর্ঘ্য a = <b id="av"></b> সে.মি.<input type="range" id="a" min="1" max="12" step="1" value="6"></label>
+<label class="lbl">প্রস্থ b = <b id="bv"></b> সে.মি.<input type="range" id="b" min="1" max="9" step="1" value="3"></label>
+<label class="lbl">উচ্চতা c = <b id="cv"></b> সে.মি.<input type="range" id="c" min="1" max="9" step="1" value="2"></label>
+</div>
+<div class="card"><svg id="boxSvg" viewBox="0 0 360 260" role="img" aria-label="আয়তাকার ঘনবস্তু"></svg></div>
+<p class="note" id="boxOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-pyramid">
+<p class="lbl">সমান বর্গ ভূমি ও উচ্চতার প্রিজম আর পিরামিড তুলনা করো।</p>
+<div class="card"><label class="lbl">ভূমির বাহু = <b id="sv"></b> সে.মি.<input type="range" id="s" min="2" max="16" step="1" value="10"></label>
+<label class="lbl">উচ্চতা = <b id="hv"></b> সে.মি.<input type="range" id="h" min="2" max="16" step="1" value="12"></label>
+<div class="row" id="yPick"></div></div>
+<div class="card"><svg id="pyramidSvg" viewBox="0 0 360 260" role="img" aria-label="প্রিজম ও পিরামিড"></svg></div>
+<p class="note" id="pyramidOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-round">
+<p class="lbl">কোণক বা গোলক বেছে নাও। π এর ক্যালকুলেটর মান ধরে দুই দশমিকে আসন্ন।</p>
+<div class="card"><div class="row" id="rPick"></div><div id="rCone"><label class="lbl">ভূমির ব্যাসার্ধ r = <b id="crv"></b> সে.মি.<input type="range" id="cr" min="1" max="12" step="1" value="5"></label>
+<label class="lbl">উচ্চতা h = <b id="chv"></b> সে.মি.<input type="range" id="ch" min="1" max="15" step="1" value="12"></label>
+</div><div id="rBall"><label class="lbl">গোলকের ব্যাসার্ধ r = <b id="srv"></b> সে.মি.<input type="range" id="sr" min="2" max="13" step="1" value="13"></label>
+<label class="lbl">কেন্দ্র থেকে সমতলের দূরত্ব d = <b id="sdv"></b> সে.মি.<input type="range" id="sd" min="0" max="13" step="1" value="12"></label>
+</div></div>
+<div class="card"><svg id="roundSvg" viewBox="0 0 360 260" role="img" aria-label="কোণক ও গোলক"></svg></div>
+<p class="note" id="roundOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-melt">
+<p class="lbl">বড় লোহার গোলক গলিয়ে ছোট সিলিন্ডার বানাও (অপচয় নেই)।</p>
+<div class="card"><label class="lbl">গোলকের ব্যাসার্ধ = <b id="Rv"></b> সে.মি.<input type="range" id="R" min="1" max="12" step="1" value="6"></label>
+<label class="lbl">সিলিন্ডারের ব্যাসার্ধ = <b id="qv"></b> সে.মি.<input type="range" id="q" min="1" max="6" step="1" value="3"></label>
+<label class="lbl">সিলিন্ডারের দৈর্ঘ্য = <b id="tv"></b> সে.মি.<input type="range" id="t" min="1" max="12" step="1" value="8"></label>
+</div>
+<div class="card"><svg id="meltSvg" viewBox="0 0 360 220" role="img" aria-label="গোলক গলিয়ে সিলিন্ডার"></svg></div>
+<p class="note" id="meltOut" role="status"></p>
+</section>
+
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+function chips(box, labels, pick) {
+  const el = E(box);
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = label;
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); pick(i); };
+    el.appendChild(b);
+    b.setAttribute('aria-pressed', i === 0);
+  });
+}
+const f = v => String(Math.round(v * 100) / 100);
+const rad = a => a * Math.PI / 180;
+// Angle measured counter-clockwise on screen, 270 is the bottom of the circle.
+const on = (cx, cy, r, a) => [cx + r * Math.cos(rad(a)), cy - r * Math.sin(rad(a))];
+const line = (p, q, color = '#24433e', w = 1.6) => '<path d="M' + p + 'L' + q + '" stroke="' + color + '" stroke-width="' + w + '" fill="none"/>';
+const circle = (p, r, color = '#24433e') => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="1.6"/>';
+const dot = p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#0f766e"/>';
+const label = (p, t, dx = 0, dy = 0) => '<text x="' + (p[0] + dx) + '" y="' + (p[1] + dy + 4) + '" text-anchor="middle">' + t + '</text>';
+const outer = (c, p, t) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return label(p, t, (p[0] - c[0]) / d * 14, (p[1] - c[1]) / d * 14); };
+
+const P2 = v => f(v);
+const set = (...ids) => ids.map(i => { const v = +E(i).value; E(i + 'v').textContent = v; return v; });
+const poly = (pts, fill = 'none') => '<path d="M' + pts.join('L') + 'Z" fill="' + fill + '" stroke="#24433e" stroke-width="1.6"/>';
+const oval = (cx, cy, rx, ry, color = '#24433e') => '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + color + '" stroke-width="1.6"/>';
+
+/* ---------- Edges of a cube ---------- */
+const names = 'ABCDEFGH';
+const space = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+const flat = space.map(p => [80 + p[0] * 160 + p[1] * 65, 230 - p[2] * 150 - p[1] * 50]);
+const edges = [[0,1],[1,2],[3,2],[0,3],[4,5],[5,6],[7,6],[4,7],[0,4],[1,5],[2,6],[3,7]];
+function lines() {
+  const [i, j] = set('e1', 'e2');
+  const a = edges[i - 1], b = edges[j - 1];
+  const dir = e => space[e[1]].map((v, k) => v - space[e[0]][k]);
+  const meet = a.some(v => b.includes(v)), parallel = dir(a).join() === dir(b).join();
+  const name = e => names[e[0]] + names[e[1]];
+  E('linesSvg').innerHTML = edges.map(e => line(flat[e[0]], flat[e[1]], '#9bb5b0')).join('') + line(flat[a[0]], flat[a[1]], '#0f766e', 5) + line(flat[b[0]], flat[b[1]], '#d9772b', 3) +
+    flat.map((p, k) => outer([192, 130], p, names[k])).join('');
+  E('linesOut').textContent = i === j ? 'দুটি একই ধার (' + name(a) + ')। আলাদা দুটি বেছে নাও।'
+    : name(a) + ' ও ' + name(b) + ': ' + (parallel ? 'সমান্তরাল। একতলীয়, সাধারণ বিন্দু নেই।' : meet ? 'পরস্পরছেদী ও লম্ব। একতলীয়, একটি সাধারণ বিন্দু।' : 'নৈকতলীয়। সমান্তরাল নয়, ছেদও করে না; অন্তর্গত কোণ 90°।');
+}
+E('e1').oninput = E('e2').oninput = lines;
+
+/* ---------- Rectangular solid ---------- */
+function box() {
+  const [a, b, c] = set('a', 'b', 'c'), k = 15;
+  const at = (x, y, z) => [60 + x * k + y * k * 0.6, 220 - z * k - y * k * 0.45];
+  E('boxSvg').innerHTML = poly([at(0,0,0), at(a,0,0), at(a,0,c), at(0,0,c)], 'rgba(15,118,110,.12)') + poly([at(0,0,c), at(a,0,c), at(a,b,c), at(0,b,c)]) + poly([at(a,0,0), at(a,b,0), at(a,b,c), at(a,0,c)]) +
+    line(at(0,0,0), at(a,b,c), '#d9772b', 2.5) + label([180, 248], 'কমলা রেখাটি কর্ণ');
+  const d2 = a * a + b * b + c * c, d = Math.sqrt(d2);
+  E('boxOut').textContent = 'সমগ্রতল = ' + 2 * (a * b + b * c + c * a) + ' বর্গ সে.মি.। আয়তন = ' + a * b * c + ' ঘন সে.মি.। কর্ণ = √' + d2 + (Number.isInteger(d) ? ' = ' : ' ≈ ') + P2(d) + ' সে.মি.।' + (a === b && b === c ? ' সব ধার সমান, তাই এটি ঘনক।' : '');
+}
+E('a').oninput = E('b').oninput = E('c').oninput = box;
+
+/* ---------- Prism and pyramid ---------- */
+let pointed = 1;
+function pyramid() {
+  const [s, h] = set('s', 'h'), k = 11;
+  const at = (x, y, z) => [180 + (x - s / 2) * k + (y - s / 2) * k * 0.55, 215 - z * k - (y - s / 2) * k * 0.35];
+  const base = [at(0,0,0), at(s,0,0), at(s,s,0), at(0,s,0)];
+  let svg = poly(base, 'rgba(15,118,110,.12)');
+  if (pointed) { const top = at(s / 2, s / 2, h); svg += base.map(p => line(p, top)).join('') + line(at(s / 2, s / 2, 0), top, '#d9772b', 2.2) + line(at(s / 2, 0, 0), top, '#0f766e', 2.5); }
+  else { const up = [at(0,0,h), at(s,0,h), at(s,s,h), at(0,s,h)]; svg += poly(up) + base.map((p, i) => line(p, up[i])).join(''); }
+  E('pyramidSvg').innerHTML = svg;
+  if (pointed) {
+    const l = Math.hypot(h, s / 2), exact = Math.abs(l - Math.round(l)) < 1e-9;
+    E('pyramidOut').textContent = 'হেলানো উচ্চতা l = √(' + h + '² + ' + P2(s / 2) + '²) ' + (exact ? '= ' : '≈ ') + P2(l) + '। সমগ্রতল = ভূমি ' + s * s + ' + অর্ধ পরিসীমা × l ' + (exact ? '= ' : '≈ ') + P2(s * s + 2 * s * l) + ' বর্গ সে.মি.। আয়তন = ' + s * s + ' × ' + h + ' ÷ 3 ' + (s * s * h % 3 ? '≈ ' : '= ') + P2(s * s * h / 3) + ' ঘন সে.মি.।';
+  } else E('pyramidOut').textContent = 'প্রিজম: সমগ্রতল = 2 × ' + s * s + ' + ' + 4 * s + ' × ' + h + ' = ' + (2 * s * s + 4 * s * h) + ' বর্গ সে.মি.। আয়তন = ' + s * s + ' × ' + h + ' = ' + s * s * h + ' ঘন সে.মি.। একই ভূমি ও উচ্চতার পিরামিডের 3 গুণ।';
+}
+E('s').oninput = E('h').oninput = pyramid;
+chips('yPick', ['পিরামিড', 'খাড়া প্রিজম'], i => { pointed = i === 0; pyramid(); });
+
+/* ---------- Cone and sphere ---------- */
+let ball = 0;
+function round() {
+  E('rCone').hidden = ball === 1; E('rBall').hidden = ball === 0;
+  const [r, h] = set('cr', 'ch'), R = +E('sr').value;
+  E('sd').max = R;
+  if (+E('sd').value > R) E('sd').value = R;
+  const [, d] = set('sr', 'sd');
+  if (!ball) {
+    const k = 12, O = [180, 225], top = [180, 225 - h * k], l = Math.hypot(r, h);
+    E('roundSvg').innerHTML = oval(180, 225, r * k, r * k * 0.22) + line([180 - r * k, 225], top) + line([180 + r * k, 225], top) + line(O, top, '#d9772b', 2.2) + line(O, [180 + r * k, 225], '#0f766e', 2.5) + label([180, 225 - h * k / 2], 'h', -10) + label([180 + r * k / 2, 225], 'r', 0, -9);
+    E('roundOut').textContent = 'l = √(' + h + '² + ' + r + '²) ' + (Number.isInteger(l) ? '= ' : '≈ ') + P2(l) + '। বক্রতল πrl ≈ ' + P2(Math.PI * r * l) + ', সমগ্রতল ≈ ' + P2(Math.PI * r * (r + l)) + ' বর্গ সে.মি.। আয়তন ≈ ' + P2(Math.PI * r * r * h / 3) + ' ঘন সে.মি.।';
+  } else {
+    const k = 8.5, cut = Math.sqrt(R * R - d * d), y = 130 - d * k;
+    E('roundSvg').innerHTML = circle([180, 130], R * k) + (cut ? oval(180, y, cut * k, cut * k * 0.22, '#0f766e') : '') + line([180, 130], [180, y], '#d9772b', 2.5) + line([180, 130], [180 + cut * k, y], '#24433e', 1.4) + dot([180, 130]) + dot([180, y]) + label([180, 130], 'O', -10, 8);
+    E('roundOut').textContent = 'পৃষ্ঠতল ≈ ' + P2(4 * Math.PI * R * R) + ' বর্গ সে.মি., আয়তন ≈ ' + P2(4 / 3 * Math.PI * R * R * R) + ' ঘন সে.মি.। ' + (cut
+      ? 'ছেদবৃত্তের ব্যাসার্ধ √(' + R + '² − ' + d + '²) ' + (Number.isInteger(cut) ? '= ' : '≈ ') + P2(cut) + ' সে.মি.।'
+      : 'd = r, তাই সমতলটি গোলককে কেবল একটি বিন্দুতে স্পর্শ করে।');
+  }
+}
+E('cr').oninput = E('ch').oninput = E('sr').oninput = E('sd').oninput = round;
+chips('rPick', ['কোণক', 'গোলক'], i => { ball = i; round(); });
+
+/* ---------- Melting ---------- */
+function melt() {
+  const [R, q, t] = set('R', 'q', 't');
+  // Integer arithmetic keeps exact quotients exact: (4R³/3) ÷ (q²t).
+  const top = 4 * R ** 3, bottom = 3 * q * q * t, n = Math.floor(top / bottom), rest = top % bottom;
+  const shown = Math.min(n, 40);
+  let s = '<circle cx="60" cy="100" r="' + R * 4 + '" fill="rgba(15,118,110,.2)" stroke="#0f766e" stroke-width="1.8"/>';
+  for (let i = 0; i < shown; i++) s += '<rect x="' + (125 + (i % 8) * 28) + '" y="' + (25 + Math.floor(i / 8) * 34) + '" width="18" height="28" rx="6" fill="#d9772b"/>';
+  E('meltSvg').innerHTML = s + (n > 40 ? label([230, 205], '40টি আঁকা হয়েছে') : '');
+  E('meltOut').textContent = 'গোলকের আয়তন = ' + P2(4 * R ** 3 / 3) + 'π, একটি সিলিন্ডার = ' + q * q * t + 'π ঘন সে.মি.। ' +
+    (n === 0 ? 'ধাতু একটি পুরো সিলিন্ডারের জন্যও যথেষ্ট নয়।' : 'পুরো সিলিন্ডার ' + n + 'টি' + (rest ? ', কিছু ধাতু বাকি থাকে।' : ', কোনো ধাতু বাকি থাকে না।'));
+}
+E('R').oninput = E('q').oninput = E('t').oninput = melt;
+
+lines(); box(); pyramid(); round(); melt();
+fromHash();
+</script>
+</body></html>

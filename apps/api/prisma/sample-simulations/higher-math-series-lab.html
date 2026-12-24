@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অসীম ধারা ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+<h1>অসীম ধারা ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="sequence">অনুক্রম</button>
+  <button role="tab" data-lab-tab="partial">আংশিক সমষ্টি</button>
+  <button role="tab" data-lab-tab="geometric">গুণোত্তর ধারা</button>
+  <button role="tab" data-lab-tab="decimal">পৌনঃপুনিক দশমিক</button>
+</div>
+
+<section class="panel" id="p-sequence">
+<p class="lbl">সাধারণ পদ বেছে নাও, তারপর n বদলাও।</p>
+<div class="card"><label class="lbl">অনুক্রম <select id="qK"><option value="0">n²</option><option value="1">5 − 2n</option><option value="2">n ÷ (2n − 1)</option><option value="3">1 ÷ (n² + 1)</option><option value="4">1 − (−1)ⁿ</option></select></label>
+<label class="lbl">n = <b id="qNv"></b><input type="range" id="qN" min="1" max="50" value="5"></label></div>
+<p class="note" id="qOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-partial">
+<p class="lbl">পদ বাড়িয়ে দেখো আংশিক সমষ্টি থামে কি না।</p>
+<div class="card"><label class="lbl">ধারা <select id="sK"><option value="0">1 + 2 + 3 + …</option><option value="1">1 − 1 + 1 − 1 + …</option><option value="2">1/2 + 1/4 + 1/8 + …</option></select></label>
+<label class="lbl">পদ সংখ্যা n = <b id="sNv"></b><input type="range" id="sN" min="1" max="20" value="6"></label></div>
+<div class="card"><svg id="sSvg" viewBox="0 0 360 200" role="img" aria-label="আংশিক সমষ্টির স্তম্ভ"></svg></div>
+<p class="note" id="sOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-geometric">
+<p class="lbl">প্রথম পদ a ও সাধারণ অনুপাত r বদলাও।</p>
+<div class="card"><label class="lbl">a = <b id="gAv"></b><input type="range" id="gA" min="1" max="10" value="4"></label>
+<label class="lbl">r = <b id="gRv"></b><input type="range" id="gR" min="-2" max="2" step="0.1" value="0.5"></label>
+<label class="lbl">পদ সংখ্যা n = <b id="gNv"></b><input type="range" id="gN" min="1" max="20" value="6"></label></div>
+<div class="card"><svg id="gSvg" viewBox="0 0 360 200" role="img" aria-label="গুণোত্তর ধারার আংশিক সমষ্টি"></svg></div>
+<p class="note" id="gOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-decimal">
+<p class="lbl">দশমিকের পরে না-ঘোরা অঙ্ক আর ঘোরা অঙ্ক বেছে নাও।</p>
+<div class="card"><label class="lbl">পূর্ণ অংশ <select id="dW"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label class="lbl">না-ঘোরা অঙ্ক <select id="dF"><option value="">নেই</option><option>0</option><option>1</option><option>2</option><option>4</option><option>25</option></select></label>
+<label class="lbl">ঘোরা অঙ্ক <select id="dP"><option>5</option><option>12</option><option>27</option><option>231</option><option>305</option><option>123</option><option>6</option><option>9</option></select></label></div>
+<div class="card"><p class="num" id="dNum"></p></div>
+<p class="note" id="dOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const n = v => (v < 0 ? '−' : '') + Math.abs(v);
+const f = v => n(Math.abs(v) >= 1e6 ? Math.round(v) : Math.round(v * 1e6) / 1e6);
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const frac = (p, q) => { const g = gcd(Math.abs(p), q) || 1; return q / g === 1 ? n(p / g) : n(p / g) + '/' + q / g; };
+
+/* ---------- Sequence ---------- */
+const seqs = [
+  { term: k => String(k * k), how: k => k + '²' },
+  { term: k => n(5 - 2 * k), how: k => '5 − 2×' + k },
+  { term: k => frac(k, 2 * k - 1), how: k => k + ' ÷ (2×' + k + ' − 1)' },
+  { term: k => frac(1, k * k + 1), how: k => '1 ÷ (' + k + '² + 1)' },
+  { term: k => String(k % 2 ? 2 : 0), how: k => '1 − (−1)^' + k },
+];
+function sequence() {
+  const s = seqs[+E('qK').value], k = +E('qN').value;
+  E('qNv').textContent = k;
+  E('qOut').textContent = 'প্রথম পাঁচ পদ: ' + [1, 2, 3, 4, 5].map(s.term).join(', ') + ', …। ' + k + ' তম পদ = ' + s.how(k) + ' = ' + s.term(k) + '।';
+}
+
+/* ---------- Bars of partial sums ---------- */
+function bars(values, limit) {
+  const all = values.concat(0, limit === null ? [] : [limit]), hi = Math.max(...all), lo = Math.min(...all), span = hi - lo || 1;
+  const Y = v => 20 + (hi - v) / span * 160, w = 340 / values.length;
+  let s = values.map((v, i) => '<rect x="' + (10 + i * w + 1) + '" y="' + Math.min(Y(v), Y(0)) + '" width="' + Math.max(w - 2, 1) + '" height="' + Math.max(Math.abs(Y(v) - Y(0)), 1) + '" fill="#0f766e"/>').join('');
+  s += '<path d="M10 ' + Y(0) + 'H350" stroke="#24433e" stroke-width="1"/>';
+  if (limit !== null) s += '<path d="M10 ' + Y(limit) + 'H350" stroke="#d9772b" stroke-width="2" stroke-dasharray="6 4"/>';
+  return s;
+}
+const range = k => Array.from({ length: k }, (_, i) => i + 1);
+function partial() {
+  const kind = +E('sK').value, k = +E('sN').value;
+  E('sNv').textContent = k;
+  const sum = m => kind === 0 ? m * (m + 1) / 2 : kind === 1 ? m % 2 : 1 - Math.pow(0.5, m);
+  E('sSvg').innerHTML = bars(range(k).map(sum), kind === 2 ? 1 : null);
+  const shown = kind === 2 ? frac(Math.pow(2, k) - 1, Math.pow(2, k)) : String(sum(k));
+  E('sOut').textContent = 'S' + k + ' = ' + shown + '। ' + [
+    'n বাড়ালে সমষ্টি সীমা ছাড়িয়ে বাড়ে, তাই অসীম সমষ্টি নেই।',
+    'বিজোড় n এ 1, জোড় n এ 0। কোথাও স্থির হয় না, তাই সমষ্টি নেই।',
+    'সমষ্টি 1 এর যত ইচ্ছা কাছে যায় (কমলা রেখা)। অসীমতক সমষ্টি 1।',
+  ][kind];
+}
+function geometric() {
+  const a = +E('gA').value, t = Math.round(+E('gR').value * 10), q = t / 10, k = +E('gN').value;
+  E('gAv').textContent = a; E('gRv').textContent = n(q); E('gNv').textContent = k;
+  let term = a, total = 0;
+  const sums = range(k).map(() => { total += term; term *= q; return total; });
+  const has = Math.abs(t) < 10, limit = has ? a / (1 - q) : null;
+  E('gSvg').innerHTML = bars(sums, limit);
+  E('gOut').textContent = 'S' + k + ' ≈ ' + f(sums[k - 1]) + '। ' + (has
+    ? '|r| < 1, তাই S∞ = a ÷ (1 − r) = ' + frac(a * 10, 10 - t) + ' ≈ ' + f(limit) + ' (কমলা রেখা)।'
+    : t === 10 ? 'r = 1: Sn = na, বাড়তেই থাকে। সমষ্টি নেই।'
+    : t === -10 ? 'r = −1: সমষ্টি a আর 0 এর মধ্যে দোলে। সমষ্টি নেই।'
+    : '|r| > 1: পদের মান বাড়তেই থাকে। সমষ্টি নেই।');
+}
+
+/* ---------- Recurring decimal ---------- */
+function decimal() {
+  const w = +E('dW').value, fixed = E('dF').value, per = E('dP').value;
+  const lead = Math.pow(10, fixed.length), nines = Math.pow(10, per.length) - 1;
+  const num = (w * lead + +(fixed || 0)) * nines + +per, den = lead * nines;
+  const dotted = per.split('').map((c, i) => i === 0 || i === per.length - 1 ? '<span class="d">' + c + '</span>' : c).join('');
+  E('dNum').innerHTML = w + '.' + fixed + dotted;
+  const first = '0.' + '0'.repeat(fixed.length) + per, ratio = '0.' + '0'.repeat(per.length - 1) + '1';
+  const head = w + (fixed ? '.' + fixed : '');
+  E('dOut').textContent = 'সংখ্যা = ' + head + ' + (' + first + ' দিয়ে শুরু গুণোত্তর ধারা, r = ' + ratio + ')। ধারার সমষ্টি = ' + frac(+per, den) + '। মোট = ' + frac(num, den) + '।';
+}
+for (const [ids, fn] of [[['qK', 'qN'], sequence], [['sK', 'sN'], partial], [['gA', 'gR', 'gN'], geometric], [['dW', 'dF', 'dP'], decimal]]) {
+  ids.forEach(id => E(id).oninput = fn);
+  fn();
+}
+fromHash();
+</script>
+</body></html>

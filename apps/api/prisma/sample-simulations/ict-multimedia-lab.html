@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মাল্টিমিডিয়া ও গ্রাফিক্স ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px}
+.pick .btn{width:100%;white-space:normal}
+.row .btn{white-space:normal}
+.stage{border:2px solid var(--line);border-radius:12px;background:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>মাল্টিমিডিয়া ও গ্রাফিক্স ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="media">মাধ্যম যাচাই</button>
+  <button role="tab" data-lab-tab="use">ব্যবহার মেলাও</button>
+  <button role="tab" data-lab-tab="slide">স্লাইড শো</button>
+  <button role="tab" data-lab-tab="pixel">পিক্সেল</button>
+  <button role="tab" data-lab-tab="layer">লেয়ার</button>
+  <button role="tab" data-lab-tab="vector">ইলাস্ট্রেটর</button>
+</div>
+
+<section class="panel" id="p-media">
+<p class="lbl">কোনো কিছুতে কী কী আছে বেছে দেখো, সেটি কোন ধরনের। অন্তত তিনটি মাধ্যম ধরা হয়েছে (পাঠ্যবই অনুযায়ী)।</p>
+<div class="card"><div class="pick" id="mMedia"></div><div class="pick" id="mAct"></div></div>
+<div class="card"><p class="lbl">তৈরি উদাহরণ:</p><div class="pick" id="mEx"></div></div>
+<p class="note" id="mOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-use">
+<p class="lbl">ঘটনাটি কোন ক্ষেত্রের ব্যবহার? বেছে নাও।</p>
+<div class="card"><p id="uQ" class="num"></p><div class="pick" id="uPick"></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="uNext">পরের ঘটনা</button></div></div>
+<p class="note" id="uOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-slide">
+<p class="lbl">বোতাম চেপে দেখো স্লাইড শো কীভাবে চলে। আগে সম্পাদনার পর্দায় একটি স্লাইড বেছে নাও।</p>
+<div class="card"><div class="pick" id="sThumb"></div></div>
+<div class="stage" id="sStage"></div>
+<div class="pick" id="sKeys"></div>
+<p class="note" id="sOut" role="status" style="margin-top:12px"></p>
+</section>
+
+<section class="panel" id="p-pixel">
+<p class="lbl">ছবির মাপ ও রেজুলিউশন বদলে মোট পিক্সেল দেখো।</p>
+<div class="card"><label class="lbl">প্রস্থ = <b id="xWv"></b> ইঞ্চি<input type="range" id="xW" min="1" max="12" value="7"></label>
+<label class="lbl">উচ্চতা = <b id="xHv"></b> ইঞ্চি<input type="range" id="xH" min="1" max="12" value="8"></label>
+<label class="lbl">প্রতি ইঞ্চিতে <b id="xRv"></b> পিক্সেল<input type="range" id="xR" min="50" max="300" value="72"></label></div>
+<p class="note" id="xOut" role="status"></p>
+<div class="card" style="margin-top:12px"><label class="lbl">একই বৃত্তকে পিক্সেল দিয়ে আঁকা: প্রতি সারিতে <b id="xNv"></b> পিক্সেল<input type="range" id="xN" min="6" max="48" step="2" value="10"></label>
+<svg id="xSvg" viewBox="0 0 240 240" style="max-width:260px;margin:auto" role="img" aria-label="পিক্সেলে আঁকা বৃত্ত"></svg>
+<p class="lbl" id="xNote"></p></div>
+</section>
+
+<section class="panel" id="p-layer">
+<p class="lbl">উপরের তালিকার প্রথমটি সবচেয়ে উপরের লেয়ার। লুকাও, ক্রম বদলাও, ওপাসিটি কমাও, একীভূত করো।</p>
+<div class="card"><svg id="lSvg" viewBox="0 0 360 220" role="img" aria-label="লেয়ারে তৈরি ছবি"></svg></div>
+<div class="card" id="lList"></div>
+<div class="row"><button class="btn" id="lMerge">Merge Visible</button><button class="btn" id="lFlat">Flatten Image</button><button class="btn" id="lReset">আবার শুরু</button></div>
+<p class="note" id="lOut" role="status" style="margin-top:12px"></p>
+</section>
+
+<section class="panel" id="p-vector">
+<p class="lbl">ফিল, স্ট্রোক আর লেখার মাপ বদলে দেখো।</p>
+<div class="card"><p class="lbl">Fill</p><div class="pick" id="vFill"></div><p class="lbl">Stroke</p><div class="pick" id="vStroke"></div>
+<label class="lbl">Stroke Weight = <b id="vWv"></b> পয়েন্ট<input type="range" id="vW" min="0" max="30" value="6"></label>
+<label class="lbl">Baseline Shift = <b id="vBv"></b><input type="range" id="vB" min="-20" max="20" value="0"></label>
+<label class="lbl">Leading (দুই লাইনের দূরত্ব) = <b id="vLv"></b><input type="range" id="vL" min="20" max="60" value="30"></label>
+<label class="lbl">Horizontal Scale = <b id="vHv"></b>%<input type="range" id="vH" min="50" max="160" step="10" value="100"></label>
+<label class="lbl">Vertical Scale = <b id="vVv"></b>%<input type="range" id="vV" min="50" max="160" step="10" value="100"></label></div>
+<div class="card"><svg id="vSvg" viewBox="0 0 360 300" role="img" aria-label="অবজেক্ট ও লেখা"></svg></div>
+<p class="note" id="vOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const num = v => bn(Number(v).toLocaleString('en-IN'));
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+function buttons(box, labels, pick) {
+  E(box).innerHTML = '';
+  return labels.map((label, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = label;
+    b.onclick = () => pick(i);
+    E(box).appendChild(b);
+    return b;
+  });
+}
+const press = (list, test) => list.forEach((b, i) => b.setAttribute('aria-pressed', test(i)));
+
+// মাধ্যম যাচাই
+const media = ['বর্ণ', 'চিত্র', 'শব্দ', 'অ্যানিমেশন'];
+let has = [true, true, true, false], act = false;
+const mB = buttons('mMedia', media, i => { has[i] = !has[i]; drawMedia(); });
+const aB = buttons('mAct', ['ব্যবহারকারী যোগাযোগ করতে পারে'], () => { act = !act; drawMedia(); });
+const examples = [['রেডিও', [0,0,1,0], false], ['কাগজের বই', [1,1,0,0], false], ['টেলিভিশন', [1,1,1,1], false], ['ভিডিও গেম', [1,1,1,1], true]];
+buttons('mEx', examples.map(x => x[0]), i => { has = examples[i][1].map(Boolean); act = examples[i][2]; drawMedia(); });
+function drawMedia() {
+  press(mB, i => has[i]); press(aB, () => act);
+  const n = has.filter(Boolean).length;
+  E('mOut').textContent = bn(n) + 'টি মাধ্যম আছে। ' + (n < 3
+    ? 'তিনটির কম, তাই এটিকে মাল্টিমিডিয়া ধরা হবে না।'
+    : act ? 'বহু মাধ্যম এবং যোগাযোগের সুযোগ আছে: ইন্টারঅ্যাকটিভ মাল্টিমিডিয়া।'
+      : 'বহু মাধ্যম, কিন্তু ব্যবহারকারী শুধু গ্রহণ করে: মাল্টিমিডিয়া।');
+}
+drawMedia();
+
+// ব্যবহার মেলাও
+const fields = ['শিক্ষা', 'বিনোদন', 'বিজ্ঞাপন', 'গেমস', 'ডিজিটাল প্রকাশনা'];
+const cases = [
+  ['শিক্ষক চলমান ছবি ও ধারাবর্ণনায় সৌরজগৎ বোঝালেন।', 0, 'বিষয়টি সহজে বোঝানো যায়।'],
+  ['সিনেমার একটি দৃশ্যে স্পেশাল ইফেক্ট যোগ করা হলো।', 1, 'দৃশ্য প্রাণবন্ত হয়।'],
+  ['একটি কোম্পানি অ্যানিমেশনে নতুন পণ্য প্রচার করল।', 2, 'পণ্য আকর্ষণীয়ভাবে তুলে ধরা যায়।'],
+  ['খেলোয়াড় পর্দার গাড়ি চালিয়ে বাস্তবের মতো অনুভূতি পেল।', 3, 'ছবি ও শব্দ বাস্তব অনুভূতি দেয়।'],
+  ['একটি পত্রিকা কাগজের বদলে ছবি ও ভিডিওসহ ডিজিটাল সংস্করণ বের করল।', 4, 'কাগজনির্ভরতা কমে।'],
+  ['ঘরে বসে শিশু সিডি থেকে বর্ণমালা শিখল।', 0, 'শিক্ষামূলক সফটওয়্যার শেখার উপকরণ।']
+];
+let ci = 0;
+const uB = buttons('uPick', fields, i => {
+  const c = cases[ci]; press(uB, k => k === i);
+  E('uOut').textContent = (i === c[1] ? 'ঠিক! ' + fields[i] + ': ' + c[2] : 'হলো না। আবার ভাবো, ঘটনার মূল উদ্দেশ্য কী?');
+});
+function drawUse() { E('uQ').textContent = bn(ci + 1) + '. ' + cases[ci][0]; press(uB, () => false); E('uOut').textContent = 'একটি ক্ষেত্র বেছে নাও।'; }
+E('uNext').onclick = () => { ci = (ci + 1) % cases.length; drawUse(); };
+drawUse();
+
+// স্লাইড শো
+const slides = ['আমাদের দেশ', 'একুশ থেকে একাত্তর', 'নদী ও মাঠ', 'ধন্যবাদ'];
+let cur = 0, shown = 0, on = false;
+const tB = buttons('sThumb', slides.map((s, i) => 'স্লাইড ' + bn(i + 1)), i => { cur = i; on = false; drawSlide('সম্পাদনার পর্দায় স্লাইড ' + bn(i + 1) + ' বেছে নেওয়া হলো।'); });
+const keys = ['F5', 'Shift + F5', '← বাম তীর', 'ডান তীর →', 'Esc'];
+buttons('sKeys', keys, k => {
+  let msg;
+  if (k === 0) { on = true; shown = 0; msg = 'F5: প্রথম স্লাইড থেকে প্রদর্শন শুরু।'; }
+  else if (k === 1) { on = true; shown = cur; msg = 'Shift + F5: বেছে নেওয়া স্লাইড থেকে প্রদর্শন শুরু।'; }
+  else if (!on) msg = 'স্লাইড শো চালু নেই। আগে F5 বা Shift + F5 চাপো।';
+  else if (k === 4) { on = false; cur = shown; msg = 'Esc: সম্পাদনার পর্দায় ফেরা।'; }
+  else {
+    const to = shown + (k === 3 ? 1 : -1);
+    if (to < 0) msg = 'এটিই প্রথম স্লাইড।';
+    else if (to >= slides.length) msg = 'এটিই শেষ স্লাইড। বের হতে Esc চাপো।';
+    else { shown = to; msg = k === 3 ? 'পরের স্লাইড।' : 'আগের স্লাইড।'; }
+  }
+  drawSlide(msg);
+});
+function drawSlide(msg) {
+  const i = on ? shown : cur;
+  press(tB, k => k === cur);
+  E('sStage').innerHTML = '<span class="lbl">' + (on ? 'স্লাইড শো' : 'সম্পাদনার পর্দা') + ' · ' + bn(i + 1) + '/' + bn(slides.length) + '</span><span class="num">' + slides[i] + '</span>';
+  E('sStage').style.background = on ? '#e6f4f1' : '#fff';
+  E('sOut').textContent = msg;
+}
+drawSlide('F5 চেপে শুরু করো।');
+
+// পিক্সেল
+function drawPixel() {
+  const w = +E('xW').value, h = +E('xH').value, p = +E('xR').value;
+  E('xWv').textContent = bn(w); E('xHv').textContent = bn(h); E('xRv').textContent = bn(p);
+  E('xOut').innerHTML = 'প্রস্থে ' + bn(w) + ' × ' + bn(p) + ' = <b>' + num(w * p) + '</b> পিক্সেল<br>উচ্চতায় ' + bn(h) + ' × ' + bn(p) + ' = <b>' + num(h * p) + '</b> পিক্সেল<br>মোট <b>' + num(w * p * h * p) + '</b> পিক্সেল<br>প্রতি বর্গ ইঞ্চিতে ' + bn(p) + ' × ' + bn(p) + ' = ' + num(p * p);
+  const n = +E('xN').value, s = 240 / n;
+  let out = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+    if (Math.hypot((x + 0.5) * s - 120, (y + 0.5) * s - 120) <= 110) out += '<rect x="' + x * s + '" y="' + y * s + '" width="' + (s + 0.3) + '" height="' + (s + 0.3) + '" fill="#0f766e"/>';
+  E('xSvg').innerHTML = out;
+  E('xNv').textContent = bn(n);
+  E('xNote').textContent = n < 20 ? 'পিক্সেল কম: কিনারা খাঁজকাটা, ছবি পিক্সেলেটেড দেখাচ্ছে।' : 'পিক্সেল বেশি: কিনারা তুলনামূলক মসৃণ দেখাচ্ছে।';
+}
+['xW', 'xH', 'xR', 'xN'].forEach(id => E(id).oninput = drawPixel);
+drawPixel();
+
+// লেয়ার: তালিকার শুরুটা সবচেয়ে উপরে
+const shapes = {
+  text: '<text x="180" y="172" text-anchor="middle" style="font-size:28px;font-weight:700;fill:#111">সোনার বাংলা</text>',
+  circle: '<circle cx="180" cy="72" r="52" fill="#dc2626"/>',
+  rect: '<rect x="50" y="72" width="260" height="126" fill="#15803d"/>'
+};
+let layers, flat;
+function reset() {
+  flat = false;
+  layers = [['লেখা', ['text']], ['বৃত্ত', ['circle']], ['আয়তক্ষেত্র', ['rect']]].map(x => ({ name: x[0], parts: x[1].map(s => ({ s: s, o: 100 })), o: 100, v: true }));
+  drawLayers('প্রতিটি অবজেক্ট আলাদা লেয়ারে আছে।');
+}
+const art = l => l.parts.map(p => '<g opacity="' + p.o / 100 + '">' + shapes[p.s] + '</g>').join('');
+function drawLayers(msg) {
+  E('lSvg').innerHTML = '<rect width="360" height="220" fill="#fff" stroke="#d5e3e0"/>' + layers.slice().reverse().filter(l => l.v).map(l => '<g opacity="' + l.o / 100 + '">' + art(l) + '</g>').join('');
+  const box = E('lList'); box.innerHTML = '';
+  layers.forEach((l, i) => {
+    const d = document.createElement('div');
+    d.innerHTML = '<div class="row" style="margin-bottom:4px"><b>' + l.name + '</b></div><div class="row"><button class="btn">' + (l.v ? 'লুকাও' : 'দেখাও') + '</button><button class="btn">উপরে নাও</button></div><label class="lbl">Opacity = ' + bn(l.o) + '%<input type="range" min="0" max="100" step="10" value="' + l.o + '"></label>';
+    const b = d.querySelectorAll('button');
+    b[0].onclick = () => { l.v = !l.v; drawLayers(l.name + (l.v ? ' লেয়ার আবার দেখা যাচ্ছে।' : ' লেয়ার অদৃশ্য, কিন্তু মুছে যায়নি।')); };
+    b[1].disabled = i === 0;
+    b[1].onclick = () => { layers.splice(i - 1, 0, layers.splice(i, 1)[0]); drawLayers(l.name + ' এক ধাপ উপরে উঠল।'); };
+    d.querySelector('input').onchange = ev => { l.o = +ev.target.value; drawLayers(l.name + ' লেয়ারের ওপাসিটি ' + bn(l.o) + '%।'); };
+    box.appendChild(d);
+  });
+  E('lOut').textContent = msg + ' মোট লেয়ার: ' + bn(layers.length) + 'টি' + (flat ? ' (সব একীভূত)।' : '।');
+}
+function merge(list) {
+  return { name: 'একীভূত লেয়ার', o: 100, v: true, parts: list.slice().reverse().flatMap(l => l.parts.map(p => ({ s: p.s, o: p.o * l.o / 100 }))) };
+}
+// parts are stored bottom-first so art() paints them in order
+E('lMerge').onclick = () => {
+  const vis = layers.filter(l => l.v);
+  if (vis.length < 2) return drawLayers('একীভূত করতে অন্তত দুটি দৃশ্যমান লেয়ার লাগে।');
+  const at = layers.indexOf(vis[0]), m = merge(vis);
+  layers = layers.filter(l => !l.v);
+  layers.splice(Math.min(at, layers.length), 0, m);
+  drawLayers('দৃশ্যমান লেয়ারগুলো এক হলো; অদৃশ্য লেয়ার আলাদা আছে।');
+};
+E('lFlat').onclick = () => {
+  const vis = layers.filter(l => l.v), hidden = layers.length - vis.length;
+  if (!vis.length) return drawLayers('আগে অন্তত একটি লেয়ার দৃশ্যমান করো।');
+  layers = [merge(vis)]; flat = true;
+  drawLayers('Flatten করা হলো।' + (hidden ? ' অদৃশ্য লেয়ার বাতিল হলো (আসল প্রোগ্রামে আগে জানতে চায়)।' : ''));
+};
+E('lReset').onclick = reset;
+reset();
+
+// ইলাস্ট্রেটর
+const colors = [['None', 'none'], ['নীল', '#2563eb'], ['হলুদ', '#facc15'], ['লাল', '#dc2626']];
+let fill = 1, stroke = 3;
+const fB = buttons('vFill', colors.map(c => c[0]), i => { fill = i; drawVector(); });
+const sB = buttons('vStroke', colors.map(c => c[0]), i => { stroke = i; drawVector(); });
+function drawVector() {
+  press(fB, i => i === fill); press(sB, i => i === stroke);
+  const w = +E('vW').value, b = +E('vB').value, l = +E('vL').value, h = +E('vH').value, v = +E('vV').value;
+  E('vWv').textContent = bn(w); E('vBv').textContent = bn(b); E('vLv').textContent = bn(l); E('vHv').textContent = bn(h); E('vVv').textContent = bn(v);
+  const t = (y, s) => '<g transform="translate(180 ' + y + ') scale(' + h / 100 + ' ' + v / 100 + ')"><text text-anchor="middle" style="font-size:22px">' + s + '</text></g>';
+  E('vSvg').innerHTML = '<circle cx="180" cy="80" r="60" fill="' + colors[fill][1] + '" stroke="' + colors[stroke][1] + '" stroke-width="' + w + '"/>' +
+    '<line x1="40" y1="200" x2="320" y2="200" stroke="#0f766e" stroke-dasharray="5 4"/>' + t(200 - b, 'আমাদের দেশ') + t(200 - b + l, 'সোনার বাংলা');
+  const seen = [];
+  seen.push(fill === 0 ? 'ভেতর ফাঁকা (Fill None)।' : 'ভেতরের রং ' + colors[fill][0] + '।');
+  seen.push(stroke === 0 || w === 0 ? 'প্রান্তরেখা দেখা যাচ্ছে না।' : 'প্রান্তরেখা ' + colors[stroke][0] + ', ' + bn(w) + ' পয়েন্ট।');
+  seen.push(b > 0 ? 'লেখা বেজলাইনের উপরে উঠেছে।' : b < 0 ? 'লেখা বেজলাইনের নিচে নেমেছে।' : 'লেখা বেজলাইনের উপর বসে আছে।');
+  E('vOut').textContent = seen.join(' ');
+}
+['vW', 'vB', 'vL', 'vH', 'vV'].forEach(id => E(id).oninput = drawVector);
+drawVector();
+fromHash();
+</script>
+</body>
+</html>

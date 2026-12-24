@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>প্রোগ্রামিং ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+pre{margin:0;font:13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln{display:block;padding:0 6px;border-radius:6px}
+.ln.run{background:var(--teal-l);font-weight:700}
+.ln.bad{background:#fee2e2;color:#991b1b;font-weight:700}
+.ln.skip{opacity:.45}
+input[type=number]{min-height:42px;width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit}
+select{width:100%}
+</style>
+</head>
+<body><div class="wrap">
+<h1>প্রোগ্রামিং ল্যাব (পাইথন)</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="translate">অনুবাদক</button>
+  <button role="tab" data-lab-tab="variable">চলকের নাম</button>
+  <button role="tab" data-lab-tab="casting">টাইপ কাস্টিং</button>
+  <button role="tab" data-lab-tab="operator">অপারেটর</button>
+  <button role="tab" data-lab-tab="condition">শর্ত</button>
+  <button role="tab" data-lab-tab="loop">লুপ</button>
+</div>
+
+<section class="panel" id="p-translate">
+<p class="lbl">অনুবাদক আর ভুলের লাইন বাছো, দেখো কোন নির্দেশগুলো চলে। (ভুলটি চলার সময়ের ভুল ধরা হয়েছে।)</p>
+<div class="card"><label class="lbl">অনুবাদক<select id="tKind"><option value="c">কম্পাইলার</option><option value="i">ইন্টারপ্রেটার</option></select></label>
+<label class="lbl">ভুল কোন লাইনে<select id="tErr"><option value="0">কোনো ভুল নেই</option><option value="1">১ নম্বর</option><option value="2">২ নম্বর</option><option value="3" selected>৩ নম্বর</option><option value="4">৪ নম্বর</option><option value="5">৫ নম্বর</option></select></label></div>
+<div class="card"><pre id="tCode"></pre></div>
+<p class="note" id="tOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-variable">
+<p class="lbl">একটি নাম লেখো, পাঠ্যবইয়ের নিয়মে যাচাই হবে।</p>
+<div class="card"><label class="lbl">চলকের নাম<br><input type="text" id="vName" value="National ID" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%"></label>
+<div class="row" id="vPick" style="margin-top:8px"></div></div>
+<p class="note" id="vOut" role="status"></p>
+<div class="card"><p class="lbl">মান বদলাও: প্রতিটি অ্যাসাইনে আগের মান মুছে যায়।</p>
+<div class="row"><button class="btn" id="vAdd">value_now = value_now + 1</button><button class="btn" id="vReset">আবার শুরু</button></div>
+<pre id="vTrace"></pre></div>
+</section>
+
+<section class="panel" id="p-casting">
+<p class="lbl">মান ও ফাংশন বাছো।</p>
+<div class="card"><label class="lbl">মান<select id="kVal"></select></label>
+<div class="row" id="kFn" style="margin-top:8px"></div></div>
+<p class="note" id="kOut" role="status"></p>
+<div class="card"><p class="lbl">input() থেকে পাওয়া দুটি মান যোগ করো।</p>
+<label class="lbl">প্রথম সংখ্যা = <b id="kAv"></b><input type="range" id="kA" min="0" max="99" value="25"></label>
+<label class="lbl">দ্বিতীয় সংখ্যা = <b id="kBv"></b><input type="range" id="kB" min="0" max="99" value="30"></label>
+<p class="note" id="kSum" role="status"></p></div>
+</section>
+
+<section class="panel" id="p-operator">
+<p class="lbl">a ও b বদলাও।</p>
+<div class="card"><label class="lbl">a = <b id="oAv"></b><input type="range" id="oA" min="0" max="50" value="17"></label>
+<label class="lbl">b = <b id="oBv"></b><input type="range" id="oB" min="1" max="50" value="5"></label></div>
+<div class="card"><table id="oTab"></table></div>
+<p class="note" id="oOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-condition">
+<p class="lbl">প্রোগ্রাম বাছো, ইনপুট দাও। রঙিন লাইনগুলো চলে।</p>
+<div class="card"><label class="lbl">প্রোগ্রাম<select id="cProg"><option value="pass">পাশ না ফেল</option><option value="sign">ধনাত্মক, ঋণাত্মক, শূন্য</option><option value="leap">অধিবর্ষ</option><option value="grade">ভুল ক্রমের elif</option></select></label>
+<label class="lbl">ইনপুট<input type="number" id="cIn" step="1"></label></div>
+<div class="card"><pre id="cCode"></pre></div>
+<p class="note" id="cOut" role="status"></p>
+</section>
+
+<section class="panel" id="p-loop">
+<p class="lbl">range এর মান ঠিক করে পরের পাক চাপো।</p>
+<div class="card"><div class="fields">
+<label>start<select id="lA"></select></label><label>stop<select id="lB"></select></label><label>step<select id="lS"></select></label></div>
+<div class="fields" style="grid-template-columns:2fr 1fr;margin-top:8px"><label>বিশেষ নির্দেশ<select id="lM"><option value="">নেই</option><option value="continue">continue</option><option value="break">break</option></select></label><label>i এর মান<select id="lK"></select></label></div></div>
+<div class="card"><pre id="lCode"></pre></div>
+<div class="row" style="margin-bottom:12px"><button class="btn" id="lNext">পরের পাক</button><button class="btn" id="lAll">সব চালাও</button><button class="btn" id="lReset">আবার শুরু</button></div>
+<p class="note" id="lOut" role="status"></p>
+</section>
+</div>
+<script>
+const el = id => document.getElementById(id);
+const bn = n => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const line = (text, cls) => '<span class="ln ' + (cls || '') + '">' + esc(text) + '</span>';
+const py = v => v ? 'True' : 'False';
+
+function translate() {
+  const compiled = el('tKind').value === 'c', err = Number(el('tErr').value);
+  let html = '', ran = 0;
+  for (let i = 1; i <= 5; i++) {
+    const runs = !err || (!compiled && i < err);
+    if (runs) ran++;
+    html += line('নির্দেশ ' + bn(i) + (i === err ? '  (ভুল)' : runs ? '  চলে' : '  চলে না'), i === err ? 'bad' : runs ? 'run' : 'skip');
+  }
+  el('tCode').innerHTML = html;
+  el('tOut').textContent = !err ? (compiled ? 'ভুল নেই: কম্পাইলার সব একসাথে রূপান্তর করে, ৫টিই চলে।' : 'ভুল নেই: ইন্টারপ্রেটার একটি একটি করে রূপান্তর করে, ৫টিই চলে।')
+    : compiled ? 'কম্পাইলার ভুল পেয়ে রূপান্তরই করে না। চলল ০টি নির্দেশ।'
+    : 'ইন্টারপ্রেটার ' + bn(err) + ' নম্বরে এসে থামে। চলল ' + bn(ran) + 'টি নির্দেশ।';
+}
+
+const KEYWORDS = 'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' ');
+function variable() {
+  const name = el('vName').value, why = [];
+  if (!name) { el('vOut').textContent = 'একটি নাম লেখো।'; return; }
+  if (/\s/.test(name)) why.push('মাঝে বা পাশে ফাঁকা জায়গা আছে');
+  if (/^[0-9]/.test(name)) why.push('সংখ্যা দিয়ে শুরু হয়েছে');
+  if (/[^A-Za-z0-9_\s]/.test(name)) why.push('a-z, A-Z, 0-9 ও _ ছাড়া অন্য অক্ষর বা প্রতীক আছে');
+  if (KEYWORDS.includes(name)) why.push('এটি পাইথনের কীওয়ার্ড');
+  el('vOut').textContent = why.length ? 'ভুল নাম: ' + why.join('; ') + '।'
+    : name === 'print' ? 'পাঠ্যবই অনুযায়ী ব্যবহার করা যাবে না। এটি ফাংশনের নাম; চলক বানালে print() আর কাজ করবে না।'
+    : 'সঠিক নাম। মনে রেখো, বড় ও ছোট হাতের অক্ষর আলাদা ধরা হয়।';
+}
+['My_Variable', '9abc', 'abc9', '_variable', 'z!yan', 'while', 'print'].forEach(s => {
+  const b = document.createElement('button'); b.className = 'btn'; b.textContent = s;
+  b.onclick = () => { el('vName').value = s; variable(); }; el('vPick').appendChild(b);
+});
+let value = 1;
+function trace() {
+  el('vTrace').textContent = 'value_now = ' + value + '\nprint(value_now)  →  ' + value;
+  el('vAdd').disabled = value >= 20;
+}
+
+const CASTS = [["1", [["1", "int"], ["1.0", "float"], ["'1'", "str"], ["True", "bool"]]], ["2.8", [["2", "int"], ["2.8", "float"], ["'2.8'", "str"], ["True", "bool"]]], ["-2.8", [["-2", "int"], ["-2.8", "float"], ["'-2.8'", "str"], ["True", "bool"]]], ["\"3\"", [["3", "int"], ["3.0", "float"], ["'3'", "str"], ["True", "bool"]]], ["\"4.2\"", [["ValueError", ""], ["4.2", "float"], ["'4.2'", "str"], ["True", "bool"]]], ["\"2.8\"", [["ValueError", ""], ["2.8", "float"], ["'2.8'", "str"], ["True", "bool"]]], ["\"s1\"", [["ValueError", ""], ["ValueError", ""], ["'s1'", "str"], ["True", "bool"]]], ["True", [["1", "int"], ["1.0", "float"], ["'True'", "str"], ["True", "bool"]]], ["0", [["0", "int"], ["0.0", "float"], ["'0'", "str"], ["False", "bool"]]], ["\"\"", [["ValueError", ""], ["ValueError", ""], ["''", "str"], ["False", "bool"]]]];
+const FNS = ['int', 'float', 'str', 'bool'];
+let fn = 0;
+CASTS.forEach((r, i) => el('kVal').add(new Option(r[0], i)));
+el('kVal').value = 1;
+FNS.forEach((f, i) => {
+  const b = document.createElement('button'); b.className = 'btn'; b.textContent = f + '()';
+  b.onclick = () => { fn = i; casting(); }; el('kFn').appendChild(b);
+});
+function casting() {
+  const [src, cells] = CASTS[el('kVal').value], [res, type] = cells[fn];
+  [...el('kFn').children].forEach((b, i) => b.setAttribute('aria-pressed', i === fn));
+  el('kOut').textContent = FNS[fn] + '(' + src + ')  →  ' + (type ? res + '  (টাইপ: ' + type + ')' : res + ': এই মান রূপান্তর করা যায় না।');
+  const a = el('kA').value, b = el('kB').value;
+  el('kAv').textContent = a; el('kBv').textContent = b;
+  el('kSum').innerHTML = 'str: a + b → <b>' + a + b + '</b> (জোড়া লাগে)<br>int: int(a) + int(b) → <b>' + (Number(a) + Number(b)) + '</b> (যোগ হয়)';
+}
+
+function operator() {
+  const a = Number(el('oA').value), b = Number(el('oB').value);
+  el('oAv').textContent = a; el('oBv').textContent = b;
+  const q = a / b;
+  const rows = [['a + b', a + b], ['a - b', a - b], ['a * b', a * b], ['a / b', Number.isInteger(q) ? q + '.0' : String(q)], ['a % b', a % b],
+    ['a == b', py(a === b)], ['a != b', py(a !== b)], ['a < b', py(a < b)], ['a <= b', py(a <= b)], ['a > b', py(a > b)], ['a >= b', py(a >= b)]];
+  el('oTab').innerHTML = '<tr><th>রাশি</th><th>ফল</th></tr>' + rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>').join('');
+  el('oOut').textContent = a % b === 0 ? a + ' সংখ্যাটি ' + b + ' দিয়ে বিভাজ্য, তাই ভাগশেষ 0।' : a + ' ÷ ' + b + ' করলে ভাগশেষ থাকে ' + (a % b) + '।';
+}
+
+// Each row is [code, ran]. A false condition is still checked, so it is highlighted too.
+const PROGRAMS = {
+  pass: { start: 85, min: 0, max: 100, run: m => [['if m >= 40:', true], ["    print('Pass')", m >= 40], ['else:', m < 40], ["    print('Fail')", m < 40]], out: m => m >= 40 ? 'Pass' : 'Fail' },
+  sign: { start: 0, min: -1000000, max: 1000000, run: n => [['if n > 0:', true], ["    print('positive')", n > 0], ['elif n < 0:', n <= 0], ["    print('negative')", n < 0], ['else:', n === 0], ["    print('zero')", n === 0]], out: n => n > 0 ? 'positive' : n < 0 ? 'negative' : 'zero' },
+  leap: { start: 1900, min: 1, max: 9999, run: y => { const t = y % 400 === 0 || (y % 100 !== 0 && y % 4 === 0); return [['if y % 400 == 0 or (y % 100 != 0 and y % 4 == 0):', true], ["    print('leap year')", t], ['else:', !t], ["    print('not a leap year')", !t]]; }, out: y => y % 400 === 0 || (y % 100 !== 0 && y % 4 === 0) ? 'leap year' : 'not a leap year' },
+  grade: { start: 85, min: 0, max: 100, run: m => [['if m >= 40:', true], ["    print('Pass')", m >= 40], ['elif m >= 80:', m < 40], ["    print('Excellent')", false], ['else:', m < 40], ["    print('Fail')", m < 40]], out: m => m >= 40 ? 'Pass' : 'Fail' },
+};
+function condition() {
+  const key = el('cProg').value, p = PROGRAMS[key], raw = el('cIn').value, n = Number(raw);
+  if (raw === '' || !Number.isInteger(n) || n < p.min || n > p.max) {
+    el('cCode').innerHTML = p.run(p.start).map(r => line(r[0])).join('');
+    el('cOut').textContent = p.min + ' থেকে ' + p.max + ' এর মধ্যে একটি পূর্ণসংখ্যা লেখো।'; return;
+  }
+  el('cCode').innerHTML = p.run(n).map(r => line(r[0], r[1] ? 'run' : 'skip')).join('');
+  el('cOut').textContent = 'আউটপুট: ' + p.out(n) + (key === 'grade' && n >= 80 ? '  (80 বা বেশি হলেও Excellent আসে না, কারণ প্রথম সত্য শর্তেই কাজ শেষ।)' : '');
+}
+
+function fill(id, from, to, sel, skip) {
+  for (let i = from; i <= to; i++) if (i !== skip) el(id).add(new Option(i, i));
+  el(id).value = sel;
+}
+fill('lA', -5, 10, 1); fill('lB', -5, 20, 6); fill('lS', -3, 3, 1, 0); fill('lK', -5, 20, 3);
+let done = 0;
+function values() {
+  const a = Number(el('lA').value), b = Number(el('lB').value), s = Number(el('lS').value), out = [];
+  for (let i = a; s > 0 ? i < b : i > b; i += s) out.push(i);
+  return out;
+}
+function loop() {
+  const all = values(), mode = el('lM').value, k = Number(el('lK').value), printed = [];
+  let broke = false, cur;
+  for (let p = 0; p < Math.min(done, all.length); p++) {
+    cur = all[p];
+    if (mode && cur === k) { if (mode === 'break') { broke = true; break; } continue; }
+    printed.push(cur);
+  }
+  const code = ['for i in range(' + el('lA').value + ', ' + el('lB').value + ', ' + el('lS').value + '):'];
+  if (mode) code.push('    if i == ' + k + ':', '        ' + mode);
+  code.push("    print(i, end=' ')");
+  el('lCode').innerHTML = code.map(c => line(c)).join('');
+  el('lK').disabled = !mode;
+  const over = broke || done >= all.length;
+  el('lNext').disabled = el('lAll').disabled = over;
+  el('lOut').innerHTML = (!all.length ? 'এই range এ কোনো মান নেই, তাই লুপ একবারও চলে না।'
+    : !done ? 'লুপ এখনো শুরু হয়নি।'
+    : 'পাক ' + bn(Math.min(done, all.length)) + ': i = ' + cur + (broke ? ' → break, লুপ শেষ।' : mode && cur === k ? ' → continue, ছাপা বাদ।' : ' → ছাপা হলো।'))
+    + '<br>আউটপুট: <b>' + (printed.join(' ') || '(কিছু নেই)') + '</b>' + (all.length && over ? '<br>লুপ শেষ।' : '');
+}
+
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode; if (t) t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+window.addEventListener('hashchange', fromHash);
+
+el('tKind').onchange = el('tErr').onchange = translate;
+el('vName').oninput = variable;
+el('vAdd').onclick = () => { value++; trace(); };
+el('vReset').onclick = () => { value = 1; trace(); };
+el('kVal').onchange = el('kA').oninput = el('kB').oninput = casting;
+el('oA').oninput = el('oB').oninput = operator;
+el('cProg').onchange = () => { el('cIn').value = PROGRAMS[el('cProg').value].start; condition(); };
+el('cIn').oninput = condition;
+['lA', 'lB', 'lS', 'lM', 'lK'].forEach(id => el(id).onchange = () => { done = 0; loop(); });
+el('lNext').onclick = () => { done++; loop(); };
+el('lAll').onclick = () => { done = values().length; loop(); };
+el('lReset').onclick = () => { done = 0; loop(); };
+el('cIn').value = 85;
+translate(); variable(); trace(); casting(); operator(); condition(); loop(); fromHash();
+</script>
+</body>
+</html>

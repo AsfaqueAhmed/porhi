@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আইসিটি ও বাংলাদেশ ল্যাব</title>
+<style>
+/* Shared look of the subject labs. */
+:root{--teal:#0f766e;--teal-d:#115e59;--teal-l:#e6f4f1;--ink:#12302c;--mut:#4b635f;--line:#d5e3e0;--bg:#f5f9f8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;padding:12px 12px 32px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:19px;line-height:1.35;margin:2px 0 10px}
+p{margin:6px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.btn{flex:0 0 auto;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn{border-radius:10px}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{font-size:13px;color:var(--mut)}
+.note{background:var(--teal-l);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 12px 'Noto Sans Bengali',system-ui,sans-serif;fill:#24433e}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal)}
+input[type=text],select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;color:var(--ink);max-width:100%}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fields label{font-size:12.5px;color:var(--mut);min-width:0}
+.fields input{width:100%}
+.d{position:relative;display:inline-block}
+.d::after{content:'';position:absolute;left:50%;top:1px;width:3.5px;height:3.5px;margin-left:-1.75px;border-radius:50%;background:currentColor}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px}
+.fr span{display:block;padding:0 4px}
+.fr span+span{border-top:1.5px solid currentColor}
+.step{margin:8px 0;font-variant-numeric:tabular-nums}
+.num{font-size:19px;font-weight:700;color:var(--teal-d);overflow-wrap:anywhere}
+@media(max-width:350px){.fields{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cell{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cell[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cell small{display:block;font-size:10px;font-weight:600;line-height:1}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{border:1px solid var(--line);padding:5px 3px;text-align:center}
+.q{margin:0 0 10px}.q b{display:block;margin-bottom:6px;overflow-wrap:anywhere}.btn{max-width:100%;overflow-wrap:anywhere}.on2{background:var(--teal-l);border-color:var(--teal)}.bar{height:14px;background:var(--teal);border-radius:7px}label.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>আইসিটি ও বাংলাদেশ ল্যাব</h1>
+<div class="tabs" role="tablist">
+  <button role="tab" data-lab-tab="skill">জ্ঞানের যুগ</button>
+  <button role="tab" data-lab-tab="people">সময়রেখা</button>
+  <button role="tab" data-lab-tab="egov">লার্নিং না গভর্ন্যান্স</button>
+  <button role="tab" data-lab-tab="service">সেবা ও কেনাবেচা</button>
+  <button role="tab" data-lab-tab="social">সামাজিক মাধ্যম</button>
+  <button role="tab" data-lab-tab="progress">সূচকে বাংলাদেশ</button>
+</div>
+
+<section class="panel" id="p-skill">
+<p class="lbl">কোনটি একুশ শতকের দক্ষতা বা ধারণা, আর কোনটি পুরোনো ধারণা?</p>
+<div id="s1"></div>
+</section>
+
+<section class="panel" id="p-people">
+<p class="lbl">স্লাইডার সরিয়ে ঘটনাগুলো সময়ের ক্রমে দেখো।</p>
+<div class="card"><label class="lbl">সময়রেখা<input type="range" id="yr" min="0" max="10" value="0"></label><p class="num" id="yrY"></p><p class="note" id="yrT" role="status"></p></div><p class="lbl">এবার অবদান মেলাও।</p><div id="s2"></div>
+</section>
+
+<section class="panel" id="p-egov">
+<p class="lbl">উদাহরণটি কোন ধরনের?</p>
+<div id="s3"></div>
+</section>
+
+<section class="panel" id="p-service">
+<p class="lbl">আগে ই-কমার্সের ধাপগুলো দেখো, তারপর সেবা মেলাও।</p>
+<div id="t4"></div><div id="s4"></div>
+</section>
+
+<section class="panel" id="p-social">
+<p class="lbl">বৈশিষ্ট্য দেখে মাধ্যমটি চেনো।</p>
+<div id="s5"></div>
+</section>
+
+<section class="panel" id="p-progress">
+<p class="lbl">২০২৪ সালের IDI স্কোর (পাঠ্যবই অনুযায়ী)। তুলনার ক্ষেত্র বেছে নাও।</p>
+<div class="card"><div class="row" id="pPick"></div><div id="pBars"></div></div><p class="note" id="pOut" role="status"></p>
+</section>
+</div>
+<script>
+const E = id => document.getElementById(id);
+function showTab(id, push) {
+  const btns = [...document.querySelectorAll('[data-lab-tab]')];
+  if (!btns.some(b => b.dataset.labTab === id)) id = btns[0].dataset.labTab;
+  btns.forEach(b => b.setAttribute('aria-selected', b.dataset.labTab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  { const b = btns.find(b => b.dataset.labTab === id), t = b.parentNode, r = b.getBoundingClientRect(), q = t.getBoundingClientRect(); t.scrollLeft += r.left - q.left - (q.width - r.width) / 2; }
+  if (push) history.replaceState(null, '', '#tab=' + id);
+}
+document.querySelectorAll('[data-lab-tab]').forEach(b => b.onclick = () => showTab(b.dataset.labTab, true));
+const fromHash = () => showTab((location.hash.match(/tab=([\w-]+)/) || [])[1]);
+addEventListener('hashchange', fromHash);
+
+const bn = v => String(v).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+// Sort each item into a group; items are [text, group index, reason].
+function sorter(id, groups, items) {
+  const box = E(id), list = el('div'), out = el('p', 'note'), picks = {};
+  out.setAttribute('role', 'status');
+  const score = last => { const done = Object.keys(picks).length, ok = Object.keys(picks).filter(i => picks[i] === items[i][1]).length;
+    out.textContent = (last ? last + ' ' : 'প্রতিটির জন্য একটি ঘর বেছে নাও। ') + 'সঠিক ' + bn(ok) + '/' + bn(done) + ', মোট ' + bn(items.length) + 'টি।'; };
+  items.forEach(([text, right, why], i) => {
+    const card = el('div', 'card q'), row = el('div', 'row'), fb = el('p', 'lbl', 'এখনো বাছোনি।');
+    card.append(el('b', '', text), row, fb);
+    groups.forEach((g, k) => { const b = el('button', 'btn', g); b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => { picks[i] = k; [...row.children].forEach(c => c.setAttribute('aria-pressed', c === b));
+        fb.textContent = (k === right ? '✓ ঠিক। ' : '✗ হয়নি। ') + (k === right ? why : 'আবার ভাবো।'); score(text + (k === right ? ': ঠিক।' : ': ভুল।')); };
+      row.append(b); });
+    list.append(card);
+  });
+  const reset = el('button', 'btn', 'আবার শুরু');
+  reset.onclick = () => { box.textContent = ''; sorter(id, groups, items); };
+  box.append(out, list, reset); score('');
+}
+// Walk through [heading, detail] steps.
+function stepper(id, steps) {
+  const box = E(id), head = el('p', 'num'), body = el('p', 'note'), row = el('div', 'row'), prev = el('button', 'btn', 'আগের ধাপ'), next = el('button', 'btn', 'পরের ধাপ'), card = el('div', 'card');
+  let i = 0; body.setAttribute('role', 'status');
+  const draw = () => { head.textContent = 'ধাপ ' + bn(i + 1) + '/' + bn(steps.length) + ': ' + steps[i][0]; body.textContent = steps[i][1]; prev.disabled = i === 0; next.disabled = i === steps.length - 1; };
+  prev.onclick = () => { i--; draw(); }; next.onclick = () => { i++; draw(); };
+  row.append(prev, next); card.append(head, body, row); box.append(card); draw();
+}
+sorter("s1", ["একুশ শতকের", "পুরোনো ধারণা"], [["জ্ঞানই প্রধান সম্পদ", 0, "জ্ঞান ধারণ ও ব্যবহার করে মানুষ।"], ["শুধু খনিজই প্রধান সম্পদ", 1, "সম্পদের ধারণা বদলে গেছে।"], ["বিশ্লেষণী চিন্তন", 0, "তথ্য যুক্তি দিয়ে বিচার করা।"], ["দলে সহযোগিতা", 0, "এটি তালিকাভুক্ত দক্ষতা।"], ["শুধু প্রকৃতির অনুকম্পায় বেঁচে থাকা", 1, "যন্ত্র ও জ্ঞান নির্ভরতা কমিয়েছে।"], ["আইসিটিতে পারদর্শিতা", 0, "খুব দ্রুত প্রয়োজনীয় দক্ষতা হয়ে উঠছে।"]]);
+const YEARS = [["১৮৩৩", "অ্যাডা লাভলেসের সাথে চার্লস ব্যাবেজের পরিচয়।"], ["১৮৪০", "ব্যাবেজ তুরিন বিশ্ববিদ্যালয়ে নিজের ইঞ্জিন নিয়ে বক্তব্য দেন।"], ["১৮৯৫", "জগদীশচন্দ্র বসু অতিক্ষুদ্র তরঙ্গে বিনা তারে তথ্য পাঠাতে সক্ষম হন।"], ["১৯৫৩", "অ্যাডা লাভলেসের নোট আবার প্রকাশিত হয়।"], ["১৯৭১", "মাইক্রোপ্রসেসর আবিষ্কার; টমলিনসন ই-মেইল চালু করেন।"], ["১৯৭৬", "স্টিভ জবস, ওজনিয়াক ও ওয়েইন অ্যাপল চালু করেন।"], ["১৯৮১", "আইবিএমের পিসির অপারেটিং সিস্টেমের দায়িত্ব পায় মাইক্রোসফট।"], ["১৯৮৯", "টিম বার্নার্স-লি http ব্যবহার করে তথ্য ব্যবস্থাপনার প্রস্তাব দেন।"], ["১৯৯১", "লন্ডনের বিজ্ঞান জাদুঘর ব্যাবেজের বর্ণনা অনুসারে ইঞ্জিন তৈরি করে।"], ["১৯৯৭", "IEEE জগদীশচন্দ্র বসুর অবদানের স্বীকৃতি দেয়।"], ["২০০৪", "মার্ক জাকারবার্গ ও বন্ধুরা ফেসবুক চালু করেন।"]];
+function year() { const [y, t] = YEARS[+E("yr").value]; E("yrY").textContent = y; E("yrT").textContent = t; }
+E("yr").oninput = year; year();
+sorter("s2", ["ব্যাবেজ", "অ্যাডা", "বসু", "বার্নার্স-লি"], [["ডিফারেন্স ইঞ্জিন", 0, "ব্যাবেজের তৈরি।"], ["প্রোগ্রামিং ধারণা", 1, "ইঞ্জিনের কাজের ধাপ সাজান।"], ["বিনা তারে তথ্য প্রেরণ, ১৮৯৫", 2, "অতিক্ষুদ্র তরঙ্গ ব্যবহার করেন।"], ["www এর জনক", 3, "১৯৮৯ সালে প্রস্তাব দেন।"]]);
+sorter("s3", ["ই-লার্নিং", "ই-গভর্ন্যান্স"], [["অনলাইন কোর্সে হোমওয়ার্ক জমা", 0, "এটি শেখার কাজ।"], ["মোবাইলে বিদ্যুৎ বিল পরিশোধ", 1, "নাগরিক সেবা সহজ হয়।"], ["অ্যানিমেশনে সূর্যগ্রহণ শেখা", 0, "মাল্টিমিডিয়ায় পাঠদান।"], ["এসএমএসে পাবলিক পরীক্ষার ফল", 1, "ফল জানার ভোগান্তি দূর হয়।"], ["জেলা ই-সেবা কেন্দ্র থেকে দলিলের নকল", 1, "সরকারি দপ্তরের ডিজিটাল সেবা।"], ["রেকর্ড করা ক্লাস বারবার দেখা", 0, "পাঠ বোঝার সুযোগ বাড়ে।"]]);
+stepper("t4", [["পণ্য দেখানো", "বিক্রেতা ওয়েবসাইটে পণ্যের ছবি বা ভিডিও দেন।"], ["বাছাই", "ক্রেতা অনলাইনে পছন্দের পণ্য বেছে অর্ডার দেন।"], ["মূল্য", "কার্ড বা মোবাইল ব্যাংকিংয়ে আগে, অথবা ক্যাশ অন ডেলিভারিতে পরে।"], ["সরবরাহ", "বিক্রেতা নিজে বা কুরিয়ারে পণ্য পৌঁছে দেন।"], ["প্রাপ্তি", "ক্রেতা পণ্য পান; COD হলে এখন দাম দেন।"]]);
+sorter("s4", ["ই-পূর্জি", "ই-পর্চা", "ই-এমটিএস", "টেলিমেডিসিন"], [["আখ কবে দিতে হবে তার খবর", 0, "চিনিকলের অনুমতিপত্র।"], ["জমির রেকর্ডের অনুলিপি", 1, "ফি দিয়ে অনলাইনে নেওয়া যায়।"], ["ডাকঘর থেকে দ্রুত টাকা পাঠানো", 2, "১ মিনিটে ৫০ হাজার টাকা পর্যন্ত।"], ["দূর থেকে বিশেষজ্ঞ চিকিৎসকের পরামর্শ", 3, "হাসপাতালে না গিয়েও সেবা।"]]);
+sorter("s5", ["ফেসবুক", "টুইটার", "ইনস্টাগ্রাম", "লিংকডইন"], [["২৮০ ক্যারেক্টারের ছোট বার্তা", 1, "একে টুইট বলে।"], ["চাকরি খোঁজা ও পেশাগত নেটওয়ার্ক", 3, "২০০৩ সালে চালু।"], ["মূলত ছবি, ভিডিও ও রিল", 2, "২০১০ সালে চালু।"], ["২০০৪ সালে হার্ভার্ডের শিক্ষার্থীর হাতে শুরু", 0, "জাকারবার্গ ও বন্ধুরা।"]]);
+const AVG = [['নিম্ন-মধ্যম আয়ের গড়', 64.8, '৬৪.৮', '২.৮'], ['এশিয়া-প্রশান্ত গড়', 77.3, '৭৭.৩', '১৫.৩']];
+function progress(i) {
+  const [name, v, shown, gap] = AVG[i], bar = (t, x, s) => '<p>' + t + ': ' + s + '</p><div class="bar" style="width:' + x + '%"></div>';
+  E('pBars').innerHTML = bar('বাংলাদেশ', 62, '৬২') + bar(name, v, shown);
+  E('pOut').textContent = 'বাংলাদেশ ' + name + ' থেকে ' + gap + ' নম্বর পিছিয়ে (১০০ এর মধ্যে)।';
+  [...E('pPick').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+AVG.forEach(([name], i) => { const b = el('button', 'btn', name); b.onclick = () => progress(i); E('pPick').append(b); });
+progress(0);
+
+fromHash();
+</script>
+</body>
+</html>
