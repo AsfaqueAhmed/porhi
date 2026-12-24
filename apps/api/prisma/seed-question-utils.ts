@@ -29,7 +29,11 @@ const CQ_PARTS = [
 function hashId(id: string): number {
   let hash = 0;
   for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-  return hash;
+  // Scramble the bits: ids that differ only in the last digit would otherwise rotate in step,
+  // putting the key at D, C, B, A, D, C... in consecutive questions.
+  hash = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b);
+  hash = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b);
+  return (hash ^ (hash >>> 16)) >>> 0;
 }
 
 /**
