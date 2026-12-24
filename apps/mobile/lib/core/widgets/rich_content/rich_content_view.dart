@@ -774,75 +774,182 @@ class LatexText extends StatelessWidget {
 
     return spans;
   }
+}
 
-  /// Long formulas become several spans, so they wrap after `=` or `+` instead
-  /// of running off the screen. A piece that is still too wide is scaled down.
-  List<InlineSpan> _buildMathSpans(
-    String math,
-    String raw,
-    TextStyle currentStyle,
-  ) {
-    InlineSpan span(Widget child, {double left = 2, double right = 2}) {
-      return WidgetSpan(
-        alignment: PlaceholderAlignment.middle,
-        child: Padding(
-          padding: EdgeInsets.only(left: left, right: right),
-          child: child,
+/// Long formulas become several spans, so they wrap after `=` or `+` instead
+/// of running off the screen. A piece that is still too wide is scaled down.
+List<InlineSpan> _buildMathSpans(
+  String math,
+  String raw,
+  TextStyle currentStyle,
+) {
+  InlineSpan span(Widget child, {double left = 2, double right = 2}) {
+    return WidgetSpan(
+      alignment: PlaceholderAlignment.middle,
+      child: Padding(
+        padding: EdgeInsets.only(left: left, right: right),
+        child: child,
+      ),
+    );
+  }
+
+  if (_hasBengali(math)) return _buildBengaliMathSpans(math, currentStyle);
+
+  if (math.length > _unbrokenMathLength) {
+    final pieces = [
+      for (final source in _splitFormula(math.trim()))
+        (
+          source: source,
+          view: Math.tex(
+            source,
+            mathStyle: MathStyle.text,
+            textStyle: currentStyle,
+          ),
         ),
-      );
-    }
-
-    if (_hasBengali(math)) {
+    ];
+    if (pieces.every((piece) => piece.view.parseError == null)) {
       return [
-        span(
-          _SafeMathView(
-            math: math,
-            raw: raw,
-            display: false,
-            style: currentStyle,
-          ),
-        ),
-      ];
-    }
-
-    if (math.length > _unbrokenMathLength) {
-      final pieces = [
-        for (final source in _splitFormula(math.trim()))
-          (
-            source: source,
-            view: Math.tex(
-              source,
-              mathStyle: MathStyle.text,
-              textStyle: currentStyle,
-            ),
+        for (final (index, piece) in pieces.indexed)
+          span(
+            _fitted(piece.source, currentStyle, piece.view),
+            left: index == 0 ? 2 : 0,
+            right: index == pieces.length - 1 ? 2 : 0,
           ),
       ];
-      if (pieces.every((piece) => piece.view.parseError == null)) {
-        return [
-          for (final (index, piece) in pieces.indexed)
-            span(
-              _fitted(piece.source, currentStyle, piece.view),
-              left: index == 0 ? 2 : 0,
-              right: index == pieces.length - 1 ? 2 : 0,
-            ),
-        ];
-      }
     }
+  }
 
-    return [
-      span(
-        _fitted(
-          math,
-          currentStyle,
-          _SafeMathView(
-            math: math,
-            raw: raw,
-            display: false,
-            style: currentStyle,
-          ),
+  return [
+    span(
+      _fitted(
+        math,
+        currentStyle,
+        _SafeMathView(
+          math: math,
+          raw: raw,
+          display: false,
+          style: currentStyle,
         ),
       ),
-    ];
+    ),
+  ];
+}
+
+/// flutter_math paints Bengali text one code point at a time, which breaks
+/// conjuncts. So the Bengali parts of a formula become normal text, and the
+/// parts between them stay real formulas.
+List<InlineSpan> _buildBengaliMathSpans(String math, TextStyle style) {
+  final spans = <InlineSpan>[];
+  var start = 0;
+
+  void addMath(int end) {
+    var source = math.substring(start, end).replaceAll(_edgeSpacing, '').trim();
+    if (source.isEmpty) return;
+    if (_hasBengali(source)) {
+      spans.add(TextSpan(text: _cleanMathText(source), style: style));
+      return;
+    }
+    // Keep the spacing of an operator that sat next to the removed text.
+    if (_startsWithOperator.hasMatch(source)) source = '{}$source';
+    if (_endsWithOperator.hasMatch(source)) source = '$source{}';
+    spans.addAll(_buildMathSpans(source, source, style));
+  }
+
+  for (var i = 0; i < math.length; i++) {
+    if (math[i] == '{') {
+      final group = _readLatexGroup(math, i);
+      if (group != null) i = group.end - 1;
+      continue;
+    }
+    if (math[i] != r'\') continue;
+
+    final command = _bengaliCommand.matchAsPrefix(math, i);
+    if (command == null) {
+      i++; // Skip the escaped character, so `\{` does not open a group.
+      continue;
+    }
+    final first = _readLatexGroup(math, _skipWhitespace(math, command.end));
+    if (first == null) continue;
+
+    if (command.group(1) == 'text') {
+      if (_hasBengali(first.content)) {
+        addMath(i);
+        spans.add(TextSpan(text: first.content, style: style));
+        start = first.end;
+      }
+      i = first.end - 1;
+      continue;
+    }
+
+    final second = _readLatexGroup(math, _skipWhitespace(math, first.end));
+    if (second == null) continue;
+    if (_hasBengali(first.content + second.content)) {
+      addMath(i);
+      spans.add(
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: _BengaliFraction(
+              numerator: first.content,
+              denominator: second.content,
+              style: style,
+            ),
+          ),
+        ),
+      );
+      start = second.end;
+    }
+    i = second.end - 1;
+  }
+  addMath(math.length);
+  return spans;
+}
+
+/// Spacing commands at either end; the words beside a formula space themselves.
+final _edgeSpacing = RegExp(
+  r'^(?:\s|\\[ ,;:]|\\q?quad(?![a-zA-Z]))+|(?:\s|\\[ ,;:]|\\q?quad)+$',
+);
+final _bengaliCommand = RegExp(r'\\(text|[dt]?frac)(?![a-zA-Z])');
+final _startsWithOperator = RegExp(
+  r'^(?:[=<>+\-]|\\(?:times|cdot|div|pm|leq?|geq?|neq?|approx|in|cup|cap)(?![a-zA-Z]))',
+);
+final _endsWithOperator = RegExp(
+  r'(?:[=<>+\-]|\\(?:times|cdot|div|pm|leq?|geq?|neq?|approx|in|cup|cap))$',
+);
+
+class _BengaliFraction extends StatelessWidget {
+  final String numerator;
+  final String denominator;
+  final TextStyle style;
+
+  const _BengaliFraction({
+    required this.numerator,
+    required this.denominator,
+    required this.style,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget line(String math) => Text.rich(
+      TextSpan(style: style, children: _buildMathSpans(math, math, style)),
+      textAlign: TextAlign.center,
+    );
+
+    return IntrinsicWidth(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          line(numerator),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 3),
+            child: Divider(height: 1, thickness: 1),
+          ),
+          line(denominator),
+        ],
+      ),
+    );
   }
 }
 
@@ -865,7 +972,7 @@ Widget _fitted(String math, TextStyle style, Widget child) {
 /// flutter_math lays these out with a LayoutBuilder, which has no intrinsic
 /// width, so a table holding one would fail to lay out.
 final _unmeasurable = RegExp(
-  r'\\(?:left|sqrt|dot|ddot|bar|hat|vec|tilde|overline|underline|widehat|'
+  r'\\(?:left|binom|sqrt|dot|ddot|bar|hat|vec|tilde|overline|underline|widehat|'
   r'overrightarrow|overbrace|underbrace)(?![a-zA-Z])',
 );
 
@@ -1006,12 +1113,13 @@ class _SafeMathView extends StatelessWidget {
       return Text('←', style: style);
     }
 
-    // flutter_math_fork paints text-mode symbols one code point at a time.
-    // That breaks Bengali reordering marks and conjuncts inside \text{}.
-    // Render Bengali text with Flutter's shaping engine and keep the fraction
-    // layout intact instead of sending those glyphs through KaTeX fonts.
     if (_hasBengali(trimmed)) {
-      return _buildBengaliAwareFormula(trimmed, style);
+      return Text.rich(
+        TextSpan(
+          style: style,
+          children: _buildBengaliMathSpans(trimmed, style),
+        ),
+      );
     }
 
     try {
@@ -1025,61 +1133,6 @@ class _SafeMathView extends StatelessWidget {
       return _fallback();
     }
   }
-}
-
-Widget _buildBengaliAwareFormula(String formula, TextStyle style) {
-  final fractionAt = formula.indexOf(r'\frac');
-  if (fractionAt < 0) {
-    return Text(_cleanMathText(formula), style: style);
-  }
-
-  final numeratorStart = _skipWhitespace(formula, fractionAt + r'\frac'.length);
-  final numerator = _readLatexGroup(formula, numeratorStart);
-  if (numerator == null) return Text(_cleanMathText(formula), style: style);
-  final denominatorStart = _skipWhitespace(formula, numerator.end);
-  final denominator = _readLatexGroup(formula, denominatorStart);
-  if (denominator == null) return Text(_cleanMathText(formula), style: style);
-
-  final prefix = _cleanMathText(formula.substring(0, fractionAt)).trim();
-  final suffix = _cleanMathText(formula.substring(denominator.end)).trim();
-  final fraction = IntrinsicWidth(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          _cleanMathText(numerator.content),
-          textAlign: TextAlign.center,
-          style: style,
-        ),
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 3),
-          child: Divider(height: 1, thickness: 1),
-        ),
-        Text(
-          _cleanMathText(denominator.content),
-          textAlign: TextAlign.center,
-          style: style,
-        ),
-      ],
-    ),
-  );
-
-  return Row(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.center,
-    children: <Widget>[
-      if (prefix.isNotEmpty) ...<Widget>[
-        Text(prefix, style: style),
-        const SizedBox(width: 8),
-      ],
-      fraction,
-      if (suffix.isNotEmpty) ...<Widget>[
-        const SizedBox(width: 8),
-        Text(suffix, style: style),
-      ],
-    ],
-  );
 }
 
 int _skipWhitespace(String value, int index) {

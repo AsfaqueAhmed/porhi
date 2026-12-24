@@ -935,19 +935,38 @@ $$
       expect(tester.getSize(find.byType(Table)).height, greaterThan(60));
     });
 
-    testWidgets('set notation with Bangla text shows symbols, not LaTeX source', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: LatexText(
-              content: r'$P = \{x \in N : x \text{ বিজোড় এবং } x^{2} \le 50\}$',
-              style: TextStyle(fontSize: 15),
+    testWidgets('formulas with Bangla text show no LaTeX source and fit the screen', (tester) async {
+      tester.view.physicalSize = const Size(340, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      for (final (formula, words) in [
+        (r'P = \{x \in N : x \text{ বিজোড় এবং } x^{2} \le 50\}', ['বিজোড় এবং']),
+        (r'P(\text{নীল নয়}) = \frac{15}{20} = \frac{3}{4}', ['নীল নয়']),
+        (r'P(A) = \frac{\text{ঘটনার অনুকূল ফলের সংখ্যা}}{\text{সমগ্র সম্ভাব্য ফলের সংখ্যা}}', ['অনুকূল', 'সম্ভাব্য']),
+        (r'\text{ক্ষেত্রফল} = \sqrt{s(s - a)(s - b)(s - c)}', ['ক্ষেত্রফল']),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: LatexText(content: '\$$formula\$', style: const TextStyle(fontSize: 15)),
             ),
           ),
-        ),
-      );
+        );
 
-      expect(find.text('P = {x ∈ N : x বিজোড় এবং x² ≤ 50}'), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: formula);
+        final shown = tester
+            .widgetList<RichText>(find.byType(RichText))
+            .map((text) => text.text.toPlainText(includePlaceholders: false))
+            .join(' ');
+        expect(shown, isNot(contains(r'\')), reason: formula);
+        for (final word in words) {
+          expect(shown, contains(word), reason: formula);
+        }
+        for (final element in find.byType(Math).evaluate()) {
+          expect((element.widget as Math).parseError, isNull, reason: formula);
+        }
+      }
     });
 
     testWidgets('LatexText groups inline text and \$...\$ on one RichText alongside \$\$...\$\$', (
