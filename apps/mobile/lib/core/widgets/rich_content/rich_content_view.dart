@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:porhi/app/env.dart';
 import 'package:porhi/core/content/media_url_resolver.dart';
@@ -655,7 +656,7 @@ class LatexText extends StatelessWidget {
               ),
             );
           case LatexSegmentType.inline:
-            inlineRun.add(_buildMathSpan(seg.math, seg.raw, style));
+            inlineRun.addAll(_buildMathSpans(seg.math, seg.raw, style));
           case LatexSegmentType.text:
             if (seg.raw.trim().isEmpty && inlineRun.isEmpty) {
               continue;
@@ -742,7 +743,7 @@ class LatexText extends StatelessWidget {
             ),
           );
         case InlineTokenType.math:
-          spans.add(_buildMathSpan(token.content, token.raw, currentStyle));
+          spans.addAll(_buildMathSpans(token.content, token.raw, currentStyle));
         case InlineTokenType.link:
           final validUri = onLinkTap != null
               ? tryParseAllowedWebUri(token.href)
@@ -774,21 +775,200 @@ class LatexText extends StatelessWidget {
     return spans;
   }
 
-  InlineSpan _buildMathSpan(String math, String raw, TextStyle currentStyle) {
-    return WidgetSpan(
-      alignment: PlaceholderAlignment.middle,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2),
-        child: _SafeMathView(
-          math: math,
-          raw: raw,
-          display: false,
-          style: currentStyle,
+  /// Long formulas become several spans, so they wrap after `=` or `+` instead
+  /// of running off the screen. A piece that is still too wide is scaled down.
+  List<InlineSpan> _buildMathSpans(
+    String math,
+    String raw,
+    TextStyle currentStyle,
+  ) {
+    InlineSpan span(Widget child, {double left = 2, double right = 2}) {
+      return WidgetSpan(
+        alignment: PlaceholderAlignment.middle,
+        child: Padding(
+          padding: EdgeInsets.only(left: left, right: right),
+          child: child,
+        ),
+      );
+    }
+
+    if (_hasBengali(math)) {
+      return [
+        span(
+          _SafeMathView(
+            math: math,
+            raw: raw,
+            display: false,
+            style: currentStyle,
+          ),
+        ),
+      ];
+    }
+
+    if (math.length > _unbrokenMathLength) {
+      final pieces = [
+        for (final source in _splitFormula(math.trim()))
+          (
+            source: source,
+            view: Math.tex(
+              source,
+              mathStyle: MathStyle.text,
+              textStyle: currentStyle,
+            ),
+          ),
+      ];
+      if (pieces.every((piece) => piece.view.parseError == null)) {
+        return [
+          for (final (index, piece) in pieces.indexed)
+            span(
+              _fitted(piece.source, currentStyle, piece.view),
+              left: index == 0 ? 2 : 0,
+              right: index == pieces.length - 1 ? 2 : 0,
+            ),
+        ];
+      }
+    }
+
+    return [
+      span(
+        _fitted(
+          math,
+          currentStyle,
+          _SafeMathView(
+            math: math,
+            raw: raw,
+            display: false,
+            style: currentStyle,
+          ),
         ),
       ),
-    );
+    ];
   }
 }
+
+/// LaTeX source length up to which an inline formula is kept on one line.
+const _unbrokenMathLength = 24;
+
+/// Shrinks a formula that is wider than the screen, and gives table columns a
+/// width for the formulas that cannot report their own.
+Widget _fitted(String math, TextStyle style, Widget child) {
+  final fitted = FittedBox(fit: BoxFit.scaleDown, child: child);
+  if (!_unmeasurable.hasMatch(math)) return fitted;
+  final visible = math
+      .replaceAll(RegExp(r'\\(?:left|right|[dt]?frac|sqrt|text|dot)'), '')
+      .replaceAll(RegExp(r'\\[a-zA-Z]+'), 'x')
+      .replaceAll(RegExp(r'[{}\\\s^_]'), '');
+  final width = (visible.length + 1.5) * (style.fontSize ?? 15) * 0.7;
+  return _KnownIntrinsicWidth(width: width, child: fitted);
+}
+
+/// flutter_math lays these out with a LayoutBuilder, which has no intrinsic
+/// width, so a table holding one would fail to lay out.
+final _unmeasurable = RegExp(
+  r'\\(?:left|sqrt|dot|ddot|bar|hat|vec|tilde|overline|underline|widehat|'
+  r'overrightarrow|overbrace|underbrace)(?![a-zA-Z])',
+);
+
+class _KnownIntrinsicWidth extends SingleChildRenderObjectWidget {
+  final double width;
+
+  const _KnownIntrinsicWidth({required this.width, required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderKnownIntrinsicWidth(width);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderKnownIntrinsicWidth renderObject,
+  ) {
+    renderObject.width = width;
+  }
+}
+
+class _RenderKnownIntrinsicWidth extends RenderProxyBox {
+  _RenderKnownIntrinsicWidth(this._width);
+
+  double _width;
+
+  set width(double value) {
+    if (value == _width) return;
+    _width = value;
+    markNeedsLayout();
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) => _width;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) => _width;
+}
+
+final _formulaToken = RegExp(r'\\[a-zA-Z]+|\\.|\s+|.', dotAll: true);
+
+const _breakableOperators = <String>{
+  '=', '<', '>', '+', '-', r'\times', r'\cdot', r'\div', r'\pm', //
+  r'\le', r'\leq', r'\ge', r'\geq', r'\ne', r'\neq', r'\approx',
+  r'\Rightarrow', r'\cup', r'\cap',
+};
+
+/// Splits a formula into pieces that can sit on separate lines: after an
+/// operator, or after a comma between the elements of a listed set.
+/// The `{}` left beside each cut keeps the operator's normal spacing.
+List<String> _splitFormula(String math) {
+  if (math.contains(r'\begin')) return [math];
+  final pieces = <String>[];
+  final piece = StringBuffer();
+  var groups = 0, delimiters = 0, sets = 0, brackets = 0;
+  var afterOperand = false;
+
+  void cut(String end) {
+    pieces.add('$piece$end');
+    piece
+      ..clear()
+      ..write('{}');
+  }
+
+  for (final match in _formulaToken.allMatches(math)) {
+    final token = match.group(0)!;
+    piece.write(token);
+    if (token.trim().isEmpty) continue;
+
+    switch (token) {
+      case '{':
+        groups++;
+      case '}':
+        groups--;
+      case r'\left':
+        delimiters++;
+      case r'\right':
+        delimiters--;
+      case r'\{':
+        sets++;
+      case r'\}':
+        sets--;
+      case '(':
+        brackets++;
+      case ')':
+        brackets--;
+    }
+
+    final isOperator = _breakableOperators.contains(token);
+    if (groups == 0 && delimiters == 0) {
+      // A minus with nothing before it is a sign and stays with its number.
+      if (isOperator && afterOperand) cut('{}');
+      if (token == ',' && sets == 1 && brackets == 0) cut(r'\ ');
+    }
+    afterOperand =
+        !isOperator && token != '(' && token != ',' && token != r'\{';
+  }
+
+  if (piece.toString() != '{}') pieces.add(piece.toString());
+  return pieces;
+}
+
+bool _hasBengali(String value) => RegExp(r'[\u0980-\u09FF]').hasMatch(value);
 
 class _SafeMathView extends StatelessWidget {
   final String math;
@@ -817,7 +997,9 @@ class _SafeMathView extends StatelessWidget {
       return Text(raw, style: style);
     }
 
-    if (RegExp(r'^\\?(?:x?r?ightarrow|longrightarrow|to|ightarrow|rightarrow)$').hasMatch(trimmed)) {
+    if (RegExp(
+      r'^\\?(?:x?r?ightarrow|longrightarrow|to|ightarrow|rightarrow)$',
+    ).hasMatch(trimmed)) {
       return Text('→', style: style);
     }
     if (RegExp(r'^\\?(?:leftarrow|longleftarrow)$').hasMatch(trimmed)) {
@@ -828,7 +1010,7 @@ class _SafeMathView extends StatelessWidget {
     // That breaks Bengali reordering marks and conjuncts inside \text{}.
     // Render Bengali text with Flutter's shaping engine and keep the fraction
     // layout intact instead of sending those glyphs through KaTeX fonts.
-    if (RegExp(r'[\u0980-\u09FF]').hasMatch(trimmed)) {
+    if (_hasBengali(trimmed)) {
       return _buildBengaliAwareFormula(trimmed, style);
     }
 
@@ -923,12 +1105,34 @@ int _skipWhitespace(String value, int index) {
   return null;
 }
 
+const _superscripts = <String, String>{
+  '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', //
+  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+};
+
 String _cleanMathText(String value) {
+  // Set braces survive the removal of LaTeX grouping braces below.
+  const openBrace = '\uE000';
+  const closeBrace = '\uE001';
   return value
+      .replaceAll(r'\{', openBrace)
+      .replaceAll(r'\}', closeBrace)
+      .replaceAllMapped(
+        RegExp(r'\^(?:\{(\d+)\}|(\d))'),
+        (match) => (match.group(1) ?? match.group(2)!)
+            .split('')
+            .map((digit) => _superscripts[digit])
+            .join(),
+      )
       .replaceAllMapped(
         RegExp(r'\\(?:text|textrm|textnormal|mathrm|operatorname)\{([^{}]*)\}'),
         (match) => match.group(1) ?? '',
       )
+      .replaceAll(RegExp(r'\\notin(?![a-zA-Z])'), '∉')
+      .replaceAll(RegExp(r'\\in(?![a-zA-Z])'), '∈')
+      .replaceAll(RegExp(r'\\le(?![a-zA-Z])'), '≤')
+      .replaceAll(RegExp(r'\\ge(?![a-zA-Z])'), '≥')
+      .replaceAll(r'\ ', ' ')
       .replaceAll(r'\,', ' ')
       .replaceAll(r'\;', ' ')
       .replaceAll(r'\quad', '  ')
@@ -960,5 +1164,8 @@ String _cleanMathText(String value) {
         '',
       )
       .replaceAll(RegExp(r'[{}]'), '')
+      .replaceAll(openBrace, '{')
+      .replaceAll(closeBrace, '}')
+      .replaceAll(RegExp(' {2,}'), ' ')
       .trim();
 }

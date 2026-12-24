@@ -889,6 +889,67 @@ $$
       );
     });
 
+    testWidgets('long inline formulas stay inside a narrow screen', (tester) async {
+      tester.view.physicalSize = const Size(340, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      for (final formula in [
+        r'x(x+1)(x+2)(x+3) + 1 = (x^{2} + 3x)(x^{2} + 3x + 2) + 1 = (x^{2} + 3x + 1)^{2}',
+        r'P \times R = \{(1, a), (1, b), (2, a), (2, b), (3, a), (3, b)\}',
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: LatexText(content: '\$$formula\$', style: const TextStyle(fontSize: 15)),
+            ),
+          ),
+        );
+
+        expect(tester.takeException(), isNull, reason: formula);
+        expect(find.byType(Math).evaluate().length, greaterThan(1), reason: formula);
+        for (final element in find.byType(Math).evaluate()) {
+          expect(element.size!.width, lessThan(340), reason: formula);
+        }
+      }
+    });
+
+    testWidgets('tables lay out with roots and tall brackets in their cells', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: RichContentView(
+              content: r"""
+| সূত্র | মান |
+| :--- | :--- |
+| $\sqrt{9}$ | $3$ |
+| $f\left(-\frac{b}{a}\right)$ | $0.\dot{7}$ |
+""",
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(Table), findsOneWidget);
+      expect(tester.getSize(find.byType(Table)).height, greaterThan(60));
+    });
+
+    testWidgets('set notation with Bangla text shows symbols, not LaTeX source', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: LatexText(
+              content: r'$P = \{x \in N : x \text{ বিজোড় এবং } x^{2} \le 50\}$',
+              style: TextStyle(fontSize: 15),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('P = {x ∈ N : x বিজোড় এবং x² ≤ 50}'), findsOneWidget);
+    });
+
     testWidgets('LatexText groups inline text and \$...\$ on one RichText alongside \$\$...\$\$', (
       tester,
     ) async {
