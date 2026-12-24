@@ -14,6 +14,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { LatexRenderer } from '@/components/math/latex-renderer';
+import { QuestionText } from '@/components/content/rich-content-renderer';
 import { apiClient } from '@/lib/api-client';
 import { ensureGuestSession } from '@/lib/guest-session';
 import { useUserStore } from '@/store/user-store';
@@ -1110,7 +1111,7 @@ export function ExamRunnerClient({
             </div>
 
             <div className="text-lg font-semibold text-slate-900 leading-relaxed">
-              <LatexRenderer content={currentQ?.stem} />
+              <QuestionText content={currentQ?.stem} />
             </div>
 
             <div className="grid grid-cols-1 gap-3">

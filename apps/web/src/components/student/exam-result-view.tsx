@@ -14,6 +14,7 @@ import {
   Flag,
 } from 'lucide-react';
 import { LatexRenderer } from '@/components/math/latex-renderer';
+import { QuestionText } from '@/components/content/rich-content-renderer';
 import { ReportContentModal } from '@/components/student/report-content-modal';
 import { toBanglaDigits } from '@/lib/formatters';
 import { useLanguageStore } from '@/store/language-store';
@@ -305,7 +306,7 @@ export function ExamResultView({ result, onRetake }: ExamResultViewProps) {
               </div>
 
               <div className="text-slate-900 font-medium text-sm">
-                <LatexRenderer content={ans.stem} />
+                <QuestionText content={ans.stem} />
               </div>
 
               {ans.options && ans.options.length > 0 && (

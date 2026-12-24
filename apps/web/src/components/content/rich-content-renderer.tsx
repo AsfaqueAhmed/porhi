@@ -702,3 +702,11 @@ export const RichContentRenderer: React.FC<RichContentRendererProps> = ({
     </div>
   );
 };
+
+/** Question or answer text. Text with a data table needs the block renderer; all other text stays inline. */
+export const QuestionText: React.FC<{ content?: string | null }> = ({ content }) =>
+  /^\s*\|.*\|\s*$/m.test(content ?? '') ? (
+    <RichContentRenderer content={content} />
+  ) : (
+    <LatexRenderer content={content} />
+  );

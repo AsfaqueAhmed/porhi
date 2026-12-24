@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { RichContentRenderer } from '../src/components/content/rich-content-renderer';
+import { QuestionText, RichContentRenderer } from '../src/components/content/rich-content-renderer';
 
 describe('RichContentRenderer', () => {
   afterEach(() => {
@@ -100,5 +100,26 @@ describe('RichContentRenderer', () => {
     const ol = container.querySelector('ol');
     expect(ol).not.toBeNull();
     expect(container.textContent).toContain('সুনির্দিষ্ট পর্যবেক্ষণ');
+  });
+});
+
+describe('QuestionText', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('shows a data table in the question as a table, not raw pipes', () => {
+    const { container } = render(
+      <QuestionText content={'নিবেশন:\n\n| নম্বর | $x$ |\n| :--- | :---: |\n| ২০ | ৫ |\n\nমধ্যক কত?'} />,
+    );
+    expect(container.querySelectorAll('td')).toHaveLength(2);
+    expect(container.textContent).not.toContain('|');
+    expect(container.textContent).toContain('মধ্যক কত?');
+  });
+
+  it('keeps ordinary questions inline, including absolute value bars', () => {
+    const { container } = render(<QuestionText content="|x| = 3 হলে x কত?" />);
+    expect(container.querySelector('table')).toBeNull();
+    expect(container.textContent).toBe('|x| = 3 হলে x কত?');
   });
 });

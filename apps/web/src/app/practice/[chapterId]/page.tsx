@@ -18,6 +18,7 @@ import {
   Flag,
 } from 'lucide-react';
 import { LatexRenderer } from '@/components/math/latex-renderer';
+import { QuestionText } from '@/components/content/rich-content-renderer';
 import { ReportContentModal } from '@/components/student/report-content-modal';
 import { apiClient } from '@/lib/api-client';
 import { ensureGuestSession } from '@/lib/guest-session';
@@ -755,7 +756,7 @@ export default function PracticeRunnerPage() {
 
             {/* Stem */}
             <div className="text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line">
-              <LatexRenderer content={currentQ?.stem} />
+              <QuestionText content={currentQ?.stem} />
             </div>
 
             {questionTypeMode === 'MCQ' ? (
@@ -879,7 +880,7 @@ export default function PracticeRunnerPage() {
                             <span className="font-bold text-indigo-900 mr-1">
                               {tr('বিস্তারিত সমাধান:', 'Step-by-step Solution:')}
                             </span>
-                            <LatexRenderer content={currentQ.explanation.stepDerivation} />
+                            <QuestionText content={currentQ.explanation.stepDerivation} />
                           </div>
                         )}
                       </div>
@@ -1009,7 +1010,7 @@ export default function PracticeRunnerPage() {
                   </button>
                   {openLayers.derivation && (
                     <div className="p-4 pt-1 text-sm text-slate-800">
-                      <LatexRenderer content={currentQ.explanation.stepDerivation} />
+                      <QuestionText content={currentQ.explanation.stepDerivation} />
                     </div>
                   )}
                 </div>

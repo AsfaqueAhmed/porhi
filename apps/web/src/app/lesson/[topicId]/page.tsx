@@ -21,7 +21,7 @@ import {
   ThumbsDown,
 } from 'lucide-react';
 import { LatexRenderer } from '@/components/math/latex-renderer';
-import { RichContentRenderer } from '@/components/content/rich-content-renderer';
+import { QuestionText, RichContentRenderer } from '@/components/content/rich-content-renderer';
 import { InteractiveSimulationRunner } from '@/components/content/interactive-simulation-runner';
 import { ReportContentModal } from '@/components/student/report-content-modal';
 import { LessonAudioPlayer } from '@/components/student/lesson-audio-player';
@@ -614,7 +614,7 @@ export default function LessonPage() {
 
           {/* Stem */}
           <div className="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
-            <LatexRenderer content={quickQuestion.stem} />
+            <QuestionText content={quickQuestion.stem} />
           </div>
 
           {/* Options */}

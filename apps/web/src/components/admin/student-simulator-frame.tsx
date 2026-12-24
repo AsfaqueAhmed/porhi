@@ -16,6 +16,7 @@ import {
 import type { CQRubric } from '@pori/shared';
 import { useLanguageStore } from '@/store/language-store';
 import { LatexRenderer } from '../math/latex-renderer';
+import { QuestionText } from '@/components/content/rich-content-renderer';
 
 export interface SimulatorOption {
   id: string;
@@ -135,7 +136,7 @@ export function StudentSimulatorFrame({
             {/* Question Stem */}
             <div className="text-xs font-semibold text-slate-900 leading-relaxed bg-slate-50/80 p-3 rounded-2xl border border-slate-100">
               {stem.trim() ? (
-                <LatexRenderer content={stem} />
+                <QuestionText content={stem} />
               ) : (
                 <span className="text-slate-400 italic">
                   {tr(
