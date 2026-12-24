@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
-import 'package:porhi/core/widgets/feature_intro_card.dart';
 import 'package:porhi/features/content_report/domain/entities/content_report_entity.dart';
 import 'package:porhi/features/dashboard/domain/entities/student_overview_entity.dart';
 import 'package:porhi/features/exam/domain/entities/exam_entities.dart';
@@ -89,10 +88,7 @@ class ProgressView extends GetView<ProgressController> {
                   Text(
                     error,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: PorhiTheme.slate700,
-                    ),
+                    style: TextStyle(fontSize: 14, color: PorhiTheme.slate700),
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
@@ -113,7 +109,7 @@ class ProgressView extends GetView<ProgressController> {
         return RefreshIndicator(
           onRefresh: controller.loadProgress,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
             children: <Widget>[
               if (error != null) ...<Widget>[
                 _ProgressBanner(message: error, isError: true),
@@ -123,25 +119,8 @@ class ProgressView extends GetView<ProgressController> {
                 _ProgressBanner(message: status, isError: isStatusErr),
                 const SizedBox(height: 12),
               ],
-              FeatureIntroCard(
-                icon: Icons.insights_rounded,
-                eyebrow: AppStrings.tr(
-                  'তোমার শেখার মানচিত্র',
-                  'YOUR LEARNING PICTURE',
-                  lang,
-                ),
-                title: AppStrings.tr(
-                  'অগ্রগতি, এক নজরে',
-                  'Your progress, at a glance',
-                  lang,
-                ),
-                description: AppStrings.tr(
-                  'কোন জায়গায় এগিয়েছ আর কোথায় আরেকটু অনুশীলন দরকার—দুটোই দেখো।',
-                  'See what is clicking and where a little more practice can help.',
-                  lang,
-                ),
-              ),
-              const SizedBox(height: 14),
+              _SyllabusHero(overview: data, lang: lang),
+              const SizedBox(height: 12),
               _KpiSummaryGrid(
                 overview: data,
                 summary: history?.summary ?? const ExamHistorySummaryEntity(),
@@ -189,7 +168,99 @@ class ProgressView extends GetView<ProgressController> {
       }),
     );
   }
+}
 
+class _SyllabusHero extends StatelessWidget {
+  final StudentOverviewEntity overview;
+  final AppLanguage lang;
+
+  const _SyllabusHero({required this.overview, required this.lang});
+
+  @override
+  Widget build(BuildContext context) {
+    final percent = overview.syllabusProgressPercent;
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: PorhiTheme.heroGradient,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Row(
+        children: <Widget>[
+          SizedBox(
+            width: 76,
+            height: 76,
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                CircularProgressIndicator(
+                  value: (percent / 100).clamp(0.0, 1.0),
+                  strokeWidth: 8,
+                  strokeCap: StrokeCap.round,
+                  backgroundColor: Colors.white.withValues(alpha: 0.18),
+                  color: PorhiTheme.citrus,
+                ),
+                Center(
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.2,
+                    child: Text(
+                      '${AppStrings.formatNumber(percent, lang)}%',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 18),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  AppStrings.tr('সিলেবাস অগ্রগতি', 'Active Syllabus', lang),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.local_fire_department_rounded,
+                      size: 18,
+                      color: PorhiTheme.citrus,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        AppStrings.tr(
+                          '${AppStrings.formatNumber(overview.streakDays, lang)} দিনের স্ট্রিক',
+                          '${overview.streakDays}-day streak',
+                          lang,
+                        ),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _KpiSummaryGrid extends StatelessWidget {
@@ -214,16 +285,6 @@ class _KpiSummaryGrid extends StatelessWidget {
         color: PorhiTheme.indigo600,
       ),
       (
-        label: AppStrings.tr('ধারাবাহিক স্ট্রিক', 'Study Streak', lang),
-        value: AppStrings.tr(
-          '${AppStrings.formatNumber(overview.streakDays, lang)} দিন',
-          '${overview.streakDays}d',
-          lang,
-        ),
-        icon: Icons.local_fire_department_rounded,
-        color: PorhiTheme.amber600,
-      ),
-      (
         label: AppStrings.tr('মোট পরীক্ষা / গড়', 'Tests / Avg', lang),
         value:
             '${AppStrings.formatNumber(summary.totalTests, lang)} (${AppStrings.formatNumber(summary.averageAccuracy, lang)}%)',
@@ -241,13 +302,6 @@ class _KpiSummaryGrid extends StatelessWidget {
         value: AppStrings.formatNumber(overview.dueMistakes.length, lang),
         icon: Icons.refresh_rounded,
         color: PorhiTheme.rose600,
-      ),
-      (
-        label: AppStrings.tr('সিলেবাস অগ্রগতি', 'Active Syllabus', lang),
-        value:
-            '${AppStrings.formatNumber(overview.syllabusProgressPercent, lang)}%',
-        icon: Icons.menu_book_rounded,
-        color: PorhiTheme.emerald600,
       ),
     ];
 
@@ -274,7 +328,7 @@ class _KpiSummaryGrid extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.slate900,
                         ),
@@ -370,10 +424,7 @@ class _ScoreTrendCard extends StatelessWidget {
                       lang,
                     ),
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: PorhiTheme.slate600,
-                    ),
+                    style: TextStyle(fontSize: 13, color: PorhiTheme.slate600),
                   ),
                 );
               }
@@ -532,10 +583,7 @@ class _WeakTopicsAndMistakesCard extends StatelessWidget {
                   'No weak topics or due mistakes — great progress!',
                   lang,
                 ),
-                style: TextStyle(
-                  fontSize: 13,
-                  color: PorhiTheme.slate600,
-                ),
+                style: TextStyle(fontSize: 13, color: PorhiTheme.slate600),
               )
             else ...<Widget>[
               ...overview.weakTopics.map(
@@ -704,10 +752,7 @@ class _BookmarksAndNotesCard extends StatelessWidget {
                   'No bookmarks saved yet.',
                   lang,
                 ),
-                style: TextStyle(
-                  fontSize: 13,
-                  color: PorhiTheme.slate600,
-                ),
+                style: TextStyle(fontSize: 13, color: PorhiTheme.slate600),
               )
             else
               ...bookmarks
@@ -786,10 +831,7 @@ class _ContentReportsCard extends StatelessWidget {
                   'You have not submitted any content reports yet.',
                   lang,
                 ),
-                style: TextStyle(
-                  fontSize: 13,
-                  color: PorhiTheme.slate600,
-                ),
+                style: TextStyle(fontSize: 13, color: PorhiTheme.slate600),
               )
             else
               ...reports.map(
@@ -987,10 +1029,7 @@ class _GuardianShareLinksCard extends StatelessWidget {
                     'No guardian share links created yet.',
                     lang,
                   ),
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: PorhiTheme.slate600,
-                  ),
+                  style: TextStyle(fontSize: 13, color: PorhiTheme.slate600),
                 );
               }
               return Column(
@@ -1073,9 +1112,7 @@ class _GuardianShareLinksCard extends StatelessWidget {
                                   ),
                                   label: Text(
                                     AppStrings.tr('বাতিল', 'Revoke', lang),
-                                    style: TextStyle(
-                                      color: PorhiTheme.rose600,
-                                    ),
+                                    style: TextStyle(color: PorhiTheme.rose600),
                                   ),
                                 ),
                             ],
@@ -1103,9 +1140,7 @@ class _ProgressBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bgColor = isError ? PorhiTheme.rose50 : PorhiTheme.emerald50;
-    final borderColor = isError
-        ? PorhiTheme.rose200
-        : PorhiTheme.emerald200;
+    final borderColor = isError ? PorhiTheme.rose200 : PorhiTheme.emerald200;
     final textColor = isError ? PorhiTheme.rose600 : PorhiTheme.slate900;
     final iconColor = isError ? PorhiTheme.rose600 : PorhiTheme.emerald600;
 

@@ -122,7 +122,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
         return RefreshIndicator(
           onRefresh: controller.loadChapters,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
             children: <Widget>[
               if (statusMsg != null) ...<Widget>[
                 Container(
@@ -176,6 +176,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                 subjectId: controller.subjectId.value,
                 completedCount: controller.completedTopicsCount,
                 totalTopics: controller.totalTopics,
+                chapterCount: totalCount,
                 progressPercent: controller.overallProgressPercent,
                 searchController: controller.searchController,
                 searchQuery: controller.searchQuery.value,
@@ -201,32 +202,7 @@ class ChapterIndexView extends GetView<ChapterIndexController> {
                         ),
                       ),
               ),
-              const SizedBox(height: 14),
-              Row(
-                children: <Widget>[
-                  Icon(
-                    Icons.layers_outlined,
-                    size: 16,
-                    color: PorhiTheme.indigo600,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      lang == AppLanguage.bn
-                          ? '${AppStrings.formatNumber(totalCount, lang)}টি অধ্যায় • ${AppStrings.formatNumber(controller.totalTopics, lang)}টি টপিক'
-                          : '$totalCount Chapters • ${controller.totalTopics} Topics',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: PorhiTheme.slate700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               if (chapters.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 32),
@@ -476,6 +452,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
   final String subjectId;
   final int completedCount;
   final int totalTopics;
+  final int chapterCount;
   final int progressPercent;
   final TextEditingController searchController;
   final String searchQuery;
@@ -493,6 +470,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
     required this.subjectId,
     required this.completedCount,
     required this.totalTopics,
+    required this.chapterCount,
     required this.progressPercent,
     required this.searchController,
     required this.searchQuery,
@@ -508,11 +486,12 @@ class _CurriculumHeaderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final completedStr = AppStrings.formatNumber(completedCount, language);
     final totalStr = AppStrings.formatNumber(totalTopics, language);
+    final chapterStr = AppStrings.formatNumber(chapterCount, language);
     final pctStr = AppStrings.formatNumber(progressPercent, language);
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.only(top: 14, bottom: 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
@@ -526,14 +505,14 @@ class _CurriculumHeaderCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           AppStrings.tr(
-                            'অধ্যায় ও টপিক সিলেবাস',
-                            'Chapter & Topic Syllabus',
+                            '$chapterStrটি অধ্যায় • $completedStr/$totalStr টপিক শেষ',
+                            '$chapterStr chapters • $completedStr/$totalStr topics done',
                             language,
                           ),
                           style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            color: PorhiTheme.slate900,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: PorhiTheme.slate700,
                           ),
                         ),
                       ),
@@ -541,51 +520,36 @@ class _CurriculumHeaderCard extends StatelessWidget {
                       Text(
                         '$pctStr%',
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: PorhiTheme.indigo600,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(999),
                     child: LinearProgressIndicator(
                       value: (progressPercent / 100).clamp(0.0, 1.0),
-                      minHeight: 8,
+                      minHeight: 6,
                       backgroundColor: PorhiTheme.indigo50,
                       valueColor: AlwaysStoppedAnimation<Color>(
                         PorhiTheme.indigo600,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    AppStrings.tr(
-                      '$totalStrটি টপিকের মধ্যে $completedStrটি শেষ',
-                      '$completedStr of $totalStr topics completed',
-                      language,
-                    ),
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: PorhiTheme.slate600,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   _HeaderActions(
                     first: FilledButton(
                       key: const Key('full_subject_exam_btn'),
                       onPressed: onOpenSubjectExam,
                       style: FilledButton.styleFrom(
                         padding: _HeaderActions.buttonPadding,
-                        backgroundColor: PorhiTheme.inkPanel,
-                        foregroundColor: Colors.white,
+                        minimumSize: const Size(0, 44),
                       ),
                       child: _HeaderActionLabel(
                         icon: Icons.emoji_events_rounded,
-                        iconColor: const Color(0xFFFBBF24),
                         label: AppStrings.tr(
                           'পূর্ণ বিষয় মডেল টেস্ট',
                           'Full Subject Model Test',
@@ -600,6 +564,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
                             onPressed: onOpenBoardArchive,
                             style: OutlinedButton.styleFrom(
                               padding: _HeaderActions.buttonPadding,
+                              minimumSize: const Size(0, 44),
                               backgroundColor: PorhiTheme.indigo50,
                               foregroundColor: PorhiTheme.indigo600,
                               side: BorderSide(color: PorhiTheme.indigo200),
@@ -614,12 +579,14 @@ class _CurriculumHeaderCard extends StatelessWidget {
                             ),
                           ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 12),
                   TextField(
                     key: const Key('chapter_search_input'),
                     controller: searchController,
                     onChanged: onSearchChanged,
                     decoration: InputDecoration(
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 11),
                       prefixIcon: const Icon(Icons.search_rounded),
                       hintText: AppStrings.tr(
                         'অধ্যায় বা টপিক খুঁজুন...',
@@ -637,7 +604,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 4),
             // One row that scrolls to the card's edge, so the filters never
             // take a second line.
             SingleChildScrollView(
@@ -689,7 +656,7 @@ class _CurriculumHeaderCard extends StatelessWidget {
 class _HeaderActions extends StatelessWidget {
   static const EdgeInsets buttonPadding = EdgeInsets.symmetric(
     horizontal: 10,
-    vertical: 10,
+    vertical: 6,
   );
 
   final Widget first;
@@ -729,21 +696,16 @@ class _HeaderActions extends StatelessWidget {
 
 class _HeaderActionLabel extends StatelessWidget {
   final IconData icon;
-  final Color? iconColor;
   final String label;
 
-  const _HeaderActionLabel({
-    required this.icon,
-    required this.label,
-    this.iconColor,
-  });
+  const _HeaderActionLabel({required this.icon, required this.label});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
-        Icon(icon, size: 20, color: iconColor),
+        Icon(icon, size: 20),
         const SizedBox(width: 8),
         Flexible(
           child: Text(

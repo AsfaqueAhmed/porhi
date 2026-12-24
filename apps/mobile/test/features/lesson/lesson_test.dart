@@ -1381,7 +1381,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // 1) Continue Learning opens LessonView for lastStudiedTopic
-        await tester.tap(find.text('পড়া চালিয়ে যান'));
+        await tester.tap(find.text('পড়া চালিয়ে যাও'));
         await tester.pumpAndSettle();
         expect(find.byType(LessonView), findsOneWidget);
         expect(find.text('গতির সমীকরণসমূহ'), findsWidgets);

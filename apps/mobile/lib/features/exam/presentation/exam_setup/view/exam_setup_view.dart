@@ -84,8 +84,9 @@ class ExamSetupView extends GetView<ExamSetupController> {
                                 lang,
                               ),
                               selected: activeType == ExamTestType.chapterTest,
-                              onTap: () => controller
-                                  .selectTestType(ExamTestType.chapterTest),
+                              onTap: () => controller.selectTestType(
+                                ExamTestType.chapterTest,
+                              ),
                             ),
                             _ChoicePill(
                               key: const Key('exam_type_TOPIC_TEST'),
@@ -95,8 +96,9 @@ class ExamSetupView extends GetView<ExamSetupController> {
                                 lang,
                               ),
                               selected: activeType == ExamTestType.topicTest,
-                              onTap: () => controller
-                                  .selectTestType(ExamTestType.topicTest),
+                              onTap: () => controller.selectTestType(
+                                ExamTestType.topicTest,
+                              ),
                             ),
                             _ChoicePill(
                               key: const Key('exam_type_WEAK_AREA'),
@@ -106,8 +108,9 @@ class ExamSetupView extends GetView<ExamSetupController> {
                                 lang,
                               ),
                               selected: activeType == ExamTestType.weakArea,
-                              onTap: () => controller
-                                  .selectTestType(ExamTestType.weakArea),
+                              onTap: () => controller.selectTestType(
+                                ExamTestType.weakArea,
+                              ),
                             ),
                           ],
                           _ChoicePill(
@@ -118,8 +121,9 @@ class ExamSetupView extends GetView<ExamSetupController> {
                               lang,
                             ),
                             selected: activeType == ExamTestType.subjectTest,
-                            onTap: () => controller
-                                .selectTestType(ExamTestType.subjectTest),
+                            onTap: () => controller.selectTestType(
+                              ExamTestType.subjectTest,
+                            ),
                           ),
                         ],
                       ),
@@ -136,8 +140,11 @@ class ExamSetupView extends GetView<ExamSetupController> {
                         if (topics.isNotEmpty)
                           DropdownButtonFormField<String>(
                             key: const Key('exam_topic_dropdown'),
-                            initialValue: topics.any((t) =>
-                                    t.id == controller.selectedTopicId.value)
+                            initialValue:
+                                topics.any(
+                                  (t) =>
+                                      t.id == controller.selectedTopicId.value,
+                                )
                                 ? controller.selectedTopicId.value
                                 : topics.first.id,
                             isExpanded: true,
@@ -205,19 +212,17 @@ class ExamSetupView extends GetView<ExamSetupController> {
                                 key: Key('exam_limit_$limit'),
                                 label:
                                     '${AppStrings.formatNumber(limit, lang)} ${AppStrings.tr('টি', 'Qs', lang)}',
-                                selected: controller.questionLimit.value == limit,
-                                onTap: () => controller.selectQuestionLimit(limit),
+                                selected:
+                                    controller.questionLimit.value == limit,
+                                onTap: () =>
+                                    controller.selectQuestionLimit(limit),
                               ),
                             )
                             .toList(),
                       ),
                       const SizedBox(height: 16),
                       _SectionLabel(
-                        text: AppStrings.tr(
-                          'সময়সীমা',
-                          'Duration',
-                          lang,
-                        ),
+                        text: AppStrings.tr('সময়সীমা', 'Duration', lang),
                       ),
                       const SizedBox(height: 10),
                       Wrap(
@@ -229,7 +234,8 @@ class ExamSetupView extends GetView<ExamSetupController> {
                               key: Key('exam_dur_${mins}m'),
                               label:
                                   '${AppStrings.formatNumber(mins, lang)} ${AppStrings.tr('মিনিট', 'min', lang)}',
-                              selected: !controller.isCustomDuration.value &&
+                              selected:
+                                  !controller.isCustomDuration.value &&
                                   controller.durationSeconds.value == mins * 60,
                               onTap: () =>
                                   controller.selectPresetDurationMinutes(mins),
@@ -277,7 +283,8 @@ class ExamSetupView extends GetView<ExamSetupController> {
                                 label: ratio == 0.0
                                     ? AppStrings.tr('০ (নেই)', '0 (None)', lang)
                                     : '-${AppStrings.formatNumber(ratio, lang)}',
-                                selected: controller.negativeRatio.value == ratio,
+                                selected:
+                                    controller.negativeRatio.value == ratio,
                                 onTap: () =>
                                     controller.selectNegativeRatio(ratio),
                               ),
@@ -327,8 +334,9 @@ class ExamSetupView extends GetView<ExamSetupController> {
                 height: 46,
                 child: OutlinedButton.icon(
                   key: const Key('exam_open_rehearsal_btn'),
-                  onPressed:
-                      isBusy ? null : controller.openMultiSubjectRehearsal,
+                  onPressed: isBusy
+                      ? null
+                      : controller.openMultiSubjectRehearsal,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: PorhiTheme.indigo700,
                     side: BorderSide(color: PorhiTheme.indigo200),
@@ -399,8 +407,16 @@ class _SetupHeaderCard extends StatelessWidget {
               children: <Widget>[
                 Text(
                   isSubjectMode
-                      ? AppStrings.tr('বিষয় মডেল টেস্ট', 'Subject Model Test', lang)
-                      : AppStrings.tr('সময়বদ্ধ মডেল টেস্ট', 'Timed Model Test', lang),
+                      ? AppStrings.tr(
+                          'বিষয় মডেল টেস্ট',
+                          'Subject Model Test',
+                          lang,
+                        )
+                      : AppStrings.tr(
+                          'সময়বদ্ধ মডেল টেস্ট',
+                          'Timed Model Test',
+                          lang,
+                        ),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -606,12 +622,12 @@ class _ChoicePill extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(999),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? PorhiTheme.indigo600 : PorhiTheme.slate100,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(999),
           border: Border.all(
             color: selected ? PorhiTheme.indigo600 : PorhiTheme.slate200,
           ),
@@ -619,7 +635,7 @@ class _ChoicePill extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 12.5,
+            fontSize: 13.5,
             fontWeight: FontWeight.w700,
             color: selected ? PorhiTheme.onBrand : PorhiTheme.slate700,
           ),

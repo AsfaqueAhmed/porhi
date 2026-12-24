@@ -85,7 +85,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Scroll until theme picker tile is visible
-      final themeTile = find.byIcon(Icons.palette_outlined);
+      final themeTile = find.byKey(const Key('account_theme_tile'));
       await tester.scrollUntilVisible(
         themeTile,
         100,
@@ -102,6 +102,9 @@ void main() {
 
       for (final label in <String>[
         'সবুজ',
+        'সমুদ্র',
+        'বেরি',
+        'গ্রাফাইট',
         'নীল',
         'বেগুনি',
         'কমলা',
@@ -145,7 +148,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final themeTile = find.byIcon(Icons.palette_outlined);
+      final themeTile = find.byKey(const Key('account_theme_tile'));
       await tester.scrollUntilVisible(
         themeTile,
         100,
@@ -162,6 +165,9 @@ void main() {
       // Check English labels
       for (final label in <String>[
         'Green',
+        'Ocean',
+        'Berry',
+        'Graphite',
         'Blue',
         'Purple',
         'Orange',

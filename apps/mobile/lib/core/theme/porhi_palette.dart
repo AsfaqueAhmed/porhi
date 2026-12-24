@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// The brand colours a student can pick from.
-enum PorhiColorTheme { evergreen, blue, purple, orange }
+enum PorhiColorTheme { evergreen, ocean, blue, purple, berry, orange, graphite }
 
 /// Colours that change with the chosen brand colour.
 class _Brand {
@@ -36,7 +36,7 @@ class PorhiPalette {
   final Brightness brightness;
   final Color brand, brandText, brandTint, brandTintStrong, brandBorder;
   final Color brandDeep, brandDeepest, onBrand;
-  final Color canvas, surface, navigation, inkPanel;
+  final Color canvas, surface, inkPanel;
 
   /// Deep banner fill, dark in both modes, so white text always works on it.
   final Color heroStart, heroEnd;
@@ -67,7 +67,6 @@ class PorhiPalette {
     required this.onBrand,
     required this.canvas,
     required this.surface,
-    required this.navigation,
     required this.inkPanel,
     required this.heroStart,
     required this.heroEnd,
@@ -113,12 +112,24 @@ class PorhiPalette {
   static PorhiPalette of(PorhiColorTheme theme, Brightness brightness) =>
       _cache.putIfAbsent((theme, brightness), () => _build(theme, brightness));
 
+  static Color _tone(PorhiColorTheme theme, Color base) {
+    final hsl = HSLColor.fromColor(base);
+    return switch (theme) {
+      PorhiColorTheme.evergreen => base,
+      PorhiColorTheme.ocean => hsl.withHue(192).toColor(),
+      PorhiColorTheme.blue => hsl.withHue(214).toColor(),
+      PorhiColorTheme.purple => hsl.withHue(262).toColor(),
+      PorhiColorTheme.berry => hsl.withHue(328).toColor(),
+      PorhiColorTheme.orange => hsl.withHue(26).toColor(),
+      PorhiColorTheme.graphite => hsl.withSaturation(0).toColor(),
+    };
+  }
+
   static PorhiPalette _build(PorhiColorTheme theme, Brightness brightness) {
     final (
       Color canvas,
       Color heroStart,
       Color heroEnd,
-      Color navigation,
       Color accent,
       Color onAccent,
     ) = switch (theme) {
@@ -126,15 +137,20 @@ class PorhiPalette {
         Color(0xFFF4F2E8),
         Color(0xFF1F725D),
         Color(0xFF103F35),
-        Color(0xFF2E7162),
         Color(0xFFD8EF83),
         Color(0xFF0B392F),
+      ),
+      PorhiColorTheme.ocean => const (
+        Color(0xFFEFF6F7),
+        Color(0xFF0E6F80),
+        Color(0xFF0B3A47),
+        Color(0xFFFFD98A),
+        Color(0xFF08303A),
       ),
       PorhiColorTheme.blue => const (
         Color(0xFFF0F4F9),
         Color(0xFF2563A8),
         Color(0xFF14365F),
-        Color(0xFF2B5F96),
         Color(0xFFFFDD7A),
         Color(0xFF10294A),
       ),
@@ -142,19 +158,34 @@ class PorhiPalette {
         Color(0xFFF5F2F9),
         Color(0xFF6644AC),
         Color(0xFF35225F),
-        Color(0xFF5F4796),
         Color(0xFFFFD27F),
         Color(0xFF2A1A4D),
+      ),
+      PorhiColorTheme.berry => const (
+        Color(0xFFFAF2F6),
+        Color(0xFFA63A72),
+        Color(0xFF5A1C3E),
+        Color(0xFFFFD9A0),
+        Color(0xFF47142F),
       ),
       PorhiColorTheme.orange => const (
         Color(0xFFF9F3EA),
         Color(0xFFA54A17),
         Color(0xFF5C290D),
-        Color(0xFF8F4A22),
         Color(0xFFFFE08A),
         Color(0xFF4A200A),
       ),
+      PorhiColorTheme.graphite => const (
+        Color(0xFFF4F4F3),
+        Color(0xFF3D444B),
+        Color(0xFF1D2125),
+        Color(0xFFF2D479),
+        Color(0xFF24282C),
+      ),
     };
+
+    // Neutrals lean towards the brand hue so borders and grey text belong to it.
+    Color tone(int argb) => _tone(theme, Color(argb));
 
     if (brightness == Brightness.light) {
       final brand = switch (theme) {
@@ -166,6 +197,15 @@ class PorhiPalette {
           border: Color(0xFFB3D8CB),
           deep: Color(0xFF10483B),
           deepest: Color(0xFF0B392F),
+        ),
+        PorhiColorTheme.ocean => const _Brand(
+          main: Color(0xFF0B7285),
+          text: Color(0xFF085A69),
+          tint: Color(0xFFE2F2F5),
+          tintStrong: Color(0xFFCDE7EC),
+          border: Color(0xFFA6D3DB),
+          deep: Color(0xFF0B4552),
+          deepest: Color(0xFF08303A),
         ),
         PorhiColorTheme.blue => const _Brand(
           main: Color(0xFF1D62B5),
@@ -185,6 +225,15 @@ class PorhiPalette {
           deep: Color(0xFF402A73),
           deepest: Color(0xFF2A1A4D),
         ),
+        PorhiColorTheme.berry => const _Brand(
+          main: Color(0xFFAD2F73),
+          text: Color(0xFF8A235A),
+          tint: Color(0xFFFBEAF2),
+          tintStrong: Color(0xFFF6D6E5),
+          border: Color(0xFFEAB6CF),
+          deep: Color(0xFF6B1B46),
+          deepest: Color(0xFF47142F),
+        ),
         PorhiColorTheme.orange => const _Brand(
           main: Color(0xFFB04A12),
           text: Color(0xFF8A390C),
@@ -193,6 +242,15 @@ class PorhiPalette {
           border: Color(0xFFEEC3A3),
           deep: Color(0xFF6B2E0D),
           deepest: Color(0xFF4A200A),
+        ),
+        PorhiColorTheme.graphite => const _Brand(
+          main: Color(0xFF3B434B),
+          text: Color(0xFF2C3238),
+          tint: Color(0xFFECEEF0),
+          tintStrong: Color(0xFFDDE1E4),
+          border: Color(0xFFC3C9CE),
+          deep: Color(0xFF262B30),
+          deepest: Color(0xFF1A1E22),
         ),
       };
       return PorhiPalette._(
@@ -208,22 +266,21 @@ class PorhiPalette {
         onBrand: Colors.white,
         canvas: canvas,
         surface: Colors.white,
-        navigation: navigation,
-        inkPanel: const Color(0xFF18241F),
+        inkPanel: tone(0xFF18241F),
         heroStart: heroStart,
         heroEnd: heroEnd,
         accent: accent,
         onAccent: onAccent,
-        n50: const Color(0xFFF7F8F5),
-        n100: const Color(0xFFEEF0EC),
-        n200: const Color(0xFFE0E4DE),
-        n300: const Color(0xFFC2C9C2),
-        n400: const Color(0xFF6D786F),
-        n500: const Color(0xFF647067),
-        n600: const Color(0xFF566259),
-        n700: const Color(0xFF405047),
-        n800: const Color(0xFF293832),
-        n900: const Color(0xFF18241F),
+        n50: tone(0xFFF7F8F5),
+        n100: tone(0xFFEEF0EC),
+        n200: tone(0xFFE0E4DE),
+        n300: tone(0xFFC2C9C2),
+        n400: tone(0xFF6D786F),
+        n500: tone(0xFF647067),
+        n600: tone(0xFF566259),
+        n700: tone(0xFF405047),
+        n800: tone(0xFF293832),
+        n900: tone(0xFF18241F),
         success: const Color(0xFF047857),
         successTint: const Color(0xFFECFDF5),
         successTintStrong: const Color(0xFFD1FAE5),
@@ -258,6 +315,15 @@ class PorhiPalette {
         deep: Color(0xFFA9E6D3),
         deepest: Color(0xFFC6F0E3),
       ),
+      PorhiColorTheme.ocean => const _Brand(
+        main: Color(0xFF5CC3D6),
+        text: Color(0xFF93D9E6),
+        tint: Color(0xFF15323A),
+        tintStrong: Color(0xFF1C424C),
+        border: Color(0xFF2B5F6C),
+        deep: Color(0xFFB0E5EF),
+        deepest: Color(0xFFCFF0F6),
+      ),
       PorhiColorTheme.blue => const _Brand(
         main: Color(0xFF7FB2F2),
         text: Color(0xFFA8CBF7),
@@ -276,6 +342,15 @@ class PorhiPalette {
         deep: Color(0xFFDBCDF9),
         deepest: Color(0xFFE8DFFB),
       ),
+      PorhiColorTheme.berry => const _Brand(
+        main: Color(0xFFF08FBC),
+        text: Color(0xFFF6B4D2),
+        tint: Color(0xFF3A1D2C),
+        tintStrong: Color(0xFF4B263A),
+        border: Color(0xFF6C3853),
+        deep: Color(0xFFF9CADF),
+        deepest: Color(0xFFFCDFEC),
+      ),
       PorhiColorTheme.orange => const _Brand(
         main: Color(0xFFF0A36B),
         text: Color(0xFFF6BF98),
@@ -284,6 +359,15 @@ class PorhiPalette {
         border: Color(0xFF6C452A),
         deep: Color(0xFFF9D1B5),
         deepest: Color(0xFFFCE3D1),
+      ),
+      PorhiColorTheme.graphite => const _Brand(
+        main: Color(0xFFC3CBD3),
+        text: Color(0xFFDCE1E6),
+        tint: Color(0xFF2A2F34),
+        tintStrong: Color(0xFF363C42),
+        border: Color(0xFF4C545C),
+        deep: Color(0xFFE6EAEE),
+        deepest: Color(0xFFF2F4F6),
       ),
     };
     return PorhiPalette._(
@@ -297,24 +381,23 @@ class PorhiPalette {
       brandDeep: brand.deep,
       brandDeepest: brand.deepest,
       onBrand: const Color(0xFF101614),
-      canvas: const Color(0xFF111614),
-      surface: const Color(0xFF1B2220),
-      navigation: const Color(0xFF26302C),
-      inkPanel: const Color(0xFF2D3834),
+      canvas: tone(0xFF111614),
+      surface: tone(0xFF1B2220),
+      inkPanel: tone(0xFF2D3834),
       heroStart: heroStart,
       heroEnd: heroEnd,
       accent: accent,
       onAccent: onAccent,
-      n50: const Color(0xFF222B28),
-      n100: const Color(0xFF2A3431),
-      n200: const Color(0xFF37433F),
-      n300: const Color(0xFF4C5A55),
-      n400: const Color(0xFF95A39D),
-      n500: const Color(0xFF9FADA7),
-      n600: const Color(0xFFB1BDB8),
-      n700: const Color(0xFFC9D3CE),
-      n800: const Color(0xFFDCE4E0),
-      n900: const Color(0xFFF0F4F2),
+      n50: tone(0xFF222B28),
+      n100: tone(0xFF2A3431),
+      n200: tone(0xFF37433F),
+      n300: tone(0xFF4C5A55),
+      n400: tone(0xFF95A39D),
+      n500: tone(0xFF9FADA7),
+      n600: tone(0xFFB1BDB8),
+      n700: tone(0xFFC9D3CE),
+      n800: tone(0xFFDCE4E0),
+      n900: tone(0xFFF0F4F2),
       success: const Color(0xFF5FD3A0),
       successTint: const Color(0xFF14322A),
       successTintStrong: const Color(0xFF1B4236),

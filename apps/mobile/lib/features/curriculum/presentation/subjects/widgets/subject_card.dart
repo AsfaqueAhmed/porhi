@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
+import 'package:porhi/core/widgets/subject_icon.dart';
 import 'package:porhi/features/curriculum/domain/entities/curriculum_entities.dart';
 
 class SubjectCard extends StatelessWidget {
   final SubjectEntity subject;
   final AppLanguage language;
   final bool isActive;
+
+  /// Upright card for the grid, instead of a wide list row.
+  final bool isGrid;
   final int downloadedChapterCount;
   final VoidCallback? onTap;
 
@@ -15,180 +19,108 @@ class SubjectCard extends StatelessWidget {
     required this.subject,
     required this.language,
     required this.isActive,
+    this.isGrid = false,
     this.downloadedChapterCount = 0,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final trackLabel = language == AppLanguage.en
-        ? subject.program.labelEn
-        : subject.program.labelBn;
     final chapterText = AppStrings.formatNumber(subject.chapterCount, language);
     final topicText = AppStrings.formatNumber(subject.topicCount, language);
-
-    return Container(
-      key: Key('subject_card_${subject.id}'),
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: PorhiTheme.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isActive ? PorhiTheme.indigo600 : PorhiTheme.slate200,
-          width: isActive ? 1.8 : 1,
+    final badges = <Widget>[
+      if (isActive)
+        _BadgeChip(
+          label: AppStrings.tr('সক্রিয় বিষয়', 'Active', language),
+          bgColor: PorhiTheme.indigo50,
+          textColor: PorhiTheme.indigo700,
         ),
-        boxShadow: isActive ? PorhiTheme.brandShadow : PorhiTheme.subtleShadow,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: subject.isReady ? onTap : null,
-          borderRadius: BorderRadius.circular(20),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        gradient: subject.isReady
-                            ? (isActive
-                                  ? PorhiTheme.brandGradient
-                                  : LinearGradient(
-                                      colors: <Color>[
-                                        PorhiTheme.indigo50,
-                                        PorhiTheme.indigo100,
-                                      ],
-                                    ))
-                            : LinearGradient(
-                                colors: <Color>[
-                                  PorhiTheme.slate100,
-                                  PorhiTheme.slate200,
-                                ],
-                              ),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(
-                        Icons.menu_book_rounded,
-                        color: subject.isReady
-                            ? (isActive ? Colors.white : PorhiTheme.indigo600)
-                            : PorhiTheme.slate400,
-                        size: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Wrap(
-                            spacing: 6,
-                            runSpacing: 4,
-                            children: <Widget>[
-                              _BadgeChip(
-                                label: trackLabel,
-                                bgColor: PorhiTheme.indigo50,
-                                textColor: PorhiTheme.indigo700,
-                              ),
-                              if (isActive)
-                                _BadgeChip(
-                                  label: AppStrings.tr(
-                                    'সক্রিয় বিষয়',
-                                    'Active',
-                                    language,
-                                  ),
-                                  bgColor: PorhiTheme.indigo50,
-                                  textColor: PorhiTheme.indigo600,
-                                ),
-                              if (!subject.isReady)
-                                _BadgeChip(
-                                  label: AppStrings.tr(
-                                    'শীঘ্রই আসছে',
-                                    'Coming Soon',
-                                    language,
-                                  ),
-                                  bgColor: PorhiTheme.slate100,
-                                  textColor: PorhiTheme.slate600,
-                                ),
-                              if (downloadedChapterCount > 0)
-                                _BadgeChip(
-                                  label: AppStrings.tr(
-                                    '${AppStrings.formatNumber(downloadedChapterCount, language)}টি অফলাইন',
-                                    '$downloadedChapterCount offline',
-                                    language,
-                                  ),
-                                  bgColor: PorhiTheme.emerald50,
-                                  textColor: PorhiTheme.emerald600,
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            subject.nameBangla,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.2,
-                              color: subject.isReady
-                                  ? PorhiTheme.slate900
-                                  : PorhiTheme.slate600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (subject.isReady)
-                      Container(
-                        padding: const EdgeInsets.all(4),
-                        decoration: BoxDecoration(
-                          color: PorhiTheme.slate50,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.chevron_right_rounded,
-                          color: PorhiTheme.slate400,
-                          size: 20,
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Flexible(
-                      child: Text(
-                        language == AppLanguage.bn
-                            ? '$chapterTextটি অধ্যায় • $topicTextটি টপিক'
-                            : '$chapterText chapters • $topicText topics',
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w600,
-                          color: PorhiTheme.slate500,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      AppStrings.formatNumber(subject.syllabusYear, language),
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: PorhiTheme.slate400,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+      if (!subject.isReady)
+        _BadgeChip(
+          label: AppStrings.tr('শীঘ্রই আসছে', 'Coming Soon', language),
+          bgColor: PorhiTheme.slate100,
+          textColor: PorhiTheme.slate600,
+        ),
+      if (downloadedChapterCount > 0)
+        _BadgeChip(
+          label: AppStrings.tr(
+            '${AppStrings.formatNumber(downloadedChapterCount, language)}টি অফলাইন',
+            '$downloadedChapterCount offline',
+            language,
           ),
+          bgColor: PorhiTheme.emerald50,
+          textColor: PorhiTheme.emerald600,
+        ),
+    ];
+
+    final icon = SubjectIcon(subjectId: subject.id, enabled: subject.isReady);
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          subject.nameBangla,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 17,
+            height: 1.3,
+            fontWeight: FontWeight.w700,
+            color: subject.isReady ? PorhiTheme.slate900 : PorhiTheme.slate600,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          language == AppLanguage.bn
+              ? '$chapterTextটি অধ্যায় • $topicTextটি টপিক'
+              : '$chapterText chapters • $topicText topics',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
+            color: PorhiTheme.slate600,
+          ),
+        ),
+        if (badges.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 8),
+          Wrap(spacing: 6, runSpacing: 4, children: badges),
+        ],
+      ],
+    );
+
+    return Material(
+      key: Key('subject_card_${subject.id}'),
+      color: PorhiTheme.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: isActive ? PorhiTheme.indigo600 : PorhiTheme.slate200,
+          width: isActive ? 1.6 : 1,
+        ),
+      ),
+      child: InkWell(
+        onTap: subject.isReady ? onTap : null,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: isGrid
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[icon, const SizedBox(height: 14), details],
+                )
+              : Row(
+                  children: <Widget>[
+                    icon,
+                    const SizedBox(width: 14),
+                    Expanded(child: details),
+                    if (subject.isReady) ...<Widget>[
+                      const SizedBox(width: 8),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: PorhiTheme.slate500,
+                        size: 22,
+                      ),
+                    ],
+                  ],
+                ),
         ),
       ),
     );

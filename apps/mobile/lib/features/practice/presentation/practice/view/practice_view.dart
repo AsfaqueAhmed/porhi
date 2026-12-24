@@ -99,9 +99,9 @@ class PracticeView extends GetView<PracticeController> {
                 else if (currentQ == null)
                   _EmptyQuestionsCard(
                     lang: lang,
-                    isMistakesMode:
-                        controller.practiceMode.value == 'MISTAKES',
-                    hasFilters: controller.difficultyFilter.value != 'ALL' ||
+                    isMistakesMode: controller.practiceMode.value == 'MISTAKES',
+                    hasFilters:
+                        controller.difficultyFilter.value != 'ALL' ||
                         controller.practiceMode.value == 'MISTAKES',
                     onShowAll: controller.clearFiltersAndReload,
                   )
@@ -112,7 +112,9 @@ class PracticeView extends GetView<PracticeController> {
                     lang: lang,
                   ),
                   if (!currentQ.isCreative &&
-                      controller.submitResults.containsKey(currentQ.id)) ...<Widget>[
+                      controller.submitResults.containsKey(
+                        currentQ.id,
+                      )) ...<Widget>[
                     const SizedBox(height: 14),
                     _buildExplanationSection(currentQ, lang),
                   ],
@@ -120,10 +122,29 @@ class PracticeView extends GetView<PracticeController> {
                     const SizedBox(height: 16),
                     _PracticeSummaryCard(controller: controller, lang: lang),
                   ],
-                  const SizedBox(height: 16),
-                  _NavigationRow(controller: controller, lang: lang),
                 ],
               ],
+            ),
+          ),
+        );
+      }),
+      // Always in reach, however long the question or its explanation is.
+      bottomNavigationBar: Obx(() {
+        if (controller.currentQuestion == null) return const SizedBox.shrink();
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: PorhiTheme.surface,
+            border: Border(top: BorderSide(color: PorhiTheme.slate200)),
+          ),
+          child: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(18, 10, 18, 10),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: _NavigationRow(
+                controller: controller,
+                lang: controller.language.value,
+              ),
             ),
           ),
         );
@@ -264,11 +285,7 @@ class _PracticeHeaderFilterCard extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: <Widget>[
-                    for (final item in <({
-                      String key,
-                      String bn,
-                      String en,
-                    })>[
+                    for (final item in <({String key, String bn, String en})>[
                       (key: 'ALL', bn: 'সব', en: 'All'),
                       (key: 'EASY', bn: 'সহজ', en: 'Easy'),
                       (key: 'MEDIUM', bn: 'মধ্যম', en: 'Medium'),
@@ -383,12 +400,12 @@ class _FilterChipButton extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(999),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(999),
           border: Border.all(color: borderColor),
         ),
         child: Text(
@@ -409,11 +426,7 @@ class _StatPill extends StatelessWidget {
   final Color bg;
   final Color fg;
 
-  const _StatPill({
-    required this.label,
-    required this.bg,
-    required this.fg,
-  });
+  const _StatPill({required this.label, required this.bg, required this.fg});
 
   @override
   Widget build(BuildContext context) {
@@ -425,11 +438,7 @@ class _StatPill extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: fg,
-        ),
+        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fg),
       ),
     );
   }
@@ -484,8 +493,9 @@ class _QuestionCardState extends State<_QuestionCard> {
     final lang = widget.lang;
 
     return Obx(() {
-      final isBookmarked =
-          controller.bookmarkedQuestionIds.contains(question.id);
+      final isBookmarked = controller.bookmarkedQuestionIds.contains(
+        question.id,
+      );
       final isTogglingBookmark =
           controller.togglingBookmarkQuestionId.value == question.id;
       final selectedOptionId = controller.selectedOptions[question.id];
@@ -565,8 +575,11 @@ class _QuestionCardState extends State<_QuestionCard> {
                       ),
                       IconButton(
                         key: const Key('practice_report_btn'),
-                        tooltip:
-                            AppStrings.tr('ভুল রিপোর্ট', 'Report Error', lang),
+                        tooltip: AppStrings.tr(
+                          'ভুল রিপোর্ট',
+                          'Report Error',
+                          lang,
+                        ),
                         onPressed: _openReportSheet,
                         icon: Icon(
                           Icons.flag_outlined,
@@ -612,9 +625,7 @@ class _QuestionCardState extends State<_QuestionCard> {
               ] else ...<Widget>[
                 const SizedBox(height: 8),
                 CqRubricCard(
-                  key: ValueKey<String>(
-                    'cq_rubric_${question.id}_$resetCount',
-                  ),
+                  key: ValueKey<String>('cq_rubric_${question.id}_$resetCount'),
                   question: question,
                   submittedResult: cqResult,
                   isSubmitting: isSubmittingCq,
@@ -671,11 +682,7 @@ class _DifficultyBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: fg,
-        ),
+        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: fg),
       ),
     );
   }
@@ -706,7 +713,7 @@ class _McqOptionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isOptionCorrect =
         (correctOptionId != null && option.id == correctOptionId) ||
-            option.isCorrect == true;
+        option.isCorrect == true;
 
     var borderColor = PorhiTheme.slate200;
     var bgColor = PorhiTheme.surface;
@@ -768,10 +775,7 @@ class _McqOptionTile extends StatelessWidget {
               child: RichContentView(
                 content: option.text,
                 envConfig: envConfig,
-                baseStyle: TextStyle(
-                  fontSize: 14,
-                  color: PorhiTheme.slate900,
-                ),
+                baseStyle: TextStyle(fontSize: 14, color: PorhiTheme.slate900),
               ),
             ),
             if (trailingIcon != null) ...<Widget>[
@@ -789,10 +793,7 @@ class _PracticeSummaryCard extends StatelessWidget {
   final PracticeController controller;
   final AppLanguage lang;
 
-  const _PracticeSummaryCard({
-    required this.controller,
-    required this.lang,
-  });
+  const _PracticeSummaryCard({required this.controller, required this.lang});
 
   @override
   Widget build(BuildContext context) {
@@ -934,6 +935,7 @@ class _NavigationRow extends StatelessWidget {
                 backgroundColor: PorhiTheme.indigo600,
                 foregroundColor: PorhiTheme.onBrand,
               ),
+              iconAlignment: IconAlignment.end,
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
               label: Text(
                 AppStrings.tr('পরবর্তী প্রশ্ন', 'Next', lang),
@@ -1032,11 +1034,7 @@ class _ErrorStateCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(
-              Icons.quiz_outlined,
-              size: 44,
-              color: PorhiTheme.slate400,
-            ),
+            Icon(Icons.quiz_outlined, size: 44, color: PorhiTheme.slate400),
             const SizedBox(height: 12),
             Text(
               message,

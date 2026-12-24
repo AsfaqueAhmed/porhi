@@ -3,6 +3,12 @@ import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
 import 'package:porhi/features/curriculum/domain/entities/curriculum_entities.dart';
 
+/// Drops a leading "first chapter:" from the title; the number badge says it.
+String _titleWithoutOrdinal(String title) {
+  final short = title.replaceFirst(RegExp(r'^\S+\s+অধ্যা[^:\s]*\s*:\s*'), '');
+  return short.isEmpty ? title : short;
+}
+
 class ChapterAccordionCard extends StatelessWidget {
   final ChapterEntity chapter;
   final AppLanguage language;
@@ -64,7 +70,7 @@ class ChapterAccordionCard extends StatelessWidget {
             onTap: onToggleExpand,
             child: Container(
               color: PorhiTheme.surface,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -76,15 +82,15 @@ class ChapterAccordionCard extends StatelessWidget {
                         height: 36,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          gradient: PorhiTheme.brandGradient,
-                          borderRadius: BorderRadius.circular(11),
+                          color: PorhiTheme.indigo50,
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           orderText,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: PorhiTheme.indigo700,
                             fontWeight: FontWeight.w800,
-                            fontSize: 13,
+                            fontSize: 15,
                           ),
                         ),
                       ),
@@ -93,51 +99,8 @@ class ChapterAccordionCard extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Wrap(
-                              spacing: 6,
-                              runSpacing: 4,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: <Widget>[
-                                Text(
-                                  '${AppStrings.tr('অধ্যায়', 'Chapter', language)} $orderText',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: PorhiTheme.indigo700,
-                                  ),
-                                ),
-                                _SmallPill(
-                                  label: language == AppLanguage.bn
-                                      ? '${AppStrings.formatNumber(topicCount, language)} টপিক'
-                                      : '$topicCount topics',
-                                  bgColor: PorhiTheme.slate200,
-                                  textColor: PorhiTheme.slate700,
-                                ),
-                                _SmallPill(
-                                  label: language == AppLanguage.bn
-                                      ? '${AppStrings.formatNumber(completedCount, language)}/${AppStrings.formatNumber(topicCount, language)} সম্পন্ন'
-                                      : '$completedCount/$topicCount done',
-                                  bgColor: PorhiTheme.emerald50,
-                                  textColor: PorhiTheme.emerald600,
-                                ),
-                                if (isDownloaded)
-                                  _SmallPill(
-                                    key: Key(
-                                      'offline_saved_badge_${chapter.id}',
-                                    ),
-                                    label: AppStrings.tr(
-                                      'অফলাইন সংরক্ষিত',
-                                      'Saved Offline',
-                                      language,
-                                    ),
-                                    bgColor: PorhiTheme.emerald100,
-                                    textColor: PorhiTheme.emerald800,
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
                             Text(
-                              chapter.titleBangla,
+                              _titleWithoutOrdinal(chapter.titleBangla),
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -146,6 +109,52 @@ class ChapterAccordionCard extends StatelessWidget {
                                 color: PorhiTheme.slate900,
                               ),
                             ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: <Widget>[
+                                Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    language == AppLanguage.bn
+                                        ? '${AppStrings.formatNumber(completedCount, language)}/${AppStrings.formatNumber(topicCount, language)} টপিক'
+                                        : '$completedCount/$topicCount topics',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color:
+                                          topicCount > 0 &&
+                                              completedCount == topicCount
+                                          ? PorhiTheme.emerald600
+                                          : PorhiTheme.slate600,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  flex: 3,
+                                  child: LinearProgressIndicator(
+                                    value: progressRatio,
+                                    minHeight: 4,
+                                    borderRadius: BorderRadius.circular(99),
+                                    backgroundColor: PorhiTheme.slate100,
+                                    color: PorhiTheme.selectedBorder,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            if (isDownloaded) ...<Widget>[
+                              const SizedBox(height: 6),
+                              _SmallPill(
+                                key: Key('offline_saved_badge_${chapter.id}'),
+                                label: AppStrings.tr(
+                                  'অফলাইন সংরক্ষিত',
+                                  'Saved Offline',
+                                  language,
+                                ),
+                                bgColor: PorhiTheme.emerald100,
+                                textColor: PorhiTheme.emerald800,
+                              ),
+                            ],
                           ],
                         ),
                       ),
@@ -156,18 +165,6 @@ class ChapterAccordionCard extends StatelessWidget {
                         color: PorhiTheme.slate600,
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 10),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(999),
-                    child: LinearProgressIndicator(
-                      value: progressRatio,
-                      minHeight: 5,
-                      backgroundColor: PorhiTheme.slate200,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        PorhiTheme.selectedBorder,
-                      ),
-                    ),
                   ),
                   if (!isCollapsed) ...<Widget>[
                     const SizedBox(height: 12),

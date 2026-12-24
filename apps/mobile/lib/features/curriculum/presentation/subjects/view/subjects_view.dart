@@ -53,6 +53,30 @@ class SubjectsView extends GetView<SubjectsController> {
             ],
           );
         }),
+        actions: <Widget>[
+          Obx(() {
+            final isGrid = controller.isGrid.value;
+            return IconButton(
+              key: const Key('subjects_layout_toggle'),
+              tooltip: isGrid
+                  ? AppStrings.tr(
+                      'তালিকা আকারে দেখাও',
+                      'Show as list',
+                      controller.language.value,
+                    )
+                  : AppStrings.tr(
+                      'কার্ড আকারে দেখাও',
+                      'Show as cards',
+                      controller.language.value,
+                    ),
+              icon: Icon(
+                isGrid ? Icons.view_agenda_outlined : Icons.grid_view_rounded,
+              ),
+              onPressed: () => controller.setGrid(!isGrid),
+            );
+          }),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Obx(() {
         final lang = controller.language.value;
@@ -62,6 +86,7 @@ class SubjectsView extends GetView<SubjectsController> {
         final error = controller.errorMessage.value;
         final activeId = controller.activeSubjectId.value;
         final downloaded = controller.downloadedChapters;
+        final isGrid = controller.isGrid.value;
 
         if (isLoading && allCount == 0 && downloaded.isEmpty) {
           return const Center(child: CircularProgressIndicator());
@@ -100,51 +125,8 @@ class SubjectsView extends GetView<SubjectsController> {
         return RefreshIndicator(
           onRefresh: controller.loadSubjects,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  Icon(
-                    Icons.auto_stories_rounded,
-                    size: 18,
-                    color: PorhiTheme.selectedForeground,
-                  ),
-                  const SizedBox(width: 7),
-                  Text(
-                    AppStrings.tr(
-                      'আজ কী শিখবে?',
-                      'What will you learn today?',
-                      lang,
-                    ),
-                    style: TextStyle(
-                      color: PorhiTheme.slate800,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                AppStrings.tr('একটি বিষয় বেছে নাও', 'Choose a subject', lang),
-                style: TextStyle(
-                  color: PorhiTheme.slate900,
-                  fontSize: 25,
-                  height: 1.15,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.6,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                AppStrings.tr(
-                  'তোমার কারিকুলামের বিষয়, অধ্যায় আর অনুশীলন এখানেই সাজানো।',
-                  'Your track’s subjects, chapters, and practice live here.',
-                  lang,
-                ),
-                style: TextStyle(fontSize: 13.5, color: PorhiTheme.slate600),
-              ),
-              const SizedBox(height: 12),
               TextField(
                 key: const Key('subjects_search_input'),
                 controller: controller.searchController,
@@ -209,10 +191,25 @@ class SubjectsView extends GetView<SubjectsController> {
                     ),
                   ),
                 )
+              else if (isGrid)
+                _SubjectGrid(
+                  children: <Widget>[
+                    for (final subject in subjects)
+                      SubjectCard(
+                        subject: subject,
+                        language: lang,
+                        isActive: subject.id == activeId,
+                        isGrid: true,
+                        downloadedChapterCount: controller
+                            .downloadedCountForSubject(subject.id),
+                        onTap: () => _handleSelectSubject(context, subject),
+                      ),
+                  ],
+                )
               else
                 ...subjects.map(
                   (subject) => Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: 10),
                     child: SubjectCard(
                       subject: subject,
                       language: lang,
@@ -254,6 +251,51 @@ class SubjectsView extends GetView<SubjectsController> {
     if (Get.isRegistered<SubjectsController>()) {
       await Get.find<SubjectsController>().refreshDownloadedChapters();
     }
+  }
+}
+
+/// Rows of equally tall cards. Fewer columns when the text is large, so names
+/// are never squeezed.
+class _SubjectGrid extends StatelessWidget {
+  static const double _gap = 12;
+
+  final List<Widget> children;
+
+  const _SubjectGrid({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = (constraints.maxWidth / (136 * textScale))
+            .floor()
+            .clamp(1, constraints.maxWidth >= 560 ? 4 : 2);
+        return Column(
+          children: <Widget>[
+            for (var i = 0; i < children.length; i += columns)
+              Padding(
+                padding: const EdgeInsets.only(bottom: _gap),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      for (var c = 0; c < columns; c++) ...<Widget>[
+                        if (c > 0) const SizedBox(width: _gap),
+                        Expanded(
+                          child: i + c < children.length
+                              ? children[i + c]
+                              : const SizedBox.shrink(),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
 }
 

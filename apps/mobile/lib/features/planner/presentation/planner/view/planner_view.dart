@@ -4,7 +4,6 @@ import 'package:porhi/core/i18n/app_strings.dart';
 import 'package:porhi/core/i18n/bangla_digits.dart';
 import 'package:porhi/core/theme/porhi_theme.dart';
 import 'package:porhi/core/utils/date_time_parser.dart';
-import 'package:porhi/core/widgets/feature_intro_card.dart';
 import 'package:porhi/features/planner/domain/entities/planner_entities.dart';
 import 'package:porhi/features/planner/presentation/planner/controller/planner_controller.dart';
 
@@ -101,7 +100,7 @@ class PlannerView extends GetView<PlannerController> {
         return RefreshIndicator(
           onRefresh: controller.loadTasks,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
             children: <Widget>[
               if (error != null) ...<Widget>[
                 _StatusBanner(message: error, isError: true),
@@ -111,25 +110,6 @@ class PlannerView extends GetView<PlannerController> {
                 _StatusBanner(message: status, isError: isStatusErr),
                 const SizedBox(height: 12),
               ],
-              FeatureIntroCard(
-                icon: Icons.calendar_month_rounded,
-                eyebrow: AppStrings.tr(
-                  'ছোট লক্ষ্য, নিয়মিত অগ্রগতি',
-                  'YOUR STUDY RHYTHM',
-                  lang,
-                ),
-                title: AppStrings.tr(
-                  'আজকের পড়া গুছিয়ে নাও',
-                  'Make today feel manageable',
-                  lang,
-                ),
-                description: AppStrings.tr(
-                  'একটি কাজ বেছে নাও, শেষ হলে টিক দাও—পরের ধাপটি পরিষ্কার থাকবে।',
-                  'Choose one task, check it off, and keep your next step clear.',
-                  lang,
-                ),
-              ),
-              const SizedBox(height: 14),
               _PlannerSummaryCard(controller: controller, lang: lang),
               const SizedBox(height: 14),
               _CreateTaskCard(
@@ -233,139 +213,151 @@ class _PlannerSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: PorhiTheme.brandGradient,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Obx(() {
-        final due = controller.todayDueCount.value;
-        final pending = controller.pendingCount;
-        final completed = controller.completedCount;
-        final remindersOn = controller.remindersEnabled.value;
-        final generating = controller.isAutoGenerating.value;
+    return Obx(() {
+      final due = controller.todayDueCount.value;
+      final pending = controller.pendingCount;
+      final completed = controller.completedCount;
+      final remindersOn = controller.remindersEnabled.value;
+      final generating = controller.isAutoGenerating.value;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: <Widget>[
-                _BannerChip(
-                  label: AppStrings.tr(
-                    'আজ বাকি: ${AppStrings.formatNumber(due, lang)}',
-                    'Due today: $due',
-                    lang,
-                  ),
-                ),
-                _BannerChip(
-                  label: AppStrings.tr(
-                    'অপেক্ষমাণ: ${AppStrings.formatNumber(pending, lang)}',
-                    'Pending: $pending',
-                    lang,
-                  ),
-                ),
-                _BannerChip(
-                  label: AppStrings.tr(
-                    'সম্পন্ন: ${AppStrings.formatNumber(completed, lang)}',
-                    'Done: $completed',
-                    lang,
-                  ),
-                ),
-              ],
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              gradient: PorhiTheme.heroGradient,
+              borderRadius: BorderRadius.circular(24),
             ),
-            const SizedBox(height: 12),
-            Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                const Icon(
-                  Icons.notifications_active_outlined,
-                  color: Colors.white,
-                  size: 20,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    _PlannerStat(
+                      value: AppStrings.formatNumber(due, lang),
+                      label: AppStrings.tr('আজ বাকি', 'Due today', lang),
+                      highlighted: due > 0,
+                    ),
+                    _PlannerStat(
+                      value: AppStrings.formatNumber(pending, lang),
+                      label: AppStrings.tr('অপেক্ষমাণ', 'Pending', lang),
+                    ),
+                    _PlannerStat(
+                      value: AppStrings.formatNumber(completed, lang),
+                      label: AppStrings.tr('সম্পন্ন', 'Done', lang),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
+                const SizedBox(height: 18),
+                ElevatedButton.icon(
+                  key: const Key('planner_auto_generate_btn'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: PorhiTheme.citrus,
+                    foregroundColor: PorhiTheme.onCitrus,
+                    disabledBackgroundColor: PorhiTheme.citrus,
+                    disabledForegroundColor: PorhiTheme.onCitrus,
+                  ),
+                  onPressed: generating ? null : controller.autoGeneratePlan,
+                  icon: generating
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: PorhiTheme.onCitrus,
+                          ),
+                        )
+                      : const Icon(Icons.auto_awesome_rounded, size: 18),
+                  label: Text(
                     AppStrings.tr(
-                      'ডিভাইস রিমাইন্ডার',
-                      'Device Reminders',
+                      'স্মার্ট ৭ দিনের রুটিন তৈরি করো',
+                      'Smart Auto-Generate (7 Days)',
                       lang,
                     ),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13,
-                    ),
                   ),
-                ),
-                Switch(
-                  key: const Key('planner_reminder_switch'),
-                  value: remindersOn,
-                  activeThumbColor: Colors.white,
-                  activeTrackColor: PorhiTheme.indigo600,
-                  onChanged: controller.toggleRemindersEnabled,
                 ),
               ],
             ),
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                key: const Key('planner_auto_generate_btn'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: PorhiTheme.surface,
-                  foregroundColor: PorhiTheme.indigo700,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 10, 6),
+              child: Row(
+                children: <Widget>[
+                  Icon(
+                    Icons.notifications_active_outlined,
+                    color: PorhiTheme.indigo600,
+                    size: 22,
                   ),
-                ),
-                onPressed: generating ? null : controller.autoGeneratePlan,
-                icon: generating
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.auto_awesome_rounded, size: 18),
-                label: Text(
-                  AppStrings.tr(
-                    'স্মার্ট ৭ দিনের রুটিন তৈরি করো',
-                    'Smart Auto-Generate (7 Days)',
-                    lang,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      AppStrings.tr(
+                        'ডিভাইস রিমাইন্ডার',
+                        'Device Reminders',
+                        lang,
+                      ),
+                      style: TextStyle(
+                        color: PorhiTheme.slate900,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
                   ),
-                ),
+                  Switch(
+                    key: const Key('planner_reminder_switch'),
+                    value: remindersOn,
+                    onChanged: controller.toggleRemindersEnabled,
+                  ),
+                ],
               ),
             ),
-          ],
-        );
-      }),
-    );
+          ),
+        ],
+      );
+    });
   }
 }
 
-class _BannerChip extends StatelessWidget {
+class _PlannerStat extends StatelessWidget {
+  final String value;
   final String label;
+  final bool highlighted;
 
-  const _BannerChip({required this.label});
+  const _PlannerStat({
+    required this.value,
+    required this.label,
+    this.highlighted = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-        ),
+    return Expanded(
+      child: Column(
+        children: <Widget>[
+          Text(
+            value,
+            style: TextStyle(
+              color: highlighted ? PorhiTheme.citrus : Colors.white,
+              fontSize: 28,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: PorhiTheme.onHeroMuted,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }

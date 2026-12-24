@@ -88,8 +88,8 @@ class MainShellView extends GetView<MainShellController> {
                 key: 'nav.home',
               ),
               (
-                icon: Icons.menu_book_outlined,
-                activeIcon: Icons.menu_book_rounded,
+                icon: Icons.auto_stories_outlined,
+                activeIcon: Icons.auto_stories_rounded,
                 key: 'nav.subjects',
               ),
               (
@@ -116,15 +116,10 @@ class MainShellView extends GetView<MainShellController> {
               height: 68,
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: PorhiTheme.navigationSurface,
+                color: PorhiTheme.surface,
                 borderRadius: BorderRadius.circular(24),
-                boxShadow: const <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0x2618241F),
-                    blurRadius: 22,
-                    offset: Offset(0, 8),
-                  ),
-                ],
+                border: Border.all(color: PorhiTheme.slate200),
+                boxShadow: PorhiTheme.elevatedShadow,
               ),
               child: Row(
                 children: <Widget>[
@@ -189,7 +184,7 @@ class _FloatingNavItem extends StatelessWidget {
                   size: 21,
                   color: selected
                       ? PorhiTheme.selectedForeground
-                      : Colors.white.withValues(alpha: 0.78),
+                      : PorhiTheme.slate600,
                 ),
                 const SizedBox(height: 3),
                 // Five labels share one row, so they grow only while they fit.
@@ -203,7 +198,7 @@ class _FloatingNavItem extends StatelessWidget {
                       style: TextStyle(
                         color: selected
                             ? PorhiTheme.selectedForeground
-                            : Colors.white.withValues(alpha: 0.78),
+                            : PorhiTheme.slate600,
                         fontSize: 12,
                         fontWeight: selected
                             ? FontWeight.w800

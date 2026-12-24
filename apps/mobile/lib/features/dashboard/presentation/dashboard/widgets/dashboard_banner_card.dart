@@ -34,7 +34,7 @@ class DashboardBannerCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         gradient: PorhiTheme.heroGradient,
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(24),
         boxShadow: PorhiTheme.glowShadow,
       ),
       child: Stack(
@@ -60,8 +60,9 @@ class DashboardBannerCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    Expanded(
+                    Flexible(
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 11,
@@ -130,7 +131,7 @@ class DashboardBannerCard extends StatelessWidget {
                     fontSize: 24,
                     height: 1.16,
                     letterSpacing: -0.5,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 17),
@@ -160,7 +161,7 @@ class DashboardBannerCard extends StatelessWidget {
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 13,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                         ],
@@ -194,20 +195,6 @@ class DashboardBannerCard extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(height: 9),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(99),
-                            child: LinearProgressIndicator(
-                              value: pct,
-                              minHeight: 5,
-                              backgroundColor: Colors.white.withValues(
-                                alpha: 0.15,
-                              ),
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                PorhiTheme.citrus,
-                              ),
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -220,7 +207,7 @@ class DashboardBannerCard extends StatelessWidget {
                     final active = day.active;
                     return Expanded(
                       child: Container(
-                        margin: const EdgeInsets.only(right: 6),
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
                         padding: const EdgeInsets.symmetric(vertical: 7),
                         decoration: BoxDecoration(
                           color: active

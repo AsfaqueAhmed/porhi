@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:network/network.dart' show ErrorResponse;
@@ -6,6 +8,7 @@ import 'package:porhi/features/auth/domain/entities/auth_user_entity.dart';
 import 'package:porhi/features/auth/domain/usecases/auth_usecases.dart';
 import 'package:porhi/features/curriculum/domain/entities/curriculum_entities.dart';
 import 'package:porhi/features/curriculum/domain/usecases/curriculum_usecases.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SubjectsController extends GetxController {
   final GetSubjectsUseCase _getSubjectsUseCase;
@@ -30,6 +33,11 @@ class SubjectsController extends GetxController {
     this._onActiveSubjectChanged,
   });
 
+  static const String _gridKey = 'porhi_subjects_grid';
+
+  /// Whether subjects show as a grid of cards or as a list.
+  final RxBool isGrid = true.obs;
+
   final TextEditingController searchController = TextEditingController();
 
   final Rx<AppLanguage> language = AppLanguage.bn.obs;
@@ -53,8 +61,21 @@ class SubjectsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    unawaited(_restoreLayout());
     refreshPreferences();
     loadSubjects();
+  }
+
+  Future<void> _restoreLayout() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (isClosed) return;
+    isGrid.value = prefs.getBool(_gridKey) ?? true;
+  }
+
+  Future<void> setGrid(bool value) async {
+    isGrid.value = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_gridKey, value);
   }
 
   void refreshPreferences() {

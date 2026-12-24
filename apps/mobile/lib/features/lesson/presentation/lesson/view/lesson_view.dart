@@ -151,9 +151,6 @@ class LessonView extends GetView<LessonController> {
               ],
               _LessonHeaderCard(
                 lesson: currentLesson,
-                chapterTitle: controller.chapterTitle.value.isNotEmpty
-                    ? controller.chapterTitle.value
-                    : currentLesson.chapterTitle,
                 topicPosition: controller.topicPosition.value,
                 totalTopics: controller.totalTopicsInChapter.value,
                 language: lang,
@@ -258,15 +255,15 @@ class LessonView extends GetView<LessonController> {
         final togglingBookmark = controller.isTogglingBookmark.value;
         final hasNote = controller.savedNote.value.trim().isNotEmpty;
 
-        return SafeArea(
-          top: false,
-          child: Container(
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: PorhiTheme.surface,
+            border: Border(top: BorderSide(color: PorhiTheme.slate200)),
+          ),
+          child: SafeArea(
             key: const Key('lesson_sticky_footer'),
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            decoration: BoxDecoration(
-              color: PorhiTheme.surface,
-              border: Border(top: BorderSide(color: PorhiTheme.slate200)),
-            ),
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(12, 10, 12, 10),
             child: Row(
               children: <Widget>[
                 if (completed) ...<Widget>[
@@ -289,11 +286,7 @@ class LessonView extends GetView<LessonController> {
                           children: <Widget>[
                             Flexible(
                               child: Text(
-                                AppStrings.tr(
-                                  'পরের টপিক',
-                                  'Next topic',
-                                  lang,
-                                ),
+                                AppStrings.tr('পরের টপিক', 'Next topic', lang),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -557,14 +550,12 @@ class _StatusBanner extends StatelessWidget {
 
 class _LessonHeaderCard extends StatelessWidget {
   final LessonDetailEntity lesson;
-  final String chapterTitle;
   final int topicPosition;
   final int totalTopics;
   final AppLanguage language;
 
   const _LessonHeaderCard({
     required this.lesson,
-    required this.chapterTitle,
     required this.topicPosition,
     required this.totalTopics,
     required this.language,
@@ -578,75 +569,35 @@ class _LessonHeaderCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PorhiTheme.indigo50,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Icon(
-                          Icons.menu_book_rounded,
-                          size: 14,
-                          color: PorhiTheme.indigo600,
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            chapterTitle.isNotEmpty
-                                ? chapterTitle
-                                : AppStrings.tr(
-                                    'অধ্যায়ভিত্তিক পাঠ',
-                                    'Chapter Lesson',
-                                    language,
-                                  ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: PorhiTheme.indigo700,
-                            ),
-                          ),
-                        ),
-                      ],
+            if (topicPosition > 0 && totalTopics > 0) ...<Widget>[
+              Row(
+                children: <Widget>[
+                  Text(
+                    language == AppLanguage.bn
+                        ? 'টপিক ${AppStrings.formatNumber(topicPosition, language)}/${AppStrings.formatNumber(totalTopics, language)}'
+                        : 'Topic $topicPosition/$totalTopics',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: PorhiTheme.indigo700,
                     ),
                   ),
-                ),
-                if (topicPosition > 0 && totalTopics > 0) ...<Widget>[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PorhiTheme.slate100,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      language == AppLanguage.bn
-                          ? 'টপিক ${AppStrings.formatNumber(topicPosition, language)}/${AppStrings.formatNumber(totalTopics, language)}'
-                          : 'Topic $topicPosition/$totalTopics',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: PorhiTheme.slate700,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ExcludeSemantics(
+                      child: LinearProgressIndicator(
+                        value: (topicPosition / totalTopics).clamp(0.0, 1.0),
+                        minHeight: 6,
+                        borderRadius: BorderRadius.circular(99),
+                        backgroundColor: PorhiTheme.indigo100,
+                        color: PorhiTheme.indigo600,
                       ),
                     ),
                   ),
                 ],
-              ],
-            ),
-            const SizedBox(height: 10),
+              ),
+              const SizedBox(height: 10),
+            ],
             Text(
               lesson.titleBangla,
               style: TextStyle(

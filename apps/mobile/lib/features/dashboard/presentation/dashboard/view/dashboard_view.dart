@@ -6,6 +6,7 @@ import 'package:porhi/features/dashboard/domain/entities/student_overview_entity
 import 'package:porhi/features/dashboard/presentation/dashboard/controller/dashboard_controller.dart';
 import 'package:porhi/features/dashboard/presentation/dashboard/widgets/dashboard_banner_card.dart';
 import 'package:porhi/features/dashboard/presentation/shared/quick_search_sheet.dart';
+import 'package:porhi/features/exam/domain/entities/exam_entities.dart';
 import 'package:porhi/features/lesson/domain/entities/lesson_entities.dart';
 import 'package:porhi/features/practice/domain/entities/practice_entities.dart';
 import 'package:porhi/features/shell/presentation/main_shell/controller/main_shell_controller.dart';
@@ -203,7 +204,11 @@ class DashboardView extends GetView<DashboardController> {
                 planner: planner,
                 bookmarks: data.bookmarks,
                 onSelectTab: _selectShellTab,
-                onOpenSearch: () => QuickSearchSheet.show(context),
+                onOpenModelTest: () => _openExamRoute(
+                  AppRoutes.examSetup,
+                  arguments: ExamSetupRouteArgs(subjectId: data.subjectId),
+                ),
+                onOpenRehearsal: () => _openExamRoute(AppRoutes.examRehearsal),
                 onOpenBookmark:
                     data.bookmarks.isNotEmpty &&
                         data.bookmarks.first.type == 'topic'
@@ -266,6 +271,17 @@ class DashboardView extends GetView<DashboardController> {
           subjectId: subjectId,
         ),
       );
+      await controller.refreshLanguageAndUser();
+    });
+  }
+
+  Future<void> _openExamRoute(String route, {Object? arguments}) async {
+    if (Get.routeTree.matchRoute(route).route == null) {
+      _selectShellTab(1);
+      return;
+    }
+    await controller.runLessonNavigation(() async {
+      await Get.toNamed(route, arguments: arguments);
       await controller.refreshLanguageAndUser();
     });
   }
@@ -375,7 +391,7 @@ class _ContinueLearningCard extends StatelessWidget {
                       child: Text(
                         topic != null
                             ? AppStrings.tr(
-                                'সর্বশেষ পঠিত টপিক থেকে শুরু করো',
+                                'যেখানে থেমেছিলে',
                                 'Resume Where You Left Off',
                                 lang,
                               )
@@ -396,34 +412,6 @@ class _ContinueLearningCard extends StatelessWidget {
                   ],
                 ),
               ),
-              if (topic != null) ...<Widget>[
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: PorhiTheme.indigo50,
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(
-                        color: PorhiTheme.indigo600.withValues(alpha: 0.2),
-                      ),
-                    ),
-                    child: Text(
-                      topic.chapterTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: PorhiTheme.indigo600,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
             ],
           ),
           const SizedBox(height: 12),
@@ -436,19 +424,19 @@ class _ContinueLearningCard extends StatelessWidget {
                 ),
             style: TextStyle(
               fontSize: 20,
-              fontWeight: FontWeight.w900,
-              letterSpacing: -0.45,
-              height: 1.2,
+              fontWeight: FontWeight.w800,
+              height: 1.3,
               color: PorhiTheme.slate900,
             ),
           ),
           const SizedBox(height: 6),
           Text(
-            AppStrings.tr(
-              'ইন্টারেক্টিভ পাঠ, বাস্তব উদাহরণ ও ৬-স্তরের ব্যাখ্যার সাথে টপিকটি আয়ত্ত করো।',
-              'Master this topic with interactive lessons, examples, and 6-layer breakdowns.',
-              lang,
-            ),
+            topic?.chapterTitle ??
+                AppStrings.tr(
+                  'ইন্টারেক্টিভ পাঠ, বাস্তব উদাহরণ ও ৬-স্তরের ব্যাখ্যার সাথে টপিকটি আয়ত্ত করো।',
+                  'Master this topic with interactive lessons, examples, and 6-layer breakdowns.',
+                  lang,
+                ),
             style: TextStyle(
               fontSize: 13,
               color: PorhiTheme.slate600,
@@ -463,14 +451,14 @@ class _ContinueLearningCard extends StatelessWidget {
                 minimumSize: const Size.fromHeight(50),
                 padding: const EdgeInsets.symmetric(horizontal: 18),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 elevation: 0,
               ),
               onPressed: onContinueLesson ?? onOpenSubjects,
               icon: const Icon(Icons.arrow_forward_rounded, size: 18),
               label: Text(
-                AppStrings.tr('পড়া চালিয়ে যান', 'Continue Learning', lang),
+                AppStrings.tr('পড়া চালিয়ে যাও', 'Continue Learning', lang),
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
@@ -551,8 +539,8 @@ class _RevisionDueCard extends StatelessWidget {
                     Flexible(
                       child: Text(
                         AppStrings.tr(
-                          'রিভিশন প্রয়োজন (স্পেসড রিপিটেশন)',
-                          'Revision Due (Spaced Repetition)',
+                          'আজ রিভিশন দাও',
+                          'Revise today',
                           lang,
                         ),
                         maxLines: 1,
@@ -680,7 +668,8 @@ class _PlannerAndHubCard extends StatelessWidget {
   final PlannerOverviewEntity? planner;
   final List<StudentBookmarkEntity> bookmarks;
   final ValueChanged<int> onSelectTab;
-  final VoidCallback onOpenSearch;
+  final VoidCallback onOpenModelTest;
+  final VoidCallback onOpenRehearsal;
   final VoidCallback? onOpenBookmark;
 
   const _PlannerAndHubCard({
@@ -688,7 +677,8 @@ class _PlannerAndHubCard extends StatelessWidget {
     required this.planner,
     required this.bookmarks,
     required this.onSelectTab,
-    required this.onOpenSearch,
+    required this.onOpenModelTest,
+    required this.onOpenRehearsal,
     this.onOpenBookmark,
   });
 
@@ -738,65 +728,65 @@ class _PlannerAndHubCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: PorhiTheme.amber50,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: PorhiTheme.amber200),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Material(
+            color: PorhiTheme.slate50,
+            borderRadius: BorderRadius.circular(16),
+            child: InkWell(
+              key: const Key('hub_planner_row'),
+              onTap: () => onSelectTab(2),
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: PorhiTheme.slate200),
+                ),
+                child: Row(
                   children: <Widget>[
+                    Icon(
+                      Icons.calendar_today_rounded,
+                      size: 20,
+                      color: PorhiTheme.indigo600,
+                    ),
+                    const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
-                        '${AppStrings.tr('আজকের স্টাডি রুটিন', "Today's Study Plan", lang)} (${AppStrings.formatNumber(dueCount, lang)})',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800,
-                          color: PorhiTheme.amber800,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            '${AppStrings.tr('আজকের স্টাডি রুটিন', "Today's Study Plan", lang)} (${AppStrings.formatNumber(dueCount, lang)})',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: PorhiTheme.slate900,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            nextTask?.titleBangla ??
+                                AppStrings.tr(
+                                  '৭ দিনের স্মার্ট রুটিন সাজাও',
+                                  'Set up a smart 7-day routine',
+                                  lang,
+                                ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: PorhiTheme.slate600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    InkWell(
-                      onTap: () => onSelectTab(2),
-                      child: Text(
-                        AppStrings.tr('প্ল্যানার দেখো', 'Open Planner', lang),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: PorhiTheme.indigo600,
-                        ),
-                      ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
+                      color: PorhiTheme.slate500,
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  nextTask?.titleBangla ??
-                      AppStrings.tr(
-                        '৭ দিনের স্মার্ট স্টাডি রুটিন সাজাতে প্ল্যানারে যাও।',
-                        'Set daily goals & reminders inside the planner.',
-                        lang,
-                      ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: PorhiTheme.slate900,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           if (bookmarks.isNotEmpty) ...<Widget>[
@@ -843,61 +833,36 @@ class _PlannerAndHubCard extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: 14),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: _HubActionTile(
-                  icon: Icons.menu_book_rounded,
-                  iconColor: PorhiTheme.indigo600,
-                  label: AppStrings.tr(
-                    'অধ্যায় ও টপিক সূচি',
-                    'Curriculum Index',
-                    lang,
-                  ),
-                  onTap: () => onSelectTab(1),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _HubActionTile(
-                  icon: Icons.search_rounded,
-                  iconColor: PorhiTheme.indigo600,
-                  label: AppStrings.tr('দ্রুত অনুসন্ধান', 'Quick Search', lang),
-                  onTap: onOpenSearch,
-                ),
-              ),
-            ],
-          ),
           const SizedBox(height: 10),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: _HubActionTile(
-                  icon: Icons.bar_chart_rounded,
-                  iconColor: PorhiTheme.indigo600,
-                  label: AppStrings.tr(
-                    'দুর্বলতা ও প্রগ্রেস',
-                    'Progress & Weaknesses',
-                    lang,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(
+                  child: _HubActionTile(
+                    key: const Key('hub_model_test'),
+                    icon: Icons.timer_outlined,
+                    iconColor: PorhiTheme.indigo600,
+                    label: AppStrings.tr('মডেল টেস্ট', 'Model test', lang),
+                    onTap: onOpenModelTest,
                   ),
-                  onTap: () => onSelectTab(3),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _HubActionTile(
-                  icon: Icons.calendar_today_rounded,
-                  iconColor: PorhiTheme.amber600,
-                  label: AppStrings.tr(
-                    'স্টাডি প্ল্যানার',
-                    'Study Planner',
-                    lang,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _HubActionTile(
+                    key: const Key('hub_rehearsal'),
+                    icon: Icons.layers_outlined,
+                    iconColor: PorhiTheme.indigo600,
+                    label: AppStrings.tr(
+                      'বহু-পত্র রিহার্সাল',
+                      'Multi-paper rehearsal',
+                      lang,
+                    ),
+                    onTap: onOpenRehearsal,
                   ),
-                  onTap: () => onSelectTab(2),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -912,6 +877,7 @@ class _HubActionTile extends StatelessWidget {
   final VoidCallback onTap;
 
   const _HubActionTile({
+    super.key,
     required this.icon,
     required this.iconColor,
     required this.label,

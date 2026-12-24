@@ -27,7 +27,6 @@ class PorhiTheme {
   static Color get selectedSurface => palette.brandTint;
   static Color get selectedBorder => palette.brand;
   static Color get selectedForeground => palette.brandText;
-  static Color get navigationSurface => palette.navigation;
   static Color get indigo600 => palette.brand;
   static Color get indigo700 => palette.brandText;
   static Color get indigo800 => palette.brandDeep;
@@ -78,7 +77,6 @@ class PorhiTheme {
 
   /// Secondary text on [heroGradient] and [brandGradient].
   static const Color onHeroMuted = Color(0xD9FFFFFF);
-  static const Color terracotta = Color(0xFFC96340);
 
   // Modern soft shadows for depth & visual hierarchy
   static List<BoxShadow> get subtleShadow => const <BoxShadow>[
@@ -302,7 +300,7 @@ class PorhiTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: slate200, width: 1),
         ),
       ),
@@ -409,7 +407,7 @@ class PorhiTheme {
           padding: _buttonPadding,
           side: BorderSide(color: slate200, width: 1.2),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
           ),
           textStyle: TextStyle(
             fontFamily: fontFamily,

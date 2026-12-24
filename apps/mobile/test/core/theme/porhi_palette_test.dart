@@ -49,7 +49,6 @@ void main() {
         'info on tint': (p.info, p.infoTint),
         'white on banner start': (Colors.white, p.heroStart),
         'white on banner end': (Colors.white, p.heroEnd),
-        'white on navigation': (Colors.white, p.navigation),
         'white on ink panel': (Colors.white, p.inkPanel),
         'onAccent on accent': (p.onAccent, p.accent),
       };
