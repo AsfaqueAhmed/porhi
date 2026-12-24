@@ -4,12 +4,15 @@ import { ContentStatus, type Prisma, type PrismaClient } from '@prisma/client';
 import type { QuestionData } from './seed-chapter-7-questions';
 import { prepareQuestions, upsertQuestions, type CqAnswerMap } from './seed-question-utils';
 
-/** Subjects whose chapters live in `seed-<slug>-chapter-<n>.ts` files, in catalog order. */
+/**
+ * Subjects whose chapters live in `seed-<slug>-chapter-<n>.ts` files, in catalog order.
+ * A subject that is not ready keeps its content, but students cannot open it.
+ */
 export const SSC_SUBJECTS = {
-  'higher-math': { key: 'hmath', code: 'ssc_higher_math', nameBangla: 'উচ্চতর গণিত' },
-  science: { key: 'sci', code: 'ssc_science', nameBangla: 'বিজ্ঞান' },
-  ict: { key: 'ict', code: 'ssc_ict', nameBangla: 'তথ্য ও যোগাযোগ প্রযুক্তি' },
-  bgs: { key: 'bgs', code: 'ssc_bgs', nameBangla: 'বাংলাদেশ ও বিশ্বপরিচয়' },
+  'higher-math': { key: 'hmath', code: 'ssc_higher_math', nameBangla: 'উচ্চতর গণিত', isReady: true },
+  science: { key: 'sci', code: 'ssc_science', nameBangla: 'বিজ্ঞান', isReady: true },
+  ict: { key: 'ict', code: 'ssc_ict', nameBangla: 'তথ্য ও যোগাযোগ প্রযুক্তি', isReady: true },
+  bgs: { key: 'bgs', code: 'ssc_bgs', nameBangla: 'বাংলাদেশ ও বিশ্বপরিচয়', isReady: false },
 } as const;
 
 export type SscSubjectSlug = keyof typeof SSC_SUBJECTS;
@@ -33,7 +36,7 @@ const bangla = (value: string) => value.replace(/\d/g, (d) => '০১২৩৪�
 
 /** Everything one chapter file needs. `title` is e.g. 'প্রথম অধ্যায়: উন্নততর জীবনধারা (Better Life)'. */
 export function sscChapter(slug: SscSubjectSlug, chapter: number, title: string) {
-  const { key, code, nameBangla } = SSC_SUBJECTS[slug];
+  const { key, code, nameBangla, isReady } = SSC_SUBJECTS[slug];
   const topicId = (topicNo: number) => `top_${code}_ch${chapter}_${topicNo}`;
 
   const common = (topicNo: number, difficulty: Level) => ({
@@ -121,7 +124,7 @@ export function sscChapter(slug: SscSubjectSlug, chapter: number, title: string)
       classLevel: 'CLASS_9_10',
       program: 'SSC',
       syllabusYear: 2026,
-      isReady: true,
+      isReady,
     } satisfies Prisma.SubjectCreateInput;
     await prisma.subject.upsert({ where: { code }, update: subject, create: subject });
 
